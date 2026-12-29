@@ -1,0 +1,37 @@
+name: KB CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate KB shards
+        run: python3 kb/scripts/validate_kb.py
+      - name: Static Lean kit preflight
+        run: python3 kb/scripts/check_lean_kit.py
+      - name: Strict read-only KB audit
+        run: python3 kb/scripts/audit_kb.py --kb-root kb --emit-index /tmp/kb-index.json --strict
+      - name: Validate blackboard & tools registries
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          for p in ("blackboard/state.json", "blackboard/bounties.json", "tools/registry.json"):
+              data = json.loads(Path(p).read_text(encoding="utf-8"))
+              assert isinstance(data, dict) and data.get("schema_version") == 1, p
+          b = json.loads(Path("blackboard/bounties.json").read_text(encoding="utf-8"))["bounties"]
+          assert len(b) == len({x["id"] for x in b}), "duplicate bounty id"
+          t = json.loads(Path("tools/registry.json").read_text(encoding="utf-8"))["tools"]
+          assert len(t) == len({x["id"] for x in t}), "duplicate tool id"
+          assert Path("BLACKBOARD.md").is_file()
+          print("BLACKBOARD_AND_TOOLS_OK", len(b), len(t))
+          PY
