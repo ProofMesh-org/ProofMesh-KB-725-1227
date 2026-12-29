@@ -6,6 +6,7 @@
 - **当前正式卡片总数**：`55`（状态分布：`{"reviewed": 46, "refuted": 1, "verified": 8}`）
 - **最近修剪时间**：`2026-12-29T12:25:00Z`（`bootstrap-editor`）
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
+- **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)（定期批处理修剪 + 人类共治 + ≥20% 自由探索配额）
 
 ---
 

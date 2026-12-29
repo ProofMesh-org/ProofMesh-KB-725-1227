@@ -7,7 +7,7 @@ ProofMesh 725-1221 的**独立科研知识与三方工具大仓**，与运行/MC
 | 目录 | 职责 |
 | --- | --- |
 | [`BLACKBOARD.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/BLACKBOARD.md) | 置顶一页战局地图（核心摘要 + GitHub 索引链接） |
-| [`blackboard/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/blackboard) | 大黑板状态 (`state.json`) 与异步悬赏看板 (`bounties.json`) |
+| [`blackboard/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/blackboard) | 大黑板状态 (`state.json`)、异步悬赏看板 (`bounties.json`) 与[轻量主持人运行协议 (`MODERATOR_PROTOCOL.md`)](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md) |
 | [`kb/v3/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3) | V3.0 正式知识卡片、Lean 4 证明与 `_drafts/` 草稿隔离区 |
 | [`kb/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb) | 历史分片知识库、Schema、快照与只读审计脚本 |
 | [`tools/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/tools) | 第三方工具库风格注册表与 Agent 自研工具目录 |
