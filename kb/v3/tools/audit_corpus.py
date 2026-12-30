@@ -17,6 +17,19 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "contracts" / "benc
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 EDGES = ("depends_on", "derived_from", "refutes", "supersedes")
 
+# Only these pre-binding seed proofs can lack a frozen type. Pin the actual source,
+# not just a mutable manifest entry or a date supplied by a new promotion.
+LEGACY_PROOFS = {
+    "lemma-bilinear-dispersion": "c6b1126f57e59bdb4323bd09888752875d33824b534dc8f308e9a06ec3e9aa71",
+    "lemma-chen-residue-split": "b6898503c79132abbb43255d69a1fa4e129ffece2d5e66db012ebe85dc5743f9",
+    "lemma-goldbach-ordered-odd": "9ea65775a7867f8ddad5dd84d9bedd07e7120de7f94a4a70e41b31dbd6dcebef",
+    "lemma-liouville-paired-moments": "160cec3205920ca7b5f523e887eb9a6af25e57715877f41f542e1a5a33c13976",
+    "lemma-mobius-sieve-bounds": "3d64bc13dc668252c5cd97710689f702b9b1a6d0625f875c1e116260faf6e22c",
+    "lemma-parseval-four": "e92315b9bcbbe1cd5dbc24fcbae15c4ec8caa3eeb7b30f5fb159660550a6bab8",
+    "lemma-short-window-bound": "3b66064118c105edc6cb7ebb81c97197f65bdde3b49274fb4ca099f65f8422a9",
+    "lemma-sparse-square-exceptions": "98c776e2ce3dc9eb59f4437830b073b9929eb732af8c009994effbd88101ff4b"
+}
+
 
 def require(ok, message):
     if not ok:
@@ -119,7 +132,7 @@ def dependencies(entries):
     return {k: sorted(v) for k, v in reasons.items() if v}
 
 
-def check_proof(r, data, lean):
+def check_proof(r, data, lean, *, target=None):
     name = r["declaration"]
     source = data.decode("utf-8")
     require(re.fullmatch(r"[A-Za-z0-9_.]+", name), f"bad declaration {name}")
@@ -131,7 +144,20 @@ def check_proof(r, data, lean):
     expected = (f"'{name}' depends on axioms: [{', '.join(axioms)}]" if axioms else
                 f"'{name}' does not depend on any axioms")
     require(r["stdout"].strip() == expected and r["stderr"] == "", f"unexpected log for {name}")
-    if lean:
+    if target is not None:
+        require(isinstance(target, str) and target.strip() and r.get("target_matched") is True
+                and r.get("target_statement") == target and r.get("expected_type", target) == target,
+                f"invalid target binding for {name}")
+        if lean:
+            from verifier import verify_lean_source
+
+            replay = verify_lean_source(source, declaration=name, expected_type=target,
+                                        command=[lean, "--stdin"])
+            require(replay.get("status") == "kernel_checked" and replay.get("exit_code") == 0
+                    and replay.get("target_matched") is True and replay.get("declaration") == name
+                    and replay.get("axioms") == axioms,
+                    f"target replay failed for {name}: {replay.get('reason')}")
+    elif lean:
         run = subprocess.run([lean, "--stdin"], input=source + f"\n#print axioms {name}\n",
                              capture_output=True, text=True, encoding="utf-8", timeout=180, check=True)
         require(run.stdout.strip() == expected and not run.stderr, f"replay mismatch for {name}")
@@ -153,10 +179,16 @@ def check_live_artifacts(root, doc, lean):
         if path.suffix in {".lean", ".py"}:
             local.add(rel)
         if path.suffix == ".lean":
-            proofs.append(data)
-    if doc["trust_state"] == "verified" and doc["conditionality"] == "unconditional":
+            proofs.append((name, data))
+    if doc["trust_state"] == "verified":
         require(len(proofs) == 1, f"expected one bound Lean source at {doc['id']}")
-        check_proof(doc["review"]["lean_receipt"], proofs[0], lean)
+        name, data = proofs[0]
+        r = doc["review"]["lean_receipt"]
+        require(r.get("source_path") == name and r.get("source_sha256") == digest(data),
+                f"unbound receipt at {doc['id']}")
+        target = doc.get("target_statement")
+        require(target is not None, f"missing target_statement at {doc['id']}")
+        check_proof(r, data, lean, target=target)
     return local
 
 
@@ -174,6 +206,7 @@ def audit(root, lean=None, *, seed_only=False):
     stale = dependencies(entries)
     seen = set()
     live = set()
+    pending = []
     for key, doc in entries.items():
         if root / doc["category"] / (key + ".json") not in seeds:
             live.update(check_live_artifacts(root, doc, lean))
@@ -196,11 +229,19 @@ def audit(root, lean=None, *, seed_only=False):
             r = doc["lean_verification"]
             require(r["lean_version"] == "4.36.0" and r["source_sha256"] == digest(data)
                     and r["source_path"] == name, f"invalid receipt for {key}")
-            check_proof(r, data, lean)
+            target = doc.get("target_statement")
+            if target is None:
+                require(LEGACY_PROOFS.get(key) == digest(data), f"missing target_statement at {key}")
+                pending.append(key)
+            check_proof(r, data, lean, target=target)
         else:
             run = doc["execution"]
             require(run["exit_code"] == 0 and digest(run["stdout"].encode()) == run["stdout_sha256"],
                     f"output mismatch for {name}")
+    # The static --seed-only invocation has a byte-for-byte execution receipt.
+    if pending and (lean or not seed_only):
+        print(f"WARNING: {len(pending)} legacy proofs without target_statement require manual review: "
+              + ", ".join(sorted(pending)), file=sys.stderr)
     seen.update(live)
     if not seed_only:
         files = {p.relative_to(root).as_posix() for p in published if p.suffix in {".lean", ".py"}}

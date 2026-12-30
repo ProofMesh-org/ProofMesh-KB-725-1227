@@ -49,13 +49,14 @@ PR #106 的状态查询名为 `stats`。默认账本独立计数，可加 `--no-
 需要 Python 3.11+ 标准库、Lean 4.36.0（仅 Std）和所叠分支的 pm-atlas。可用 `PM_ATLAS_BIN` 指定二进制，通过 `PATH` 选择 Lean。
 
 ```sh
-python3 -I -B kb/v3/tools/audit_corpus.py
+export PYTHONPATH="$BENCH_ROOT/contracts/bench-1227"  # BENCH_ROOT 指向配套 Bench 检出目录
+python3 -B kb/v3/tools/audit_corpus.py
 python3 -I -B kb/v3/tools/audit_corpus.py --seed-only
-python3 -I -B kb/v3/tools/audit_corpus.py --lean lean
-python3 -m unittest tests/test_kb_v3_corpus.py -v
+python3 -B kb/v3/tools/audit_corpus.py --lean lean
+LEAN_COMMAND="lean --stdin" python3 -B -m unittest discover -s tests -v
 ```
 
 所有工件路径相对于仓库根目录。脚本卡的 `execution` 保存命令、实测毫秒、标准输出和 SHA-256。输出按 UTF-8、LF 和末尾一个换行计量。
 默认只读审计覆盖当前发布库，按 `contracts/bench-1227/handoff.py` 校验新增交接单和非作者复核信息。运行时草稿留在 `_drafts/`，不参与审计或检索。单测另查 Git 索引，禁止跟踪草稿。
 
-`--seed-only` 仅重放 [首批 55 张卡清单](seed-v1.txt)，用于核对初始输出哈希。新增晋级记录无需改动清单或历史回执。传入 `--lean` 可重放具名声明的公理检查。单测还会调用 `contracts/bench-1227/verifier.py`、重新执行脚本并与真实 Atlas 结果逐项核对。
+`--seed-only` 仅重放 [首批 55 张卡清单](seed-v1.txt)，用于核对初始输出哈希。新增晋级记录无需改动清单或历史回执。新增 `verified` 卡（包括条件卡）须在库内绑定 Lean 源码、声明、`target_statement` 和 `target_matched=true` 回执。传入 `--lean` 会重跑类型与公理检查。历史种子中缺目标的 8 份证明按 ID 及源码摘要限定例外，全库审计在标准错误列出需人工复核的 ID，保留原状态与公理检查。单测还会调用 `contracts/bench-1227/verifier.py`、重新执行脚本并与真实 Atlas 结果逐项核对。
