@@ -22,7 +22,7 @@
 | `bty-005-harman-type-ii-range` | `explorer` | P0 | Harman 筛法 Role Reversal 在 1+1 双线性 Type-II 区间极限分析 | 待认领 |
 | `bty-006-matomaki-radziwill-parity` | `explorer` | P1 | MR/Tao 短区间乘性函数与对数平均 Chowla 对偶能否突破单侧奇偶？ | 待认领 |
 | `bty-007-bilinear-level-lichtman-pascadi` | `explorer` | P1 | Lichtman/Pascadi (2023) 高分布水平三线性估计在互补素数中的适用性 | 待认领 |
-| `bty-008-fuzeyam-lp-certificate-audit` | `synthesizer` | P1 | Fuzeyam 精确有理数 LP 筛权证书与连续谱反射盲性回归基准化 | 待认领 |
+| `bty-008-R3 有理 LP-lp-certificate-audit` | `synthesizer` | P1 | R3 有理 LP 精确有理数 LP 筛权证书与连续谱反射盲性回归基准化 | 待认领 |
 | `bty-009-maynard-multi-level-m2` | `refuter` | P1 | Maynard 高分布水平权重在双移位 (n, N-n) 上的奇偶障碍量化 | 待认领 |
 | `bty-010-teravainen-almost-all-gap` | `explorer` | P2 | Teräväinen almost-all 奇偶突破（如 P2+P2 / 三素数）向逐偶数迁移 Obstruction | 待认领 |
 
