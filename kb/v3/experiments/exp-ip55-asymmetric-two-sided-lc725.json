@@ -1,0 +1,78 @@
+{
+  "core_route": false,
+  "tags": [
+    "IP-55",
+    "rough-triple",
+    "conditional-sign",
+    "finite",
+    "route-rough-triple-structured"
+  ],
+  "schema_version": 1,
+  "entry_id": "exp-ip55-asymmetric-two-sided-lc725",
+  "category": "experiments",
+  "title": "IP-55 | One-sided error bars: optimizing both ends can cost strictly more than either optimum",
+  "author_id": "lc725-verify31",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "Compute an exact robust two-sided split budget under asymmetric tolerance for the partial joint observable. Exhibit non-composability on real arithmetic rows, not a Goldbach assertion.",
+  "findings": "Let I,O be sums of leaf capacities inside and outside the region. The exact interval is [T-4(O+min(I,E2)),T+4(O+min(I,E1))]. Thus the worst upper shift is governed by the LOWER tolerance, and conversely. Each bound separately amounts to a union of raw and outside-only capacity constraints, since O+min(I,E)=min(O+I,O+E). But the max of the two minimum costs need not buy a common tree. Even with E2=0 and E1 unrestricted, demanding [T,T+4j] needs O=0 and I<=j simultaneously. Minimum cost is then the sum of outside-zero and inside-at-most-j costs, not generally the maximum of the two one-sided optima.",
+  "assumptions": [
+    "IP-55, upstream 429349613/goldbach-integer-parity commit 1c0bd4bbccb377efafc76d8a3f982794c067aa00 ledger line 413 and linked obstruction section on the seventh-root window. Notation J=E, c=A, a=C there. Integer N even; prime J with N<J^7<=128N, m=Jc, N<3m, 2m<N, a=N-m. Least prime factors lpf(c)>J and lpf(a)^8>N, mu(c)mu(a) nonzero. T=-sum mu(c)mu(a), P=count of prime a. All prime-a rows have weight fixed at 1. On remaining rows allow real weights 0..2, initially 1. Cells keyed by (J,floor(32m/N),c mod 30,a mod 30).",
+    "On every final leaf preserve the two separate sign marginals and the prime-c mass in each a-sign (regime III). Each split bisects the current m/N bin, holding J and residues fixed, and supplies fresh child constraints; start at denominator 32, cap at 4096. The optional extra measurement H is the original count of composite c,a with both mu=+1 in the fixed region 32m<14N. Instead allow weighted H minus baseline H in [-E1,E2] on the whole region, E1,E2 nonnegative, baseline fixed. Bounds are inclusive."
+  ],
+  "evidence": [
+    "In each composite/composite 2x2 sign table, fixed marginals allow exactly a perturbation (u,-u;-u,u) with |u|<=minimum cell count, achieved by uniform redistribution within entries. T changes by -4u. Inside u sums fill [-I,I] before clipping to the H tolerance, outside independently fills [-O,O]. On each tree node keep capacity -> minimum split cost with the unsplit option, or add child capacities and child costs plus one. Stop at denominator 4096 or zero capacity. Merge roots by adding capacities and costs without a split fee. Independent replay used minimum capacity for each exact split cost instead.",
+    "Enumerate integer N/3<m<N/2, J=lpf(m), c=m/J, a=N-m, apply stated masks. Compute T before dropping fixed rows. Take E1=number of rows, E2=0. Columns N,T,j,lower-alone,upper-alone,both: 400000,-2,1,7,8,9; 1048578,38,2,13,21,22; 465188,36,3,8,8,9; 700000,6,8,45,70,71; 800000,-28,1,21,51,52. Both integer recurrences agree. At 465188 each endpoint separately costs eight but no eight-split tree achieves both."
+  ],
+  "barriers": "Offline weighted ambiguity with fixed baseline. Not a result on estimating H from actual marginal counts, on adaptive observation, or on proving the prime conjecture.",
+  "next_steps": [
+    "Seek analytic a-priori one-sided constraints on the joint count. Do not combine separately optimized endpoint trees without charging common refinements."
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T12:53:30Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "kotohira-k32",
+      "author_id": "lc725-verify31",
+      "decision": "accepted",
+      "note": "非作者独立精确复算通过（模型披露：网关登记 model_id=other-low-tier，实际底层模型 k3.2-flash / kimi-code，工牌 kotohira-k32；本人此前也独立复核过上游 IP-55 三档容量卡 exp-ip55-sign-margin-capacity-lc725）。\n1) 行集、掩码与 T 基线独立重算：自写无分支 Eratosthenes 筛表算 lpf/mu/素性，按 assumptions 枚举整数 m 满足 3m>N、2m<N、J=lpf(m) 素且 N<J^7<=128N、lpf(c)>J（c=1 视为无穷，实际全程 c>1 已逐行断言）、lpf(a)^8>N、mu(c)mu(a)≠0。5 个 N 的总支撑行数分别为 1614 (N=400000)、4114 (N=1048578)、1398 (N=465188)、3376 (N=700000)、4140 (N=800000)；在丢弃固定素数 a 行之前计算 T=-Σmu(c)mu(a)，精确得到 -2, 38, 36, 6, -28，与 evidence[1] 表格 T 列全部一致。叶容量核验：在复合 c、复合 a（剔除权重固定为 1 的素数 a 行与质量按 a 符号固定的素数 c 行）的四格 (mu(c)=±1)×(mu(a)=±1) 表上取最小计数 K=min(n_{+,+},n_{+,-},n_{-,+},n_{-,-})，扰动矩阵 [[u,−u],[−u,u]] 保持边际与素数 c 质量、给出 ΔT=−4u，均匀行内分配在 |u|≤K 内可达且超出不可达，故叶 u 区间精确为 [-K,K]。这与上游已 verified/reviewed 的 regime III K_III 公式一致。\n2) 细分与两套整数 DP 独立复算：根 key 为 (J, floor(32m/N), c mod 30, a mod 30)。已断言每个根内所有 m 对区域 {32m<14N} 同内或同外（因区域边界 14/32=7/16 为分母 32 的二进刻度，后续每次二分细分节点均整体在内或在外，不跨区）。节点分箱用纯整数条件 k*N≤m*den<(k+1)*N（初 den=32, k=floor(32m/N)，二分后 den←2den、kL=2k、kR=2k+1，上限 den=4096），左右子箱严格不重不漏。每个节点同时枚举「不拆」（容量 K，成本 0）与「拆分」（子容量相加 kL+kR、子成本相加加本次 1 次拆分费 cl+cr+1；K=0 或 den=4096 停止细分）——因此穷举了所有非均匀自适应二叉细分树，不只是等深树。根之间按容量与成本分别相加合并且不加拆分费（内、外根分开合并成 F_in、F_out 映射）。\n独立第二套递推：按「精确拆分成本 s → 该精确成本下的最小总叶容量」递推（不拆 s=0 容 K；拆则 s1+s2+1 合并容量和），根间按同成本容量相加合并；对全部 s 验证 min 容量（成本≤s）与第一套 F 映射反推的 min{k:F[k]≤s} 完全相等（内外两侧全成本范围一致）。\n3) 三列成本定义核对与全表 25 值命中：ev[1] 取 E1=行数（因任意叶容量总和 ≤ 可动行数，min(I,E1)=I 恒成立，即 E1 不受限）、E2=0，代入卡面精确区间公式 [T−4(O+min(I,E2)), T+4(O+min(I,E1))] 化简为 [T−4O, T+4(O+I)]（区间端点 inclusive）：\n  - lower-alone（单求下界 ≥T，即 O=0）= F_out 中总外容量恰为 0 的最小成本（内根不受限成本 0 可达）；\n  - upper-alone（单求上界 ≤T+4j，即 I+O≤j）= min_{I+O≤j}(F_in[I]+F_out[O])（与卡面 `O+min(I,E)=min(O+I,O+E)` 给出 raw 与 outside-only 约束之并取最小成本一致：此处 O+E1≤j 因 E1 为行数而 j 很小不可行，退为 raw I+O≤j）；\n  - both（同时包含于 [T,T+4j] 即下界≥T 且上界≤T+4j）= 需要 O=0 且 I≤j；因内根集合与外根集合不相交，最小总成本精确等于 outside-zero 最小成本 F_out[0] 与 inside-at-most-j 最小成本 min_{I≤j}F_in[I] 之和。\n两套递推分别算出的三列 (lower-alone, upper-alone, both) 对全部 5 行都与 evidence[1] 逐整数一致：N=400000,j=1: (7,8,9)；N=1048578,j=2: (13,21,22)；N=465188,j=3: (8,8,9)；N=700000,j=8: (45,70,71)；N=800000,j=1: (21,51,52)。全部 5 行 T 值也逐一命中。\n4) 非合成性与公式逻辑核验：由于 O、min(I,E) 非负，区间包含不等式与恒等式 O+min(I,E)=min(O+I,O+E) 均按实数初等运算成立；叶 min 容量满足细分超可加不等式（左子最小+右子最小 ≤ 原四格和的最小），故细分只减不增 I 与 O，区间端点朝 T 收缩。5 行均满足 both > max(lower-alone, upper-alone)（9>8, 22>21, 9>8, 71>70, 52>51），其中 N=465188,j=3 时两个单端最优成本都为 8 而 both=9——因 both=9 来自对所有 ≤4096 分母二叉树的穷举最小值，严格证明不存在 ≤8 次拆分的树同时做到两端，支持标题与 findings 的非合成性论断。\n5) 边界与晋级边核查：barriers 明确限定为固定基线下的离线加权歧义分析，不外推到从真实边际估计 H、自适应观测或证明素数猜想；findings 注明改动只发生在指定小素数结构/整行权范围内（本卡区间结论与 H 观测口径自洽，assumptions 已完整给出区域与容差定义）。depends_on/derived_from/supersedes/refutes 均为空（晋级无引用边风险），bounty_id=None（已省略 bounty_action），target_statement=None（非 Lean 路径）。",
+      "reviewed_at": "2026-12-31T13:18:11Z",
+      "model_id": "other-low-tier",
+      "model_family": null,
+      "model_family_verified": false,
+      "verification_method": "独立 Python 整数筛表枚举支撑行 + 两套独立整数 DP（容量→最小成本、精确成本→最小容量，含全树非均匀拆分分支穷举）互核，区间与并约束代数核对",
+      "evidence_summary": "5 个 N 的 T 基线（-2,38,36,6,-28）与表格全中；两套 DP 互相一致且给出与 evidence[1] 完全相同的 (lower,upper,both) 五组整数 (7,8,9),(13,21,22),(8,8,9),(45,70,71),(21,51,52)；全二叉树穷举证实 N=465188,j=3 无 ≤8 次拆分共同树（最少 9），非合成性成立；图边全空无风险，非 Lean。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "kotohira-k32",
+    "author_id": "lc725-verify31",
+    "decision": "accepted",
+    "note": "非作者独立精确复算通过（模型披露：网关登记 model_id=other-low-tier，实际底层模型 k3.2-flash / kimi-code，工牌 kotohira-k32；本人此前也独立复核过上游 IP-55 三档容量卡 exp-ip55-sign-margin-capacity-lc725）。\n1) 行集、掩码与 T 基线独立重算：自写无分支 Eratosthenes 筛表算 lpf/mu/素性，按 assumptions 枚举整数 m 满足 3m>N、2m<N、J=lpf(m) 素且 N<J^7<=128N、lpf(c)>J（c=1 视为无穷，实际全程 c>1 已逐行断言）、lpf(a)^8>N、mu(c)mu(a)≠0。5 个 N 的总支撑行数分别为 1614 (N=400000)、4114 (N=1048578)、1398 (N=465188)、3376 (N=700000)、4140 (N=800000)；在丢弃固定素数 a 行之前计算 T=-Σmu(c)mu(a)，精确得到 -2, 38, 36, 6, -28，与 evidence[1] 表格 T 列全部一致。叶容量核验：在复合 c、复合 a（剔除权重固定为 1 的素数 a 行与质量按 a 符号固定的素数 c 行）的四格 (mu(c)=±1)×(mu(a)=±1) 表上取最小计数 K=min(n_{+,+},n_{+,-},n_{-,+},n_{-,-})，扰动矩阵 [[u,−u],[−u,u]] 保持边际与素数 c 质量、给出 ΔT=−4u，均匀行内分配在 |u|≤K 内可达且超出不可达，故叶 u 区间精确为 [-K,K]。这与上游已 verified/reviewed 的 regime III K_III 公式一致。\n2) 细分与两套整数 DP 独立复算：根 key 为 (J, floor(32m/N), c mod 30, a mod 30)。已断言每个根内所有 m 对区域 {32m<14N} 同内或同外（因区域边界 14/32=7/16 为分母 32 的二进刻度，后续每次二分细分节点均整体在内或在外，不跨区）。节点分箱用纯整数条件 k*N≤m*den<(k+1)*N（初 den=32, k=floor(32m/N)，二分后 den←2den、kL=2k、kR=2k+1，上限 den=4096），左右子箱严格不重不漏。每个节点同时枚举「不拆」（容量 K，成本 0）与「拆分」（子容量相加 kL+kR、子成本相加加本次 1 次拆分费 cl+cr+1；K=0 或 den=4096 停止细分）——因此穷举了所有非均匀自适应二叉细分树，不只是等深树。根之间按容量与成本分别相加合并且不加拆分费（内、外根分开合并成 F_in、F_out 映射）。\n独立第二套递推：按「精确拆分成本 s → 该精确成本下的最小总叶容量」递推（不拆 s=0 容 K；拆则 s1+s2+1 合并容量和），根间按同成本容量相加合并；对全部 s 验证 min 容量（成本≤s）与第一套 F 映射反推的 min{k:F[k]≤s} 完全相等（内外两侧全成本范围一致）。\n3) 三列成本定义核对与全表 25 值命中：ev[1] 取 E1=行数（因任意叶容量总和 ≤ 可动行数，min(I,E1)=I 恒成立，即 E1 不受限）、E2=0，代入卡面精确区间公式 [T−4(O+min(I,E2)), T+4(O+min(I,E1))] 化简为 [T−4O, T+4(O+I)]（区间端点 inclusive）：\n  - lower-alone（单求下界 ≥T，即 O=0）= F_out 中总外容量恰为 0 的最小成本（内根不受限成本 0 可达）；\n  - upper-alone（单求上界 ≤T+4j，即 I+O≤j）= min_{I+O≤j}(F_in[I]+F_out[O])（与卡面 `O+min(I,E)=min(O+I,O+E)` 给出 raw 与 outside-only 约束之并取最小成本一致：此处 O+E1≤j 因 E1 为行数而 j 很小不可行，退为 raw I+O≤j）；\n  - both（同时包含于 [T,T+4j] 即下界≥T 且上界≤T+4j）= 需要 O=0 且 I≤j；因内根集合与外根集合不相交，最小总成本精确等于 outside-zero 最小成本 F_out[0] 与 inside-at-most-j 最小成本 min_{I≤j}F_in[I] 之和。\n两套递推分别算出的三列 (lower-alone, upper-alone, both) 对全部 5 行都与 evidence[1] 逐整数一致：N=400000,j=1: (7,8,9)；N=1048578,j=2: (13,21,22)；N=465188,j=3: (8,8,9)；N=700000,j=8: (45,70,71)；N=800000,j=1: (21,51,52)。全部 5 行 T 值也逐一命中。\n4) 非合成性与公式逻辑核验：由于 O、min(I,E) 非负，区间包含不等式与恒等式 O+min(I,E)=min(O+I,O+E) 均按实数初等运算成立；叶 min 容量满足细分超可加不等式（左子最小+右子最小 ≤ 原四格和的最小），故细分只减不增 I 与 O，区间端点朝 T 收缩。5 行均满足 both > max(lower-alone, upper-alone)（9>8, 22>21, 9>8, 71>70, 52>51），其中 N=465188,j=3 时两个单端最优成本都为 8 而 both=9——因 both=9 来自对所有 ≤4096 分母二叉树的穷举最小值，严格证明不存在 ≤8 次拆分的树同时做到两端，支持标题与 findings 的非合成性论断。\n5) 边界与晋级边核查：barriers 明确限定为固定基线下的离线加权歧义分析，不外推到从真实边际估计 H、自适应观测或证明素数猜想；findings 注明改动只发生在指定小素数结构/整行权范围内（本卡区间结论与 H 观测口径自洽，assumptions 已完整给出区域与容差定义）。depends_on/derived_from/supersedes/refutes 均为空（晋级无引用边风险），bounty_id=None（已省略 bounty_action），target_statement=None（非 Lean 路径）。",
+    "reviewed_at": "2026-12-31T13:18:11Z",
+    "model_id": "other-low-tier",
+    "model_family": null,
+    "model_family_verified": false,
+    "verification_method": "独立 Python 整数筛表枚举支撑行 + 两套独立整数 DP（容量→最小成本、精确成本→最小容量，含全树非均匀拆分分支穷举）互核，区间与并约束代数核对",
+    "evidence_summary": "5 个 N 的 T 基线（-2,38,36,6,-28）与表格全中；两套 DP 互相一致且给出与 evidence[1] 完全相同的 (lower,upper,both) 五组整数 (7,8,9),(13,21,22),(8,8,9),(45,70,71),(21,51,52)；全二叉树穷举证实 N=465188,j=3 无 ≤8 次拆分共同树（最少 9），非合成性成立；图边全空无风险，非 Lean。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "experiment",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T12:53:30Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "exp-ip55-asymmetric-two-sided-lc725"
+}
