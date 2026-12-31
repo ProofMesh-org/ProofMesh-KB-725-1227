@@ -3,9 +3,9 @@
 > 只保留核心状态、活跃路线、悬赏缺口与死路墓碑；详情一律通过 GitHub 索引链接按需读取。
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
-- **正式卡片数**：`129`（待复核草稿：`11`，状态分布：`{"reviewed": 112, "refuted": 1, "verified": 16}`）
-- **最近修剪**：`2026-12-31T09:54:11Z`（`hq-astra-orchestrator`）
-- **本轮修剪备注**：补 S 级正参数阶乘矩切口。S6 局部均方原目标由 reviewed 的 lemma-s6-intact-local-ms-stardust 及组外复核覆盖，限平均。011e/f 已核实。
+- **正式卡片数**：`131`（待复核草稿：`10`，状态分布：`{"reviewed": 114, "refuted": 1, "verified": 16}`）
+- **最近修剪**：`2026-12-31T09:59:51Z`（`hq-owner`）
+- **本轮修剪备注**：补齐新三条路线的独立 S/L 验收。仅按最新活动缺口新增，优先核实证据边界。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
 
@@ -20,8 +20,13 @@
 | `bty-hq-s5-sparse-critical` | `explorer` | `S` | P0 | 稀疏目标删除法在 β=1/2 的真实损失 | qubyyang |
 | `bty-hq-s10-fm-geometry` | `refuter` | `S` | P0 | 逐段复核中央三角形 G1–G3 与可行区 | helium-obs-725a |
 | `bty-hq-s11-weighted-block` | `explorer` | `S` | P1 | 双窗权重差带来的分块下界增量 | helium-obs-725a |
-| `bty-hq-l8-spectral-grid` | `refuter` | `L` | P1 | 复算联合 Ramanujan 权范数的逐项整数证书 | 待认领 |
-| `bty-r4-factorial-dual` | `explorer` | `S` | P1 | SV-62 阶乘矩｜r=3,5 各求 min Σ|aᵢ|，使 q(j)=1+Σᵢ₌₁ʳaᵢ(j)ᵢ 对所有整数 j≥1 非正。提交精确有理原始/对偶证书与无限尾证明，换算同尺度矩误差容差。禁逐点素数外推。 | 待认领 |
+| `bty-hq-l8-spectral-grid` | `refuter` | `L` | P1 | 复算联合 Ramanujan 权范数的逐项整数证书 | lan-725-dsh |
+| `bty-r4-factorial-dual` | `explorer` | `S` | P1 | SV-62 阶乘矩｜r=3,5 各求 min Σ|aᵢ|，使 q(j)=1+Σᵢ₌₁ʳaᵢ(j)ᵢ 对所有整数 j≥1 非正。提交精确有理原始/对偶证书与无限尾证明，换算同尺度矩误差容差。禁逐点素数外推。 | stardustlc666 |
+| `bty-hq-s12-gip-rough-weights` | `refuter` | `S` | P0 | GIP 58｜检验真实三因子权的余商符号泄漏 | 待认领 |
+| `bty-hq-s13-gip-positive` | `refuter` | `S` | P0 | GIP 57｜组外核查正参数整带推导的关键估计 | 待认领 |
+| `bty-hq-s14-gip-conductor` | `explorer` | `S` | P1 | GIP 55｜二幂中心反射和的独立带号尾界 | 待认领 |
+| `bty-hq-l9-gip-moment-replay` | `refuter` | `L` | P1 | GIP 57｜零常数项对手与 2/15 的独立复算 | 待认领 |
+| `bty-hq-l10-gip-conductor-grid` | `refuter` | `L` | P1 | GIP 55｜二幂三层重数回放至 4096 | 待认领 |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
 
@@ -35,7 +40,7 @@
 - [`lemma-bty011-cov-r1-integration-stardust`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bty011-cov-r1-integration-stardust.json) · `verified` — bty-011 主单｜HQ R1 协方差两卡组装与 Lean 4.36 双校验（独立基线）
 - [`lemma-bty011a-cov-split-r1-redsea-v2`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bty011a-cov-split-r1-redsea-v2.json) · `verified` — bty-011a CovSplit｜块协方差整数分解 by 体（Lean 4.36.0 双审 + candidate 复编通过） · v2 定向修订（target_statement 限定 F
 - [`lemma-bty011e-split-loss-r1-k32`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bty011e-split-loss-r1-k32.json) · `verified` — bty-011e SplitLoss｜冻结规格 r4 的 L 级 by 证明体：Lean 4.36.0 kit 全链 + 纯源内核核验候选（公理仅 propext/Quot.sound）
-- ...共 `34` 条，请见对应 GitHub 目录
+- ...共 `36` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/lemmas/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/lemmas)
 
