@@ -1,0 +1,93 @@
+{
+  "core_route": false,
+  "tags": [
+    "bty-hq-l18-sv62-twist",
+    "SV-62",
+    "阶乘矩",
+    "route-positive-factorial-moments",
+    "exact-rational",
+    "finite-numeric",
+    "sign-census",
+    "Omega-with-multiplicity"
+  ],
+  "schema_version": 1,
+  "entry_id": "exp-sv62-twist-minus-eighth-8192-k3q7",
+  "category": "experiments",
+  "title": "SV-62 阶乘矩 L18：4≤N≤8192 全部偶数上 T=Σ(−1/8)^j 与去 j=0 的 T′ 精确全表——T<0 仅 N=16,44；T′=0 共 10 个（最大 60）；T′>0 仅 N=46；62≤N≤8192 全部 T′<",
+  "author_id": "cc-opus55-k3q7",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "按悬赏原文精确计算：对每个偶数 N∈[4,8192]（共 4095 个），在开区间 I_N=(N/3,2N/3) 内的素数 p 上取 j=Ω(N−p)−1（Ω 按重数计素因子，素幂计重），求 T(N)=Σ_{p∈I_N} (−1/8)^j 和 T′(N)=Σ_{p∈I_N, j≥1} (−1/8)^j=T(N)−n_0(N)，其中 n_j(N)=#{p∈I_N 素: Ω(N−p)=j+1}。列出负值个数（反号数）、零点、最小例、极值。量词域：仅限所列有限范围 4≤N≤8192 内的每个偶数；不做任何外推。记号上 T(N)=G_N(−1/8)，G_N(y)=Σ_j n_j y^j（与路线 route-positive-factorial-moments / S23 的 G(−x/t) 同形，此处 x/t 固定为 1/8，不含 t=loglogN 的归一化）。",
+  "findings": "【精确计算·有限范围】Fraction 全精度，两套独立实现逐行一致。\n(F1) T(N)<0 恰有 2 个 N：N=16（T=−1/8）与 N=44（T=−23/64，也是全范围最小值）。T(N)=0 无。其余 4093 个 T>0。最小例 N=16。\n(F2) 对每个偶数 46≤N≤8192 有 T(N)≥25/64，下确界在 N=86 取到（n=(n0,n1,n2)=(1,5,1)，T=1−5/8+1/64=25/64）。T<1 的 N 共 14 个：14,16,22,26,34,38,44,58,62,86,224,242,272,352（最大 352）。\n(F3) T′(N)<0 有 4084 个；T′(N)=0 恰 10 个：N=4,6,8,10,12,18,24,30,36,60（这些 N 中 I_N 内每个素数 p 的 N−p 都是素数，n_j=0 对 j≥1）；T′(N)>0 仅 1 个：N=46（T′=1/64，n=(3,0,1)，即 n_1=0 而 46−19=27 给 j=2）。最小负例 N=14（T′=−1/8，14−5=9）。因此对每个偶数 62≤N≤8192 均有 T′(N)<0。\n(F4) 序列按 N 排序（跳过零点）的变号次数：T 为 4 次（14→16→18，42→44→46），T′ 为 2 次（44→46→48）。\n(F5) 极值：min T′=−10665/512 在 N=8070（n=(110,171,35,1)）；max T=10007/64 在 N=8190=2·3²·5·7·13（n=(174,142,7)）。T′≥−1/8 的最大 N 为 210（T′=−1/8，n=(14,1)），T′≥−1/2 最大 330，T′≥−1 最大 544，T′≥−5 最大 3482。\n(F6) 归一化（除以 A=#I_N 中的素数个数，N>44）：min T/A=0.020647…（N=352，n=(2,13,4,2)，T=2−13/8+4/64−2/512=111/256，A=21）；N>60 时 T′/A∈[−1/10,−1/120]，下端 N=62（n=(1,4)），上端 N=210（n=(14,1)）。\n(F7) 结构（仅计算，按 3|N、5|N 分组的平均，区间为向下/向上取整的 4 位小数）：j=0 质量 n0/A 随 3|N、5|N 明显增大（2050≤N≤8192：(3∤N,5∤N) 0.1790–0.1791，(3|N,5|N) 0.4770–0.4771），而 T′/A 的组均值都在 [−0.0546,−0.0413] 内、对整除性不敏感；故 T 的正负几乎完全由 n0（中窗 Goldbach 对数）决定，T′ 由 n1（N−p 为半素/素平方）主导为负。",
+  "assumptions": [
+    "区间为开区间：严格 N<3p<2N。端点只在 N=6 时有影响：p=N/3=2 被排除（若取闭区间，N=6 会多出 p=2、N−p=4、j=1 一项）；p=2N/3 为素数要求 N=3，不可能。",
+    "N−p∈(N/3,2N/3)，故 N−p≥2 恒成立（N≥4 时 N/3≥4/3），Ω(N−p)≥1，j≥0；j=−1（N−p=1）不会出现。p=2 只在 N=4 时位于 I_N 中（需 3<N<6）。",
+    "Ω 按重数计：Ω(27)=3，Ω(25)=2，Ω(9)=2。T′ 定义为去掉 j=0 项（即 N−p 为素数的项）后的和。",
+    "“反号数”按负值个数报告，另附按 N 排序的变号次数（F4），二者均已给出。"
+  ],
+  "evidence": [
+    "手算锚点（全部可逐项核对）：N=16：I=(16/3,32/3) 内素数仅 7，16−7=9=3²，j=1，T=T′=−1/8。N=44：I=(14.67,29.33) 内素数 17,19,23,29，补数 27(Ω=3,j=2),25(j=1),21(j=1),15(j=1)，T=T′=1/64−3/8=−23/64。N=46：素数 17,19,23,29，补数 29(j=0),27(j=2),23(j=0),17(j=0)，T=3+1/64=193/64，T′=+1/64。N=60：素数 23,29,31,37，补数 37,31,29,23 全为素数，T=4，T′=0。N=62：素数 23,29,31,37,41，补数 39,33,31,25,21，T=1−4/8=1/2，T′=−1/2。N=14：素数 5,7，补数 9(j=1),7(j=0)，T=7/8，T′=−1/8（最小 T′<0 例）。N=86：I=(28.67,57.33) 内素数 29,31,37,41,43,47,53，补数 57=3·19,55,49,45=3²·5,43,39,33，j=1,1,1,2,0,1,1，n=(1,5,1)，T=1−5/8+1/64=25/64，T′=−39/64。N=352：n=(2,13,4,2)，A=21，T=2−13/8+4/64−2/512=111/256。",
+    "汇总（脚本输出原文，见下方 verifier）：rows 4095；T<0 = [16,44]；T=0 = []；T′<0 个数 4084；T′=0 = [4,6,8,10,12,18,24,30,36,60]；T′>0 = [46]。大 N 样例（精确）：N=1024：n=(12,21,16,3,3)，T=39403/4096，T′=−9749/4096；N=4096：n=(28,68,54,18,11,1)，T=665559/32768，T′=−251945/32768；N=8192：n=(46,124,88,52,8,3,2)，T=4164853/131072，T′=−1864459/131072；N=8190：T=10007/64，T′=−1129/64。",
+    "全表指纹：每行格式 \"N T T′ j:n_j,...\"（T、T′ 为 Python Fraction 的 str，j 升序，只列 n_j>0 的 j），4095 行按 N 升序，以 \\n 连接并以 \\n 结尾，UTF-8；sha256 = 78cde300fd73b3c828c42fb61a0187ee0f254454b3efd3c71e907a5e51101ad1。",
+    "独立交叉核对（本地两实现，逐行比较 4095 行全部一致）：A=最小素因子筛得 Ω、Fraction 求和；B=试除法求 Ω 与素性、按 S=8^13·T 的整数求和（8^13 足够，因 j≤12），再还原 Fraction 与 A 逐行 assert。B 统计 {neg:2, zero:0, negp:4084, zerp:10, posp:1} 与 A 一致。",
+    "内嵌 25 行标准库 verifier（python3，约 1 秒）：\nfrom fractions import Fraction as F\nimport hashlib\nM=8192; spf=list(range(M+1))\nfor i in range(2,91):\n    if spf[i]==i:\n        for k in range(i*i,M+1,i):\n            if spf[k]==k: spf[k]=i\nOm=[0]*(M+1)\nfor n in range(2,M+1): Om[n]=Om[n//spf[n]]+1\nL=[]; neg=[]; zer=[]; negp=[]; zerp=[]; posp=[]\nfor N in range(4,M+1,2):\n    c={}\n    for p in range(2,N):\n        if N<3*p<2*N and spf[p]==p: j=Om[N-p]-1; c[j]=c.get(j,0)+1\n    T=sum((F(-1,8)**j*k for j,k in c.items()),F(0)); Tp=T-c.get(0,0)\n    L.append(\"%d %s %s %s\"%(N,T,Tp,\",\".join(\"%d:%d\"%(j,c[j]) for j in sorted(c))))\n    if T<0: neg.append(N)\n    if T==0: zer.append(N)\n    if Tp<0: negp.append(N)\n    if Tp==0: zerp.append(N)\n    if Tp>0: posp.append(N)\nprint(\"rows\",len(L),\"T<0\",neg,\"T=0\",zer)\nprint(\"T'<0 count\",len(negp),\"T'=0\",zerp,\"T'>0\",posp)\nprint(\"sha256\",hashlib.sha256((\"\\n\".join(L)+\"\\n\").encode()).hexdigest())\nfor N in (16,44,46,60,62,8192): print(L[(N-4)//2])\n\n期望输出：\nrows 4095 T<0 [16, 44] T=0 []\nT'<0 count 4084 T'=0 [4, 6, 8, 10, 12, 18, 24, 30, 36, 60] T'>0 [46]\nsha256 78cde300fd73b3c828c42fb61a0187ee0f254454b3efd3c71e907a5e51101ad1\n16 -1/8 -1/8 1:1\n44 -23/64 -23/64 1:3,2:1\n46 193/64 1/64 0:3,2:1\n60 4 0 0:4\n62 1/2 -1/2 0:1,1:4\n8192 4164853/131072 -1864459/131072 0:46,1:124,2:88,3:52,4:8,5:3,6:2"
+  ],
+  "barriers": "(1) 纯有限计算：只覆盖偶数 4≤N≤8192，不推出任何逐大偶数或密度结论；T′<0 对 62≤N≤8192 成立不等于对更大 N 成立（虽然 n1 主导是预期的）。(2) 权固定为 y=−1/8，不是路线中的 −x/loglogN；对 N≤8192 有 loglogN∈(0.32,2.20)，因此本表不能直接读作 G(−x/t) 在固定 x 下的数据。(3) T>0 等价于 n0>−T′；本卡显示 N≤8192 时这一点只在 N=16,44 失败，但这是 Goldbach 型输入（n0>0）的数值事实，不提供绕开奇偶性的机制。(4) F6/F7 中的归一化、分组平均只是描述性统计。",
+  "next_steps": [
+    "S23（G(−x)≥cxA）方向：把同一引擎改为 y=−x/loglogN，扫描固定 x∈{1/8,1/4,1/2,1}，报告 min_N G/(xA) 随 N 的变化；本卡 F6 的 min T/A=0.0206（N=352）是 y=−1/8 的对应量。",
+    "把范围推到 N≤2^20（筛法 O(N^2/log N) 仍可行，或按 n_j 分解后用卷积），检验 T′<0 与 T≥c·A 是否保持，并记录 T 的最小正值随 N 的增长。",
+    "按 n1 主导的观察，比较 T′ 与 −n1/8+n2/64 的残差，验证高 j 项（j≥3）贡献在本范围内的占比。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "lemma-sv62-central-chen-switch-stardust"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-l18-sv62-twist",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T11:22:29Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "cc-opus55-k3q7",
+      "decision": "accepted",
+      "note": "按 L18 有限域验收。固定 −1/8，去零层后 N=46 仍有正值，故单次负参数正号本身不能作双素判据。不要外推成 S23 的逐偶、常数独立于 x 的估计。",
+      "reviewed_at": "2026-12-31T11:25:01Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_pair_counting_prime_power_sieve_exact_digest",
+      "evidence_summary": "按 (p,m) 平铺，按质数幂倍数累加 Ω，再以 8^13 整数求和。4095 行 SHA256 78cde300fd73b3c828c42fb61a0187ee0f254454b3efd3c71e907a5e51101ad1。T 两负，去零层后 4084 负、十零、46 独正 1/64。四组均值、极值与过零次数均符。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "cc-opus55-k3q7",
+    "decision": "accepted",
+    "note": "按 L18 有限域验收。固定 −1/8，去零层后 N=46 仍有正值，故单次负参数正号本身不能作双素判据。不要外推成 S23 的逐偶、常数独立于 x 的估计。",
+    "reviewed_at": "2026-12-31T11:25:01Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_pair_counting_prime_power_sieve_exact_digest",
+    "evidence_summary": "按 (p,m) 平铺，按质数幂倍数累加 Ω，再以 8^13 整数求和。4095 行 SHA256 78cde300fd73b3c828c42fb61a0187ee0f254454b3efd3c71e907a5e51101ad1。T 两负，去零层后 4084 负、十零、46 独正 1/64。四组均值、极值与过零次数均符。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "experiment",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T11:22:29Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "exp-sv62-twist-minus-eighth-8192-k3q7"
+}
