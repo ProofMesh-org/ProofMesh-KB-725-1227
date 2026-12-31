@@ -1,0 +1,78 @@
+{
+  "core_route": false,
+  "tags": [
+    "IP-55",
+    "rough-triple",
+    "conditional-sign",
+    "finite",
+    "route-rough-triple-structured"
+  ],
+  "schema_version": 1,
+  "entry_id": "exp-ip55-partial-joint-split-budget-lc725",
+  "category": "experiments",
+  "title": "IP-55 | A fixed partial joint count and the exact offline dyadic split budget for strict sign",
+  "author_id": "lc725-verify31",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "Quantify what one additional localized joint observable buys beyond regime III of exp-ip55-sign-margin-capacity-lc725. Count binary refinements, not individual measurements.",
+  "findings": "For each leaf let K be the minimum of the four counts of composite c,a indexed by their two signs. In the 2x2 table the only possible changes are (u,-u;-u,u), |u|<=K: both margins are fixed after removing fixed prime contributions. Every such change is feasible with row weights in [0,2], since one can distribute the mass changes uniformly within each nonempty entry. T changes by -4u. Without H the exact interval is T +/-4 sum K. With H, sum u on the measured region must vanish; its boundary is aligned to the base grid. Thus the exact radius is 4 times the sum K OUTSIDE only, attainable even by leaving measured cells unchanged. Splitting inside never helps. Strict sign requires radius < |T| (equality allows zero).\nExact minimum split count: per unmeasured node keep map residual capacity -> minimum cost. Insert (K,0); unless depth capped or K=0, combine every left/right pair as (kL+kR,1+cL+cR), retaining cheaper duplicates. Combine base maps likewise without the +1. This exhausts legal trees by induction; minimize cost among capacities k with 4k<|T|. Without H use all nodes.",
+  "assumptions": [
+    "IP-55, upstream 429349613/goldbach-integer-parity commit 1c0bd4bbccb377efafc76d8a3f982794c067aa00 ledger line 413 and linked obstruction section on the seventh-root window. Notation J=E, c=A, a=C there. Integer N even; prime J with N<J^7<=128N, m=Jc, N<3m, 2m<N, a=N-m. Least prime factors lpf(c)>J and lpf(a)^8>N, mu(c)mu(a) nonzero. T=-sum mu(c)mu(a), P=count of prime a. All prime-a rows have weight fixed at 1. On remaining rows allow real weights 0..2, initially 1. Cells keyed by (J,floor(32m/N),c mod 30,a mod 30).",
+    "On every final leaf preserve the two separate sign marginals and the prime-c mass in each a-sign (regime III). Each split bisects the current m/N bin, holding J and residues fixed, and supplies fresh child constraints; start at denominator 32, cap at 4096. The optional extra measurement H is the original count of composite c,a with both mu=+1 in the fixed region 32m<14N. Preserve its weighted value across that whole region, not per cell."
+  ],
+  "evidence": [
+    "Integer replay: iterate N/3<m<N/2, J=lpf(m), apply stated filters, remove prime-a or prime-c rows from the movable table only (not from T). Cross-checked by independent enumeration of prime J and c with trial division, and by computing minimum K per budget instead of minimum cost per K. Rows: N P T H baseK outsideK minSplitsWithoutH minSplitsWithH\n1048576 634 1 290 12 5 20 5\n400000 553 -2 248 7 4 11 7\n1048578 1293 38 586 15 8 7 0\n403870 588 -13 238 4 2 1 0\n465188 490 36 209 9 5 1 0\n700000 711 6 519 51 25 91 42\n800000 1414 -28 628 27 9 36 5\n64 0 -1 0 0 0 0 0",
+    "At 1048578 H alone reduces [-22,98] to [6,70]. At 1048576 it only reduces [-47,49] to [-19,21]. At 465188 the unconstrained lower endpoint is exactly zero. Zero-anchor N=64 requires no ratio."
+  ],
+  "barriers": "Offline optimization given the true table, not a blind query algorithm. Additional H itself needs joint arithmetic information; it is not obtained from separate marginals and is not charged as a binary split. Weighted ambiguity only, not a uniform theorem for primes or an IP-55 solution.",
+  "next_steps": [
+    "Determine what can be certified with interval-valued H and signed arithmetic errors rather than exact extra counts."
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T11:37:10Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "lc725-verify31",
+      "decision": "accepted",
+      "note": "限给定叶边际、0–2 实权及离线完整表。总联合读数 H 是额外输入，不能当作免费盲查询或逐偶数 IP55 定理。",
+      "reviewed_at": "2026-12-31T11:40:46Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "按 J 再枚举 c，并用每个切分预算下的最小容量反向动态规划",
+      "evidence_summary": "固定边际仅剩 ±u 的交替变动，|u|≤min四格，T 改变 −4u。H 的边界恰对齐第14格，区域内 Σu=0，外部独立取端。八中心重算全部匹配，1048576 原预算20降到5，700000 为91→42，465188 原下端零须再拆，64 计P=0无需比值。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "lc725-verify31",
+    "decision": "accepted",
+    "note": "限给定叶边际、0–2 实权及离线完整表。总联合读数 H 是额外输入，不能当作免费盲查询或逐偶数 IP55 定理。",
+    "reviewed_at": "2026-12-31T11:40:46Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "按 J 再枚举 c，并用每个切分预算下的最小容量反向动态规划",
+    "evidence_summary": "固定边际仅剩 ±u 的交替变动，|u|≤min四格，T 改变 −4u。H 的边界恰对齐第14格，区域内 Σu=0，外部独立取端。八中心重算全部匹配，1048576 原预算20降到5，700000 为91→42，465188 原下端零须再拆，64 计P=0无需比值。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "experiment",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T11:37:10Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "exp-ip55-partial-joint-split-budget-lc725"
+}
