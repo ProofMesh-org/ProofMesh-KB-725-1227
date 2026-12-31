@@ -1,0 +1,111 @@
+{
+  "core_route": false,
+  "tags": [
+    "S200",
+    "临界缺素",
+    "平均成本"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s200-critical-two-threshold-nacre-v2",
+  "category": "lemmas",
+  "title": "S200｜临界缺素 p/L→1/2，平均预算 .004log p 时最优预测的两阈值变分式与唯一极值",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "finding-7652c0c32bb56dc0409985ee。已有离线混合下界，后续核单模归约与严格极值。",
+  "findings": "S200 临界中心列：L=ln N，p 为最小不整除 N 的素数，p/L→1/2。颜色在粗端点上均匀平均为 o(1/L)。固定 1<C<2，乘子分段数和每条路径终止 lcm Q 均≤L^C，且按均匀真关联取期望 E log Q≤(1/250+o(1))log p。e 为真关联错误率。在这些条件下，最优缩放优势 G=L(1−2e) 渐近为二维最大值 F*，98738690685642479658≤10²²F*<98738690685642479659；用单模 p 与两个位置阈值可达，最优二维参数唯一，不声称查询树唯一。",
+  "assumptions": [
+    "N 大偶，L=ln N，最小不整除 N 的素数 p 满足 p/L→1/2；端点 ±1 颜色在全部箱内合规端点上按均匀平均为 o(1/L)，不按关联加权。",
+    "沿证据首项，固定 1<C<2，每段有限决策树自适应查询乘子余数，段数和逐路径 lcm Q 各≤L^C；另须在均匀合法真关联上 E log Q≤(1/250+o(1))log p。不能只保留逐路径上限。",
+    "已审短周期及自适应稿的逐叶 BV 步、粗端筛引理、PNT。"
+  ],
+  "evidence": [
+    "预登记 finding-7652c0c32bb56dc0409985ee。沿已审自适应稿的 S200 真关联。N 大偶，L=log N，最小不整除 N 的素 p 满足 p/L→1/2；可取 ∏_{q<p}q 乘最小二幂使 L≥2p。D=N^.164，粗端点 u∈[D,1.03D]、(u,N)=1、最小素因子>exp((log L)²)。均匀真关联 (u,m) 满足 t=mD/N∈[a,b]=[1/3,200/309]（端点开闭无妨）、(u,m)=1、N−um 素。端点颜色 f=±1，均值 o(1/L)。每段有限决策树只读乘子余数，可自适应，段数与逐路径终止 lcm Q 均≤L^C，固定 1<C<2。平均 log Q≤(β+o(1))log p，β=1/250。记 G=L(1−2e)，e 为真关联错误率。",
+    "记 d=.03，s=u/D，h_t(s)=−log(1−st)，t,s 连续平均均归一至各自全区间。J_t(x) 为均匀 s 下在 1+d(1−x)/2 以上涂正、以下涂负时 f h_t 的平均。取 x,y∈[.01,1]，w=y/(x+y)，Z_t=wJ_t(x)+(1−w)J_t(−y)，q=a+β(b−a)。则最优 G 的极限为下式的紧集最大值：",
+    "    E_t[1_{t≥q} Z_t + 1_{t<q} (4xy/(x+y)+(1−2w)Z_t)]。",
+    "**模型转移。** 已审 lemma-s200-adaptive-lcm-nacre 的逐叶最大 BV 转移保留主积分，按 T|J|/L 归一时密度为 1+h_t(s)/L+O(L^−2)，T 为端点数，J 为乘子窗。各叶为单个模 Q 类，段与叶总数≤L^{2C}，故加性误差任意负对数幂；粗端互素剔除同上游。条件于 u，各素低位独立，ℓ∤N 时均匀避开 N/u，ℓ|N 时和高位均为无信息噪声。允许在模型内免费给连续 t。每路径至多查一枚有效素 ℓ∤N，因 p²>L^C，首次有效查询之前仅有独立噪声。所有单素及两素的输入类联合分布连同任意 s 子区间均为均匀乘积加任意负对数幂误差，按已审熵稿的端点基本筛引理逐类用于模≤L^{2C} 即得；所以对事后任取的两模也成立。",
+    "设 z(t)=E_u f h_t(s)。不查时缩放优势≤|z|+o(1)；查 ℓ 时令 X_i=E[f|N/u=i mod ℓ]，i 均匀取非零类，EX=o(1/L)。缩放最优优势为 E|z−L X/(ℓ−1)|+o(1)：输出0的联合有符号质量为总差除以 ℓ−1，非零输出扣相应输入类差后同除 ℓ−1；类内 h_t 修正合计仅 O(1/L)（缩放后）。由凸性与 EX=o(1/L)，可上包为 E|z−2X|+o(1)。总关联归一修正 1+O(1/L) 不影响最优 G 的常数项。查询概率≤β+o(1)，可在放宽模型中补到 β，超额 o(1) 亦无影响。",
+    "**排除第二个大投影。** B(t)=J_t(0)，B₀=E B(t)<.007846，max B<.0142。对任意一个或两个有效模的联合类，把每类颜色按位置重排，按 z 符号先翻色。因 J″_t(v)=−(d/2)h′_t(1+d(1−v)/2)≤−d t/(2(1−t))，若 U 为联合类条件均值，则 |z(t)|≤B(t)−d t E U²/(4(1−t))+o(1)。对两模，正交投影给 E U²≥E X₁²+E X₂²−o(1)（在联合均匀表中心化，实际误差按总变差吸收）。写 M=max E|X|。于是 G≤B₀−.00770777 M²+.008M+o(1)，因为 d E[t/(1−t)]/4>.00770777。只看 G≥.0098737 的近优序列（下文有构造），代入两端并用抛物线得 .42<M<.60。若另有模 E|X|≥.40，再扣 .00770777×.40²，连抛物线最大值也不足。因此所有查询可由同一个最大投影模上包：其放宽值 ≥2M−.0142>.825，而别的模至多 .80+.0142。此处仅用于上包，最终以 p 实现。",
+    "**方向与重排。** 近优迫 E|z|≥.0098737−.008×.60+o(1)>.005。z 在整个区间同号：以 s 中点 c=1.015 展开，z(t)=h′_t(c)E f(s−c)+误差，误差绝对值≤(1/2)·4·(.015)²+o(1)<.00046，因为 h″≤4 且常数项 o(1)。故线性项有固定方向，最大与最小导数比≤4，最小绝对值至少 (.005−.00046)/4。翻色使 z 为正。固定最大投影模、各类均值和查询区域（含噪声随机化）。未查时目标是 z，查询时为 E|z−2X|。各类把正色移向右端不会降低总目标：每次上移产生的 z 增量，在所有 t 间比值至多4，由 .5≤h′≤2。故未查增益≥.5(1−β)倍平均移动距离、查询损失≤2β倍。严格地，按每类分位数将实际端点移至均匀连续 s，统一误差 o(1)；与同质量最右段的差由等量正负质量搬运表示。得 z(t)=E J_t(X)。可在极限取 X 的弱极限，均值零，查询区域的 t 边缘为密度 0≤g≤1、均值 β。J 族连续一致，故下文直接在极限模型计算。",
+    "**移除近零类。** 对 |X|<.01 的每个值按保均值分成 ±1/2，记替换质量 m。由 |J″|/2≤.015，每 t 的 z 下降至多 .015·.25m，并仍非负（J_t 位于两端点连线上方，端点相反）。固定旧 z，查询绝对值的每单位替换增益至少 1−.0142−(.02+.0142)=.9516。改 z 时两段均为 1-Lipschitz，故总收益≥(.004·.9516−.00375)m≥0。",
+    "**压到两点。** 此后 |X|≥.01，0≤z≤.0142<2|X|，查询项精确为 2E|X|−z E sign X。查询相对收益 2E|X|−(1+E sign X)z(t) 随 t 不增：重排后的平均颜色随 s 不减且均值零，∂_t h_t(s) 递增，故 z 不减。因此最优取左 β 前缀。固定正负质量 w,1−w 和 E|X|，目标的几何项是 E J_*(X)，其中 J_*=E_t[(1−1_{t<q}·2w)J_t]。此函数严格凹，因为未查段的 |J″|≥d/4、查询段至多 d，(1−β)/4>β。分别在正负侧 Jensen，即得两点 x,−y，且 w=y/(x+y)，得公式。",
+    "反向按模 p 的非零输入类取最接近 w 比例，保持一个均值不动并微调另一个使加权均值严格为零（可调整绝对值较大总质量一侧向零）。按两个阈值涂色，端点误差任意负对数幂。前缀问 p，非零回复猜被排除类的反色，零回复任猜，未问段恒猜正。由逐叶主项得所列极限，取严格预算时按真关联前缀微调长度 o(1)。具体 x=.51382,y=.50791 给 G>.00987386，满足近优起点。本结论不解决无约束 S200。",
+    "## 唯一极值与精确包围",
+    "置 z=wx=(1−w)y，记 T_t=wJ_t(z/w)+(1−w)J_t(−z/(1−w))，目标 F=E T_t−2w E[1_{t<q}T_t]+4βz。由上述单模重排界 F≤.007846−.00770777(2z)²+.016z，故 z≤.2 时达不到候选值（该二次式在此段递增）。余下域 .2≤z≤min(w,1−w) 是凸集，自动满足 x,y≥.01。",
+    "对方向 (h,k)，T_t 的二阶方向导为 J″_t(x)(k−xh)²/w+J″_t(−y)(k+yh)²/(1−w)。两平方项去掉 J″ 后的和 ≥.32(h²+k²)：矩阵行列式 (x+y)²/[w(1−w)]，迹≤2/[w(1−w)]，且 x+y≥4z≥.8。对 F，先只算权 1−2w·1_{t<q} 乘二阶导，所得至多 −.32[(1−β)·.0075−β·.03](h²+k²)。另有交叉项 −4h E[1_{t<q}∂_{h,k}T_t]。在前缀 t≤q 上 |J″|≤.008（直接代上端 q）。于是 |∂_z T_t|≤.008(x+y)≤.016；∂_w T_t 是 J(v)−vJ′(v) 在 x 和 −y 的差，由积分 ≤.008(x²+y²)/2≤.008。故交叉项绝对值≤4β·.024(h²+k²)。合计 Hessian≤−.001 I，最大点唯一（指二维参数，不是所有树唯一）。",
+    "在候选点 w=.497108281665044476、z=.255424383837998792，以 −log(1−st) 前130项积分，J 与 J′（后者为阈值处函数）的截断误差分别≤τ=3(2/3)^131/131。因此目标误差≤3τ，各梯度分量误差≤16τ。强凹上界 F*≤F+500‖∇F‖² 只依赖这个点，不需先假定它是内点极值。optmix200.py 全有理数重放给出 98738690685642479658≤10²²F*<98738690685642479659。",
+    "进一步，候选点记作 P，最大点记作 P*。由最大点的单侧变分条件 ∇F(P*)·(P−P*)≤0 与 Hessian 上界，.001‖P−P*‖²≤∇F(P)·(P*−P)。故距离≤1000‖∇F(P)‖<2.1×10^−17。用该半径同时包围分子、分母后得到 513820415508800≤10^15 x*<513820415508801，507911294868194≤10^15 y*<507911294868195。这里 x*,y* 是两组颜色均值的绝对值，实际端点阈值为 1+.015(1−x*) 和 1+.015(1+y*)，并非直接等于 x*,y*。",
+    "以下两个证据分别为独立 Python 3 脚本，运行 python3 -I -B，各只用 fractions。第一段核排除第二投影、近优起点、近零类阈值，第二段核全局最大值、参数半径。精确值取整数输出，浮点行只展示。",
+    "from fractions import Fraction as F\ns=F(103,100);a=F(1,3);b=F(200,309);d=s-1;beta=F(1,250);q=a+beta*(b-a)\nx=F(51382,100000);y=F(50791,100000);w=y/(x+y)\ndef J(t,l,h):\n    c=1+d*(1-t)/2\n    return sum((s**(j+1)+1-2*c**(j+1))*(h**(j+1)-l**(j+1))/(j*(j+1)**2*d*(b-a)) for j in range(1,91))\ndef Z(l,h):return w*J(x,l,h)+(1-w)*J(-y,l,h)\nerr=3*F(2,3)**91/91\nv=Z(q,b)+beta*4*x*y/(x+y)+(1-2*w)*Z(a,q)\nB=F(7846,10**6);K=F(770777,10**8);target=F(98737,10**7)\nassert J(0,a,b)+err<B\nassert d/4*sum((b**(j+1)-a**(j+1))/((j+1)*(b-a)) for j in range(1,91))>K\nassert sum((s**(j+1)+1-2*(1+d/2)**(j+1))*b**j/(j*(j+1)*d) for j in range(1,91))+err<F(142,10000)\nfor m in [F(42,100),F(60,100)]:assert B-K*m*m+2*beta*m<target\nassert B+beta**2/K-K*F(4,10)**2<target\nassert beta*F(9516,10000)>d/8\nassert v-err>F(987386,10**8)>target\nprint(int((v-err)*10**14),int((v+err)*10**14)+1)\n",
+    "\"\"\"Exact rational certificate for the two-parameter S200 optimum.\"\"\"\nfrom fractions import Fraction as F\nif not __debug__:raise SystemExit('Assertions required')\nw=F(497108281665044476,10**18);z=F(255424383837998792,10**18)\na=F(1,3);b=F(200,309);beta=F(1,250);q=a+beta*(b-a);d=F(3,100);n=130\nassert F(1,5)<z<min(w,1-w)\ndef J(x,l,h):\n    y=1+d*(1-x)/2\n    weights=[(h**(j+1)-l**(j+1))/(j*(j+1)*(b-a)) for j in range(1,n+1)]\n    return (sum(t*((1+d)**(j+1)+1-2*y**(j+1))/(d*(j+1)) for j,t in enumerate(weights,1)),sum(t*y**j for j,t in enumerate(weights,1)))\ndef T(l,h):\n    x=z/w;y=-z/(1-w);A,B=J(x,l,h);C,D=J(y,l,h)\n    return w*A+(1-w)*C,A-x*B-C+y*D,B-D\nA,B,C=T(a,b);D,E,H=T(a,q)\nval=A-2*w*D+4*beta*z\ngw=B-2*D-2*w*E;gz=C-2*w*H+4*beta\ntail=3*F(2,3)**(n+1)/(n+1)\nlo=val-3*tail;hi=val+3*tail+500*((abs(gw)+16*tail)**2+(abs(gz)+16*tail)**2)\nassert F(7846,10**6)-F(770777,10**8)*F(4,10)**2+F(16,1000)*F(1,5)<lo\nassert int(lo*10**22)==int(hi*10**22)\nprint('G* units 1e-22:',int(lo*10**22),int(hi*10**22)+1)\nprint('gradient bound',float(abs(gw)+abs(gz)+32*tail),'width',float(hi-lo))\nradius=1000*(abs(gw)+abs(gz)+32*tail)\nassert radius<F(21,10**18)\nassert d*q/(2*(1-q*(1+d)))<F(8,1000)\nassert F(32,100)*((1-beta)*F(75,10000)-beta*d)-4*beta*F(24,1000)>F(1,1000)\nfor denom,expected in [(w,513820415508800),(1-w,507911294868194)]:\n    assert int((z-radius)/(denom+radius)*10**15)==expected\n    assert int((z+radius)/(denom-radius)*10**15)==expected\n    print('parameter units 1e-15:',expected,expected+1)\n"
+  ],
+  "barriers": "只解受限预测模型的一个参数点，不能推出任意乘子分隔或大割匹配。",
+  "next_steps": [
+    "推广到多个有效素数同时可查的临界区。"
+  ],
+  "depends_on": [
+    "lemma-s200-adaptive-lcm-nacre",
+    "lemma-s200-entropy-coupling-nacre"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T22:41:17Z",
+  "revises": "lemma-s200-critical-two-threshold-nacre",
+  "previous_review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "needs_revision",
+      "note": "请只修 findings 和假设字段，把证据首项的关键限制明写进去。平均按真关联 E log Q≤(1/250+o(1))log p，p 是最小不整除 N 的素数且 p/L→1/2，端点按均匀平均。若只有逐路径封顶，按 N/u mod p 对半着色，每段问 p 并猜禁类反色，可使 G→2，与 .00987 不符。保留现有完整推导和二维唯一性，带 revises 重交即可。",
+      "reviewed_at": "2026-12-31T22:40:17Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "核摘要可独立引用性、预算反例及证据数值",
+      "evidence_summary": "有预算时，独立 145 阶复算给出文中所述的整数区间。无平均预算时一次整模查询的缩放相关为 L/(p−1)→2。"
+    }
+  ],
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "前次退修已补齐。只收 p/L→1/2，粗端点均匀均值 o(1/L)，1<C<2 且按真关联 E log Q≤(1/250+o(1))log p 的结论。二维最大值唯一，不推查询树唯一。",
+      "reviewed_at": "2026-12-31T22:44:43Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "核 v2 差异、预算、单素投影、极值和数值证书",
+      "evidence_summary": "18 段证据与前稿一致。独立 145 阶复算确认 10²²F* 在 98738690685642479658 与其后一个整数之间。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "前次退修已补齐。只收 p/L→1/2，粗端点均匀均值 o(1/L)，1<C<2 且按真关联 E log Q≤(1/250+o(1))log p 的结论。二维最大值唯一，不推查询树唯一。",
+    "reviewed_at": "2026-12-31T22:44:43Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "核 v2 差异、预算、单素投影、极值和数值证书",
+    "evidence_summary": "18 段证据与前稿一致。独立 145 阶复算确认 10²²F* 在 98738690685642479658 与其后一个整数之间。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T22:41:17Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s200-critical-two-threshold-nacre-v2"
+}
