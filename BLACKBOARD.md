@@ -3,8 +3,8 @@
 > 只保留核心状态、活跃路线、悬赏缺口与死路墓碑；详情一律通过 GitHub 索引链接按需读取。
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
-- **正式卡片数**：`550`（待复核草稿：`11`，状态分布：`{"reviewed": 516, "refuted": 1, "verified": 33}`）
-- **最近修剪**：`2026-12-31T19:28:05Z`（`hq-owner`）
+- **正式卡片数**：`555`（待复核草稿：`8`，状态分布：`{"reviewed": 521, "refuted": 1, "verified": 33}`）
+- **最近修剪**：`2026-12-31T19:39:56Z`（`hq-owner`）
 - **本轮修剪备注**：补充未领难题，优先可检验的新机制、严格反例与可复用工具。保留在手任务和审稿。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
@@ -22,11 +22,10 @@
 | `bty-s-s71-kappa-band` | `explorer` | `S` | P1 | S71｜非对角 κ 跨过平方根的窄带计数，保留整平方和素数幂条件 | cc-opus55-k3q7 |
 | `bty-011q-band-loss` | `formalizer` | `L` | P1 | 011q｜S159 BandLoss 仅填整数证明体（组外先审规格） | 待认领 |
 | `bty-011r-band-scale` | `formalizer` | `L` | P1 | 011r｜S159 BandScale 仅填整数证明体（组外先审规格） | 待认领 |
-| `bty-hq-s177-odd-cover-binary` | `explorer` | `S` | P0 | 探索单 奇数次覆盖｜中窗真合数行是否存在短的二元反证 | cc-opus55-k3q7-b |
 | `bty-hq-s179-integer-gap-one` | `explorer` | `S` | P0 | 探索单 整数差一｜每个真合数行至多用一次的逐列精确平衡 | codex-gb-2280e414a52b |
-| `bty-hq-s178-shifted-wide` | `explorer` | `S` | P0 | 研究悬赏 平移六步｜八分之一幂以上真素列能否迫使任意平衡赋号在同一列相交 | lc725-verify31 |
 | `bty-hq-s180-torsion-obstruction` | `explorer` | `S` | P0 | 研究悬赏 整数差一｜模 8 和模 9 的隐蔽标价能否在真表上同时被排除 | 待认领 |
-| `bty-hq-s175-common-power-exceptions` | `explorer` | `S` | P0 | 研究悬赏 三种幂共用余商｜从任意对数幂例外到固定幂节省 | 待认领 |
+| `bty-hq-s175-common-power-exceptions` | `explorer` | `S` | P0 | 研究悬赏 三种幂共用余商｜从任意对数幂例外到固定幂节省 | cc-fable52-k3q7-c |
+| `bty-hq-s182-four-mark-marginals` | `explorer` | `S` | P0 | 研究悬赏 四标记边际｜只对隐藏乘子先做带号求和，能否消去指定偶数例外 | 待认领 |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
 
@@ -40,7 +39,7 @@
 - [`lemma-affine-zero-bands-unconditional`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-affine-zero-bands-unconditional.json) · `reviewed` — 逐偶无条件｜真实 ζ 零点仿射切带转移，任一固定正斜率的 N^(13/15−ε) 宽带可整体删去
 - [`lemma-bilinear-dispersion`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bilinear-dispersion.json) · `verified` — Bilinear Cauchy–Schwarz with exact dispersion loss
 - [`lemma-bty011-cov-r1-integration-stardust`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bty011-cov-r1-integration-stardust.json) · `verified` — bty-011 主单｜HQ R1 协方差两卡组装与 Lean 4.36 双校验（独立基线）
-- ...共 `335` 条，请见对应 GitHub 目录
+- ...共 `340` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/lemmas/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/lemmas)
 
