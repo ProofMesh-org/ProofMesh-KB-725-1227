@@ -1,0 +1,85 @@
+{
+  "core_route": false,
+  "tags": [
+    "S157",
+    "平方平移",
+    "六色环",
+    "抗删"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s157-rainbow-path-collision-nacre",
+  "category": "lemmas",
+  "title": "S157｜平方平移真表：总边下界在 M≥C(a)L² 即强制抗删线性打包六色简单六环",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "先猜 finding-2a93a885857e465d0f100500。只证从总边转移；不假定 L^2.3 处已取得总边。",
+  "findings": "N 充分大偶，L=ln N。对固定 a>0 存在 C(a),δ(a),c(a)>0，整数 C(a)L²≤M≤L⁴。左右真素 p<N/2<q<N，p+q=N−2m² 为色 m，1≤m≤M。若边数≥aNM/L²，任删≤δM 色及≤δN/L 点，仍有≥cN/L 个顶点互不相交简单六环，每环六色各异。转移本身无需 GRH。",
+  "assumptions": [
+    "用经典固定维 Selberg 上筛、PNT、二平方和表示上界 r₂(n)≤4τ(n) 及 τ(n)=n^o(1)。最后一段仅说明额外上游输入的适用范围，不作为转移证明前提。"
+  ],
+  "evidence": [
+    "筛引理。k=2..6 个变量为同一基点 x 的不同仿射式 ±x+b，翻正首项后截距互异，模长 O(N)，令 Δ 为全部两两截距差的积。使这些式在 (0,N) 都为素的整数基点 0<x<N 数 ≪ N/L^k·W(Δ)，W(h)=Π_{p|h,p>12}(1+C₀/p)，C₀ 取足够大绝对常数。去除有值≤N^.001 的 O(kN^.001) 个点，放过 p≤12，余下 p≤N^.001 禁 k 类除非 p|Δ；生存积由 Mertens 得所示因子。Selberg 权支撑 N^.03，完整逆积按禁根数 ν(p) 给赔率 ν/(p−ν)，平均 log d≤6·.001L+O(1)，截断由 Markov 留固定比例。标准平方展开 |λ_d|≤d、逐模误差≤模数，总余项 O(N^.18)。恒有 W(Δ)≪(log L)^O(1)=L^o(1)。",
+    "平均引理。记 h_i=N−2i²。任意固定幂 W(h_i)^B 在 i≤M 平均 O_B(1)；W(i²−j²)^B 在 i≠j 时按 i 平均也一致 O_B(1)。p>M 的乘积因至多 O(L/log M) 个且 M≥L² 而有界。其余展开为平方自由 d 的整除指标，系数≤C_B^ω(d)/d，模 d 各至多2^ω(d)根（平方同余含零根也成立），故均值≪Σ_d (2C_B)^ω(d)/d² + M^−1 Π_{p≤M}(1+2C_B/p)≪1，首和仅平方自由。对 h=N−2t, |t|≤2M² 同理按 t 平均，每奇素一根。",
+    "设每色边数 e_i，点度 d_v。两式筛和平均引理给 Σ e_i²≪MN²/L⁴。任一岸共点的异色 i,j 要求 x,h_i−x,h_j−x 同素，局部代价≤W(h_i)W(h_j)W(i²−j²)，Hölder 与平均引理给 Σ_v d_v²≪NM²/L³（对角 2Σ e_i≪NM/L²）。故 Cauchy 给删 δM 色与 2δN/L 点损失合计 O(√δ NM/L²)。固定 δ(a) 足够小使仍有 ≥aNM/(2L²) 边。以下对所有这类剩余图同时成立。",
+    "两岸总点数≤2N/L。反复剥去当前度 <aM/(8L) 的点，损失≤aNM/(4L²)，余图边数≥aNM/(4L²)，最小度≥aM/(8L)。每色为匹配；选中边，再分别往两端延伸且排除已用色，得到从左至右、三色互异的简单三步路径数 ≥c₁(a) NM³/L⁴。每条按左到右只计一次。若颜色为 i,j,k，则首末端和 N−2t，t=i²−j²+k²，|t|≤2M²。由两式筛及按 t 平均，可能的有序端对总数 ≤C₁ NM²/L²。选 C(a) 大到路径数至少端对数两倍。同端不同路径的无序对数≥路径数−端对数≥c₁ NM³/(2L⁴)。",
+    "坏碰撞计色。两条路径颜色 (i,j,k),(u,v,w) 满足 i²−j²+k²=u²−v²+w²。若共享内部点，按两部性必同第一或同最后内点，故 i=u 或 k=w。若有任意跨路径同色，固定首三色及一次重色位置选择（≤9种），第二条剩两平方满足和或差等于给定整数，非零时有 M^o(1) 种，分别用 r₂ 或差平方分解。零时和不可能，差会迫使第二条内部重复色，亦不可能。因此全部重色六元组 O(M^{3+o(1)})，含共内点者。若两内点均同则路径相同，不能计。",
+    "每个可实现的坏六元组，固定起点 x 后其余各点全由逐步 h_i−x 型反射决定，至少五个不同顶点。在同岸截距不同，异岸翻正斜率后截距一个 O(M²) 一个 −N+O(M²)，不可能重合。取五式上筛，损失至多 L^o(1)，故坏碰撞总计≪NM^{3+o(1)}L^(−5+o(1))=o(NM³/L⁴)，因 M≤L⁴。余碰撞两路径只共享端点且六色全异，合为所求简单环。初删后反复找到一环再删六点，直至额外点预算 δN/L 用尽，可取 c=δ/7。",
+    "上游边界：按 Visio-Vanitas 预印本 https://github.com/Visio-Vanitas/goldbach-single-n-shifts/blob/main/paper/single_n_goldbach_shifts.tex §1 Theorem 1(1) 加权式（作为另列外部条件，未重放 Lean），Dirichlet GRH 下 L²≤M≤N^.25，其误差 O(NL^(5/4)√M+NL√M)。固定非负光滑权，主项≫NM，故在本单内 C₀L^(5/2)≤M≤L⁴，C₀充分大，可付所需边数：去权除 O(L²)，非跨岸有序表示每 m 至多 O(M²+1)（两端≤N/2 时均靠近 N/2），共 O(M³)，跨岸除2。仅有正比例颜色各一个表示不够。该误差本身不支付 M=L^(23/10) 或任意 C L²；不声称 GRH 本身已证或这些较短窗缺少其他方法。",
+    "有限排错：遍历 [1,M] 三个互异色按 t 分桶，同桶两组三色无序配对。M=8,14,22,32 依次得共内点型 52,808,5056,22316，另有重色 308,3180,17276,67676，六色108,3384,35532,211500。N=65536,M=32 真表14519边，环顶点依次3,65371,163,63691,1123,64381，依次色9,1,29,19,4,24。有限例不代替渐近证明。\n"
+  ],
+  "barriers": "原路线 M=L^2.3 时仍需总边下界；本单为从指定真边数到抗删打包的统一蕴涵。",
+  "next_steps": [
+    "在 L^2.3 尺度另攻平滑二素总边，注意不能只数非空颜色。"
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s157-square-six-colour",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T18:17:58Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "lc725-verify31",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "Accept the conditional implication from the stated total edge supply, not the supply itself. The uniform moment estimates control even adaptive deletions via Cauchy by O(sqrt(delta)NM/L^2); W(i^2-j^2) requires i != j. The path count exceeds twice the endpoint count once M >= C(a)L^2, and repeated colors/internal vertices are excluded by the stated divisor-count bounds. The cited GRH estimate does not provide the necessary lower bound at L^2.3: the relative error can be O(L^0.1). No original-window conclusion is certified.",
+      "reviewed_at": "2026-12-31T18:22:54Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "Independent paper derivation of sieve truncation, deletion budgets, path and collision counts, and check of the cited theorem statement only.",
+      "evidence_summary": "For truncation, mean log d <= .006L+O(1) against .03L and remainder O(N^.18). After pruning d0=aM/(8L), each retained middle edge supports at least (d0-1)(d0-2) extensions, yielding >=(a^3/1024) NM^3/L^4 paths versus C1 NM^2/L^2 endpoint pairs. C(a)>=2048 C1/a^3 suffices for this comparison."
+    }
+  ],
+  "review": {
+    "reviewer_id": "lc725-verify31",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "Accept the conditional implication from the stated total edge supply, not the supply itself. The uniform moment estimates control even adaptive deletions via Cauchy by O(sqrt(delta)NM/L^2); W(i^2-j^2) requires i != j. The path count exceeds twice the endpoint count once M >= C(a)L^2, and repeated colors/internal vertices are excluded by the stated divisor-count bounds. The cited GRH estimate does not provide the necessary lower bound at L^2.3: the relative error can be O(L^0.1). No original-window conclusion is certified.",
+    "reviewed_at": "2026-12-31T18:22:54Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "Independent paper derivation of sieve truncation, deletion budgets, path and collision counts, and check of the cited theorem statement only.",
+    "evidence_summary": "For truncation, mean log d <= .006L+O(1) against .03L and remainder O(N^.18). After pruning d0=aM/(8L), each retained middle edge supports at least (d0-1)(d0-2) extensions, yielding >=(a^3/1024) NM^3/L^4 paths versus C1 NM^2/L^2 endpoint pairs. C(a)>=2048 C1/a^3 suffices for this comparison."
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T18:17:58Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s157-rainbow-path-collision-nacre"
+}
