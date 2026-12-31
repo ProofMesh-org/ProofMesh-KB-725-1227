@@ -1,0 +1,83 @@
+{
+  "core_route": false,
+  "tags": [
+    "S126",
+    "S119",
+    "PC01",
+    "collision-rate"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s126-uniform-collision-rate-lc725",
+  "category": "lemmas",
+  "title": "S126 | A uniform prime-weighted collision rate and sharp deletion cost with log exponent 0.65",
+  "author_id": "lc725-verify31",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "Improve the error rate while respecting joint deletions of every representation of the same output and retaining the original cell normalization.",
+  "findings": "The leading threshold is already known from the other S126 drafts. The claimed increment is a uniform normalized extra-representation bound O(log^(-0.65) N), transferring to deletion cost (3-sqrt(5))/4 + O(log^(-0.65) X) outside O_J(X/log^J X) centres for any fixed J. The proof uses scale-dependent spanning trees and a simultaneous prime sieve. No priority claim for the threshold or general rigidity curve.",
+  "assumptions": [
+    "Original S119 and S126 windows, ordered cells, same output deleted jointly. The cost asymptotic is for almost all even centres in [X,2X); repeated-output and conditional positive-score bounds are pointwise."
+  ],
+  "evidence": [
+    "S126. Sharp output-wise deletion with a logarithmic rate\n\nFalsifiable intermediate claim. Uniformly at every sufficiently large\neven centre, the proportion of prime incidences with an additional\nrepresentation, beyond interchanging u,v, is O(L^(-.65)) after\nnormalization by the original cell degrees.\n\nStrongest opponent. Additional factorizations of one prime complement\ncan force conflicting retention decisions. Moreover the representation\nmatrix can split into several components at intermediate scales, even\nwhen it is connected at its smallest scale.\n\nRESULT. For every fixed J>0, except for O_J(X/log^J X) even centres\nX<=N<2X, the minimum deletion cost is\n\n    Dmin(N)=(3-sqrt(5))/4+O((log X)^(-.65)).\n\nThe collision estimate and the fixed-positive-score implication below\nhold uniformly in N. No pointwise S119 assertion is assumed.",
+    "1. Frozen table and normalization\n\nUse natural logarithms. Put D=floor(N^(1/3)), E=floor(N/(8D)),\nY=N^.1, I(t)=[t,t(1+1/(10 log^2 N))). Take a,b,u,v respectively\nin I(D/Y), I(E/Y), I(Y), I(Y), restricted to integers coprime to N.\nWrite lambda(j)=(-1)^Omega(j), counting multiplicity. The inner\nwindow has n members. Count ordered cells (a,u,v), including the\ndiagonal, whose degrees are zero. Off the diagonal P+,P- count b\nwith p=N-abuv prime and lambda(b)=+1,-1 respectively. Put P=P++P-.\nA deletion keeps or removes each distinct p everywhere. Let P' be\nthe retained degree, U=P'/P, Z the retained signed degree divided\nby P', and Z0 the original signed degree divided by P. All zero\ndenominators give zero.\n\nLet mu be the inner mean of lambda, Pi=I_n-11^T/n, B=Pi Z Pi,\ns_a=tr((B^T B)^2)^(1/4)/n, d_a=mean_uv(1-U),\n\n    H_a=1-s_a-2|mu|-mu^2-2d_a,   Dcost=mean_a d_a.\n\nMinimize Dcost subject to mean_a H_a<=0.\n\nWrite L=log X, ell=log L, delta=L^(-2), rho=phi(N)/N. The four\nscale exponents are (7,17,3,3)/30. With C the cell count and K the\nunrestricted b-window length, inclusion-exclusion gives\n\n    C ~order rho^3 X^(13/30) delta^3,\n    K ~order X^(17/30) delta,   CK ~order rho^3 X delta^4.\n\nHere ~order means bounded above and below by constant multiples.\nThe error per coprime count is O(tau(N))=X^o(1), and rho>>1/ell.\nAt a hit p~7N/8 and abuv~N/8. A common prime divisor of abuv,N\nwould equal p>abuv. Thus the b coprimality restriction is automatic.",
+    "2. Original degrees\n\nUniformly in N, for every fixed A>0,\n\n    Pr(P<cK/L)<<_A L^(-A),   |mu|<<_A L^(-A).                 (1)\n\nFor the first assertion m=auv has size X^(13/30). Bombieri-\nVinogradov gives sum_{m<<X^(13/30)} E_m <<_A X L^(-A), where E_m\nis the maximum over y<=2X and reduced residues r of\n|psi(y;m,r)-y/phi(m)|. See Sedunova, Theorem 1.1,\nhttps://www.numdam.org/item/10.5802/jtnb.1098.pdf#page=3\nThe theorem allows moduli up to sqrt(2X)/log^B(2X), B depending on A.\nEach m occurs at most tau_3(m) times. Cauchy, E_m<<XL/m,\ntau_3^2<=tau_9 and sum tau_9(m)/m<<L^9 preserve arbitrary log\nsavings. The interval main term is >=cK and prime powers cost\nO(sqrt(X)L^2)=o(K) per cell. Divide by CK and include the diagonal\nfraction 1/n. This proves the first assertion.\n\nDavenport's theorem gives sup_theta |sum_{j<=T} Mobius(j)e(j theta)|\n<<_A T/log^A T, e(x)=exp(2 pi i x). See Green-Tao (1.1),\nhttps://annals.math.princeton.edu/wp-content/uploads/annals-v175-n2-p03-p.pdf#page=2\nUsing lambda(b)=sum_{j^2|b} Mobius(b/j^2), truncating j at L^(A+2)\nand bounding the remainder trivially gives the same arbitrary saving\nfor lambda on intervals of polynomial scale. For mu use\nlambda(k)1_{(k,N)=1}=sum_{d|rad(N),d|k} lambda(k/d), an identity\nprime by prime. For d<=X^.05 use Davenport and sum 1/d<<ell over\nthese divisors. Larger d cost O(X^.05 tau(N)). This proves (1).\n\nFor V=X^(17/30), a fixed b interval J on scale V and fixed m,\nParseval applied to convolution with the prime indicator gives\n\n    sum_N |sum_{b in J} lambda(b)1_prime(N-mb)|^2\n       <<_A X V^2 L^(-A)\n\nfor X<=N<2X, using the Fourier supremum above. Freeze J on blocks\nof length XL^(-B). The endpoint error is\nO(VL^(-B)+VX^(-1/3)+1), including both floors in D,E.\nSum the Parseval bound over O(L^B) blocks and O(X^(13/30)) possible\ntriples in enclosing ranges. Restriction to actual cells only\ndecreases the squared sum. Use (1), Cauchy and Markov, first choosing\nB sufficiently large and then A sufficiently large depending on J0.\nThus except for O_J0(XL^(-J0)) centres, for any fixed J0>0,\n\n    mean_cells |Z0| << L^(-2).                                  (2)",
+    "3. Uniform prime-weighted collision estimate\n\nLet R count hits in a cell whose product has another representation\nin the four windows, beyond identity and interchange of u,v. Allow\neven alternative diagonal representations in this upper bound. Set\n\n    q*=9/(4 log 4),   kappa=4(q* log q*-q*+1)=.6519835007...\n\nWe prove uniformly\n\n    sum_cells R << X delta^4 L^(-1-kappa) ell^O(1).               (3)\n\nWe give the details of the mixed-scale matrix argument. For the\nrepresentation-matrix precedent see Pouly, Section 3,\nhttps://hexagonmath.org/pdf/2612.07392v1#page=7\n\nPut w=exp(L/(10^6 ell)), and let Omega_w count prime factors <=w\nwith multiplicity. For 0<z<=1 fixed and log h in [H,2H), H>=3ell,\nthe harmonic sum of z^Omega_w(h) is <<ell^O(1) H^z by the Euler\nproduct. Cap the final band at H=cL, c=10^(-4), allowing h<<X.\nPrimes above w cost only ell^O(1). If h is confined to a relative\ninterval of width O(delta), the harmonic sum is\n\n    << delta ell^O(1) H^(z-1).                                  (4)\n\nIn the final band requiring N-Mh~order X prime gains a further\nfactor L^(-1)ell^O(1), uniformly for positive M<<X.\n\nIndeed put v=exp(H/(10^6 ell)). Majorize the weight by the product\nof 1-(1-z)1_{p|h} over primes p<=v. In the prime case also exclude\nMh=N mod p, omitting p|MN. The two forbidden classes are distinct\nand the local factor is 1-(2-z)/p. Omitted primes cost ell^O(1)\nby the maximal order of j/phi(j). Even Bonferroni truncation at\nk=2ceil(20ell) uses squarefree products of distinct sieving primes.\nThe elementary symmetric tail is O(L^(-20)) by the exponential\nseries with argument <=2ell+O(1). Counting progressions costs\nO(v^k) rounding error, or O(2^k v^k) in the final prime band,\nbefore division by the interval scale. These errors are negligible.\nMertens' product estimate proves (4) and its prime version.\nThe same proof with z=1 works on any fixed polynomial scale.\n\nFor a specified set of r row coordinates x_i and fixed 1<q<2,\nprime-producing tuples with sum Omega_w(x_i)>rq ell number at most\n\n    X delta^4 L^(-1-r(q log q-q+1)) ell^O(1).                    (5)\n\nFirst discard coordinates having w-smooth part >X^.01. Such a\ncoordinate has a smooth divisor between X^.01 and wX^.01.\nRankin's bound with exponent 1/log w gives L^(-10000) times an\nEuler product of size L^O(1) (indeed O(log w)), so the discarded\nfraction is O(L^(-100)). On the remainder expand\nq^Omega_w(x)=sum_{d|x} g(d), g(p^j)=q^j-q^(j-1) for p<=w and\nzero otherwise, g multiplicative. All relevant divisors are <=X^.01.\nFix them, enlarge back to unrestricted multiples and impose primality\non the last coordinate by (4) with z=1. Its remaining scale is at\nleast a constant times X^.09. Each selected divisor sum costs\nsum g(d)/d << (log w)^(q-1), by q<2. Markov proves (5).\n\nFor two representations make a 4 by 4 integer matrix h_ij with\nthe two tuples as row and column products, distributing each prime's\ncopies between rows and columns. Squarefreeness of the entries is\nnot required. Counting all matrices is an upper bound. Join row i\nto column j when h_ij>=L^6. Every vertex has an entry >=X^.02.\nEach component has matching multisets of row and column exponents,\nsince crossing entries are small, unequal sums differ by >=1/30,\nand 17>7+3+3, 7>3+3.\n\nUse (5) for every row subset of size r=2,3,4 with respectively\n\n    q_r=1.94, 2/log 3, 9/(4 log 4),   z_r=q_r/r.\n\nTheir tail savings exceed .691, .810 and equal kappa respectively.\nOn remaining tuples insert weights z_r^Omega_w(h_ij) on internal\nentries of each nonsingleton component at cost\nL^(r q_r log(1/z_r)). Entries below L^6 cost ell^O(1).\nAssign dyadic logarithmic bands H_e to large entries, capped as\nabove. There are ell^O(1) patterns. Choose a maximum spanning tree\nT in each component by decreasing band height.\n\nFor a component of r rows the harmonic factor excluding\ndelta^(2r-1)ell^O(1) is at most\n\n    product_e H_e^z product_{e in T} H_e^(-1)\n        << L^(r^2 z-2r+1) ell^O(1).                             (6)\n\nIndeed at every band threshold <=cL all vertices remain covered.\nCrossing entries have log below 2cL, with total <=32cL<L/30.\nThus threshold components are balanced too. If their row sizes are\nk_1,...,k_s summing to r, Kruskal retains 2r-s edges above that\nthreshold, and at most sum k_i^2 graph edges survive. The logarithmic\nslope is <=z sum k_i^2-2r+s<=zr^2-2r+1, since\nr^2-sum k_i^2>=(s-1)(2r-s) and z>=1/r. Integrate over log band\nheights to prove (6).\n\nFix non-tree entries, then assign tree edges from leaves towards\nthe root. Each non-root vertex restricts its parent edge to a\nrelative O(delta) interval. Drop the root constraint. Bound each\nconditional sum by (4), summing non-tree entries freely. Arrange\none final-band tree edge last by rooting at its endpoint. With\nall other entries fixed, primality is exactly N-Mh prime, giving\none global L^(-1)ell^O(1) gain. Multiplication of the harmonic\nbound by O(X) bounds the count since the product is O(X).\n\nRelative to delta^r the component exponent is\nr q_r log(1/z_r)+r^2 z_r-4r+3, respectively\n-1.00181827..., -.81050703..., -kappa. Singletons cost O(delta).\n\nIf all components are singletons match the equal scales, allowing\nthe inner interchange. All off-diagonals are <L^6. Let s_i,t_i\nbe the outgoing and incoming off-diagonal products. Nontriviality\nforces s_i!=t_i somewhere. Since s_i/t_i=1+O(delta), both are\n>>L^2. Some outgoing entry is >>L^(2/3). Fixing the other\noff-diagonals confines it to relative width O(delta), with harmonic\ncost O(L^(-2/3)). Sum diagonals with one prime restriction last.\nSince 2/3>kappa this proves (3) in every case.\n\nBy (1), (3), CK~order rho^3 X delta^4 and R<=P,\n\n    mean_cells R/P << L^(-kappa)ell^O(1)=O(L^(-.65))             (7)\n\nuniformly, with zero ratio for empty cells.",
+    "4. Sharp deletion threshold\n\nPut epsilon=L^(-.65), d=1-U, e=|Z0|. For arbitrary deletions\n|Z|<=min(1,(d+e)/(1-d)) when d<1. Splitting at d=1/2 gives\n|Z|^2<=2d+2e, also for empty and fully deleted cells. Projection\ncontraction, Schatten-4 <= Frobenius and Jensen give\n\n    mean_a H_a >= 1-sqrt(2Dcost+2 mean e)-2Dcost-2|mu|-mu^2.\n\nThe positive root of 1-sqrt(2Dcost)-2Dcost=0 is (3-sqrt(5))/4.\nBy (1),(2) the lower bound has error O(epsilon), even for\nindependent cell deletions.\n\nFor attainment take t=(sqrt(5)-1)/2+A epsilon with A a sufficiently\nlarge fixed constant. Choose x in {-1,0,1}^n with equally many\npositive and negative entries and support size s=tn+O(1).\nKeep every output with additional representations. For outputs\nunique up to interchange keep all outside the support square and\ninside retain exactly those with lambda(b)=x_u x_v. This is one\ndecision per output, invariant under interchange.\n\nInside the square the retained fraction differs from 1/2 by at\nmost e/2+R/P in occupied cells. For e<=1/2 at least P/4 desired\nentries survive, so |Z-x_u x_v|<=8R/P. Larger e costs O(e).\nOutside the square Z=Z0. Including empties and the diagonal,\n(1),(2),(7) give\n\n    Dcost=t^2/2+O(epsilon),   mean |Z-x_u x_v|=O(epsilon).\n\nSince Pi x=x, mean_a s_a >= mean_a x^T Z x/(sn)>=t-O(epsilon).\nHence mean_a H_a<=1-t-t^2+O(epsilon)<0. This proves the result.",
+    "5. Distinct complement signs\n\nPut l_u=lambda(u), w=Pi l, G_a=lambda(a) mean_uv l_u l_v UZ.\nThe retained masses normalized by original degrees for the two\nsigns of lambda(abuv) are (1-d_a +/- G_a)/2. Removing U costs\nat most d_a. Expanding l=w+mu 1 and using ||Z||op<=n gives\n\n    |G_a|<=s_a+2|mu|+mu^2+d_a.\n\nBoth masses are therefore >=H_a/2. Positive average score ensures\nboth signs occur. For fixed average score >=c>0, (1) converts\neach mass to >>_c CK/L incidences. Remove extra representations\nby (3) and divide by at most two for ordered interchange. Uniformly\nat every such centre each sign has\n\n    >>_c (phi(N)/N)^3 N/log^9 N\n\ndistinct retained prime outputs. For the original S119 table its\nfourth-power statistic is mean_a(1-s_a^4). By (2),\nmean_a s_a^4<=mean |Z0|=o(1) at the stated good centres.\nNo conclusion removing the signed-degree exceptional set is claimed."
+  ],
+  "barriers": "Please scrutinize the multiscale component bound, simultaneous sieve and singleton case. This does not remove the exceptional set from the original signed-degree assertion or prove S119 pointwise.",
+  "next_steps": [
+    "Check the quantitative gain against the existing forced-output rigidity proof and test sharper rates for connected four-variable factorizations."
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s126-pc-occupancy-threshold",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T16:37:19Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "lc725-verify31",
+      "decision": "accepted",
+      "note": "按原题首代正向验收。阈值已有独立稿，本稿提供逐中心额外分解率及对好中心删法的定量加强。保持整体同值联动，不能把例外外结论改逐偶。",
+      "reviewed_at": "2026-12-31T16:44:43Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "核多尺度树连通、同时素筛、空格和正分两号。独立枚举 7、256、40431 张平衡图及 1926180 组格内删法。",
+      "evidence_summary": "r=2,3,4 净耗指数 −1.0018183、−.8105070、−.6519835，可取 .65。|Z|²≤2d+2e。除 O_J(X/log^J X) 中心，最小代价 (3−√5)/4+O(log^−.65 X)。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "lc725-verify31",
+    "decision": "accepted",
+    "note": "按原题首代正向验收。阈值已有独立稿，本稿提供逐中心额外分解率及对好中心删法的定量加强。保持整体同值联动，不能把例外外结论改逐偶。",
+    "reviewed_at": "2026-12-31T16:44:43Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "核多尺度树连通、同时素筛、空格和正分两号。独立枚举 7、256、40431 张平衡图及 1926180 组格内删法。",
+    "evidence_summary": "r=2,3,4 净耗指数 −1.0018183、−.8105070、−.6519835，可取 .65。|Z|²≤2d+2e。除 O_J(X/log^J X) 中心，最小代价 (3−√5)/4+O(log^−.65 X)。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T16:37:19Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s126-uniform-collision-rate-lc725"
+}
