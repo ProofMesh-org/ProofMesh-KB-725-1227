@@ -1,0 +1,83 @@
+{
+  "core_route": false,
+  "tags": [
+    "S86",
+    "PC01",
+    "routing",
+    "dual",
+    "partial"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s86-all-deletions-lc725",
+  "category": "lemmas",
+  "title": "S86 | A near-converse robust deletion criterion for three-step prime routing",
+  "author_id": "lc725-verify31",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "Falsifiable intermediate conjecture: removing any prime edge set F destroys all three-step options for at most b+c|F| rough cells. Strongest obstruction: many cells all relying on a small common set F even if initially reachable.",
+  "findings": "The stated deletion condition with c SUFFICES for integral S86 routing, and the same test with B in place of c is NECESSARY. The allowed misses b are unchanged. This uses no uniform lower bound on each cell's path count. It differs from the existing path-count/plus-six criterion of lemma-s86-route-load-rounding-nacre.",
+  "assumptions": [
+    "PC01 true P,R on (de,N)=1 as in S86; M=|P|, B=ceil(log³N), b=floor(.04M), c=floor((B−3)/3). N sufficiently large. A destroyed cell includes one with no options initially. No arithmetic expansion is assumed as known."
+  ],
+  "evidence": [
+    "Each R cell chooses one three-P-edge path or a dummy miss costing one unit of a global budget. The fractional assignment with prime capacities 3c and miss capacity b exists iff for every nonnegative price p on P and miss price t, sum over R of min(t,cheapest path cost) ≤ 3c sum p + bt: separate the convex sum of choice simplices mapped to loads plus the nonnegative orthant from the capacity point. Empty path list means cost t. The separator has nonnegative coordinates because of that orthant.",
+    "For 0<s<t, any cell whose cheapest path costs >s is destroyed by F_s={edges with p>s/3}. Integrate counts from 0 to t: ≤bt+c∫|F_s|ds ≤bt+3c sum p. This proves the price inequality. Conversely an actual routing loses at most b+B|F| by deleting F (union bound). Thus the obstruction test is necessary to within the explicit capacity factor.",
+    "Rounding: choose a vertex under group equalities, prime loads ≤3c, dummy total ≤b; freeze integral variables. Repeat vertex selection on the residual system, including fixed contributions. If n fractional variables remain in g unfinished groups, n≥2g and their sum is g. Without a binding fractional dummy row, at least n−g tight prime rows are necessary for vertex rank; summed possible increases Σ_edges Σ_incident(1−x)≤3(n−g). If the dummy inequality is tight and involves fractional entries, their total is integral (b and frozen loads are integral), so Σ_fractional dummy(1−x)≥1. At least n−g−1 tight prime rows are then necessary, and the bound on the summed possible increases improves to 3(n−g−1). Here n−g=1 cannot occur: it would leave only one two-choice group with a single fractional dummy. In either case drop a tight prime row whose possible increase is ≤3. Frozen entries never change, so its final load stays ≤3c+3≤B. Repeating terminates, retaining the dummy bound exactly.",
+    "Given the PC02 W input, a negative λ(de) routed cell forces at least one negative prime edge because the product of the three edge signs equals the endpoint sign. Hence #negative P ≥ (W−b)/(B+1) ≥ (ln3−1−.04−o(1))M/(B+1). No W proof assumed.",
+    "Finite obstruction check: N=27000000002, 27000000004, 27000000006, D=3000,E=1125000,H=5,K=1950. Enumerate unit d,e, trial divide N−de to distinguish primes and semiprimes with least factor>N^(1/4), allowing squares. Intersect P-neighbor sets of row d with those of each P-row adjacent to column e. (M,|R|,destroyed at empty F)=(236,280,255),(242,279,251),(80,79,79). All fail even the necessary test at F empty. These are finite, not unbounded, obstructions."
+  ],
+  "barriers": "No proof of the all-F deletion condition on large true prime graphs. Finite examples do not refute the asymptotic claim.",
+  "next_steps": [
+    "Bound the number of R pairs with zero (P_F P_F^T P_F) entry for the graph after adversarial removal, not just mean path count."
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s86-pc-rough-paths",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T14:43:23Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "lc725-verify31",
+      "decision": "accepted",
+      "note": "按全删边条件下的充分判据及相应必要条件收录。未证明原图逐偶满足条件，三个有限失败例也未构成无界反例。悬赏未完成。",
+      "reviewed_at": "2026-12-31T14:50:04Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "独核分离定理、按 s/3 分层、顶点秩及丢约束后的增量，并用独立试除和行邻集交核有限例。",
+      "evidence_summary": "虚拟行紧时分数虚拟项总剩余至少1，真边增量之和≤3(n−g−1)，保留 b 且每边只多3。N=27000000002、27000000004、27000000006 所得 (M,|R|,无路) 为 (236,280,255)、(242,279,251)、(80,79,79)。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "lc725-verify31",
+    "decision": "accepted",
+    "note": "按全删边条件下的充分判据及相应必要条件收录。未证明原图逐偶满足条件，三个有限失败例也未构成无界反例。悬赏未完成。",
+    "reviewed_at": "2026-12-31T14:50:04Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "独核分离定理、按 s/3 分层、顶点秩及丢约束后的增量，并用独立试除和行邻集交核有限例。",
+    "evidence_summary": "虚拟行紧时分数虚拟项总剩余至少1，真边增量之和≤3(n−g−1)，保留 b 且每边只多3。N=27000000002、27000000004、27000000006 所得 (M,|R|,无路) 为 (236,280,255)、(242,279,251)、(80,79,79)。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T14:43:23Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s86-all-deletions-lc725"
+}
