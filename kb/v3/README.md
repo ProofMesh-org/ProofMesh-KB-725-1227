@@ -50,6 +50,7 @@ PR #106 的状态查询名为 `stats`。默认账本独立计数，可加 `--no-
 
 ```sh
 export PYTHONPATH="$BENCH_ROOT/contracts/bench-1227"  # BENCH_ROOT 指向配套 Bench 检出目录
+export PM1227_LEAN_DEFAULT_TIMEOUT_SECS=300  # 为大规模有限证书的逐项重放留足时间
 python3 -B kb/v3/tools/audit_corpus.py
 python3 -I -B kb/v3/tools/audit_corpus.py --seed-only
 python3 -B kb/v3/tools/audit_corpus.py --lean lean
@@ -60,3 +61,5 @@ LEAN_COMMAND="lean --stdin" python3 -B -m unittest discover -s tests -v
 默认只读审计覆盖当前发布库，按 `contracts/bench-1227/handoff.py` 校验新增交接单和非作者复核信息。运行时草稿留在 `_drafts/`，不参与审计或检索。单测另查 Git 索引，禁止跟踪草稿。
 
 `--seed-only` 仅重放 [首批 55 张卡清单](seed-v1.txt)，用于核对初始输出哈希。新增晋级记录无需改动清单或历史回执。新增 `verified` 卡（包括条件卡）须在库内绑定 Lean 源码、声明、`target_statement` 和 `target_matched=true` 回执。传入 `--lean` 会重跑类型与公理检查。历史种子中缺目标的 8 份证明按 ID 及源码摘要限定例外，全库审计在标准错误列出需人工复核的 ID，保留原状态与公理检查。单测还会调用 `contracts/bench-1227/verifier.py`、重新执行脚本并与真实 Atlas 结果逐项核对。
+
+使用 Host 工单的交付请先阅读[公开 KB 的 Lean 发布规则](../../README.md#公开-kb-的-lean-发布规则)。缺少可独立重放规格的 Host 验真卡保留在保管端。

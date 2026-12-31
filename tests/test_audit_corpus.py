@@ -53,6 +53,15 @@ class TargetReplayTests(unittest.TestCase):
             with self.subTest(kind=kind), self.assertRaisesRegex(ValueError, "target_type_mismatch"):
                 audit.check_live_artifacts(self.root, dict(self.doc, conditionality=kind), lean)
 
+    def test_forbidden_constructs_are_checked_in_code_only(self):
+        target = "(0 : Nat) = 0"
+        receipt = dict(self.receipt, target_statement=target)
+        source = b"/- No native_decide /- or sorry -/ -/\ntheorem fixedZero : (0 : Nat) = 0 := "
+        audit.check_proof(receipt, source + b"rfl", None, target=target)
+        for proof in (b"by native_decide", b"by sorry"):
+            with self.subTest(proof=proof), self.assertRaisesRegex(ValueError, "forbidden proof"):
+                audit.check_proof(receipt, source + proof, None, target=target)
+
     def test_live_audit_lists_legacy_proofs(self):
         with contextlib.redirect_stderr(io.StringIO()) as warnings:
             audit.audit(KB)

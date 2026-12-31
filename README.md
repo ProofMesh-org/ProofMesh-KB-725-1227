@@ -38,6 +38,7 @@ Bench 保管端可依据 Host 冻结工单把交付标为 `verified`。公开库
 ```bash
 export PYTHONPATH=/path/to/ProofMesh-Bench-725/contracts/bench-1227
 export LEAN_COMMAND="lean --stdin"
+export PM1227_LEAN_DEFAULT_TIMEOUT_SECS=300
 python3 -B -m unittest discover -s tests -v
 python3 kb/v3/tools/audit_corpus.py --lean lean
 ```

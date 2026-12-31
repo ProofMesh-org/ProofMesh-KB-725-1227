@@ -144,8 +144,16 @@ def check_proof(r, data, lean, *, target=None):
     name = r["declaration"]
     source = data.decode("utf-8")
     require(re.fullmatch(r"[A-Za-z0-9_.]+", name), f"bad declaration {name}")
-    require(not re.search(r"\b(sorry|admit|axiom|unsafe|native_decide)\b", source),
-            f"forbidden proof construct in {name}")
+    if target is not None:
+        # Use the same lexical and import checks as replay. Comments can
+        # describe prohibited constructs without using them.
+        from verifier import _prohibited
+
+        require(not _prohibited(source), f"forbidden proof construct in {name}")
+    else:
+        # Keep the hash-pinned originals independently auditable with --seed-only.
+        require(not re.search(r"\b(sorry|admit|axiom|unsafe|native_decide)\b", source),
+                f"forbidden proof construct in {name}")
     require(r["status"] == "kernel_checked" and r["exit_code"] == 0, f"invalid receipt for {name}")
     axioms = r["axioms"]
     require(isinstance(axioms, list) and set(axioms) <= AXIOMS, f"axioms for {name}")

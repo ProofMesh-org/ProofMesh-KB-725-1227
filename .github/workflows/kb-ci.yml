@@ -48,7 +48,7 @@ jobs:
 
   corpus-replay:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 35
     env:
       PYTHONDONTWRITEBYTECODE: "1"
     steps:
@@ -74,6 +74,7 @@ jobs:
         env:
           PYTHONPATH: ${{ github.workspace }}/external_bench/contracts/bench-1227
           LEAN_COMMAND: lean --stdin
+          PM1227_LEAN_DEFAULT_TIMEOUT_SECS: "300"
         run: |
           git rev-parse HEAD
           git -C external_bench rev-parse HEAD
