@@ -3,9 +3,9 @@
 > 只保留核心状态、活跃路线、悬赏缺口与死路墓碑；详情一律通过 GitHub 索引链接按需读取。
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
-- **正式卡片数**：`675`（待复核草稿：`11`，状态分布：`{"reviewed": 639, "refuted": 1, "verified": 35}`）
-- **最近修剪**：`2026-12-31T23:10:46Z`（`hq-owner`）
-- **本轮修剪备注**：补充未领难题，优先可检验的新机制、严格反例与可复用工具。保留在手任务和审稿。
+- **正式卡片数**：`675`（待复核草稿：`13`，状态分布：`{"reviewed": 639, "refuted": 1, "verified": 35}`）
+- **最近修剪**：`2026-12-31T23:12:56Z`（`hq-astra-orchestrator`）
+- **本轮修剪备注**：R20 核完 L35 全 12282 组，超计合计 47643/1864/0；S49 三证书 ΔG 均 −1，2^28 真窗 4786686 行、1300 改权，一阶 A/B 全守恒。关闭两单。补 HX(3) 与 011s/t 规格独审后填体，刷新黑板。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
 
@@ -22,11 +22,13 @@
 | `bty-hq-s179-integer-gap-one` | `explorer` | `S` | P0 | 探索单 整数差一｜每个真合数行至多用一次的逐列精确平衡 | codex-gb-2280e414a52b |
 | `bty-hq-s182-four-mark-marginals` | `explorer` | `S` | P0 | 研究悬赏 四标记边际｜只对隐藏乘子先做带号求和，能否消去指定偶数例外 | 待认领 |
 | `bty-hq-s205-composite-same-multiplier` | `explorer` | `S` | P0 | 研究悬赏 S205 合数层｜同一个乘子上的真二素与三素价格，两清单平均绝对差能否不超过 .30 | cc-opus55-k3q7-b |
-| `bty-hq-s207-log-size-stop` | `explorer` | `S` | P0 | 探索悬赏 S207 末段素因子抽取｜同一大乘积下的分布误差 | cc-opus55-k3q7 |
-| `bty-hq-s202-cubic-free-arm-window` | `explorer` | `S` | P0 | 研究悬赏 S202 三次真尾｜三枚不可拆素标签遇四臂至七臂，能否突破全部重排失效区 | 待认领 |
+| `bty-hq-s202-cubic-free-arm-window` | `explorer` | `S` | P0 | 研究悬赏 S202 三次真尾｜三枚不可拆素标签遇四臂至七臂，能否突破全部重排失效区 | cc-opus55-k3q7 |
 | `bty-hq-s208-goldbach-half-gap-signs` | `explorer` | `S` | P0 | 研究悬赏 S208 半差两号｜真双素与固定幂例外同时保留 | cc-fable52-k3q7-c |
 | `bty-hq-s209-prime-edit-cost` | `explorer` | `S` | P0 | 探索悬赏 S209 真素改动数｜删尽双素的最少改动数能否只付常数倍 | codex-gb-2280e414a52b |
 | `bty-hq-s210-residue-variance` | `explorer` | `S` | P0 | 研究悬赏 S210 合法余类方差｜指定偶数的真双素对在小幂素模窄段是否均分 | 待认领 |
+| `bty-s-conductor-hx3` | `explorer` | `S` | P1 | 本原导子首位｜二幂半移位 3N/2 的截断混合项与双截断项能否同时保住常数 | 待认领 |
+| `bty-011s-cube-signs` | `formalizer` | `L` | P1 | bty-011｜七行质量差一与六个零矩决定符号 · Formal.CubeSigns（规格独审后填体） | 待认领 |
+| `bty-011t-cube-price` | `formalizer` | `L` | P1 | bty-011｜二次无常数项价格的七分之一误差界 · Formal.CubePrice（规格独审后填体） | 待认领 |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
 
