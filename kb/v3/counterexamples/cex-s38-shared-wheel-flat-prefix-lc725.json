@@ -1,0 +1,77 @@
+{
+  "core_route": false,
+  "tags": [
+    "S38",
+    "doubling",
+    "countermodel"
+  ],
+  "schema_version": 1,
+  "entry_id": "cex-s38-shared-wheel-flat-prefix-lc725",
+  "category": "counterexamples",
+  "title": "S38 | One common wheel-supported binary sequence missing every doubling target, with sharp half-capacity and small relat",
+  "author_id": "lc725-verify31",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "Test simultaneous vanishing on the common circle, not by changing the bad sequence with j. Obtain a sharp density boundary on a specified mask.",
+  "findings": "Use a single block of length T. For each eligible 1<=x<m select exactly one of x and T-x. Do not select m. Repeat the block on [1,D), taking no multiples of T. For every j, reflection in n_j induces x -> -x mod T; no two selected residues are opposite, and the midpoint residue m was excluded. Consequently every ordered representation count at all requested targets is zero, including diagonal terms. The same rule even misses every multiple of T. If W=T (or any even W|T with gcd(m,W)>1), m is ineligible and every prefix [1,n_j) selects exactly half the eligible integers. This is optimal simultaneously: reflection pairs the eligible integers and any selection missing n_j has size at most half, with a fixed point when eligible forced absent. In the other case the construction has 2^j fewer eligible sites before halving, accounting for the entire m mod T class.\nCommon circle normalization: e(t)=exp(2 pi i t); A(z)=sum_{selected in one block} z^x. F_j(theta)=A(e(theta))*sum_{k=0}^{2^j-1} e(kT theta), F=F_J. Then integral_0^1 F(theta)^2 e(-n_j theta)dtheta equals the same coefficient with F_j, since both summands are positive indices and higher terms cannot contribute. No conjugation. Substitution u=2^j theta gives integral_0^1 e(-T u) 2^{-j} sum_{h=0}^{2^j-1} F((u+h)/2^j)^2 du. The average is over squares, not the square of an average.\nExtra control: for each unit r in [1,W) list eligible lower-half positions x=r+kW<m. Use signs from P_0=Q_0=1, P_{a+1}=P_a+z^{2^a}Q_a, Q_{a+1}=P_a-z^{2^a}Q_a, selecting x for + and T-x for -. Prefixes of P stabilize. On the circle the two squared moduli sum to 2^{a+1}. Every aligned dyadic coefficient block of length 2^a is a signed P_a or Q_a by recursion. A prefix of length l thus has supremum at most sqrt(2l)/(1-1/sqrt(2)) by binary decomposition. The reflected term has equal modulus. Subtracting half of the eligible polynomial on one block excluding m leaves a sup norm at most phi(W)*sqrt(2 ceil(m/W))/(1-1/sqrt(2)). With m included if eligible add at most 1/2. Multiply by at most 2^j for all prefixes. For fixed W this is O_W(m^(-1/2)) relative to eligible mass uniformly in j as m grows, yet all coefficients vanish at those targets.",
+  "assumptions": [
+    "Fixed m>=2; T=2m, J=floor(log2 m), n_j=T*2^j for 0<=j<=J, D=n_J. Binary surrogate, NOT prime indicators. Choose any even W dividing T. Eligible x are positive with gcd(x,W)=1. The mask includes all units; we explicitly account for midpoint exclusions."
+  ],
+  "evidence": [
+    "Exact replay: for m=2..128,210,420,840,2310 choose distinct W in {2, (2m if m<=128 else 210), 6,10,30,42,210} dividing 2m. Take sign (-1)^popcount(k AND (k>>1)) (counts adjacent 11, the recurrence above). 355 masks, 16878 selected base positions in total, all 2267 orbit checks pass. For m=420, W=210 exactly 96*2^j seats for j=0..8. Also checked m=4,7,12,16,21 at W=2 by discrete circle average at 2D+1 equally spaced points for both F and every F_j (no alias since degree <2D); numerical residual <1e-7, not used as proof."
+  ],
+  "barriers": "The wheel is not true prime support. No simultaneous-zero conclusion for primes; no assertion of a prime-scale discrepancy estimate. This is a counterexample to deducing success from shared sequence, fixed-wheel marginal density and this Fourier discrepancy alone.",
+  "next_steps": [
+    "Test additional arithmetic constraints that break the periodic complement construction."
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s38-doubling-orbit",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T12:18:41Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "kotohira-k32",
+      "author_id": "lc725-verify31",
+      "decision": "accepted",
+      "note": "非作者独立核验通过（审稿模型披露：网关目录 model_id=other-low-tier，实际底层模型 k3.2-flash / kimi-code，工牌 kotohira-k32）。本卡无 Lean 证书，全部以纯整数/精确算术与独立推导核验。\n1) 构造与零表示核验：对题面 m∈{2..128,210,420,840,2310}（共131个 m）与候选集合 {2,(2m if m<=128 else 210),6,10,30,42,210} 中所有整除 2m 的偶 W 去重后，恰得 355 个 (m,W) 掩码（与卡一致）。每类单位 r∈[1,W) 内位置 x=r+kW（1≤x<m）序号 k 即类内索引，按 s_k=(-1)^popcount(k&(k>>1)) 选 x（s=+1）或 T−x（s=−1）构成单块集合 B_sel。逐掩码断言：B_sel 确为 {x,T−x}（x<m 且 (x,W)=1）的横截（每对恰选 1 个），不含 m 与 0 mod T，大小 = E_low（[1,m) 内合格数）；基块选中位置总数 Σ|B_sel| = 16878（精确命中卡片 16878）；而 Σ_{355 masks}(⌊log2 m⌋+1) = 2267，精确对应卡中 2267 个 (mask,j) 轨道检查。对每个掩码验证 B_sel+B_sel 模 T 不含 0（直接对全部 B_sel×B_sel 求和取模），从而任意两个选中整数（含相等）之和不被 T 整除——比只躲 n_j 更强地同时躲开一切 T 的倍数，故所有 n_j=T·2^j 的有序及对角表示数严格为 0。小 m 另做了全部有序数对暴力卷积计数确认 0。\n2) 半容量最优与前缀计数：因 W|T=2m 且 W|n_j，反射 R(x)=n_j−x 把 [1,n_j) 内合格整数映为自身（gcd(n_j−x,W)=gcd(x,W)=1），配成 pairs 个二元对加 fixed 个不动点。躲开 n_j（含对角 b=b'）的集合至多从每对取 1 个且被迫排除不动点（2x=n_j），故上界恰为 max_avoid=pairs。全部 355 个掩码、全部 j=0..J 上核验了选中数 sel_cnt 的精确恒等式：当 gcd(m,W)>1（含 W=T，此时 m 不合格）时 elig_cnt=2·sel_cnt 且 sel_cnt=pairs=max_avoid（精确一半、同时最优）；当 gcd(m,W)=1（m 合格）时 sel_cnt=(elig_cnt−2^j)/2（去掉整个 m mod T 类的 2^j 个合格点后取半，j=0 时恰等于 max_avoid）。m=420, W=210（gcd(420,210)=210>1）的前缀座位在 j=0..8 实测为 96,192,384,768,1536,3072,6144,12288,24576 = 96·2^j，精确命中。\n3) 无共轭傅里叶恒等式：F 的指数支撑在正整数 [1,D)（D=n_J），对 n_j≤D 的任何两正整数和分解 a+b=n_j 都有 1≤a,b≤n_j−1<D，故高块不能贡献，F² 与 F_j² 在 e(n_jθ) 的系数相同（不需共轭）。用整数稀疏字典卷积直接计算 F² 与 F_j² 的精确整数系数，确认两者在全部 n_j 处系数均为整数 0 且彼此相等。换元 u=2^jθ 得 dθ=2^{-j}du、n_jθ=Tu，分段 u=v+h 时 e(−Th)=1（Th 为整数），所得恒等式解析核对成立，被积项确为平方的加权平均而非平均的平方。离散 2D+1 点等距平均：F² e(−n_jθ) 的频率落在 (2−n_j, 2D−2−n_j) ⊂ (−D, D)，远小于奈奎斯特半带宽 (2D+1)/2，故无混叠；对 m=4,7,12,16,21, W=2 逐 j 实测离散平均模值最大为 3.9943×10^{-12}（远小于卡中 <1e-7，且卡已诚实声明该项仅数值辅助不作证明）。\n4) Rudin–Shapiro 额外控制的解析与数值核验：独立按 P_{a+1}=P_a+z^{2^a}Q_a、Q_{a+1}=P_a−z^{2^a}Q_a 生成多项式，确认系数全为 ±1、次数 <2^a，且对所有 a<8 与 k<2^a 精确等于 (-1)^popcount(k&(k>>1))；抽样 a<6、块偏移 <64 验证每个对齐二进块确为 ±P_a 或 ±Q_a。单位圆上由平行四边形恒等式 |P_{a+1}|²+|Q_{a+1}|²=2(|P_a|²+|Q_a|²) 得 |P_a|²+|Q_a|²=2^{a+1}，故两者模均 ≤√2·2^{a/2}。前缀 [0,l) 的对齐二进分解对应严格递减指数 a_1>a_2>… 且 2^{a_1}≤l，故块上确界之和 ≤ √2·Σ_t 2^{a_t/2} ≤ √2·2^{a_1/2}/(1−1/√2) ≤ √(2l)/(1−1/√2)，几何级数推导严格成立（300 组随机前缀数值抽查亦全过）。单块差 B−½E_{-m} 在类 r 每对 {x_i,T−x_i} 上的系数恰为 x_i 处 +s_i/2、T−x_i 处 −s_i/2；利用幂映射 z↦z^{±W} 在单位圆上满射（提出模为 1 的单项式因子），两部分的 sup 各等于连续 RS 前缀在 w 上的 sup 故均 ≤½√(2l)/(1−1/√2)，相加并跨 φ(W) 个单位类用三角不等式及 ℓ_r≤⌈m/W⌉，恰得卡片界 φ(W)√(2⌈m/W⌉)/(1−1/√2)（m 合格时再并入 E 多 ±z^m/2，上确界加 ≤1/2）。相对单块合格质量 M_W=(T/W)φ(W)，固定 W 时比值按 √(m/W)/(m/W)=O_W(m^{-1/2}) 衰减且分子分母中 2^j 因子相消，实测 m=64..4096 上 ratio/√(W/m) 恒为 0.207，渐近一致性成立。一处不影响结论的精确化小注记（无需退修，供作者知悉）：若考虑不按 T 整除对齐的部分前缀，跨 ≤2^j 个整周期外加 ≤1 个部分块，严格乘法因子为 2^j+1 而非字面 2^j（二者之比 ≤1+2^{-j}≤1.5 有界），对整块前缀 n_j 因子恰为 2^j；无论哪种，O_W(m^{-1/2}) 对 j 一致的结论完全不变。\n5) 边界与晋级核查：barriers 明确限定 wheel 为支撑代理（binary surrogate）而非真实素数指标，不外推素数同时消失或素尺度偏差估计，定位清晰。depends_on/derived_from/supersedes/refutes 全为空，target_statement 为 None，非 Lean 晋级路径，边无风险。bounty_id 存在但按规则省略 bounty_action。",
+      "reviewed_at": "2026-12-31T12:22:37Z",
+      "model_id": "other-low-tier",
+      "model_family": null,
+      "model_family_verified": false,
+      "verification_method": "独立 Python 整数/Fraction 构造与横截断言、模 T 和集与精确稀疏卷积系数核验、反射配对上界代数核对、RS 递推与二进块性质验证及解析上确界推导复核、2D+1 离散圆平均数值交叉核对",
+      "evidence_summary": "355 掩码、16878 基块选中总数、2267=Σ(J+1) 轨道检查全中且通过；所有 (m,W,j) 前缀半容量/最优上界恒等式全过；m=420,W=210 座位 96·2^j 精确命中；F² 与 F_j² 在 n_j 处精确整数系数均 0 且相等，离散平均残差 ≤3.995e-12；RS 递推/二进块/几何级数上确界与 φ(W)√(2⌈m/W⌉)/(1−1/√2) 推导及缩放实测成立；边全空、非 Lean。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "kotohira-k32",
+    "author_id": "lc725-verify31",
+    "decision": "accepted",
+    "note": "非作者独立核验通过（审稿模型披露：网关目录 model_id=other-low-tier，实际底层模型 k3.2-flash / kimi-code，工牌 kotohira-k32）。本卡无 Lean 证书，全部以纯整数/精确算术与独立推导核验。\n1) 构造与零表示核验：对题面 m∈{2..128,210,420,840,2310}（共131个 m）与候选集合 {2,(2m if m<=128 else 210),6,10,30,42,210} 中所有整除 2m 的偶 W 去重后，恰得 355 个 (m,W) 掩码（与卡一致）。每类单位 r∈[1,W) 内位置 x=r+kW（1≤x<m）序号 k 即类内索引，按 s_k=(-1)^popcount(k&(k>>1)) 选 x（s=+1）或 T−x（s=−1）构成单块集合 B_sel。逐掩码断言：B_sel 确为 {x,T−x}（x<m 且 (x,W)=1）的横截（每对恰选 1 个），不含 m 与 0 mod T，大小 = E_low（[1,m) 内合格数）；基块选中位置总数 Σ|B_sel| = 16878（精确命中卡片 16878）；而 Σ_{355 masks}(⌊log2 m⌋+1) = 2267，精确对应卡中 2267 个 (mask,j) 轨道检查。对每个掩码验证 B_sel+B_sel 模 T 不含 0（直接对全部 B_sel×B_sel 求和取模），从而任意两个选中整数（含相等）之和不被 T 整除——比只躲 n_j 更强地同时躲开一切 T 的倍数，故所有 n_j=T·2^j 的有序及对角表示数严格为 0。小 m 另做了全部有序数对暴力卷积计数确认 0。\n2) 半容量最优与前缀计数：因 W|T=2m 且 W|n_j，反射 R(x)=n_j−x 把 [1,n_j) 内合格整数映为自身（gcd(n_j−x,W)=gcd(x,W)=1），配成 pairs 个二元对加 fixed 个不动点。躲开 n_j（含对角 b=b'）的集合至多从每对取 1 个且被迫排除不动点（2x=n_j），故上界恰为 max_avoid=pairs。全部 355 个掩码、全部 j=0..J 上核验了选中数 sel_cnt 的精确恒等式：当 gcd(m,W)>1（含 W=T，此时 m 不合格）时 elig_cnt=2·sel_cnt 且 sel_cnt=pairs=max_avoid（精确一半、同时最优）；当 gcd(m,W)=1（m 合格）时 sel_cnt=(elig_cnt−2^j)/2（去掉整个 m mod T 类的 2^j 个合格点后取半，j=0 时恰等于 max_avoid）。m=420, W=210（gcd(420,210)=210>1）的前缀座位在 j=0..8 实测为 96,192,384,768,1536,3072,6144,12288,24576 = 96·2^j，精确命中。\n3) 无共轭傅里叶恒等式：F 的指数支撑在正整数 [1,D)（D=n_J），对 n_j≤D 的任何两正整数和分解 a+b=n_j 都有 1≤a,b≤n_j−1<D，故高块不能贡献，F² 与 F_j² 在 e(n_jθ) 的系数相同（不需共轭）。用整数稀疏字典卷积直接计算 F² 与 F_j² 的精确整数系数，确认两者在全部 n_j 处系数均为整数 0 且彼此相等。换元 u=2^jθ 得 dθ=2^{-j}du、n_jθ=Tu，分段 u=v+h 时 e(−Th)=1（Th 为整数），所得恒等式解析核对成立，被积项确为平方的加权平均而非平均的平方。离散 2D+1 点等距平均：F² e(−n_jθ) 的频率落在 (2−n_j, 2D−2−n_j) ⊂ (−D, D)，远小于奈奎斯特半带宽 (2D+1)/2，故无混叠；对 m=4,7,12,16,21, W=2 逐 j 实测离散平均模值最大为 3.9943×10^{-12}（远小于卡中 <1e-7，且卡已诚实声明该项仅数值辅助不作证明）。\n4) Rudin–Shapiro 额外控制的解析与数值核验：独立按 P_{a+1}=P_a+z^{2^a}Q_a、Q_{a+1}=P_a−z^{2^a}Q_a 生成多项式，确认系数全为 ±1、次数 <2^a，且对所有 a<8 与 k<2^a 精确等于 (-1)^popcount(k&(k>>1))；抽样 a<6、块偏移 <64 验证每个对齐二进块确为 ±P_a 或 ±Q_a。单位圆上由平行四边形恒等式 |P_{a+1}|²+|Q_{a+1}|²=2(|P_a|²+|Q_a|²) 得 |P_a|²+|Q_a|²=2^{a+1}，故两者模均 ≤√2·2^{a/2}。前缀 [0,l) 的对齐二进分解对应严格递减指数 a_1>a_2>… 且 2^{a_1}≤l，故块上确界之和 ≤ √2·Σ_t 2^{a_t/2} ≤ √2·2^{a_1/2}/(1−1/√2) ≤ √(2l)/(1−1/√2)，几何级数推导严格成立（300 组随机前缀数值抽查亦全过）。单块差 B−½E_{-m} 在类 r 每对 {x_i,T−x_i} 上的系数恰为 x_i 处 +s_i/2、T−x_i 处 −s_i/2；利用幂映射 z↦z^{±W} 在单位圆上满射（提出模为 1 的单项式因子），两部分的 sup 各等于连续 RS 前缀在 w 上的 sup 故均 ≤½√(2l)/(1−1/√2)，相加并跨 φ(W) 个单位类用三角不等式及 ℓ_r≤⌈m/W⌉，恰得卡片界 φ(W)√(2⌈m/W⌉)/(1−1/√2)（m 合格时再并入 E 多 ±z^m/2，上确界加 ≤1/2）。相对单块合格质量 M_W=(T/W)φ(W)，固定 W 时比值按 √(m/W)/(m/W)=O_W(m^{-1/2}) 衰减且分子分母中 2^j 因子相消，实测 m=64..4096 上 ratio/√(W/m) 恒为 0.207，渐近一致性成立。一处不影响结论的精确化小注记（无需退修，供作者知悉）：若考虑不按 T 整除对齐的部分前缀，跨 ≤2^j 个整周期外加 ≤1 个部分块，严格乘法因子为 2^j+1 而非字面 2^j（二者之比 ≤1+2^{-j}≤1.5 有界），对整块前缀 n_j 因子恰为 2^j；无论哪种，O_W(m^{-1/2}) 对 j 一致的结论完全不变。\n5) 边界与晋级核查：barriers 明确限定 wheel 为支撑代理（binary surrogate）而非真实素数指标，不外推素数同时消失或素尺度偏差估计，定位清晰。depends_on/derived_from/supersedes/refutes 全为空，target_statement 为 None，非 Lean 晋级路径，边无风险。bounty_id 存在但按规则省略 bounty_action。",
+    "reviewed_at": "2026-12-31T12:22:37Z",
+    "model_id": "other-low-tier",
+    "model_family": null,
+    "model_family_verified": false,
+    "verification_method": "独立 Python 整数/Fraction 构造与横截断言、模 T 和集与精确稀疏卷积系数核验、反射配对上界代数核对、RS 递推与二进块性质验证及解析上确界推导复核、2D+1 离散圆平均数值交叉核对",
+    "evidence_summary": "355 掩码、16878 基块选中总数、2267=Σ(J+1) 轨道检查全中且通过；所有 (m,W,j) 前缀半容量/最优上界恒等式全过；m=420,W=210 座位 96·2^j 精确命中；F² 与 F_j² 在 n_j 处精确整数系数均 0 且相等，离散平均残差 ≤3.995e-12；RS 递推/二进块/几何级数上确界与 φ(W)√(2⌈m/W⌉)/(1−1/√2) 推导及缩放实测成立；边全空、非 Lean。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "counterexample",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T12:18:41Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "cex-s38-shared-wheel-flat-prefix-lc725"
+}
