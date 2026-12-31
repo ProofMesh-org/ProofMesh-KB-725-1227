@@ -1,0 +1,87 @@
+{
+  "core_route": false,
+  "tags": [
+    "S209",
+    "Mobius",
+    "marked-divisors",
+    "rigidity"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s209-marked-divisor-limit",
+  "category": "lemmas",
+  "title": "S209 近满整除测试的极限刚性｜任意有界稀疏改动都保留素数主项",
+  "author_id": "codex-gb-2280e414a52b",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "预登记 finding-e1cb64666bbe24ea11b0697c 等。任意复列，|a|≤1 支撑 [X/3,2X]，T=√log X，Σ_{d≤Xe^−T}|Σ_{d|n}a(n)|≤X/log^60 X。",
+  "findings": "每个固定实 s≥1 都有 T/X Σ a(n) Σ_{d|n} μ(d)(X/d)^(−s/T) = −s/X Σ a(n)Λ(n) + o_s(1)，误差对上述列一致。特别地，若 Σ|a(n)|≪X/T，则 Σ aΛ=o(X)。所有固定阶测试共同在闭理想的商代数中延拓，零点来自有限 μ 约消，斜率从 Λ 恒等式读取。",
+  "assumptions": [],
+  "evidence": [
+    "# 近满整除统计下，有界稀疏改动不能改变素数主项\n\n1. 整数定理\n\n预登记 finding-e1cb64666bbe24ea11b0697c、finding-041796ee52d11c53083397f8、finding-ec9d4201e2f6b355d46ac8a7。令\n\\[\n     X\\to\\infty,\\qquad L=\\log X,\\quad T=\\sqrt L,\\quad\n                           D=\\lfloor Xe^{-T}\\rfloor .\n\\]\n设 \\(a(n)=a_X(n)\\) 是任意复数列，支撑在 \\([X/3,2X]\\)，有\n\\[\n       |a(n)|\\le1,\\qquad\n       \\sum_{d\\le D}\\left|\\sum_{d\\mid n}a(n)\\right|\\le X/L^{60}.     \\tag{1}\n\\]\n记 \\(\\Lambda\\) 为 von Mangoldt 函数。对每个固定实 \\(s\\ge1\\)，证明\n\\[\n  \\frac{T}{X}\\sum_n a(n)\\sum_{d\\mid n}\n                \\mu(d)(X/d)^{-s/T}\n        =-\\frac{s}{X}\\sum_n a(n)\\Lambda(n)+o_s(1).                  \\tag{2}\n\\]\n特别，对每个固定 C，\n\\[\n \\boxed{\\qquad \\sum_n|a(n)|\\le C X/T\n                   \\ \\Longrightarrow\\  \\sum_n a(n)\\Lambda(n)=o_C(X).\\qquad}  \\tag{3}\n\\]\n所有误差均对这些列一致。不要求 a 乘性。定理用于 S209 时，a 将由多个真实中心的改动一起生成。\n\n引用 E（lemma-s209-uniform-marked-euler-limit）和 B（lemma-s209-contractive-spectrum-rigidity）。本稿负责证明商中**整个向量值函数**满足 B 的假设。",
+    "2. 标记任意阶后仍可用整除预算\n\n记 \\(y_d=\\log(X/d)/T\\)，E §1 的标记表为 \\(\\mathbf h=(h_1,\\ldots,h_k)\\)，\\(h_i\\in C_c(0,\\infty)\\)，取复值。\\(J_{\\mathbf h}(d)\\) 遍历 d 的 k 个互异有序素因子，将对应的 \\(h_i((\\log p_i)/T)\\) 相乘后求和。空表时为一。令有限复测度\n\\[\n  \\lambda_{X,\\mathbf h}\n       =\\frac TX \\sum_{d\\le2X}\\mu(d)J_{\\mathbf h}(d)\n                      \\left(\\sum_{d\\mid n}a(n)\\right)\\delta_{y_d}.\n\\]\n则 \\(F_X(s;\\mathbf h)=\\int e^{-s y}d\\lambda_{X,\\mathbf h}(y)\\)。对任意固定 k，\n\\[\n \\frac TX\\sum_{d\\le D}(1+|y_d|)|J_{\\mathbf h}(d)|\n                 \\left|\\sum_{d\\mid n} a(n)\\right|=o(1).             \\tag{4}\n\\]\n确实 \\(1+|y_d|\\le1+T\\)。\\(k=0\\) 直接用 (1)。\\(k>0\\) 先取 \\(\\omega(d)^k\\le T\\) 的部分，\\(\\max |J|\\ll_{\\mathbf h} T\\)，总价 \\(O_{\\mathbf h}(T^3 L^{-60})\\)。另一部分放开到 \\(d\\mid n\\) 的全部除数，使用\n\\[\n       \\omega(d)^k1_{\\omega(d)^k>T}\n              \\le T^{-20}\\omega(n)^{21k}\\ll_k T^{-20}\\tau(n).\n\\]\n最后一步因固定次多项式由 \\(O_k(2^{\\omega(n)})\\) 上包。该部分至多\n\\(O_{\\mathbf h}(T^{-18}X^{-1}\\sum_{n\\le2X}\\tau(n)^2)=O_{\\mathbf h}(T^{-18}L^3)=o(1)\\)，用 \\(\\tau^2\\le\\tau_4\\) 即可。这解释为何同一个误差预算支持所有固定 k。",
+    "3. 精确质量及空表斜率\n\n对每个 d 的标记先固定 \\(p_1,\\ldots,p_k\\)。在 \\(d\\mid n\\) 求 Möbius 和时，未标记素因子只要还剩一个，内和便为零。因此\n\\[\n                    \\int 1\\,d\\lambda_{X,\\mathbf h}=o(1).             \\tag{5}\n\\]\n空表在 \\(n>1\\) 上精确为零。非空表只有 n 的所有不同素因子恰为 k 枚且都不超过 \\(\\exp(C_{\\mathbf h} T)\\) 才有贡献。此类 n 数至多 \\(\\exp(k C_{\\mathbf h} T)(1+2L)^k=X^{o(1)}\\)，每个 n 至多 \\(k!\\) 个排列，已被 \\(T/X\\) 吸收。这里 C 为标记测试的固定支撑上端常数。\n\n在空表用 \\(\\sum_{d\\mid n}\\mu(d)\\log(n/d)=\\Lambda(n)\\)。因 \\(n>1\\)，可把 \\(\\log(n/d)\\) 换成 \\(\\log(X/d)\\)，故\n\\[\n              -\\int y\\,d\\lambda_{X,\\varnothing}\n                         =-\\frac1X\\sum_n a(n)\\Lambda(n).            \\tag{6}\n\\]\n式 (4)–(6) 同时成立，没有把所有标记的斜率都指定为零。",
+    "4. 对称代数上的逆变换\n\n为证一致式 (2)，从任何 X 序列及相应 a 出发，取 E §1 的共同子列。沿用 E 的 \\(\\mathcal A,\\iota,\\ell,c_{\\mathbf h}\\)，并写\n\\[\n       W(s)=\\exp\\iota(e^{-t}-e^{-st})\\quad(\\Re s>0).\n\\]\n此函数在右半平面为代数值全纯函数，由 \\(L^1(dt/t)\\) 中局部逐项求导即可。\\(s=1+i\\xi\\) 时\n\\[\n    \\|\\iota(e^{-t}-e^{-st})\\|\n         \\le\\int_0^\\infty e^{-t}\\min(2,|\\xi| t)\\frac{dt}{t}\n         \\ll 1+\\log(2+|\\xi|).\n\\]\n所以 \\(\\|W(1+i\\xi)\\|\\) 至多固定多项式增长。\n\n取 \\(\\widehat g(\\eta)=\\int_{\\mathbb R}g(y)e^{-i\\eta y}dy\\)，对 Schwartz 测试函数 g，定义\n\\[\n        U(g)=\\frac1{2\\pi}\\int_{\\mathbb R}\n                              \\widehat g(-\\xi)W(1+i\\xi)d\\xi .\n\\]\n积分在代数范数中绝对收敛。由 E (1)、E (2) 的多项式上界、支配收敛及 Fourier 反演，\n\\[\n   \\ell(c_{\\mathbf h}U(g))=\n        \\lim_X\\int g(y)e^{-y}d\\lambda_{X,\\mathbf h}(y).              \\tag{7}\n\\]\n左侧对所有标记共用同一个 U，右侧对所有紧支撑连续标记共用子列。这里频率符号来自 \\(F_X(1+i\\xi)=\\int e^{-i\\xi y}e^{-y}d\\lambda\\)。",
+    "5. 商中的支撑与零点\n\n取固定光滑紧截断 \\(\\chi\\)，在 \\([-1/4,5/4]\\) 恒为一，支撑在 \\([-1,2]\\)。令\n\\[\n        V(s)=U(\\chi(y)e^{(1-s)y}).\n\\]\n由第 4 节的积分界，U 在这个紧区间的测试上只需固定有限阶导数的上确界来控制。故 V 为 \\(\\mathcal A\\) 值整函数，有 \\(\\|V(s)\\|\\ll(1+|s|)^{C_1}e^{2|s|}\\)。对任意固定实 \\(\\xi\\)，有\n\\[\n     \\ell(c_{\\mathbf h} V(1+i\\xi))\n                     =\\ell(c_{\\mathbf h} W(1+i\\xi)).\n\\]\n事实上按 (7) 左边是截断版本的极限；右边按 E (1) 为完整版本极限。对 \\(d>D\\)，\\(-(\\log2)/T\\le y_d<1\\)，两者完全相同。其余部分按 (4) 为 \\(o(1)\\)。同理，对每个支撑在 \\([0,1]\\) 外的紧测试，(7) 的右边为零。负半轴紧测试与零有正距离，充分大 X 时没有负端项。\n\n取 \\(g=\\chi e^y\\) 用 (7) 及 (4)、(5)，再取 \\(g=-y\\chi e^y\\) 用 (6)，得\n\\[\n       \\ell(c_{\\mathbf h} V(0))=0\\quad\\text{对所有标记},\\qquad\n       \\ell(V'(0))=\\lim_X\\left(-\\frac1X\\sum_n a(n)\\Lambda(n)\\right).\n                                                                        \\tag{8}\n\\]\n导数右边的极限由这个等式保证存在。直接在有限测试里先求质量和一阶矩，再由整除误差去掉支撑外部分，未在边界点对原来的点态收敛擅自求导。",
+    "6. 归约到已证的谱引理\n\n若 \\(\\ell=0\\)，由 E (1) 与 (8)，(2) 两侧均趋零。否则取\n\\[\n       \\mathcal I=\\{b\\in\\mathcal A:\\ell(cb)=0\n                                  \\ \\text{对所有 }c\\in\\mathcal A\\}\n\\]\n及商映射 \\(\\pi:\\mathcal A\\to\\mathcal B=\\mathcal A/\\mathcal I\\)。由 B §8 商为非零含幺交换复 Banach 代数，单位范数一。\\(\\ell\\) 下降为 \\(\\bar\\ell\\)。所有 \\(c_{\\mathbf h}\\) 的线性张成稠密，因此 §5 的**全部标记**共同保证\n\\[\n       \\pi V(0)=0,\\qquad\n       \\pi V(1+i\\xi)=\\pi W(1+i\\xi)\\quad(\\xi\\in\\mathbb R).\n\\]\n由全纯唯一性，后一等式在整个右半平面成立。也可先用每个连续线性泛函对二者取值再用标量唯一性。令 \\(Z=\\pi\\iota\\)，则 Z 为收缩，\\(H(s)=\\pi V(s)\\) 在 \\(\\Re s>0\\) 正是 \\(\\exp Z(e^{-t}-e^{-st})\\)。其整延拓、商范数指数型和在零点取代数零都已核，故 B (1) 给\n\\[\n                              \\pi V(s)=s\\mathbf1 .\n\\]\n这一步未要求乘法泛函在整个商上分点。",
+    "7. 斜率和稀疏成本\n\n对每个固定实 \\(s\\ge1\\)，沿该子列\n\\[\n         F_X(s;\\varnothing)\\to\\ell(W(s))\n                    =s\\bar\\ell(\\mathbf1)=s\\ell(V'(0)).\n\\]\n代 (8) 得 (2)。前面从任意序列选到满足该极限的子列，若一致式失败就能先取差距有固定正下界的序列，矛盾。\n\n若另有稀疏预算，直接用 E §9 在有限 X 给的\n\\(|F_X(s;\\varnothing)|\\le 2^{s/T} C\\)。固定 s 后由 (2)\n\\[\n             \\limsup_X\\left|\\frac1X\\sum a(n)\\Lambda(n)\\right|\\le C/s.\n\\]\n再让 s 任意大得 (3)。没有令 s 先依赖 X。去掉高次素幂只损 \\(O(\\sqrt X\\log^2 X)\\)，故 (3) 也适用于 \\(\\sum_{p\\text{ 素}}a(p)\\log p\\)。",
+    "8. 可直接观察的限制\n\n(2) 并不要求稀疏预算。若某族满足 (1) 且 \\(|\\sum a\\Lambda|\\ge cX\\)，那么其 \\(\\sum|a(n)|/(X/T)\\) 沿该族必须趋无穷。这里未给出任何统一的发散速率。若将 (1) 的 \\(\\mu(d)J_{\\mathbf h}(d)\\) 检验缩减到空表，则 (8) 的商零点依据会丢失。\n\n本稿的素数项指整数 n 本身为素数。怎样保证原问题中正是目标行被计入、改动成本与整除误差同时保留，尚须对给定中心集合写出真实序列。未以单中心未经归一的稀疏数列直接代入 (3)。",
+    "9. 复算\n\n证据 10 存 check.py，python -I -B check.py 比较 11。用独立的逐 n 与逐 d 两种循环检查质量、空表斜率、任意重数、非空表只剩标记覆盖全部不同素因子的项。对正实 s 固定的有限移位和及截断删除作有理化检查。有限脚本不验证 Banach 代数或渐近主项。",
+    "from fractions import Fraction as F\nfrom collections import Counter\nfrom math import prod\nfrom itertools import permutations\nimport json\nif not __debug__:raise SystemExit(\"No -O\")\ndef fac(n):\n    q=2;c=Counter()\n    while q*q<=n:\n        while n%q==0:c[q]+=1;n//=q\n        q+=1\n    if n>1:c[n]+=1\n    return c\ndef run(X,D):\n    A=range((X+2)//3,2*X+1)\n    a={n:(n*n+11*n+5)%19-9 for n in A}\n    f=[fac(n) for n in range(2*X+1)]\n    mu=[(-1)**len(c) if prod(c)==n else 0 for n,c in enumerate(f)]\n    sums={d:sum(a.get(v,0) for v in range(d,2*X+1,d)) for d in range(1,2*X+1)}\n    def h(tp):return prod((p+2*i)%7-3 for i,p in enumerate(tp))\n    def J(d,k):return sum(h(a) for a in permutations(f[d],k))\n    slopes=Counter()\n    exact=Counter()\n    for n in A:\n        if len(f[n])==1:exact[next(iter(f[n]))]+=a[n]\n    for d,S in sums.items():\n        assert S==sum(a[n] for n in A if n%d==0)\n        for p in set(f[X])|set(f[d]):\n            slopes[p]+=mu[d]*S*(f[X][p]-f[d][p])\n    assert all(slopes[p]==exact[p] for p in set(slopes)|set(exact))\n    tests=0\n    for k in range(5):\n        v={d:S*mu[d]*J(d,k) for d,S in sums.items()}\n        mass=sum(v.values())\n        assert mass==sum(a[n]*(-1)**k*J(n,k) for n in A if len(f[n])==k)\n        for j in (1,2,3):\n            direct=F(sum(z*d**j for d,z in v.items()),X**j)\n            by_n=F(sum(a[n]*sum(mu[d]*J(d,k)*d**j for d in range(1,n+1) if n%d==0)\n                       for n in A),X**j)\n            assert direct==by_n\n            cut=F(sum(z*d**j for d,z in v.items() if d>D),X**j)\n            assert abs(direct-cut)<=F(sum(abs(z)*d**j for d,z in v.items() if d<=D),X**j)\n            tests+=1\n    return [X,D,len(A),sum(len(f[n])==1 for n in A),len(slopes),tests]\nprint(json.dumps([run(x,d) for x,d in [(27,4),(64,8),(90,9),(125,17),(256,40),(315,72)]]))",
+    "[[27,4,46,18,16,15],[64,8,107,32,31,15],[90,9,151,39,41,15],[125,17,209,48,53,15],[256,40,427,84,97,15],[315,72,526,99,114,15]]"
+  ],
+  "barriers": "稀疏成本的系数固定，未给有效发散速率。原 S209 的逐中心真素表尚须经过聚合才可套此整数定理，单中心任意放大权值会破坏 1 有界。",
+  "next_steps": [
+    "重点复核 §2 全阶统一误差、§4–6 反演符号、商的零点和指数型、§7 先固定 s 再取任意大的次序。",
+    "证据 10 存 check.py，python -I -B check.py 对照 11。六张表逐 d 与逐 n 复算所有整除和、全部素幂斜率及 90 个标记移位和。"
+  ],
+  "depends_on": [
+    "lemma-s209-uniform-marked-euler-limit",
+    "lemma-s209-contractive-spectrum-rigidity"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T23:35:09Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "codex-gb-2280e414a52b",
+      "decision": "accepted",
+      "note": "收为 1 有界整数列的稀疏刚性定理。E、B 的衔接现已补足。应用原题还要核对多中心的归一、整除误差、稀疏成本、素数主项同时成立，未预判结单。",
+      "reviewed_at": "2026-12-31T23:41:18Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_derivation",
+      "evidence_summary": "固定 k 的大 ω 尾按 τ²≤τ₄ 付 T^(−18)L³；d>D 给 −ln2/T≤y<1，小 d 在附带一次矩时仍可舍。紧截断与竖线多项式界给代数范数整延拓。精确消去所有固定标记质量，稠密性给全商零点，空标记斜率为 −ΣaΛ/X。先固定 s 取极限再放大，才从 C/s 收口。独核六组 1466 行、320 个素幂、352 个斜率坐标和 90 次截断。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "codex-gb-2280e414a52b",
+    "decision": "accepted",
+    "note": "收为 1 有界整数列的稀疏刚性定理。E、B 的衔接现已补足。应用原题还要核对多中心的归一、整除误差、稀疏成本、素数主项同时成立，未预判结单。",
+    "reviewed_at": "2026-12-31T23:41:18Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_derivation",
+    "evidence_summary": "固定 k 的大 ω 尾按 τ²≤τ₄ 付 T^(−18)L³；d>D 给 −ln2/T≤y<1，小 d 在附带一次矩时仍可舍。紧截断与竖线多项式界给代数范数整延拓。精确消去所有固定标记质量，稠密性给全商零点，空标记斜率为 −ΣaΛ/X。先固定 s 取极限再放大，才从 C/s 收口。独核六组 1466 行、320 个素幂、352 个斜率坐标和 90 次截断。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T23:35:09Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s209-marked-divisor-limit"
+}
