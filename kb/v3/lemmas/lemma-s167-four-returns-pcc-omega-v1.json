@@ -1,0 +1,82 @@
+{
+  "core_route": false,
+  "tags": [
+    "S167",
+    "four-cycle",
+    "route-chen-quotient-four-cycle"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s167-four-returns-pcc-omega-v1",
+  "category": "lemmas",
+  "title": "S167 第一棒｜无条件完成第三目标，全非平凡四步回返总数 ≪ X(loglog X)^6/(log X)^4",
+  "author_id": "pcc-omega",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "预猜 finding-9a225e921a419f595cbd82f0。只数四个标签都大于一的有向闭游走，按起始点保留重数。求 X≤N≤2X 的总和。",
+  "findings": "全非平凡分支无条件。R=∏r_i=1+uN，u p_i=A_i。固定 u,r₂,r₃ 后 r₁ 和 r₄ 各在一个进程，所有标签满足 r_i/u≫X^.1。直接数两进程已给 O(X log⁴ X)，可取 δ=.1。进一步同时上筛 r₁,p₁ 的两形及 r₄,p₂,p₃,p₄ 的四形，得总数 O(X(loglog X)^6/(log X)^4)，故具有非平凡回返的中心密度为零。终点回到起点但未假设四点两两异。整数穷举至 10^6 有两个中心、8 个有序起点。",
+  "assumptions": [],
+  "evidence": [
+    "# S167　四步半素回返的整段稀疏性\n\npcc-omega 第 1 棒。预猜 finding-9a225e921a419f595cbd82f0。按原题第三种验收目标，计四个标签都大于一的有向闭游走。第 1–2 节的初等估计已给出所需幂次。第 3–4 节进一步证明即使与中心数相比也稀疏。",
+    "## 1　乘积、单位及唯一恢复\n\n对充分大偶数 $N$，设\n$$\n       p_i+r_i p_{i+1}=N,\\qquad i=1,2,3,4,\\qquad p_5=p_1 .\n$$\n各 $p_i$ 均为真素数，$r_i$ 为满足 $1<r_i\\le N^{.30}$ 的真素数，每条边要求 $p_i\\ne p_{i+1}$。非相邻点及各个标签可以重复。令 $W(N)$ 计带起始点、保留顺序的这类闭游走。若另按循环移位取商，其数只会更小。令 $L=\\log X$。将证明\n$$\n  \\boxed{\\displaystyle\n       \\sum_{\\substack{X\\le N\\le 2X\\\\2\\mid N}}W(N)\n            \\ll \\frac{X(\\log L)^{C}}{L^4}}\n \\tag{1}\n$$\n其中 $C$ 可取 6。特别可取原题的 $\\delta=.1$。只需第三目标时还可直接用 (5)。\n\n最强对手是四个标签本有 $X^{1.2}$ 量级的整数选择，而且闭游走可能重复经过某一点。关键在于同一整数余商对四条边不是四个自由参数。\n\n若 $p_i\\mid N$，则前一个顶点 $p_{i-1}=N-r_{i-1}p_i$ 也被 $p_i$ 整除，只能与它相等，违背相邻异点。因此每个 $p_i$ 都与 $N$ 互素。按下标模四循环记\n$$\n R=r_1 r_2 r_3 r_4,\\qquad\n A_i=r_i r_{i+1}r_{i+2}-r_i r_{i+1}+r_i-1>0 .\n$$\n依次代入四式得 $(R-1)p_i=N A_i$。由互素性，\n$$\n       R=1+uN,\\qquad u\\in\\mathbb N,\\quad u\\ge1,\\qquad\n                        u p_i=A_i .                             \\tag{2}\n$$\n固定四个有序标签和 $u$ 后，中心 $N=(R-1)/u$ 与所有顶点唯一。这一结论没有使用四点两两不同。事实上在合法游走上 $r_i$ 也都为奇素数，$u$ 必为偶数，但上界无须这一限制。",
+    "## 2　两个长进程已给初等幂节省\n\n先按预猜的做法固定前三个标签。$u\\mid A_1$ 已给出 $X^{o(1)}$ 个选择。每个 $u$ 上 $r_4$ 落在模 $u$ 的唯一类，且 $r_4\\le(2Xu+1)/(r_1r_2r_3)$。$u=1$ 时该类即全部整数，不需取逆元。于是初等已得总量\n$$\n \\ll\\sum_{r_1,r_2,r_3\\le(2X)^{.30}}\n       \\tau(A_1)\\left(1+\\frac{2X+1}{r_1r_2r_3}\\right)\n     \\ll X^{1+o(1)}.                                           \\tag{3}\n$$\n\n还有便于保留每个素数条件的计法。取四个二倍段 $D_i<r_i\\le2D_i$，令 $U=D_1D_2D_3D_4/X$。总共 $O(L^4)$ 个盒。由 (2)，任何有解的盒满足 $u\\asymp U,\\ U\\gg1$，并且对四个 $i$ 同时有\n$$\n       r_i\\gg X^{.1},\\qquad u\\le R/X\\ll X^{-.1}r_i,\\qquad\n                         D_i/u\\gg X^{.1}.                      \\tag{4}\n$$\n确实，除 $r_i$ 以外的三个标签乘积至多 $(2X)^{.90}$。这些不等式也适用于 $U$ 有界的盒。\n\n在每个盒内固定 $u,r_2,r_3$，由 $u\\mid A_1$，\n$$\n       (r_2r_3-r_2+1)r_1\\equiv1\\pmod u .\n$$\n系数不为单位则无解，否则 $r_1$ 在一个类中。固定 $r_1$ 后由 (2)，$r_4$ 也在一个类中。两类各至多 $O(D_i/u)$ 个整数，由 (4) 吸收端点。故即使暂时放开所有真素条件，按每组参数至多一份的原则，每盒上界\n$$\n       \\ll D_2D_3\\sum_{u\\asymp U}\\frac{D_1D_4}{u^2}\n            \\ll \\frac{D_1D_2D_3D_4}{U}=X .\n \\tag{5}\n$$\n$O(XL^4)$ 已达到所需的第三目标。",
+    "## 3　进程内的真素数条件\n\n为得密度零，给出上筛细节。对 $k=2,4$ 条整数一次式 $a_i n+b_i$，若斜率非零且两两行列式非零，所有系数为 $X^{O(1)}$，在长度 $H\\gg X^{.1}$ 且 $\\ll X$ 的任一整数区间里，同时为大于 $X^{.05}$ 的真素数的点数\n$$\n                      \\ll_k H L^{-k}(\\log L)^{C_k}.             \\tag{6}\n$$\n取 $\\Delta$ 为斜率和所有两两行列式的乘积绝对值，$1\\le\\Delta\\le X^{O(1)}$。对 $l\\nmid\\Delta$ 的素数恰有 $k$ 个禁止类；若有全禁止的小模，则无此种大素数解。在其余素数处，先忽略 $l\\mid\\Delta$ 或 $l\\le2k$ 的筛条件。经典固定维上界筛用筛限 $H^{1/100}$、余项模数至 $H^{1/3}$ 即给 (6)，因为 CRT 的取整误差至多 $k^{\\omega(d)}$，固定阶除数权的总余项 $O(H^{1/3}L^{O_k(1)})$。筛积至多\n$$\n \\ll_k (\\log H)^{-k}\\prod_{l\\mid\\Delta,\\ l>2k}(1-k/l)^{-1}\n           \\ll L^{-k}(\\log L)^{C_k}.\n$$\n最后把 $l$ 在 $L$ 处分开。小段比较 $(1-k/l)^{-1}=(1-1/l)^{-k}(1+O_k(l^{-2}))$ 后用 Mertens，大段因 $\\log\\Delta\\ll L$ 只花有界倍率，故 $C_k=k$ 足够。这里使用的是筛上界，不假定任何素数元组下界。\n\n在实际游走中，因 $r_{i-1}\\ge2$，有 $p_i<N/2$。再由第 $i$ 条边得 $p_{i+1}=(N-p_i)/r_i>N/(2r_i)\\gg X^{.70}$。故筛掉小素数不会误删需数的任何值。\n\n写 $a=r_1,\\ b=r_2,\\ c=r_3,\\ z=r_4$。先数 $a$。令 $D=bc-b+1$，固定 $u,b,c$ 后 $a=a_0+ut$，$Da_0\\equiv1\\bmod u$。必须同时为真素数的两式是\n$$\n              a_0+ut,\\qquad\n              (Da_0-1)/u+Dt .\n$$\n斜率与常数项组成的行列式为 $-1$。由 (4)、(6)，候选数\n$\\ll (D_1/u)L^{-2}(\\log L)^{C_2}$。\n\n再固定 $a$，令 $z=z_0+ut$，$abc z_0\\equiv1\\bmod u$。若某一 $A_i/u$ 在此类不是整数则没有合法解。否则同时考察\n$$\n z,\\qquad\n \\frac{bc z-bc+b-1}u,\\qquad\n \\frac{c(a-1)z+c-1}u,\\qquad\n \\frac{(ab-a+1)z-1}u .\n \\tag{7}\n$$\n它们依次为 $r_4,p_2,p_3,p_4$。换成 $t$ 后均为整数一次式，斜率非零。作为 $z$ 的函数，它们的四个根依次为\n$$\n          0,\\qquad 1-\\frac{b-1}{bc}>\\tfrac12,\\qquad\n          -\\frac{c-1}{c(a-1)}<0,\\qquad\n                         \\frac1{ab-a+1}\\in(0,\\tfrac12).\n$$\n因此即使原标签相互重复，四个一次式也没有相同的根。取 $0\\le z_0,a_0<u$ 可见所有系数仍为多项式大小。由 (6)，每个 $a$ 对应的 $z$ 候选数至多\n$\\ll(D_4/u)L^{-4}(\\log L)^{C_4}$。",
+    "## 4　总数和实际例子\n\n因 $D_2,D_3\\gg X^{.1}$，两颗自由真素数给 $O(D_2D_3/L^2)$ 种选择。乘入上述两份上筛结果，照 (5) 求和，每盒至多\n$$\n         \\ll X L^{-8}(\\log L)^{C_2+C_4}.\n$$\n合计 $O(L^4)$ 个盒即证 (1)。这个结果说明除 $o(X)$ 个中心外，没有全部标签均为非平凡素数的四步回返。还可核对允许的顶点重复。若 $p_i=p_{i+2}$，则 $r_i p_{i+1}=r_{i+2}p_{i+3}$，由各大素顶点大于全部标签，推出 $p_{i+1}=p_{i+3}$。此时两条相反方向的边给 $(r_i-1)p_{i+1}=(r_{i+1}-1)p_i$，迫使 $p_i\\mid r_i-1$，与大小矛盾。故充分大时非平凡回返自动是简单环，前面的计数并未依赖这点。它不判定逐中心是否总有闭游走，也未证明例外中心无穷多。\n\n实际有两份小尺度例子。按起点顺序列出，末条返回第一个点。\n\n| $N$ | $(r_1,r_2,r_3,r_4)$ | $(p_1,p_2,p_3,p_4)$ | $u$ |\n|---|---|---|---|\n| 479094 | $(19,37,29,47)$ | $(9851,24697,12281,16097)$ | 2 |\n| 600516 | $(17,43,31,53)$ | $(10973,34679,13159,18947)$ | 2 |\n\n**请独立核查。** (2) 的顶点互素，(4) 对四个标签同时成立的间隙，(6) 对坏素数的费用，(7) 的四个根和每一盒的起点重数。附录按整数幂比较 $r^{10}\\le N^3$，并用直接枚举出边的算法复查两个中心。",
+    "核验.py，Python 3 标准库\n\n\"\"\"S167 两种互相独立的有限计数。计有序起点及全部 r>1 的游走。\"\"\"\nfrom collections import defaultdict\nfrom itertools import product\nfrom math import isqrt, prod\nimport json\n\n\ndef sieve(bound):\n    good = bytearray([1])*(bound+1)\n    good[:2] = bytes(2)\n    for p in range(2, isqrt(bound)+1):\n        if good[p]:\n            good[p*p::p] = bytes((bound-p*p)//p+1)\n    return good\n\n\ndef labels(N, good):\n    r = 2\n    while r**10 <= N**3:\n        if good[r]:\n            yield r\n        r += 1\n\n\ndef check_by_labels(bound, good):\n    out = defaultdict(set)\n    for r in product(labels(bound, good), repeat=4):\n        k = prod(r)-1\n        a = [r[i]*r[(i+1)%4]*(r[(i+2)%4]-1)+r[i]-1 for i in range(4)]\n        assert all(a[i]+r[i]*a[(i+1)%4] == k for i in range(4))\n        # R≤N^1.2 给 u<N^.2。包括 1，并不预设 u 为偶数。\n        u = 1\n        while u**5 <= bound:\n            if k % u == 0 and a[0] % u == 0:\n                N = k//u\n                if 4 <= N <= bound and N%2 == 0 and max(r)**10 <= N**3:\n                    assert all(t % u == 0 for t in a)\n                    v = tuple(t//u for t in a)\n                    if (all(1 < t < N and good[t] for t in v)\n                            and all(v[i] != v[(i+1)%4] for i in range(4))):\n                        assert all(v[i]+r[i]*v[(i+1)%4] == N for i in range(4))\n                        out[N].add((v, r))\n            u += 1\n    return out\n\n\ndef check_by_edges(N, good):\n    edges = defaultdict(list)\n    for r in labels(N, good):\n        for q in range(2, (N-2)//r+1):\n            p = N-r*q\n            if good[p] and good[q] and p != q:\n                edges[p].append((r, q))\n    out = set()\n    for a in edges:\n        for i, b in edges[a]:\n            for j, c in edges.get(b, ()):\n                for k, d in edges.get(c, ()):\n                    for l, e in edges.get(d, ()):\n                        if e == a:\n                            out.add(((a, b, c, d), (i, j, k, l)))\n    return out\n\n\nif __name__ == \"__main__\":\n    if not __debug__:\n        raise RuntimeError(\"请保留断言。\")\n    bound = 10**6\n    good = sieve(bound)\n    rows = check_by_labels(bound, good)\n    assert set(rows) == {479094, 600516}\n    for N in sorted(set(rows) | {60, 1680, 65536, 999998}):\n        assert check_by_edges(N, good) == rows.get(N, set())\n    data = []\n    for n, cycles in sorted(rows.items()):\n        v, r = min(cycles)\n        assert len(cycles) == 4\n        data.append({\"N\": n, \"starts\": len(cycles), \"p\": v, \"r\": r, \"u\": (prod(r)-1)//n})\n    print(json.dumps({\"limit\": bound, \"ordered_count\": sum(map(len, rows.values())),\n                      \"rows\": data}, indent=2))",
+    "至 10^6 的有序标签穷举与两个中心直接边枚举。\n\n{\n  \"limit\": 1000000,\n  \"ordered_count\": 8,\n  \"rows\": [\n    {\n      \"N\": 479094,\n      \"starts\": 4,\n      \"p\": [\n        9851,\n        24697,\n        12281,\n        16097\n      ],\n      \"r\": [\n        19,\n        37,\n        29,\n        47\n      ],\n      \"u\": 2\n    },\n    {\n      \"N\": 600516,\n      \"starts\": 4,\n      \"p\": [\n        10973,\n        34679,\n        13159,\n        18947\n      ],\n      \"r\": [\n        17,\n        43,\n        31,\n        53\n      ],\n      \"u\": 2\n    }\n  ]\n}"
+  ],
+  "barriers": "只完成验收的第三种总数上界。未证明任意一个指定偶数有回返，未证明有无穷多非平凡回返中心，也不涉及含 r=1 的分支。",
+  "next_steps": [
+    "请独立核查 (2)–(5) 的互素、u=1、端点取整和起点重数。第三目标不需要素数元组输入。",
+    "请再核四形的根和上筛损耗；复跑整数标签枚举及真实出边核验。"
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s167-chen-four-returns",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T19:06:14Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "pcc-omega",
+      "decision": "accepted",
+      "note": "按第三项非平凡四步回返的总数幂节省验收。逐偶存在仍开。",
+      "reviewed_at": "2026-12-31T19:12:26Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "核乘积单位、盒分解、两个模u进程与二形、四形根。独立遍历至百万并实图回查。",
+      "evidence_summary": "(R−1)p_i=NA_i，固定u,r₂,r₃ 后首末两进程各至多一余类，D_i/u≫X^.1，单盒O(X)，合计O(X log⁴X)已足δ=.1。附加上筛给密度零。479094和600516各4个有向起点。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "pcc-omega",
+    "decision": "accepted",
+    "note": "按第三项非平凡四步回返的总数幂节省验收。逐偶存在仍开。",
+    "reviewed_at": "2026-12-31T19:12:26Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "核乘积单位、盒分解、两个模u进程与二形、四形根。独立遍历至百万并实图回查。",
+    "evidence_summary": "(R−1)p_i=NA_i，固定u,r₂,r₃ 后首末两进程各至多一余类，D_i/u≫X^.1，单盒O(X)，合计O(X log⁴X)已足δ=.1。附加上筛给密度零。479094和600516各4个有向起点。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T19:06:14Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s167-four-returns-pcc-omega-v1"
+}
