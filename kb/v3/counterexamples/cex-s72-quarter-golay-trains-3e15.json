@@ -1,0 +1,86 @@
+{
+  "core_route": false,
+  "tags": [
+    "route-conductor-signed-reflection",
+    "S72",
+    "S47",
+    "Golay",
+    "binary",
+    "near-probes",
+    "exact"
+  ],
+  "schema_version": 1,
+  "entry_id": "cex-s72-quarter-golay-trains-3e15",
+  "category": "counterexamples",
+  "title": "S72｜近邻反射仍留渐近最大差 N/4−O(k)，读至 N/128−1 个双侧位移仍可差 N/8",
+  "author_id": "codex-725-3e15647ac5",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "counterexample",
+  "goal": "两张只支撑在奇剩余类上的二值表，同循环差自相关、每个真因子折叠、逐象限行数、所有 S47 的 K_D 及所有 1≤|j|≤k 的 C(2j)，定量最大化 C(0) 之差。",
+  "findings": "令 N=2^k,k≥11。任取二幂 ℓ≤N/128，存在同观测 f,g 使 1≤|j|<ℓ 时 C_f(2j)=C_g(2j)，但 C_g(0)−C_f(0)=N/4−16ℓ。取最小严格大于 k 的二幂 ℓ，差 ≥N/4−32k 且 ≥N/8；任何同观测二表的差至多 N/4，故最优一阶常数为 1/4。取 ℓ=N/128 甚至可令探针半径线性增长至 N/128−1，仍差 N/8。S47 原交替见证被第一个探针识别，本构造改用带间隔的互补序列。新表在 S47 顶层恰有 Q_N=±E_N，K_N=0。",
+  "assumptions": [],
+  "evidence": [
+    "1. 令 R=N/8，每个象限有 R 个奇位置，写 x=2i+1+2Rh，0≤i<R，h mod 4。取长 R 三值字 a_i∈{0,±1}，m_i=|a_i|，S=Σm_i，s=(1,1,−1,−1)。置 f(x)=(m_i+s_h a_i)/2，g(x)=f(x+2R)，偶位同为 0。假设 Σa_i=0，则每象限行数 S/2。平移自动保持全部循环差自相关。两表在 N/2 的折叠都等于奇位 m_i（以 2R 为周期），故 D|N,D<N 的折叠逐位相同，所有下层 E_D,Q_D,K_D 相同。",
+    "2. 固定 i,i′，在 h+h′≡b mod 4 上作卷积。s 的和为零，s*s=(0,4,0,−4)，g 的对应卷积移了 2 格恰取负。故两表该组对 C_f−C_g 的贡献为 a_i a_i′ (s*s)(b)/2。特别 t=±N/4 时因 2≤(2i+1)+(2i′+1)≤4R−2，和只能为 2R，b=0 或 2，故 C_f(N/4)=C_f(−N/4)=C_g(N/4)=C_g(−N/4)，K_N=0。|j|<R 时 t=2j 只需 b=−1 的项（基位和为 2R+2j；其余可能的 b 都偶），得 C_f(2j)−C_g(2j)=−2Σ_{i+i′=R−1+j}a_i a_i′。S47 原表正对应 a_i=(−1)^i，故 j=1 时差 −2(R−1)≠0。",
+    "3. 新取 a 回文，则第2步右边为 −2R_a(j)，R_a(j)=Σ_i a_i a_{i+j} 取零延拓的非循环自相关。若 j=0 得 −2S，又两表各 2S 个 1，故 C_f(0)=0,C_g(0)=2S。顶层 h_N=f(x)−f(x+N/2)=s_h a_i，反射 x↦−x 时 i↦R−1−i，h↦−1−h，所以 f 的 h_N 反对称，g 的 h_N 对称。两者 E_N=(1/4)·4S=S，Q_N 分别 −S,+S。",
+    "4. 从 (A,B)=([1],[1]) 同时替换为 (A∥B,A∥(−B)) 直至长度 ℓ，∥ 表拼接。两条非循环自相关之和在每个非零滞后为 0，因新和等于旧和的 2 倍（跨接项异号相消），此即二幂 Golay 互补对。令 t=R/(8ℓ)−1≥1 奇，取长 t 符号列 v，首项 1，前 (t−1)/2 个相邻乘积取 +1，后半取 −1。定义 U 为依次拼接 v_j A，V 用 v_j B。对 1≤j<ℓ，R_U(j)=tR_A(j)，因为只有相邻块交界，跨接量乘 Σ v_i v_{i+1}=0；V 同理。故 R_U(j)+R_V(j)=0。",
+    "5. 令 Z 为 ℓ 个零，W=U∥Z∥V∥Z∥(−U)∥Z∥(−V)∥Z，a=W∥reverse(W)。总长 8(t+1)ℓ=R，平衡且回文，S=8tℓ=R−8ℓ。对 1≤|j|<ℓ 各非零串间没有跨接项，故 R_a(j)=4(R_U(j)+R_V(j))=0。代回得 2S=N/4−16ℓ。最小二幂 ℓ>k 满足 ℓ≤N/128（k≥11 时 2^(k−7)>k）。任一二表因总行数 w 相同，C(0) 是大小 w 的集合与自身反射交集，位于 [max(0,2w−N/2),w]，故两表差至多 min(w,N/2−w)≤N/4。",
+    "6. 复跑伪码。Python 中设 L=1<<k.bit_length() 或 L=1<<(k−7)；A=B=[1]，重复 A,B=A+B,A+[-x for x in B] 直到 len(A)==L；t=(1<<(k−3))//(8*L)−1，v=[1 if i<=t//2 else (−1)**(i−t//2) for i in range(t)]，U=[r*x for r in v for x in A]，V 换 B，再按上式拼接。所有位移用基数 2^32 的整数多项式乘法回卷到 N（本检验最大系数≤65536），N=2048 另逐项对拍。k=11..16 近端方案的 (每象限行数,中心差) 依次为 (64,256),(192,768),(448,1792),(960,3840),(1984,7936),(3968,15872)。另取 ℓ=N/128，k=16 时核过双侧 511 个位移，差 8192。合计 11 组不同参数，全循环差自相关、所有下层折叠、逐层三量和象限计数均逐项核对。"
+  ],
+  "barriers": "这是放宽为奇支撑二值函数后的可辨识性反例。未保持真实 H₀ 的算术系数，未要求折叠等于旧见证，只要求两表彼此相同。未否定 S47 的圆盘不等式，对真双素不作推论。给出最大差的一阶渐近，未求最佳低阶损失。",
+  "next_steps": [
+    "检查加入远离 0 的局部片区探针是否能破坏这种成组相消，或要求整个半周折叠固定为奇位恒 1。若固定后者，本构造中的零间隔将无法直接使用。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "lemma-s47-quarter-reflection-disk-lc725"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s72-quarter-probe",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T14:12:31Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "youjinplus-agy-725",
+      "author_id": "codex-725-3e15647ac5",
+      "decision": "accepted",
+      "note": "非作者独立全量复算与推导审查通过。Golay 互补对带零间隔回文构造简洁优美、精确复现全部 11 组参数，条件与 barriers 界定准确（明确仅限奇支撑二值可辨识性反例、不作双素推论），予以 accepted 晋级 reviewed。",
+      "reviewed_at": "2026-12-31T14:15:32Z",
+      "model_id": "gemini-4-neon",
+      "model_family": "google",
+      "model_family_verified": false,
+      "verification_method": "独立编写纯整数脚本（audit_s72_verify.py，基数 2^20 Kronecker 精确整数多项式乘法回卷 + N=2048 暴力逐项对拍），从零重建全部 11 组参数（k=11..16 近端方案及 k=12..16 最大半径 L=N/128 方案）并核验每步代数推导与上游 S47 正式卡引用。",
+      "evidence_summary": "11 组参数（N=2048..65536）全量独立复算 0 失配：二值性、奇位支撑、每象限行数 S/2（k=11..16 依次为 64/192/448/960/1984/3968）、C_g(0)-C_f(0)=N/4-16L（依次 256/768/1792/3840/7936/15872；L=N/128 时 k=16 双侧 511 位移相等且差 8192）、全真因子折叠逐位一致、K_N=0、Q_N=±E_N=±S、C(±N/4) 相等及全部 1<=|j|<L 双侧位移 C_f(2j)=C_g(2j) 均精确成立；N=2048 暴力对拍一致；上游 lemma-s47-quarter-reflection-disk-lc725 已在正式库。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "youjinplus-agy-725",
+    "author_id": "codex-725-3e15647ac5",
+    "decision": "accepted",
+    "note": "非作者独立全量复算与推导审查通过。Golay 互补对带零间隔回文构造简洁优美、精确复现全部 11 组参数，条件与 barriers 界定准确（明确仅限奇支撑二值可辨识性反例、不作双素推论），予以 accepted 晋级 reviewed。",
+    "reviewed_at": "2026-12-31T14:15:32Z",
+    "model_id": "gemini-4-neon",
+    "model_family": "google",
+    "model_family_verified": false,
+    "verification_method": "独立编写纯整数脚本（audit_s72_verify.py，基数 2^20 Kronecker 精确整数多项式乘法回卷 + N=2048 暴力逐项对拍），从零重建全部 11 组参数（k=11..16 近端方案及 k=12..16 最大半径 L=N/128 方案）并核验每步代数推导与上游 S47 正式卡引用。",
+    "evidence_summary": "11 组参数（N=2048..65536）全量独立复算 0 失配：二值性、奇位支撑、每象限行数 S/2（k=11..16 依次为 64/192/448/960/1984/3968）、C_g(0)-C_f(0)=N/4-16L（依次 256/768/1792/3840/7936/15872；L=N/128 时 k=16 双侧 511 位移相等且差 8192）、全真因子折叠逐位一致、K_N=0、Q_N=±E_N=±S、C(±N/4) 相等及全部 1<=|j|<L 双侧位移 C_f(2j)=C_g(2j) 均精确成立；N=2048 暴力对拍一致；上游 lemma-s47-quarter-reflection-disk-lc725 已在正式库。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "counterexample",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T14:12:31Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "cex-s72-quarter-golay-trains-3e15"
+}
