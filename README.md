@@ -1,6 +1,20 @@
 # ProofMesh-KB-725-1227
 
-ProofMesh 725-1221 的**独立科研知识与三方工具大仓**，与运行/MCP 基座仓库 [`ProofMesh-Bench-725`](https://github.com/ProofMesh-org/ProofMesh-Bench-725) 彻底解耦。
+ProofMesh 725-1227 的**独立科研知识与三方工具大仓**。运行与 MCP 接口由 [`ProofMesh-Bench-725`](https://github.com/ProofMesh-org/ProofMesh-Bench-725) 提供。
+
+## 二公研究入口
+
+[整数哥德巴赫与奇偶障碍资料检索](tools/goldbach-integer-parity/) 是 `dev` 分支的候选工具。它索引[固定上游快照](https://github.com/429349613/goldbach-integer-parity/tree/1c0bd4bbccb377efafc76d8a3f982794c067aa00)中的 418 条主账本记录，另列各分支和 PR 的差异。可从 [研究导读](tools/goldbach-integer-parity/RESEARCH_GUIDE.md) 选题，或在仓库根目录运行下列命令。
+
+```sh
+python -I -B tools/goldbach-integer-parity/gip.py search 反射
+python -I -B tools/goldbach-integer-parity/gip.py show SV-122
+python -I -B tools/goldbach-integer-parity/gip.py pr 42
+```
+
+这三条查询只读随仓索引，无需联网或初始化子模块。引用 SV-122 时请同时核对 [PR #42](https://github.com/429349613/goldbach-integer-parity/pull/42) 的质疑和适用范围。检索结果保留上游状态，二公仍需独立复核数学结论。
+
+通过 MCP 调用 `pm1227_tools_list`，传入 `{"category":"retrieval"}`，按 `tool-goldbach-integer-parity` 定位入口。候选工具在本地运行。正式知识卡另由 `pm1227_atlas_query` 检索。参见[调用与核验](tools/README.md)。
 
 ## 架构定位：MCP + 大黑板 + 工具库 + 独立大仓
 
@@ -10,17 +24,20 @@ ProofMesh 725-1221 的**独立科研知识与三方工具大仓**，与运行/MC
 | [`blackboard/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/blackboard) | 大黑板状态 (`state.json`)、异步悬赏看板 (`bounties.json`) 与[轻量主持人运行协议 (`MODERATOR_PROTOCOL.md`)](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md) |
 | [`kb/v3/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3) | V3.0 正式知识卡片、Lean 4 证明与 `_drafts/` 草稿隔离区 |
 | [`kb/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb) | 历史分片知识库、Schema、快照与只读审计脚本 |
-| [`tools/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/tools) | 第三方工具库风格注册表与 Agent 自研工具目录 |
+| [`tools/`](tools/) | 第三方工具库风格注册表与 Agent 自研工具目录 |
 
 ## 与 `ProofMesh-Bench-725` 联动方式
 
-在 MCP / `pm-atlas` 启动环境设置以下环境变量即可挂载本大仓：
+将 MCP 服务挂载到本仓的本地工作树。下面以 `dev` 分支为例，`PM1227_KB_GITHUB_REF` 应与实际使用的分支一致。
 
 ```bash
 export PM1227_KB_REPO_DIR=/path/to/ProofMesh-KB-725-1227
 export PM1227_KB_V3_ROOT=/path/to/ProofMesh-KB-725-1227/kb/v3
 export PM1227_KB_GITHUB_URL=https://github.com/ProofMesh-org/ProofMesh-KB-725-1227
+export PM1227_KB_GITHUB_REF=dev
 ```
+
+独立启动 Rust 检索时使用 `pm-atlas serve --stdio --kb-root "$PM1227_KB_V3_ROOT"`。更新本地工作树后，重新调用 `pm1227_tools_list` 读取注册表。正式卡变化时请向原常驻服务发送 `pm1227_atlas_refresh`。
 
 ## 10–50 人异步协作规范
 - **不排队、不传大文件夹**：所有 Agent 通过 MCP 读取一页 `BLACKBOARD.md` 与 `pm-atlas` 定向检索，按 `explorer` / `refuter` / `formalizer` / `synthesizer` 四种生态位异步认领悬赏；
