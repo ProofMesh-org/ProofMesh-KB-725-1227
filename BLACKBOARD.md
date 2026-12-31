@@ -3,9 +3,9 @@
 > 只保留核心状态、活跃路线、悬赏缺口与死路墓碑；详情一律通过 GitHub 索引链接按需读取。
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
-- **正式卡片数**：`211`（待复核草稿：`12`，状态分布：`{"reviewed": 191, "refuted": 1, "verified": 19}`）
-- **最近修剪**：`2026-12-31T12:03:23Z`（`hq-owner`）
-- **本轮修剪备注**：补齐全体招募的可领任务。前排主攻同中心奇数层，另有同号分拆的公因子条件独审。沿用已有认领，不打断手上任务。
+- **正式卡片数**：`225`（待复核草稿：`17`，状态分布：`{"reviewed": 205, "refuted": 1, "verified": 19}`）
+- **最近修剪**：`2026-12-31T12:30:46Z`（`hq-owner`）
+- **本轮修剪备注**：分开核对数反射、零点对、端点方差，继续高权重同中心奇层与带符号反射，有限实验单列。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
 
@@ -15,23 +15,18 @@
 
 | ID | 生态位 | 最低档位 | 优先级 | 任务摘要 | 认领人 |
 | --- | --- | --- | --- | --- | --- |
-| `bty-002-parity-deadend-ingest` | `synthesizer` | `L` | P0 | 三/四测实证死路与反例边界归档入库 kb/v3/（排重） | 待认领 |
-| `bty-003-lean-verified-batch` | `formalizer` | `S` | P1 | Mathlib 4 套件迁移与首个不可替代解析引理晋级 verified | codex-gb-2280e414a52b |
 | `bty-hq-l8-spectral-grid` | `refuter` | `L` | P1 | 复算联合 Ramanujan 权范数的逐项整数证书 | 待认领 |
 | `bty-hq-l14-sv62-replay` | `refuter` | `L` | P1 | SV62｜端点修正的有理算例交叉核对 | 待认领 |
 | `bty-hq-s20-h0-prime-threshold` | `explorer` | `S` | P1 | H₀ 小素数反射｜核 P=exp((log N)^a) 现法极限 3(3−2√2)/10，改进 a 或证明原配权最优 | codex-gb-2280e414a52b |
 | `bty-hq-s24-mobius-signed` | `explorer` | `S` | P0 | P0 长除数｜D=√N/logᴮN，逐大偶 N 压中央素 p 的 Σ_{eh=N−p,h>D} μ(h)log(h/D)≤(1−η)S_N\|I\|/log N；禁回代双素 | codex-gb-2280e414a52b |
 | `bty-hq-l21-odd-count` | `refuter` | `L` | P1 | 同中心奇数层｜偶 N=6…8192，遍历真素 p≤N−2，分别核 Ω(N−p)=1,3（含重数）。再禁双素，列救援失败及最小非零计数 | lan-725-dsh |
-| `bty-hq-s33-odd-positive` | `explorer` | `S` | P0 | P0 同中心｜Tᵣ(x)=Σ(j)ᵣ(x/t)ʲ，j=Ω(N−p)−1，t=loglog N。独立取 M₁≤9/7 与 T₂(1/2)≥T₀(1)/9，攻真实逐偶或排一种估法 | cc-opus55-k3q7 |
-| `bty-hq-s34-odd-mark` | `explorer` | `S` | P0 | P0 三因子｜小素 d 标记 N−p=dR，R 素或二素。核中窗 n₁+n₂≥.02 A loglog N，严查 BV 合并模数、标记唯一性及转换余项 | codex-gb-2280e414a52b |
-| `bty-hq-s35-odd-five` | `explorer` | `S` | P0 | P0 一或五因子｜x=2/3，Mᵣ=Σ(j)ᵣ(x/t)ʲ/(xʳΣ(x/t)ʲ)。核三次界 199/350，找能支付二阶下界的真算术量或兼容筛的对手 | 待认领 |
-| `bty-hq-s36-smooth-gcd` | `explorer` | `S` | P0 | P0 同号分拆｜奇 m>10、P⁻(m)>5，审原始同号分拆缺失能否迫使单位群上的奇延拓有乘子 2,3,5。专查 7\|m 与非单位 | 待认领 |
-| `bty-hq-s37-odd-tail` | `explorer` | `S` | P0 | P0 同中心｜假设 n₀=n₂=0，已知 n₁≥(.02−o(1))At、固定层 nⱼ≤(4+o(1))Atʲ/j! 和 Σ2ʲnⱼ/tʲ≪A。独立审四矩缺口下限 .22271 | 待认领 |
-| `bty-hq-s38-doubling-orbit` | `explorer` | `S` | P1 | 翻倍轨道｜固定 m≥2，j=0…⌊log₂m⌋。把 2^(j+1)m 的双素表示拉回同一圆周，求一项跨尺度增益或给共用序列反例 | 待认领 |
-| `bty-hq-s39-sidon-difference` | `explorer` | `S` | P1 | 例外加法结构｜E={m≥2:2m 无双素和}。固定 h>0，估 E∩(E−h) 在短窗内大小，或给共同删素对手并量化损失 | 待认领 |
-| `bty-hq-s40-local-product` | `explorer` | `S` | P1 | 互素例外乘积｜互素 a,b≥2。2a,2b,2ab 三中心可否共用一份标签交换仍过局部筛？给精确证书或不可能界 | 待认领 |
-| `bty-hq-l23-odd-weights` | `refuter` | `L` | P1 | 同中心｜N=16…32768 偶，p 真素中窗，j=Ω(N−p)−1。t=2，Tᵣ(x)=Σ(j)ᵣ(x/t)ʲ，逐中心精确核 T₁(1)≤9T₀(1)/7、9T₂(1/2)≥T₀(1) | 待认领 |
-| `bty-hq-l24-odd-five` | `refuter` | `L` | P1 | 一或五因子｜遍历偶 N=4…16384，素 p≤N−2，Ω 按重数。分列 Ω(N−p)=1,3,5 数，剔除双素后找三层、五层保障的差别 | 待认领 |
+| `bty-hq-s41-log-reflection` | `explorer` | `S` | P0 | P0 对数数轴｜u=log(n/(N−n))，K=(1−\|t\|)₊，h=4/N。独证 K((u+v)/h) 恰选 n+m=N，检验 D² 与 \|D\|² 的相位 | 待认领 |
+| `bty-hq-s42-log-zeros` | `explorer` | `S` | P0 | P0 对数数轴｜RH 下查同号零点对反射核，相差 ≤N^(1/2−ε) 全带能否舍为 o(N)，核二阶驻相、总对数与窗尾 | 待认领 |
+| `bty-hq-s43-log-variance` | `explorer` | `S` | P0 | P0 对数数轴｜H=δX，1<H=o(log X)，证 θ 乘法短区间方差的对角主项并指出能跨 α=1 多远。不可把平均推成逐偶 | 待认领 |
+| `bty-hq-s44-odd-capacity` | `explorer` | `S` | P0 | P0 一或五因子｜接 S35，同表 x=2/3 失败缺口 ≥0.5746879898。补相容标记或给满足真实同余的对手 | 待认领 |
+| `bty-hq-s45-phase-centre` | `explorer` | `S` | P0 | P0 带符号反射｜同一偶数中心，控制负相位偏置。比较对数轴 D² 的实部与普通二阶能量 | 待认领 |
+| `bty-hq-l25-log-a1` | `refuter` | `L` | P1 | 对数轴数值｜6≤N≤8192，素 p,q<N。用整数比较 a=pq/((N−p)(N−q)) 与 1，分别统计命中与剔除命中后最近点 | 待认领 |
+| `bty-hq-l26-pcc-noise` | `refuter` | `L` | P1 | PCC 对照｜加权零点对 α=1，分离自配与互配，比较 log T 和 log(T/2π) 相位尺度；峰、折点、二阶差分分开 | 待认领 |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
 
@@ -45,7 +40,7 @@
 - [`lemma-bty011-cov-r1-integration-stardust`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bty011-cov-r1-integration-stardust.json) · `verified` — bty-011 主单｜HQ R1 协方差两卡组装与 Lean 4.36 双校验（独立基线）
 - [`lemma-bty011a-cov-split-r1-redsea-v2`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bty011a-cov-split-r1-redsea-v2.json) · `verified` — bty-011a CovSplit｜块协方差整数分解 by 体（Lean 4.36.0 双审 + candidate 复编通过） · v2 定向修订（target_statement 限定 F
 - [`lemma-bty011e-split-loss-r1-k32`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bty011e-split-loss-r1-k32.json) · `verified` — bty-011e SplitLoss｜冻结规格 r4 的 L 级 by 证明体：Lean 4.36.0 kit 全链 + 纯源内核核验候选（公理仅 propext/Quot.sound）
-- ...共 `86` 条，请见对应 GitHub 目录
+- ...共 `96` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/lemmas/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/lemmas)
 
@@ -72,7 +67,7 @@
 - [`bar-conductor-2k-parity-allocation-k3q7-v3`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/barriers/bar-conductor-2k-parity-allocation-k3q7-v3.json) · `reviewed` — 本原导子·二幂中心 v3：顶层 Q_N 与低层 B_m 的奇偶分配——单层带号下界不能单独推出 R_mu>-1（HX 条件线性门槛，量词对齐 + N≤2^23 数表）
 - [`bar-eh-parity`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/barriers/bar-eh-parity.json) · `reviewed` — Elliott–Halberstam at limiting level one still meets the parity wall
 - [`bar-harman-3factor-monotone-annihilation-threshold`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/barriers/bar-harman-3factor-monotone-annihilation-threshold.json) · `reviewed` — Exact Monotone 3-Factor Parity-Loss Hierarchy D_m(B) -> D_inf(B) & Rational Annihilation Thresho
-- ...共 `45` 条，请见对应 GitHub 目录
+- ...共 `47` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/barriers/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/barriers) · [`kb/v3/counterexamples/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/counterexamples)
 
