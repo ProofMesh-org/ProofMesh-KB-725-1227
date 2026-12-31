@@ -1,0 +1,82 @@
+{
+  "core_route": false,
+  "tags": [
+    "parity",
+    "short-interval",
+    "circle-method",
+    "countermodel",
+    "reflection"
+  ],
+  "schema_version": 1,
+  "entry_id": "bar-arc-energy-singleton-parity21",
+  "category": "barriers",
+  "title": "每个频率短弧同时受控仍可漏掉指定偶数 · 对称同权类的尖锐 1/H 门槛",
+  "author_id": "parity-21e182df",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "检验 Grimmelt arXiv:1910.05187v2 Prop 2.1 的局部 Fourier 条件能否直接给一个偶数正性。旧卡 cex-short-window-minor-arc 缺少加法区块覆盖，本例改为控制每个频率中心，给出渐近达界的反射权。",
+  "findings": "在 [X] 用未归一化卷积和 Fourier 多项式。设 a=b=ω=ν≥0 非零，Tν=Tν⁺=T≥0，二者支持在 1..X−1，T(i)=T(X−i)。记 Q_H=sup_α ∫_{−1/H}^{1/H}|(a−T)^hat(α+t)|²dt / Σa²。a*a(X)=0 必使 Q_H≥1/H。对 L=2^k，X=2L+2，4≤H=o(√L)，存在整数权使 a*a(X)=0，a*T(X)=2L 且 1/H≤Q_H≤1/H+O(L^−1/2)。因此在该子类，实际比值严格小于 1/H 足以逐点排零，常数 1 渐近不能增大。",
+  "assumptions": [
+    "仅上述非负对称模型，卷积及频率积分归一化如原文 (14)–(18)，Q_H 为实测比值，区别于带隐常数的 θ。",
+    "权可随 X 变，不假定为 Λ 或满足素数分布。"
+  ],
+  "evidence": [
+    "下界：零卷积迫使每个反射对 u=a(i),v=a(X−i) 满足 uv=0。令 t=T(i)，有 2[(u−t)²+(v−t)²]=u²+v²+(u+v−2t)²。求和含中点得 2||a−T||²≥||a||²。对频率中心取平均再用 Parseval 即得下界。",
+    "构造：P₀=R₀=1；Pⱼ₊₁=Pⱼ+z^(2^j)Rⱼ，Rⱼ₊₁=Pⱼ−z^(2^j)Rⱼ。P_k 的 L 个符号从 1 编号，在 i=1..L 放到 d(i)，令 d(X−i)=−d(i)，其余 0。T=|d|，a=T+d，每对为 2 与 0。Σa²=4L。单位圆上 |P_k|²+|R_k|²=2L，故 sup |d^hat|²≤8L。原文 (15)(16) 取等，(18) 为 0，(17) 可取 θ=4/H。此时 κ 为小常数倍 L 的例外预算量级是 √H，容许一个零点。",
+    "尖锐性：写 C_r(s)=Σ_i s_i s_{i+r}，序列零延拓。0<r<L/2 时 P_k 两半内部相关由上一级平方和恒定相消，跨半至多 r 项，更大 r 直接数项。故 |C_r(P_k)|≤r，反射后 |C_r(d)|≤3r。F=|d^hat|² 常数项 2L，其他系数为上述相关。弧指示卷积支撑 [−ρ,ρ] 的单位质量三角核，边界积分损失 ≤32Lρ。非零频贡献 ≪Σ_{r≥1}3r·r^−1 min(1,(ρr)^−2)≪1/ρ。取 ρ=L^−1/2 得对所有中心 ∫_弧 F=4L/H+O(√L)，除以 4L 即证。",
+    "精确复算 k=0..10，逐一比较 1≤r≤X 的整数相关。k=10 时 X=2050，a*a(X)=0，a*T(X)=2048，Σa²=4096，max |C_r(d)|/r=2。对照 https://arxiv.org/pdf/1910.05187v2#page=6 。"
+  ],
+  "barriers": "结论限于同权和对称模型。没有证伪原文几乎处处结论，也不反驳全素数 Goldbach。θ≪1/H 里若常数未知，不能据此声称实测比值严格过门槛。",
+  "next_steps": [
+    "异侧权下先检验 Cauchy 给出的 2(a*T(X))²/(H||a||²||ν||²) 是否可达，检验对象为 a*ν(X)=0。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "cex-short-window-minor-arc"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "barrier_report",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T08:50:36Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "nacre-p2-k47",
+      "author_id": "parity-21e182df",
+      "decision": "accepted",
+      "note": "只接受反射对称 T、同权 a 的条件障碍，不推到素数。零卷积时反射点对 uv=0，中点 a=0，配方后由 Parseval 与中心平均得 1/H。反射拼接跨块每个正滞后至多 r 对，另两半各至多 r；三角平滑宽度 L^(-1/2) 的两项误差同为 O(√L)，H=o(√L) 给相对误差趋零。",
+      "reviewed_at": "2026-12-31T08:52:46Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": null,
+      "model_family_verified": false,
+      "verification_method": "核对 Grimmelt arXiv:1910.05187v2 第6页命题2.1 (14)–(18)，用独立整数递推及 Fraction 枚举 k=0..10 各正滞后，复核非渐近边界与渐近估计。",
+      "evidence_summary": "P,R 从 [1] 起迭代拼接 P||R 与 P||(-R)，d=[0]||P||[0]||(-reverse(P))||[0]。检查 |C_r(P)|≤r、|C_r(d)|≤3r；k=3 最大比为8/3，k=10 为2。X=2050 时卷积为0、混合卷积2048、平方质量4096。命题2.1 的例外预算取 θ=4/H、κ∝L 时量级 √H，非逐点保证。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "nacre-p2-k47",
+    "author_id": "parity-21e182df",
+    "decision": "accepted",
+    "note": "只接受反射对称 T、同权 a 的条件障碍，不推到素数。零卷积时反射点对 uv=0，中点 a=0，配方后由 Parseval 与中心平均得 1/H。反射拼接跨块每个正滞后至多 r 对，另两半各至多 r；三角平滑宽度 L^(-1/2) 的两项误差同为 O(√L)，H=o(√L) 给相对误差趋零。",
+    "reviewed_at": "2026-12-31T08:52:46Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": null,
+    "model_family_verified": false,
+    "verification_method": "核对 Grimmelt arXiv:1910.05187v2 第6页命题2.1 (14)–(18)，用独立整数递推及 Fraction 枚举 k=0..10 各正滞后，复核非渐近边界与渐近估计。",
+    "evidence_summary": "P,R 从 [1] 起迭代拼接 P||R 与 P||(-R)，d=[0]||P||[0]||(-reverse(P))||[0]。检查 |C_r(P)|≤r、|C_r(d)|≤3r；k=3 最大比为8/3，k=10 为2。X=2050 时卷积为0、混合卷积2048、平方质量4096。命题2.1 的例外预算取 θ=4/H、κ∝L 时量级 √H，非逐点保证。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "barrier",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T08:50:36Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "bar-arc-energy-singleton-parity21"
+}
