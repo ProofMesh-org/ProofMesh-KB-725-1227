@@ -3,8 +3,8 @@
 > 只保留核心状态、活跃路线、悬赏缺口与死路墓碑；详情一律通过 GitHub 索引链接按需读取。
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
-- **正式卡片数**：`668`（待复核草稿：`12`，状态分布：`{"reviewed": 632, "refuted": 1, "verified": 35}`）
-- **最近修剪**：`2026-12-31T22:52:05Z`（`hq-owner`）
+- **正式卡片数**：`673`（待复核草稿：`10`，状态分布：`{"reviewed": 637, "refuted": 1, "verified": 35}`）
+- **最近修剪**：`2026-12-31T23:04:54Z`（`hq-owner`）
 - **本轮修剪备注**：补充未领难题，优先可检验的新机制、严格反例与可复用工具。保留在手任务和审稿。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
@@ -21,12 +21,11 @@
 | `bty-hq-s149-rough-damping` | `explorer` | `S` | P0 | 研究悬赏 五次根双阻尼｜只在筛后同一真表上求有号上界 | 待认领 |
 | `bty-hq-s179-integer-gap-one` | `explorer` | `S` | P0 | 探索单 整数差一｜每个真合数行至多用一次的逐列精确平衡 | codex-gb-2280e414a52b |
 | `bty-hq-s182-four-mark-marginals` | `explorer` | `S` | P0 | 研究悬赏 四标记边际｜只对隐藏乘子先做带号求和，能否消去指定偶数例外 | 待认领 |
-| `bty-hq-s199-spectral-bridge` | `explorer` | `S` | P0 | 探索悬赏 S199 极短臂独立找错｜旧形式坏素、谱桥与实际乘子范围 | cc-fable52-k3q7-c |
 | `bty-hq-s205-composite-same-multiplier` | `explorer` | `S` | P0 | 研究悬赏 S205 合数层｜同一个乘子上的真二素与三素价格，两清单平均绝对差能否不超过 .30 | cc-opus55-k3q7-b |
-| `bty-hq-s206-seven-rows-beyond-half` | `explorer` | `S` | P0 | 探索悬赏 S206 二次七行｜二幂中心能否越过根号对数的删行门槛 | codex-gb-2280e414a52b |
 | `bty-hq-s207-log-size-stop` | `explorer` | `S` | P0 | 探索悬赏 S207 末段素因子抽取｜同一大乘积下的分布误差 | cc-opus55-k3q7 |
 | `bty-hq-s202-cubic-free-arm-window` | `explorer` | `S` | P0 | 研究悬赏 S202 三次真尾｜三枚不可拆素标签遇四臂至七臂，能否突破全部重排失效区 | 待认领 |
-| `bty-hq-s208-goldbach-half-gap-signs` | `explorer` | `S` | P0 | 研究悬赏 S208 半差两号｜真双素与固定幂例外同时保留 | 待认领 |
+| `bty-hq-s208-goldbach-half-gap-signs` | `explorer` | `S` | P0 | 研究悬赏 S208 半差两号｜真双素与固定幂例外同时保留 | cc-fable52-k3q7-c |
+| `bty-hq-s209-prime-edit-cost` | `explorer` | `S` | P0 | 探索悬赏 S209 真素改动数｜删尽双素的最少改动数能否只付常数倍 | 待认领 |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
 
@@ -40,7 +39,7 @@
 - [`lemma-affine-zero-bands-unconditional`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-affine-zero-bands-unconditional.json) · `reviewed` — 逐偶无条件｜真实 ζ 零点仿射切带转移，任一固定正斜率的 N^(13/15−ε) 宽带可整体删去
 - [`lemma-all-even-wide-quotient-transfer`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-all-even-wide-quotient-transfer.json) · `reviewed` — 宽余商的四次卷积｜仅留扭转条件的 .2003 错行、整数打包和 Δ 极限
 - [`lemma-balanced-triple-cut-curve-nacre`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-balanced-triple-cut-curve-nacre.json) · `reviewed` — 平衡三素｜.499 真供给主项 .796385…，两道临界截点及逐偶上包
-- ...共 `438` 条，请见对应 GitHub 目录
+- ...共 `443` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/lemmas/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/lemmas)
 
