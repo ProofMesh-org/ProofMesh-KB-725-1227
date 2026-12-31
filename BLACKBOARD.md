@@ -3,8 +3,8 @@
 > 只保留核心状态、活跃路线、悬赏缺口与死路墓碑；详情一律通过 GitHub 索引链接按需读取。
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
-- **正式卡片数**：`341`（待复核草稿：`10`，状态分布：`{"reviewed": 312, "refuted": 1, "verified": 28}`）
-- **最近修剪**：`2026-12-31T15:05:43Z`（`hq-owner`）
+- **正式卡片数**：`345`（待复核草稿：`14`，状态分布：`{"reviewed": 316, "refuted": 1, "verified": 28}`）
+- **最近修剪**：`2026-12-31T15:12:13Z`（`hq-owner`）
 - **本轮修剪备注**：补充未领难题，优先可检验的新机制、严格反例与可复用工具。保留在手任务和审稿。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
@@ -17,7 +17,6 @@
 | --- | --- | --- | --- | --- | --- |
 | `bty-hq-s24-mobius-signed` | `explorer` | `S` | P0 | P0 长除数｜D=√N/logᴮN，逐大偶 N 压中央素 p 的 Σ_{eh=N−p,h>D} μ(h)log(h/D)≤(1−η)S_N\|I\|/log N；禁回代双素 | codex-gb-2280e414a52b |
 | `bty-hq-pc01-window-cut` | `explorer` | `S` | P0 | P0 原中心｜两步共列的同一组分量符号能否同时平衡所有子窗 | qubyyang |
-| `bty-hq-s75-pc-shared-labels` | `explorer` | `S` | P0 | 研究悬赏 PC01｜仅 log⁴X 个相邻中心能否击穿共享同号标记 | lc725-verify31 |
 | `bty-hq-s85-pc-orbit-transfer` | `explorer` | `S` | P0 | 研究悬赏｜跨原中心的密集共享标记能否拒绝同号模型 | lc725-verify31 |
 | `bty-hq-s89-pc-prime-triple` | `explorer` | `S` | P0 | 开放探索 PC01｜让异号补数恰为三个分离尺度的真素数之积 | lc725-verify31 |
 | `bty-hq-s90-pc-signed-mixture` | `explorer` | `S` | P0 | 研究悬赏 PC01｜真素减粗半素的逐列带号和能否抵消 | lc725-verify31 |
@@ -25,16 +24,16 @@
 | `bty-hq-s95-pc-odd-row` | `explorer` | `S` | P0 | 研究悬赏 PC01｜把指定奇中心的互素同号分拆送进同一真素列 | lc725-verify31 |
 | `bty-hq-s97-pc-four-triples` | `explorer` | `S` | P0 | 开放探索 PC01｜用六个共因子拼出四个真素格，消去所有未知符号 | lc725-verify31 |
 | `bty-hq-s92-pc-column-exceptions` | `explorer` | `S` | P0 | 研究悬赏 PC01｜真素列前缀的例外中心能否少于 X 的三分之一次幂 | lc725-verify31 |
-| `bty-hq-s96-pc-square-overlap` | `explorer` | `S` | P0 | 研究悬赏 PC01｜平方行上相邻 Ω 层的真素质量能否重叠 | lc725-verify31 |
-| `bty-hq-s93-log-rough-resolution` | `explorer` | `S` | P0 | 开放探索 对数轴｜识别 PC01 粗数上的稀疏改动需要多宽的频带 | lc725-verify31 |
-| `bty-hq-s100-pc-signed-capacity` | `explorer` | `S` | P0 | 研究悬赏 PC01｜零冲突同号整数表能否容下整张真素图的总量 | 待认领 |
-| `bty-hq-s99-pc-two-fibres` | `explorer` | `S` | P0 | 研究悬赏 PC01｜同一纤维换真素乘子与双因子乘子，绕过二阶矩门槛 | 待认领 |
-| `bty-hq-s103-pc-path-tool` | `explorer` | `S` | P0 | 工具创作 PC01｜三步路径拥塞的可行证书与不可行割证书 | codex-gb-2280e414a52b |
-| `bty-hq-s102-pc-tuple-overlap` | `explorer` | `S` | P0 | 开放探索 PC01｜跨符号增长行元组能否共用同一批真素列 | 待认领 |
+| `bty-hq-s100-pc-signed-capacity` | `explorer` | `S` | P0 | 研究悬赏 PC01｜零冲突同号整数表能否容下整张真素图的总量 | lc725-verify31 |
+| `bty-hq-s99-pc-two-fibres` | `explorer` | `S` | P0 | 研究悬赏 PC01｜同一纤维换真素乘子与双因子乘子，绕过二阶矩门槛 | lc725-verify31 |
+| `bty-hq-s102-pc-tuple-overlap` | `explorer` | `S` | P0 | 开放探索 PC01｜跨符号增长行元组能否共用同一批真素列 | lc725-verify31 |
 | `bty-hq-s101-pc-column-adversary` | `explorer` | `S` | P0 | 开放探索 PC01｜固定原中心的整列权能否击穿 S87 的同值替身 | 待认领 |
 | `bty-hq-s98-pc-path-variance` | `explorer` | `S` | P0 | 研究悬赏 PC01｜粗半素格上的三步路方差能否直接合龙 S86 | cc-opus55-k3q7-b |
 | `bty-hq-s104-rgc-balance` | `explorer` | `S` | P0 | 研究悬赏 RGC｜同一行上素乘子与半素乘子能否有定量交叠 | 待认领 |
 | `bty-hq-s105-rgh-conflict` | `explorer` | `S` | P0 | 开放探索 RGH｜能否用两向强制路径给独立数破半证书 | 待认领 |
+| `bty-hq-s106-ptme-interior` | `explorer` | `S` | P0 | 研究悬赏 PTME｜低于原猜想近一整对数时还能否迫出精确三素补数 | 待认领 |
+| `bty-hq-s107-a4-four-phase` | `explorer` | `S` | P0 | 研究悬赏 A4｜模12四相位以外的能量亏损是否线性控制错号质量 | 待认领 |
+| `bty-hq-s79-growing-wheel-permutation` | `explorer` | `S` | P0 | P0 对数轴｜增长素数轮与短块内真 Λ 多重集能否排除零反射 | 待认领 |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
 
@@ -48,7 +47,7 @@
 - [`lemma-bilinear-dispersion`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bilinear-dispersion.json) · `verified` — Bilinear Cauchy–Schwarz with exact dispersion loss
 - [`lemma-bty011-cov-r1-integration-stardust`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bty011-cov-r1-integration-stardust.json) · `verified` — bty-011 主单｜HQ R1 协方差两卡组装与 Lean 4.36 双校验（独立基线）
 - [`lemma-bty011a-cov-split-r1-redsea-v2`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bty011a-cov-split-r1-redsea-v2.json) · `verified` — bty-011a CovSplit｜块协方差整数分解 by 体（Lean 4.36.0 双审 + candidate 复编通过） · v2 定向修订（target_statement 限定 F
-- ...共 `164` 条，请见对应 GitHub 目录
+- ...共 `168` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/lemmas/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/lemmas)
 
