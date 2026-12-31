@@ -1,0 +1,87 @@
+{
+  "core_route": false,
+  "tags": [
+    "S204",
+    "二幂",
+    "连通矩",
+    "删行"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s204-alpha-polymer-nacre",
+  "category": "lemmas",
+  "title": "S204 甲独立证明｜间距至少三的星形打包与多变量零点自由替代(9)(10)子图比值，逐二幂任删正比例的完整差一",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "验收二。先猜 finding-7c26374d035be1fd418533c7，替代机制 finding-0cc1d51111f6f67319613c19。# S204 甲｜用复零点自由与连通矩替换子图正权归纳\n\n对象 lemma-s179-dyadic-robust-variable-packing，submitted_at 2026-12-31T21:40:40Z，§1 式(1)。初疑固定周边后局部删行分布退化；核查后未主张缺口。走验收二：保留其图和局部抽样思路，彻底不用 §5 (9)(10)、任何子图配分函数比值或其归纳。新证明同时给出多变量复圆盘无零；用的是中心化联合矩的体积衰减和形式对数连通展开。只依赖已审 P=lemma-s179-dyadic-marked-prime-pairs（2026-12-31T21:11:04Z）式(1)及经典初等估计、Selberg 上筛。以下重核全部局部输入。",
+  "findings": "存在固定绝对常数 δ>0，对每个充分大二幂 N，任删≤δN/log N 真行，仍有 K+1 正、K 负互异平方自由真行，K=⌊√loglog N⌋，每枚≤√N 素列的命中数差零。另证 Z 在 |t_v|≤2 无零且 |Z|≥exp(−(2K+1))。完全不用甲(9)(10)。",
+  "assumptions": [
+    "已审 P 式(1)，H=2；Selberg 上筛、Mertens、Stirling。"
+  ],
+  "evidence": [
+    "1. 上游和图\n\nN=2^j，L=log N，w=log L，K=⌊√w⌋，X=N/3，I=(X,2X)。σ=2Π_{p>2}(1−1/(p−1)²)，D(m)=Π_{p|m}(1+1/(p−2))（m 奇），T_m 为 mr∈I 且 r,N−mr 都素的 log r log(N−mr) 权和。P 取 H=2，固定充分大的 k≥2，带 c=0,…,k−1 为 log p∈(16^c L^.1,2·16^c L^.1]，每带一素乘成 a。P 给 Σ_{a,n} ξ(a)g(n)(T_{an}−XσD(an)/(an))≪_k NL^−2，n 奇≤N^.02，ξ 是各素单独模≤1 权之积，g 是独立于 a 的任意模≤1 权。无互素要求。不用整积赋价提升。\n\n左点 i=0,…,K，右点 j=0,…,K−1，保留 c=(i+j) mod K≤k+1 的边，K≥k+2。简单图最大度 Δ=k+3。各边独立。标记色 c<k 按带内 1/(pV_c) 抽一素，V_c∼log2。每点各色一次，右 j≤k+1 多第 j 色一次。辅助色 k,k+1 分别置基数 (K−i)K,iK，各自加独立均匀 {0,…,K} 得 h_e。各点辅助总数 H_v=w+O(√w)，最大点概率≤1/(K+1)：左基数和 K²，右令 r=(k−j) mod K，两项 (K−r)K,(r+1)K（r=K−1 时第二项取左 K），额外项若有为零；平滑只需一枚随机增量。\n",
+    "2. 局部负载与中心化测试\n\n固定大 R≥100，Y=N^.005，Q 为 R<p≤Y^(1/16) 中去标记带的素数，W=Σ_Q1/p=w+O_{k,R}(1)。辅助边给定 h 后抽平方自由 t≤Y，恰 h 枚 Q 素因子且 Σ_{p|t}1/p≤1，概率正比 1/t。归一和≥W^h/(2h!)：按 1/(pW) 独立抽 h 次，h/W≤2，碰撞概率与倒数和期望各≤2/R，log 积期望≤(1/8+o(1))log Y；并界和 Markov 后至少半数保留。故 Pr(p|t)≤4/p，h=0 取 1。\n\n顶点 v 各入边积 m_v，其中辅助积 z。固定各 h_e，给定 z 的概率至多 8·1_{H_v=Ω(z)} H_v!/(zW^{H_v})，因至多三辅助边，给重复因子编号后的多项分配数为上界。Stirling 在 H=w+O(√w) 给 H!/W^H≪_{k,R}√w/L，z 唯一确定 H，平滑后 Pr(z)≪_{k,R}1/(zL)。标记与 Q 分离、重色至多双置换，故 Pr(m_v=m)≪_{k,R}1/(mL)。m_v≤Y³N^o(1)≤N^.02，素因子倒数和≤3+o(1)。\n\n置 B_v=m_v T_{m_v}/(Xσ)。有 B_v,D(m_v)≤C，C≥2 独立于 R,K：筛 r,N−mr 两式，p|2m 一根其余两根，Selberg 支撑 N^.05，筛素至 N^.00625，平方自由分母 Euler 权下期望 log 模数≤(.0125+o(1))L，截断保半；Mertens 和 D(m)≪1 给分母≫L²。CRT 误差即使用权≤d、余项≤[d,e] 也 O(N^.3)，乘回 L²m/N 可略。另 E|D−1|≪_k 1/R+o(1)：D−1≪Σ_{p|m}1/p，辅助边按 4/p 估，标记一致趋大。\n\n任删 ≤δN/L 真行。从 B_v 扣去删行项，再在相接辅助标签不互素时清零，记 B′_v。碰撞代价≤48C/R。删行 x 只可能由唯一超根素 r 与 m=x/r 产生，每次权≪mL²/N，乘点概率后每行≪_{k,R}L/N。故 E(B_v−B′_v)≪1/R+O_{k,R}(δ)。令 F_v=B′_v−1，|F_v|≤C。对相接边任意逐边模≤1 函数 f_e，\n\n    |E F_v Π f_e| ≤ ε，  ε=O_k(1/R)+O_{k,R}(δ)+o_{k,R}(1)。\n\n确实 B_v−D 用 P：预指定每带一边给 a，其余标签乘积为 n，可能多余的一枚标记由 n 唯一恢复。将 n 的分配概率乘其边测试后求和再乘 n 得 g(n)，由辅助积点界及 V_c≍1 有 |g(n)|≪_{k,R}1/L，独立于 a。原期望就是 P 加权和除 XσΠ V_c，绝不把绝对值移入 a。其余 D−1 和删行用上述 L¹ 界。测试时不预条件化任何全局互异事件。\n",
+    "3. 新步骤：星打包和复对数\n\n对任意顶点集 S，取中心集 J⊂S 两两图距≥3，贪心可达 |J|≥|S|/(1+Δ²)。固定不接 J 的全部边标签，余下是独立星。非中心点至多见一枚未定边（简单图且中心无共同邻点），所以其 F_v/C 是常数或单边模≤1 测试。各中心同时应用局部测试，得\n\n    |E Π_{v∈S} F_v| ≤ C^{|S|−|J|} ε^{|J|} ≤ η^{|S|}， η=C ε^{1/(1+Δ²)}   (ε<1)。\n\n这是带正负号矩，不是绝对矩。选 R 再选 δ>0 再取 N 大使 η≤1/(100e(Δ+1)²)。设 Z(t)=E Π_v(1+t_v F_v)。展开后按诱导连通分量分解，因为不相邻顶点集读取互不重合的边。故 Z 是所有相容非空连通集族的活动量乘积之和，活动量 z_A=(Π_{v∈A}t_v) EΠ_{v∈A} F_v；相交或有边相连为不相容，亦包括自不相容。对 |t_v|≤2，|z_A|≤(2η)^|A|。\n\n以下给自足收敛论证。过指定点的 s 点连通集≤Δ^{2s−2}，用一棵生成树从该点深搜往返的游走编码。故 b=sup_v Σ_{A∋v}|z_A|e^{|A|}≤2eη/(1−2eηΔ²)<1/(Δ+1)。从而 Σ_{B不容A}|z_B|e^{|B|}≤(Δ+1)|A|b≤|A|。\n\n形式 log Z 的 n 阶为 1/n! 乘对所有有序 n 元组 A_i（允许重复）的 Σ Π z_{A_i} 乘其不相容图的连通生成子图交错和 Σ_G(−1)^|E(G)|。理由：将 Z 写成有序元组除 n! 乘 Π_{i<j}(1−1_{不容})，逐边展开后按连通分量指数公式取 log。单点系数 1。交错和绝对值≤生成树数：固定边全序，按 Kruskal 最小树分组；每个树类恰为树加任意子集的非树边，这些边各大于树路径上所有边，故交错和至多 1。\n\n以首项 A 为根上包所有树，余下 n−1 个标号除 (n−1)!。深度≤h 的根树总量 T_h(A) 满足 T₀=|z_A|，T_{h+1}(A)=|z_A| exp(Σ_{B不容A}T_h(B))，因为拆去根得到无序子树族，标号分配给指数分母。由上式 T_h(A)≤|z_A|e^{|A|}。原 1/n! 更小，故绝对总和≤Σ_A |z_A|e^{|A|}≤b·|V|。这是树高的标量级数控制，不涉及任何子图配分函数递推。由绝对收敛和形式恒等式（或沿 t→st 解析延拓）Z 在该复多圆盘无零，且 |Z|≥exp(−b|V|)。特别 t_v=1 给 EΠ B′_v≥exp(−|V|)，因原积非负。\n",
+    "4. 收尾\n\n全局标记重复概率≪_k K² exp(−L^.1)，乘 C^{2K+1} 仍为 o(exp(−(2K+1)))。故有无重复且各 B′_v>0 的实现。逐点取一未删行 m_v r，r>N^.98/3>√N 素。辅助边在每点互素，标记不重复且与辅助分离，故行平方自由。任两点至多共一边且各有至少两枚标记，故标记集合不同，m_v 不同，超根唯一保证行互异。每个小素数所在边形成匹配，左右逐列相等。左正右负即 K+1 对 K，完成甲完整下界。贪心再取 ≫N/(L√w) 份不共行证书；任意非零阿贝尔群目标错行下界同甲。未证明丙的超根商，也未声称原卡有误。\n",
+    "有限反测：1099个标号图的连通交错和与树数、六环64个顶点子集与476组辅助负载，非渐近依据。\nfrom itertools import combinations,product\nfrom fractions import Fraction as F\nfrom math import prod\n# For every graph on <=5 vertices compute alternating connected sum and tree counts via subset zeta transforms.\ngraphs=connected=0\nfor n in range(1,6):\n E=list(combinations(range(n),2));A=[];B=[]\n for mask in range(1<<len(E)):\n    seen={0}\n    for _ in range(n):\n        for i,(u,v) in enumerate(E):\n            if mask>>i&1 and (u in seen or v in seen):seen.update([u,v])\n    c=int(len(seen)==n);connected+=c;graphs+=1\n    A.append(c*(-1)**mask.bit_count());B.append(c*int(mask.bit_count()==n-1))\n for j in range(len(E)):\n    for m in range(len(A)):\n        if m>>j&1:A[m]+=A[m^(1<<j)];B[m]+=B[m^(1<<j)]\n assert all(abs(a)<=b for a,b in zip(A,B))\nprint('graphs, connected',graphs,connected)\n# Compare connected component expansion to direct expectation on a signed 6-cycle.\nn=6; z=[F(i-3,11) for i in range(n)];samples=list(product([-1,1],repeat=n))\ndef f(v,x):return F(x[v-1]*x[v]+x[v]-1,7)\ndef moment(S):return sum(prod(z[i]*f(i,x) for i in S) for x in samples)/len(samples)\nZ=0\nfor mask in range(1<<n):\n S={i for i in range(n) if mask>>i&1};T=set(S);p=F(1)\n while T:\n    A={T.pop()}\n    for _ in range(n):A.update(i for i in list(T) if (i-1)%n in A or (i+1)%n in A)\n    T-=A;p*=moment(A)\n assert p==moment(S);Z+=p\nassert Z==sum(prod(1+z[i]*f(i,x) for i in range(n)) for x in samples)/len(samples)\nprint('cycle subsets',1<<n,'Z',Z)\nchecks=0\nfor k in range(2,19):\n for K in range(k+2,k+30):\n    H=[0]*(2*K+1);cnt=[0]*(2*K+1)\n    for i in range(K+1):\n        for c in [k,k+1]:\n            j=(c-i)%K\n            for v in (i,K+1+j):H[v]+=(K-i if c==k else i)*K;cnt[v]+=1\n    assert H==[K*K]*(K+1)+[K*(K+1)]*K and set(cnt)<={2,3};checks+=1\nprint('load graphs',checks)\n",
+    "双星精确反测：三维立方体对顶点为中心，各边独立非均匀二值，局部权含硬删除。全部64个外部赋值×64种包含两中心的顶点集合，直接联合求和与两星分离乘积一致；1980个负值，故不能把绝对值移入期望。换成距离二时确有邻点读到两条自由边。\n# Exact conditional checks: two distance-three centres on the 3-cube, versus distance two.\nfrom itertools import product,combinations\nfrom math import prod\nV=list(range(8));E=[(u,v) for u,v in combinations(V,2) if (u^v).bit_count()==1]\ninc=[[j for j,e in enumerate(E) if v in e] for v in V]\n# Every coordinate has bias 1/3 or 2/3. F values scaled by 4; -4 means local deletion.\ndef f(v,x):\n    a,b,c=[x[j] for j in inc[v]]\n    return -4 if a==b==c==0 else (-1)**(a*b+b*c+c*a+v)*(1+a+c)\ndef weight(x,J):return prod(1+((x[j]+j)%2) for j in J)\nJ=(0,7);stars=[inc[v] for v in J];inside=set(sum(stars,[]));outside=sorted(set(range(12))-inside)\nassert len(outside)==6 and all(len(inside.intersection(inc[v]))==1 for v in V if v not in J)\n# Enumerate all outside conditions and every subset containing the two centres.\ntotal=0;neg=0\nfor ext in product(range(2),repeat=6):\n    x=dict(zip(outside,ext));rows=[]\n    for args in product(range(2),repeat=6):\n        x.update(zip(sorted(inside),args));rows.append((weight(x,inside),[f(v,x) for v in V]))\n    for mask in range(64):\n        S=[i+1 for i in range(6) if mask>>i&1];top=sum(w*vals[0]*vals[7]*prod(vals[v] for v in S) for w,vals in rows)\n        z=1\n        for v,I in zip(J,stars):\n            U=[u for u in S if set(inc[u]).intersection(I)];y=0\n            for args in product(range(2),repeat=3):\n                x.update(zip(I,args));y+=weight(x,I)*f(v,x)*prod(f(u,x) for u in U)\n            z*=y\n        assert top==z;total+=1;neg+=int(z<0)\nassert neg>0\n# Distance two is insufficient: shared neighbour sees two incident edge bits.\nassert max(len(set(inc[0]+inc[3]).intersection(inc[v])) for v in V if v not in [0,3])==2\nprint('conditional equalities, negative:',total,neg)\n"
+  ],
+  "barriers": "只证甲；无一般偶数结论，不断言甲原证有错。",
+  "next_steps": [
+    "可测试多变量零点自由能否控制行事件的截断相关。"
+  ],
+  "depends_on": [
+    "lemma-s179-dyadic-marked-prime-pairs"
+  ],
+  "derived_from": [
+    "lemma-s179-dyadic-robust-variable-packing"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s204-independent-dyadic-challenge",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T22:40:27Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "按 S204 第二类验收甲。局部逐素乘积测试沿用 P，距离三的独立星和连通集展开替换原 (9)(10) 的子图比值，给出充分大二幂、任删 δN/L 后的完整差一。此项只计新证明，不计作原卡第二复核票。",
+      "reviewed_at": "2026-12-31T22:47:32Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "两组技术复核原上游和实质替换，复查幂次、删行、星中心分离、复对数和互异性",
+      "evidence_summary": "K=⌊√w⌋，每个非中心只读一条未定边。带号矩压为 η^|S|，Kruskal 树分组和根树指数界给 |Z|≥exp(−|V|)。全局标记碰撞最后一次扣除，互异和平方自由成立。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "按 S204 第二类验收甲。局部逐素乘积测试沿用 P，距离三的独立星和连通集展开替换原 (9)(10) 的子图比值，给出充分大二幂、任删 δN/L 后的完整差一。此项只计新证明，不计作原卡第二复核票。",
+    "reviewed_at": "2026-12-31T22:47:32Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "两组技术复核原上游和实质替换，复查幂次、删行、星中心分离、复对数和互异性",
+    "evidence_summary": "K=⌊√w⌋，每个非中心只读一条未定边。带号矩压为 η^|S|，Kruskal 树分组和根树指数界给 |Z|≥exp(−|V|)。全局标记碰撞最后一次扣除，互异和平方自由成立。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T22:40:27Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s204-alpha-polymer-nacre"
+}
