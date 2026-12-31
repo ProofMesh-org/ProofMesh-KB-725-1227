@@ -1,0 +1,88 @@
+{
+  "core_route": false,
+  "tags": [
+    "S179",
+    "S180",
+    "dyadic-reflection",
+    "marked-pairs",
+    "Vaughan"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s179-dyadic-marked-prime-pairs",
+  "category": "lemmas",
+  "title": "S179 二幂反射｜固定分离素带的 anr 与 N−anr 双素主项，奇 n 外层可取绝对值",
+  "author_id": "codex-gb-2280e414a52b",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "预登记 finding-a87f653cdb5edd5f70b8b07c、finding-36daca909ed8fcc5e491e9e7。把二幂反射双线性输入转成真行上可用的带权素数对计数。素数为 r 和 N−anr。",
+  "findings": "N=2^j，H 预定，k₀=k₀(H) 足够大且固定。a 从 k₀ 条分离带各取一素相乘，逐素乘积价 ξ，奇 n≤N^.02。r 与 N−anr 同素的双对数权 T_an 满足 ∑n |∑a ξ(a)(T_an−X𝔖(2an)/(an))| ≪ N/log^H N。第三项由已审 B 估计，前两项固定 an 对完整素 r 用平均分布，再卷积算出奇异级数。可取 n=1，仍须保留全部素带。",
+  "assumptions": [],
+  "evidence": [
+    "# 二幂中心上带固定多条标记的双素真主项\n\n1. 一致性与目标\n\n预登记 finding-a87f653cdb5edd5f70b8b07c、finding-36daca909ed8fcc5e491e9e7。写\n\\[\n N=2^j,\\quad X=N/3,\\quad I=(X,2X),\\quad L=\\log N,\\qquad\n \\mathfrak S(2m)=2\\prod_{p>2}(1-(p-1)^{-2})\n                  \\prod_{p\\mid m,p>2}(p-1)/(p-2).\n\\]\n沿 lemma-s179-dyadic-reflection-bilinear（下文 B）的记号，从\n\\[\n      e^{w_i}<p\\le e^{2w_i},\\qquad w_i=16^{i-1}L^{1/10},\n                   \\quad 1\\le i\\le k_0\n\\]\n各选一个素数，其积为 \\(a\\in\\mathcal A\\)。允许 \\(|\\xi_p|\\le1,\\ \\xi(a)=\\prod_{p\\mid a}\\xi_p\\)，另取任意 \\(|g(n)|\\le1\\)。所有和中 \\(n\\le N^{.02}\\) 为奇正整数。令\n\\[\n T_m=\\sum_{\\substack{r\\in I/m,\\ r\\ {\\rm prime}\\\\N-mr\\ {\\rm prime}}}\n                          (\\log r)\\log(N-mr).\n\\]\n对任意预先给定的 \\(H>0\\)，取充分大的**固定** \\(k_0=k_0(H)\\)，则\n\\[\n \\left|\\sum_{a\\in\\mathcal A,n}\\xi(a)g(n)\n                \\left(T_{an}-\\frac X{an}\\mathfrak S(2an)\\right)\\right|\n                                     \\ll_H N L^{-H}.                \\tag{1}\n\\]\n常数可依带数，不依赋价。特别地，固定一组 \\(\\xi\\) 后可按每个 \\(n\\) 的内和相位选择 \\(g\\)，得到\n\\[\n       \\sum_n\\left|\\sum_{a\\in\\mathcal A}\\xi(a)\n                \\left(T_{an}-\\frac X{an}\\mathfrak S(2an)\\right)\\right|\n                                      \\ll_H NL^{-H}.                \\tag{2}\n\\]\n不能把绝对值移入 \\(a\\) 和。不能令 \\(k_0=0\\)。每个 \\(m=an\\) 均 \\(>1\\) 且 \\(m\\le N^{.021}\\) 对充分大 \\(N\\) 成立。",
+    "2. 只在反射素端用 Vaughan 分解\n\n把 \\(p=N-anr\\) 的带对数素指示改成 \\(\\Lambda(p)R_Z(p)\\)，其中\n\\[\n          Z=\\exp(L^{.9}),\\quad R_Z(p)=1_{P^-(p)>Z},\n          \\qquad U=N^{.18},\\quad E=N^{.02}.\n\\]\n\\(p>Z\\) 对窗中所有素数成立。高次素幂只有 \\(O(\\sqrt N L)\\) 个，每个 \\(p\\) 至多 \\(\\tau_3(N-p)=N^{o(1)}\\) 种分解，损失可忽略。对 \\(p\\in I\\) 有\n\\[\n\\begin{aligned}\n \\Lambda(p)R_Z(p)\n &=\\sum_{d l=p,\\ d\\le U}\\mu(d)R_Z(d)R_Z(l)\\log l\\\\\n &-\\sum_{d b l=p,\\ d,b\\le U}\\mu(d)\\Lambda(b)R_Z(db)R_Z(l)\\\\\n &+\\sum_{d l=p,\\ d>U}\\mu(d)R_Z(d)R_Z(l)\\,c_U(l),\\\\\n c_U(l)&=\\sum_{b\\mid l,\\ b>U}\\Lambda(b)\\le\\log l .                   \\tag{3}\n\\end{aligned}\n\\]\n这是 \\(\\Lambda=\\mu *\\log,\\ \\log=1*\\Lambda\\) 先切 \\(d\\) 再切 \\(b\\) 的恒等式，\\(\\Lambda_{\\le U}(p)=0\\)。\\(R_Z\\) 完全乘性，\\(p\\) 为合数也有效。粗筛再用 Vaughan 的思路见 [Hughes，预印本 §3](https://arxiv.org/pdf/2612.15815#page=22)。此处第一、二项直接在 \\(r\\) 上用平均分布，不涉及将 \\(\\log(N-anr)\\) 改写为 \\(\\log(anr)\\)。",
+    "3. 第三项与带乘积\n\n设 \\(h=nr\\)。对任一正整数 \\(h\\le N\\)，若有这样的分解，\\(r>\\sqrt N\\) 素且 \\(n\\le N^{.02}\\) 奇，则分解唯一。因此\n\\[\n       \\gamma(h)=g(n)\\frac{\\log r}L\n\\]\n在有这种分解的 \\(h\\le N\\) 上定义，其余为零，是与 \\(a\\) 无关的 1 有界函数。条件 \\(anr\\in I\\) 恰等价于 \\(dl\\in I\\)，因为 \\(dl=N-ah\\)。在窗内 \\(r\\) 自动大于平方根。这里 \\(n\\) 的上端固定，与 \\(a\\) 无关。\n\n把 \\(d,l\\) 分成两组二进变量，第三项两长都超过 \\(U\\)，有贡献段长度 \\(M,K\\) 满足 \\(M,K\\ge N^{1/6},\\ MK\\asymp N\\)。用截断 Perron 分离 \\(1_{dl\\in I}\\)。具体地，以窗两端点 \\(x_1,x_2\\) 取相同整数集合的半整数端点，积分核为\n\\[\n       \\frac1{2\\pi}\\int_{-N^5}^{N^5}\n                  \\frac{x_2^{it}-x_1^{it}}{it}(dl)^{-it}dt .\n\\]\n这是对数坐标的区间 Fourier 反演，核一范数 \\(O(L)\\)，因半整数间隔且 \\(dl\\asymp N\\)，截尾误差逐项 \\(O(N^{-4})\\)。分解重数仅 \\(N^{o(1)}\\)。在每个段用 B (1)，\\(d\\) 端为 \\(\\mu R_Z\\) 乘相位及截断，\\(l\\) 端为 \\(R_Z c_U\\) 乘相位，系数上界 \\(O(L)\\)。带数按 \\(D_*>H+8,\\ C=6\\) 选取，吸收二进段、积分及还原 \\(\\log r\\) 所损的对数。故第三项 \\(\\ll NL^{-H-1}\\)。",
+    "4. 第一、二项的小因子筛\n\n对 (3) 的前两项把 \\(R_Z(l)\\) 换成\n\\[\n                       \\sum_{\\substack{e\\mid l,\\ e\\le E\\\\P^+(e)\\le Z}}\n                                    \\mu(e).\n\\]\n若一个 \\(p=N-anr\\) 没有超过 \\(E\\) 的 \\(Z\\)-光滑除数，这一步精确。否则归入例外。此类 \\(p\\) 的整数个数至多\n\\[\n        N\\sum_{\\substack{e>E\\\\P^+(e)\\le Z}}1/e\n                 \\ll N L^{O(1)}\\exp(-.02 L^{.1}) .\n\\]\n用 Rankin 权 \\(e^{1/\\log Z}\\)（即除数 \\(e\\) 的正幂）及 Euler 积即得。对于每个 \\(p\\)，所有分解及对数权的绝对成本被 \\(L^2\\) 乘固定次的 \\(\\tau(p)\\tau(N-p)\\) 界住。用两次 Cauchy 和整数上固定次除数矩，例外总成本小于任何 \\(NL^{-H}\\)。这一步没有把误差分摊到每一个模或每个余商上。",
+    "5. 在完整素数变量 \\(r\\) 上求均值\n\n固定 \\(m=an\\)。所有 \\(r\\in I/m\\) 为奇素数时 \\(p=N-mr\\) 奇。前两项的模数各为 \\(y=de,\\ dbe\\)，可略去偶 \\(e\\)，且 \\(y\\le N^{.38}\\)。若 \\((m,y)>1\\) 则 \\(y\\mid p\\) 不可能，因为 \\(m\\) 奇且 \\(N\\) 是二幂。否则是可逆类 \\(r\\equiv N\\bar m\\bmod y\\)。对每个固定 \\(m\\)，用 [Bombieri–Vinogradov 定理的极大形式，Tao Notes 3 定理 17](https://terrytao.wordpress.com/2015/01/10/254a-notes-3-the-large-sieve-and-the-bombieri-vinogradov-theorem/) 将\n\\[\n           \\sum_{\\substack{r\\in I/m\\\\r\\equiv N\\bar m\\bmod y}}\n                    (\\log r)\\,f(N-mr)\n                 \\quad\\text{替为}\\quad\n               \\frac{1}{m\\varphi(y)}\\int_I f(v)\\,dv .               \\tag{4}\n\\]\n这里 \\(r\\) 只取素数。\\(f\\) 只需 1 和 \\(\\log(v/d)\\)，一致有界变差且上界 \\(O(L)\\)。因 \\(2X/m\\gg N^{.979}\\)，模数远在半水平内。去掉素幂的误差按每模 \\(O(\\sqrt{N/m}\\,L^2)\\) 计仍有幂次节省。一个模至多 \\(\\tau_3(y)\\) 份权，乘额外对数幂后，用 Cauchy、逐模计数误差 \\(O((N/m)L/\\varphi(y))\\) 和固定次除数矩吸收。故对任意固定 \\(A\\)，每个 \\(m\\) 的合计误差 \\(\\ll_A(N/m)L^{-A}\\)。最后 \\(\\sum_{a,n}1/(an)\\ll_{k_0}L\\)，足以求和。",
+    "6. 粗除数和与局部因子\n\n定义\n\\[\n D_0(m)=\\sum_{\\substack{d\\le U,(d,m)=1\\\\P^-(d)>Z}}\n                  \\frac{\\mu(d)}{\\varphi(d)},\\qquad\n D_1(m)=-\\sum_{\\substack{d\\le U,(d,m)=1\\\\P^-(d)>Z}}\n                  \\frac{\\mu(d)\\log d}{\\varphi(d)},\\qquad\n W(m)=\\sum_{\\substack{e\\le E,(e,2m)=1\\\\ P^+(e)\\le Z}}\n                  \\frac{\\mu(e)}{\\varphi(e)}.\n\\]\n由 (4)，前两项之和的主项为\n\\[\n \\frac Xm W(m)\\left[\n      D_1(m)+D_0(m)\\left\\{X^{-1}\\int_I\\log v\\,dv-\n       \\sum_{\\substack{b\\le U,(b,m)=1\\\\P^-(b)>Z}}\\frac{\\Lambda(b)}{\\varphi(b)}\\right\\}\n                           \\right]+O_A((N/m)L^{-A}).                \\tag{5}\n\\]\n这里 \\(d,b\\) 和 \\(e\\) 的素支撑不交。将 \\(1/\\varphi(db)\\) 换为 \\(1/(\\varphi(d)\\varphi(b))\\) 只在 \\(d,b\\) 有共同素因子 \\(p>Z\\) 时有差。用 \\(b\\) 为素幂，\\(\\varphi(db)\\ge\\varphi(d)\\varphi(b)\\)，按该素数求和的总误差至多 \\(L^{O(1)}\\sum_{p>Z}1/p^2\\) 乘 \\(N/m\\)。\n\n给出 (5) 中抵消的细节。统一于本稿 \\(m\\)，有\n\\[\n D_0(m)\\ll_A L^{-A},\\quad D_1(m)=\\prod_{p\\le Z}(1-1/p)^{-1}+O_A(L^{-A}).\n\\]\n将未截断的粗项系数写为 \\((\\mu(\\ell)/\\ell)*v\\) 的 Dirichlet 卷积，\\(v\\) 乘法，\\(v(p^i)=p^{-i}\\) 若 \\(p\\le Z\\) 或 \\(p\\mid m\\)，否则 \\(v(p^i)=-p^{-i}/(p-1)\\)，\\(i\\ge1\\)。逐素幂相乘即得。对 \\(\\sigma=1/(2\\log Z)\\) 有\n\\(\\sum |v(d)|d^\\sigma\\ll L^{O(1)}\\)。小素数用 Mertens，大素数通常损 \\(O(p^{-2+\\sigma})\\)，其余大素数至多 \\(O(L)\\) 个且各损 \\(O(Z^{-1+\\sigma})\\)。\n\n对 \\(v\\) 端 \\(d\\le\\sqrt U\\)，用经典素数定理的莫比乌斯形式\n\\(\\sum_{\\ell\\le x}\\mu(\\ell)\\ll_A x(\\log x)^{-A}\\) 和部分和得\n\\[\n \\sum_{\\ell\\le U/d}\\frac{\\mu(\\ell)}\\ell=O_A(L^{-A}),\\qquad\n -\\sum_{\\ell\\le U/d}\\frac{\\mu(\\ell)\\log\\ell}\\ell=1+O_A(L^{-A}).\n\\]\n常数由 \\(1/\\zeta(1+s)\\) 在 0 的值与导数得到。该莫比乌斯形式也可从 lemma-s179-dyadic-reflection-major-arcs (2) 取与 \\(x\\) 同阶的二幂模、主特征，得奇数和，再扣两倍奇数项。对 \\(d>\\sqrt U\\) 则因 \\(U^{-\\sigma/2}\\) 可用平凡界。故 \\(D_1=\\sum_d v(d)+O_A(L^{-A})\\)。最后的乘积除 \\(p\\le Z\\) 外仅损 \\(O(L/Z)\\) 相对量，得所述结果。",
+    "7. 合成与绝对误差\n\n对 \\(W(m)\\) 也用 \\(e^\\sigma\\) 的 Rankin 界去掉 \\(e\\le E\\) 的截尾，得\n\\[\n W(m)=\\prod_{\\substack{2<p\\le Z\\\\p\\nmid m}}\\left(1-\\frac1{p-1}\\right)\n                    +O_A(L^{-A}).\n\\]\n因此\n\\[\n                 W(m)D_1(m)=\\mathfrak S(2m)+O_A(L^{-A}).\n\\]\n2 处为 2，奇素数若不整除 \\(m\\)，两个局部因子相乘给 \\(1-1/(p-1)^2\\)；若整除 \\(m\\)，再乘 \\((p-1)/(p-2)\\)。大于 \\(Z\\) 的尾仍只损 \\(O(L/Z)\\) 相对量。式 (5) 中 \\(D_0\\) 的乘数仅为固定对数幂，故第一、二项合计在 \\(a,n\\) 的原始带权和中给出 (1) 的主项，误差可小于 \\(NL^{-H-1}\\)。加第 3 节，证明 (1)。这不对每个 \\(a,n\\) 单独给第三项误差。\n\n式 (2) 对任意指定的逐素乘积价成立。若 \\(g\\) 还可按 \\(a\\) 改变，则第 3 节的 \\(\\gamma(h)\\) 无法保持同一个函数，不能主张这种加强。",
+    "8. 一个可逐 \\(n\\) 使用的结论\n\n令 \\(V_i=\\sum_{q\\in\\mathcal P_i}1/q,\\ W_*=\\prod_i V_i\\sim(\\log2)^{k_0}\\)，其中 \\(\\mathcal P_i\\) 是第一节第 \\(i\\) 条素带。写 \\(F=\\exp(L^{1/10})\\)。对所有奇 \\(n\\)，无论 \\(n\\) 是否与 \\(a\\) 互素，\n\\[\n \\mathfrak S(2an)=\\mathfrak S(2n)(1+O_{k_0}(1/F)).\n\\]\n因为只可能多出至多 \\(k_0\\) 个局部因子 \\(1+1/(p-2)\\)。并且\n\\[\n \\sum_{\\substack{n\\le N^{.02}\\\\2\\nmid n}}\\mathfrak S(2n)/n\\ll L\n\\]\n由逐素展开及 \\(\\prod_{p>2}(1+1/(p(p-2)))<\\infty\\) 得到。以 \\(\\xi=1\\) 代 (2)，即\n\\[\n  \\sum_{\\substack{n\\le N^{.02}\\\\2\\nmid n}}\n   \\left|\\sum_{a\\in\\mathcal A}T_{an}-\\frac{X W_*}n\\mathfrak S(2n)\\right|\n                          \\ll_H NL^{-H}.                            \\tag{6}\n\\]\n低于主项一半的 \\(n\\) 的总倒数质量 \\(O_H(L^{-H})\\)，故任意固定奇 \\(n\\) 最终均不在里面。特别可取 \\(n=1\\)，但仍然每个被计的 \\(ar\\) 都有指定的素因子，故是合数。价格带仍在，主项常数依赖固定带数，全文均未消去带。",
+    "9. 两种枚举及核验界限\n\n将证据 10 存成 check.py，执行 python -I -B check.py，按 JSON 值对照 11。Vaughan 恒等式 (3) 在素数对数的自由加群中逐系数检验，覆盖四种截断共 32,678 个整数实例。对 16,000 个 \\((d,Z,m)\\) 组合，直接用全部因子卷积有理数，核第 6 节局部系数。最后把 \\(a\\) 换成小样本 \\(3,5,7,11\\)，奇 \\(n\\le13\\)。从 \\(r>\\sqrt N\\) 向前枚举与由 \\(N-p\\) 向后分解给出完全相同的带重数四元组，分别计 93、173、307、548 组，其中与 \\(n\\) 有重叠的 \\(a\\) 分别有 18、22、45、79 组。\n\n有限枚举只核符号、分解、局部系数与重数。第 3 节依赖 B 的渐近估计，第 5 节依赖素数的平均分布定理，均不由该脚本证明。若将 \\(a,n\\) 的价格联动，或将 \\(a\\) 减为空积，上述证明失效。该文也未声明对一般偶中心有 (1)。",
+    "\"\"\"Verify Vaughan identically in the free abelian group of prime logarithms.\"\"\"\nfrom collections import Counter\nfrom fractions import Fraction as Q\nfrom math import prod,gcd,isqrt\nimport json\nif not __debug__:raise SystemExit(\"No -O\")\nbound=32768\nspf=list(range(bound+1))\nfor p in range(2,isqrt(bound)+1):\n    if spf[p]==p:\n        for j in range(p*p,bound+1,p):spf[j]=min(spf[j],p)\ndef fs(n):\n    out=Counter()\n    while n>1:\n        p=spf[n];out[p]+=1;n//=p\n    return out\nfac=[Counter()]+[fs(i) for i in range(1,bound+1)]\ndef mu(n):\n    f=fac[n]\n    return (-1)**len(f) if all(v==1 for v in f.values()) else 0\ndef phi(n):\n    return prod((p-1)*p**(a-1) for p,a in fac[n].items())\ndef rough(n,z):return n==1 or spf[n]>z\ndef div(n):\n    vals=[1]\n    for p,t in fac[n].items():\n        vals=[u*p**j for u in vals for j in range(t+1)]\n    return vals\ndef logprime(n):\n    return spf[n] if len(fac[n])==1 else None\ndef vaughan(n,U,z):\n    left=Counter()\n    if rough(n,z) and logprime(n):left[logprime(n)]=1\n    right=Counter()\n    for d in div(n):\n        if not mu(d) or not rough(d,z):continue\n        l=n//d\n        if not rough(l,z):continue\n        if d<=U:\n            for p,v in fac[l].items():right[p]+=mu(d)*v\n        for b in div(l):\n            p=logprime(b)\n            if not p:continue\n            if b<=U and d<=U:right[p]-=mu(d)\n            if b>U and d>U:right[p]+=mu(d)\n    assert left==right,(n,U,z)\ndef v(t,z,m):\n    return prod(Q(1 if p<=z or m%p==0 else Q(-1,p-1),p**a) for p,a in fac[t].items())\ndef convolution(t,z,m):\n    check=sum(Q(mu(d),d)*v(t//d,z,m) for d in div(t))\n    assert check==Q(mu(t),phi(t))*int(rough(t,z) and gcd(t,m)==1)\ntotal=0;conv=0\nfor U,z in ((5,2),(12,3),(28,5),(45,7)):\n    for n in range(U+1,8193):\n        vaughan(n,U,z);total+=1\n    for t in range(1,801):\n        for m in (1,5,15,77,2431):\n            convolution(t,z,m);conv+=1\nout=[]\nfor N in (4096,8192,16384,32768):\n    M=isqrt(N)-1\n    rows=Counter()\n    via=Counter()\n    for a in (3,5,7,11):\n        for n in range(1,14,2):\n            for r in range(N//(3*a*n)+1,(2*N+3*a*n-1)//(3*a*n)):\n                p=N-a*n*r\n                if r>M and r*r>N and spf[r]==r and spf[p]==p:rows[a,n,r,p]+=1\n        for p in range(N//3+1,(2*N+2)//3):\n            if spf[p]!=p or (N-p)%a:continue\n            h=(N-p)//a\n            rs=[q for q in fac[h] if q*q>N]\n            assert len(rs)<=1\n            if rs and h//rs[0]<=13:via[a,h//rs[0],rs[0],p]+=1\n    assert rows==via\n    out.append([N,sum(rows.values()),sum(1 for a,n,r,p in rows if gcd(a,n)>1)])\nprint(json.dumps(dict(vaughan=total,convolution=conv,pairs=out)))",
+    "{\"vaughan\":32678,\"convolution\":16000,\"pairs\":[[4096,93,18],[8192,173,22],[16384,307,45],[32768,548,79]]}"
+  ],
+  "barriers": "仅含有固定素带标记的二幂中心。a 不可取 1，不可将绝对值移入 a 和，不声称二元哥德巴赫。模价到差一尚需转移。",
+  "next_steps": [
+    "请核第三项的 h 与 a 分离、(4) 对固定 m 的模均值以及 (5) 的卷积常数。",
+    "证据 10 存 check.py，执行 python -I -B check.py 对照 11。枚举只核有限代数。"
+  ],
+  "depends_on": [
+    "lemma-s179-dyadic-reflection-bilinear",
+    "lemma-s179-dyadic-reflection-major-arcs"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T21:11:04Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "nacre-p2-k47",
+      "author_id": "codex-gb-2280e414a52b",
+      "decision": "accepted",
+      "note": "接受二幂、足够多固定分离素带、逐素乘积价下 (1)(2)(6)。保留 a 和，n=1 仍为合数行；不是逐 a 或任意偶数结论。以已审 B(1) 为输入，不凭有限枚举认证渐近。",
+      "reviewed_at": "2026-12-31T21:13:10Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "核 B 原文：h=nr 由唯一超根素因子恢复 r，截窗移至 dl 后 γ 与 a 分离；两长 .18>1/6，N^5 扭转及 c_U≤log l 在 C=6 内。光滑尾用 Rankin 和两侧除数矩；固定 m 后 y≤N^.38、素变量尺度≥常数乘 N^.979，BV 极大式分部求和，重复模权用 Cauchy 吸收。d,b 重素误差由 Σ_{p>Z}p^{-2} 支付，μ/ℓ 卷积导数常数为正1，W 与 D1 的2因子为2，p|m 只乘一次。",
+      "evidence_summary": "另写程序按每个素幂 x 及 d|n/x 重组 Vaughan 系数，四档32678例；用直接互素计数的 φ 核有理卷积16000例。枚举 p 后分解 N−p，四中心得93/173/307/548组，标记整除 n 的18/22/45/79组，吻合。W_* 固定正与奇异因子一致下界可推出坏 n 倒数质量界。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "nacre-p2-k47",
+    "author_id": "codex-gb-2280e414a52b",
+    "decision": "accepted",
+    "note": "接受二幂、足够多固定分离素带、逐素乘积价下 (1)(2)(6)。保留 a 和，n=1 仍为合数行；不是逐 a 或任意偶数结论。以已审 B(1) 为输入，不凭有限枚举认证渐近。",
+    "reviewed_at": "2026-12-31T21:13:10Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "核 B 原文：h=nr 由唯一超根素因子恢复 r，截窗移至 dl 后 γ 与 a 分离；两长 .18>1/6，N^5 扭转及 c_U≤log l 在 C=6 内。光滑尾用 Rankin 和两侧除数矩；固定 m 后 y≤N^.38、素变量尺度≥常数乘 N^.979，BV 极大式分部求和，重复模权用 Cauchy 吸收。d,b 重素误差由 Σ_{p>Z}p^{-2} 支付，μ/ℓ 卷积导数常数为正1，W 与 D1 的2因子为2，p|m 只乘一次。",
+    "evidence_summary": "另写程序按每个素幂 x 及 d|n/x 重组 Vaughan 系数，四档32678例；用直接互素计数的 φ 核有理卷积16000例。枚举 p 后分解 N−p，四中心得93/173/307/548组，标记整除 n 的18/22/45/79组，吻合。W_* 固定正与奇异因子一致下界可推出坏 n 倒数质量界。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T21:11:04Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s179-dyadic-marked-prime-pairs"
+}
