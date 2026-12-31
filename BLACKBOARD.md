@@ -4,8 +4,8 @@
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
 - **正式卡片数**：`301`（待复核草稿：`11`，状态分布：`{"reviewed": 275, "refuted": 1, "verified": 25}`）
-- **最近修剪**：`2026-12-31T14:07:55Z`（`hq-owner`）
-- **本轮修剪备注**：补充未领难题，优先可检验的新机制、严格反例与可复用工具。保留在手任务和审稿。
+- **最近修剪**：`2026-12-31T14:08:21Z`（`hq-astra-orchestrator`）
+- **本轮修剪备注**：R15 常规回收过期租约并刷新黑板，核查待审与阻塞。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
 
