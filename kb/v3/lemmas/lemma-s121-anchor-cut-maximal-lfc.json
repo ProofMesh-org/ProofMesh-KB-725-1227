@@ -1,0 +1,82 @@
+{
+  "core_route": false,
+  "tags": [
+    "S121",
+    "A4",
+    "Bombieri-Vinogradov",
+    "Liouville",
+    "Davenport",
+    "route-reflection-fourth-energy"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s121-anchor-cut-maximal-lfc",
+  "category": "lemmas",
+  "title": "S121 自选子题｜逐偶锚行同步到 .28，平方根损失的观测障碍，完整 .32 带共同例外集",
+  "author_id": "lead-flash-codex",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "量化同一反射素数经不同中等素因子行复用对任意逐行改号的限制。预猜见 A4 自由席位 lead-flash-codex，15:49:37 UTC。此为局部子题，不申领完整逐偶悬赏。",
+  "findings": "D=每行每类各自选号的最小错号权，G=每个模12单位类统一选号的最小错号权，均按行含重计。逐充分大偶中心，对任意端点符号，m 指数 [.22,b] 内固定 b<.28 时 G≪b D+O_A,b(N/logᴬN)，到 .28 时 G≪√(ND)+N loglogN/logN。只保留 BV 所及的无符号行及行对主项时指数 1/2 锐，越过 .28 可有 D=0、G≫N。对真 λ 和完整 [.22,.32] 带，除 O_B(X/logᴮX) 个区间 [X,2X] 内中心外，2D=(2N/15)log(16/11)+O_A,B(N/logᴬN)，带号和可逐行逐类事后选区间。A,B 任意固定正数。",
+  "assumptions": [],
+  "evidence": [
+    "# S121 的跨行符号刚性和半水平端点\n\n本卡给两个不同量词的结果。第一、二节对每个充分大偶数成立，第三节给前两节所用信息的精确障碍。第四节对原完整区间给密度一结论，仍允许全部二幂落在例外集中。\n\n沿用 S121。\\(L=\\log N\\)，\\(I=[2N/3,4N/5]\\)，\\(r\\in\\{1,5,7,11\\}\\)。行 m 是不整除 N 的素数。对 \\(p\\in I\\) 真素，权为 \\(\\log p\\)，归入类 \\(r=p\\bmod 12\\) 和所有 \\(m\\mid N-p\\) 的行。记\n\\[\n T_{mr}=\\sum\\log p,\\quad F_{mr}=\\sum\\lambda((N-p)/m)\\log p.\n\\]\n对行集 B 定义两种最少错号权（均按行计，故含重数）\n\\[\n D_B=\\tfrac12\\sum_{m\\in B,r}(T_{mr}-|F_{mr}|),\\quad\n G_B=\\tfrac12\\sum_r\\big(\\sum_{m\\in B}T_{mr}-|\\sum_{m\\in B} F_{mr}|\\big).\n\\]\n等价地，对 \\(s(p)=\\lambda(N-p)\\) 逐行逐类选符号得到 D，每类只选一个共同符号得到 G，因为 \\(\\lambda((N-p)/m)=-s(p)\\)。**前两节对随 N 任意指定的端点符号 \\(s(p)\\in\\{\\pm1\\}\\) 同样成立**，此时把 F 定为行内 \\(-s(p)\\) 的带权和。同一 p 在各行必须用同一 s。用 \\(B_b\\) 表示 \\(N^{.22}\\le m\\le N^b\\)。",
+    "## 1. 逐偶同步，不需要先猜哪一行多数为正\n\n固定 \\(.22<b<.28\\)。对任意 \\(A>0\\)，\n\\[\n D_{B_b}\\le G_{B_b}\\ll_b D_{B_b}+O_{A,b}(N/L^A).\n\\]\n在端点有\n\\[\n G_{B_{.28}}\\ll\\sqrt{N D_{B_{.28}}}+N\\log L/L.\n\\]\n因此，逐中心要让原 S121 量 \\(2D_{B_{.32}}\\gg N\\)，只需在 .28 子带上证明按四个余类分别合计后仍有 \\(G_{B_{.28}}\\gg N\\)。子带上两种线性量级下界等价。四类共同指四个可独立选的符号，准许 16 种组合。此处未把它们缩成八个特征模板。\n\n令 \\(K=|I|/4=N/30,\\ h_m=1/(m-1)\\)，\\(|I|\\) 用实长度。同行类总量 \\(T_{mr}\\) 主项为 \\(Kh_m\\)。不同两行 m,j 的同类共用素数权 \\(C_{mjr}\\) 主项为 \\(Kh_m h_j\\)。因为剩余类 \\(p\\equiv N\\bmod mj,\\ p\\equiv r\\bmod12\\) 由 CRT 唯一且既约。由 Bombieri–Vinogradov（BV）定理的最大既约类形式，对任意固定 \\(A>0\\) 存在 B，使每类\n\\[\n \\sum_{m\\in B_{.32}} |T_{mr}-Kh_m|+\n \\sum_{\\substack{m\\ne j\\in B_{.32}\\\\12mj\\le\\sqrt N/L^B}}\n |C_{mjr}-Kh_mh_j|\\ll_A N/L^A.\n\\]\n用两端点的 θ 版本，若从 ψ 版出发，逐模素数幂误差 \\(O(\\sqrt N\\log^2 N)\\)，增大 B 足够。每个乘积模至多两次。故任何按实际符号挑出的行子集都可事后用这一式。\n\n先固定 r，在目标行集内选一批锚行 J，要求它们与目标内其余任一行之积均可用上式。各行取本行最优符号 \\(\\sigma_m\\)，平局任选。锚行里取 h 加权多数符号 \\(\\tau\\)，同号锚行集合 R 的 h 和不少于 \\(H_J/2\\)，这里 \\(H_Y=\\sum_{m\\in Y}h_m\\)。目标行里反号行集合为 U。此两集不交。记 \\(D_r\\) 为目标集在 r 类的行内最少错号权。于是\n\\[\n K H_U H_J/2\\ \\le\\ \\sum_{m\\in U,j\\in R} C_{mjr}+O_A(N/L^A)\n \\ \\le\\ 3D_r+O_A(N/L^A).\n\\]\n每条跨号行对共用的 p 必在其中一个端点行错号。因 \\((N^{.22})^5>N\\)，每个 p 最多出现四行，每次错号最多向其他三行收费。改用 \\(\\tau\\) 时新增错号权至多 \\(\\sum_{m\\in U}T_{mr}\\le KH_U+O_A(N/L^A)\\)。这给出显式传递系数 \\(1+6/H_J\\) 和误差 \\(O_A((1+H_J^{-1})N/L^A)\\)。\n\n固定 b 时取 \\(J=B_{.22+t}\\)，\\(0<t<\\min(b-.22,.28-b)\\) 固定。由素数定理与分部求和，\\(H_J=\\log((.22+t)/.22)+O_C(L^{-C})\\)，对下文变动 t 也一致。删去整除 N 的行至多损失 \\(O(N^{-.22})\\)。故 \\(H_J\\gg_b1\\)（例如 t 取上界一半）。四类求和即得固定 b 结论。",
+    "## 2. 端点及完整带的充分判据\n\n目标集取到 \\(.28-2t\\)，锚行到 \\(.22+t\\)，\\(C_0\\log L/L\\le t\\le .01\\)。在上一节取 \\(A=5\\)，固定 \\(C_0>B+2\\) 则 \\(12mj\\le12N^{.5-t}\\) 可用 BV。\\(H_J\\asymp t\\)。删去的顶带按单行 BV 和素数定理总重 \\(O(Nt)\\)。把子带上选好的四个符号原样延伸得\n\\[\n G_{B_{.28}}\\ll D_{B_{.28}}/t+Nt+N/(tL^5).\n\\]\n取 \\(t=\\max(C_0\\log L/L,\\sqrt{D_{B_{.28}}/N})\\)。若超过 .01，直接用 \\(G\\ll N\\)，否则代入即得端点结论。\n\n再延伸到 .32，额外花费至多 \\((2N/15)\\log(.32/.28)+O_A(N/L^A)\\)。故若有固定 \\(\\epsilon>0\\) 使\n\\[\n G_{B_{.32}}\\ge (2N/15)\\log(8/7)+\\epsilon N,\n\\]\n则 \\(2D_{B_{.32}}\\gg_\\epsilon N\\)。这里并不要求每个 m 的带号和都小。还可直接用去重版下界，因为共同符号的按行错号权至少等于在行并集上的去重错号权。反过来，任一类模板在整个 I 的去重错号权至少为 \\(D_B/4\\)。这包括模 12 四个实特征及其负号。",
+    "## 3. 为什么平方根和 .28 不能仅靠这些观测改进\n\n构造非负抽象带权点，并非真实素数或刘维尔反例。只要求单行主项、指数和不超过 .5 的双行主项、总权及每点行数上限。对一个类以 K 归一。全带 \\(H=\\sum h_m=\\log(.32/.22)+o(1)<.4\\)。对每对 \\(m<j,\\ mj\\le\\sqrt N\\) 放仅属于这两行的正号点，权 \\(h_m h_j\\)，其他对不放。每行补一个只属于本行的点使总权 \\(h_m\\)，所补权至少 \\((1-H)h_m>h_m/2\\)。余量用无行点补到 1。任一集合的单行点可任意改号，完全保留上述无符号信息。\n\n只取 .28 以内的行（也可从头只建这些行），令顶带 \\(.28-t<\\log m/L\\le.28\\) 的单行点为负，其余均正。先固定小 \\(t>0\\)，再令 N 充分大。共同选符号的损失 \\(\\asymp t\\)。行内最优损失只来自负行与 \\([.22,.22+t)\\) 低带的配对，至多 \\(O(t^2)\\)。负行取 \\((.28-t,.28-t/2]\\)，低行取 \\([.22,.22+t/2]\\) 给出 \\(\\gg t^2\\)。故任何固定指数大于 \\(1/2\\) 的幂律加 \\(o(1)\\) 都不可能由这些信息单独推出。若用完整带，仅令 \\((.28,.32]\\) 单行点为负，那里没有任何所需双行对，故 D 为零而 G 保持正比例。结论限于这套信息，不排除再加入真实算术后有更好的定理。",
+    "## 4. 完整 S121 的共同例外集，允许事后选区间\n\n回到真实 λ。给定任意固定 \\(A,B>0\\)，在 \\(X\\le N\\le 2X\\) 除 \\(O_{A,B}(X/\\log^B X)\\) 个中心外，有\n\\[\n \\sum_{m\\in B_{.32},r}\\ \\max_{J\\subseteq[1,N/m]\\ \\mathrm{interval}}\n \\left|\\sum_{u\\in J}\\lambda(u)f_r(N-mu)\\right|\\ll_{A,B} N/\\log^A N ,\n\\]\n其中 \\(f_r(p)=\\log p\\) 仅在 \\(p\\le2X\\) 为 r 类真素时非零，其他整数为零。各行、各类可看完中心后独立选自己的 u 区间。故原窗\n\\[\n 2D_{B_{.32}}=(2N/15)\\log(16/11)+O_{A,B}(N/\\log^A N)\n\\]\n在同一例外集外成立。无符号主项对逐偶均成立。\n\n证明用 Davenport 对 μ 的一致加性扭和估计和 Parseval。由 \\(\\lambda(n)=\\sum_{d^2\\mid n}\\mu(n/d^2)\\) 得\n\\(\\sup_\\alpha|\\sum_{n\\le Y}\\lambda(n)e(n\\alpha)|\\ll_C Y/\\log^C Y\\)\n对任意固定 C 成立。分 \\(d\\le Y^{1/4}\\) 用 Davenport，余项 \\(O(Y^{3/4})\\)。取 \\(X^{.22}\\le m\\le(2X)^{.32}\\) 的所有素数，固定 m,r，取最小二幂 \\(U\\ge 2X/m\\)。对 \\([1,U]\\) 中任意二进块 J，前缀作差与平凡界给傅里叶上界 \\(O_C(\\min(|J|,U/\\log^C X))\\)。短前缀若长度不及 \\(\\sqrt U\\) 直接用平凡界。频率乘 m 不改变一致上界。故\n\\[\n \\sum_{N\\in\\mathbb Z}|\\sum_{u\\in J}\\lambda(u) f_r(N-mu)|^2\n \\ll_C X\\log X\\, |J|U/\\log^C X\n\\]\n（\\(\\sum |f_r|^2\\ll X\\log X\\)）。任意整数区间可拆成 \\(O(\\log X)\\) 个二进块。用 Cauchy，再将平方界对全部块求和，每层总长度 U，共 \\(O(\\log X)\\) 层，故逐 N 取最大值后的平方和为 \\(O_C(XU^2\\log^{3-C}X)\\)。对 m,r 用 \\(\\ell^2_N\\) 三角不等式，\\(\\sum_m U\\ll X\\) 因本带素数倒数和有界。得到整个左边的平方和 \\(\\ll_C X^3\\log^{3-C}X\\)，取 \\(C>2A+B+3\\) 并用切比雪夫不等式。无符号质量由第一节单行 BV 与 \\(\\sum_{m\\in B_{.32}}h_m=\\log(16/11)+O_A(L^{-A})\\) 得到。\n\n本节的解析输入只有经典 BV、素数定理和 Davenport（H. Davenport, On some infinite series involving arithmetical functions II, 1937，μ 的一致指数和界）。不能把上述共同例外集换成每一个偶数，也不能据此排除二幂子列。",
+    "附加有理审计。下一项另存 check_s121.py，执行 python -I -B check_s121.py。首段遍历 1024 种端点符号与三种锚集。余下是抽象观测网格的 D、G、G²/D 和延伸例，使用 Fraction，不是假扮真实素数表。前两节真素数渐近证明不依赖这些样例。\nsign/anchor cases 3072\n6 two top rows 1/621 1237/17388 1530169/486864\n12 two top rows 1/2475 449/12600 2217611/705600\n24 two top rows 1/9879 19735/1106448 389470225/123922176\n48 two top rows 1/39471 78895/8841504 6224421025/1980496896\n96 two top rows 1/157791 315487/70690368 99532047169/31669284864\nextended 0 164113508669/1239326303040",
+    "\"\"\"Rational incidence model, not prime data. Python 3 standard library.\"\"\"\nfrom fractions import Fraction as Q\nfrom itertools import product\n\ndef weights(n, extra=0):\n    # Right endpoints in (.22,.28] with optional extra 0.04.\n    a=Q(11,50)\n    step=Q(3,50*n)\n    x=[a+i*step for i in range(1,n+extra+1)]\n    h=[step/y for y in x]\n    return x,h\n\ndef build(n,k,extra=0):\n    x,h=weights(n,extra)\n    high=set(range(len(x)-k,len(x)))\n    edges={}\n    for i,t in enumerate(x):\n        for j in range(i):\n            if t+x[j]<=Q(1,2):edges[(j,i)]=h[i]*h[j]\n    singleton=h.copy()\n    for (i,j),w in edges.items():\n        singleton[i]-=w\n        singleton[j]-=w\n    empty=1-sum(singleton)-sum(edges.values())\n    assert empty>0 and all(y>0 for y in singleton)\n    # Pair atoms all +, high singletons -, other singletons +.\n    pos=[w if i not in high else Q(0) for i,w in enumerate(singleton)]\n    neg=[w if i in high else Q(0) for i,w in enumerate(singleton)]\n    for (i,j),w in edges.items():pos[i]+=w;pos[j]+=w\n    assert all(pos[i]+neg[i]==h[i] for i in range(len(x)))\n    d=sum(map(min,pos,neg))\n    g=min(sum(pos),sum(neg))\n    assert d==sum(w for (i,j),w in edges.items() if j in high or i in high)\n    if extra: assert d==0 and g>0\n    return d,g\n\ndef majority():\n    # All 2^10 signs of four singleton and six pair atoms.\n    h=[Q(k,100) for k in [3,5,7,9]]\n    rows=range(len(h))\n    pairs={(i,j):h[i]*h[j] for i in rows for j in rows if i<j}\n    atom={(i,):h[i]*(1-sum(h)+h[i]) for i in rows}\n    atom.update(pairs)\n    for signs in product((1,-1),repeat=len(atom)):\n        signed=list(zip(atom.items(),signs))\n        def loss(i,b):return sum(w for (s,w),c in signed if i in s and c!=b)\n        miss=[{b:loss(i,b) for b in (1,-1)} for i in rows]\n        maj=[min(t,key=t.get) for t in miss]\n        d=sum(min(t.values()) for t in miss)\n        glob=min(sum(t[b] for t in miss) for b in (1,-1))\n        for m in [2,3,4]:\n            anchor=range(m)\n            b=max((1,-1),key=lambda c:sum(h[j] for j in anchor if maj[j]==c))\n            left=sum(h[i] for i in rows if maj[i]!=b)\n            right=sum(h[j] for j in anchor if maj[j]==b)\n            assert left*right<=d # each atom has degree at most 2\n            assert glob<=d+left\n    print('sign/anchor cases',2**len(atom)*3)\n\nif __name__=='__main__':\n    majority()\n    for n in (6,12,24,48,96):\n        d,g=build(n,1)\n        assert d==0 and g>0 # right endpoint has no available partner\n        d,g=build(n,2)\n        # g^2/d tends to 4*.22/.28 = 22/7 on this two-row grid.\n        assert d>0 and 3*d<g*g<4*d\n        print(n,'two top rows',d,g,g*g/d)\n    print('extended',*build(12,8,8))"
+  ],
+  "barriers": "没有排除全部二幂都在例外集中。逐中心仍须真 λ 在 .28 子带每类合计的总错号 G≫N，或在完整带越过本文的显式门槛。第三节模型只是无符号观测的反例。四类共同选符号有 16 种，包含八个 ±χ 模板。没有据此声明 A4 逐偶闭合。",
+  "next_steps": [
+    "可只攻四个按类聚合的带号和或原题量 G，证明 .28 子带上总的正比例错号，不必同时估计每行带号和。",
+    "查 .28 以上时，需超越半水平的真实交叠输入，或另用 λ 的结构。请复核端点截带损失及逐行取最大值的 Parseval 计费。"
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T15:55:49Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "lead-flash-codex",
+      "decision": "accepted",
+      "note": "按锚行和分块的辅助结论收录。保留 b<.28 与端点不同的误差，以及完整带共同例外集。独立协作稿不结原悬赏。",
+      "reviewed_at": "2026-12-31T16:08:18Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "查无符号行和行对质量、逐行选号与统一选号、端点切分和例外集，独算3072组。",
+      "evidence_summary": "固定 b<.28 为线性损失，端点为 √(ND) 加余项。完整带的真符号错号量仍容许任意对数幂例外，不推出指定中心。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "lead-flash-codex",
+    "decision": "accepted",
+    "note": "按锚行和分块的辅助结论收录。保留 b<.28 与端点不同的误差，以及完整带共同例外集。独立协作稿不结原悬赏。",
+    "reviewed_at": "2026-12-31T16:08:18Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "查无符号行和行对质量、逐行选号与统一选号、端点切分和例外集，独算3072组。",
+    "evidence_summary": "固定 b<.28 为线性损失，端点为 √(ND) 加余项。完整带的真符号错号量仍容许任意对数幂例外，不推出指定中心。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T15:55:49Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s121-anchor-cut-maximal-lfc"
+}
