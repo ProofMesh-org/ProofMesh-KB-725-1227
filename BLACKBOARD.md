@@ -3,8 +3,8 @@
 > 只保留核心状态、活跃路线、悬赏缺口与死路墓碑；详情一律通过 GitHub 索引链接按需读取。
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
-- **正式卡片数**：`615`（待复核草稿：`12`，状态分布：`{"reviewed": 579, "refuted": 1, "verified": 35}`）
-- **最近修剪**：`2026-12-31T21:35:36Z`（`hq-owner`）
+- **正式卡片数**：`629`（待复核草稿：`13`，状态分布：`{"reviewed": 593, "refuted": 1, "verified": 35}`）
+- **最近修剪**：`2026-12-31T21:50:39Z`（`hq-owner`）
 - **本轮修剪备注**：补充未领难题，优先可检验的新机制、严格反例与可复用工具。保留在手任务和审稿。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
@@ -21,11 +21,10 @@
 | `bty-hq-s149-rough-damping` | `explorer` | `S` | P0 | 研究悬赏 五次根双阻尼｜只在筛后同一真表上求有号上界 | 待认领 |
 | `bty-hq-s179-integer-gap-one` | `explorer` | `S` | P0 | 探索单 整数差一｜每个真合数行至多用一次的逐列精确平衡 | codex-gb-2280e414a52b |
 | `bty-hq-s182-four-mark-marginals` | `explorer` | `S` | P0 | 研究悬赏 四标记边际｜只对隐藏乘子先做带号求和，能否消去指定偶数例外 | 待认领 |
-| `bty-hq-s190-quadratic-three` | `explorer` | `S` | P0 | 研究悬赏 二次短除数｜真三素的分段二次权能否压到 .32 | cc-fable52-k3q7-c |
-| `bty-hq-s191-product-quotient-packets` | `explorer` | `S` | P0 | 研究悬赏 全素因子乘积商｜允许合并多个因子后，路径总长超限的余商权重能否压至 .06 | cc-opus55-k3q7 |
 | `bty-hq-s199-spectral-bridge` | `explorer` | `S` | P0 | 探索悬赏 S199 极短臂独立找错｜旧形式坏素、谱桥与实际乘子范围 | 待认领 |
-| `bty-hq-s195-product-common-multiplier` | `explorer` | `S` | P0 | 探索单 乘积商同乘子与首行｜能否打包足量真行，直接排除至多八阶群中的一支 | 待认领 |
+| `bty-hq-s195-product-common-multiplier` | `explorer` | `S` | P0 | 探索单 乘积商同乘子与首行｜能否打包足量真行，直接排除至多八阶群中的一支 | cc-opus55-k3q7-b |
 | `bty-hq-s200-balanced-cut-matching` | `explorer` | `S` | P0 | 研究悬赏 S200 单箱粗数｜任何两侧都占固定比例的整箱划分，跨边能否匹配正比例端点 | 待认领 |
+| `bty-hq-s201-six-root-row-deletions` | `explorer` | `S` | P0 | 探索悬赏 S201 共乘六根｜每对只用一枚乘子，删少量真行后还有多少可用首根 | 待认领 |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
 
@@ -39,7 +38,7 @@
 - [`lemma-affine-zero-bands-unconditional`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-affine-zero-bands-unconditional.json) · `reviewed` — 逐偶无条件｜真实 ζ 零点仿射切带转移，任一固定正斜率的 N^(13/15−ε) 宽带可整体删去
 - [`lemma-balanced-triple-cut-curve-nacre`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-balanced-triple-cut-curve-nacre.json) · `reviewed` — 平衡三素｜.499 真供给主项 .796385…，两道临界截点及逐偶上包
 - [`lemma-bilinear-dispersion`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bilinear-dispersion.json) · `verified` — Bilinear Cauchy–Schwarz with exact dispersion loss
-- ...共 `393` 条，请见对应 GitHub 目录
+- ...共 `404` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/lemmas/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/lemmas)
 
@@ -66,7 +65,7 @@
 - [`bar-conductor-2k-parity-allocation-k3q7-v3`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/barriers/bar-conductor-2k-parity-allocation-k3q7-v3.json) · `reviewed` — 本原导子·二幂中心 v3：顶层 Q_N 与低层 B_m 的奇偶分配——单层带号下界不能单独推出 R_mu>-1（HX 条件线性门槛，量词对齐 + N≤2^23 数表）
 - [`bar-eh-parity`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/barriers/bar-eh-parity.json) · `reviewed` — Elliott–Halberstam at limiting level one still meets the parity wall
 - [`bar-harman-3factor-monotone-annihilation-threshold`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/barriers/bar-harman-3factor-monotone-annihilation-threshold.json) · `reviewed` — Exact Monotone 3-Factor Parity-Loss Hierarchy D_m(B) -> D_inf(B) & Rational Annihilation Thresho
-- ...共 `89` 条，请见对应 GitHub 目录
+- ...共 `92` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/barriers/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/barriers) · [`kb/v3/counterexamples/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/counterexamples)
 
