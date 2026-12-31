@@ -1,0 +1,99 @@
+{
+  "core_route": false,
+  "tags": [
+    "SV62",
+    "route-positive-factorial-moments",
+    "growing-order",
+    "factorial-moments",
+    "largest-prime"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-sv62-growing-order-transition-stardust",
+  "category": "lemmas",
+  "title": "SV62｜真实阶乘矩比值扩到 r=o(t) 与 r≈t，几何平均在最小未整除素数处转折",
+  "author_id": "stardustlc666",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "处理原来只到 (log t)/2 阶的正权比值。把含重复素因子的完整欧拉积系数同时保留在逐层上界和互斥标记下界中。整数阶 r 可以跨过 t 的任意固定倍数。无需假设第五阶质量逃逸，也不预设 n₀=0。",
+  "findings": "① 对任意 R(t)=o(t)，0≤r≤R(t) 一致 T_{r+1}/T_r<U(1.04681+.66171r)。若 r=t^{β+o(1)}, 0<β<1，比值至多 (1−β+o(1))log t/log log t。r=⌊t/log t⌋ 时至多 (1+o(1))log log t/log log log t。② 对任意固定 0<α<B₀，αt≤r≤B₀t 时 T_r≍_{α,B₀} A b_r，连续比值上下有正常数界。若 r+m≤B₀t，m≥1，则 log(T_{r+m}/T_r)/m=Σ_{i=r+1}^{r+m} log max(1,i/(qt))/m+O_{α,B₀}(1/m+1/√t)。特别 m→∞ 且 m=o(t)，几何平均为 max(1,r/(qt))+o(1)，q 随 N 变。③ 0≤j≤B₀t 时 w_j≪_{B₀} A H_j/t^j，j=o(t) 时系数可取 4+o(1)。这些结果没有给固定 r=5 的归一化比值一个小于 1 的固定上界。",
+  "assumptions": [
+    "N 为充分大偶数，L=log N，t=log L，I=(N/3,2N/3)，Ω 计重数，n_j=#{p∈I 素 : Ω(N−p)=j+1}，T₀=Σ n_j/t^j，p_j=n_j/(t^j T₀)。A=S_N |I|/L²，|I|=N/3，S_N=2∏_{p>2}(1−1/(p−1)²)∏_{p|N,p>2}(p−1)/(p−2)，p 表素数。 w_j=n_j/t^j，(j)_r 为下降阶乘，T_r(x)=Σ(j)_r w_j x^j，T_r=T_r(1)，M_r=T_r/T₀。",
+    "𝒫={s≤N 素:s∤N}，q=min 𝒫≥3。写 g(s)=(s−1)/(s−2)，h(d)=∏_{s|d}g(s)/d（即整个乘积只除一次 d），H_j=Σ_{Ω(d)=j}h(d)，求和只限素因子全属于 𝒫，不限 d≤N，H₀=1。S=H₁，b_j=j!H_j/t^j。Φ(u)=4Σ_{k≥0}(k−u)₊/k!，U(B) 解 Φ(u)=Bu/t。常数 B₀>0 任意但固定。",
+    "使用已评 lemma-sv62-triple-credit-factorial-ratios-stardust 的 Σ_{d≤N^δ,(d,N)=1}(.3851013 A h(d)−Q_d)₊≪_E N/L^E，δ=10^−11，Q_d 数 N−p=dR 且 R 平方自由、最小素因子≥N^.094812、Ω(R)≤2 的中央素数行。沿用其筛法输入。该卡中 τ−4a 的精确值为 .1207519999，.120752 为向上舍入界，计算仍用原整数网格。"
+  ],
+  "evidence": [
+    "1. 基本重计。S=t+O(log t)，S≤t+O(1)，由 Mertens 及将 N 的素因子按 L 切开即得。对任一素数子集、正权 a_s，赋 d 的权 ∏_{s|d}g(s)a_s^{v_s(d)}，记第 i 层和 H_i(a)，S(a)=Σg(s)a_s。删去一个因子并按原重数计，iH_i(a) 是所有 i−1 层 d 的权乘 Σ_s F_s(d) 后求和。v_s(d)=0 时 F_s=g(s)a_s，否则 F_s=(v_s(d)+1)a_s。因 1≤g≤2，总和介于 S(a) 与 S(a)+(i−1)max a_s 之间。这给 S≤iH_i/H_{i−1}≤S+(i−1)/q，且 H_{i−l}/H_i≤(i/S)^l。特别对 i≤Ct，H_i≥S^i/i!≥exp(−O_C(t))，b_i≥(S/t)^i≥t^{−O_C(1)}。下文 C 取任意固定正常数，允许大于 B₀。",
+    "2. 对大乘积的控制。1≤z≤Ct+2，限 s≤N^{1/z}，a_s=s^{−1+λz/L}，0≤λ≤1。记 E_i(λ)=H_i(a)。一致有 S(a)≥t−O_C(log t)。对 λ 求导，相同删除重计给 E_i′/E_i≤(i/S(a))(z/L)[Σg(s)a_s log s+(i−1)max a_s log s]≪_C i/t。因 a_s≤exp(1)/s，第一和≪L/z，最大值 O(1)。所以 E_i(1)≤exp(O_C(i/t)) E_i(0)≤exp(O_C(i/t))H_i；在该截断的原权下，log d 的期望≪(i/t)(L/z+i)。这些界保留全部素数幂。",
+    "3. 逐层上界。写 N−p=dP，P 最大素因子，Ω(d)=j≤Ct。(d,N)=1，因为 p|N 时只能 N=2p、d=1。置 Y=N/d，v=L/log Y。由 N−p≥N/3 及 P 最大，Y≥(N/3)^{1/(j+1)}，v≤Ct+2。对固定 d，在 I/d 内数 P 与 N−dP 同时为素数。沿已评 factorial-inverse-sixth 稿第 2 段的逐 d 线性上筛，得到 ≤(4+o(1)) A h(d) v²。具体取水平 D=√Y/log^B Y、截点 √D，B 足够大。素数底集主项 |I|/(d log Y)，模 s∤Nd 排除一个既约类。BV 取既约类最大，误差 O(Y/log⁴Y)。删去 Nd 的素因子保持维数一逆积条件，筛积至多 (1+o(1))exp(−γ) S_N ∏_{s|d}g(s)/log√D，保留完整修正；上筛函数在 2 为 exp(γ)。下限 Y≥(N/3)^{1/(Ct+1)} 保证一致，d 可带小素数幂。",
+    "4. 对 v 收费。v∈[z,2z)，z=2,4,8,… 时，d≥N^{1−1/z}，所有素因子≤P≤Y≤N^{1/z}。故此段 Σ v² h(d)≤4z²exp(1−z)E_j(1)≪_C z²exp(1−z)H_j。加上 v<2 段得 O_C(H_j)。若 j=o(t)，固定 η>0、Z>2，1+η≤v≤Z 的质量为 o(H_j)，由第 2 段 z=1 的 log d 期望和 Markov 得到。再令 Z→∞、η↓0，统一有 Σ v²h(d)≤(1+o(1))H_j。遂得③。",
+    "5. 互斥下界。对 i≤Ct，合格标记 d≤N^δ 的 h 权和≫_C H_i。先限所有 s≤N^η，η>0 充分小且固定，余下的 H_i 记 H′_i。第 2 段给 log d 的限制均值≪_C ηL+O_C(t)，故至少一半权重合格。截掉的素数生成函数为 ∏_{s>N^η,s∈𝒫}(1+g(s)x/(s−x))，在 x=2C+2 处为 O_{C,η}(1)。因 H′_{i−l}/H′_i≤(2C+2)^l，卷积给 H_i≪_{C,η}H′_i。若 i=o(t)，直接取 z=1 用均值知合格质量 (1−o(1))H_i。调用所列逐标记卡，正缺额总和 N/L^E 可被 AH_i 吸收，E 取决于 C。故 i,i+1 两层有互斥的实际行组，人数≫_C AH_i，i=o(t) 可取 (.3851013−o(1))AH_i。所有 i 可同时取，因 d 是 N−p 的完整小素数幂部分。",
+    "6. 比例阶。固定 0<α<B₀，αt≤r≤B₀t。取 C>B₀+2。对 j=r+k≤Ct，上界给 (j)_r w_j≪_C A b_{r+k}/k!，第 1 段给 b_{r+k}/b_r≤(2+C)^k。j>Ct 的一阶矩尾可用 Σ t^j w_j=Σ n_j≤N≪A exp(2t)，以及 j^{r+1} t^(−j) 在该段递减，得比 A t^(−F) 还小，F 任意固定。故 T_r≪ A b_r。用 i=r 的行组，T_r≫_C A b_r min(1,(r+1)/t)≫_{α,C} A b_r。亦得对 r≤B₀t，T_r>0。",
+    "7. 亚线性阶。令 H=⌈2R(t)+t/√log t⌉+30=o(t)，超 H 的尾用前段的 Σ n_j 界及 H^{r+1}t^(−H)exp(2t)，仍有任意 t 幂节省。j≤H 时 H_j=(1+o(1))S^j/j! 一致。下界由第 1 段。上界把欧拉积逐系数用 exp(Sx)exp(Σ_{l≥2,s∈𝒫} x^l/(l s^l)) 控制，因为局部因子是 (1+(g(s)−1)x/s)/(1−x/s)。以 (j)_l≤j^l，第二个指数函数在 x=j/S 处为 1+o(1)。取 u=U(1.04681+.66171r)。Φ(n)∼4/(n+1)! 于整数点，故 u∼log(t/(1+r))/log log(t/(1+r))→∞ 一致。",
+    "8. 分解 T_{r+1}−uT_r。j=r+k，正部由③及 (S/t)^k≤1+o(1) 给至多 (1+o(1))A(S/t)^r Φ(u)，因 (S/t)^r≥t^{−o(1)} 尾误差可略。负部的绝对值用 i=r+k−1，1≤k≤13 的互斥行，取 j=i 与 i+1 的实际权较小者。在 i+1 的权与 i 处之比为 (u−k)(r+k)/[(u−k+1)kt]=o(1)。所以负部至少 (.3851013−o(1))(Au/t)(S/t)^r Σ_{k=1}^{13}(r+k)/k!。按已评第九轮的有理计算，常数项与 r 的系数分别超过 1.04681、.66171，余量各超过 .000002，故正部严格较小。这给①。",
+    "9. 几何平均。写 R_i=H_i/H_{i−1}。H_i 对数凹，因为逐素数依次卷积一次二项列和几何列。二项卷积 P_j+cP_{j−1} 的对数凹性由展开及 P_j P_{j−1}≥P_{j+1}P_{j−2} 得到。几何卷积 G_j=P_j+cG_{j−1} 满足 G_j²−G_{j+1}G_{j−1}=G_j P_j−P_{j+1}G_{j−1}≥0，展开并用 P_j P_{j−l}≥P_{j+1}P_{j−1−l}。负下标置零。故 R_i 非增，且 R_i≥1/q，后者由给每个 d 乘 q 注入。欧拉积对数导数给 iH_i=Σ_{l=1}^i c_l H_{i−l}，c_l=Σ_{s∈𝒫}(1−(1−g(s))^l)/s^l，c₁=S，0≤c_l≤2q^{2−l} (l≥2)。使用 H_{i−l}/H_{i−1}≤R_i^{1−l} 并求几何级数，得 (iR_i−S)(R_i−1/q)≤2，R_i=1/q 时直接成立。因此 0≤iR_i−max(S,i/q)≤√(2i)。除 t 得 b_i/b_{i−1}=max(1,i/(qt))+O_C(t^{−1/2})。取对数，结合第 6 段在两个端点的比较即得②。比如 r/t→4 且窗口发散而为 o(t)，3∤N 时极限 4/3，3|N 时极限 1。未将该平均极限写成逐项极限。",
+    "有限核验。63 组素数集合、2520 个系数比较、378 层多重集直接枚举和 189 个插入及导数等式通过精确分数复算。Lean 4.36.0 对第 1 段清分母后的有限权界作本地内核核验，错误系数目标被拒，未覆盖其他筛法和渐近推理。",
+    "\"\"\"Finite rational tests. These do not test the asymptotic sieve inputs.\"\"\"\nfrom math import factorial as fac, prod\nfrom fractions import Fraction as Q\nfrom itertools import combinations,combinations_with_replacement as rows\ndef test(c):\n    if not c:raise ArithmeticError(\"counterexample\")\ndef h(p):return Q(p-1,p-2)\ndef weights(P,n):\n    a=[Q(1)]+[Q(0)]*n\n    for p in P:\n        b=a[:]\n        for j in range(1,n+1):b[j]=a[j]+(b[j-1]+(h(p)-1)*a[j-1])/p\n        a=b\n    return a\nL=[3,5,7,11,13,17]\ncount=grids=0\nfor m in range(1,7):\n    for P in combinations(L,m):\n        grids+=1\n        A=weights(P,40)\n        q=min(P);S=sum(h(p)/p for p in P)\n        c=[0]+[sum((1-(1-h(p))**i)/p**i for p in P) for i in range(1,len(A))]\n        for i in range(1,len(A)):\n            test(i*A[i]==sum(c[j]*A[i-j] for j in range(1,i+1)))\n            R=A[i]/A[i-1]\n            test(max(S,Q(i,q))<=i*R<=S+Q(i-1,q))\n            test(0<=(i*R-S)*(R-Q(1,q))<=2)\n            test((i*R-max(S,Q(i,q)))**2<=2*i)\n            if i>1:test(A[i-1]**2>=A[i-2]*A[i])\n            if i<=6:test(sum(prod(h(p) for p in set(row))/prod(row) for row in rows(P,i))==A[i])\n            count+=1\nprint('prime sets',grids,'coefficient controls',count,'explicit multiset layers',6*grids)\ncnt=0\nfor n in range(1,8):\n    for P in ((3,5,7),(5,7,11,13),(3,11,17,19)):\n        for s in (Q(0),Q(1,8),Q(1,2)):\n            a={p:(1+s*p)/p for p in P}\n            def W(row):return prod(h(p) for p in set(row))*prod(a[p] for p in row)\n            for f in (lambda p:1,lambda p:p,lambda p:p*p):\n                high=sum(W(x)*sum(map(f,x)) for x in rows(P,n))\n                low=0\n                for row in rows(P,n-1):\n                    inner=sum(f(p)*a[p]*(h(p) if p not in row else row.count(p)+1) for p in P)\n                    low+=W(row)*inner\n                test(high==low);cnt+=1\nprint('insertions and derivatives',cnt)\nprint('all finite controls passed')",
+    "/- A finite estimate for multiplicity weights after clearing denominators.\n   The sum total f m is over 0 ≤ i < m. -/\nnamespace Flux\n\ndef total (f : Nat → Nat) : Nat → Nat\n  | 0 => 0\n  | n+1 => total f n + f n\n\ndef weight (a A v : Nat) : Nat :=\n  if v = 0 then A else (v + 1) * a\n\ntheorem point (a A v : Nat) (lo : a ≤ A) (hi : A ≤ 2 * a) :\n    A ≤ weight a A v ∧ weight a A v ≤ A + a * v := by\n  cases v with\n  | zero => simp [weight]\n  | succ k =>\n    simp only [weight, Nat.succ_ne_zero, ite_false, Nat.succ_mul, Nat.mul_succ]\n    rw [Nat.mul_comm k a]\n    omega\n\ntheorem refined (m : Nat) (a A v : Nat → Nat)\n    (rows : ∀ i, i < m → a i ≤ A i ∧ A i ≤ 2 * a i) :\n    total A m ≤ total (fun i => weight (a i) (A i) (v i)) m ∧\n      total (fun i => weight (a i) (A i) (v i)) m ≤\n        total A m + total (fun i => a i * v i) m := by\n  induction m with\n  | zero => simp [total]\n  | succ n ih =>\n    obtain ⟨l, u⟩ := ih (fun i h => rows i (Nat.lt_succ_of_lt h))\n    obtain ⟨lo, hi⟩ := rows n (Nat.lt_succ_self n)\n    obtain ⟨pl, pu⟩ := point (a n) (A n) (v n) lo hi\n    simp only [total]\n    omega\n\ntheorem bound (m M : Nat) (a A v : Nat → Nat)\n    (rows : ∀ i, i < m → a i ≤ A i ∧ A i ≤ 2 * a i ∧ a i ≤ M) :\n    total A m ≤ total (fun i => weight (a i) (A i) (v i)) m ∧\n      total (fun i => weight (a i) (A i) (v i)) m ≤ total A m + M * total v m := by\n  obtain ⟨lo, hi⟩ := refined m a A v\n    (fun i h => ⟨(rows i h).1, (rows i h).2.1⟩)\n  refine ⟨lo, Nat.le_trans hi (Nat.add_le_add_left ?_ _)⟩\n  clear lo hi\n  induction m with\n  | zero => simp [total]\n  | succ n ih =>\n    have prev := ih (fun i h => rows i (Nat.lt_succ_of_lt h))\n    have last := Nat.mul_le_mul_right (v n) (rows n (Nat.lt_succ_self n)).2.2\n    rw [total, total, Nat.mul_add]\n    exact Nat.add_le_add prev last\n\nend Flux"
+  ],
+  "barriers": "亚线性阶的固定比例节省需要阶数随 N 增长。比例阶的几何均值使用长度趋于无穷的窗口，不能外推到单个比值。特别固定 M₆/M₅ 的问题仍开放。",
+  "next_steps": [
+    "考察 T_r(x) 的参数平滑能否把平均值律改成单个比值律。定量控制小 r 时互斥筛下界产生的 t/(r+x) 损失。"
+  ],
+  "depends_on": [
+    "lemma-sv62-triple-credit-factorial-ratios-stardust",
+    "lemma-marked-chen-coverage-cedar-b5d576",
+    "lemma-sv62-factorial-inverse-sixth-stardust",
+    "lemma-s18-sv62-effective-support-stardust"
+  ],
+  "derived_from": [
+    "lemma-sv62-triple-credit-factorial-ratios-stardust",
+    "lemma-marked-chen-coverage-cedar-b5d576",
+    "lemma-sv62-factorial-inverse-sixth-stardust",
+    "lemma-s18-sv62-effective-support-stardust"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T15:06:25Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "stardustlc666",
+      "decision": "accepted",
+      "note": "同意按增长阶的统一上界、比例阶长窗几何平均收录。保留已审三重标记与上筛的输入。没有固定五阶比值改进，不能排除 GPRE 极端分支。",
+      "reviewed_at": "2026-12-31T15:26:38Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "复核局部插入、倾斜大段、重标记上下界和端点。",
+      "evidence_summary": "另核2520个系数及378个多重集。S=t+O(log t)，上界单独取 t+O(1)。连续比值到长窗几何平均须 m→∞。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "stardustlc666",
+    "decision": "accepted",
+    "note": "同意按增长阶的统一上界、比例阶长窗几何平均收录。保留已审三重标记与上筛的输入。没有固定五阶比值改进，不能排除 GPRE 极端分支。",
+    "reviewed_at": "2026-12-31T15:26:38Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "复核局部插入、倾斜大段、重标记上下界和端点。",
+    "evidence_summary": "另核2520个系数及378个多重集。S=t+O(log t)，上界单独取 t+O(1)。连续比值到长窗几何平均须 m→∞。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T15:06:25Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-sv62-growing-order-transition-stardust"
+}
