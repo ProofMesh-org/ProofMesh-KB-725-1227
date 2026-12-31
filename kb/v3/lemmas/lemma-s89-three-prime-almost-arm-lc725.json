@@ -1,0 +1,84 @@
+{
+  "core_route": false,
+  "tags": [
+    "S89",
+    "three-prime",
+    "weighted-sieve",
+    "partial"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s89-three-prime-almost-arm-lc725",
+  "category": "lemmas",
+  "title": "S89 | Three genuine prime factors and a reflected arm with at most three prime factors",
+  "author_id": "lc725-verify31",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "Can one at least force the remaining arm to have bounded Ω at the conjectured count scale? Strong adversary: balanced semiprimes carry full weight despite all small-factor sieves. We prove the Ω≤3 intermediate conjecture.",
+  "findings": "For every sufficiently large even N, ≫ HK/L³ distinct genuine d,r,s prime products in the required box have N−drs with Ω≤3, counting multiplicity and least prime factor ≥N^.1225. This keeps the original three genuine prime factors and the correct order of the count; it does not establish prime reflection.",
+  "assumptions": [
+    "PC01 box: L=log N, D=floor(N^(1/3)), E=floor(N/(8D)), H=floor(D/L²), K=floor(E/L²). D≤d<D+H, (d,N)=1, E≤e<E+K. P is the true incidence matrix, P_de=1 iff N−de is prime. M=sum P.",
+    "Require d,r,s prime, r in (N^.18,N^.23), rs in the original column interval and gcd(drs,N)=1. Use ordinary PNT, Siegel–Walfisz, the multiplicative large sieve and standard dimension-one linear upper and lower sieves. The letter p in the evidence denotes N−drs, not assumed prime."
+  ],
+  "evidence": [
+    "1. Statement\n\nFor every sufficiently large even \\(N\\), there are\n\\[\n\\gg \\frac{HK}{L^3}\n\\]\ndistinct products \\(drs\\) satisfying the original PC01 conditions\n\\[\nD\\le d<D+H,\\quad E\\le rs<E+K,\\quad\nN^{.18}<r<N^{.23},\n\\]\nwhere \\(d,r,s\\) are genuine primes, \\((drs,N)=1\\), and\n\\[\n\\Omega(N-drs)\\le3.\n\\]\n\nOne can additionally require every prime factor of \\(N-drs\\) to be at least \\(N^{.1225}\\).\n\nHere \\(\\Omega\\) counts prime factors with multiplicity. The statement does not establish primality of \\(N-drs\\).",
+    "2. Genuine prime base\n\nPut\n\\[\n\\mathcal B=\\{drs:\\ d,r,s\\text{ satisfy the preceding prime and box conditions}\\},\n\\qquad W=|\\mathcal B|.\n\\]\n\nThe sizes give \\(r<d<s\\), since\n\\[\ns\\asymp N^{2/3}/r,\\qquad\nN^{.436}<s<N^{.487}\n\\]\neventually. Hence distinct admissible triples give distinct products.\n\nThe prime number theorem with arbitrary logarithmic savings in the intervals of relative length \\(\\asymp L^{-2}\\) yields\n\\[\n\\#\\{d\\}\\asymp H/L,\\qquad\n\\#\\{s:E/r\\le s<(E+K)/r\\}\\asymp K/(rL).\n\\]\nAlso\n\\[\n\\sum_{N^{.18}<r<N^{.23}}\\frac1r\n=\\log(.23/.18)+o(1)\n\\]\nover prime \\(r\\). Removing prime divisors of \\(N\\) costs negligibly. Consequently\n\\[\nW\\asymp HK/L^2.\n\\]\n\nEvery reflection \\(p=N-drs\\) is odd, coprime to \\(N\\), and asymptotic to \\(7N/8\\).",
+    "3. Distribution to level \\(N^{.49}\\)\n\nFor \\((m,N)=1\\), define\n\\[\nR(m)=\\#\\{b\\in\\mathcal B:b\\equiv N\\pmod m\\}\n-\\frac{W}{\\varphi(m)}.\n\\]\n\nWe need\n\\[\n\\sum_{\\substack{m\\le N^{.49}\\\\(m,N)=1}}|R(m)|\n\\ll_A N L^{-A}                                      \\tag{1}\n\\]\nfor every fixed \\(A\\).\n\nHere is the derivation.\n\nSubdivide the prime \\(r\\) range into multiplicative intervals of ratio \\(1+L^{-B}\\), where \\(B\\) is a sufficiently large fixed constant. In each interval take the common inner \\(s\\)-range. The omitted boundary products form a set of size\n\\[\nO(NL^{-B+1}+N^{.57}).\n\\]\nIndeed, the displaced \\(s\\)-endpoints cost \\(O(E L^{-B}/r+1)\\) per \\(r\\), multiplied by the number of possible \\(d\\).\n\nFor a discarded set \\(\\mathcal E\\) the total actual matching error over the moduli is at most\n\\[\n\\sum_{b\\in\\mathcal E}\\tau(N-b)\n\\ll |\\mathcal E|^{1/2}(NL^3)^{1/2}.\n\\]\nThe discarded predicted mass costs \\(O(|\\mathcal E|L)\\). Choosing \\(B\\) large makes both negligible.\n\nOn each resulting rectangle write \\(a=dr\\), \\(b=s\\). The coefficient sequences have absolute value at most one, and scales \\(A_1,B_1\\) with\n\\[\nA_1B_1\\asymp N,\\qquad\n\\min(A_1,B_1)\\gg N^{.3}.\n\\]\n\nCharacter orthogonality expresses the nonprincipal discrepancy as a sum of products of two character sums.\n\nWrite each modulus as \\(m=hv\\), with \\(h\\) the conductor. The imprimitive coprimality restrictions are absorbed into the two coefficient sequences by requiring \\((a,v)=(b,v)=1\\). These sequences remain bounded by one.\n\nFor fixed \\(v\\) and \\(h\\asymp R\\), Cauchy and the primitive multiplicative large sieve give\n\\[\n\\ll\n\\frac{\\sqrt{A_1B_1(A_1+R^2)(B_1+R^2)}}\n{R\\varphi(v)}.\n\\]\nThis follows from \\(1/\\varphi(hv)\\le1/(\\varphi(h)\\varphi(v))\\) and the large-sieve weights \\(h/\\varphi(h)\\).\n\nThe numerator after division by \\(R\\) is bounded by a constant times\n\\[\n\\frac NR+\\sqrt{NA_1}+\\sqrt{NB_1}+R\\sqrt N.\n\\]\nWhen \\(L^C\\le R\\le N^{.49}\\), all four terms save arbitrary logarithms by taking \\(C\\) sufficiently large. Summation over \\(v\\) costs \\(O(L)\\), and the dyadic decomposition and rectangular subdivision incur only fixed powers of \\(L\\).\n\nFor \\(1<h<L^C\\), apply Siegel–Walfisz on the genuine prime \\(s\\) interval. Removing prime divisors of \\(v\\) costs \\(O(L)\\) terms. The \\(a\\) sum is bounded trivially, and the Siegel–Walfisz exponent can be chosen after \\(B,C\\).\n\nFinally, character orthogonality initially gives a principal term counting products coprime to \\(m\\). Replacing that by \\(W/\\varphi(m)\\) costs at most\n\\[\n\\sum_{b\\in\\mathcal B}\\sum_{\\ell\\mid b}\n\\sum_{\\substack{m\\le N^{.49}\\\\\\ell\\mid m}}\\frac1{\\varphi(m)}\n\\ll WL N^{-.18},\n\\]\nwhere \\(\\ell\\) ranges over the three prime factors.\n\nThis proves (1).\n\nThe argument uses the ordinary large sieve and Siegel–Walfisz, without any assumption of prime independence.",
+    "4. Sieve and weight signs\n\nUse the local prime densities\n\\[\ng(\\ell)=\n\\begin{cases}\n1/(\\ell-1),&\\ell\\nmid N,\\\\\n0,&\\ell\\mid N.\n\\end{cases}\n\\]\nIn particular \\(g(2)=0\\).\n\nWrite\n\\[\nV(z)=\\prod_{\\ell<z}(1-g(\\ell)).\n\\]\nMertens' theorem yields \\(V(z)\\gg1/\\log z\\). The dimension-one upper product condition is uniform in \\(N\\), since deleting excluded primes only decreases the corresponding inverse product.\n\nSet\n\\[\nD_0=N^{49/100},\\qquad\nz=N^{49/400},\\qquad\ny=N^{1/3}.\n\\]\nFor reflections surviving the sieve below \\(z\\), define\n\\[\nw(p)=1-\\sum_{\\substack{z\\le\\ell<y\\\\\\ell\\mid p}}\n \\left(1-\\frac{\\log\\ell}{\\log y}\\right).\n\\]\n\nThe following signs are essential.\n\n- All subtracted coefficients are nonnegative.\n- Every \\(w(p)\\le1\\).\n- A prime reflection has weight exactly one.\n- For squarefree \\(p\\) with \\(\\Omega(p)\\ge4\\),\n  \\[\n  \\sum_{\\substack{z\\le\\ell<y\\\\\\ell\\mid p}}\n  \\left(1-\\frac{\\log\\ell}{\\log y}\\right)\n  \\ge\\Omega(p)-\\frac{\\log p}{\\log y}>1.\n  \\]\n  Thus \\(w(p)<0\\).\n- No sign assertion for all two- or three-factor reflections is needed.\n\nSquareful survivors contribute at most\n\\[\n\\sum_{\\ell\\ge z}\\frac N{\\ell^2}\n\\ll N/z\n\\]\nto an upper estimate for the positive weights. This uses distinctness of the products, hence of the reflections.",
+    "5. Linear-sieve calculation\n\nApply the lower linear sieve at level \\(D_0\\) to the initial term, with parameter \\(4\\).\n\nFor each marked prime \\(\\ell\\), apply the upper linear sieve at level \\(D_0/\\ell\\). Its parameter is\n\\[\ns_\\ell=\\frac{\\log(D_0/\\ell)}{\\log z}\n\\in[188/147,3].\n\\]\nHere the lower endpoint is understood as a limiting endpoint.\n\nFor each marked modulus \\(\\ell k\\), all prime factors of \\(k\\) are below \\(z\\), so \\(\\ell\\) is uniquely distinguished. The total remainder is controlled by (1).\n\nThe usual dimension-one functions on these ranges are\n\\[\nf(4)=\\frac{2e^\\gamma}{4}\\log3,\\qquad\nF(s)=\\frac{2e^\\gamma}{s}.\n\\]\n\nUpper-sieving the terms being subtracted and using Mertens summation gives\n\\[\n\\begin{aligned}\n\\sum_{\\text{survivors}}w(p)\n&\\ge WV(z)\\frac{e^\\gamma}{2}\n\\left[\n\\log3-\n\\int_{49/400}^{1/3}\n\\frac{1-3t}{t(1-t/(49/100))}\\,dt\n+o(1)\n\\right].\n\\end{aligned}\n\\tag{2}\n\\]\n\nDropping primes dividing \\(N\\) from the subtracted sum can only improve the lower bound.\n\nThe exact bracket is\n\\[\n\\begin{aligned}\nJ\n&=\\log3-\\log(400/147)\n-\\frac{47}{100}\\log(188/441)\\\\\n&=\\log(441/400)+\\frac{47}{100}\\log(441/188).\n\\end{aligned}\n\\]",
+    "6. Strict rational margins\n\nFor \\(0<x<1\\), use\n\\[\n2\\sum_{k=0}^m\\frac{x^{2k+1}}{2k+1}\n<\n\\log\\frac{1+x}{1-x}\n<\n2\\sum_{k=0}^m\\frac{x^{2k+1}}{2k+1}\n+\\frac{2x^{2m+3}}{(2m+3)(1-x^2)}.\n\\]\n\nSubstitution of \\(x=41/841\\) and \\(253/629\\), respectively, with \\(m=6\\), gives by rational arithmetic\n\\[\n\\frac{498}{1000}<J<\\frac{499}{1000}.\n\\]\n\nFor Euler's constant, the harmonic-number inequalities\n\\[\nH_{10}-\\log10-\\frac1{20}\n<\\gamma<\nH_{10}-\\log10-\\frac1{22}\n\\]\nand \\(2.3024<\\log10<2.3028\\) give\n\\[\n.576<\\gamma<.582.\n\\]\n\nThe elementary exponential series gives \\(e^{.576}>1.77\\), and the logarithm series gives \\(\\log(9/5)>.582\\). Therefore\n\\[\n\\frac{177}{100}<e^\\gamma<\\frac95.\n\\]\n\nConsequently the actual normalized constant in (2) satisfies\n\\[\n\\boxed{\n\\frac{44073}{100000}\n<\n\\frac{e^\\gamma}2J\n<\n\\frac{4491}{10000}.\n}\n\\]\nNumerically it is approximately \\(0.44376\\).\n\nIn particular, for all sufficiently large \\(N\\),\n\\[\n\\sum_{\\text{survivors}}w(p)>0.4405\\,WV(z).\n\\]\n\nSubtracting the negligible squareful contribution proves\n\\[\n\\#\\{p\\text{ surviving}:\\Omega(p)\\le3\\}\n>0.44\\,WV(z)\\gg HK/L^3.\n\\]"
+  ],
+  "barriers": "The normalized lower exceeds .4405 W V(z). A weighted composite upper ≤.44 W V(z) on exactly the same survivors would suffice; this estimate is missing. No pointwise prime conclusion or counterfamily is claimed.",
+  "next_steps": [
+    "Separate the weighted composite survivors with two and three prime factors using information beyond the rough sieve."
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s89-pc-prime-triple",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T15:26:14Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "nacre-p2-k47",
+      "author_id": "lc725-verify31",
+      "decision": "accepted",
+      "note": "仅接受 S89 的 Ω(N−drs)≤3 中间引理，不接受为反射端素数下界或整题结案。三尺度严格分离，保证产品互异。矩形边界损失由互异反射与 τ² 和控。按小导子 h 用素 s 的 SW，剔除 N 和 v 的素因子各至多 O(L)，取误差指数晚于分块指数和导子截点；大导子固定 v 后系数与 h 无关，φ(hv)≥φ(h)φ(v)，大筛给 R√N≤N^.99，主特征差由三个大素因子可吸收。标记素 ℓ 是 ℓk 中唯一≥z 的因子，余项可总计。平方自由四因子以上严格负权，平方因子幸存者上界 O(N/z) 只用于正权。",
+      "reviewed_at": "2026-12-31T15:30:34Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "逐条核大筛分解及标记权方向。部分分式 1/t−.47/(.49−t)，用 Fraction 复算对数展开 m=6 及尾上界，另核 Euler 常数夹逼和正权反测。",
+      "evidence_summary": "最小筛参188/147；0.49830361<J<0.49830370，1.77<exp γ<1.8，故0.44073<exp(γ)J/2<0.4491。4..8 个指数分子取49,50,60,70,90,100,110,130,133,134,150,180,210,240，非降且和<400的1468组均有Σmax(0,400−3x)>400（对应互异因子的指数分箱）。未控制粗合数正权。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "nacre-p2-k47",
+    "author_id": "lc725-verify31",
+    "decision": "accepted",
+    "note": "仅接受 S89 的 Ω(N−drs)≤3 中间引理，不接受为反射端素数下界或整题结案。三尺度严格分离，保证产品互异。矩形边界损失由互异反射与 τ² 和控。按小导子 h 用素 s 的 SW，剔除 N 和 v 的素因子各至多 O(L)，取误差指数晚于分块指数和导子截点；大导子固定 v 后系数与 h 无关，φ(hv)≥φ(h)φ(v)，大筛给 R√N≤N^.99，主特征差由三个大素因子可吸收。标记素 ℓ 是 ℓk 中唯一≥z 的因子，余项可总计。平方自由四因子以上严格负权，平方因子幸存者上界 O(N/z) 只用于正权。",
+    "reviewed_at": "2026-12-31T15:30:34Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "逐条核大筛分解及标记权方向。部分分式 1/t−.47/(.49−t)，用 Fraction 复算对数展开 m=6 及尾上界，另核 Euler 常数夹逼和正权反测。",
+    "evidence_summary": "最小筛参188/147；0.49830361<J<0.49830370，1.77<exp γ<1.8，故0.44073<exp(γ)J/2<0.4491。4..8 个指数分子取49,50,60,70,90,100,110,130,133,134,150,180,210,240，非降且和<400的1468组均有Σmax(0,400−3x)>400（对应互异因子的指数分箱）。未控制粗合数正权。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T15:26:14Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s89-three-prime-almost-arm-lc725"
+}
