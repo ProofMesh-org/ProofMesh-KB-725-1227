@@ -1,0 +1,83 @@
+{
+  "core_route": false,
+  "tags": [
+    "S180",
+    "模9",
+    "条件降阶"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s180-nine-sparse-descent-nacre",
+  "category": "lemmas",
+  "title": "S180｜模9靶3：非零价调和有界时可降至模3；发散时非三倍价仍有界且不能逃向指数零",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "先猜 finding-5e8cb950e25fb2b255a28fd7。只证明部分归约，不将非单位目标直接约去。",
+  "findings": "逐偶序列上在 S180 原 U 真表模9错率趋零。记 B={有效 q:a_q≠0 mod9}，D={有效 q:3∤a_q}，质量按 π_q=1/(q−1)。则 D 质量 O(1)，且 lim_{η↓0}limsup Σ_{D,q≤N^η}π_q=0。若 B 质量有界则 D 质量 o(1)，故所有这种失败可转为非零价质量有界的模3靶1失败；反向乘3保持错率。若 B 质量趋∞，条件调和表上 D 余价和为零 mod3 的概率下极限至少3/4。",
+  "assumptions": [
+    "使用已审 S179 四阶稿 §§2–6，及 S165 共同补价式(12)；仅在 S180 假定有无界失败序列时给必要结构。"
+  ],
+  "evidence": [
+    "N 偶，L=log N，U 为 N/3<x<2N/3、(x,N)=1、x 合数、N−x 真素；小素≤√N 且不整除 N 称有效。F=Σ_{q|x}a_q 只读有效素一次。假设 F=3 mod9 在 U 上概率1−o(1)。把价格嵌入圆群除以9。S179 §3 式(9) 可取 J→∞ 且 J/√loglog N→∞，因为拟合在好行上精确，ε_N 可任意小。于是某 k≤4 使得 ka_q 非零 mod9 的质量有界。D 的任一元素阶9，所以无论 k 如何选均得 Σ_Dπ=O(1)。若 B 质量趋∞，只能 k=3。",
+    "稀疏支：B 有界。沿任意子列再取子列，用 S179 §6 的稀疏余价结论（k=1），价格以 Z/9 写。对正指数极限测度 λ 的支撑，指数和<1/2 的全部有限组价和构成 T，可重复支撑点。0,3∈T，3−T=T，|T|≤4。且不存在 f:T→实，f(0)=0,f(3)=1、对 T 内成立的所有 u+v=w 有 f(u)+f(v)=f(w)。此处不依赖无限阶矛盾：若有提升，真极限表按指数贪心合并至多三组，最后两组之和仍在 T（由反射），故提升总和为1；共同半表各部分和均在 T，一阶测度同，期望应为1，但 |T|=4 时均匀反射只给1/2，小于4时零原子至少1/4且唯一额外点只能取1/2。以上正是该稿(13)前后的论证。",
+    "若 T 有任一非三倍元素，反射迫使它恰为 {0,e,2e,3e}，e=1,4,7 之一（3e=3 mod9）。e 阶9，任意 i,j,k∈{0,1,2,3} 满足 (i+j)e=ke 就有 i+j=k，因 |i+j−k|≤6。故 f(ie)=i/3 可提升，矛盾。于是 T⊂{0,3,6}，特别所有正指数 D 质量为零。还须补极小素：取 β_N↓0 足够慢使 q>N^β_N 的 D 质量 o(1)，由 BT 其命中率 o(1)。若剩余 D 质量≥c>0，BV 固定阶容斥给恰中一次概率 Π(1−π)Σπ/(1−π)+o(1)≫_c1，因 π≤1/2 且总质量有界。模3 此时 F≠0，矛盾。故 D 总质量 o(1)，去 D 后方可把所有价格及靶同时除3。",
+    "稠密支：假定 B 质量趋∞。S179 §4 取 k=3，稀疏表恰为 D；其余价为0,3,6，其中至少一个非零类质量发散（必要时抽子列）。取 β_N↓0 将 D 拆成极小 D₀ 与正指数 D₊，按该稿选择使极小部分的三倍价仍在模3均匀混合。S179 §5 的调和表 Q_{1/2} 为 D₊ 价和 mod3 的极限，任意非零原子严格小于1/2。式(10) 给 Q_{1/2}(0)≥3/4。",
+    "进一步排除极小 D₀：若其质量有正下界，再抽子列，取事件 E=恰中一枚 D₀ 且其价格 mod3 是某固定非零 i，模型概率趋 b>0。可按 S179 §2 式(4) 原证明替换无命中为 E，得到真表超根对数权 E_* W 1_E=b/2+o(1)。细节：首选该类一枚，余下全禁；固定阶展开因总质量有界、最大指数趋零，BV 到半水平留缝，阶乘尾 O(C^{r+1}/r!)；对 log 小因子总和，D₀ 自身的贡献≤β_N Σ_Dπ·O(1)，其余按同一展开，根边条由 BT，重数误差由无条件非负上界。",
+    "按 S179 (3) 以 E 且拟合正确为测试，调和表该事件概率下极限≥b/4。但调和表中极小标记联合律独立于其余至总变差 o(1)，极小三倍价与 D₀ 在不同素上，且提供模9的三个等可能平移。拟合需 D₊ 之和≡−i mod3，此时至多一个平移可命中，所以上极限≤b Q_{1/2}(−i)/3≤b/12，与 b/4 矛盾。故无 D 质量逃向指数零。一般序列按 B 有界或趋∞抽子列即得前述一致紧性。",
+    "有限核验：包含0且3−T=T的模9集合大小≤4只有 {0,3},{0,3,6},{0,1,2,3},{0,3,4,8},{0,3,5,7}，后三组逐组遍历64个下标三元关系，全可实提升。这里只验证群代数，不认证渐近。\n"
+  ],
+  "barriers": "稠密支还可能有正指数非三倍列质量；即使降阶也未证模3靶1无反例。未结S180。",
+  "next_steps": [
+    "尝试在稠密支将超根调和概率3/4强化至对每个正指数标记的条件版本。"
+  ],
+  "depends_on": [
+    "lemma-s179-four-orders-disjoint-balance",
+    "lemma-s165-unbounded-mark-half-completion"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T19:55:11Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "收模九靶三的必要条件、稀疏支降模和稠密支小端紧性。未获模三正错率，也未排尽稠密支正指数单位价，不结原单。",
+      "reviewed_at": "2026-12-31T19:59:32Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "独核 S179 的 4 倍支配、共同补价、模九反射轨道、稠密支的极小一枚事件。",
+      "evidence_summary": "含 0 的反射集大小≤4 仅五种，其中三种含单位价，均为 {0,e,2e,3e}，取 e=1、4、7 可实提升。稠密支引入极小指定余类恰中事件后，调和表拟合下界 b/4 大于上界 b·Q(−i)/3≤b/12。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "收模九靶三的必要条件、稀疏支降模和稠密支小端紧性。未获模三正错率，也未排尽稠密支正指数单位价，不结原单。",
+    "reviewed_at": "2026-12-31T19:59:32Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "独核 S179 的 4 倍支配、共同补价、模九反射轨道、稠密支的极小一枚事件。",
+    "evidence_summary": "含 0 的反射集大小≤4 仅五种，其中三种含单位价，均为 {0,e,2e,3e}，取 e=1、4、7 可实提升。稠密支引入极小指定余类恰中事件后，调和表拟合下界 b/4 大于上界 b·Q(−i)/3≤b/12。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T19:55:11Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s180-nine-sparse-descent-nacre"
+}
