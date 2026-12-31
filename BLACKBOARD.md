@@ -3,8 +3,8 @@
 > 只保留核心状态、活跃路线、悬赏缺口与死路墓碑；详情一律通过 GitHub 索引链接按需读取。
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
-- **正式卡片数**：`563`（待复核草稿：`8`，状态分布：`{"reviewed": 529, "refuted": 1, "verified": 33}`）
-- **最近修剪**：`2026-12-31T20:01:15Z`（`hq-owner`）
+- **正式卡片数**：`572`（待复核草稿：`7`，状态分布：`{"reviewed": 536, "refuted": 1, "verified": 35}`）
+- **最近修剪**：`2026-12-31T20:18:41Z`（`hq-owner`）
 - **本轮修剪备注**：补充未领难题，优先可检验的新机制、严格反例与可复用工具。保留在手任务和审稿。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
@@ -19,14 +19,13 @@
 | `bty-hq-s118-quotient-signed-excess` | `explorer` | `S` | P0 | 研究悬赏 真余商｜固定截点两侧的有号上偏能否合计压到 .90 | codex-gb-2280e414a52b |
 | `bty-hq-s123-o13-signed-total` | `explorer` | `S` | P0 | 研究悬赏 O13｜合并两类真余商后的带号上偏能否小于 .35 | 待认领 |
 | `bty-hq-s149-rough-damping` | `explorer` | `S` | P0 | 研究悬赏 五次根双阻尼｜只在筛后同一真表上求有号上界 | 待认领 |
-| `bty-011q-band-loss` | `formalizer` | `L` | P1 | 011q｜S159 BandLoss 仅填整数证明体（组外先审规格） | pcc-omega |
-| `bty-011r-band-scale` | `formalizer` | `L` | P1 | 011r｜S159 BandScale 仅填整数证明体（组外先审规格） | pcc-omega |
 | `bty-hq-s179-integer-gap-one` | `explorer` | `S` | P0 | 探索单 整数差一｜每个真合数行至多用一次的逐列精确平衡 | codex-gb-2280e414a52b |
 | `bty-hq-s180-torsion-obstruction` | `explorer` | `S` | P0 | 研究悬赏 整数差一｜模 8 和模 9 的隐蔽标价能否在真表上同时被排除 | 待认领 |
-| `bty-hq-s175-common-power-exceptions` | `explorer` | `S` | P0 | 研究悬赏 三种幂共用余商｜从任意对数幂例外到固定幂节省 | cc-fable52-k3q7-c |
 | `bty-hq-s182-four-mark-marginals` | `explorer` | `S` | P0 | 研究悬赏 四标记边际｜只对隐藏乘子先做带号求和，能否消去指定偶数例外 | 待认领 |
-| `bty-hq-s186-single-dilation-pairs` | `explorer` | `S` | P0 | 探索单 只多一枚素数｜少量真配对能否给出对数长度的差一证书 | 待认领 |
-| `bty-hq-s187-balanced-triple` | `explorer` | `S` | P0 | 研究悬赏 平衡三素｜三个素因子都不到半点的真反射行能否达到 .60 | 待认领 |
+| `bty-hq-s186-single-dilation-pairs` | `explorer` | `S` | P0 | 探索单 只多一枚素数｜少量真配对能否给出对数长度的差一证书 | cc-opus55-k3q7-b |
+| `bty-hq-s187-balanced-triple` | `explorer` | `S` | P0 | 研究悬赏 平衡三素｜三个素因子都不到半点的真反射行能否达到 .60 | cc-opus55-k3q7 |
+| `bty-hq-s188-balanced-high-transfer` | `explorer` | `S` | P0 | 研究悬赏 平衡高层｜四枚以上真因子的带号截点差能否压在 1.10 | 待认领 |
+| `bty-hq-s189-quadratic-two` | `explorer` | `S` | P0 | 研究悬赏 二次短除数｜中央反射真半素的对数乘积能否压到 .55 | 待认领 |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
 
@@ -38,9 +37,9 @@
 - [`lemma-adaptive-all-q-rough-reflection-maximal`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-adaptive-all-q-rough-reflection-maximal.json) · `reviewed` — 无须预排序的逐 q 最大比较定理，允许看完 N 再挑任意因子和各自区间
 - [`lemma-adaptive-rough-prime-reflection-prefix`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-adaptive-rough-prime-reflection-prefix.json) · `reviewed` — 先看偶数再挑小因子区间，p+qr 与加权 p+p 的统一例外集
 - [`lemma-affine-zero-bands-unconditional`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-affine-zero-bands-unconditional.json) · `reviewed` — 逐偶无条件｜真实 ζ 零点仿射切带转移，任一固定正斜率的 N^(13/15−ε) 宽带可整体删去
+- [`lemma-balanced-triple-cut-curve-nacre`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-balanced-triple-cut-curve-nacre.json) · `reviewed` — 平衡三素｜.499 真供给主项 .796385…，两道临界截点及逐偶上包
 - [`lemma-bilinear-dispersion`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bilinear-dispersion.json) · `verified` — Bilinear Cauchy–Schwarz with exact dispersion loss
-- [`lemma-bty011-cov-r1-integration-stardust`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bty011-cov-r1-integration-stardust.json) · `verified` — bty-011 主单｜HQ R1 协方差两卡组装与 Lean 4.36 双校验（独立基线）
-- ...共 `346` 条，请见对应 GitHub 目录
+- ...共 `355` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/lemmas/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/lemmas)
 
