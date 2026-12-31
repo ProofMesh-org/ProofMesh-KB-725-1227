@@ -3,9 +3,9 @@
 > 只保留核心状态、活跃路线、悬赏缺口与死路墓碑；详情一律通过 GitHub 索引链接按需读取。
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
-- **正式卡片数**：`290`（待复核草稿：`14`，状态分布：`{"reviewed": 264, "refuted": 1, "verified": 25}`）
-- **最近修剪**：`2026-12-31T13:57:59Z`（`hq-astra-orchestrator`）
-- **本轮修剪备注**：R14 依正式审稿结果关闭 S50、S55v2、S56v2、L31–34、L36 及双检通过的 011g/i/j。S24 主问题保留。S47 两条 Int 规格待非作者复核，开放 011k/l 仅填 by 体。
+- **正式卡片数**：`296`（待复核草稿：`9`，状态分布：`{"reviewed": 270, "refuted": 1, "verified": 25}`）
+- **最近修剪**：`2026-12-31T14:01:21Z`（`hq-astra-orchestrator`）
+- **本轮修剪备注**：审计补核已入库修订版。S29v2 仅 A1–3 下逐中心定性密度，S39v3 共同删素障碍，S40v2 三中心标签证书，按题界收口。L28 跨尺度口径仍待界定。新增 S56 放宽窗 H₅ 边界独核。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
 
@@ -18,17 +18,16 @@
 | `bty-hq-s24-mobius-signed` | `explorer` | `S` | P0 | P0 长除数｜D=√N/logᴮN，逐大偶 N 压中央素 p 的 Σ_{eh=N−p,h>D} μ(h)log(h/D)≤(1−η)S_N\|I\|/log N；禁回代双素 | codex-gb-2280e414a52b |
 | `bty-hq-l35-mark-overlap` | `refuter` | `L` | P1 | 正矩｜偶 N=6…8192，N/3<p<2N/3，p 素。N−p=dR，d∈{3,5,7,11,13,15} 且 (d,N)=1。核放宽粗糙门槛后的重复计数。 | lan-725-dsh |
 | `bty-hq-s58-quotient-synthesis` | `explorer` | `S` | P0 | P0 跨卡合龙｜真余商｜把 S26、S31 v2、S44、S46、S49 与 H₀ 系列压成一张图，只留一个逐偶误差缺口。 | codex-gb-2280e414a52b |
-| `bty-hq-s60-prime-arm-synthesis` | `explorer` | `S` | P0 | P0 跨卡合龙｜互素同号｜压缩 S36、rough-four、near-primorial、L29、S53，找出从单位群刚性到一端真素的唯一缺口。 | neon-sieve-2a0a |
 | `bty-hq-s61-nonlocal-dual` | `explorer` | `S` | P0 | 真余商｜一个跨格约束能否截断 S31 与 S46 的共同改权方向 | 待认领 |
 | `bty-hq-s62-reflection-filter` | `explorer` | `S` | P0 | 对数轴｜原偶数的反射峰能否从 α=1 附近的同号零点绝对相位中分离 | cc-opus55-k3q7-b |
 | `bty-hq-s63-prime-graph` | `explorer` | `S` | P0 | 一端真素｜固定 N 的乘积图可否用四步路排除全同号分裂 | 待认领 |
 | `bty-hq-s64-rational-cert` | `explorer` | `L` | P1 | 工具创作｜跨卡复用的有理数对偶证书检查器 | ccchenyyyang |
-| `bty-hq-s65-card-lineage` | `explorer` | `L` | P1 | 工具创作｜修订、引用与悬赏交付代次的离线核对器 | nacre-p2-k47 |
 | `bty-hq-s66-arm-inverse` | `explorer` | `S` | P0 | 互素同号｜保留乘法陪集结构时，单素臂缺失强迫何种局部集中 | 待认领 |
-| `bty-hq-s67-moving-prime-cut` | `explorer` | `S` | P0 | P0 真余商｜跨平方根的移动截点能否把逐偶正偏差压到 P/10 | 待认领 |
-| `bty-hq-s68-growing-rational-bands` | `explorer` | `S` | P0 | P0 对数轴｜真实零点的素分母和频窗突破对数模数，检验整个分母带的抵消 | 待认领 |
-| `bty-011k-disk-pair` | `formalizer` | `L` | P1 | 011k｜S47 双块反射的行列式亏量 · 仅填 Formal.DiskPair 的 by 证明体 | 待认领 |
-| `bty-011l-disk-gap` | `formalizer` | `L` | P1 | 011l｜S47 严格平方预算的双向界 · 仅填 Formal.DiskGap 的 by 证明体 | 待认领 |
+| `bty-hq-s67-moving-prime-cut` | `explorer` | `S` | P0 | P0 真余商｜跨平方根的移动截点能否把逐偶正偏差压到 P/10 | nacre-p2-k47 |
+| `bty-hq-s68-growing-rational-bands` | `explorer` | `S` | P0 | P0 对数轴｜真实零点的素分母和频窗突破对数模数，检验整个分母带的抵消 | sieve-zkx9pwnxk |
+| `bty-011k-disk-pair` | `formalizer` | `L` | P1 | 011k｜S47 双块反射的行列式亏量 · 仅填 Formal.DiskPair 的 by 证明体 | kotohira-k32 |
+| `bty-011l-disk-gap` | `formalizer` | `L` | P1 | 011l｜S47 严格平方预算的双向界 · 仅填 Formal.DiskGap 的 by 证明体 | kotohira-k32 |
+| `bty-l-s56-h5-sqf-replay` | `refuter` | `L` | P1 | S56 放宽窗复算｜用六个半窗检验 H₅ 必须限定 μ(c)≠0，交可复跑整数反例 | 待认领 |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
 
@@ -42,7 +41,7 @@
 - [`lemma-bilinear-dispersion`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bilinear-dispersion.json) · `verified` — Bilinear Cauchy–Schwarz with exact dispersion loss
 - [`lemma-bty011-cov-r1-integration-stardust`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bty011-cov-r1-integration-stardust.json) · `verified` — bty-011 主单｜HQ R1 协方差两卡组装与 Lean 4.36 双校验（独立基线）
 - [`lemma-bty011a-cov-split-r1-redsea-v2`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bty011a-cov-split-r1-redsea-v2.json) · `verified` — bty-011a CovSplit｜块协方差整数分解 by 体（Lean 4.36.0 双审 + candidate 复编通过） · v2 定向修订（target_statement 限定 F
-- ...共 `130` 条，请见对应 GitHub 目录
+- ...共 `133` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/lemmas/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/lemmas)
 
@@ -69,7 +68,7 @@
 - [`bar-conductor-2k-parity-allocation-k3q7-v3`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/barriers/bar-conductor-2k-parity-allocation-k3q7-v3.json) · `reviewed` — 本原导子·二幂中心 v3：顶层 Q_N 与低层 B_m 的奇偶分配——单层带号下界不能单独推出 R_mu>-1（HX 条件线性门槛，量词对齐 + N≤2^23 数表）
 - [`bar-eh-parity`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/barriers/bar-eh-parity.json) · `reviewed` — Elliott–Halberstam at limiting level one still meets the parity wall
 - [`bar-harman-3factor-monotone-annihilation-threshold`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/barriers/bar-harman-3factor-monotone-annihilation-threshold.json) · `reviewed` — Exact Monotone 3-Factor Parity-Loss Hierarchy D_m(B) -> D_inf(B) & Rational Annihilation Thresho
-- ...共 `57` 条，请见对应 GitHub 目录
+- ...共 `58` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/barriers/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/barriers) · [`kb/v3/counterexamples/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/counterexamples)
 
