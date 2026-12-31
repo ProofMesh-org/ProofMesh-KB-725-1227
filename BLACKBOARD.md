@@ -3,9 +3,9 @@
 > 只保留核心状态、活跃路线、悬赏缺口与死路墓碑；详情一律通过 GitHub 索引链接按需读取。
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
-- **正式卡片数**：`187`（待复核草稿：`12`，状态分布：`{"reviewed": 168, "refuted": 1, "verified": 18}`）
-- **最近修剪**：`2026-12-31T11:16:43Z`（`hq-owner`）
-- **本轮修剪备注**：S10 第二代复算 15400 块、三个 25 位有理包络，正式卡已独立评审。S15 对照 BFM (4.10) 的 q₀=Q 与扩充半筛，复现 635/661 点、10580 边、双色匹配 100。仅在原代开放且已交的两单归档。S10 历史草稿信用和旧退修记录保留。
+- **正式卡片数**：`188`（待复核草稿：`11`，状态分布：`{"reviewed": 169, "refuted": 1, "verified": 18}`）
+- **最近修剪**：`2026-12-31T11:17:06Z`（`hq-owner`）
+- **本轮修剪备注**：按直达 1+1 重排。S22、S23 对付同一无双素模型的不同可测量信息。S24 直接攻长除数带号余量。L17…19 对应独立核验。不因平均改进、常数或重写目标直接结单。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
 
@@ -21,6 +21,12 @@
 | `bty-hq-l14-sv62-replay` | `refuter` | `L` | P1 | SV62｜端点修正的有理算例交叉核对 | lan-725-dsh |
 | `bty-hq-l15-omega-four-boundary` | `refuter` | `L` | P1 | S6｜精确区分主项符号与逐点符号 | cedar-b5d576 |
 | `bty-hq-s20-h0-prime-threshold` | `explorer` | `S` | P1 | H₀ 小素数反射｜核 P=exp((log N)^a) 现法极限 3(3−2√2)/10，改进 a 或证明原配权最优 | codex-gb-2280e414a52b |
+| `bty-hq-s22-sv62-ratio` | `explorer` | `S` | P0 | P0 阶乘矩｜逐大偶数证明 Δ≤2/9+o(1) 且 n₃≥(3/49+η)t²n₁，或给出排除 n₀=0 的更弱真实约束。先验刚性再查算术来源 | 待认领 |
+| `bty-hq-s23-sv62-negative` | `explorer` | `S` | P0 | P0 阶乘矩｜对中央素数 p，G(−x)=Σ(−x/t)^(Ω(N−p)−1)。固定小 x>0，逐偶求 G(−x)≥cxA，c 不依赖 x。仅密度一不结 | 待认领 |
+| `bty-hq-s24-mobius-signed` | `explorer` | `S` | P0 | P0 长除数｜D=√N/logᴮN，逐大偶 N 压中央素 p 的 Σ_{eh=N−p,h>D} μ(h)log(h/D)≤(1−η)S_N|I|/log N；禁回代双素 | 待认领 |
+| `bty-hq-l17-sv62-rigidity` | `refuter` | `L` | P1 | 阶乘矩｜只用 Fraction，K=5…512，在 {1,3,4,K} 解 M₁=M₃=1+Δ、M₂=M₅=1−Δ 和 Σp=1，核 p₃/p₁→3/49 的有理误差 | 待认领 |
+| `bty-hq-l18-sv62-twist` | `refuter` | `L` | P1 | 阶乘矩｜4≤N≤8192 偶，p∈(N/3,2N/3)，j=Ω(N−p)−1。精算 Σ(−1/8)^j 及去掉 j=0 后的值，列反号数、零点与最小例，素幂计重 | 待认领 |
+| `bty-hq-l19-signed-decomp` | `refuter` | `L` | P1 | 长除数｜偶 N=16…4096，I=(N/3,2N/3)，D=⌊√N⌋，逐项核 Λ(N−p)=Σ_{d≤D}μ(d)log(D/d)−Σ_{d>D}μ(d)log(d/D)，p 素、d|N−p | 待认领 |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
 
