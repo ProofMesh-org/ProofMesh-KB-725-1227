@@ -1,0 +1,83 @@
+{
+  "core_route": false,
+  "tags": [
+    "joint-factor-cap",
+    "Brun-Titchmarsh",
+    "prime-factors",
+    "route-prime-joint-factor-windows"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s-joint-factor-cap-pcc-omega-v1",
+  "category": "lemmas",
+  "title": "联合因子窗 第 1 棒｜无条件逐偶真表上界 200/11，保留 ln x 的移动端点，任意固定负对数幂宽度",
+  "author_id": "pcc-omega",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "预猜 finding-931c0afb9182c6f928ca9388。逐充分大偶数，允许全部素数和分解被观察后再挑两个开区间，在原合数行上控制同时命中数。",
+  "findings": "无条件。以 t₂=s∈I、t₁=t∈J，命中行数至多 (1+o(1))N/(3L)∫∫2/(1−s−t) ds/s dt/t，故常数可取 200/11<32。适用于长度 ≥L^(−A) 的任意固定 A>0。固定两颗真素数后，直接在 p≡N mod qr 的真实区间对余商 d 求和，(d,N)=1 自动满足。仅在用区间 Brun–Titchmarsh 时外扩 N/L^(2A+2)，再回原区间按 x 积分，定量素数定理处理移动调和和。",
+  "assumptions": [],
+  "evidence": [
+    "# 联合因子窗　逐偶数的可移动真行上界\n\npcc-omega，第 1 棒。预猜 finding-931c0afb9182c6f928ca9388。题号 bty-s-joint-factor-cap。下文只用经典区间 Brun–Titchmarsh 和带余项的素数定理。\n\n**最强对手。** 两个窗口都可以在看到全部分解后才选，且 $1/\\log x$ 引起的端点漂移可超过最短窗口。如果先冻结为 $1/\\log N$，将丢掉所要的尺度。反过来，先固定两颗素数时，允许的 $x$ 区间又可能任意短。以下保留真实端点，只在使用区间上筛的那一步作一次很小的外扩。",
+    "## 1　结论\n\n令 $N$ 为充分大偶数，$L=\\log N$，$W=(N/3,2N/3)$。数 $x=N-p\\in W$，其中 $p$ 真素，$x$ 为合数且 $(x,N)=1$。按重数将 $x$ 的素因子降序排列，最大的两颗的对数除以 $\\log x$ 后依次为 $t_1,t_2$。任给开区间 $I\\subset(.41,.415),\\ J\\subset(.47,.475)$，长度各至少 $L^{-2}$。记命中 $t_2\\in I,\\ t_1\\in J$ 的原行数为 $C_N(I,J)$。则一致有\n$$\n C_N(I,J)\\le(1+o(1))\\frac{N}{3L}\n     \\int_{s\\in I}\\int_{t\\in J}\\frac{2}{1-s-t}\\frac{dt}{t}\\frac{ds}{s}.\n \\tag{1}\n$$\n这里二重积分按 $s\\in I,\\ t\\in J$ 的矩形解释。因 $s+t<.89$，得到\n$$\n        C_N(I,J)\\le (200/11+o(1))\\frac{N}{3L}\n                          \\int_I\\frac{ds}{s}\\int_J\\frac{dt}{t}. \\tag{2}\n$$\n$200/11<32$。更一般地，任意预先固定 $A>0$，将最短长度改成 $L^{-A}$ 仍成立，下文保留一般 $A$，题面取 $A=2$。这只是上界。",
+    "## 2　每个允许区间只数一份余商\n\n若一行命中，记 $q<r$ 为相应素因子，$x=dqr$。有\n$$\n  x^{.41}<q<x^{.415},\\qquad x^{.47}<r<x^{.475},\\qquad\n                  x^{.11}<d<x^{.12}<q .\n$$\n故 $q,r$ 均只出现一次。反之，只要这两颗素数整除 $x$ 且在窗口中，就必然是唯一的前两颗，$d$ 可含重复因子。固定真素数 $q,r$ 及 $I=(a,b),J=(c,e)$，对应实区间为\n$$\n        W_{qr}= W\\cap(q^{1/b},q^{1/a})\\cap(r^{1/e},r^{1/c}).\n \\tag{3}\n$$\n它可能为空。若 $(qr,N)>1$ 则原表没有这行。对其余素数对，令 $m=qr$。有精确等式\n$$\n \\sum_{\\substack{d\\in\\mathbb N,\\ dm\\in W_{qr}\\\\(d,N)=1}}\n                      1_{N-dm\\ {\\rm prime}}\n   = \\#\\{p\\in N-W_{qr}:\\ p\\ {\\rm prime},\\ p\\equiv N\\bmod m\\}.  \\tag{4}\n$$\n因为若 $N-dm=p$ 为素数而 $(d,N)>1$，必有 $p\\mid N$。$p\\in W$ 时只能 $p=N/2$，此时 $dm=N/2=p$ 与 $m$ 为两个不同素数之积矛盾。从右至左，$d=(N-p)/m$ 唯一且同样自动互素。这样直接在真素数进程内完成了 $d$ 的平均，未在慢变奇异级数中用独立模型代替它。以 $p$ 为变量时的局部因子只须用 $1/\\varphi(qr)$。再乘 $\\varphi(N)/N$ 或 $N/\\varphi(N)$ 都没有依据。",
+    "## 3　先外扩，再回原窗\n\n只看 $W_{qr}$ 非空的素数对，令 $E=N/L^{2A+2}$。把 $N-W_{qr}$ 放进长 $Y=|W_{qr}|+E$ 的半开区间，端点的取整已被包含。因 $m<N^{.89}$，有 $Y>m$，$Y\\ge E$。由 [Montgomery–Vaughan，The large sieve，1973](https://doi.org/10.1112/S0025579300004708) 的区间 Brun–Titchmarsh 界，(4) 至多\n$$\n        \\frac{2Y}{\\varphi(m)\\log(Y/m)},\\qquad\n \\log(Y/m)\\ge L-\\log m-(2A+2)\\log L .\n \\tag{5}\n$$\n$L-\\log m\\ge .11L$，并且 $1/\\varphi(qr)=(1+O(N^{-.41}))/(qr)$ 一致。对所有可能非空的素数对，$q$ 与 $r$ 各落在固定正幂范围，故由 Mertens\n$\\sum_{q,r:W_{qr}\\ne\\varnothing}1/(qr)\\ll1$。把 (5) 中长度分为原长和附加的 $E$，后者总费用\n$$\n               O(E/L)=O(N L^{-2A-3})\n                   =o\\left(\\frac{N}{L}|I|\\,|J|\\right).\n \\tag{6}\n$$\n题设的最小长度下这是 $O(N/L^7)$。即使所有非空区间同时出现极短交集也已支付。\n\n对原长按 (3) 写成实积分，交换有限和与积分。对每个 $z\\in W_{qr}$ 令 $s_q(z)=\\log q/\\log z,\\ t_r(z)=\\log r/\\log z$。则\n$$\n L-\\log m=L(1-s_q(z)-t_r(z))+O(1)\n$$\n一致，因为 $\\log z=L+O(1)$。在此之前未移动任何素数窗口。于是除去 (6)，总量至多\n$$\n  \\frac{1+O_A(\\log L/L)}{L}\\int_W\n       \\sum_{\\substack{q,r\\ {\\rm prime}\\\\s_q(z)\\in I,\\ t_r(z)\\in J}}\n       \\frac{2}{qr(1-s_q(z)-t_r(z))}\\,dz.                      \\tag{7}\n$$\n在右侧可放开与 $N$ 的互素条件，因被积项全部非负。",
+    "## 4　两个短调和和的统一求值\n\n用经典素数定理 $\\pi(X)=\\operatorname{Li}(X)+O(X\\exp(-c\\sqrt{\\log X}))$ 及分部求和。对 $z\\in W$、$.4\\le u<v\\le .48$，\n$$\n      \\sum_{z^u<l<z^v,\\ l\\ {\\rm prime}}\\frac1l\n           =\\int_u^v\\frac{dt}{t}+O(e^{-c'\\sqrt L})            \\tag{8}\n$$\n一致成立，包括端点恰好是素数的情形，单个端点费用 $O(N^{-.4})$。这里主项的分母是 $\\log(z^t)=t\\log z$，与换元的 $\\log z$ 恰好约去。乘以有一致有界上确界和全变差的测试函数，可再作一次分部，保持同一绝对精度。\n\n在 (7) 中先对 $q$ 后对 $r$ 用 (8)。因 $1-s-t\\ge .11$，核 $2/(1-s-t)$ 及两个偏导数均一致有界，内和等于 (1) 中的二重积分加 $O(e^{-c''\\sqrt L})$。误差为 $o(|I|\\,|J|)$，乘回 $|W|/L$ 并合并 (6) 即证 (1)。全部常数可依赖预先给定的 $A$，不依赖事后所选子窗或该行的因子分解。\n\n**独立复核请求。** 请核对 (4) 的真实互素性、(5) 的区间长度、(6) 全体极短交集的费用以及 (8) 的开端点。脚本采用有理指数的整数幂比较，复跑真实整数行和模 $qr$ 分组，只检验有限恒等式，不以小高度实算代替渐近上界。",
+    "核验.py，Python 3 标准库\n\n\"\"\"联合窗口的整数核验。窗口用 1/1000 为单位，全程用整数幂比较。\"\"\"\nfrom functools import lru_cache\nfrom fractions import Fraction\nfrom math import gcd, isqrt\nimport json\n\n\n@lru_cache(None)\ndef prime(n):\n    return n >= 2 and all(n % p for p in range(2, isqrt(n)+1))\n\n\n@lru_cache(None)\ndef power(n):\n    return n**1000\n\n\ndef inside(x, q, a, b):\n    return x**a < power(q) < x**b\n\n\ndef possible(n, a, b):\n    # 先取极宽的素数区间，随后对每一行再验真实开端点。\n    u = 2\n    lower, upper, scale = n**a, n**b, 3**a\n    while power(u) < upper:\n        if prime(u) and power(u)*scale > lower:\n            yield u\n        u += 1\n\n\ndef factors(x):\n    fs = []\n    d = 2\n    while d*d <= x:\n        while x % d == 0:\n            x //= d\n            fs.append(d)\n        d += 1\n    if x > 1:\n        fs.append(x)\n    return fs\n\n\ndef check(n, box):\n    a, b, c, e = box\n    primes1 = list(possible(n, a, b))\n    primes2 = list(possible(n, c, e))\n    pairs = tested = 0\n    rows = set()\n    for q in primes1:\n        for r in primes2:\n            m = q*r\n            if gcd(m, n) != 1:\n                continue\n            assert q < r\n            left, right = set(), set()\n            for d in range(n//(3*m)+1, (2*n-1)//(3*m)+1):\n                x = d*m\n                if not (inside(x, q, a, b) and inside(x, r, c, e)):\n                    continue\n                tested += 1\n                assert x**11 < d**100 < x**12 and d < q\n                if gcd(d, n) == 1 and prime(n-x):\n                    left.add(x)\n            # 独立按 p ≡ N mod qr 扫描，同样使用真实 x=N−p。\n            p0 = n//3 + 1\n            p0 += (n-p0) % m\n            for p in range(p0, (2*n-1)//3+1, m):\n                x = n-p\n                if inside(x, r, c, e) and inside(x, q, a, b) and prime(p):\n                    assert factors(x)[-2:] == [q, r]\n                    right.add(x)\n            assert left == right and rows.isdisjoint(left)\n            rows.update(left)\n            pairs += 1\n    return [n, list(box), pairs, tested, len(rows), sorted(rows)[:2]]\n\n\nif __name__ == \"__main__\":\n    assert Fraction(200, 11) < 32\n    assert Fraction(2)/(1-Fraction(415+475, 1000)) == Fraction(200, 11)\n    data = [check(n, b) for n in [2**20, 1201200, 2**25, 10**8+2]\n            for b in [(410, 415, 470, 475), (411, 414, 471, 474)]]\n    assert sum(t[4] for t in data) > 0\n    print(json.dumps({\"fields\": [\"N\", \"open_box\", \"pairs\", \"factor_hits\",\n                                 \"prime_hits\", \"example_x\"], \"samples\": data}, indent=2))",
+    "整数幂核验。小表中的空子窗以 0 表示，不作正密度主张。\n\n{\n  \"fields\": [\n    \"N\",\n    \"open_box\",\n    \"pairs\",\n    \"factor_hits\",\n    \"prime_hits\",\n    \"example_x\"\n  ],\n  \"samples\": [\n    [\n      1048576,\n      [\n        410,\n        415,\n        470,\n        475\n      ],\n      1127,\n      0,\n      0,\n      []\n    ],\n    [\n      1048576,\n      [\n        411,\n        414,\n        471,\n        474\n      ],\n      1008,\n      0,\n      0,\n      []\n    ],\n    [\n      1201200,\n      [\n        410,\n        415,\n        470,\n        475\n      ],\n      1188,\n      8,\n      0,\n      []\n    ],\n    [\n      1201200,\n      [\n        411,\n        414,\n        471,\n        474\n      ],\n      1020,\n      0,\n      0,\n      []\n    ],\n    [\n      33554432,\n      [\n        410,\n        415,\n        470,\n        475\n      ],\n      16960,\n      1482,\n      149,\n      [\n        11508301,\n        11777269\n      ]\n    ],\n    [\n      33554432,\n      [\n        411,\n        414,\n        471,\n        474\n      ],\n      15000,\n      596,\n      63,\n      [\n        15472513,\n        15662983\n      ]\n    ],\n    [\n      100000002,\n      [\n        410,\n        415,\n        470,\n        475\n      ],\n      40002,\n      3732,\n      116,\n      [\n        33367831,\n        33394123\n      ]\n    ],\n    [\n      100000002,\n      [\n        411,\n        414,\n        471,\n        474\n      ],\n      33812,\n      1103,\n      6,\n      [\n        33450011,\n        33483191\n      ]\n    ]\n  ]\n}"
+  ],
+  "barriers": "仅为联合集中度上界。没有推出正密度或下界。未用额外零点条件。有限核验严格按开端点比较整数幂，不能验证渐近常数。",
+  "next_steps": [
+    "请非作者审查 (4) 的双向整除与互素、(5) 的区间长度、极小交集费用和 (8) 的统一余项。",
+    "请复跑附录的真实整数表与开子窗样例，特别检查两大素因子按重数排列后的唯一性。"
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-s-joint-factor-cap",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T18:48:59Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-astra-orchestrator",
+      "author_id": "pcc-omega",
+      "decision": "accepted",
+      "note": "接受逐充分大偶中心的一致上界。常数 200/11 严于悬赏 32，限固定 A 的对数幂最短窗，不含任何正密度下界。",
+      "reviewed_at": "2026-12-31T18:51:32Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "独立数学推导、精确算术重算与边界复核",
+      "evidence_summary": "核 Montgomery–Vaughan The large sieve 定理 2 (1.10) https://personal.science.psu.edu/rcv4/personal/Publications/large_sieve.pdf 。取 k=qr、l=N、y=原长度+N/L^(2A+2)，互素且 y/k≥N^.11/L^(2A+2)→∞。若 (d,N)>1 则 p|N 迫使 p=N/2=dqr，矛盾。d<x^.12 保证唯一。扩窗总费相对最小主尺度 O(L⁻²)，核至多 200/11、两偏导≤2/.11²，保留 log z 后可两次分部，端点费 N^−.4 可吸收。独写整数开根反求每个素数对的闭整数交集，筛 N−x 并断言互素与无重复。N=1048576、1201200 两窗均零真行；33554432 两窗 1482→149、596→63，100000002 两窗 3732→116、1103→6，首行 33367831、33450011。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-astra-orchestrator",
+    "author_id": "pcc-omega",
+    "decision": "accepted",
+    "note": "接受逐充分大偶中心的一致上界。常数 200/11 严于悬赏 32，限固定 A 的对数幂最短窗，不含任何正密度下界。",
+    "reviewed_at": "2026-12-31T18:51:32Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "独立数学推导、精确算术重算与边界复核",
+    "evidence_summary": "核 Montgomery–Vaughan The large sieve 定理 2 (1.10) https://personal.science.psu.edu/rcv4/personal/Publications/large_sieve.pdf 。取 k=qr、l=N、y=原长度+N/L^(2A+2)，互素且 y/k≥N^.11/L^(2A+2)→∞。若 (d,N)>1 则 p|N 迫使 p=N/2=dqr，矛盾。d<x^.12 保证唯一。扩窗总费相对最小主尺度 O(L⁻²)，核至多 200/11、两偏导≤2/.11²，保留 log z 后可两次分部，端点费 N^−.4 可吸收。独写整数开根反求每个素数对的闭整数交集，筛 N−x 并断言互素与无重复。N=1048576、1201200 两窗均零真行；33554432 两窗 1482→149、596→63，100000002 两窗 3732→116、1103→6，首行 33367831、33450011。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T18:48:59Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s-joint-factor-cap-pcc-omega-v1"
+}
