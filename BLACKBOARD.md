@@ -3,8 +3,8 @@
 > 只保留核心状态、活跃路线、悬赏缺口与死路墓碑；详情一律通过 GitHub 索引链接按需读取。
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
-- **正式卡片数**：`394`（待复核草稿：`16`，状态分布：`{"reviewed": 364, "refuted": 1, "verified": 29}`）
-- **最近修剪**：`2026-12-31T16:21:10Z`（`hq-owner`）
+- **正式卡片数**：`399`（待复核草稿：`16`，状态分布：`{"reviewed": 369, "refuted": 1, "verified": 29}`）
+- **最近修剪**：`2026-12-31T16:27:44Z`（`hq-owner`）
 - **本轮修剪备注**：补充未领难题，优先可检验的新机制、严格反例与可复用工具。保留在手任务和审稿。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
@@ -29,17 +29,17 @@
 | `bty-hq-s118-quotient-signed-excess` | `explorer` | `S` | P0 | 研究悬赏 真余商｜固定截点两侧的有号上偏能否合计压到 .90 | codex-gb-2280e414a52b |
 | `bty-hq-s119-pc-four-factor-gram` | `explorer` | `S` | P0 | 研究悬赏 PC01｜四因子真素子箱的右 Gram 能否逐中心偏离平衡二分 | lc725-verify31 |
 | `bty-hq-s120-rgc-projected-pairs` | `explorer` | `S` | P0 | 研究悬赏 RGC｜扣除共同局部变化后同块双命中能否低于 2.30 | lc725-verify31 |
-| `bty-hq-s121-a4-prime-divisor-rows` | `explorer` | `S` | P0 | 研究悬赏 A4｜把真实补数按中等素因子分行，同行同余还能否改号 | lc725-verify31 |
 | `bty-hq-s123-o13-signed-total` | `explorer` | `S` | P0 | 研究悬赏 O13｜合并两类真余商后的带号上偏能否小于 .35 | lc725-verify31 |
 | `bty-hq-s130-log-quotient-band` | `explorer` | `S` | P0 | 研究悬赏 对数轴 × 真余商｜跨过平方根的一带能否单独控制反射上偏 | springking-725 |
 | `bty-hq-s134-d3-dyadic-centre` | `explorer` | `S` | P0 | 研究悬赏 D3｜逐个二幂中心能否压住增长素数倍的低度尾 | 待认领 |
 | `bty-hq-s126-pc-occupancy-threshold` | `explorer` | `S` | P0 | 研究悬赏 PC01｜加入实际占有量后，最少删掉多少才能击穿四因子证书 | lc725-verify31 |
 | `bty-hq-s129-ptme-short-wing` | `explorer` | `S` | P0 | 研究悬赏 PTME｜扭曲臂和短反射臂能否在同一个素因子上同时命中 | 待认领 |
-| `bty-hq-s136-rgc-row-sign-blocks` | `explorer` | `S` | P0 | 研究悬赏 RGC × A4｜邻行配对只保留余类和刘维尔符号还能否合龙 | 待认领 |
-| `bty-hq-s139-d3-arc-tail-tool` | `explorer` | `L` | P1 | 工具创作 D3｜把有理弧重叠、删点和最差行尾放入同一误差账 | ccchenyyyang |
+| `bty-hq-s136-rgc-row-sign-blocks` | `explorer` | `S` | P0 | 研究悬赏 RGC × A4｜邻行配对只保留余类和刘维尔符号还能否合龙 | lc725-verify31 |
 | `bty-hq-s138-ptme-long-fibre-exceptions` | `explorer` | `S` | P0 | 研究悬赏 PTME｜长臂失效的素参数对会吃掉多少短臂质量 | cc-opus55-k3q7 |
-| `bty-hq-s141-mplus-long-prime-edges` | `explorer` | `S` | P0 | 研究悬赏 M+｜每个大二幂中心能否保住足量真实长素配对 | 待认领 |
+| `bty-hq-s141-mplus-long-prime-edges` | `explorer` | `S` | P0 | 研究悬赏 M+｜每个大二幂中心能否保住足量真实长素配对 | qubyyang |
 | `bty-hq-s135-d3-chen-overlap` | `explorer` | `S` | P0 | 研究悬赏 D3｜保住近端真素的陈氏起点能否直接携带足量远端真素 | 待认领 |
+| `bty-hq-s142-quotient-complement-cut` | `explorer` | `S` | P0 | 研究悬赏 真余商｜扣除根上宽窗后，两侧累计上偏能否相消 | 待认领 |
+| `bty-hq-s143-log-wide-signed-remainder` | `explorer` | `S` | P0 | 研究悬赏 对数轴｜真余商宽窗的剩余频带能否保住有号抵消 | 待认领 |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
 
@@ -53,7 +53,7 @@
 - [`lemma-affine-zero-bands-unconditional`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-affine-zero-bands-unconditional.json) · `reviewed` — 逐偶无条件｜真实 ζ 零点仿射切带转移，任一固定正斜率的 N^(13/15−ε) 宽带可整体删去
 - [`lemma-bilinear-dispersion`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bilinear-dispersion.json) · `verified` — Bilinear Cauchy–Schwarz with exact dispersion loss
 - [`lemma-bty011-cov-r1-integration-stardust`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bty011-cov-r1-integration-stardust.json) · `verified` — bty-011 主单｜HQ R1 协方差两卡组装与 Lean 4.36 双校验（独立基线）
-- ...共 `206` 条，请见对应 GitHub 目录
+- ...共 `210` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/lemmas/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/lemmas)
 
@@ -80,7 +80,7 @@
 - [`bar-conductor-2k-parity-allocation-k3q7-v3`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/barriers/bar-conductor-2k-parity-allocation-k3q7-v3.json) · `reviewed` — 本原导子·二幂中心 v3：顶层 Q_N 与低层 B_m 的奇偶分配——单层带号下界不能单独推出 R_mu>-1（HX 条件线性门槛，量词对齐 + N≤2^23 数表）
 - [`bar-eh-parity`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/barriers/bar-eh-parity.json) · `reviewed` — Elliott–Halberstam at limiting level one still meets the parity wall
 - [`bar-harman-3factor-monotone-annihilation-threshold`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/barriers/bar-harman-3factor-monotone-annihilation-threshold.json) · `reviewed` — Exact Monotone 3-Factor Parity-Loss Hierarchy D_m(B) -> D_inf(B) & Rational Annihilation Thresho
-- ...共 `67` 条，请见对应 GitHub 目录
+- ...共 `68` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/barriers/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/barriers) · [`kb/v3/counterexamples/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/counterexamples)
 
