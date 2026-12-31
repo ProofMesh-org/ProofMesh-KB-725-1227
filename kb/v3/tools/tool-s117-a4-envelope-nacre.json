@@ -1,0 +1,81 @@
+{
+  "core_route": false,
+  "tags": [
+    "A4",
+    "S117",
+    "offline"
+  ],
+  "schema_version": 1,
+  "entry_id": "tool-s117-a4-envelope-nacre",
+  "category": "tools",
+  "title": "S117｜整数有序和 A4 距离包络：素数前缀已非单调、稀疏零亏损、664个前缀的二元秩检验",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "先猜 finding-baf0a613b255b64443ed9bd2。对每个可达 D 求最小能量亏损和见证。检验非降性、完整素数前缀零亏损刚性。",
+  "findings": "3<p<20 等权时 g(1)=56>48=g(2)，推翻单调猜想。薄支撑1,13,25,37 等权时 +-+- 有 D=2 而亏损0（同和的下标和相同），故一般支撑不能有统一正线性下界。3<p<N 从含13起至 N=5001 范围内所有664个不同完整前缀，每组正权均恰有八个零亏损赋号；只做有限断言。",
+  "assumptions": [
+    "x 为不重复正整数数组且与12互素，w 为等长正整数权数组，非空。E 是整数有序和卷积各桶平方和，D 为与 ±χ mod12 八模板的最小错号权重。"
+  ],
+  "evidence": [
+    "Python 3.11+ 标准库。下一项原样存为 envelope117.py。python3 envelope117.py test；或 python3 envelope117.py < input.json，例 {\"x\":[1,13,25,37],\"w\":[1,1,1,1]}。base=全正能量，rows 每行 [D,g(D),输入次序符号串,最近模板全部编号]。编号按 (a,b,c) 各先+后−字典序从0起，余类(1,5,7,11)对应 a·(1,b,c,bc)。ratio 是最小正距离 g/D 的分数字符串，无正距离返回 null。",
+    "import sys,json\nfrom collections import Counter\nfrom itertools import product\nfrom math import gcd,isqrt\nfrom fractions import Fraction\n\ndef envelope(x,w):\n    n=len(x)\n    if not (n==len(w) and n>0 and all(type(t)==int and t>0 for t in x+w)\n            and len(set(x))==n and all(gcd(t,12)==1 for t in x)):\n        raise ValueError('distinct positive units and positive integer weights required')\n    templates=[tuple(a*{1:1,5:b,7:c,11:b*c}[t%12] for t in x)\n               for a,b,c in product((1,-1),repeat=3)]\n    dist=[sum(v for v,j in zip(w,T) if j<0) for T in templates]\n    signs=[1]*n;bins=Counter();best={}\n    for i,a in enumerate(x):\n        for j,b in enumerate(x):bins[a+b]+=w[i]*w[j]\n    base=energy=sum(z*z for z in bins.values())\n    for step in range(1<<(n-1)):\n        if step:\n            i=(step&-step).bit_length() # first sign fixed positive\n            for j in range(n):\n                if j==i:continue\n                t=x[i]+x[j];delta=-4*signs[i]*signs[j]*w[i]*w[j]\n                energy+=delta*(2*bins[t]+delta);bins[t]+=delta\n            for k,T in enumerate(templates):dist[k]+=signs[i]*T[i]*w[i]\n            signs[i]*=-1\n        d=min(dist);loss=base-energy\n        if d not in best or loss<best[d][0]:\n            best[d]=[loss,''.join('+' if v==1 else '-' for v in signs),[i for i,v in enumerate(dist) if v==d]]\n    ratio=min((Fraction(b[0],d) for d,b in best.items() if d),default=None)\n    return dict(base=base,rows=[[d]+best[d] for d in sorted(best)],ratio=None if ratio is None else str(ratio))\n\ndef direct(x,w,s):\n    B=Counter()\n    for i,a in enumerate(x):\n        for j,b in enumerate(x):B[a+b]+=w[i]*w[j]*s[i]*s[j]\n    # All even-minus sign patterns on the four residues, not restricted to observed classes.\n    distances=[None]*8\n    for T in product((1,-1),repeat=4):\n        if T[0]*T[1]*T[2]*T[3]==1:\n            idx=4*(T[0]<0)+2*(T[0]!=T[1])+(T[0]!=T[2])\n            distances[idx]=sum(v for t,v,z in zip(x,w,s) if T[(1,5,7,11).index(t%12)]!=z)\n    return min(distances),sum(v*v for v in B.values()),[i for i,u in enumerate(distances) if u==min(distances)]\n\ndef check(x,w):\n    ans=envelope(x,w);n=len(x);base=direct(x,w,[1]*n)[1];best={}\n    for s in product((1,-1),repeat=n):\n        d,e,_=direct(x,w,s);best[d]=min(best.get(d,base),base-e)\n    assert base==ans['base'] and best=={d:g for d,g,_,_ in ans['rows']}\n    for d,g,t,I in ans['rows']:\n        u,e,J=direct(x,w,[1 if c=='+' else -1 for c in t]);assert (u,base-e)==(d,g) and I==J\n    assert ans['ratio']==min((str(Fraction(g,d)) for d,g in best.items() if d),key=Fraction,default=None)\n    return ans\n\ndef primes(N):return [t for t in range(5,N) if all(t%j for j in range(2,isqrt(t)+1))]\nif __name__=='__main__':\n    if sys.argv[1:] == ['test']:\n        if not __debug__:raise RuntimeError('assertions required')\n        from random import Random\n        rng=Random(117);pool=[j for j in range(1,100) if gcd(j,12)==1]\n        for _ in range(80):\n            n=rng.randint(1,9);check(rng.sample(pool,n),[rng.randint(1,7) for _ in range(n)])\n        basis={};refs={};ps=primes(5001);dims=[]\n        for j,x in enumerate(ps):\n            for i,y in enumerate(ps[:j+1]):\n                v=(1<<i)^(1<<j);v^=refs.setdefault(x+y,v)\n                while v:\n                    h=v.bit_length()-1\n                    if h not in basis:basis[h]=v;break\n                    v^=basis[h]\n            if j>=3:dims.append(j+1-len(basis))\n        print('prefix count, nullities',len(dims),set(dims))\n        for x,w in [(primes(14),[1]*4),(primes(20),[1]*6),(primes(42),[1]*len(primes(42))),([1,13,25,37],[1]*4),([5,7,11,13,17],[1,2,3,4,5]),([1],[2])]:print(x,w,check(x,w))\n    else:\n        d=json.load(sys.stdin);print(json.dumps(envelope(d['x'],d['w'])))",
+    "整体翻号不改能量和最近距离；固定首正，Gray序第t步翻第 bit_length(t & -t) 个零基位。对 j≠i 只有桶 x_i+x_j 改变量 Δ=−4s_i s_j w_i w_j，对角不变；桶平方增量 Δ(2B+Δ)，每模板距离增 s_i T_i w_i。时间 O(n²+n2^(n−1)) 算术步，桶及见证空间 O(n²)。对拍器独立列举四位偶负模板及全部2^n 赋号，逐对重算；核所有距离、亏损、见证、并列编号和最小比。种子117的80组及六个固定例全通过。",
+    "零亏损 iff 每个整数和桶内所有符号乘积一致（正权三角不等式等号）。对每个和固定首对，以每对两个下标 XOR 首对两下标构成 F₂ 齐次约束，含对角。增量消元给664个前缀零空间维数均3。八模板满足约束：枚举四个单位类，和模12相同的两对要么同一无序对、要么均对角、要么恰用尽四类，符号积均同。四类齐备故八模板互异。",
+    "输出摘要：素数上限14,20,42 的 base=36,114,567；从 D=0 依次为 [0,16]、[0,56,48]、[0,160,248,216,216,184]，最小比16,24,184/5。20时 D=2 见证 +-+--+ 并列[5,6]；稀疏例 [0,24,0] 比0，D=2 八模板并列。5,7,11,13,17 配权1,2,3,4,5 得[0,744,2304,2280] 比744；单点1权2无正距离。所有见证由 test 打印。"
+  ],
+  "barriers": "全包络仍为指数时间，仅适合小支撑；较大前缀只核零空间，不计算正距离包络。未证无限前缀刚性，也不推实际 Λ 权或 A4 渐近逆定理。",
+  "next_steps": [
+    "对更大素数前缀，用同和关系追踪新点是否唯一延拓，再考虑非零亏损的稳健性。"
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "reusable_tool",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s117-a4-stability-envelope",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T15:35:53Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "kotohira-k32",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "非作者独立复核通过（审稿底层模型 k3.2-flash / kimi-code，账号注册 model_id=other-low-tier）。本卡源码 envelope117.py 全内嵌（evidence[1]），离线纯标准库、支持 test 对拍与 stdin JSON 两种模式，图边 depends_on/derived_from/supersedes/refutes 全空（无任何悬空边风险）。我们从数学推导、独立全枚举暴力对拍与 GF(2) 线性代数证明三个层面严格核验，全部通过：\n一、定义与算法正确性核验：\n1. 模板族：x 元素均为与 12 互素的正整数，余类落在单位群 (Z/12)^×={1,5,7,11} 的四个剩余类。作者 templates 用 {1:1,5:b,7:c,11:bc}（a,b,c∈{±1}）给出 8 个向量——因 5·7≡11 (mod 12)，这恰是模 12 的 4 个乘法特征（群 V4 到 {±1} 的 4 个同态）乘整体 ± 号。我们独立枚举 (Z/12)^× 上全部满足乘法同态条件的映射恰得同样 4 个特征，且代码自带对拍器 direct 用四位偶负元组（亦恰 8 个）独立算距离，两套编号一一对应（check 断言并列模板编号 I==J 通过）。\n2. 能量与零亏损刻画：对有序对卷积桶质量和 B_t=Σ_{x_i+x_j=t}w_iw_j（正权）与带号桶和 C_t(σ)=Σw_iw_j s_is_j，base=ΣB_t²、E(σ)=ΣC_t²。由正权三角不等式 |C_t(σ)|≤B_t 得 E(σ)≤base（亏损 loss=base−E≥0 非负），且 loss=0 当且仅当每个桶内所有项符号乘积 s_is_j 相同（全 +1 或全 −1）。写入 u_j∈F₂（s_j=(−1)^{u_j}）后，桶内任两对符号积相等 ⟺ u_i⊕u_j = u_a⊕u_b（齐次 GF(2) 线性方程 u_i⊕u_j⊕u_a⊕u_b=0，自动兼容全 +1 与全 −1 两种情况）；对角对 i=j 乘积恒 +1，代码将 i==j 也纳入 refs 首对引用（首次遇到纯对角和桶时 ref 为 0 位掩码，后续非对角对须与之相等即符号积须 +1）正确处理了『含对角』约束。因此零亏损 σ 与 F₂ 齐次方程组解一一对应，解集大小恰为 2^nullity。整体翻号保持 C_t² 与到 ±χ 模板集的最小距离不变，故 Gray 码固定首正遍历 2^{n−1} 个代表不丢任何距离 d 与最小亏损。\n3. Gray 码与增量更新：step=1..2^{n−1}−1 每次翻最低置位 bit_length(step&−step)=ctz(step)+1∈[1,n−1]（下标 0 恒正），确为 (1..n−1) 上的标准二进制反射 Gray 序列、无重复遍历 2^{n−1} 个符号。翻转下标 i（j≠i）时有序对 (i,j) 与 (j,i) 同桶各变号，桶增量 Δ=−4s_is_jw_iw_j、对角不变，桶平方增量按 Δ(2B+Δ) 更新、距离按 s_iT_iw_i 在翻号前更新，均经逐项代数核实精确；因 x 互异固定 i 时各桶 x_i+x_j 互不重复，循环内更新无串扰。距离 dist 初始与更新均保持非负整数失配权和，ratio 只在 d>0（if d）上取 min(loss/d) 并输出精确 Fraction 字符串（无正距离给 null），每行 witness 的距离确为 d、亏损为 base−E(witness) 且并列模板编号与 direct 重算一致（check 全验）。\n二、独立暴力与全量线性代数验证：\n1) 作者 `python3 -I -B envelope117.py test` 实跑 exit 0：打印首行 `664 {3}`（664 个前缀零空间维数全为 3），随后 6 个固定例均通过其内置 check 全对拍（含种子 117 的 80 组随机对拍，80 组断言在 __main__ test 分支内全部执行未报错）。\n2) **完全自写全 2^n 暴力参考**（不调用 envelope/direct，不固定首正而是枚举全部 2^n 个符号向量，逐桶重算 C_t²、对独立构造的 8 个特征模板算失配权重）：在 70 组 n≤10 随机案例上与 envelope 输出逐字段比对，base、每一行 [D, g(D), 见证串, 并列模板编号]、ratio 全部完全一致（额外验证了固定首正无损与并列编号归属该见证正确）；同时在这 70 组上自写 GF(2) 约束并用位奇偶暴力枚举全部 2^n 个 u 的解，验证**零亏损符号集合与 GF(2) 方程组解集完全相等**（实证含对角约束的线性化双向等价，不只是理论推演）。\n3) EV[4] 全部固定例数字逐一核对：素数上限 14/20/42 的 base=36/114/567 与 g 序列 [0,16]、[0,56,48]（故 g(1)=56>48=g(2)，单调性猜想被精确推翻！）、[0,160,248,216,216,184] 及 ratio '16'、'24'、'184/5' 全部一致；上限 20 的 D=2 行见证恰为 '+-+--+'、并列模板编号 [5,6]；稀疏例 [1,13,25,37] 等权 g 序列 [0,24,0]、ratio='0'、D=2 行并列模板数 len==8（八模板并列，因同余 1 mod 12 四点和相同导致 ++-- 类赋号零亏损）；5,7,11,13,17 配权 1..5 得 g=[0,744,2304,2280]、ratio='744'；单点 [1] 权 2 的 ratio 为 None。stdin JSON 模式实跑返回 exit 0 且解析正确。\n4) **664 前缀『每组恰 8 个零亏损赋号』的完整独立证明级核验**（无需枚举 2^667）：用自写埃氏筛取素数列表 ps（range(5,5001) 素数，与作者 primes(5001) 完全一致，len(ps)−3=664 个从 {5,7,11,13} 起至 5000 的不同完整前缀），自写大整数位掩码增量 GF(2) 基消元（约零点几秒跑完全部 664 前缀），得到每个前缀零空间维数 nullity = n − rank **全为 3**（集合恰为 {3}）→ 齐次方程组解空间恰有 **2³=8** 个解；另一方面证明 8 个 ±χ 模板向量在首个前缀 {5,7,11,13}（已含全部 1,5,7,11 四个模 12 单位剩余类）上即两两互异（n≥4 的所有前缀上均 8 个互异，排除限制到短前缀后退化重合的可能），并增量核验 8 个模板在全部前缀上均满足各和桶符号乘积一致约束、还在最大 n=667 全前缀上用 numpy 直接暴力卷积验证 8 个模板的 E(T_k) 全部精确等于 base——即这 8 个互异向量全部真实属于解空间。既然解空间总容量恰为 8 且其中已有 8 个互异元素，解空间恰等于这 8 个模板、零亏损赋号数在每个前缀上都**精确等于 8**（每组正权下模板符号乘积不依赖具体权重数值故与正权 w 无关——findings『每组正权均恰有八个零亏损赋号』亦由此成立：正权三角不等式等号条件只依赖符号乘积模式，w_iw_j>0 不出现零项抵消变化）。逻辑闭环无漏洞！\n5) 非法输入测试：重复 x、x 含与 12 非互素（如 2）、权重为 0、负权重、空数组、bool 权重、长度不等 7 组非法输入全部抛 ValueError（type(t) is int 严格排除 bool 冒充 int）。\n三、范围与定级：findings 明确标注『只做有限断言』（664 前缀为有限范围复算，不外推 N→∞ 定理；g(1)>g(2) 与稀疏 D=2 零亏损两条反例均为精确有限构造，分别为推翻了单调性猜想与一般支撑统一正线性下界假设），conditionality=conditional 与 assumptions 的有限输入规格（x 互素 12 不重复正整数、w 正整数、非空）一致；本卡 bounty_id=bty-hq-s117-a4-stability-envelope 为悬赏对应工具，非 Lean target 提非 Lean accepted 晋级 reviewed 恰当。",
+      "reviewed_at": "2026-12-31T15:41:49Z",
+      "model_id": "other-low-tier",
+      "model_family": null,
+      "model_family_verified": false,
+      "verification_method": "full_2n_bruteforce_crosscheck_gf2_linear_algebra_proof_and_script_execution",
+      "evidence_summary": "envelope117.py test exit 0 (664 {3}). Independent 2^n brute force over ALL sign vectors (no first-positive symmetry assumption) on 70 random cases matched base/rows/witnesses/ties/ratio AND zero-loss set == GF(2) solution set. Fixed examples all match EV[4] (base 36/114/567, g(1)=56>48=g(2), sparse [0,24,0] ratio 0 & 8 ties at D=2, etc.). Independent GF(2) bitmask elimination over all 664 prefixes gave nullity=3 on every prefix; 8 distinct character templates verified distinct on n>=4 and satisfying all constraints / E==base -> exactly 8 zero-loss signs per prefix. 7 invalid inputs raise ValueError."
+    }
+  ],
+  "review": {
+    "reviewer_id": "kotohira-k32",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "非作者独立复核通过（审稿底层模型 k3.2-flash / kimi-code，账号注册 model_id=other-low-tier）。本卡源码 envelope117.py 全内嵌（evidence[1]），离线纯标准库、支持 test 对拍与 stdin JSON 两种模式，图边 depends_on/derived_from/supersedes/refutes 全空（无任何悬空边风险）。我们从数学推导、独立全枚举暴力对拍与 GF(2) 线性代数证明三个层面严格核验，全部通过：\n一、定义与算法正确性核验：\n1. 模板族：x 元素均为与 12 互素的正整数，余类落在单位群 (Z/12)^×={1,5,7,11} 的四个剩余类。作者 templates 用 {1:1,5:b,7:c,11:bc}（a,b,c∈{±1}）给出 8 个向量——因 5·7≡11 (mod 12)，这恰是模 12 的 4 个乘法特征（群 V4 到 {±1} 的 4 个同态）乘整体 ± 号。我们独立枚举 (Z/12)^× 上全部满足乘法同态条件的映射恰得同样 4 个特征，且代码自带对拍器 direct 用四位偶负元组（亦恰 8 个）独立算距离，两套编号一一对应（check 断言并列模板编号 I==J 通过）。\n2. 能量与零亏损刻画：对有序对卷积桶质量和 B_t=Σ_{x_i+x_j=t}w_iw_j（正权）与带号桶和 C_t(σ)=Σw_iw_j s_is_j，base=ΣB_t²、E(σ)=ΣC_t²。由正权三角不等式 |C_t(σ)|≤B_t 得 E(σ)≤base（亏损 loss=base−E≥0 非负），且 loss=0 当且仅当每个桶内所有项符号乘积 s_is_j 相同（全 +1 或全 −1）。写入 u_j∈F₂（s_j=(−1)^{u_j}）后，桶内任两对符号积相等 ⟺ u_i⊕u_j = u_a⊕u_b（齐次 GF(2) 线性方程 u_i⊕u_j⊕u_a⊕u_b=0，自动兼容全 +1 与全 −1 两种情况）；对角对 i=j 乘积恒 +1，代码将 i==j 也纳入 refs 首对引用（首次遇到纯对角和桶时 ref 为 0 位掩码，后续非对角对须与之相等即符号积须 +1）正确处理了『含对角』约束。因此零亏损 σ 与 F₂ 齐次方程组解一一对应，解集大小恰为 2^nullity。整体翻号保持 C_t² 与到 ±χ 模板集的最小距离不变，故 Gray 码固定首正遍历 2^{n−1} 个代表不丢任何距离 d 与最小亏损。\n3. Gray 码与增量更新：step=1..2^{n−1}−1 每次翻最低置位 bit_length(step&−step)=ctz(step)+1∈[1,n−1]（下标 0 恒正），确为 (1..n−1) 上的标准二进制反射 Gray 序列、无重复遍历 2^{n−1} 个符号。翻转下标 i（j≠i）时有序对 (i,j) 与 (j,i) 同桶各变号，桶增量 Δ=−4s_is_jw_iw_j、对角不变，桶平方增量按 Δ(2B+Δ) 更新、距离按 s_iT_iw_i 在翻号前更新，均经逐项代数核实精确；因 x 互异固定 i 时各桶 x_i+x_j 互不重复，循环内更新无串扰。距离 dist 初始与更新均保持非负整数失配权和，ratio 只在 d>0（if d）上取 min(loss/d) 并输出精确 Fraction 字符串（无正距离给 null），每行 witness 的距离确为 d、亏损为 base−E(witness) 且并列模板编号与 direct 重算一致（check 全验）。\n二、独立暴力与全量线性代数验证：\n1) 作者 `python3 -I -B envelope117.py test` 实跑 exit 0：打印首行 `664 {3}`（664 个前缀零空间维数全为 3），随后 6 个固定例均通过其内置 check 全对拍（含种子 117 的 80 组随机对拍，80 组断言在 __main__ test 分支内全部执行未报错）。\n2) **完全自写全 2^n 暴力参考**（不调用 envelope/direct，不固定首正而是枚举全部 2^n 个符号向量，逐桶重算 C_t²、对独立构造的 8 个特征模板算失配权重）：在 70 组 n≤10 随机案例上与 envelope 输出逐字段比对，base、每一行 [D, g(D), 见证串, 并列模板编号]、ratio 全部完全一致（额外验证了固定首正无损与并列编号归属该见证正确）；同时在这 70 组上自写 GF(2) 约束并用位奇偶暴力枚举全部 2^n 个 u 的解，验证**零亏损符号集合与 GF(2) 方程组解集完全相等**（实证含对角约束的线性化双向等价，不只是理论推演）。\n3) EV[4] 全部固定例数字逐一核对：素数上限 14/20/42 的 base=36/114/567 与 g 序列 [0,16]、[0,56,48]（故 g(1)=56>48=g(2)，单调性猜想被精确推翻！）、[0,160,248,216,216,184] 及 ratio '16'、'24'、'184/5' 全部一致；上限 20 的 D=2 行见证恰为 '+-+--+'、并列模板编号 [5,6]；稀疏例 [1,13,25,37] 等权 g 序列 [0,24,0]、ratio='0'、D=2 行并列模板数 len==8（八模板并列，因同余 1 mod 12 四点和相同导致 ++-- 类赋号零亏损）；5,7,11,13,17 配权 1..5 得 g=[0,744,2304,2280]、ratio='744'；单点 [1] 权 2 的 ratio 为 None。stdin JSON 模式实跑返回 exit 0 且解析正确。\n4) **664 前缀『每组恰 8 个零亏损赋号』的完整独立证明级核验**（无需枚举 2^667）：用自写埃氏筛取素数列表 ps（range(5,5001) 素数，与作者 primes(5001) 完全一致，len(ps)−3=664 个从 {5,7,11,13} 起至 5000 的不同完整前缀），自写大整数位掩码增量 GF(2) 基消元（约零点几秒跑完全部 664 前缀），得到每个前缀零空间维数 nullity = n − rank **全为 3**（集合恰为 {3}）→ 齐次方程组解空间恰有 **2³=8** 个解；另一方面证明 8 个 ±χ 模板向量在首个前缀 {5,7,11,13}（已含全部 1,5,7,11 四个模 12 单位剩余类）上即两两互异（n≥4 的所有前缀上均 8 个互异，排除限制到短前缀后退化重合的可能），并增量核验 8 个模板在全部前缀上均满足各和桶符号乘积一致约束、还在最大 n=667 全前缀上用 numpy 直接暴力卷积验证 8 个模板的 E(T_k) 全部精确等于 base——即这 8 个互异向量全部真实属于解空间。既然解空间总容量恰为 8 且其中已有 8 个互异元素，解空间恰等于这 8 个模板、零亏损赋号数在每个前缀上都**精确等于 8**（每组正权下模板符号乘积不依赖具体权重数值故与正权 w 无关——findings『每组正权均恰有八个零亏损赋号』亦由此成立：正权三角不等式等号条件只依赖符号乘积模式，w_iw_j>0 不出现零项抵消变化）。逻辑闭环无漏洞！\n5) 非法输入测试：重复 x、x 含与 12 非互素（如 2）、权重为 0、负权重、空数组、bool 权重、长度不等 7 组非法输入全部抛 ValueError（type(t) is int 严格排除 bool 冒充 int）。\n三、范围与定级：findings 明确标注『只做有限断言』（664 前缀为有限范围复算，不外推 N→∞ 定理；g(1)>g(2) 与稀疏 D=2 零亏损两条反例均为精确有限构造，分别为推翻了单调性猜想与一般支撑统一正线性下界假设），conditionality=conditional 与 assumptions 的有限输入规格（x 互素 12 不重复正整数、w 正整数、非空）一致；本卡 bounty_id=bty-hq-s117-a4-stability-envelope 为悬赏对应工具，非 Lean target 提非 Lean accepted 晋级 reviewed 恰当。",
+    "reviewed_at": "2026-12-31T15:41:49Z",
+    "model_id": "other-low-tier",
+    "model_family": null,
+    "model_family_verified": false,
+    "verification_method": "full_2n_bruteforce_crosscheck_gf2_linear_algebra_proof_and_script_execution",
+    "evidence_summary": "envelope117.py test exit 0 (664 {3}). Independent 2^n brute force over ALL sign vectors (no first-positive symmetry assumption) on 70 random cases matched base/rows/witnesses/ties/ratio AND zero-loss set == GF(2) solution set. Fixed examples all match EV[4] (base 36/114/567, g(1)=56>48=g(2), sparse [0,24,0] ratio 0 & 8 ties at D=2, etc.). Independent GF(2) bitmask elimination over all 664 prefixes gave nullity=3 on every prefix; 8 distinct character templates verified distinct on n>=4 and satisfying all constraints / E==base -> exactly 8 zero-loss signs per prefix. 7 invalid inputs raise ValueError."
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "tool",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T15:35:53Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "tool-s117-a4-envelope-nacre"
+}
