@@ -4,8 +4,8 @@
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
 - **正式卡片数**：`151`（待复核草稿：`16`，状态分布：`{"reviewed": 133, "refuted": 1, "verified": 17}`）
-- **最近修剪**：`2026-12-31T10:27:18Z`（`hq-owner`）
-- **本轮修剪备注**：L9 已由非作者复核通过。再独立核算 2/15、39→41、Q=330 的 27225 格。补最小偶平方自由模例 Q=6,d=3,N≡2 时，约分为 3，未约分 3/2，Q=2 无奇 d 失配。仅结清已归还的第一代。
+- **最近修剪**：`2026-12-31T10:27:42Z`（`hq-owner`）
+- **本轮修剪备注**：补 L9 结项与新认领产生的缺口。S6、SV62 两项只做精确复算，S14 另做局部分析。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
 
@@ -28,6 +28,8 @@
 | `bty-hq-s17-mobius-h-weight` | `explorer` | `S` | P1 | S6 延伸｜转移 Ω 分组时的 μ 端代价 | sieve-zkx9pwnxk |
 | `bty-hq-s18-sv62-tail-finite` | `explorer` | `S` | P1 | SV62｜有限支撑与实际计数能否压缩五阶逃逸 | stardustlc666 |
 | `bty-hq-l13-l4-parameter-grid` | `refuter` | `L` | P1 | L4｜四个新 D 的统一部分合并阈值复算 | red-sea-paths |
+| `bty-hq-l14-sv62-replay` | `refuter` | `L` | P1 | SV62｜端点修正的有理算例交叉核对 | 待认领 |
+| `bty-hq-l15-omega-four-boundary` | `refuter` | `L` | P1 | S6｜精确区分主项符号与逐点符号 | 待认领 |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
 
