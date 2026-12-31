@@ -1,0 +1,78 @@
+{
+  "core_route": false,
+  "tags": [
+    "S200",
+    "route-single-box-empty-rectangle",
+    "加性大筛",
+    "乘子余类"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s200-multiplier-large-sieve-nacre",
+  "category": "lemmas",
+  "title": "S200｜整数模箱与素模箱的全变差准确尺度：逐端点逐类独选区间，Q=o(M/log N)",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "finding-d9383666005ad2fe2f4ab00a。将短周期转移扩到接近乘子长度，坏模不依赖割、预测器或逐类区间。 续 finding-1513c30e9099465bd43a405c，修正逐模下界预判。 续 finding-893218affd4d7c4c3adaf529。",
+  "findings": "逐充分大偶，任 A,C>0 存在 B，Q≤N^.836/log^B N 的每个二倍箱除 O(Q/log^A N) 模数外，证据(1)成立。对幂次大小的好素模，按乘子余类预测命中端点颜色，最优错误率为少数侧比例+o(1)。 进一步，逐端点逐余类独选区间时，整数模箱相对均方根趋零当且仅当 Q=o(M/L)。逐模反向充分条件是 φ(q)≫M/L。 对 Q→∞ 的素模箱亦有相同充要阈值。",
+  "assumptions": [
+    "经典极大 Bombieri–Vinogradov、加性大筛、PNT，题给 T 量级。",
+    "素模箱另用经典短区间 Brun–Titchmarsh 和 Dirichlet 逼近。"
+  ],
+  "evidence": [
+    "# S200 乘子轴加性大筛：模数到 M/任意所需对数损失\n\n对应 finding-d9383666005ad2fe2f4ab00a。仅为必要条件，不结原单。N 逐充分大偶，L=log N，D=N^.164，Z=exp((log L)²)，X、T 如题，M=N/D，J=(M/3,2M/3.09)。I(u,m) 指 u∈X，(u,m)=1 且 um 真行。X 为 [D,1.03D] 内与 N 互素且所有素因子>Z 的整数，T=|X|；真行要求 um 合数且与 N 互素、N/3<um<2N/3、N−um 素。记\n\n    h_u(K)=∫_K u dt/[φ(u) log(N−ut)],   P_{u,q}(a)=1_{(N−ua,q)=1} φ(u)/φ(uq).\n\n**断言。** 任给 A,C>0，存在 B=B(A,C)，每个 1≤Q≤M/L^B，在 Q≤q<2Q 内除 O(Q/L^A) 个外\n\n    Σ_{u∈X} Σ_{a mod q} sup_{区间 K⊂J}| Σ_{m∈K,m≡a(q)} I(u,m) − h_u(K)P_{u,q}(a) | ≪ TM/L^C.   (1)\n\n每个 (u,a) 均可独立选择区间。坏模与端点任意分组、颜色、区间及预测器无关。相比直接平均 BV 的 .336，范围到 .836，接近乘子轴长度。并不声称每个指定幂次模都好。\n\n**局部模型。** 对每个 p|q 且 p∤u 删一个模 p 类，p|u 时不删，P 是概率且投影到 d|q 得 P_{u,d}。以 e(x)=exp(2πix) 和正号 Fourier 变换，对既约 b/d（含 0/1），\n\n    p_u(b/d)=Σ_a P_{u,q}(a)e(ab/d)=1_{(u,d)=1}e(bN inv(u;d)/d) μ(d)/φ(d).\n\n不互素时某一坐标均匀，原始频率均值零；互素时平移到单位群用 Ramanujan 和。模 1 值 1。全程无需 (q,N)=1。\n\n**低频。** 先固定 K，写 R_u(b/d)=Σ_{m∈K} I(u,m)e(bm/d)−h_u(K)p_u(b/d)。任意固定 H>0，Y=L^H。对 d≤Y，任意 R>0，有 Σ_u |R_u(b/d)|≪_{H,R} TM/L^R。事实上按 m mod d 分，每类 p=N−um 的模数 ud 随 u 互异，≤1.03DY，在极大 Bombieri–Vinogradov 范围内。主项为 h_u P_{u,d}；非单位类空。去 (u,m)>1 每端点总损≤L(M/Z+1)；p|N 只能 p=N/2，um=p 矛盾。因 T≍D/(log L)²，可预付 d 类及任意对数损失。由 |R_u|≪M，低频 Σ_{d|q,d≤Y}Σ_b^*Σ_u |R_u|²≪TM²/L^R，已增大初始精度吸收 Y²。\n\n**高频。** 每个 u 的系数 1_K I 的平方和≤M。D' < d ≤ 2D' 的既约分数圆距离≥1/(4D'²)，经典加性大筛给真项平方和 ≪(M+D'²)M。一个 d≤2Q 在 q 箱出现至多 2Q/d 次。故高频真项平方和除 Q 后，对每 u 至多\n\n    ≪ Σ_{D'=Y,2Y,...≤2Q}(M²/D'+D'M) ≪ M²/Y+QM.\n\n模型项二次平均则 ≪ M² Σ_{d>Y}1/(dφ(d)) ≪ M²/Y，最后用 Σ_{d≤x}d/φ(d)≪x 及分部求和。平方差用两倍平方和。因 Q≤M/L^B，取 H,B,R 充分大，对任意预设 P>0，得到\n\n    (1/Q) Σ_q Σ_u Σ_{d|q} Σ_b^* |R_u(b/d)|² ≪ TM²/L^P.\n\nParseval 中 q 倍余类平方和恰是上式内频率和，Cauchy 从平方转余类 ℓ¹ 时 q 抵消。再对 u 用 Cauchy，故 (Σ_u Σ_a |误差|)² 的 q 平均 ≪ T²M²/L^P。\n\n**区间选择。** 取 n=⌈L^(C+2)⌉ 等分 J。对 O(n²) 个网格区间逐一用上式和 Markov，以阈值 TM/(n² L^C)，P>A+2C+6(C+2)+3 即可。好模上这些误差直接相加，允许逐 (u,a) 最大。任意 K 近似为网格区间，每个 (u,a) 的两段边角真量至多 O(M/(nq)+1)，因为 m 在步长 q 的等差列中；模型边角至多 O((M/n)P_{u,q}(a))。每 u 合计 O(M/n+q)，取 B>C+2 即可吸收。得 (1)。\n\n**解释。** 对素数 q∼Q、Q≥N^ε，取 A>2 后几乎所有此类素模都好；P 与均匀分布变差≤1/q，故任何按 m mod q 预测的端点二色错数至少 (min(α,1−α)−o(1))T|J|/L，α 为第一色比例。允许事后指定名单及固定对数幂段分别选好模，预留 C 即可。若去 o(T) 端点后成大空割，乘子确定的颜色不能被这些预测器精确恢复。未控制坏模、不使用任意染色必具周期的假设。\n\n有限复算：N∈{64,90,154}, u∈{3,5,7,11,13} 与 N 互素，1≤q≤80，人工表 11≤m≤122、(m,u)=1、(um+N) mod 7∈{1,2,3}，模型总量17.5。直接对允许类平均 e(aj/q) 比上式，及对真量减模型的余类向量验 q 倍平方和等于所有频率平方和；880组 Parseval、35640频率，误差分别低于1e−8、1e−12。仅作代数排错。\n",
+    "## 自然尺度加强及修正预判 finding-1513c30e9099465bd43a405c\n\n沿(1)记其左端为 E(q)，H₀=M/L。对任意固定 R>0、1≤Q≤H₀，成立\n\n    ((1/Q)Σ_{Q≤q<2Q} E(q)²)^{1/2} ≪_R TH₀ [(Q/H₀)^{1/4}+L^{−R}].   (2)\n\n因而 Q=o(H₀) 时，除 o(Q) 个整数模数外 E(q)=o(TH₀)，不要求 Q/H₀ 以对数幂速度趋零。这里是整数模数的自然尺度，不能由此直接断言稀疏素模族也享有同一极限。反向改用 φ(q) 而非预猜的 q：若 φ(q)≥cH₀，则逐模 E(q)≫_c TH₀；只假设 Q≥cH₀，则整箱均方根 ≫_c TH₀。由此按整数箱均方根看阈值准确。未证明每个高度合成的 q≥cH₀ 都失败。\n\n**上界。** 低频 d=1 的 BV 估计给 Σ_{u,m∈J}I(u,m)≪TH₀（求和下标指 u∈X,m∈J）。因此高频大筛真项在对 u 求和后有界于 O((M/Y+Q)TH₀)，不必使用每 u 系数二范数平方≤M 的粗界。模型项为 O(TH₀²/Y)。低频任意省对数，取 Y=L^{4R+4} 并预留低频精度，任一固定区间的总频率平方和（先对 u 求和再按 q 箱平均）为 O_R(TH₀² x)，其中 x=Q/H₀+L^{−4R}。\n\n网格取 n=⌈x^{−1/4}⌉ 等分，连同空区间。每个 (u,a) 选任意 K，分别用网格内包和外包夹住，真量单调，故误差绝对值至多两个网格误差绝对值的较大者加 O(H₀P_{u,q}(a)/n)，只付模型量而不付离散取整损失。每个 (u,a) 的网格最大误差平方≤全部 O(n²) 个网格区间的误差平方和。跨 u,a 用 Cauchy，付 Tq，Parseval 抵消 q。于是 E(q)² 的箱平均 ≪_R T²H₀²(n²x+1/n²)，即(2)。原(1)也可由(2)取 R>C+A/2，B>1+4C+2A 后用 Markov 得到。\n\n**下界。** 每 u 的允许类数 r=φ(uq)/φ(u)≥φ(q)。有命中的允许类用任意短区间夹住单个命中，连续模型量趋零，故该类上确界≥1；无命中的允许类取全窗，误差 h_u(J)/r。即使有不允许类命中也不影响下界。若 k 个允许类命中，每 u 总误差至少 k+(r−k)h_u(J)/r ≥min(r,h_u(J))。由 h_u(J)≍H₀ 即得逐模结论。又 Σ_{q≤2Q}q/φ(q)≪Q，故箱内至少固定比例模数满足 φ(q)≫Q；整箱下界随之成立。若 Q/H₀ 不趋零，即存在子列至少固定比例模数失败。\n\n有限检查：对长1至8全部零一序列、步长1至序列长和三种模型密度，比前缀差最大振幅与网格振幅，10758组均合界。另 N=64、奇 u≤49、q≤120、模型总量1/3、5、79/2，枚举允许类命中个数共356001组核对原子下界。仅核代数，不将合成表当真实逐偶证明。\n",
+    "# S200 素模箱的自然阈值（接整数箱(1)(2)，素模加强）\n\n预登记 finding-893218affd4d7c4c3adaf529。沿 E(q),H₀=M/L。Q→∞，仅对 Q≤q<2Q 的素数取均方根。则 E(q)/(TH₀) 的均方根趋零当且仅当 Q=o(H₀)。反向由 φ(q)=q−1 直接得。正向 Q≤M/L^8 时用整数箱(2)取 R=3 及 PNT，损失至多 O(√L) 已够。下设 M/L^8<Q≤M/L。给出固定区间 K 的频率平方和界，随后沿用(2)夹逼。\n\n记 F_u(t)=Σ_{m∈K}I(u,m)e(mt)。零频差由 BV 处理。非零频 a/q 的模型系数≤1/(q−1)，故模型平方和每 q 至多 O(TH₀²/Q)。只需估计真项。\n\n**主弧。** 令 Y=L^40。删去所有距某既约 b/d（模1，d≤Y）不超过 Y/M 的频率。对其中每个 a/q=b/d+β（可抬升 b），分部求和、逐 m mod d 用极大 BV 得\n\n    F_u(a/q)=p_u(b/d) ∫_K e(βt)u dt/[φ(u) log(N−ut)] + err_u,\n    Σ_u |err_u| ≪_R TH₀/L^R.\n\n依据(1)低频证明，对各前缀可将 sup 放入 u 和，因为 BV 本身在模数求和内取极大；分部求和付 1+O(Y)。每 q 每 b/d 至多 O(1+YQ/M) 个频率，全部仅多对数个，且 |err_u|≪M，故误差平方和可忽略。令 h=da−bq，非零且与 d 互素。主积分由单调分部求和至多 O(H₀ d q/(M|h|))。固定 q,d,h 后 b mod d 唯一，a mod q 也唯一。因此每 u 每 q 的全部主项平方和至多\n\n    ≪ H₀² (Q/M)² Σ_{d≤Y} (d/φ(d))² Σ_{h≠0,h≡−bq(d) 对某单位 b} 1/h².\n\n前一粗界不能直接给出节省，须同时利用积分的平凡界。先以 1 替代过大的 d q/(M|h|)，对 h 求和得到 ≪d Q/M（dQ/M<1 时更小）。于是更直接的有效界是\n\n    ≪ H₀² Σ_{d≤Y} φ(d)^(−2) Σ_{h≠0} min(1,dQ/(M|h|))²\n    ≪ H₀²(Q/M) log(2Y)=o(H₀²).\n\n最后用 Σ_{d≤Y}(d/φ(d))²/d≪log(2Y)，由展开平方自由因子欧拉积。无需 b 平均，关键是保留积分平凡界。\n\n**余弧局部密度。** 任长 1/M 弧，中心 t，取 Dirichlet 近似 t=b/d+β，d≤√M，|β|≤2/(d√M)。余弧中的每枚 a/q 令 h=da−bq；非零，(h,d)=1，|h|≤C dQ(|β|+1/M)=W。固定 h，q 限在一个模 d 单位类，且 |h−dβq|≤dQ/M，故落在长度 ≪V=Q/(1+M|β|) 的区间内。若 d≤Y，则弧含未删频率迫使 |β|≥(Y−1)/M，故 W≫YQ/M≫L^32；若 d>Y 亦有 W≫L^32。需注意当 d 很大时 W 未必超过 τ(d)，故对 |h|≤W 的互素计数用 d≤(M/Q)W 且 M/Q≤L^8，进而 d≤W^2，τ(d)≪W^.2。由容斥得可选 h 数 ≪Wφ(d)/d。又 V/d=Q/(d+dM|β|)≫Q/√M，故短区间 Brun–Titchmarsh 每个 h 给 ≪V/(φ(d)L) 个素 q。相乘得每弧至多 O(Q²/(ML)) 枚未删频率。上述常数可取 W=10dQ(|β|+1/M)，V 的区间可向外放大固定倍。\n\n**合成。** 依局部密度将未删频率贪心分为 O(Q²/(ML)) 个圆间距至少 1/M 的族（距离图最大度由两侧各一弧控制）。加性大筛、Σ_{u,m}I≪TH₀ 给未删频率平方和 ≪ Q² TH₀/L。除以素模个数 ≍Q/L，再除 TH₀²，得 O(Q/H₀)。主弧已给 O((Q/M)log L)=o(1)。固定 K 的归一化频率二矩因此趋零；先以任意固定 n 格夹逼、后 n→∞，由(2)的 Cauchy 与 Parseval 得逐端点逐类独选区间结论。结论不包括指定单个素模的上界。\n\n有限脚本 s200-prime-a10.py 检验62213组有理频率的 Dirichlet 近似、偏移和互素，18525组另验积分截断因子；不替代解析证明。\n"
+  ],
+  "barriers": "不覆盖指定坏模，亦不控制任意乘子染色；未解决逐偶匹配。",
+  "next_steps": [
+    "对坏模的低导子结构单独分析。"
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T22:31:42Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "收录逐端点逐余类可择区间的大筛估计及均方根阈值。自然阈值限整数箱或趋无穷的素模箱，不担保任一指定大模，未排除一般分离割。",
+      "reviewed_at": "2026-12-31T22:40:18Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "核归一主项、低频 BV、高频大筛与短区间素模密度",
+      "evidence_summary": "独验 880 组 Parseval、35640 个频率。素模主弧保留 min(1,dQ/(M|h|))，余弧 W≫L³²、V/d≫Q/√M。逐模反向以 φ(q) 为条件。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "收录逐端点逐余类可择区间的大筛估计及均方根阈值。自然阈值限整数箱或趋无穷的素模箱，不担保任一指定大模，未排除一般分离割。",
+    "reviewed_at": "2026-12-31T22:40:18Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "核归一主项、低频 BV、高频大筛与短区间素模密度",
+    "evidence_summary": "独验 880 组 Parseval、35640 个频率。素模主弧保留 min(1,dQ/(M|h|))，余弧 W≫L³²、V/d≫Q/√M。逐模反向以 φ(q) 为条件。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T22:31:42Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s200-multiplier-large-sieve-nacre"
+}
