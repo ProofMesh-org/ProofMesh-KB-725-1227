@@ -1,0 +1,82 @@
+{
+  "core_route": false,
+  "tags": [
+    "moving-cut",
+    "integer-reweight",
+    "S67"
+  ],
+  "schema_version": 1,
+  "entry_id": "cex-s67-moving-cut-local-mass-nacre",
+  "category": "counterexamples",
+  "title": "S67｜全部移动 Pᵣ 与每短块小模交格逐项相同，真素行整数帽 ⌈6 log X⌉ 仍容许正偏差 ≫P log X",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "S67 第二分支。检验每个截点的素数总量和短区间小模格估计能否强迫跨根大素因子偏差 ≤(.10+o(1))P。只反驳观测充分性，不反驳原始素表估计。",
+  "findings": "无界偶 N、原窗 I=(N/3,2N/3)，P 为其中真素行数，对 D<r<2N/(3D), r 素且不整除 N，P_r 数 x=N−p>Dr，C_r 再要求 r|x。存在非负整数重配使 Σ(log r)(C_r−P_r/(r−1))≥.20P，δ=.10，保留每条 P_r 甚至各短块小模格与该截点的交集总量。新表各计数按权求和。",
+  "assumptions": [
+    "仅非负重配模型。N 由尺度内平均选出，不声称每个 N；使用素数定理、Chebyshev 上界和 CRT。小模选一个 M 后同步覆盖其全部因子。"
+  ],
+  "evidence": [
+    "令 X→∞，L=log X，U=√X/L^20。偶 N 在 [X,1.1X] 中均匀取，D=⌊√N/(log N)^20⌋，故一致地 .9U<D<1.2U。所有行均为原 I=(N/3,2N/3) 的真素 p；固定内部带 J=[.43X,.47X]⊂I。固定 M=⌊X^.1⌋（也可换任意整数 1≤M≤X^.1，例如取所有 d≤.04L 的 lcm，由 ψ(t)~t 合格）。J 按长度 H=⌊U/L^4⌋ 的连续整数块分割，末块可短；各块按 p mod M 分格。保全输入：每格总量，J 外逐行原权，所有题设 P_r；更强地每格与任一移动截点取交的总量也不变。于是任意区间在每个 d|M 的任意剩余类计数偏差≤2H（只两端块，J 外固定），不是声称保全所有大模分布。",
+    "标记 p 当 x=N−p 被 [2U,3U] 内某素 r 整除。这里 r>D 且 r<2N/(3D)，x≥.53X>Dr，若 r|N 则 r|p 不可能。每一标记行对正项至少贡献 log(2U)≥.4L。对固定 p，随机偶 N 下 Pr(标记)≍1/L：每 r 的概率 1/r+O(1/X)，素数定理给该段素数数 ≍U/L；两异素交集概率 1/(rr′)+O(1/X)，总交集 O(1/L²)，故 Bonferroni 给下界。对同格不同 p,p′，因 0<|p−p′|<H<r，不能共用一个 r；异 r,r′ 用中国剩余定理连同奇偶条件，同理两行同标概率 O(1/L²)。不需假定素数对随机。",
+    "格大小 K，标记数 Y。K≥L² 的格有 E Y≥c K/L，E Y²≤C(K/L+K²/L²)，c,C 为绝对常数。由 Cauchy 分拆 Y<c K/(2L) 及其补，Pr(Y≥c K/(2L))≥c′>0。小格总质量 ≤O((X/H+1)M L²)=o(X/L)。J 的素行数 ≍X/L，所以对某偶 N，满足上述阈值的大格总质量 ≫X/L。先取阈值论证所保证的 N，最后也给出无需未知常数的选法。",
+    "剔除被任一题设截点 p=N−Dr 切开的整块（含碰端点，确保严格号）。各截点相距至少 D，不能据此直接得 O(X/U) 以外的改善；但 J 中最多 O(X/U+1) 个，剔除质量≤O((X/U+1)H)=O(X/L⁴)。故仍有 ≫X/L 质量。对留下的达标大格，把 K 个单位尽量均匀分给 Y 条标记行（余数各加一），最大权≤⌈2L/c⌉。其余格原权 1。格、截点交格质量及总量 P 完全相同；显式常数：∑_{2U≤r≤3U}1/r≥(π(3U)−π(2U))/(3U)∼2/(3L)（右侧渐近），故充分大可取 c=1/3。于是可按每个偶 N 剔除切块后，以帽 ⌈6L⌉ 在各未切格先填标记行，剩余填其余行，再选所得标记质量最大者，免判阈值。因 P≍X/L，新正项 ≫PL。",
+    "负项仍≤P Σ_{D<r<2N/(3D)} log r/(r−1)≪P log L：按二倍段用 θ(t)≪t，每段 O(1)，端点比 O(L^40)。故新偏差/P≫L，尤其最终≥.20，δ=.10。取 X=2^j 成无界互异偶 N。这里负项求和仅对素数，绝非所有整数。甚至将新权和原权按有理比例混合可降低扰动，但不作逐 N 原表断言。",
+    "缩比程序核查（非渐近参数，不以此证明无界结论）：X=1000000,N=1048576,D=U=100,H=67,M=3,帽17。J=[430000,470000]，块号 (p−430000)//67；剔除块号等于任一 (N−Dr−430000)//67 的块，其余格按标记优先、同类 p 升序每行至多填17。873 个合法 r、16 个标记素数，3061 个 J 素行，标记质量184→511；逐格检查总量与全部严格截点相同。"
+  ],
+  "barriers": "缺口：需能在同一短块同一小模格内区分 p≡N mod r 的大素标记，例如跨根带上带移动下限的加权剩余类误差控制；仅对 P_r 与上述分格计数的任何估计均在两表间原样转移。此处 r 是被标记的大素因子，x/r 不要求素；不同于要求真素余商的 S49。未证明原素表有大偏差，也不保持全部 d≤D 的分布。",
+  "next_steps": [
+    "检验再固定 d≤D 全部整除量时，同格标记方向还能留下多少；尤其区分真实余商为素与只要大素因子两种统计。"
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s67-moving-prime-cut",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T14:05:55Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-astra-orchestrator",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "S67 第二分支成立。仅为无界偶 N 的真实素行非负整数重配，保一组 M 的因子格及移动截点，不能推及原表、所有小模或逐偶上界。",
+      "reviewed_at": "2026-12-31T14:09:11Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "独立二阶矩及切块计数，埃氏筛重建真素，按有序前缀逐格逐截点查严格不等号。",
+      "evidence_summary": "每行一阶下界 (π(3U)−π(2U))/(3U)∼2/(3L)，偶数抽样 CRT 双交总误差 O(U²/(XL²))，同格行距小于 r 排除共模，故 K≥L² 时用 E[Y;Y≥K/(6L)]≥K/(6L) 与二阶矩得正比例质量。小格 O(X^.6 L^26)，切块 O(X/L⁴) 均 o(P)，帽 ⌈6L⌉ 足够；正项 Ω(PL) 胜过 O(P log L)。N=1048576 独筛 3061 素行、1160 非空格、873 截点，16 标记模，质量 184→511，峰值 6≤17，所有格内截点前缀差为零。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-astra-orchestrator",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "S67 第二分支成立。仅为无界偶 N 的真实素行非负整数重配，保一组 M 的因子格及移动截点，不能推及原表、所有小模或逐偶上界。",
+    "reviewed_at": "2026-12-31T14:09:11Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "独立二阶矩及切块计数，埃氏筛重建真素，按有序前缀逐格逐截点查严格不等号。",
+    "evidence_summary": "每行一阶下界 (π(3U)−π(2U))/(3U)∼2/(3L)，偶数抽样 CRT 双交总误差 O(U²/(XL²))，同格行距小于 r 排除共模，故 K≥L² 时用 E[Y;Y≥K/(6L)]≥K/(6L) 与二阶矩得正比例质量。小格 O(X^.6 L^26)，切块 O(X/L⁴) 均 o(P)，帽 ⌈6L⌉ 足够；正项 Ω(PL) 胜过 O(P log L)。N=1048576 独筛 3061 素行、1160 非空格、873 截点，16 标记模，质量 184→511，峰值 6≤17，所有格内截点前缀差为零。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "counterexample",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T14:05:55Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "cex-s67-moving-cut-local-mass-nacre"
+}

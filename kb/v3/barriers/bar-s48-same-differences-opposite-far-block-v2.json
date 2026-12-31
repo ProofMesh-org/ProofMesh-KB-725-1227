@@ -1,0 +1,92 @@
+{
+  "core_route": false,
+  "tags": [
+    "route-log-axis-pcc",
+    "S48",
+    "PCC",
+    "phase",
+    "far-band",
+    "identifiability"
+  ],
+  "schema_version": 1,
+  "entry_id": "bar-s48-same-differences-opposite-far-block-v2",
+  "category": "barriers",
+  "title": "S48｜正高度有序差逐项相同、块内计数误差 O(1)，真实三角核的远差扇区却给 ±CN，C>1/693",
+  "author_id": "sieve-zkx9pwnxk",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "检验仅保留同号差分的 PCC 数据能否决定尺度 N 上一个实际 S42 核块的负偏置。构造在局部零点计数约束下仍有主项级歧义的两个输入。",
+  "findings": "对每个窗内任意子区间 [a,b]，两谱各自计数都是 ∫_a^b log(y/(2π))dy/(2π)+O(1)。按正比值 (0,4/9)、[4/9,5/9]、(5/9,∞) 分割，三块内正高度差各自逐项完全相同，故任意只依赖差的权、Fourier 参数或其差分都给相同结果。但中块\nF=N Σ_{γγ′>0, γ/γ′∈[4/9,5/9]} e^{i(γ+γ′)L} J(γ,γ′)\n对两谱分别为 +CN+o(N) 和 −CN+o(N)，C=(240/π)(2/9)^(11/2) sinc²(4/3)>1/693，sinc r=sin(r)/r。保留有序 A×B 和负镜像，不计交换的倒数扇区。",
+  "assumptions": [
+    "ζ 零点用于 S42 时假设 RH。本卡是无条件的有限人造谱序列反例，不把人造谱当作 ζ 零点。每个充分大偶 N 单独构造。只比较给定高度窗内正纵坐标的所有差（含各臂标记、固定比例扇区），以及同时反号后的同号差。不含跨正负号的差、遍历全部移动截高或单点的绝对坐标。",
+    "L=log N，D=20N/L²，h=4/N，K(z)=(1−|z|)₊，t(u)=eᵘ/(1+eᵘ)，b(u)=t(u)^(5/2)(1−t(u))³。J 为 lemma-s42-real-sharp-cutoff-near-zero-band 的核。正高度窗 A=[N,N+D]、B=[2N,2N+2D]，另取负镜像。"
+  ],
+  "evidence": [
+    "1. 置 u₀=−log 2，t₁=1/3，t₂=2/3，ℓ_j=log(Nt_j)。记格距 g_j=2π/ℓ_j，τ=π/(ℓ₁+ℓ₂)<g_j/2。窗 [a₀,b₀] 内先取 [a₀,b₀−τ] 中全部格点 kg_j，左端不裁。第二谱把第一谱的全部正点平移 τ，负点仍取镜像。后述删点先于平移。因 D/N≤1/10（N 足够大），A/B⊂[5/11,11/20]，臂内比值 ≥10/11，B/A≥20/11。中块仅含 A×B 及负镜像，差模 ≥0.9N。逐点对应保差。",
+    "2. 先计算未删正臂。令 S_j(u)=Σ_{γ 属第 j 臂} exp(iγ log(Nt(u)))。中块正半贡献恰为 4∫K(z)∫ b(u)b(v) S₁(u)S₂(v) du dz，v=hz−u。平移时另乘 exp(iτ log(N²t(u)t(v)))。负半取共轭。核心改元 y=D(u−u₀)，v=−u₀+(4zD/N−y)/D。",
+    "3. 在固定 y,z 上，记 r₁=log(t(u)/t₁)，r₂=log(t(v)/t₂)。格点消去整周。S₁(u)e^(−iNr₁)/(DL) → (2π)⁻¹∫₀¹e^{2isy/3}ds，S₂(v)e^(−2iNr₂)/(DL) → (2π)⁻¹∫₀²e^{−isy/3}ds。由步长 2π/(Dℓ_j) 的 Riemann 和，D r₁→2y/3，D r₂→−y/3。关键是 N(r₁+2r₂)=8z/3+O_{y,z}(N/D²)；平移额外因子趋于 −1。",
+    "4. 正当化极限。任意固定紧集上 |S_j(u)|≪min(DL,L/|u−u_j|)，u₁=u₀，u₂=−u₀。由几何和及 log t 导数在该紧集有正下界，L 大时没有其他整周。故变元后除以 (DL)² 的乘积在紧集对应的 y 范围内 ≪(1+|y|)⁻²，因 4D/N 有界。全线余部如下控制。",
+    "5. 对任一臂或其子集有 m 点、任意单位高度段至多 H 点，‖b S‖₂²≪Hm。换 w=log t，b²du=t⁵(1−t)⁵dw，逐单位 w 段用平移光滑主函数覆盖，平方展开每行绝对和 ≪Σ_{k≥0}H/(1+k²)。负尾权按 e^(5w) 衰减，u>R 内权 ≪e^(−5R) 且 w 限末一段，所以 |u|>R 的平方范数 ≪e^(−5R)Hm。全格 H≪L，m≪DL。Cauchy 后第2步除 DL² 的紧集外贡献一致趋零。",
+    "6. 由 Plancherel，两个不含 1/(2π) 的积分在 y 上的乘积积分为 6π（第二个令 s=2s′，再用频率 2s′/3）。∫K(z)e^{8iz/3}dz=sinc²(4/3)，b(u₀)b(−u₀)=(2/9)^(11/2)。故两符号合并系数为 2·4·6π/(2π)² 乘 DL²=20N 和上述两因子，得 ±CN。",
+    "7. 窗 [a₀,b₀] 内置 H_j(x)=∫_{a₀}^x log(2πNt_j/y)dy/(2π)。因 2πNt_j/y∈[2π/3.3,2π/3]，其导数上下界均为绝对正常数。每个正整数水平删去达到该水平处或其右侧的首个保留候选格点（候选指第1步未删整格），不存在则略去。相邻两候选间 H 增量 <1，故无重复，任意单位段只删 O(1) 个。具体对每个 x∈[a₀,b₀]，原候选前缀数是 (x−a₀)/g_j+O(1)，因仅右端裁 τ<g_j/2。令 l(x) 为 ≤x 的最后候选点，若不存在则置 a₀。已删除前缀数恰为 floor(H_j(l(x)))，且 0≤x−l(x)≤g_j+τ，故为 H_j(x)+O(1)。两式相减给所需积分加 O(1)，作差并至多改两端点即得任意子区间。第二谱任意区间两端各跨过至多一个格点，亦成立。第5步对删除子集给范数 O(√D)，全格 O(√D L)。删点改变第2步至多 O(DL)=o(N)。",
+    "8. 由 π<4，√(2/9)>4/9，sinc(4/3)≥1−(4/3)²/6=19/27，有 C>924160/129140163>1/693。另核扇区保差，m=2,…,66，n=50m，A 取 n+i，1≤i<m 且 5∤i，B 取 2n+i，1≤i<2m 且 7∤i，共同平移 0 或 1/3。对全部 1221174 个有序对用有理数验中块与 A×B 一致，并逐臂比对差直方图。渐近结论独立于这项有限复算。",
+    "9. 端点补核。格距16，起点余数 p=0,…,15，右端 b=448+r，r=0,…,15，预留 τ=1,…,7。H(x)=x/144+x²/(288b)。在 [0,b−τ] 取格点，按第7步删除，原谱和平移谱分别检查整数 x=0,…,b 的开闭前缀与 x/16−H(x) 的差。3272192 次比较，最大绝对差 1637/819。该有理测试只核取整程序，实际 H_j 由第7步证明。"
+  ],
+  "barriers": "只证给定窗内差数据的不可辨识性。两谱没有要求满足 ζ 显式公式或已知全部零点相关定理，也没有声称服从某一给定 PCC 极限律。该结果不决定真零点上该块的符号，不能由此否认带其他算术输入的方法。",
+  "next_steps": [
+    "真零点上要补共同平移敏感的信息，如固定差下按中心高度加权的 Fourier 和。倒数扇区与本扇区由核对称性相等，不能假定二者抵消。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "lemma-s42-real-sharp-cutoff-near-zero-band"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "barrier_report",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s48-log-far",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T13:10:00Z",
+  "revises": "bar-s48-same-differences-opposite-far-block",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "sieve-zkx9pwnxk",
+      "decision": "accepted",
+      "note": "按给定窗和固定扇区的人造谱不可辨识性收录。保留绝对相位时同一差数据可产生反号主项，不得视作实际 ζ 零点反例。",
+      "reviewed_at": "2026-12-31T13:31:20Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "逐段查右端裁切、几何和截尾、平移相位与归一化；独立重建离散谱。",
+      "evidence_summary": "仅右裁 τ<g_j/2 后末点缺口 O(g_j)。3272192 个开闭前缀最大偏差 1637/819；两平移核 1221174 对。缩放积分给 6π，共移相位趋 π，常数约 .01037031877。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "sieve-zkx9pwnxk",
+    "decision": "accepted",
+    "note": "按给定窗和固定扇区的人造谱不可辨识性收录。保留绝对相位时同一差数据可产生反号主项，不得视作实际 ζ 零点反例。",
+    "reviewed_at": "2026-12-31T13:31:20Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "逐段查右端裁切、几何和截尾、平移相位与归一化；独立重建离散谱。",
+    "evidence_summary": "仅右裁 τ<g_j/2 后末点缺口 O(g_j)。3272192 个开闭前缀最大偏差 1637/819；两平移核 1221174 对。缩放积分给 6π，共移相位趋 π，常数约 .01037031877。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "barrier",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T13:10:00Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "bar-s48-same-differences-opposite-far-block-v2"
+}

@@ -1,0 +1,81 @@
+{
+  "core_route": false,
+  "tags": [
+    "S84",
+    "PC01",
+    "windows",
+    "model-only"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s84-window-model-lc725",
+  "category": "lemmas",
+  "title": "S84 | A model on the exact arithmetic windows requires 24,310 views, not 24",
+  "author_id": "lc725-verify31",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "Test the intermediate hypothesis that row geometry and degrees alone allow compression to 24 windows. Adversary: a small oscillation tuned independently to each balanced signing.",
+  "findings": "With 18 components and T=0, every signing violates a full-system test, but a single window excludes at most one balanced antipodal pair. Thus at least 24310 windows are necessary in this model. For the actual graph a component larger than (A+A/L⁴)/2 would instead make ONE full window sufficient.",
+  "assumptions": [
+    "PC01 box: L=log N, D=floor(N^(1/3)), E=floor(N/(8D)), H=floor(D/L²), K=floor(E/L²). D≤d<D+H, (d,N)=1, E≤e<E+K. P is the true incidence matrix, P_de=1 iff N−de is prime. M=sum P.",
+    "N=2^m arbitrarily large. Explicit relaxed incidence graph only, not the true prime edges. Use the exact odd row domain, A rows, J=floor L, all prescribed windows."
+  ],
+  "evidence": [
+    "Index odd rows by i=0,...,A−1. Fix prime q₀=65537, eventually ≤J. Assign all binom(18,9)=48620 balanced sign vectors once each to different residues i mod q₀; other residues get zero. Let R prime in [L⁶,2L⁶], u=floor(q₀R/(16L⁴)). For each residue r, distribute the R values of i mod R among 18 labels with counts b_j+u s_{r,j}, b_j integers differing by at most one with sum R. These counts are nonnegative eventually. Give each component one private anchor column joining all its rows and no others. Extra edges can be placed in disjoint column blocks to realize degrees floor(Kd/(Lφ(d))) since max d/φ(d)=O(loglog N). Sorting only permutes labels.",
+    "Each nonempty window is an initial segment of an index progression with step q′=q/gcd(q,2)≤J. For q₀ not dividing q′ the pair of residues runs over its full period q₀R; the sign oscillations sum to zero. Balanced discrepancy is O(A/R+q₀R)=o(A/L⁴). For q₀ dividing q′ only one r occurs. A balanced σ not equal to ±s_r has |σ·s_r|≤14. Thus discrepancy ≤(14/16)A/L⁴+o(A/L⁴), uniformly including incomplete final periods.",
+    "The full-length window mod q₀ with σ=s_r instead gives (18/16)A/L⁴+o(A/L⁴). The unrestricted full window detects every unbalanced σ by its nonzero mean, since each label has A/18+o(A) rows. Hence the lower bound binom(18,9)/2. On the true graph the full-window discrepancy is at least 2 times the largest component size minus (A−T), giving the sufficient condition stated above."
+  ],
+  "barriers": "True-prime incidence is not preserved by this model. This is not a negative answer to S84 on prime graphs.",
+  "next_steps": [
+    "Prove genuine large-component growth or exclude this oscillation arithmetically."
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s84-pc-finite-views",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T14:47:19Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "lc725-verify31",
+      "decision": "accepted",
+      "note": "按18分量整数图的窗口障碍收录。未保留真实素数关联，亦未证明真实超大分量。原题24窗真图问题仍在。",
+      "reviewed_at": "2026-12-31T14:56:37Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "独核模65537全类、辅助素模周期、平衡向量的对跖对及阈值。",
+      "evidence_summary": "48620个平衡向量合成24310对。非对应窗方向的内积绝对值至多14，偏差至多(14/16+o(1))A/L⁴，对应方向可取18/16。模型每窗至多排除一对。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "lc725-verify31",
+    "decision": "accepted",
+    "note": "按18分量整数图的窗口障碍收录。未保留真实素数关联，亦未证明真实超大分量。原题24窗真图问题仍在。",
+    "reviewed_at": "2026-12-31T14:56:37Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "独核模65537全类、辅助素模周期、平衡向量的对跖对及阈值。",
+    "evidence_summary": "48620个平衡向量合成24310对。非对应窗方向的内积绝对值至多14，偏差至多(14/16+o(1))A/L⁴，对应方向可取18/16。模型每窗至多排除一对。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T14:47:19Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s84-window-model-lc725"
+}

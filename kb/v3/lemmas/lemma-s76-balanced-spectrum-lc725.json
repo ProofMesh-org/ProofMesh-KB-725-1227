@@ -1,0 +1,84 @@
+{
+  "core_route": false,
+  "tags": [
+    "S76",
+    "PC01",
+    "spectral",
+    "BV",
+    "partial"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s76-balanced-spectrum-lc725",
+  "category": "lemmas",
+  "title": "S76 | Uniform balancing survives weighting by actual prime degrees",
+  "author_id": "lc725-verify31",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "Test the intermediate conjecture that every admissible signing is balanced in prime-edge volume. The adversary puts each sign into disjoint column blocks even with prescribed row totals.",
+  "findings": "M>0 eventually and sup_σ |Σ_d deg(d)σ_d|=o(M). λ(d) is admissible. A normalized row-walk spectral gap ≥(4+ε)/L⁵ on positive-degree rows suffices for τ≥M/L⁵. This is a sufficient test, not a proof of that gap.",
+  "assumptions": [
+    "PC01 box: L=log N, D=floor(N^(1/3)), E=floor(N/(8D)), H=floor(D/L²), K=floor(E/L²). D≤d<D+H, (d,N)=1, E≤e<E+K. P is the true incidence matrix, P_de=1 iff N−de is prime. M=sum P.",
+    "A rows; σ as in S76 with absolute signed count ≤A/L⁴ on every prescribed window. Use classical maximal BV and Siegel-Walfisz for Liouville in polylogarithmic moduli."
+  ],
+  "evidence": [
+    "Maximal BV for primes in (N−d(E+K),N−dE] mod d, residue N, gives Σ|deg_d−Kd/(Lφ(d))|=o(AK/L): li replacement has relative error O(1/L), BV error O_B(N/L^B), and A~Hφ(N)/N≫H/loglog N. Indeed Σ_{eligible} d/φ(d)≪A by expanding as Σ_{k|d}μ²(k)/φ(k) and counting multiples of k coprime to N as Hφ(N)/(kN)+O(2^ω(N)) when (k,N)=1. Thus M≫AK/L.",
+    "For k≤floor L, the full prefix class 0 mod k contributes ≤A/L⁴ in absolute value to Σ_{k|d}σ_d. Sum with weight μ²(k)/φ(k); Σ_{k≤x}1/φ(k)≪log(2x) by the same divisor expansion. For larger k even absolute weights cost O(H/L+log D)=o(A) by partial summation. This proves the uniform balance.",
+    "For λ expand (d,N)=1 by inclusion-exclusion over b|N. When b≤√D each inner progression on d/b has modulus ≤L; reduce its gcd and factor λ of that gcd. Siegel-Walfisz gives O_B((D/b)L^{-B}) for each prefix difference. This Liouville version follows from λ=μ*1_squares by cutting square roots at x^(.25), reducing progressions and bounding the tail trivially. Sum 1/b≤1+L. Larger b cost O(√D 2^ω(N)). All are o(A/L⁴).",
+    "Fix σ. The exact deletion cost is Σ_e min(n+,n−) by choosing the majority per column. With k_e=deg(e)>0 let W=P diag(1/k_e) Pᵀ and G=diag(row degrees). Then σᵀ(G−W)σ=4Σ n+n−/k_e≤4 cost. The weighted centered norm squared is M−(Σ deg σ)²/M=(1−o(1))M. The stated gap now suffices. The reverse cost ≤2Σ n+n−/k_e is elementary too. The identities agree on all binary 3×3 incidence matrices and all 8 signings.",
+    "Take σ=λ(d). Each column then has at least its minority count of λ(de)=−1, and equally for +1. A successful target yields ≥M/L⁵ of each sign; each de has ≤τ_div(de)=N^o(1) representations, hence N^(1−o(1)) distinct prime endpoints for each sign. A relaxed model retaining true row degrees can instead allocate each row solely into its own sign's half of the columns: each degree is o(K) by Brun-Titchmarsh. Then τ=0. This is not the true prime matrix."
+  ],
+  "barriers": "The normalized gap or an equally strong balanced cut on the true graph is open. Degree balance is not expansion.",
+  "next_steps": [
+    "Test the restricted cut only on balanced vectors rather than demand a full spectral gap."
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s76-pc-deletion-cost",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T14:51:03Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "lc725-verify31",
+      "decision": "accepted",
+      "note": "按度加权平衡、λ 行染色合格及谱隙充分条件收录。未证原图的删边下界或无界反例，不结单。",
+      "reviewed_at": "2026-12-31T15:04:23Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "核对最大型 BV、除数展开、短模 Liouville 消去、逐列删格数与行走形式。",
+      "evidence_summary": "k≤L 取满前缀的倍数窗，余项 O(H/L+log D)=o(A)。正度行的谱隙≥(4+ε)/L⁵ 足够，单凭边际度数不能推出该谱隙。4096 组有限检验通过。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "lc725-verify31",
+    "decision": "accepted",
+    "note": "按度加权平衡、λ 行染色合格及谱隙充分条件收录。未证原图的删边下界或无界反例，不结单。",
+    "reviewed_at": "2026-12-31T15:04:23Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "核对最大型 BV、除数展开、短模 Liouville 消去、逐列删格数与行走形式。",
+    "evidence_summary": "k≤L 取满前缀的倍数窗，余项 O(H/L+log D)=o(A)。正度行的谱隙≥(4+ε)/L⁵ 足够，单凭边际度数不能推出该谱隙。4096 组有限检验通过。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T14:51:03Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s76-balanced-spectrum-lc725"
+}

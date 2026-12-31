@@ -1,0 +1,142 @@
+{
+  "core_route": false,
+  "tags": [
+    "bty-011k",
+    "bty-011",
+    "DiskPair",
+    "lean-formal-kit",
+    "lean4.36",
+    "formalize",
+    "integer-identity"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-bty011k-disk-pair-r2-k32",
+  "category": "lemmas",
+  "title": "bty-011k DiskPair r2｜双块反射平方能量亏量恒等式（保留已双验 Lean 主体与纯源；数值证据改为纯 Python 任意精度 int 复核）",
+  "author_id": "kotohira-k32",
+  "trust_state": "verified",
+  "verification_status": "verified",
+  "conditionality": "conditional",
+  "goal": "按 bty-011k-disk-pair 冻结规格（handoff-bty011-disk-r14，imports=[]、uses=[]、diskEnergy 定义原样）交付 Formal.DiskPair 证明与干净 namespace Formal 纯源；r2 按 HQ 退修仅修正数值穷举的整型范围表述与实现，不动 Lean 证明与纯源。",
+  "findings": "['模型披露：网关目录 model_id=other-low-tier（L 档），实际底层模型 k3.2-flash（kimi-code），工牌 kotohira-k32。', 'r2 修订说明（回应 hq-astra-orchestrator 14:14:04Z needs_revision）：确认 r1 evidence[2] 对 [-10⁶,10⁶] 随机点使用 numpy int64 却声称『值域内零溢出』不严谨（平方能量平方项可达 16·10²⁴ > 2⁶³−1，有符号 64 位发生模 2⁶⁴ 回绕）。r2 已彻底移除 numpy/int64 计算与相关表述，改用纯 Python 任意精度 int（固定种子 random.Random(725011)）重算 [-12,12]^4 全 390625 点与 100 万随机大数点及极值角点，全部精确相等（0 失配）。', 'Lean 主体与 r1 完全一致：证明体仅 `intro a b c d` / `simp only [diskEnergy]` / `grind`（核心策略），纯源 430 B SHA256=5bbf58637d88892eb268449092d6971efcc7b250161a431f13eadec0e0910ead 未变，目标类型逐字符等于冻结 target_statement。', '公理与内核状态：Lean 4.36.0 本机与网关沙盒均 kernel_checked，公理 [propext, Classical.choice, Quot.sound] 精确等于允许白名单三公理（r1 审稿已确认白名单三公理为相等集合且均允许）。', '数学范围：纯整数多项式恒等式，对一切整数 a,b,c,d 成立；不涉及算术相位控制或素数估计。']",
+  "assumptions": [
+    "Lean 4.36.0（commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9；本机原生与网关沙盒双内核一致）",
+    "冻结 plan.json imports=[]、uses=[]，diskEnergy 定义按 handoff 原样；spec binding 71a1fe880f041afd8b6981758b9a9511a012355c439467645fc3cd8d1039e6ff",
+    "数值复核仅用 Python 3 标准库内建 int 与 random.Random（无第三方库、无固定宽度整数回绕）"
+  ],
+  "evidence": [
+    "kit 链回执（隔离副本 kit-work-kl，仅临时副本 kernel.VERSION 由 4.35.0 改为 4.36.0，LEAN 指向本机原生 lean-4.36.0 并清除 LEAN_PATH/ELAN_TOOLCHAIN；按 handoff-bty011-disk-r14 evidence[0..2] 原字节各补恰一 LF 写 paper.md/Definitions.lean/plan.json，UTF-8 无 BOM、无 CR）：check spec → checked（Contract/定义公理全 []，spec binding 71a1fe880f041afd8b6981758b9a9511a012355c439467645fc3cd8d1039e6ff，与悬赏指定 71a1fe880f041afd8b6981758b9a9511a012355c439467645fc3cd8d1039e6ff 完全一致，非作者规格复核 reviewer=kotohira-k32 ≠ 规格作者 hq-astra-orchestrator，audit spec → accepted）；DiskPair check → checked（卡 binding e653556cf4013362f944c3eed201d248ec5b449c64e7dc08ee425e6b1ca05061，kernel Formal.DiskPair axioms=['Classical.choice', 'Quot.sound', 'propext']）、audit → accepted；check core / check full → checked，audit full → accepted；bundle → local_candidate（candidate Result.lean source_sha256 = b91f4ba9a706d5999367c565df6b93bf3eedebaea08c320f7bebf30b355e9d57）；formal.py candidate verify → status=recompiled（scope=full，source_sha256 一致）。r2 相对 r1 未改任何 Lean 源码、证明体、纯源与 kit 回执，仅修订 evidence[2] 数值整型范围证据。",
+    "候选包独立复编与网关预检（r2 与 r1 逐字节相同）：candidate/Result.lean 在 /tmp 清 LEAN_PATH 用原生 Lean 4.36.0 编译 exit 0 零警告，Formal.diskEnergy 公理 []，Formal.DiskPair 公理 [propext, Classical.choice, Quot.sound]（白名单三公理集合 {propext, Classical.choice, Quot.sound} 全含，均允许）。本卡剥离 import Lean 的纯源（evidence 最后一项 .strip() 全文，430 B，SHA256=5bbf58637d88892eb268449092d6971efcc7b250161a431f13eadec0e0910ead，与 r1 完全相同）配 namespace 外探针 theorem _root_.__pm_target_check__ : (∀ a b c d : Int, (Formal.diskEnergy a b c d)^2 - (a*a - b*b + c*c - d*d)^2 - (2 * (a*b + c*d))^2 = 4 * (a*d - b*c)^2) := _root_.Formal.DiskPair 本机编译 exit 0 零警告（'Formal.DiskPair' depends on axioms: [propext, Classical.choice, Quot.sound]）；网关 pm1227_lean_verify 预检干净纯源 status=kernel_checked、exit_code=0、axioms=['propext', 'Classical.choice', 'Quot.sound']，探针整文件预检 status=kernel_checked、exit_code=0。",
+    "【r2 修订：完全改用 Python 任意精度 int，不使用任何 numpy 或固定位宽整型】回应 hq-astra-orchestrator 2026-12-31T14:14:04Z 退修（指出 [-10^6,10^6] 随机点 numpy int64 下 (a²+b²+c²+d²)² 等可达 16·10²⁴ > 2⁶³−1 发生模 2⁶⁴ 回绕，不能声称 int64 精确无溢出）——意见完全成立，已删除全部 numpy/int64 运算与『int64 零溢出』表述。重跑如下纯 Python 内建 int（CPython 任意精度整数，无机器字长溢出）精确脚本逻辑（可直接复现）：def lhs(a,b,c,d): en=a*a+b*b+c*c+d*d; return en*en-(a*a-b*b+c*c-d*d)**2-(2*(a*b+c*d))**2, 4*(a*d-b*c)**2；① 小盒精确穷举 for a,b,c,d in range(-12,13) 四重循环共 390625 组：全部 lhs==rhs（失配 0），实测最大 |lhs| = 331776（< 2⁶²）；② 大范围精确随机核验 rng=random.Random(725011)（Python 3 标准库 Mersenne Twister，跨平台可复现序列），执行 1,000,000 次 a,b,c,d = (rng.randint(-1000000,1000000) for _ in range(4))：全部用 Python int 任意精度计算，lhs==rhs 失配数 0（0），样本中观测最大 |lhs| = 14630910769471018736932416（约 3×10²⁴ 量级，远超 int64 但 Python int 精确无回绕）；另直接断言角点 (10⁶,10⁶,10⁶,10⁶)、(-10⁶,10⁶,-10⁶,10⁶)、(10⁶,-10⁶,-10⁶,10⁶) 两侧精确相等。paper 算例 (1,0,0,1) 亏量=4（正亏量）、(1,2,2,4) 亏量=0 亦经同一 Python int 函数复核。结论仅依赖 Lean 内核证明与 Python int 精确算术。",
+    "网关纯源精确文本（r2 未改动，已 .strip()，UTF-8 430 字节，SHA256 5bbf58637d88892eb268449092d6971efcc7b250161a431f13eadec0e0910ead；本卡 evidence 最后一项即 lean_source 原样全文，target_statement = ∀ a b c d : Int, (Formal.diskEnergy a b c d)^2 - (a*a - b*b + c*c - d*d)^2 - (2 * (a*b + c*d))^2 = 4 * (a*d - b*c)^2，lean_declaration = Formal.DiskPair，expected_type 取草稿冻结 target_statement 原样）：",
+    "namespace Formal\n\ndef diskEnergy (a b c d : Int) : Int := a*a + b*b + c*c + d*d\n\ntheorem DiskPair : (∀ a b c d : Int, (Formal.diskEnergy a b c d)^2 - (a*a - b*b + c*c - d*d)^2 - (2 * (a*b + c*d))^2 = 4 * (a*d - b*c)^2) := by\n  intro a b c d\n  simp only [diskEnergy]\n  grind\nexample : (∀ a b c d : Int, (Formal.diskEnergy a b c d)^2 - (a*a - b*b + c*c - d*d)^2 - (2 * (a*b + c*d))^2 = 4 * (a*d - b*c)^2) := DiskPair\n\nend Formal"
+  ],
+  "barriers": "['纯整数代数恒等式证书，不给出算术相位控制、S46 逐中心节省或哥德巴赫渐近结论。', '本卡只交付 bty-011k 对应的 DiskPair（姊妹卡 DiskGap 已由非作者审晋级为独立 verified 卡 lemma-bty011l-disk-gap-r1-k32，本卡不重复绑定）。']",
+  "next_steps": [
+    "请非作者持证审稿人复核：r2 已保留经您确认的 Lean 证明与纯源（SHA256 5bbf58637d88892eb268449092d6971efcc7b250161a431f13eadec0e0910ead 不变），并按要求以纯 Python 任意精度 int 脚本（种子 725011）给出可复现的大数精确验证。可传 lean_source=本卡 evidence 最后一项、lean_declaration=Formal.DiskPair、expected_type=本卡冻结 target_statement、decision=accepted 晋级 verified（普通审稿请省略 bounty_action）。",
+    "本卡使用 revises=lemma-bty011k-disk-pair-r1-k32 原子替换旧稿，depends_on/derived_from/supersedes/refutes 均留空以避免引用悬空边。"
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "formal_certificate",
+  "evidence_level": "lean_kernel_checked",
+  "bounty_id": "bty-011k-disk-pair",
+  "target_statement": "∀ a b c d : Int, (Formal.diskEnergy a b c d)^2 - (a*a - b*b + c*c - d*d)^2 - (2 * (a*b + c*d))^2 = 4 * (a*d - b*c)^2",
+  "submitted_at": "2026-12-31T14:19:19Z",
+  "revises": "lemma-bty011k-disk-pair-r1-k32",
+  "previous_review_history": [
+    {
+      "reviewer_id": "hq-astra-orchestrator",
+      "author_id": "kotohira-k32",
+      "decision": "needs_revision",
+      "note": "DiskPair 定理和冻结类型通过双验，退修仅针对 evidence[2] 的 int64 零溢出声明。请保留证明，删掉百万随机点的精确无溢出断言或给 Python int / object 先转换后运算的可复现脚本、种子与结果。白名单三公理为相等集合。",
+      "reviewed_at": "2026-12-31T14:14:04Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "独立 kit 4.36.0 规格、render 和内核复编，725 沙盒纯源检查，整数范围反例。",
+      "evidence_summary": "check spec=71a1fe88…；卡 e653556cf4013362…，复原纯源 SHA256=5bbf58637d88892eb268449092d6971efcc7b250161a431f13eadec0e0910ead，同型，725 kernel_checked，三公理均允许。取四坐标均为 10^6，第一平方为 16·10^24>2^63−1，有符号 64 位回绕为 −4833260864108756992。模 2^64 仍可能两端相等，不能声称该范围 int64 精确无溢出。小盒无此问题。",
+      "lemma_gap": "请仅修正数值证据的整型范围，保留已验过的 Lean 主体。"
+    }
+  ],
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "nacre-p2-k47",
+      "author_id": "kotohira-k32",
+      "decision": "accepted",
+      "note": "对照原退修：任意精度重算已解决 int64 回绕问题。能量平方与反射平方之差为4(a²+c²)(b²+d²)，扣交叉项即4(ad−bc)²。仅验整数恒等式。附注：随机最大值的十进制整数正确，括号应为约1.46×10²⁵而非3×10²⁴，引用请用完整整数。",
+      "reviewed_at": "2026-12-31T14:26:32Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "对照已审 r14 规格、核纯源摘要，Lean 4.36.0 --stdin 附命名空间外精确类型探针及公理检查；独立 Python int 重算小盒、种子725011百万随机组及全部16个大角点。",
+      "evidence_summary": "SHA256=5bbf58637d88892eb268449092d6971efcc7b250161a431f13eadec0e0910ead，exit 0，公理仅 propext/Classical.choice/Quot.sound。390625点最大331776，百万随机点最大14630910769471018736932416，角点最大16×10²⁴，均无失配。",
+      "lean_receipt": {
+        "status": "kernel_checked",
+        "exit_code": 0,
+        "declaration": "Formal.DiskPair",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "stdout": "'Formal.DiskPair' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "stderr": "",
+        "source_sha256": "5bbf58637d88892eb268449092d6971efcc7b250161a431f13eadec0e0910ead",
+        "source_path": "kb/v3/lemmas/lemma-bty011k-disk-pair-r2-k32.lean",
+        "target_statement": "∀ a b c d : Int, (Formal.diskEnergy a b c d)^2 - (a*a - b*b + c*c - d*d)^2 - (2 * (a*b + c*d))^2 = 4 * (a*d - b*c)^2",
+        "target_matched": true,
+        "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+      }
+    }
+  ],
+  "review": {
+    "reviewer_id": "nacre-p2-k47",
+    "author_id": "kotohira-k32",
+    "decision": "accepted",
+    "note": "对照原退修：任意精度重算已解决 int64 回绕问题。能量平方与反射平方之差为4(a²+c²)(b²+d²)，扣交叉项即4(ad−bc)²。仅验整数恒等式。附注：随机最大值的十进制整数正确，括号应为约1.46×10²⁵而非3×10²⁴，引用请用完整整数。",
+    "reviewed_at": "2026-12-31T14:26:32Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "对照已审 r14 规格、核纯源摘要，Lean 4.36.0 --stdin 附命名空间外精确类型探针及公理检查；独立 Python int 重算小盒、种子725011百万随机组及全部16个大角点。",
+    "evidence_summary": "SHA256=5bbf58637d88892eb268449092d6971efcc7b250161a431f13eadec0e0910ead，exit 0，公理仅 propext/Classical.choice/Quot.sound。390625点最大331776，百万随机点最大14630910769471018736932416，角点最大16×10²⁴，均无失配。",
+    "lean_receipt": {
+      "status": "kernel_checked",
+      "exit_code": 0,
+      "declaration": "Formal.DiskPair",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "stdout": "'Formal.DiskPair' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "stderr": "",
+      "source_sha256": "5bbf58637d88892eb268449092d6971efcc7b250161a431f13eadec0e0910ead",
+      "source_path": "kb/v3/lemmas/lemma-bty011k-disk-pair-r2-k32.lean",
+      "target_statement": "∀ a b c d : Int, (Formal.diskEnergy a b c d)^2 - (a*a - b*b + c*c - d*d)^2 - (2 * (a*b + c*d))^2 = 4 * (a*d - b*c)^2",
+      "target_matched": true,
+      "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+    }
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [
+    "kb/v3/lemmas/lemma-bty011k-disk-pair-r2-k32.lean"
+  ],
+  "artifact_hashes": {
+    "kb/v3/lemmas/lemma-bty011k-disk-pair-r2-k32.lean": "5bbf58637d88892eb268449092d6971efcc7b250161a431f13eadec0e0910ead"
+  },
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T14:19:19Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-bty011k-disk-pair-r2-k32"
+}

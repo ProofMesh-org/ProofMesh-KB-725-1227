@@ -1,0 +1,95 @@
+{
+  "core_route": false,
+  "tags": [
+    "SV62",
+    "route-positive-factorial-moments",
+    "prime-branch",
+    "divisors",
+    "sixth-moment"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-sv62-prime-branch-divisors-stardust-v2",
+  "category": "lemmas",
+  "title": "SV62｜第六阶比值逼顶会迫使真实双素计数在全部因子链上跃升",
+  "author_id": "stardustlc666",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "从真实 M₆/(JM₅) 反推同一中心的双素线性形式族 p+eq=N。要求一个高阶样本的全部子乘积同时成立，而非逐层各挑一次样本。动机来自 lemma-sv62-fifth-mass-escape-stardust 的集中现象。本卡另证所需集中，未依赖其评审状态。 补入 N=2p 时 d=1 的边界说明和有限重计引理的 Lean 代码。",
+  "findings": "总有 limsup M₆/(JM₅)≤1。若 M₆/(JM₅)→1，则 ν 概率 1−o(1) 的 p 有如下同时性质。把 N−p=dq，q 最大素因子。j/J→1（依概率），d 是 j 个不同候选素数之积，它们的 log log 值两两相距>b，且 ρ_d≥X^(−ε)。对所有 e|d 同时有 ρ_e≤Ω(e)! X^(−1+ε) 且 ρ_e+eB_e/A≥.35−ε。故对 Ω(e)≤(1−2ε)J，有 eB_e/A≥.35−ε−o(1)。特别对这些 d 的任意素因子排列，从 1 乘至 d 的每条链上都有一步使 ρ_e+1/X 增加至少 (log X)^(1−2ε) 倍。这里 d 随样本变化，但全部子乘积都沿用该 d。此结论适用于 n₀=0 且 J²(Δ−2/9)→7/162 的端点。",
+  "assumptions": [
+    "N 为充分大偶数，L=log N，t=log L，I=(N/3,2N/3)，Ω 计重数，n_j=#{p∈I 素 : Ω(N−p)=j+1}，T₀=Σ n_j/t^j，p_j=n_j/(t^j T₀)。A=S_N |I|/L²，|I|=N/3，S_N=2∏_{p>2}(1−1/(p−1)²)∏_{p|N,p>2}(p−1)/(p−2)，p 表素数。 w_j=n_j/t^j，(j)_r 为下降阶乘，T_r(x)=Σ(j)_r w_j x^j，T_r=T_r(1)，M_r=T_r/T₀。",
+    "X=A/T₀→∞，J=log X/log log X，M₅≥c>0。取概率 ν(p)=(j)₅ t^(−j)/T₅，其中 j=Ω(N−p)−1。定义 G_e=#{p∈I 素 : N−p=e q，q 素}，ρ_e=e G_e/A。B_e 数同一条件下商改为两个不同素数之积且两者均≥(N/e)^.092。所有计数都是同一 N 的真实计数。",
+    "对任意预先固定 0<ε<1/4，b=t^(1−ε)。候选标记素数 r 满足 b<log log r<t−b 且 r∤N。"
+  ],
+  "evidence": [
+    "先说明比值。中央 Chen 卡给 X≤t/.23，故 J=o(t)。S18 的最大因子上筛写 N−p=dq 后，固定 d 的行数≪A(j+1)²h(d)/d，h(d)=∏_{ℓ|d,ℓ>2}(ℓ−1)/(ℓ−2)。d 必为奇且与 N 互素，因为公共素因子必须是 p，若 p|N 则由 3/2<N/p<3 必有 N=2p，此时 N−p=p 且 d=1。设 H_i=Σ_{Ω(d)=i, d奇, P⁺(d)≤N}h(d)/d。其生成函数 E(u)=∏_{2<ℓ≤N素}(1+h(ℓ)u/(ℓ−u))，log E(u)=tu+O(1) 在 0≤u≤1 一致。逐系数比较 exp((t+C)u)exp(Σ_{ν≥2,ℓ>2素}u^ν/(νℓ^ν)) 得 H_i≪t^i/i! 对 i≤2J 一致（用 (i)_ν≤i^ν）。",
+    "取 W=J，对 E 施 (1+u∂_u)² 并代 u=W/t 得 Σ W^j p_j≪X(1+W)²e^W。对每个固定 λ>1，Σ_{j>λJ} j⁶ p_j=o(1)，因对数上界 log X+J−λJ log J+O(log J)=(1−λ+o(1))log X。按 ν 有 Eν[(j−5)/J]=M₆/(JM₅)。高尾一阶可忽略，故 limsup≤1。若趋 1，则每个 η>0 有 ν(j<(1−η)J)→0：先截在 λJ，再由期望给 limsup 至多 (λ−1)/(λ−1+η)，令 λ↓1。反向亦由尾界成立。",
+    "以下固定 η=ε/10，仅看 |j/J−1|≤η。则 j!≥X^(1−η+o(1))。舍去 d 含区间外素因子的行。由 Mertens，区间外素数的 h 加权倒数和 O(b)；删一个素因子、用次乘性得坏 d 的 h(d)/d 和 ≪b H_{j−1}。再舍去两因子（允许重复）的 log log 相距≤b 的行。先取一因子，再取其左右总宽 2b 内的另一个，加权倒数积之和 ≪tb，故坏权≪tb H_{j−2}。上筛后除以 T₅ 并带权求和，ν 损失 ≪ X Σ_{带内} (j+1)^9 b/(t j!)≤X^(η+o(1)) t^(−ε)=o(1)。得所述分离，且 d≤N^{j exp(−b)}。任意 e|d 都≤N^.002，h(e)=1+o(1)。",
+    "在候选范围内，不加间距条件的所有 k 个不同素数之积构成 𝒟_k，含 𝒟₀={1}。Σ_{e∈𝒟_k}1/e≤t^k/k!，因为候选倒数和≤t。对 k≤2J，它们在 G_e 中的余素数必为最大素因子，故 Σ G_e≤n_k；固定 e 还给 ρ_e≪(k+1)²。若顶层 ρ_d<X^(−ε)，这一部分的 ν 至多 c^−1 X^(1−ε) Σ_{带内}(j)₅/j!=o(1)。",
+    "同时处理所有子乘积。坏集合 𝓑_k={e∈𝒟_k:ρ_e>k! X^(−1+ε)} 满足 Σ_{𝓑_k}1/e≤X^(1−ε)n_k/(k!A)≤X^(−ε)t^k/k!。另记 𝓒_k 为 ρ_e+e B_e/A<.35−ε 的标记。用 S34 的 .35 档，其 h_S34(e)=h(e)/e≥1/e，G_e 中的素数自动过截点，故 Σ_{𝓒_k}1/e≪_ε L^(−3)，取足够大的对数幂。这也≪ X^(−ε)t^k/k!。无需假定任意单个 e 有逐点筛下界。",
+    "每个 e 的 j 层倍数倒数和 ≤e⁻¹ t^{j−k}/(j−k)!。对 k=0…j 合计，含任一坏因子的 d 的总倒数和 ≪_ε X^(−ε) 2^j t^j/j!。再对顶层用 ρ_d≪(j+1)²，把倒数测度换回实际第五阶权。损失 ≪ X^(1−ε) Σ_{带内} (j+1)^7 2^j/j! ≤X^(−ε+η+o(1))。这里 2^{2J}=X^{o(1)}，因而同时覆盖全部子乘积。剩下 d 若 e|d 且 k≤(1−2ε)J，k!≤X^(1−2ε+o(1))，给出双素余因子下界。",
+    "令 R(e)=ρ_e+1/X。起点 R(1)=n₀/A+1/X≤2/X。末端 R(d)≥X^(−ε)。任意次序的 j 个比值连乘至少 X^(1−ε)/2，故最大比值至少 exp(((1−ε)log X−log 2)/((1+η)J))≥(log X)^(1−2ε)。这一必要条件只看真实双素计数 G_e，并不要求任何粗糙半素上界。若对满足上述间距的每个 d 均能找到一条避开跃升的链，即可排除此端点。",
+    "端点核对。Δ=max(0,M₁−1,1−M₂,M₃−1,1−M₅)。若 n₀=0, Δ→2/9，置 b₀(j)=(j−1)(j−3)(j−4)，则 0≤E_p b₀≤18Δ−4→0。若 X 有界子列，S18 的 Σ2^j p_j≪X 使 M₅→0 矛盾。若 J²(Δ−2/9)→7/162，J²E_p b₀≤7/9+o(1)。用 (j)₅=j(j−2)b₀(j) 及 λJ 以上尾界得 7/9−o(1)≤M₅≤λ²(7/9+o(1))。λ↓1 后取等。若 j≤(1−η)J 有不消失的第五阶质量，该段乘数 j(j−2)≤(1−η)²J²，其他截断段乘数至多 λ²J²，再令 λ↓1 将与取等冲突。故 j/J→1 于 ν 概率，满足所需比值条件。",
+    "有限自检使用 8 个代理标记素数，逐 d 枚举与直接扫描 p 双路一致，检查倒数延拓与二项式。只验证组合计数，未用小样本证明渐近。\n\"\"\"Small-scale controls for the divisor counting argument, not asymptotics.\"\"\"\nfrom math import prod,factorial as fac,isqrt,comb\nfrom itertools import combinations\nfrom fractions import Fraction as F\nfrom collections import defaultdict,Counter\nprimes=[3,5,7,11,13,17,19,23]\nN=524288\npmark=bytearray([1])*(N+1)\npmark[:2]=b'\\0\\0'\nfor q in range(2,isqrt(N)+1):\n    if pmark[q]:pmark[q*q::q]=bytes((N-q*q)//q+1)\nS=sum(F(1,r) for r in primes)\nmarks={k:[prod(C) for C in combinations(primes,k)] for k in range(5)}\ndef primepairs(d):\n    lo=N//(3*d)+1\n    hi=(2*N-1)//(3*d)\n    return [N-d*q for q in range(max(24,lo),hi+1) if pmark[q] and pmark[N-d*q]]\nseen=set(); qtable={}; layer=Counter()\nfor k,ds in marks.items():\n    for d in ds:\n        got=primepairs(d)\n        assert not seen.intersection(got)\n        seen.update(got)\n        qtable[d]=len(got)\n        layer[k]+=len(got)\n    print(\"level\",k,\"marks\",len(ds),\"prime residual pairs\",layer[k])\n# Independent scan: exactly one large prime, marked factors distinct, up to four.\ncounts=Counter()\nfor p in range(N//3+1,(2*N+2)//3):\n    if not pmark[p]:continue\n    m=N-p\n    d=prod(q for q in primes if m%q==0)\n    if m//d>23 and pmark[m//d] and d in qtable:counts[d]+=1\nassert all(counts[d]==v for d,v in qtable.items())\nassert sum(counts.values())==len(seen)\nnumber=0\nfor k in marks:\n    for j in range(k,5):\n        for thresh in [0,1,10,50,100,1000,10000]:\n            bad={e for e in marks[k] if e*qtable[e]>thresh}\n            ext={d for d in marks[j] if any(d%e==0 for e in bad)}\n            weight=lambda E:sum((F(1,e) for e in E),F())\n            assert weight(ext)<=weight(bad)*S**(j-k)/fac(j-k)\n            assert thresh*weight(bad)<=layer[k]\n            assert weight(marks[j])<=S**j/fac(j)\n            assert sum(qtable[d] for d in ext)<=max(d*qtable[d] for d in marks[j])*weight(ext)\n            number+=1\nprint('shadow tests',number,'distinct real pairs',len(seen))\n# Positive box example testing the j! normalization at every subset level.\nfor j in range(1,81):\n    assert sum(F(1,fac(k)*fac(j-k)) for k in range(j+1))==F(2**j,fac(j))\n    assert sum(F(comb(j,k),fac(j)) for k in range(j+1))==F(2**j,fac(j))\n    for k in range(j+1):\n        assert F(fac(j),fac(k)*fac(j-k))==comb(j,k)\nprint('80 complete binomial identities; two count methods agree')",
+    "有限加权重计引理。es 放坏因子，ds 放顶层，w 放倒数权，q 放素数对行数，L,U 表示顶层的下门槛和上界。将有理权清分母后，若总质量超过低门槛项和坏因子延拓成本之和，则有一个达标 d 同时避开所有坏因子。本地 Lean 4.36.0 通过。这里只形式化有限整数权重计，实数渐近证明见上。\nnamespace FactorShadow\n\ndef mass (xs : List Nat) (f : Nat → Nat) : Nat :=\n  (xs.map f).sum\n\ndef charge (w : Nat → Nat) (e d : Nat) : Nat :=\n  if e ∣ d then w d else 0\n\ntheorem add_mass (xs : List Nat) (f g : Nat → Nat) :\n    mass xs (fun d => f d + g d) = mass xs f + mass xs g := by\n  induction xs with\n  | nil => rfl\n  | cons a xs ih =>\n    simp only [mass, List.map_cons, List.sum_cons] at ih ⊢\n    omega\n\ntheorem interchange (ds es : List Nat) (w : Nat → Nat) :\n    mass ds (fun d => mass es (fun e => charge w e d)) =\n      mass es (fun e => mass ds (charge w e)) := by\n  induction ds with\n  | nil =>\n    induction es with\n    | nil => rfl\n    | cons a es hz =>\n      change 0 = 0 + mass es (fun e => mass [] (charge w e))\n      rw [Nat.zero_add]\n      exact hz\n  | cons d ds ih =>\n    change mass es (fun e => charge w e d) +\n      mass ds (fun b => mass es (fun e => charge w e b)) =\n      mass es (fun e => charge w e d + mass ds (charge w e))\n    rw [ih, add_mass]\n\ntheorem fee (es : List Nat) (w : Nat → Nat) (e d : Nat) (he : e ∈ es) (hd : e ∣ d) :\n    w d ≤ mass es (fun a => charge w a d) := by\n  induction es with\n  | nil => simp at he\n  | cons a es ih =>\n    change w d ≤ charge w a d + mass es (fun b => charge w b d)\n    rcases List.mem_cons.mp he with rfl | hin\n    · simp [charge, hd]\n    · exact Nat.le_add_left_of_le (ih hin)\n\ntheorem bound (ds es : List Nat) (w q : Nat → Nat) (L U : Nat)\n    (hu : ∀ d ∈ ds, q d ≤ U * w d)\n    (hh : ∀ d ∈ ds, L * w d < q d → ∃ e ∈ es, e ∣ d) :\n    mass ds q ≤ L * mass ds w + U * mass es (fun e => mass ds (charge w e)) := by\n  rw [← interchange]\n  induction ds with\n  | nil => simp [mass]\n  | cons d ds ih =>\n    have hs := ih (fun a h => hu a (List.mem_cons_of_mem _ h))\n       (fun a h => hh a (List.mem_cons_of_mem _ h))\n    have hp : q d ≤ L*w d + U * mass es (fun e => charge w e d) := by\n      by_cases h : L*w d < q d\n      · obtain ⟨e,he,hdiv⟩ := hh d (by simp) h\n        have z := Nat.mul_le_mul_left U (fee es w e d he hdiv)\n        have z' := hu d (by simp)\n        omega\n      · omega\n    change q d + mass ds q ≤ L * (w d + mass ds w) +\n      U * (mass es (fun e => charge w e d) + mass ds (fun b => mass es (fun e => charge w e b)))\n    rw [Nat.mul_add,Nat.mul_add]\n    omega\n\ntheorem simultaneous (ds es : List Nat) (w q : Nat → Nat) (L U : Nat)\n    (hu : ∀ d ∈ ds, q d ≤ U * w d)\n    (h : L * mass ds w + U * mass es (fun e => mass ds (charge w e)) < mass ds q) :\n    ∃ d ∈ ds, L*w d < q d ∧ ∀ e ∈ es, ¬ e ∣ d := by\n  apply Classical.byContradiction\n  intro hn\n  apply Nat.not_le.mpr h\n  apply bound ds es w q L U hu\n  intro d hd hlarge\n  apply Classical.byContradiction\n  intro hnone\n  exact hn ⟨d,hd,hlarge,fun e he hdiv => hnone ⟨e,he,hdiv⟩⟩\n\nend FactorShadow"
+  ],
+  "barriers": "前提是第六阶相对上界取到极限。没有证明真实 G_e 能或不能发生该跃升。结论关于第五阶加权概率，不能改成对所有 p 或无权大多数 p。加 1/X 只为分母非零，不得从极小的原计数直接取比。",
+  "next_steps": [
+    "寻找针对大多数第五阶权的删除路径。只须为每个 d 给出一个排列使每步增幅均不超过 (log X)^(1−δ)，无需所有排列都有上界。"
+  ],
+  "depends_on": [
+    "lemma-s18-sv62-effective-support-stardust",
+    "lemma-sv62-central-chen-switch-stardust",
+    "lemma-s34-uniform-marked-chen-deficit"
+  ],
+  "derived_from": [
+    "lemma-s18-sv62-effective-support-stardust",
+    "lemma-sv62-central-chen-switch-stardust",
+    "lemma-s34-uniform-marked-chen-deficit"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T12:42:06Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "stardustlc666",
+      "decision": "accepted",
+      "note": "限 X→∞、M₅≥c、比值逼顶和固定 ε，按真实第五阶概率 1−o(1) 的同一批样本及其所有子乘积接受。不外推所有 d 或无权样本，未作线上 Lean 核验。",
+      "reviewed_at": "2026-12-31T13:30:21Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "独立复核 S18、S34 标记范围，分层重数、子乘积坏集的倒数和与链上乘积。",
+      "evidence_summary": "N=2p 时 d=1、j=0 无第五阶质量。坏集延拓成本 2^j=X^o(1)，总损失 X^(−ε+ε/10+o(1))。R(1)≤2/X，R(d)≥X^(−ε)，任意排列均需一次跃升。N=524288 独算 6356 行、105 组延拓和 80 组恒等式。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "stardustlc666",
+    "decision": "accepted",
+    "note": "限 X→∞、M₅≥c、比值逼顶和固定 ε，按真实第五阶概率 1−o(1) 的同一批样本及其所有子乘积接受。不外推所有 d 或无权样本，未作线上 Lean 核验。",
+    "reviewed_at": "2026-12-31T13:30:21Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "独立复核 S18、S34 标记范围，分层重数、子乘积坏集的倒数和与链上乘积。",
+    "evidence_summary": "N=2p 时 d=1、j=0 无第五阶质量。坏集延拓成本 2^j=X^o(1)，总损失 X^(−ε+ε/10+o(1))。R(1)≤2/X，R(d)≥X^(−ε)，任意排列均需一次跃升。N=524288 独算 6356 行、105 组延拓和 80 组恒等式。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T12:42:06Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-sv62-prime-branch-divisors-stardust-v2"
+}

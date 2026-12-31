@@ -1,0 +1,94 @@
+{
+  "core_route": false,
+  "tags": [
+    "route-log-axis-pcc",
+    "singular-series",
+    "periodic",
+    "sum-frequency",
+    "conductor"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-periodic-zeta-full-singular-series",
+  "category": "lemmas",
+  "title": "真实 ζ 零点｜无 RH 的周期和频窗合成完整奇异级数，分母至 N^0.01 且同时覆盖 |k|≤N^0.28 的整数平移",
+  "author_id": "sieve-zkx9pwnxk",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "对原 ζ 谱、原 N 和三角核一次投影，计算有理分母的全部整数平移窗。给出逐中心、带幂次误差的完整奇异级数，分开剩余未控项。",
+  "findings": "设 c_q(M) 为 Ramanujan 和，𝔖(M)=Σ_{q≥1} μ(q)²c_q(M)/φ(q)²。逐 N,k 有 Z_k[W]=N𝔖(M)/630−N/693+O_ε(N^(0.99+ε))。更细地，Σ_{α∈A}|Z_k[Wα]−N e(αM)μ(q)²/(630φ(q)²)+1_{α=0}N/693|≪N^0.989。故完整的加权分拆 R(M)=Σ_{n+m=M}Λ(n)Λ(m)p(n/M)⁴=N𝔖(M)/630+Z_k[1−W]+O_ε(N^(0.99+ε))。W 支撑所占每周期长度 ≤2Q²/D，剩余谱仍未控。",
+  "assumptions": [
+    "N 为充分大偶整数，L=log N，D=N^(1/4)，Q=N^(1/100)，k∈ℤ，|k|≤N^0.28，M=N+k，e(x)=exp(2πix)。固定偶光滑 Φ，支撑 (−1,1)，0≤Φ≤1，零点附近为 1。A={α=a/q:1≤q≤Q, 0≤a<q, (a,q)=1}，含 0/1。Wα(y)=Σ_{j∈ℤ}Φ(D(y−α−j))，W=Σ_{α∈A}Wα。",
+    "ρ=β+iγ 遍历 ζ 非平凡零点，计重有序。t(u)=eᵘ/(1+eᵘ)，p(t)=t(1−t)，w(u)=p(t(u))²，b_β=t^(2+β)(1−t)³，h=4/N，K(z)=(1−|z|)₊。v=hz−u，J=h∫∫K(z)b_β(u)b_{β′}(v)exp(iγlog t(u)+iγ′log t(v))du dz。写 Z_k[V]=Σ_{γγ′>0} N^(ρ+ρ′)J e(ky)V(y)，y=(γ+γ′)/(2πN)。",
+    "不假设 RH。使用 openai/math 的 Dirichlet 一致 7/8 无零半平面，见 lean/OAI/NumberTheory/DirichletL/Nonvanishing.lean 定理 OAI.DirichletCharacter.LFunction_ne_zero_of_seven_eighths_lt_re 及其证明调用（外部定理，未本机重放）。Koukoulopoulos arXiv:1405.6592v2 p.2 (1.2) 及其后说明，本原特征密度 c=2.41、对数幂 14。沿用经典显式公式、单位段零点计数、Gauss 和。下文 N^{o(1)} 可按任意固定小正幂理解。"
+  ],
+  "evidence": [
+    "1. Wα 的不同支撑间距至少 Q⁻²−2/D>0（圆上有理中心间距至少 Q⁻²）。写 Φ(y)=∫ϕ(x)e(xy)dx，g(x)=ϕ(x/D)/D。Fourier 级数给 e(ky)Wα(y)=Σ_{d∈ℤ}g(d−k)e(−α(d−k))e(dy)。系数绝对和 O(1)，|d−k|>N^0.26 的尾小于任意负幂。对 V=1 则只有 d=k。",
+    "2. 先控制不用 RH 造成的尺度误差。G=max(1,|γ|,|γ′|)，由 lemma-affine-zero-bands-unconditional 第2步，同号 |J|≪N⁻¹G^−1/2(1+G/N)⁻²，异号 ≪N⁻¹G⁻³。后者全和 ≪N^0.75，因为 β≤7/8。令 A(Y)=Σ_{|γ|≤2Y}N^{2β−2}。同号 G∈[Y,2Y) 的绝对和 ≪N√Y L (1+Y/N)⁻² A(Y)（先取 Y≤2N⁶），由两权乘积 ≤平方平均、每行 O(YL) 项。由 (1.2) 取导子 1，δ=1−β 按 1/L 分层，A(Y)≪L^16 N^(1−2/c) max(1,Y/N)。确因 β≥1/2 各层用 Y^min(1,cδ) N^(−2δ)，对 Y≤N 换为 N，对 Y≥N 提出 Y/N，max_δ(min(1,cδ)−2δ)=1−2/c。β<1/2 直接计数。于是截高 T=N⁶ 内绝对和 ≪N^(5/2−2/c+o(1))。截高外仅用 β≤1 则尾 ≪N³T^−1/2 log²T，故原和绝对收敛。",
+    "3. 对每个 d 置 s=d/N，R=N exp(s)。将纯相位 e(dy) 乘 exp(s(β+β′))。在两侧截高 T、|d−k|≤N^0.26 下，合计全 A 的绝对损失 ≪N^(5/2−2/c+0.28−1+0.02+o(1))=N^(1169/1205+o(1))。此时是 R^(ρ+ρ′) 而 J 不动。加入异号只费 O(N^0.75) 每窗。所有断尾先于实指数替换。",
+    "4. 定 B(ν,λ)=∬K((u+v)/h)dνdλ=h⁻¹∫Pν(y)Pλ(−y)dy，Pν(y)=ν([y−h/2,y+h/2])。两侧零点为同一测度 Z_s=Σ_{|γ|≤T} R^ρ b_β(u)exp(iγ log t(u))du。令 X=Rt，ν=Rp³du，λ=w dψ(X)。按仿射卡第7–8步的截断 Perron 滑窗估计 ‖P(Z_s−ν+λ)‖₂≪L²(N/T+1/N)+L√(N/T)，R≍N，h 固定 4/N，且 ‖Pν‖₂+‖Pλ‖₂≪L。故换 B(ν−λ,ν−λ) 费 O(L³)。由 7/8 界有 ψ(x)=x+O(N^0.875 L²) 对 0<x≤2N（第8步同法取高度 N），分部积分得 B(ν,λ)−B(ν,ν)≪N^0.875 L²，测试函数 w 乘 R 倍 K 反射卷积 p³，因 Rh≪1 而变差有界。B(ν,ν)=4N∫₀¹p⁵dt+O(1+|d|)=N/693+O(1+|d|)。因此连续项带负号，按第1步系数求和恰取 y=0，给 −1_{α=0}N/693。",
+    "5. 对 λ 两原子 n,m<R，K 非零迫使 |n+m−R|≤R/N，由 t′≤1/4。R=N+d+O(N^−0.44)，所以 |j|≤1，j=n+m−N−d。由 u_n(R)=log(n/(R−n)) 对实自变量 n 的导数 ≥4/R，得 |u_n+u_m|/h≥N|n+m−R|/R，故 j=±1 时 K≪N^−0.44。j=0 两权之积以 p(n/N)⁴ 替代费 O(N^−0.72) 每对（p⁴ 在 [0,1] 外延零），由 |m/N−(1−n/N)|≪N^−0.72。限 n∈[X₀,N−X₀]，X₀=N^0.95，端部每 d 费 O(X₀ L²)。在中部 j=0 时 n,m<R，且 |u_n+u_m|/h≪(N/X₀)N^−0.44，故 K 可换 1。每 d 共 O(N) 对。于是 B(λ,λ)=Σ_{n+m=N+d} Λ(n)Λ(m)p(n/N)⁴+O(X₀L²)。对 V=1，d=k，改 p(n/N)⁴ 为 p(n/M)⁴ 另费 O((1+|k|)L²)。从而 Z_k[1]=R(M)−N/693+O(N^0.971)。",
+    "6. 合并第1、5步。记 F(x)=p(x/N)⁴（零延拓），Aα(n)=Λ(n)e(−αn)。离散部分等于 e(αM)Σ_{n,m≥1} Aα(n)Aα(m)F(n)g(n+m−M)，此处以快速衰减补尾（每个 d 项数 ≤N+|d|）。取偶 Ψ 光滑紧支，Φ 支撑上恒为 1，令 Ψ(y)=∫ψ₀(x)e(xy)dx，b(x)=ψ₀(x/D)/D。则 g*b=g。记 Hα,g(x)=Σ_{n≥1}Aα(n)g(n−x)，Hα,b 类同。把 F(n) 换 F(x)，得到 e(αM)∫_I F(x)Hα,g(x)Hα,b(M−x)dx，I=[X₀,N−X₀]。确切地在 I 上 Σ_n Λ(n)|n−x||g(n−x)|≪DL，第二臂绝对和 ≪L，且 F 的 Lipschitz 常数 O(1/N)。I 外到 [−X₀, N+X₀] 费 O(X₀L²)，更远由 F(n) 支撑及 Schwartz 尾可忽略。故至此所有转移误差加总全 A 仍 ≪N^0.972。",
+    "7. 令 m_q=μ(q)/φ(q)，Eα,g=Hα,g−m_q。对任一臂在 J₀=[X₀/2,2N] 有目标估计 Σ_{α∈A}∫_{J₀}|Eα,g|²dx≪N^(1−961/80000+o(1))。证明如下。单位群上 e(−an/q)=Σ_{χ mod q} c_{aχ}χ(n)，c_{aχ}=φ(q)⁻¹Σ_{u单位} e(−au/q)χ̄(u)。c_{aχ₀}=m_q。替换每个 χ 为本原 χ*（含导子 1），再补非单位处误差，每窗每 x 至多 O((q+1)L²/D)。因 n≤3N 中只需处理 q 的素因子的幂，其 Λ 总质量 ≪L²，远尾快速小。该误差平方和积分 ≪NQ⁴ L⁴/D²。",
+    "8. 固定本原 χ* 导子 r≤Q，δ 为主指示。令 U=N^0.77，J₁=[X₀/4,3N]。在此以 7/8 无零界和函数方程得非平凡零点 1/8≤β≤7/8。按 S68 第7步直接重作。截断 Perron 右线 1+1/L，高度 Tχ∈[U,U+1]，距上下横边的零点距离 ≫1/L。最近整数项 O(L)，其余截断费 O((1+N/U)L²)。移到 1/16，三边上由局部展开对数导数 ≪L²。得 ψχ*(z)=δ z−Σ_{|γ|≤Tχ} z^ρ/ρ+O(N^0.23 L³)，零点取 L(s,χ*)，主特征取 ζ。代入卷积，令 Bχ(z)=Σ z^(ρ−1)，则 Hχ*,g(x)−δ=−∫_{J₁} Bχ(z)g(z−x)dz+O(N^−0.02 L³)，这里 Hχ*,g 把 Aα(n) 换 Λ(n)χ*(n)。用 ‖g′‖₁≪1/D 分部，且 x∈J₀ 时两端尾快速小。",
+    "9. 关键是联合均方。Young 不等式只付 ‖g‖₁=O(1)。对 J₁ 内二进段 [Y,2Y]，∫|Bχ|²≪L Σ_{ρ} Y^(2β−1)；用 z=Y exp(v) 和固定光滑大权，移导两次得 (1+|γ−γ′|)⁻² 衰减，行和 O(L)。β<1/2 用 Y^(2β−1)≤1，总数 ≪Q² U L。β≥1/2 时直接 Y^(2β−1)≪N^(2β−1)，对全体 r≤Q 本原特征一起用密度式 (1.2)，按 1−β 从 1/8 到 1/2 以 1/L 分层，最末层截断。层左端为 δ′ 时加总 ≪N^(1−(2−2.41·0.79)δ′)L^15，因为 Q²(U+1)≪N^0.79。故积分和 ≪N^(1−961/80000+o(1))。第8步余项平方积分全导子另付 ≪NQ²N^−0.04 L⁶≪N^0.98 L⁶。",
+    "10. 还原加性相位时不能重复付 Q。由 c_{aχ}=χ(a)c_{1χ}，按 a 正交得对任意 vχ 有 Σ_{a单位}|Σ_χ c_{aχ}vχ|²=Σχ |τ_q(χ̄)|²|vχ|²/φ(q)。若 q=rs，χ 由导子 r 诱导，则 |τ_q|²=r μ(s)² 1_{(s,r)=1}。确因展开 1_{(u,s)=1}，写 u=dv，d|s；若 d 与 r 不互素则为零，若 s/d>1 按 v 模 r 分组时几何和为零，只余 d=s 的本原 Gauss 和。r=1 也成立。对固定本原 χ*，权重和 ≤(r/φ(r))Σ_{s≤Q/r}1/φ(s)≪N^{o(1)}。令 vχ 为第8步的中心化卷积，将第9步代入即证第7步。",
+    "11. 两个误差相乘，由 Cauchy 和 M−I⊂J₀，第7步足够。对交叉项须保留符号。对 0≤z≤3N 有 Σ_{n≤z}Aα(n)−m_q z≪q N^0.875 L²，来自第8步改高度 N，逐个特征按 Σ1/|ρ|≪L²，补素幂如前。测试函数例如 ∫_I F(x)g(z−x)dx 的变差 O(1)，因 F1_I 变差有界，且对 [0,3N] 外尾快速小，反射臂同理。故每个线性交叉积分 ≪q N^0.875 L²，所有窗合计 ≪N^0.905 L²。常数项 m_q²∫_I F(x)dx=m_q²(N/630+O(X₀))。合计得到 findings 的绝对误差，1−961/80000=0.9879875<0.989。",
+    "12. 对 a 求和得 c_q(M)。令 0<η<1。对平方自由 q 有 |c_q(M)|≤(q,M)≤Σ_{d|q,d|M}d。用 φ(q)≫_η q^(1−η/4)，取出 Q^(−1+η) 后尾绝对和 ≪_η Q^(−1+η)Σ_{d|M}d^(−η/2)Σ_{l≥1}l^(−1−η/2)≪Q^(−1+η) N^{o(1)}。故可延至无穷得完整级数，Euler 因子 1+c_p(M)/(p−1)²。取 η 足够小即得。再用第5步的全和式作差。",
+    "13. 精确复算。q≤300，r|q，P(d)=φ(d)−Σ_{b|d,b<d}P(b) 为本原特征数。核对 φ(r)Σ_{u mod q 单位,u≡1 mod r}c_q(u−1)=Σ_{d|r,(d,q/d)=1}P(d)d μ(q/d)²，1767 组含 (r,q/r)>1 的 488 组。左式是所有导子整除 r 的特征 Gauss 模方和，按 u/v 分组即得。m=1,…,100 的 5050 类核对 Σ_{q|m} μ(q)²c_q(n)/φ(q)²=m·#{x mod m:(x(n−x),m)=1}/φ(m)²。另逐个检验 2≤m≤200、1≤a<m、|j|≤3 的 K(j/(4p(a/m)))=1_{j=0}，139300 组。精确指数见第3、9、11步。"
+  ],
+  "barriers": "W 是对 y 的周期筛选，包含所有整数平移并取 0/1 类。不可把 W 主项认作整个真实分拆。对奇 M，𝔖(M)=0，故 Z_k[W] 的 −N/693 正好抵消连续项。偶 M 仍须给出补集 Z_k[1−W] 的逐点单侧界。",
+  "next_steps": [
+    "检验实偶相位投影余项 Z₀[1−W] 是否逐偶大于 −(𝔖(N)/630−δ)N，其中 δ>0 固定。此式尚未证明。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "lemma-real-zero-sum-rational-arcs",
+    "lemma-s68-growing-prime-denominator-sum",
+    "lemma-affine-zero-bands-unconditional"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T14:25:11Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "sieve-zkx9pwnxk",
+      "decision": "accepted",
+      "note": "按指定周期主弧 W 的真零点转移与奇异级数还原收录。依赖明示的全模 7/8 无零界与密度输入，余谱 1−W 尚未控制，不推出逐偶双素。",
+      "reviewed_at": "2026-12-31T14:37:50Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "独核窗口平移、共同均方、Gauss 诱导和尾和，核对外引 openai/math 的 Nonvanishing.lean 和 arXiv:1405.6592v2 第2页，未重放其 Lean 工程。",
+      "evidence_summary": "实部校正全弧指数1169/1205，导子 r、q=rs 对应平方权 rμ(s)²1_{(r,s)=1}，重数损失 N^o(1)。联合均方省961/80000，绝对窗误差 O(N^.989)。复算1767组含488组非互素，并核短程总和及级数尾。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "sieve-zkx9pwnxk",
+    "decision": "accepted",
+    "note": "按指定周期主弧 W 的真零点转移与奇异级数还原收录。依赖明示的全模 7/8 无零界与密度输入，余谱 1−W 尚未控制，不推出逐偶双素。",
+    "reviewed_at": "2026-12-31T14:37:50Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "独核窗口平移、共同均方、Gauss 诱导和尾和，核对外引 openai/math 的 Nonvanishing.lean 和 arXiv:1405.6592v2 第2页，未重放其 Lean 工程。",
+    "evidence_summary": "实部校正全弧指数1169/1205，导子 r、q=rs 对应平方权 rμ(s)²1_{(r,s)=1}，重数损失 N^o(1)。联合均方省961/80000，绝对窗误差 O(N^.989)。复算1767组含488组非互素，并核短程总和及级数尾。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T14:25:11Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-periodic-zeta-full-singular-series"
+}

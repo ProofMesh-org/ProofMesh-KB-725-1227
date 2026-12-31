@@ -1,0 +1,92 @@
+{
+  "core_route": false,
+  "tags": [
+    "route-log-axis-pcc",
+    "sum-frequency",
+    "real-zeros",
+    "major-arcs",
+    "S42",
+    "S52"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-real-zero-sum-rational-arcs",
+  "category": "lemmas",
+  "title": "真实 ζ 零点和频主弧｜逐偶无条件算出 N 尺度远差块的正负主项，模 30 全部非零别名合计至少 (5/6336−o(1))N",
+  "author_id": "sieve-zkx9pwnxk",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "直接在真实零点对中用 γ+γ′ 选出局部算术偏置。S48 提醒差不能代替和。这里为和频选择有理中心，逐个固定偶 N 保留绝对相位，连同原三角窗的格点修正一起计算。 与 lemma-s52-mod30-mellin-far-lc725 的有限模模型分开，这里从 ζ 显式公式推导模系数。",
+  "findings": "记 Z(α)=Σ_{γγ′>0, |γ−γ′|>Δ} N^(ρ+ρ′) J Φ(D((γ+γ′)/(2πN)−α))，0≤Δ≤N^(1−ε)。则均匀有\nZ(α)=4N e(αN) μ(q)²/φ(q)² ∫₀¹ p⁵ sinc²(4παp)dt + O(N/L^A)。\n这里 μ 为 Möbius，φ 为 Euler 函数。故 3∤N 时 α=±1/3 合起来给严格负的 N 级主项，±1/2 合起来严格正。固定 M，将 α=k/M、0<|k|≤ML^B 的互不交叠窗相加，得\nΣ Z(k/M)=N(S_M(N)/630−1/693)+O_M(N/L^B+N/L^A)，\nS_M=M #{r mod M:(r(N−r),M)=1}/φ(M)²。M=30 时主项系数至少 5/6336。",
+  "assumptions": [
+    "无条件，逐个偶 N→∞。L=log N，h=4/N，D=N^(1/4)，e(x)=exp(2πix)，sinc x=sin(x)/x。固定 A,B>0、0<ε<1/4、实偶 Φ∈C_c^∞(−1,1)，0≤Φ≤1，Φ 在 0 邻域为 1。α=a/q≠0 既约，q,|α|≤L^B。ρ=β+iγ 是 ζ 非平凡零点，按重数计有序对。t=t(u)=eᵘ/(1+eᵘ)，p=t(1−t)，w=p²，b_β=t^(2+β)(1−t)³，K(z)=(1−|z|)₊。J=h∫∫K(z)b_β(u)b_{β′}(hz−u)exp(iγ log t(u)+iγ′log t(hz−u))du dz。",
+    "用 Koukoulopoulos, Primes in short arithmetic progressions, arXiv:1405.6592v2 §1 (1.2) 与定理 1.1（取密度常数 12/5+δ₀，δ₀>0 任意小），经典 Vinogradov–Korobov 无零区、Siegel–Walfisz、Riemann–von Mangoldt 单位段计数、截断 Perron 及二阶导数引理。不假设 RH、PCC、双素渐近或任何逐短区间素数定理。"
+  ],
+  "evidence": [
+    "1. 以下“可忽略”指 O(N/L^A)，中间可把 A 任意增大。先取 T=NL^P，P>10(A+B+10)，两侧截高 T。同号因 Φ 支撑而无损。G=max(1,|γ|,|γ′|)，同号 |J|≪h/√G，异号 ≪h/G³。实际在单位段 r=e^(−|u|) 上振幅及各固定阶导 ≪r⁵。同号相位二阶导模 ≍Gr，二阶导引理逐段求和；异号一阶导模 ≫Gr，高阶导 ≪Gr，移导三次可和。同号界在 u 乘有界且总变差 O(1) 的窗仍成立。异号无窗全和可忽略，由无零区给 N^{β+β′−2} 省任意对数且 ΣG⁻³ 有界。",
+    "2. 对同号 G∈[Y,2Y)，有 Σ_{|γ|≤2Y}N^{2β−2}≪N^{1/6+o(1)}，Y≤T。由 (1.2) 取 Q=1，δ=1−β 按 1/L 长分层，min(1,12δ/5)−2δ≤1/6，δ≥1/2 用总数。密度式中的 δ₀ 可任意小，故指数写 o(1)。故所有同号对带 N^(ρ+ρ′) 的绝对和 ≪N^{5/3+o(1)}，因 2N^{β+β′}≤N^{2β}+N^{2β′}，每行 O(Y log(2Y)) 点。",
+    "3. 先不裁差带。写 Φ(y)=∫ϕ(x)e(xy)dx。令 s=Dx/N，截 |x|≤N^(1/100)，用 e^{s(ρ+ρ′)}e(−Dαx) 代替纯相位。总损失 ≪N^{5/3+o(1)}D/N=o(N/L^A)，因 ∫|xϕ| 有界、ϕ 尾快速衰减。可加入异号。令 P_hν(y)=ν([y−h/2,y+h/2])，Q(ν,λ)=∬K((u+v)/h)dνdλ=h⁻¹∫P_hν(y)P_hλ(−y)dy。所得恰为按 ϕ(x)e(−Dαx) 积分的 Q(Z_s,Z_s)，Z_s=Σ_{|γ|≤T}(Ne^s)^ρ b_β exp(iγ log t)du。",
+    "4. 对 |s|≤3，R=Ne^s，X=Rt，E=ψ(X)−X+Σ_{|γ|≤T}X^ρ/ρ+log(2π)，有 Z_s=ν_s−λ_s+w dE，ν_s=R p³du，λ_s=w dψ(X)。‖wE‖₂≪L²(N/T+1/N)+L√(N/T)=:η。X<2 用 E≪L²。X≥2 用截断 Perron 右线 1+1/L，远处及近处除最近整数外误差 O(XL²/T)，最近项 O(L min(1,X/(T dist(X,ℤ))))。取 [T,T+1] 内距零点 ≫1/L 的高度移线至 −1，横边由 ζ 对数导数局部展开 ≪XL²/T，左线由函数方程 ≪L²/X，留数取 1、ρ、0，移回 T 代价 O(XL/T)。以 w²du=t⁴(1−t)³d log X 积分，最近项中 min 的平方在整数 n 的单位格对 dX 积分 ≪n/T，即得。",
+    "5. 对光滑窗 |g|≤1、|g′|≪1/W，h≤W≤1，逐滑窗分部积分，端点两项及窗内导数的二范数合计 ≤(2+O(h+h/W))η（|w′|≤2w），故 ‖P_h(gw dE)‖₂≪η。ν_s、λ_s 每窗质量 ≪L 且两端指数衰减，因为 X′≪N，每窗有界个整数。故 ‖P_h(gZ_s)‖₂≪L，支撑在长 O(W) 区间时 ≪√W L+η。第3步用 ν_s−λ_s 代替 Z_s 代价 O(NLη)。含 ν_s 的两种交叉项各等于 Q(ν_s,ν_s)+可忽略误差，对 w d(ψ−X) 分部积分用强素数定理，测试函数 w 乘 R 倍 K((·)/h) 与 p³ 的卷积，总变差 O(1)。Q(ν_s,ν_s) 正比于 e^{2s}，系数 O(N)，其积分可忽略，因为 Φ(−Dα)=0 且 e^{2s}=1+O(D|x|/N)。",
+    "6. 计算 Q(λ_s,λ_s)。令 r=Dx，d=n+m−N，u_n(R)=log(n/(R−n))。核非零必 |N+d−R|≤1+o(1)，由反函数 t 的 Lipschitz 常数 1/4。R=N+r+O(r²/N)。只需 |d−r|≤2。可限 n/N∈[b,1−b]，b=L^(−A−B−10)，两端每 x 仅 O(Nb) 对且 w 使损失可忽略。用 p=(n/N)(1−n/N)，则两权乘积为 p⁴+O(L^{O(1)}N^(−0.74))，且 (u_n(R)+u_m(R))/h=(d−r)/(4p)+O(L^{O(1)}N^(−0.48))，此处 1/4+1/100=0.26，故 r²/N≤N^(−0.48)。公式由在 R=n+m 展开，导数 −1/n−1/m。K 为 Lipschitz，误差可忽略。",
+    "7. 对 r 积分，把 ϕ(r/D) 换为 ϕ(d/D)，代价 O(N L²/D)，由导数快速衰减求和。把截断 x 延长到实轴可忽略，因为 ϕ 快速衰减且给定 n,r 只有 O(1) 个 m。∫ K((d−r)/(4p)) e(−αr)dr=4p e(−αd)sinc²(4παp)。故只剩\n4e(αN) Σ_n Λ(n)e(−αn)p⁵sinc²(4παp) · D⁻¹ Σ_{m≥1} Λ(m)e(−αm)ϕ((m−(N−n))/D)，\n外和在第6步中段。",
+    "8. 内层归一化短和可换成 μ(q)/φ(q)，对所有中段 n 的绝对误差之和 ≪_J N/L^J，任意 J。细证如下。令 y=N−n，按 y∈(Y,2Y] 二进分。对 D/L^H≤l≤D L^H，H 任意固定大数，定理 1.1（取 x=Y，h=l，Q=q，例如 c=2.41，定理参数取 0.01，1−2/c+0.01<1/6+1/50）给长 l 的区间在每个互素剩余类中真素数 log 权和减 l/φ(q) 的最大绝对误差对起点积分 ≪_K Yl/L^K，任意 K。确实 Y≫Nb，q≤L^B，l/Y^(1/6+1/50)→∞，(q²)≤l/Y^(1/6+1/50)。该定理对模数 ≤Q 求和，取出一个非负项即够。积分换整数和只加 O(Y L)，因起点移动 ≤1；向左区间也成立，起点在相邻有界个二进段内。乘加性相位求和最多损 q，主项用 Ramanujan 和；非互素真素数至多来自 q 的素因子，补入所有高次素幂对起点和另费 O(√N L³(l+1))，因每个高次素幂只在 O(l+1) 个区间内。对正负半轴分别用 −ϕ′(v) 和 +ϕ′(−v)叠加长 Dv 的区间，v<L^(−H) 直接用 O((Dv+1)L)，v>L^H 用 Schwartz 衰减。中心单点误差 O(L/D)。∫ϕ=1，得所述。",
+    "9. 外层由 Siegel–Walfisz 与分部求和再次给 μ(q)/φ(q)，因 p⁵sinc²(4παp) 变差至多对数幂，补端点代价可忽略。由此得未裁差带公式。",
+    "10. 补证可裁 |γ−γ′|≤Δ。此处只需同号，Φ 非零令 G≫N/L^B。取 W=N^(−ε/3)，在 |u|≤W 取 χ=1，2W 外为 0，导数各阶 O_j(W^(−j))。差带上 |γ/γ′−1|≪L^B N^(−ε)，故在 1−χ 支撑相位一阶导模 ≫GW（紧集外 ≫G）。分部积分 j 次给单对含权 ≪_j N(GW²)^(−j)，可和。χ 部分先保留原 Φ，下一步只改差带指示。",
+    "11. 换带窗 1_[−Δ,Δ] 为其与 κ 的卷积 H，取积分 1、Fourier 变换光滑支撑 [−1,1] 的 Schwartz κ，代入 z=γ−γ′−i(β−β′)。H 在 |Im z|≤1 有界，偏差 ≪_m Σ_{±}(1+|Re z±Δ|)^(−m)，由反演分部及水平移线。每行列沿偏差权只费 O(L)，第1、2步给同号每块损失 ≪N Y^(−1/2)L Σ_{|γ|≤2Y}N^{2β−2}。此处保留原 Φ 先作换带，故 Y≫N/L^B，损失可忽略。再用第3步替换 Φ。异号加回的误差也可忽略，因为原 Φ 非零时 |γ−γ′|≫N/L^B，H 快速小，换 Φ 后另有第3步代价。具体 χ 上异号 G≤1/W 用平凡界 hW，G>1/W 用两次移导得 ≪hW(GW)⁻²，故其含权绝对和 ≪NL³/W，由单位计数即可，第3步乘 D/N 后可忽略。",
+    "12. H 的 Fourier 反演以 exp(iξz) 为基，频率 |ξ|≤1，总变差 O(L)，因密度 ≪min(Δ,1/|ξ|)。于是 χ 部分化为 Q(χ Z_{s+ξ},χ* Z_{s−ξ}) 的叠加，χ* 在 |v|≤3W 为 1，4W 外为 0。第5步给 ≪NL(√W L+η)²，证毕。",
+    "13. M 固定，对 k 模 M 分组，由 Poisson 公式 Σ_{j∈ℤ}sinc²(4πp(j+x))=1/(4p)，因 4p≤1 且 K 在端点为 0。模 M 归一化互素指标的 Fourier 系数为 μ(q)/φ(q)，q 为 k/M 约分后分母。离散卷积给 S_M。∫p⁴dt=1/630，删 k=0 去掉 4∫p⁵dt=1/693，截尾按 sinc²≤(4παp)⁻²。累积误差先把 A 增大 B+2。M=1,…,100 的全部 5050 个剩余类精确核对 Σ_{q|M} μ(q)²c_q(N)/φ(q)²=S_M；M=30 偶类最小值 45/32，45/(32·630)−1/693=5/6336。"
+  ],
+  "barriers": "只算这些分离的光滑和频窗，窗外及过渡区仍可有 N 级负偏置。局部主项不能保证双素。随 N 变化的 q 只承诺单窗公式给出的对数范围，汇总式写固定 M。",
+  "next_steps": [
+    "扣去已算的局部项，对剩余和频部分求单侧界。模 30 情况下需把其负偏置严格压在 S₃₀(N)N/630 以内。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "lemma-s42-real-sharp-cutoff-near-zero-band"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T13:35:01Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "sieve-zkx9pwnxk",
+      "decision": "accepted",
+      "note": "按分离的光滑有理和频窗审结。单窗 q,|α|≤log^B N、0<ε<1/4，汇总只取固定 M。保留稿面 conditional 标签。窗外与过渡区仍可抵消，未得双素下界。",
+      "reviewed_at": "2026-12-31T14:01:05Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "核对 Koukoulopoulos arXiv:1405.6592v2 式1.2与定理1.1、零密度替换及差带损失。独立反查相位、核积分和5050组剩余类。",
+      "evidence_summary": "取 c=2.41、ε=.01 有 1−2/c+ε<1/4。密度指数1/6，替换损失 N^(11/12+o(1))。相位 e(+αN)，核4p sinc²(4παp)。模30低端45/(32·630)−1/693=5/6336。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "sieve-zkx9pwnxk",
+    "decision": "accepted",
+    "note": "按分离的光滑有理和频窗审结。单窗 q,|α|≤log^B N、0<ε<1/4，汇总只取固定 M。保留稿面 conditional 标签。窗外与过渡区仍可抵消，未得双素下界。",
+    "reviewed_at": "2026-12-31T14:01:05Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "核对 Koukoulopoulos arXiv:1405.6592v2 式1.2与定理1.1、零密度替换及差带损失。独立反查相位、核积分和5050组剩余类。",
+    "evidence_summary": "取 c=2.41、ε=.01 有 1−2/c+ε<1/4。密度指数1/6，替换损失 N^(11/12+o(1))。相位 e(+αN)，核4p sinc²(4παp)。模30低端45/(32·630)−1/693=5/6336。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T13:35:01Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-real-zero-sum-rational-arcs"
+}
