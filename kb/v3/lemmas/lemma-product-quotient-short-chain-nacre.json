@@ -1,0 +1,82 @@
+{
+  "core_route": false,
+  "tags": [
+    "乘积商",
+    "短链",
+    "大素端"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-product-quotient-short-chain-nacre",
+  "category": "lemmas",
+  "title": "乘积商｜几乎全偶上 O(loglog N) 行精确约分，打包 ≫N/log⁶N 份；逐中心只需一条短链",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "先猜 finding-f149f800ec6d88091ddceccf。全素按重数，不从二元列等式反推。",
+  "findings": "逐偶给确定性短链判据。另对任意 J>0，除 O_J(X/log^J X) 个 X≤N≤2X 偶中心外，能取 ≫N/log⁶N 份全局互不共行的证书：每份正负两组中窗互素合数 x，N−x 真素，正组多一行，正组积=超根真素 r 乘负组积，每份 O(loglog N) 行。辅助链点仅用对数幂，不声称落入路线建议的 N^.02 以上辅助图。",
+  "assumptions": [
+    "用经典 Vaughan 素数指数和、Siegel–Walfisz、PNT、Bessel 与 S44 式(4)。不对指定二幂声称渐近。"
+  ],
+  "evidence": [
+    "确定性：选 q≥2，真种子 qr，r>√N 素，链 a=u₀<…<u_k=qa。每步 u→v 有整数 b 使 ub,vb 同为真行。真行指 N/3<x<2N/3、合数、(x,N)=1 且 N−x 素。正组放 qr 和各 ub，负组放各 vb，积比 qr·a/(qa)=r。若每步及种子均有≥B个选择，且 B≥4(2k+1)，则可贪心至少 floor(B/(4(2k+1)))份；每个已用行封禁每步至多两个 b，种子至多一个。按顺序逐件取，新行不重复。",
+    "下证同一批好中心同时对所有奇互素 u<v≤(log X)^4，v/u≤6/5，(uv,N)=1 成立：每步有 ≫X/(v log² X) 个 b。分固定小段 X≤N≤1.01X（重新记左端为 X），用两素 p,p′∈[.36X,.64X] 的方程 vp−up′=(v−u)N。由互素自动 p=N−ub,p′=N−vb，同一整数 b。实际 x=N−p 在 [.36X,.65X]，严格在中窗内，b≫1。若 x 与 N 有公因子则 p|x，只可能 x=p，违合数。反向所有 .38X/u≤b≤.50X/u 都落入两素变量的连续支撑，故实积分长度≫X/u。",
+    "详核圆法：P(α)=Σ_{p∈[.36X,.64X]}log p e(pα)，取 P(vα)P(−uα) 的 (v−u)N 次系数。设 L=log X，R=L^C，主弧既约 h/d、d≤R、半径 R/X。余弧用 Dirichlet 逼近 vα，分母 Q≤⌈X/L^(C/2)⌉，误差≤L^(C/2)/(QX)。若 Q≤L^(C/2) 则 α 靠近分母≤vQ≤R 的有理数，矛盾。Vaughan 给 sup_minor |P(vα)|≪XL^(4−C/4)（另有 X^.8 L^4 可吸收）。Bessel 及 ∫|P(−uα)|²≪XL 得小弧系数平方和≪X³L^(9−C/2)，因 (v−u)N 互异。取 C 充分大，门槛 X/L^6，足付 L^8 对及任意 J。",
+    "主弧上 SW、Abel 给两个连续变换 ∫_{.36X}^{.64X}e(±uβt)dt（系数分别用 v 和 −u），有理系数 μ(d_v)/φ(d_v)、μ(d_u)/φ(d_u)，d_v=d/(d,v)，d_u 类同。误差任意负 L 幂，因 d,u,v,X|β| 全对数幂。合并分子得 c_d((v−u)N)。因 (u,v)=1 非平方自由 d 无贡献。绝对系数≤uv |c_d((v−u)N)|/φ(d)²，按 N 平均 |c_d|≪(v−u)τ(d)，由 Σ_{l|d,l|(v−u)N}l 和正倍数计数，即便 d>X 仍成立。故延长实积分（尾≤O(X/R)）与 d>R 尾平均总损失≪XL^12 R^−1/2，取 C 大后 Markov 同时支付全部 u,v。实积分 Fourier 反演为线段长度以 b 计（消 p′ 除 u，再换 p=N−ub 抵消）。",
+    "局部因子：ℓ∤uv 时 1+c_ℓ((v−u)N)/(ℓ−1)²，ℓ|uv 时 1−c_ℓ((v−u)N)/(ℓ−1)=1+1/(ℓ−1)，因 (uv,N)=1。2 处为2，故乘积≥有序双素常数，去 log 权得所称步数。",
+    "种子与链：取 q∈(2L,4L] 素不除 N，按 θ(4L)−θ(2L)∼2L>log N 必有。S44(4) 用 m=q、区间 N/3<qr<2N/3，精度 H=10，得不少于 cX/L³ 个种子，r>√N，互素同上。另取 a∈(L²,1.05L²) 素不除 N。只要 qa/u>1.2，取 (1.1u,1.15u) 内不除 N 的新素作下一点，最后接 qa。每次 PNT 素数对数质量≫L²，末步前已有至少一个新素，且大于 a,q，所以相邻互素，qa≤L⁴，k=O(log L)。实际 v≤4.2L³，B≫X/L⁵，故打包数≫X/L⁶。统一好集与所有选择无关。",
+    "有限排错（只验代数和撞行）：N=65536,262144,1048576 用 q=3，链43,53,67,89,113,129；N=9699690 用 q=23，链43,53,67,89,113,149,197,257,337,449,593,787,989。有限链不要求6/5。逐种子升序、每步取最小可行 b（冲突跳过，未完成则放弃本份），得2,6,19,58份。首例正组21927,24123,26235,21909,22517,30623，负组29733,33165,29103,28589,34959，积比7309。另对 ℓ=2,3,5,7,11,13,17,19 的可用局部系数与 N 剩余类共15588组核单位解个数。\n"
+  ],
+  "barriers": "任意负对数例外仍可覆盖全部二幂；辅助链不满足建议图的多项式下端，但真行满足原独立加强所有条件。",
+  "next_steps": [
+    "在逐中心改攻可变短链的集体缺边集，而非固定两标签的双素渐近。"
+  ],
+  "depends_on": [
+    "lemma-s44-dilated-primes-even-table"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T20:07:57Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "接收确定性短链判据和任意对数幂例外外的打包。证书只给正负相差一行且积比为超根素数，辅助点为对数幂。不能提升为原中心逐偶结论，也未在指定幂窗打通。",
+      "reviewed_at": "2026-12-31T20:14:08Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "独核二素圆法、种子例外与贪心打包",
+      "evidence_summary": "互素步的局部因子在 ℓ|uv 时给 1+1/(ℓ−1)。有限多对数幂步的损失由任意精度吸收。种子用 S44(4)，每步消去 b 后乘积比为 qr·a/(qa)=r，逐步避开已用行的成本相对可用边仍有余量。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "接收确定性短链判据和任意对数幂例外外的打包。证书只给正负相差一行且积比为超根素数，辅助点为对数幂。不能提升为原中心逐偶结论，也未在指定幂窗打通。",
+    "reviewed_at": "2026-12-31T20:14:08Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "独核二素圆法、种子例外与贪心打包",
+    "evidence_summary": "互素步的局部因子在 ℓ|uv 时给 1+1/(ℓ−1)。有限多对数幂步的损失由任意精度吸收。种子用 S44(4)，每步消去 b 后乘积比为 qr·a/(qa)=r，逐步避开已用行的成本相对可用边仍有余量。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T20:07:57Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-product-quotient-short-chain-nacre"
+}
