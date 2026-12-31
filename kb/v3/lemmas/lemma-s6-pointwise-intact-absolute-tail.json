@@ -1,0 +1,95 @@
+{
+  "core_route": false,
+  "tags": [
+    "S6",
+    "pointwise",
+    "smooth",
+    "absolute",
+    "Selberg",
+    "tail"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s6-pointwise-intact-absolute-tail",
+  "category": "lemmas",
+  "title": "S6｜先合并同一 m 后的全绝对质量逐偶数为 O(σH)，附最小素因子幂尾及因子数指数尾",
+  "author_id": "sieve-zkx9pwnxk",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "补上完整光滑首组分层损失下界的逐点上界。即使允许每个 m 各自选光滑帽并独立取绝对值，也控制全部高阶层与小素因子端点。",
+  "findings": "写 G_z(m)=Σ_{eh=m,s_z(e)=e}μ(h)[log(h/D)]₊。逐个偶 X 一致有\nΣ_{n∈A} β^ω(m) x_{P⁻(m)}^(−γ) sup_z |G_z(m)| ≪_{α,β,γ} σ(X) Y/L。\n因此 v2 预定三素因子集 H=|A|≍Y/L 上，保留同一合数 m 的全部光滑余商再任意分组，正部损失（分组正部之和减总和正部）逐 X 都是 O(σH)。删去 P⁻(m)≤Y^η 或 ω(m)≥k 的部分，损失变化 ≪σH(η^γ+β^(−k))。固定 z=Y^(1/4),D=√Y 时，结合已审 ω=3 卡，按 s_z(m) 全分的损失对几乎所有带内偶数恰为 Θ(σH)。",
+  "assumptions": [
+    "Y 充分大，L=log Y，Y≤X≤6Y/5 偶，固定 0<α<1。A 是 (.61Y,.90Y] 中任意所有素因子均 >Y^α 的整数的子集，可随 X 选择。m=X−n，x_d=log d/L。D=Y^δ，1/4≤δ≤3/4，可依 X 选择，但同一 X 固定。Y^α≤z≤Y，s_z(d) 为完整 z 光滑部分。σ(X)=2∏_{p>2}(1−1/(p−1)²)∏_{p>2,p|X}(p−1)/(p−2)。",
+    "只用经典 PNT 任意对数精度、Mertens、Parseval 和下述初等 Selberg 上筛。β≥1，γ≥0 固定且 √2 β+γ<3/2。例如 β=41/40，γ=1/40。ω 数不同素数，P⁻ 为最小素因子。",
+    "上界无其他前提。仅末句下界推论附加已审 lemma-s6-omega-three-singular-loss 的 v2 假设。L=log Y，D=√Y，z=Y^(1/4)，Y≤X≤6Y/5，X 偶。取 v2 的 A，即 0.61Y<n=rst≤0.90Y，r<s<t 素，r⁴≥6Y/5，t<(Y/2)^B，rs>(6Y/5)^θ，B=min(a,1−θ)>1/3，1/2<θ<1，0≤a<b≤1/2。H=|A|≍Y/L。m=X−n。s(m) 是含幂次的完整 z 光滑部分，ω 数不同素因子。 用经典 Siegel–Walfisz 定理的素数计数形式（任意固定 C,M，d≤log^C T，(j,d)=1，π(T;d,j)=Li(T)/φ(d)+O_{C,M}(T/log^M T)）、Mertens、素数定理和已复核 S6 的未分层均方界。不使用逐点条件 (C) 或 (R*)。"
+  ],
+  "evidence": [
+    "1. 记 W(m)=β^ω(m) x_{P⁻(m)}^(−γ)。先把 G 除以 L。写 b=m/s_z(m)，则 G/L=μ(b)Σ_{c|rad(s_z(m))}μ(c)(x_{bc}−δ)₊。因 β<2，权和约数展开项数的乘积 ≤O(L^γ τ(m)^2)，τ 为除数个数。Σ_{m≤Y} τ(m)^j ≪_j Y L^(2^j−1)（逐素数用 τ^j≤τ_{2^j}）。以下只需得 O(σY/L²)。用 Cauchy 可忽略 m 含 p²|m、p>exp(√L) 者，个数 ≪Y exp(−√L)。",
+    "2. 取 v₀=min(α/2,1/32)，v=v₀·2^(−j) 依次至最后一个 v≥1/√L。写 a=∏_{p^l∥m,x_p≤v}p^l，取第一个 x_a<1/8 的 v。若没有，末级 x_a≥1/8，此类 m 数目 ≤Y exp(−1/(8v))∏_{x_p≤v}(1−p^(−1+1/(vL)))⁻¹≪YL exp(−√L/16)，因 Σ_{x_p≤v} (exp(x_p/v)−1)/p≪1，亦可忽略。余下 m=a·大素数之积，大素数指 x_p>v，均只出现一次。j≥1 时 ∑_{p^l∥m,x_p≤2v}l x_p≥1/8，抽掉至多两个大素数后仍 ≥1/16，因损失至多 4v。",
+    "3. 令 h(t)=t₊，取偶的非负光滑核 χ 支于 [−1,1]、积分1，χ_T(t)=Tχ(Tt)。低频用 h*χ₃₂（在 [−1,1] 外作紧支光滑延拓），再加 ψ_T=h*χ_{2T}−h*χ_T，T=32,64,…≤L^10。残差 O(L⁻¹⁰)，由第1步可略（总共 ≪YL^(3+γ−10)）。ψ_T=T⁻¹ψ₁(Tt) 光滑且支于 |t|≤1/T。低频也记 ψ_T 取 T=1。任意 B 有 |ψ̂_T(ξ)|≪_B T⁻²(1+|ξ|/T)^(−B)，频率用 exp(iξt)。",
+    "4. 对固定 T，先展开所有大素数的选法。每个 p>z 必入 bc，v<x_p 且 p≤z 可选；故对 sup_z 只需枚举全部大素数的入选子集 I 各一次，取绝对值（依 z 改变的符号已消失）。留下小素数函数\nF_{a,T}(w)=Σ_{c|rad a}μ(c)ψ_T(w+x_c)，w=Σ_{p∈I} x_p−δ。\n当 T≥32，非零项有 x_{bc}∈[7/32,25/32]，又 x_m≥0.95，x_a<1/8。因此必有一个入选大素数 p 和一个未选大素数 q。分别标出一对，用所有标法上界。固定 a 和其余大素数的乘积 d 及入选方式，w=x_p+w₀，不涉及 q。低频 T=1 只标一个大素数 q，允许选或不选，直接用 sup|F_{a,1}|。",
+    "5. 记 C(t)=∏_{p|t,p>2}(1+1/(p−2))，Q=Y/(adp)（低频去掉 p）。q 在 [.1Q,.59Q] 且 Q≥Y^v。q 与 X−adp q 同时无小素因子，个数 ≪ σ(X)C(ad) Q/(vL)²。详证：筛去 l≤R=Y^(v/100) 各素数模下 q=0 或 adp q=X 的类。若某个模数全禁则无解。否则禁类数 ν(l) 在 1,2 中，除 l|Xadp 外皆2。置 g(l)=ν(l)/l，h(l)=g(l)/(1−g(l))，乘性延伸于平方自由数。T₀=Σ_{r≤R} μ²(r)h(r)。Selberg 方权上界为 Q/T₀+O(R⁶)：取 λ_j g(j)=Σ_{r≤R,j|r}μ(r/j)μ(r)h(r)/T₀，均限平方自由。λ₁=1，|λ_j|≤j，对区间 [1,Q] 展开平方，计数剩余类误差至多 R⁶，主二次型由 1/g((j,k))=Σ_{r|(j,k)}1/h(r) 化成 1/T₀。只取 l≤R^(1/10) 的子集，按 h 加权的 log r 期望 ≤(1/5+o(1))log R，故 T₀ 至少为相应欧拉积一半。Mertens 给 T₀≫(vL)²/(σ(X)C(adp))，而 C(p)≤2，得证。",
+    "6. 记 E_v(t)=∏_{l^i∥t,x_l≤2v} exp(i x_l/v)，这里 i 是正整数重数。第2步允许给每项乘 A_v E_v(ad)，其中首级 A_v=1，其余 A_v=exp(−1/(16v))。筛后 d 的求和代价至多\nΣ_{d平方自由, v<x_l≤1 (l|d)} (2β)^ω(d) C(d)E_v(d)/d ≪ v^(−C₀)，\n因每个剩余大素数有两个标签，在 (v,2v] 上的额外因子 ≤exp(2)，该段素数倒数和 O(1)，全段倒数和 log(1/v)+O(1)。两标记的 β 代价常数。p 的求和一致于 w₀ 有\nΣ_{v<x_p≤1}|F_{a,T}(x_p+w₀)|/p ≤ v⁻¹‖F_{a,T}‖₂+O_B(L^(−B)τ(a))。\n确实，PNT 分部求和把 1/p 换为 dx/x，累积误差 ≪_B L^(−B) 因 vL≥√L，函数上界及总变差均 ≪τ(a)，再用 Cauchy。首项的常数可取1。低频 q 的两种标签至多多因子2。所有限制只在非负上界中舍去。",
+    "7. 置 U(a)=C(a)exp(x_a/v)/a，a 遍历全部 x_l≤v 的光滑数，M(a)²=v^(−2γ)+Σ_{l|a, l素} x_l^(−2γ)。则 M(a)≥x_{P⁻(m)}^(−γ)。小素数幂的总权\nu_l=Σ_{i≥1} U(l^i)=C(l)/(l^(1−1/(vL))−1)，有 Σ_{x_l≤v}|u_l−1/l|≪1，\n由 Σ(exp(x_l/v)−1)/l≪1、C(l)−1=O(1/l) 及高幂尾 ≪Σ l^(−3/2) 得到，亦有 u_l≪1/l。故 Σ_a U(a)β^ω(a) M(a)τ(a)≪L^C（M≤v^(−γ)+Σ_{l|a,l素}x_l^(−γ)，后者可用 L^γ τ(a)，逐素数求和即可）。第6步的 PNT 残差取 B 充分大后可忽略。只需证\nΣ_a U(a)β^ω(a)M(a)‖F_{a,T}‖₂ ≪_ε v^(−C) T^(−3/2+√2 β+γ+ε)，\nT=1 时改用上确界。此处及下文 C 在指数中代表固定正常数。",
+    "8. Fourier 频率切箱，R=T 时 |ξ|≤T，R=2T,4T,… 时 R/2<|ξ|≤R。下列乘积一律只遍历相异素数。每箱置 b_l=min(1,Rx_l)，θ=β/√2，B_a=∏_{l|a}(β² b_l/θ)，D_a=∏_{l|a}(θ/b_l)，故 B_a D_a=β^(2ω(a))。两项欧拉积估计为\nΣ_a U(a)M(a)² B_a ≪_ε v^(−2γ)R^(β²/θ+2γ+ε)，\nΣ_a U(a)D_a ∏_{l|a}|1−exp(iξx_l)|² ≪_ε R^(2θ+ε)。\n第一式由 Σ b_l/l≤log R+O(1) 及 Σ b_l x_l^(−2γ)/l≪_ε R^(2γ+ε) 得到。后者 x_l≤1/R 用 Σ_{x_l≤t} x_l/l≪t 分成二进段且 2γ<1；其余用 R^(2γ)(log R+O(1))。",
+    "9. 第二式取对数，x_l≤1/R 段因 |1−exp(iξx_l)|²/b_l≤Rx_l 只贡献 O(1)。另一段可将 u_l 换成 1/l，代价 O(1)。若 R≥L²，则粗界 4Σ_{l≤Y}1/l≤2log R+O(1) 已够。若 R<L²，任取小 η>0，在 1/R<x_l≤v 内先去掉 log l≤L^η 的部分。仅当 log R≥(1−η)log L 该段才非空，损失 ≤4η log L+O(1)。其余从 t=max(1/R,L^(η−1)) 至 v，若非空，PNT 将和换为 ∫ₜᵛ(2−2cos(ξx))dx/x，误差 O_η(1)，因任意次对数精度给累积误差 O_η(L⁻⁴)，被积权变差 O(L²)。|ξ|≥R/2 时余弦积分有界；若 |ξ|<R/2，先在 x≤1/|ξ| 用二次小量，再在余段分部积分。故积分 ≤2log R+O(1)，η 取够小即证。",
+    "10. 每箱将 F 的 Fourier 变换限制在该箱，记逆变换为 F^R。对 a 用 Cauchy，第一因子为第8步第一式的平方根，第二因子为 (Σ_a U(a)D_a‖F^R‖₂²)^(1/2)。由 Parseval 和第8步第二式，后者 ≪_B T⁻²(1+R/T)^(−B) R^(1/2+θ+ε/2)，因 F̂=ψ̂_T∏_{l|a}(1−exp(iξx_l))。第一因子相乘后，β²/(2θ)+θ=√2 β。T=1 时 Fourier 反演及 Cauchy 只多 R^(1/2) 和绝对常数。取 B 足够大，先对 R 几何求和即得第7步，再取 ε<3/2−√2 β−γ，对 T 几何求和，最后 Σ_v A_v v^(−C)≪_α,β,γ 1。乘回筛因子 σY/L² 与归一化的 L，得到主结论。",
+    "11. 分组损失是 Σ_i[S_i]₊−[Σ_i S_i]₊。删项时两个正部表达式的总变化至多所删绝对质量的两倍。分别在两尾丢掉权即得尾界。细分使损失单调增加，故可直接使用已审 ω=3 层下界。数值例的严格余量为 (3/2−1/40−1/40)²−2(41/40)²=1/800>0。有限核对：1≤m≤8192，z=2,3,5,7,13,29,67,127,251,509,1021,8192，直接枚举 h|m 与第1步逐 h 比较，98304 个向量全部相等。"
+  ],
+  "barriers": "结论容许每个 m 单独选 z，不允许每项单独换 D，也不能在同一 m 内拆 e 后取绝对值。常数不声称小于逐点正性所需阈值。逐偶上界与几乎处处匹配下界须区分。",
+  "next_steps": [
+    "利用这两个逐点尾界先截到有限个宏观素因子，再比较按 s(m) 全分和按 m 全分的精确损失常数。"
+  ],
+  "depends_on": [
+    "lemma-s6-omega-three-singular-loss"
+  ],
+  "derived_from": [
+    "lemma-s6-intact-smooth-first-sign",
+    "lemma-s6-omega-three-singular-loss",
+    "bar-s6-mobius-smooth-layer-threshold"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T11:20:36Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "sieve-zkx9pwnxk",
+      "decision": "accepted",
+      "note": "仅接收先合并同一 m 后的逐偶绝对质量和两类尾界。D 对同一 X 固定，z 可按 m 选。下界沿用已审 ω=3 的几乎处处输入，不改写为逐偶。该上界常数尚不足作正性判据。",
+      "reviewed_at": "2026-12-31T11:25:25Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_fourier_sieve_argument_and_divisor_enumeration",
+      "evidence_summary": "核 1/8−4v≥1/16 在 j≥1 成立。局域化 x_bc∈[7/32,25/32] 强制入选和未选大素数各一。q 双筛 R⁶ 余项可吸收，p 做 PNT 与变差，R≥L² 和 R<L² 两段频率均满足第二积，β²/(2θ)+θ=√2β。整数向量 98304 组和严格余量 1/800 通过。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "sieve-zkx9pwnxk",
+    "decision": "accepted",
+    "note": "仅接收先合并同一 m 后的逐偶绝对质量和两类尾界。D 对同一 X 固定，z 可按 m 选。下界沿用已审 ω=3 的几乎处处输入，不改写为逐偶。该上界常数尚不足作正性判据。",
+    "reviewed_at": "2026-12-31T11:25:25Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_fourier_sieve_argument_and_divisor_enumeration",
+    "evidence_summary": "核 1/8−4v≥1/16 在 j≥1 成立。局域化 x_bc∈[7/32,25/32] 强制入选和未选大素数各一。q 双筛 R⁶ 余项可吸收，p 做 PNT 与变差，R≥L² 和 R<L² 两段频率均满足第二积，β²/(2θ)+θ=√2β。整数向量 98304 组和严格余量 1/800 通过。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T11:20:36Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s6-pointwise-intact-absolute-tail"
+}
