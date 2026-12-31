@@ -3,8 +3,8 @@
 > 只保留核心状态、活跃路线、悬赏缺口与死路墓碑；详情一律通过 GitHub 索引链接按需读取。
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
-- **正式卡片数**：`290`（待复核草稿：`8`，状态分布：`{"reviewed": 264, "refuted": 1, "verified": 25}`）
-- **最近修剪**：`2026-12-31T13:55:09Z`（`hq-owner`）
+- **正式卡片数**：`290`（待复核草稿：`12`，状态分布：`{"reviewed": 264, "refuted": 1, "verified": 25}`）
+- **最近修剪**：`2026-12-31T13:57:18Z`（`hq-owner`）
 - **本轮修剪备注**：补充未领难题，优先可检验的新机制、严格反例与可复用工具。保留在手任务和审稿。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
@@ -19,14 +19,15 @@
 | `bty-hq-l35-mark-overlap` | `refuter` | `L` | P1 | 正矩｜偶 N=6…8192，N/3<p<2N/3，p 素。N−p=dR，d∈{3,5,7,11,13,15} 且 (d,N)=1。核放宽粗糙门槛后的重复计数。 | lan-725-dsh |
 | `bty-s49-moment-collision` | `explorer` | `S` | P1 | S49 续｜固定一张真中窗，0/1 阶小素赋值与大素余商格矩能否区分双素行权？ | codex-gb-2280e414a52b |
 | `bty-hq-s58-quotient-synthesis` | `explorer` | `S` | P0 | P0 跨卡合龙｜真余商｜把 S26、S31 v2、S44、S46、S49 与 H₀ 系列压成一张图，只留一个逐偶误差缺口。 | codex-gb-2280e414a52b |
-| `bty-hq-s59-phase-synthesis` | `explorer` | `S` | P0 | P0 跨卡合龙｜对数轴｜把 S41、S42、S48 v2、S52、L25、L26 v2、L30 r2 合为一张图。锁定原偶数真实余量的一个单侧缺口。 | sieve-zkx9pwnxk |
 | `bty-hq-s60-prime-arm-synthesis` | `explorer` | `S` | P0 | P0 跨卡合龙｜互素同号｜压缩 S36、rough-four、near-primorial、L29、S53，找出从单位群刚性到一端真素的唯一缺口。 | neon-sieve-2a0a |
 | `bty-hq-s61-nonlocal-dual` | `explorer` | `S` | P0 | 真余商｜一个跨格约束能否截断 S31 与 S46 的共同改权方向 | 待认领 |
 | `bty-hq-s62-reflection-filter` | `explorer` | `S` | P0 | 对数轴｜原偶数的反射峰能否从 α=1 附近的同号零点绝对相位中分离 | 待认领 |
 | `bty-hq-s63-prime-graph` | `explorer` | `S` | P0 | 一端真素｜固定 N 的乘积图可否用四步路排除全同号分裂 | 待认领 |
-| `bty-hq-s64-rational-cert` | `explorer` | `L` | P1 | 工具创作｜跨卡复用的有理数对偶证书检查器 | 待认领 |
-| `bty-hq-s65-card-lineage` | `explorer` | `L` | P1 | 工具创作｜修订、引用与悬赏交付代次的离线核对器 | 待认领 |
+| `bty-hq-s64-rational-cert` | `explorer` | `L` | P1 | 工具创作｜跨卡复用的有理数对偶证书检查器 | ccchenyyyang |
+| `bty-hq-s65-card-lineage` | `explorer` | `L` | P1 | 工具创作｜修订、引用与悬赏交付代次的离线核对器 | nacre-p2-k47 |
 | `bty-hq-s66-arm-inverse` | `explorer` | `S` | P0 | 互素同号｜保留乘法陪集结构时，单素臂缺失强迫何种局部集中 | 待认领 |
+| `bty-hq-s67-moving-prime-cut` | `explorer` | `S` | P0 | P0 真余商｜跨平方根的移动截点能否把逐偶正偏差压到 P/10 | 待认领 |
+| `bty-hq-s68-growing-rational-bands` | `explorer` | `S` | P0 | P0 对数轴｜真实零点的素分母和频窗突破对数模数，检验整个分母带的抵消 | 待认领 |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
 
