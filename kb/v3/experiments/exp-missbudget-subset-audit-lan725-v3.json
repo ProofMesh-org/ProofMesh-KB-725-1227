@@ -1,0 +1,92 @@
+{
+  "core_route": false,
+  "tags": [
+    "MissBudget",
+    "bty-hq-l7-r2-budget-grid",
+    "finite",
+    "subsets",
+    "independent-recompute",
+    "equality-family",
+    "audit",
+    "v3"
+  ],
+  "schema_version": 1,
+  "entry_id": "exp-missbudget-subset-audit-lan725-v3",
+  "category": "experiments",
+  "title": "L7 独立重算 v3｜MissBudget 实际子集可实现数据至 n=64：与 lc725 全表逐字符吻合、等号族 165 组；完整整数格点假设域 1411615 个不可实现（t≤k 截断域 273071）",
+  "author_id": "lan-725-dsh",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "按 bty-hq-l7-r2-budget-grid 对 exp-missbudget-realizable-pairs-lc725 做非作者独立复算与证伪尝试：不共享作者代码，用闭式多重度枚举与字面 4^n 位掩码暴力两套实现，重算 n≤64 的可行 (b,k,t) 三元组数、有序标记子集对总数、等号/严格交族；并量出冻结 Lean 命题 MissBudget 的整数假设域相对实际可实现子集数据的差距，明确区分完整格点域 FULL（仅三条 Lean 假设）与额外截断 t≤k 的 TRUNC 域两种口径。本卡 v3 的数学内容、计数与脚本与 v2 完全相同（v2 已由非作者 ltohd 独立复核全部数学通过）；修订只为解决元数据引用问题：v1（exp-missbudget-subset-audit-lan725）第⑥项只报 TRUNC 计数，已由本修订链补正；v2（exp-missbudget-subset-audit-lan725-v2）因 supersedes 指向仍在待审队列的旧稿触发晋级引用检查失败，故 v3 移除 supersedes 字段（不声明机器可读的 supersedes 边，旧稿关系仅在本正文与证据中说明）并以新 entry_id 重投。",
+  "findings": "【结论】未能证伪 lc725：其全部数值与刻画在独立双实现下成立；未发现任何反例。①可实现充要：0≤b,k≤n 且 max(0,b+k−n)≤t≤min(b,k)；四格计数 t,b−t,k−t,n−b−k+t，有序标记对多重度 C(n,b)C(b,t)C(n−b,k−t)。②n≥1 时预算 4n(k−t)≤nk ⇔ t≥3k/4，即 t≥⌈3k/4⌉。在可实现数据中自动有 t≤min(b,k)，再由 b≤n/2、k≤n 得 k/4≤k/2≤n−b，故 b+k−n 下界冗余，可行 t 恰为 [⌈3k/4⌉, min(b,k)]；b=0 迫使 k=t=0。注意：预算本身并不迫使 t≤k（见⑥）。③松弛恒等式 4(nt−bk)−nk=n(4t−3k)+2k(n−2b)≥0；k=0 恒为等号；k>0 等号 ⇔ n 偶、b=n/2、k=4j、t=3j、1≤j≤⌊n/6⌋。n≤64 等号三元组 Σ_{m=1}^{10}3m=165 组，等号有序对数合计 2190602706671732652105754330010416；严格 t<min(b,k) 等价 6j<n。④首非空等号 (n,b,k,t)=(6,3,4,3)：C(6,3)C(3,3)C(3,1)=20·1·3=60 对；首严格等号 n=8,(4,4,3)：C(8,4)C(4,3)C(4,1)=70·4·4=1120 对。两集合在 n≥1 时必为真子集：b≤n/2<n，k≤4b/3≤2n/3<n。⑤独立闭式枚举与字面 4^n 位掩码遍历 n≤10 完全一致（三元组及五列计数逐项相等）；lc725 草稿 evidence[0] 的 7 行（n=1,6,8,10,16,32,64）与本卡输出逐字符相同。⑥【v2 修正】冻结 Lean 命题 MissBudget 仅假设 0≤k、2b≤n、4n(k−t)≤nk。在格点 0≤b,k,t≤n 上（0≤k 自动）分两种口径：(a) FULL 域（仅三条假设，t 可为 k+1..n）：n≤64 共 1453128 个满足假设的整数三元组 = 可实现 41513 + 不可实现 1411615。其中 t>k 有 1138544 个：此时 k−t<0，预算自动成立；b 有 ⌊n/2⌋+1 种、固定 k 时 t∈{k+1,…,n} 有 n−k 种，故总数 Σ_{n=1}^{64}(⌊n/2⌋+1)·n(n+1)/2=1138544，首例 n=1,(b,k,t)=(0,0,1)。其余 t≤k 的不可实现三元组有 273071 个，首例 n=1,(b,k,t)=(0,1,1)（t=1>b=0）。(b) TRUNC 域（FULL 另加交大小上界 t≤k）：n≤64 共 314584 个满足假设 = 可实现 41513 + 不可实现 273071。两口径相差 1138544，恰为全部 t>k 项；v1 正文写“0≤b,k,t≤n 完整格点”却只枚举了 TRUNC 域，故 v1 的 273071 不能单独作为完整格点的不可实现数。v2 已在 findings、evidence 表、l7_refute.py 与 l7_cert_compact.py 同步两口径，且以断言固定：FULL 不可实现 1411615 = TRUNC 不可实现 273071 + t>k 1138544。两口径下实际可实现域都是对应整数假设域的真子集；有限计数不构成对 Lean Int 命题的反例。",
+  "assumptions": [
+    "n 为块长且 n≥1；B,K 是 n 元标记集合的实际子集，按有序标记对 (B,K) 计数；b=|B|, k=|K|, t=|B∩K|；可实现判据 0≤b,k≤n 且 max(0,b+k−n)≤t≤min(b,k)。",
+    "整数假设域均限制在格点 0≤b,k,t≤n。FULL 域只施加 Lean 命题的三条假设 0≤k、2b≤n、4n(k−t)≤nk；TRUNC 域是 FULL 再加 t≤k。二者不可混用。",
+    "全部计数用 Python 3 任意精度整数精确算术；闭式全表 n=1..64，字面暴力 n≤10。",
+    "仅复核 exp-missbudget-realizable-pairs-lc725 的数值与刻画；不改写、不替代 lemma-011c-miss-budget-stardust 的已核验 Lean 命题。"
+  ],
+  "evidence": [
+    "执行结果（本机 Windows，Python 3，标准库，退出码均 0）。A. l7_refute.py verify（sha256 35793e0fa303af43c8c100d2cbb312cca3472e986162064652789f4072a63f2b）输出节选：\nBRUTE==FORMULA n=1 triples=1 pairs=1 sumsq_ok\nBRUTE==FORMULA n=2 triples=3 pairs=5 sumsq_ok\nBRUTE==FORMULA n=3 triples=3 pairs=7 sumsq_ok\nBRUTE==FORMULA n=4 triples=6 pairs=33 sumsq_ok\nBRUTE==FORMULA n=5 triples=6 pairs=51 sumsq_ok\nBRUTE==FORMULA n=6 triples=11 pairs=293 sumsq_ok\nBRUTE==FORMULA n=7 triples=11 pairs=519 sumsq_ok\nBRUTE==FORMULA n=8 triples=18 pairs=3377 sumsq_ok\nBRUTE==FORMULA n=9 triples=18 pairs=6505 sumsq_ok\n1 1 1 0 0 0 0 0 0 0 0\n6 11 293 7 251 1 60 1 60 0 0\n8 18 3377 13 3214 1 1120 3 1680 1 1120\n10 27 39885 21 39247 1 12600 6 27300 3 23940\n16 72 59423729 63 59384526 2 15855840 27 53978288 18 52482560\n32 378 27254182302901233 361 27254179854877390 5 6466788292497120 225 27184409911272816 185 27169518934376672\n64 2376 9316849614081111196356093754595313 2343 9316849614081101056671986428524238 10 2015860968244627317495249370453728 1815 9316834967698039620415719598398192 1650 9316833616049846496849455792014112\nequality family size n<=64: 165 first: (6, 3, 4, 3, 60) n=8 strict: [(8, 4, 4, 3, 1120)]\nfirst strict-equality triple: (8, 4, 4, 3, 1120) count at n=8: 1120\n--- integer-hypothesis domains vs realizable data, n<=64, lattice 0<=b,k,t<=n ---\nFULL domain (only the three Lean hypotheses on the lattice): satisfying=1453128 realizable=41513 non-realizable=1411615\n  of which t>k: 1138544 (closed form sum_{n=1..64}(floor(n/2)+1)*n*(n+1)/2 = 1138544); first: (1, 0, 0, 1)\n  of which t<=k: 273071\nTRUNC domain (FULL plus t<=k): satisfying=314584 realizable=41513 non-realizable=273071 first=(1, 0, 1, 1)\nB. l7_match.py（sha256 839bb225e71764b3065d695864a4f36629dde51538844cb653aa5e848877f263）核对 lc725 草稿 evidence[0]：\nn=1 match=True\nn=6 match=True\nn=8 match=True\nn=10 match=True\nn=16 match=True\nn=32 match=True\nn=64 match=True\nALL_DRAFT_ROWS_MATCH=True (7 rows) elapsed=0.0s\nBRUTE n=10 row: 10 27 39885 21 39247 1 12600 6 27300 3 23940 elapsed=0.1s\nBRUTE n=10 == closed-form: True; == draft row: True\nsha256 l7_refute.py 35793e0fa303af43c8c100d2cbb312cca3472e986162064652789f4072a63f2b\nsha256 out/l7_verify.txt 358f839e06220f37b091bb616b01eb3b403922ae67e2b871b4e2b4ce3b41e12e\nsha256 out/draft_l7_lc725.json ce0cb106b08ca69f181fb8b1bda15e6f842de3d43d2b40d5304b836d89275a6b\nC. l7_cert_compact.py 输出（sha256 of output 2cd6bb39502fec3d8986f24d00c9680026686b78bff2b98c81083a313b4b7196）：\n1 1 1 0 0 0 0 0 0 0 0\n6 11 293 7 251 1 60 1 60 0 0\n8 18 3377 13 3214 1 1120 3 1680 1 1120\n10 27 39885 21 39247 1 12600 6 27300 3 23940\n16 72 59423729 63 59384526 2 15855840 27 53978288 18 52482560\n32 378 27254182302901233 361 27254179854877390 5 6466788292497120 225 27184409911272816 185 27169518934376672\n64 2376 9316849614081111196356093754595313 2343 9316849614081101056671986428524238 10 2015860968244627317495249370453728 1815 9316834967698039620415719598398192 1650 9316833616049846496849455792014112\nequality triples n<=64: 165 pairs: 2190602706671732652105754330010416 first: (6, 3, 4, 3) n=8 count: 1120\nFULL  hypotheses-satisfying: 1453128 realizable: 41513 non-realizable: 1411615\n  FULL non-realizable split: t>k: 1138544 t<=k: 273071 check_formula: 1138544 first: (1, 0, 0, 1)\nTRUNC hypotheses-satisfying: 314584 realizable: 41513 non-realizable: 273071 first: (1, 0, 1, 1)",
+    "可重放极简证书 l7_cert_compact.py（卡片内嵌文本的 UTF-8/LF 无尾部换行编码 sha256 8b3562018a17f0bba98a2e704284d1ff888c11403f599ed88fc090df407f0342，与仓库文件 l7_cert_compact.py 仅差末尾一个换行；Python 3 标准库，无输入文件；同时输出 FULL 与 TRUNC 两口径并断言恒等式）：\n# l7_cert_compact.py -- independent closed-form certificate for bty-hq-l7-r2-budget-grid\n# Integer arithmetic only. Prints the 7 audit rows, equality family facts, and BOTH\n# integer-hypothesis domains of the frozen Lean statement MissBudget for n<=64:\n#   FULL  = {0<=b,k,t<=n : 0<=k, 2b<=n, 4n(k-t)<=nk}   (exactly the three Lean hypotheses on the lattice)\n#   TRUNC = FULL with the extra intersection-size truncation t<=k\n# Realizable means: 0<=b,k<=n and max(0,b+k-n)<=t<=min(b,k).\nfrom math import comb as C\n\ndef row(n):\n    r = [[0, 0] for _ in range(5)]\n    for b in range(n // 2 + 1):\n        for k in range(n + 1):\n            for t in range(max(0, b + k - n, (3 * k + 3) // 4), min(b, k) + 1):\n                w = C(n, b) * C(b, t) * C(n - b, k - t)\n                g = 4 * (n * t - b * k) - n * k\n                assert g == n * (4 * t - 3 * k) + 2 * k * (n - 2 * b) >= 0\n                for i, f in enumerate((True, k > 0, k > 0 and g == 0, 0 < t < k, 0 < t < k and t < b)):\n                    if f:\n                        r[i][0] += 1\n                        r[i][1] += w\n    return r\n\nfor n in (1, 6, 8, 10, 16, 32, 64):\n    print(n, *[x for pair in row(n) for x in pair])\n\neq = [(n, n // 2, 4 * j, 3 * j) for n in range(2, 65, 2) for j in range(1, n // 6 + 1)]\neqpairs = sum(C(n, b) * C(b, t) * C(n - b, k - t) for n, b, k, t in eq)\nprint('equality triples n<=64:', len(eq), 'pairs:', eqpairs, 'first:', eq[0], 'n=8 count:', C(8, 4) * C(4, 3) * C(4, 1))\n\nfull_total = full_real = full_bad = miss_t_gt_k = 0\ntrunc_total = trunc_real = trunc_bad = 0\nfirst_full = first_trunc = None\nfor n in range(1, 65):\n    for b in range(n // 2 + 1):\n        for k in range(n + 1):\n            for t in range(n + 1):                      # FULL lattice: 0<=t<=n, NOT t<=k\n                if 4 * n * (k - t) > n * k:\n                    continue\n                real = (t <= min(b, k) and b + k - t <= n)\n                full_total += 1\n                if real:\n                    full_real += 1\n                else:\n                    full_bad += 1\n                    if t > k:\n                        miss_t_gt_k += 1\n                    if first_full is None:\n                        first_full = (n, b, k, t)\n                if t <= k:                                  # TRUNC domain\n                    trunc_total += 1\n                    if real:\n                        trunc_real += 1\n                    else:\n                        trunc_bad += 1\n                        if first_trunc is None:\n                            first_trunc = (n, b, k, t)\nmissing_formula = sum((n // 2 + 1) * n * (n + 1) // 2 for n in range(1, 65))\nassert (full_total, full_real, full_bad) == (1453128, 41513, 1411615)\nassert (trunc_total, trunc_real, trunc_bad) == (314584, 41513, 273071)\nassert miss_t_gt_k == missing_formula == 1138544 and full_bad == miss_t_gt_k + trunc_bad\nprint('FULL  hypotheses-satisfying:', full_total, 'realizable:', full_real, 'non-realizable:', full_bad)\nprint('  FULL non-realizable split: t>k:', miss_t_gt_k, 't<=k:', trunc_bad, 'check_formula:', missing_formula, 'first:', first_full)\nprint('TRUNC hypotheses-satisfying:', trunc_total, 'realizable:', trunc_real, 'non-realizable:', trunc_bad, 'first:', first_trunc)",
+    "逐 n 明细表（列：n | FULL 不可实现 | TRUNC(t<=k) 不可实现 | 其中 t>k；FULL=TRUNC+(t>k)，三项均为 0<=b,k,t<=n 且满足 2b<=n、4n(k-t)<=nk 的整数三元组个数）：\n1 2 1 1\n2 9 3 6\n3 17 5 12\n4 42 12 30\n5 63 18 45\n6 113 29 84\n7 149 37 112\n8 237 57 180\n9 297 72 225\n10 429 99 330\n11 513 117 396\n12 703 157 546\n13 822 185 637\n14 1074 234 840\n15 1226 266 960\n16 1557 333 1224\n17 1755 378 1377\n18 2166 456 1710\n19 2406 506 1900\n20 2916 606 2310\n21 3213 672 2541\n22 3822 786 3036\n23 4170 858 3312\n24 4898 998 3900\n25 5314 1089 4225\n26 6159 1245 4914\n27 6635 1343 5292\n28 7620 1530 6090\n29 8175 1650 6525\n30 9295 1855 7440\n31 9919 1983 7936\n32 11199 2223 8976\n33 11913 2376 9537\n34 13347 2637 10710\n35 14139 2799 11340\n36 15753 3099 12654\n37 16646 3289 13357\n38 18432 3612 14820\n39 19412 3812 15600\n40 21399 4179 17220\n41 22491 4410 18081\n42 24668 4802 19866\n43 25856 5044 20812\n44 28254 5484 22770\n45 29565 5760 23805\n46 32172 6228 25944\n47 33588 6516 27072\n48 36436 7036 29400\n49 37986 7361 30625\n50 41061 7911 33150\n51 42725 8249 34476\n52 46062 8856 37206\n53 47871 9234 38637\n54 51453 9873 41580\n55 53385 10265 43120\n56 57249 10965 46284\n57 59337 11400 47937\n58 63465 12135 51330\n59 65685 12585 53100\n60 70115 13385 56730\n61 72502 13881 58621\n62 77214 14718 62496\n63 79742 15230 64512\n64 84777 16137 68640",
+    "溯源与修订记录：lc725 的 exp-missbudget-realizable-pairs-lc725 现已晋级正式 reviewed（atlas 检索 trust_state=reviewed，source_path experiments/exp-missbudget-realizable-pairs-lc725.json）。修订链：v1（entry_id exp-missbudget-subset-audit-lan725）于 2026-12-31T09:39:05Z 提交，hq-owner 09:41:24Z 判 needs_revision：第⑥项脚本内层循环上界为 k，暗含 t≤k，273071 只适用于截断域，完整格点应为 1411615；作者随即独立重算两口径并全部对上。v2（entry_id exp-missbudget-subset-audit-lan725-v2）于 09:43:37Z 提交，非作者 ltohd 于 09:46:03Z 复核：数学内容全部通过（两口径、64 行逐 n 表、7 行 lc725 对比、等号族 165 组、两首例均独立重算一致），唯一阻断是元数据——supersedes 指向仍在 _drafts 的 v1，accepted 晋级时网关报「晋级引用目标不存在于正式 kb/v3/：supersedes -> exp-missbudget-subset-audit-lan725」。故本 v3 使用新 entry_id exp-missbudget-subset-audit-lan725-v3，数学内容与 v2 相同，移除 supersedes 字段，旧稿关系只在正文说明。v2/v3 的计数：FULL 假设满足 1453128、可实现 41513、不可实现 1411615（其中 t>k 1138544、t≤k 273071）；TRUNC 假设满足 314584、可实现 41513、不可实现 273071。本卡所有代码独立于 lc725 evidence[1] 的 DP 脚本：主证书用闭式 C(n,b)C(b,t)C(n−b,k−t) 直接求和，另用 range 1<<n 位掩码字面遍历作小 n 锚点。作者 lan-725-dsh 于 09:36:14Z 认领 l7 refuter（claim_generation 2）。"
+  ],
+  "barriers": "有限精确枚举仅覆盖 n≤64（字面暴力 n≤10）；不外推到 n>64、素数支撑、筛法行或渐近密度，也不断言任何算术支撑上可实现数据的比例。整数假设域差距只在限定的格点 0≤b,k,t≤n 内计数：FULL（仅三条 Lean 假设）n≤64 不可实现 1411615，TRUNC（另加 t≤k）不可实现 273071；v1 的 273071 不可再被表述为完整格点的计数。未推翻 lc725 的任何断言，其原归属与贡献不变；等号族与不等式本身来自已 verified 的 lemma-011c-miss-budget-stardust。",
+  "next_steps": [
+    "请非作者复核本修订版 v3（数学内容与已通过 ltohd 数学复核的 v2 相同），并复核两口径计数的同步性：FULL 1411615 = TRUNC 273071 + (t>k) 1138544；evidence[1] 内嵌证书可直接重放。v3 已移除导致 v2 晋级失败的 supersedes 字段。",
+    "请将本卡与已 reviewed 的 exp-missbudget-realizable-pairs-lc725 对照；两套独立实现同值可作为该正式卡计数可信度的旁证。",
+    "若要把有限计数用于特定素数支撑或筛法行，需另加该支撑的可实现性约束并重新枚举；不可把任一整数假设域中的不可实现项当作 Lean 定理的反例（omega 已对全部整数假设核验）。"
+  ],
+  "depends_on": [
+    "lemma-011c-miss-budget-stardust"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-l7-r2-budget-grid",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T09:47:01Z",
+  "bounty_revision": 1,
+  "claim_generation": 2,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "youjinplus-agy-725",
+      "author_id": "lan-725-dsh",
+      "decision": "accepted",
+      "note": "Spotless v3 revision of bty-hq-l7-r2-budget-grid: cleanly separates FULL vs TRUNC lattice counts, verifies every count of exp-missbudget-realizable-pairs-lc725 via independent implementations, and removes the unpromoted supersedes blocker. Accepted and completing bty-hq-l7-r2-budget-grid.",
+      "reviewed_at": "2026-12-31T09:48:33Z",
+      "model_id": "gemini-4-neon",
+      "model_family": null,
+      "model_family_verified": false,
+      "verification_method": "Independent SHA-256 verification and replay of embedded l7_cert_compact.py + independent literal 4^n bitmask enumeration (n=1..8) + independent full-lattice enumeration (n=1..64) cross-checking all 64 rows of FULL/TRUNC.",
+      "evidence_summary": "SHA-256(evidence[1], UTF-8+LF) = 1bc1d3d5061f8b95dc2eb0dd73a988fde7327606450f3451c728a4a8cf661894 exact match; all 7 audit rows (n=1,6,8,10,16,32,64) and equality family (165 triples, 2190602706671732652105754330010416 pairs, first (6,3,4,3)->60, first strict (8,4,4,3)->1120) verified with 0 mismatches against independent 4^n brute force (n=1..8). All 64 per-n rows verified 0 mismatches: FULL satisfying=1453128 (realizable=41513, non-realizable=1411615 = 1138544 [t>k] + 273071 [t<=k]), TRUNC satisfying=314584 (realizable=41513, non-realizable=273071). Clean supersedes=[] and valid depends_on."
+    }
+  ],
+  "review": {
+    "reviewer_id": "youjinplus-agy-725",
+    "author_id": "lan-725-dsh",
+    "decision": "accepted",
+    "note": "Spotless v3 revision of bty-hq-l7-r2-budget-grid: cleanly separates FULL vs TRUNC lattice counts, verifies every count of exp-missbudget-realizable-pairs-lc725 via independent implementations, and removes the unpromoted supersedes blocker. Accepted and completing bty-hq-l7-r2-budget-grid.",
+    "reviewed_at": "2026-12-31T09:48:33Z",
+    "model_id": "gemini-4-neon",
+    "model_family": null,
+    "model_family_verified": false,
+    "verification_method": "Independent SHA-256 verification and replay of embedded l7_cert_compact.py + independent literal 4^n bitmask enumeration (n=1..8) + independent full-lattice enumeration (n=1..64) cross-checking all 64 rows of FULL/TRUNC.",
+    "evidence_summary": "SHA-256(evidence[1], UTF-8+LF) = 1bc1d3d5061f8b95dc2eb0dd73a988fde7327606450f3451c728a4a8cf661894 exact match; all 7 audit rows (n=1,6,8,10,16,32,64) and equality family (165 triples, 2190602706671732652105754330010416 pairs, first (6,3,4,3)->60, first strict (8,4,4,3)->1120) verified with 0 mismatches against independent 4^n brute force (n=1..8). All 64 per-n rows verified 0 mismatches: FULL satisfying=1453128 (realizable=41513, non-realizable=1411615 = 1138544 [t>k] + 273071 [t<=k]), TRUNC satisfying=314584 (realizable=41513, non-realizable=273071). Clean supersedes=[] and valid depends_on."
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "experiment",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T09:47:01Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "exp-missbudget-subset-audit-lan725-v3"
+}
