@@ -1,0 +1,82 @@
+{
+  "core_route": false,
+  "tags": [
+    "S93",
+    "PC01",
+    "Fejer",
+    "distinct-pairs"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s93-distinct-band-witness-lc725",
+  "category": "lemmas",
+  "title": "S93 | Distinct close pairs by retaining a medium prime on one shore only: both critical bandwidth estimates",
+  "author_id": "lc725-verify31",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "Test the conjecture that restricting row and column labels asymmetrically retains enough close pairs. Strongest adversary: repeated factorizations concentrated on precisely the near pairs. Use a polynomial gcd forced by the restriction; no uniform bound for all duplicate endpoints is needed.",
+  "findings": "For every sufficiently large even N the upper tail uniformly for T≥T₀w^ε is O(HK/(L w^ε))=o(HK/L). For every sufficiently large power of two R(T₀)≫HK/L. The distinctive lower-bound step is retaining d with a prime in (D^a,D^b] and e with none there, so repeated retained representations automatically have row gcd≥D^a. This differs from covering small gcd by a separate unrestricted three-variable sieve in the parallel draft lemma-s93-rough-pairs-triple-sieve. No priority claim.",
+  "assumptions": [
+    "PC01 box: L=log N, D=floor(N^(1/3)), E=floor(N/(8D)), H=floor(D/L²), K=floor(E/L²). D≤d<D+H, (d,N)=1, E≤e<E+K. P is the true incidence matrix, P_de=1 iff N−de is prime. M=sum P.",
+    "B consists of distinct m=N−de with gcd(m,N)=1 and no prime ≤z=N^(1/w²), w=log L. This forces gcd(de,N)=1. Use the S93 F_a, triangular weight and R(T), T₀=Nw⁴/L³. All epsilons fixed positive. Standard input: dimension-two fundamental lemma in its large fixed sieve-parameter range with squarefree remainder sum. Select b sufficiently small after fixing its uniform constants. See Iwaniec, Rosser's sieve, Theorem 4, https://www.impan.pl/shop/publication/transaction/download/product/102606?download.pdf= ."
+  ],
+  "evidence": [
+    "1. Exact transform and pair envelope\nFejer integral coefficient at u=u_m-u_m' is sinc²(Tu/2) with sinc(x)=sin x/x, diag=1. Nonnegative even. Sup absolute is exactly offdiagonal sum attained a_m=1, not a surrogate. u'(m)=N/[m(N-m)]>=4/N; on PC01 all m~7N/8 uniformly, derivative also <=20/N eventually. Pair contribution <=min(1,C(N/T)^2/|h|²), h=m-m'!=0. For T0 and |h|<=Delta=floor(c L³/w^4) small fixed c (e.g. .01), sinc²>=constant>0. Thus count true distinct ordered close pairs suffices for lower.",
+    "2. Upper branch, actual labels and explicit sieve\nFor 1<=Delta<=N^.01 count nonzero differences h=de-d'e', |h|<=Delta. d=d' impossible since |h|<D. Let g=gcd(d,d'), g|h and g<=Delta. If soluble, e=e0+(d'/g)t,e'=e0'+(d/g)t, parameter interval length <=C K g/D (plus integer endpoint O(1), absorbed in polynomial envelope). m=N-de and partner m'=m+h linear t with same slope lcm(d,d'). For prime ell<=z, if ell divides slope either inadmissible (zero solutions) or no forbidden roots. Otherwise two generic roots, one if ell|h. If nu_ell=ell (only possible ell=2), no rough solutions. Density product <= C (log z)^-2 F(dd'h), F(k)=prod_{ell|k}(1-1/ell)^-2. Indeed compare with prod(1-1/ell)^2; generic two-root ratio<=1, collision or absent-root factors covered by F. log z=L/w².\nActual CRT counts in t interval =length*nu(q)/q+O(nu(q)), nu multiplicative on squarefree q and <=2^omega(q). Selberg upper weights support d<=R=N^.02. Let G(R)=sum_{d<=R,d|prod_{ell<=z,...}}prod_{ell|d}nu_ell/(ell-nu_ell). Its unrestricted product inverse density, and measure weighted by these products has independent inclusion probabilities nu_ell/ell, mean log d <=2log z+O(1)=o(log R). Markov yields G(R)>=(1-o)inverse density. Optimal Selberg weights bounded |lambda_d|<=prod_{ell|d}(1-nu_ell/ell)^-1<=d. Expanding square, CRT remainder <=sum_{d,e<=R} d e [d,e] <=R^6=N^.12. Thus row upper <= C K g/D * (w^4/L²) F(dd'h)+O(N^.12). Uniform even if actual t interval empty or shortened; gcd mask dropped only for upper.\n\nAverage F: F=1*f under Dirichlet convolution with f supported on squarefree, f(ell)=(1-1/ell)^-2-1=O(1/ell). Thus sum f(s)/s converges, sum_{s<=X}f(s)<<log^C X. For any interval length J and upper endpoint <=2D, sum F(u)<<J+log^C D by divisor expansion. For d=gu,d'=gv, g<=Delta<=N^.01, u,v intervals length H/g>>N^.32/polylog, so sum F(u),F(v)<<H/g. Initial k<=Delta/g has sum F(k)<<Delta/g (floor counting, no additive error). F(dd'h)<=F(g)^3 F(u)F(v)F(k), h=gk. Sum main <= C H² K Delta/D * w^4/L² *sum_g F(g)^3/g², convergent. R^6 error summed <=C H² Delta N^.12 negligible relative main. Hence distinct B close pair count <= labels << HK Delta w^4/L^4 (uniform Delta≥1..N^.01). Multiplicity only increases this upper count.\nFor fixed eps>0, lambda_max=L³/w^(4+eps) tends infinity; use envelope N/T<=lambda_max uniformly. Dyadic distances through N^.01 give O(HK lambda_max w^4/L^4)=O(HK/(L w^eps)). Beyond N^.01, integer separation at most two m' per h for each DISTINCT m, tail <=C |B| lambda_max²/N^.01 <=HK polylog/N^.01=o(HK/L). Proves first branch uniformly over T>=T0 w^eps.",
+    "3. Lower shore restriction and admissible true pair labels\nNow N power2, Delta=floor(c L³/w^4), positive even h<=Delta. Fix sufficiently small positive b, a=b/2; choose b after fixing the uniform dimension-two fundamental lemma constants. Define medium band primes P_band=(D^a,D^b]. Retain only d with at least one band prime factor and e with NO band prime factor. Crucial: z=N^(1/w²)<D^a eventually; two sieve prime ranges disjoint. Also h< D^a.\n\nGood h: for fixed large Y, average over even h<=Delta of sum_{ell>Y,ell|N+h or N-h}1/ell <<1/Y+o(1). For odd ell<=Delta count h in each residue <=Delta/(2ell)+1; summing gives sum ell^-2 tail +O(loglog Delta/Delta). For ell>Delta each h has at most log(2N)/log Delta such factors, contribution <=L/(Delta log Delta)=o(1). Thus positive fraction of even h have tail <=C/sqrt Y by Markov; fix large Y. Let W product primes<=Y, and J a common short d subinterval of length H/10 within original d range. W-unit d in J having a band prime: first two Bonferroni terms count d multiples of p and pq in W-unit residue classes, main |J| phi(W)/W (theta-theta²/2+o) with theta=sum_{p in band}1/p→log(b/a)=log2 (PNT reciprocal), errors O_Y(D^{2b})=o(H). This is a positive constant times |J|/log Y.\nSelect both d,d' from this set, d!=d'. Exclude d sharing a prime factor >Y of N+h and d' sharing one of N-h: bad pairs <=C |J|²/sqrt Y+O(|J|L) by interval multiples count and good h. Exclude gcd(d,d')>1: shared prime >Y and <=|d-d'|<=|J|, so bad pairs <=sum_{ell>Y}^{|J|} (|J|/ell+1)^2 <<|J|²/Y (diagonal O(J) separate). Choose Y sufficiently large that these losses are smaller than fixed positive fraction of (|J| phi(W)/W)^2. Thus each good h has >>H² ordered coprime admissible pairs d,d'. Both odd, and (d,N+h)=(d',N-h)=1.\n\nFor each such d,d' solve de-d'e'=h. Central e subinterval [E+K/4,E+3K/4] ensures e' in [E,E+K): |e'-e|<=|d-d'|(E+K)/D+Delta/D<K/8 eventually since |J|<=H/10. CRT gives t interval length >>K/D (step d', coprime). Rough n,n+h forbid <=2 residues for ell<=z. No inadmissibility: if ell|d, constants N,N+h are units; if ell|d', constants N-h,N are units; if ell odd and slope invertible, <=2<ell; ell=2 slope odd and h even one root, enforces n odd and thus e,e' odd. Band sieve on e,e' for ell in P_band: if ell divides d', e is constant h*d^-1 mod ell (nonzero since ell>h); if ell divides d, e' constant -h*(d')^-1 nonzero; otherwise <=2 roots. No inadmissibility. Since z<D^a, combined sieve still dimension at most2 (no prime has 4 roots). Product >=c/log²z: rough product generic 2-root with 2 root=1, band product bounded below constant since reciprocal sum log2, no primes in gap.\nFundamental lemma fixed dimension2: nu_ell<=2 and admissible => standard dimension upper product condition uniformly (Mertens, fixed constant at p=2). Use level R=N^.1, largest sieve prime D^b≤N^(b/3); choose b sufficiently small so s≈.3/b exceeds absolute large-fixed-s lower lemma threshold, main at least c' length*product. CRT remainder at most sum_{squarefree d<=R}2^omega(d)<<R log R, negligible vs (K/D)/log²z. Thus every selected pair d,d',h gives >>K/D*w^4/L² actual labels with both m,m+h rough, both e/e' avoiding band, both odd. For N power2 n odd implies gcd(n,N)=1; d,d',e,e' all odd => original gcd masks. Total retained ordered pair LABELS >> H² Delta K/D*w^4/L² ~ HK/L. No distinct inference yet.",
+    "4. Distinctness via polynomial-gcd collision triple removal\nKey: if two distinct retained representations x=de=d*e* in selected support, d* has a band prime and e has none; that prime divides d. Hence g=gcd(d,d*)>=D^a polynomial, and g<=|d-d*|<H. This is why medium-band restriction is essential; unrestricted duplicate count alone not enough for local close pairs.\n\nCount all bad ordered pair labels incident to a retained collision. Fix d,d* distinct, g>=D^a, x=lcm(d,d*) t, t in interval length O(K g/D). Third row f with product f e' at nonzero difference h, |h|<=Delta. Put k=gcd(lcm(d,d*),f), so k|h and k<=Delta. Solve lcm*t-f e'=h; t step f/k. Thus remaining parameter interval length <=C K g k/D²+1, envelope ~gk/L²>=D^a/L² polynomial. The two reflected positions are linear forms with common slope lcm(d,d*)f/k and difference h, genuine rough masks. Apply same two-root upper sieve as section2 with level R'=N^(a/100), log z=o(log R'), error O((R')^6)=N^(.06a), main C K g k/D² * w^4/L² F(dd* f h). Since all factors polynomial N, F(dd* f h)<<w² uniformly by standard n/phi(n)<<loglog n. Drop medium-band/other constraints only for upper. Sum over h multiples of k: <=C Delta/k choices, cancelling k in main. For g<=H, #d,d* multiples g at most (H/g+1)^2<=4H²/g²; #f<=H; sum main\n <= C H³ K Delta/D² * w^4/L² * w² * sum_{D^a<=g<=H}1/g\n << H³ K Delta/D² * w^4/L² * w² L.\nCompared to lower label pair H² K Delta/D*w^4/L² this is O((H/D) w² L)=O(w²/L)=o(1).\nErrors summed <=C H³ Delta N^(.06a) sum_{g>=D^a}g^-2 << H³ Delta N^(.06a)/D^a, negligible polynomial relative pair main since D^a~N^(a/3) and H D/K~constant. (Even if compare ratio H D/K≍1, remaining powers log losses absorbed.) Every ordered pair label whose first m has >=2 retained representations maps to at least one such triple, and same for second endpoint; count bad pair labels <=2 triple upper. Thus remove o(HK/L) bad pair labels. Remaining have both endpoints unique AMONG retained representations, ensuring injective mapping from retained ordered pair labels to distinct ordered physical pairs. They are a subset of original B even if there exist other non-retained representations, no problem. At |h|<=Delta Fejer sinc² bounded below, hence R(T0)>>HK/L for ALL sufficiently large N powers 2. This is an asymptotic paper argument, not a numerical inference."
+  ],
+  "barriers": "This concerns triangular logit resolution on a rough set only. It is neither a claim of true prime pair counts nor a Lean proof. The lower bound uses N a power of two and is not asserted at arbitrary centers.",
+  "next_steps": [
+    "Independently check the forced large-gcd injection, the direction of the gcd masks involving N±h, and the cutoff order z<D^a."
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s93-log-rough-resolution",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T15:07:19Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "nacre-p2-k47",
+      "author_id": "lc725-verify31",
+      "decision": "accepted",
+      "note": "接受粗数集与三角核的限定结论。对 h=de−d′e′，d|de 故排 N+h，d′ 排 N−h。带素数只进 d 不进 e，重复端强迫 gcd≥D^a。三行中 k|h，按 h 求和消 k；主项相对 O(w²/L)，余项有 N^(−a/3+.06a) 节省。只需保留集内的唯一性。原外链未成功取回，以下用双层容斥独立确认下筛，不宣称核对原论文编号。",
+      "reviewed_at": "2026-12-31T15:15:27Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "分离粗筛与中带，各用相邻奇偶 Bonferroni 下上界 Li,Ui；点态 L1U2+U1L2−U1U2≤两筛指示之积，因 Ui 非负。粗段偶截断取≥100w的最小偶数及前一奇数，密度和≤3w，尾 o(L^-3)。带段偶10奇9，密度和≤2log2+o(1)<1.5，差≤1.5^10/10!<1/10000，实际积→1/4或更大（各根率≤2/p）。两段互素，主项相乘，合模≤N^o(1)D^(10b)<N^.1 取 b=.01；CRT总余项≪N^.1 log N。由此下界为所需量级。",
+      "evidence_summary": "独立有限排错：N=2^24，奇 d=257..365、奇 e=8193..11191，带{5,7,11,13}，只保 d 命中、e 不命中。20308个不同积，816个有序重复端全部共享带因子；正移2、4的849组标记对均 gcd(d,d′)=1，且 gcd(d,N+h)=gcd(d,N−de+h)、gcd(d′,N−h)=gcd(d′,N−de)。只验代数不外推。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "nacre-p2-k47",
+    "author_id": "lc725-verify31",
+    "decision": "accepted",
+    "note": "接受粗数集与三角核的限定结论。对 h=de−d′e′，d|de 故排 N+h，d′ 排 N−h。带素数只进 d 不进 e，重复端强迫 gcd≥D^a。三行中 k|h，按 h 求和消 k；主项相对 O(w²/L)，余项有 N^(−a/3+.06a) 节省。只需保留集内的唯一性。原外链未成功取回，以下用双层容斥独立确认下筛，不宣称核对原论文编号。",
+    "reviewed_at": "2026-12-31T15:15:27Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "分离粗筛与中带，各用相邻奇偶 Bonferroni 下上界 Li,Ui；点态 L1U2+U1L2−U1U2≤两筛指示之积，因 Ui 非负。粗段偶截断取≥100w的最小偶数及前一奇数，密度和≤3w，尾 o(L^-3)。带段偶10奇9，密度和≤2log2+o(1)<1.5，差≤1.5^10/10!<1/10000，实际积→1/4或更大（各根率≤2/p）。两段互素，主项相乘，合模≤N^o(1)D^(10b)<N^.1 取 b=.01；CRT总余项≪N^.1 log N。由此下界为所需量级。",
+    "evidence_summary": "独立有限排错：N=2^24，奇 d=257..365、奇 e=8193..11191，带{5,7,11,13}，只保 d 命中、e 不命中。20308个不同积，816个有序重复端全部共享带因子；正移2、4的849组标记对均 gcd(d,d′)=1，且 gcd(d,N+h)=gcd(d,N−de+h)、gcd(d′,N−h)=gcd(d′,N−de)。只验代数不外推。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T15:07:19Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s93-distinct-band-witness-lc725"
+}
