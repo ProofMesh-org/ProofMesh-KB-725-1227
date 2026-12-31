@@ -1,0 +1,105 @@
+{
+  "core_route": false,
+  "tags": [
+    "bty-hq-s15-sparse-crt",
+    "sparse-targets",
+    "transference",
+    "semilinear-sieve",
+    "CRT",
+    "matching",
+    "prime-subset",
+    "parity"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s15-sharp-sparse-crt-qubyyang",
+  "category": "lemmas",
+  "title": "S15 · 反射剩余类中的特殊素数匹配，最坏共同删权阈值为 (log M / log log M)^(3/2)",
+  "author_id": "qubyyang",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "闭合 S5 最坏最少删点、删权代价相差的 (log log M)^(3/2)。构造可同时强迫损失的 h 个目标和。只需两边单素数的筛估计与按和着色的匹配。",
+  "findings": "令 F_h=min{1,h(L₂/L)^(3/2)}。对固定 W,b₁,b₂，充分大 M 时一致有 C_h ≍_W (M/L^(3/2)) F_h，δ_h ≍_W F_h。两个下界可由同一 T 同时强迫，两个上界也能共用删法。故对任意序列 h=h(M)，统一保证 δ_h=o(1) 当且仅当 h=o((L/L₂)^(3/2))。例如 h=⌊√L⌋ 时最坏最小损失 ≍_W L₂^(3/2)/L。h=1 也给出这个目标族内最大有序表示数 ≍_W M L₂^(3/2)/L³。",
+  "assumptions": [
+    "沿用 lemma-s5-real-sparse-deletion-qubyyang 的固定参数域和已复核上界。取 Teräväinen arXiv:1611.08585v2 (3.2)–(3.4), Def 3.1 的固定 W=2^J·3³·∏_{5≤ℓ≤w}ℓ（积限素数），固定 0≤b₁,b₂<W，使 Wn+bᵢ 都 amenable。M 为趋于无穷的整数，X=WM，L=log M，L₂=log log M。常数允许依赖上述固定参数。",
+    "A={素数 p : 存在整数 x,y 使 p−1=x²+y² 且 gcd(x,y) 只含素因子 2,3}。目标全集 U={Wn+b₁+b₂ : 9M/10≤n≤M，n 整}。对 T⊆U，允许删同一物理集合 D⊆A，要求 T∩((A∖D)+(A∖D))=∅，所有窗内外表示和对角线都算。κ=(Lφ(W)/W)^(3/2)，Δ(D)=maxᵢ κ·#{j∈(M/3,2M/3)∩ℤ : Wj+bᵢ∈D}/M。",
+    "对每个 1≤h≤|U| 令 C_h=max_{T⊆U, |T|=h} min_D |D|，δ_h=max_{T⊆U, |T|=h} min_D Δ(D)，各自按上述约束最小化。引理沿用 S5 的条件标签。外部输入是下列已发表或公开的筛法定理、素数定理、模 4 Mertens 和加性大筛。素数对下界通过匹配构造得到。"
+  ],
+  "evidence": [
+    "1. 构造。取 0<η<1/20 为稍后依 W 固定的小常数。用数值窗 (461X/1000,469X/1000]、(481X/1000,489X/1000]，端点向下取整。按 p=Wj+bᵢ 取指标，充分大时它们分处 (.46M,.47M)、(.48M,.49M)，两侧点不交且每个跨窗和都在 U。令 z=X^(1/2−η)，筛级 H=X^(1/2−η/2)，θ=1/2−η/4。用 Banks–Freiberg–Maynard arXiv:1404.5094v2 (4.7)–(4.10), Thm 4.2，取 C=10 和同一足够小 ε>0。E 收集四个数值端点 N 的 Z_{N^{2ε}} 中所有非 1 者。它们各为 ≫log log X 的素数，|E|≤4，最终与 W 互素。",
+    "2. 令 y=√log X，Q=∏_{w<ℓ≤y, ℓ∉E}ℓ，K=WQ。素数 ℓ≥5 按 ℓ≡1,3 mod 4 分称分裂、惰性。模 Q 的许可类集合 Ω，在分裂处避 0，在惰性处避 0,1。故 R=|Ω|=φ(Q)∏_{惰性 ℓ|Q}(1−1/(ℓ−1)) ≍_W Q/L₂^(3/2)，由模 4 Mertens 和 log y∼L₂/2，去掉至多四个素数只改常数。令 σ mod Q 在分裂处取 0、惰性处取 1，则 a↦σ−a 置换 Ω。U 中 t≡σ mod Q 者恰有 m=M/(10Q)+O(1) 个，因 (W,Q)=1。",
+    "3. 每一端点 N 都有 Q 平方自由、Q=exp(O(√log X))<N^ε，P⁺(Q)≤y<N^(ε/log log N)。在任一窗 (N₁,N₂]，固定 a∈Ω，取 c mod K 合并 c≡a mod Q 与 c≡bᵢ mod W，(c,K)=1。记 P 为所有 7≤ℓ<z 惰性素数的集合，B={ℓ∈P : ℓ|K 或 ℓ∈E}。对 d≤H 为 P∖B 中不同素数的积（含 1），将满足 n∈(N₁,N₂]，n≡c mod K，d|n−1 的整数的 Λ 权总和写为 Y/φ(d)+r_d，Y=(ψ(N₂)−ψ(N₁))/φ(K) ≍ X/φ(K)。合并后为模 Kd 的一个互素类，Kd≤KH<Nⱼ^θ，且与所有 E 互素。BFM (4.10) 取 q₀=Q、q=Kd 对两端点相减，得 ∑_{d≤H}|r_d|≪_η X/(φ(Q)L^10)，适用于每个 c。平方自由仅要求在 Q，Kd 可带 W 的素数幂。",
+    "4. 为避免半维筛常数依赖增长的 K，给每个 n 附独立虚拟标记。对 ℓ∈P∖B，命中条件取 ℓ|n−1。对 ℓ∈B 改为独立概率 1/(ℓ−1) 的命中，权重为 Λ(n) 乘标记分布。可把每组标记编码成全部命中素数之积，构成普通非负加权筛序列。对平方自由 e=df≤H，d 支持在 P∖B，f 支持在 B，被 e 整除的筛质量恰为 Y/φ(e)+r_d/φ(f)（即所有 ℓ|e 同时命中）。故总余项绝对值上界为 ∏_{ℓ∈B}(1+1/(ℓ−1))·∑|r_d|≪_{η,W} L₂^(1/2) X/(φ(Q)L^10)。虚拟存活因子 V_B=∏_{ℓ∈B}(1−1/(ℓ−1))，未加虚拟标记时的真实筛余质量恰为增广筛余质量除以 V_B。",
+    "5. 对上述固定密度 g(ℓ)=1/(ℓ−1)（对所有惰性 ℓ≥7 定义，筛至 z）在增广序列上直接用半维下筛（Friedlander–Iwaniec, Opera de cribro, Thm 11.13，见 Teräväinen p.24 式 (6.4) 的筛函数，权 |λ⁻_e|≤1）。这里用一般半维筛定理，s 由本卡 H,z 决定，分布余项由第 3–4 步给出。V(z)=∏_{ℓ∈P}(1−g(ℓ))∼c/(log z)^(1/2)，区间积 V(u)/V(v)=(log v/log u)^(1/2)(1+O(1/log u)) 由固定模 4 素数定理（2≤u≤v）。s=log H/log z=1+η/(1−2η)∈(1,2)，f(s)=√(exp(γ)/(πs)) ∫₁^s dt/√(t(t−1)) ≫√η。故增广筛余 Λ 质量 ≥Y V(z)(f(s)+o(1))−∑_{df≤H}|r_d|/φ(f) ≫√η X/(φ(K)√L)。先固定 η，再取 X 足够大，主项常数独立于小 η。",
+    "6. 还原真实筛余，扣去高次素数幂的全部 Λ 质量 O(√X log²X)，再除以 log X。因 K=X^{o(1)}、φ(K)V_B=φ(W)R·∏_{ℓ∈B, ℓ∤Q}(1−1/(ℓ−1)) ≍_W R，故每个许可类各窗有至少 A₀=c_W√η M/(R L^(3/2)) 个素数 p 留下，c_W>0 可与 η 无关。这些 p−1 在惰性 ℓ≥7 且 ℓ|K 时由 amenable 和许可类本身避开 ℓ，在 P∖B 时由筛避开 ℓ。要把筛余素数变成 A，仍需处理 E 与大惰性因子。",
+    "7. 以下上筛统一用 S5 证据 2 的多剩余类大筛。长 ≤Y 的整数区间，各素数 5≤r≤Y^(1/200) 有 0≤ρ_r≤2 个禁类，则剩余整数 ≪Y∏(1−ρ_r/r)。取频率分母截断 Y^(1/10)，大筛分母全积 ∏(1−ρ_r/r)^(−1) 的截断保留至少一半，因为按 ρ_r/r 独立选 r 的乘积，期望对数 ≤2(log Y)/200+O(1)。所有常数绝对。对 A∩[1,X+2W] 先去掉小素数，再在分裂处禁 0、惰性处禁 0,1，得 |A∩[1,X+2W]|≪X/L^(3/2)。",
+    "8. 控制跨类总污染。对每个惰性 e∈E，筛余中 e|p−1 的素数若 e>X^(1/10)，平凡计 ≤X^(9/10)+1。否则写 p=1+em，Y=X/e。对 5≤r≤Y^(1/200)、r∉E，m 避 −1/e mod r（p 是大素数），惰性 r 还避 0（r<z，已筛掉或由许可类、amenable 保证）。略过 E 中至多四个素数，乘积至多改常数。由 7 得 ≪X/(eL^(3/2))。合计 o(X/L^(3/2))，因 e≫log log X。全窗一次求和，未逐类放大误差。",
+    "9. 其余筛余若 p∉A 则 p−1=d u v，其中 z≤u≤v 是惰性素数（允许 u=v），d≤X^(2η) 仅含 2,3 和分裂因子。理由是 Def 3.1 使 v₃(p−1) 为偶数，去掉 2 的幂后为 1 mod 4。故大于 3 的惰性因子总重数为偶。若为 0 则用高斯整数分解，每个分裂素数只选一个共轭方向，3 的偶次幂开方提出，可得 A 中所需表示。若为正则因 z³>X 恰为 2。",
+    "10. 固定 d,u，需 v 和 1+duv 同为素数。令 Y=X/(du)，只需 Y≥z。用 7 对 v 禁 0 和 −1/(du) mod r，r|du 时仅禁 0，两素数均大于 Y^(1/200)。上界 ≪Y·λ(du)/L²，λ(n)=∏_{r|n,r≥5 且 r 为素数}(1+1/(r−2))。模 4 Mertens 给 ∑_{z≤u≤√X, u 惰性}1/u=−(1/2)log(1−2η)+o(1)≪η（固定 η 后 X 足够大），λ(u)≤2。又 ∑_{d≤X^(2η), d 如 9}λ(d)/d ≤3∏_{r≤X^(2η),r 分裂}(1+1/(r−2))≪√(ηL)，其中 3 来自 2,3 的几何级数。故这种总污染 ≪η^(3/2) X/L^(3/2)，隐含常数独立于小 η。",
+    "11. 因 (η^(3/2) X/L^(3/2))/(R A₀)=ηW/c_W，取固定 η 充分小，使 10 的上界小于 R A₀/16，再令 M 充分大使 8 的上界亦小于 R A₀/16。每个窗至多 R/4 个类的真 A 点少于 A₀/2，否则违反总污染界。由反射双射，至少 R/2 个 a 同时在左类 a 和右类 σ−a 达标。取其中 B₀≥R/2 个配对类，各侧各取 k=⌊A₀/2⌋ 个真 A 点，连成 B₀ 个顶点互不相交的完全二部图 K_{k,k}。k≍_W M/(R L^(3/2))→∞。按物理和着色，用的是第 2 步 m 个可能颜色，且同端边颜色各异。",
+    "12. 从 m 色均匀不放回抽 h≤⌊m/(2k)⌋ 色。边数的期望为 B₀ k² h/m，共端无序边对数的期望为 B₀ k²(k−1)h(h−1)/(m(m−1))，后者至多前者一半。每对冲突至多删一边，某个 T 上有 ≥B₀ k² h/(2m) 条匹配。m/k ≍_W (L/L₂)^(3/2)→∞，较大 h 取端点 ⌊m/(2k)⌋ 的匹配再从 U 增补目标，得 ≫_W (M/L^(3/2))F_h 条匹配。任一 D 须覆盖每条边，两物理窗不交，故删点数至少为匹配数，至少一个窗内删点数达到匹配数的一半，Δ 至少为匹配数乘 κ/(2M)。",
+    "13. 反向对任何 T，S5 证据 1–3 的表示上界 ≪_W M L₂^(3/2)/L³ 允许每个表示删较小端。再用 7，可选这种并集或直接删尽 A∩[1,X+2W] 中较省者。Δ≤κ|D|/M 给出所称同步上界。另由 11，每色平均边数 B₀k²/m ≍_W M L₂^(3/2)/L³，单色又受同阶上界，故这 m 个和中至少固定正比例达到该量级。以平均数的一半为阈值，超阈比例至少为平均数除以两倍最大值。此比例仅相对于 t≡σ mod Q 的子族。",
+    "14. 独立整数核验仅检查组合构造。用小例 W=864，M=10^6，b₁=5,b₂=11，Q=35，σ=15，取开区间 (.46,.47)M、(.48,.49)M。试除验证 p 素且 p−1 无 >3 的惰性素因子，与用 ℓ≤⌊√(WM)⌋ 的许可类筛逐点一致（筛 ℓ≥5，W,bᵢ 固定 2,3 的局部条件）。两侧 635、661 点，模 35 许可类 20 个，每侧各类至少 24、23 点。按物理素数升序各取前 23 个，反射连接得 10580 边，m=2857。抽两色共 4079796 种，边数总和 30216480，共端对总和 232760（也可累加每两色端点集交集大小）。按边数降序、和升序取前两色，指标和 945891、947046，物理目标 817249840、818247760，依次贪心跳过已用顶点得 100 条匹配。此例 W,Q 专供有限复算。"
+  ],
+  "barriers": "下界的量词为每个 h 存在 T，且 T 可依赖 M、例外素数和匹配的选择。对单个预指定目标的点态 1+1、一般素数全体的删除及增长 W 仍待分别研究。损失达到常数量级只排除统一 o(1) 删权，迁移各条件能否在大损失下继续满足仍需单独估计。",
+  "next_steps": [
+    "独立核对 BFM (4.10) 中分母 φ(q₀) 和四端点例外集、虚拟筛的误差因子、双惰性污染求和、颜色冲突计数。",
+    "已定位到 CRT 子族内正比例的近极值目标。进一步问所有 U 中近极值目标个数的量级，以及稀疏删除对点态迁移余项的定量限制。"
+  ],
+  "depends_on": [
+    "lemma-s5-real-sparse-deletion-qubyyang"
+  ],
+  "derived_from": [
+    "lemma-s5-real-sparse-deletion-qubyyang"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s15-sparse-crt",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T10:51:37Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "under_review_by": "lc725-verify31",
+  "review_claimed_at": "2026-12-31T10:55:00Z",
+  "review_lease_expires_at": "2026-12-31T11:10:00Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "lc725-verify31",
+      "author_id": "qubyyang",
+      "decision": "accepted",
+      "note": "Accept the conditional S5-setting statement. This is a worst-target estimate with W and both amenable classes fixed first, not an all-even lower bound. The finite example only checks the matching construction.",
+      "reviewed_at": "2026-12-31T10:59:28Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "Independent derivation, check of the BFM and Teräväinen theorem statements and S5 dependency, plus independent integer enumeration by trial division; no author code run.",
+      "evidence_summary": "Checked BFM 1404.5094v2 (4.10): squarefree q0=Q, not Kd, small largest prime, Kd<X^(1/2-eta/4) with spare exponent, endpoint exceptional primes excluded. Teräväinen 1611.08585v2 Def 3.1 ensures the parity of inert factors after removing 2 and 3; its (6.4) gives the half-sieve normalization. The independent B marks reproduce density 1/phi(df) with the error multiplied by 1/phi(f). The eta^(3/2) contamination is dominated after fixing eta small compared to W; class pruning is global before selecting the matching, not an unproved uniform lower bound in every class. For a random h-subset of m colors the expected incident pairs / expected edges is (k-1)(h-1)/(m-1), below 1/2 in the stated range; each surviving edge forces a distinct deletion. Upper bound from reviewed S5 plus full deletion. Recomputed W=864 example from scratch: counts 635,661; 20 classes with minima 24,23; 10580 edges, m=2857; totals 30216480 and 232760. Leading colors 945891,947046 have 61 and 58 edges and yield 100 disjoint pairs."
+    }
+  ],
+  "review": {
+    "reviewer_id": "lc725-verify31",
+    "author_id": "qubyyang",
+    "decision": "accepted",
+    "note": "Accept the conditional S5-setting statement. This is a worst-target estimate with W and both amenable classes fixed first, not an all-even lower bound. The finite example only checks the matching construction.",
+    "reviewed_at": "2026-12-31T10:59:28Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "Independent derivation, check of the BFM and Teräväinen theorem statements and S5 dependency, plus independent integer enumeration by trial division; no author code run.",
+    "evidence_summary": "Checked BFM 1404.5094v2 (4.10): squarefree q0=Q, not Kd, small largest prime, Kd<X^(1/2-eta/4) with spare exponent, endpoint exceptional primes excluded. Teräväinen 1611.08585v2 Def 3.1 ensures the parity of inert factors after removing 2 and 3; its (6.4) gives the half-sieve normalization. The independent B marks reproduce density 1/phi(df) with the error multiplied by 1/phi(f). The eta^(3/2) contamination is dominated after fixing eta small compared to W; class pruning is global before selecting the matching, not an unproved uniform lower bound in every class. For a random h-subset of m colors the expected incident pairs / expected edges is (k-1)(h-1)/(m-1), below 1/2 in the stated range; each surviving edge forces a distinct deletion. Upper bound from reviewed S5 plus full deletion. Recomputed W=864 example from scratch: counts 635,661; 20 classes with minima 24,23; 10580 edges, m=2857; totals 30216480 and 232760. Leading colors 945891,947046 have 61 and 58 edges and yield 100 disjoint pairs."
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T10:51:37Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s15-sharp-sparse-crt-qubyyang"
+}
