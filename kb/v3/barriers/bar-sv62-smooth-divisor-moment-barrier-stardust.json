@@ -1,0 +1,99 @@
+{
+  "core_route": false,
+  "tags": [
+    "SV62",
+    "route-positive-factorial-moments",
+    "pointwise",
+    "barrier",
+    "raw-moments"
+  ],
+  "schema_version": 1,
+  "entry_id": "bar-sv62-smooth-divisor-moment-barrier-stardust",
+  "category": "barriers",
+  "title": "SV62｜每个光滑除数上的原始矩精确保留到约 K²/4 阶，仍容许重标比值接近 K",
+  "author_id": "stardustlc666",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "检验在四档命中、真实小素数赋值之外，增加随中心增长的整除条件与原始矩能否单独排除固定比例高值。",
+  "findings": "每个充分大偶数中心都有同一个重标，按完整 y 光滑部分分组后，逐组精确保留 0 至 s∼K²/4 阶无倾斜下降阶乘矩。故对每个 y 光滑除数及任意剩余小素排除条件，同时保留商的原始矩。该重标仍可使零层为空、倾斜比值为 K−26+o(1)，并满足第六节列明的五素和长链检验。",
+  "assumptions": [
+    "N 为充分大偶数，L=log N，t=log L，I=(N/3,2N/3)，Ω 计重数，n_j=#{p∈I 素 : Ω(N−p)=j+1}，T₀=Σ n_j/t^j，p_j=n_j/(t^j T₀)。A=S_N |I|/L²，|I|=N/3，S_N=2∏_{p>2}(1−1/(p−1)²)∏_{p|N,p>2}(p−1)/(p−2)，p 表素数。 w_j=n_j/t^j，(j)_r 为下降阶乘，T_r(x)=Σ(j)_r w_j x^j，T_r=T_r(1)，M_r=T_r/T₀。",
+    "观察模型保留每行真实 p、N−p 和第一节所列筛法信息，允许层标签偏移一层，不强制核对未知因子的全部分解。令 W=(log t)²，y=N^{exp(−W)}，s=⌊W/(log W)²⌋。"
+  ],
+  "evidence": [
+    "## 一、保留到什么程度\n\n令 $N$ 为充分大偶数，$L=\\log N,\\ t=\\log L,\\ \\ell=\\log t,\\ H=\\lceil\\ell\\rceil$，$K$ 为满足 $K!\\ge t\\ell^{22}$ 的最小正整数。对中央素数 $N/3<p<2N/3$，记 $m=N-p,\\ j=\\Omega(m)-1$，$\\Omega$ 计重数。设\n$$\nW=\\ell^2,\\quad y=N^{\\exp(-W)},\\quad Y=\\exp(H^2),\\quad\ns=\\left\\lfloor\\frac{W}{(\\log W)^2}\\right\\rfloor\\sim K^2/4,\\qquad\na(m)=\\prod_{q\\le y}q^{v_q(m)} .\n$$\n乘积只取素数。$y$ 覆盖第十一、十二轮的整个候选素数区间。采用第十轮高阶重标稿的观察模型，保留每行实际的 $p,m$、所有 $<N^{.106}$ 的素数幂赋值、四档真实命中及全部标记人数。允许新标签 $h\\ge1$ 为整数，$|h-j|\\le1$。若 $P^-(m)\\le Y$ 则必须 $h=j$。命中 $e$ 时须 $h\\in\\{\\Omega(e),\\Omega(e)+1\\}$。若去掉全部 $<N^{.106}$ 部分后，余数为 $U$，所需未知因子数为 $v=h+1-\\Omega(m/U)$，则 $U=1$ 要求 $v=0$，$U>1$ 要求 $v\\ge1,\\ U\\ge N^{.106v}$。不另行核对未知分支的真实分解。\n\n具体地，命中指 $m=eR$，$(e,N)=1$，$e\\le N^\\delta$，$R$ 平方自由且为一个或两个素数的乘积，$P^-(R)\\ge z_0$。四档 $(\\delta,z_0)$ 依次为 $(.002,N^{.106}),(.002,(N/e)^{.092}),(.04,(N/e)^{.088}),(10^{-11},N^{.094812})$。前三档用 S34，第四档用第九轮三标记稿。同一人若命中多档，完整的 $\\le N^{.04}$ 部分决定其标记，故各档对应同一个 $e$。\n\n**对每个充分大偶数，存在同一个重标，满足以上限制，且逐组精确有**\n$$\n\\boxed{\\quad\n\\sum_{p:\\ a(m)=a}(h)_i=\\sum_{p:\\ a(m)=a}(j)_i\n\\qquad(\\text{每个正整数 }a,\\ 0\\le i\\le s).\n\\quad} \\tag{1}\n$$\n这里 $(x)_i$ 是下降阶乘。记 $n'_0$ 为 $h=0$ 的人数。由此对每个仅含 $\\le y$ 素因子的正整数 $d$，在所有 $d\\mid m$ 的行上，$h-\\Omega(d)$ 与 $j-\\Omega(d)$ 的前 $s$ 阶原始矩逐项相等。可额外要求 $m/d$ 不含任意指定的一组 $\\le y$ 素数，或对每个 $a$ 任意加权。这是直接把 (1) 按组求和，平移后多项式的次数不变。\n\n尽管如此，$T'_i=\\sum_p (h)_i/t^h$ 仍满足\n$$\n\\boxed{\\qquad n'_0=0,\\qquad T'_6/T'_5=K-26+o(1).\\qquad} \\tag{2}\n$$\n而且可同时保留第十二轮逐标记重标稿的倾斜商矩结论，详见第六节。与只保持全局固定阶原始矩相比，式 (1) 的阶数随中心增长，且是对完整素数幂部分逐组的精确约束。这里原始矩不含 $t^{-j}$。若由 $m$ 再做完整分解并强制标签与之相符，就不能任意重标。所证是上述观察条件不蕴含固定比例节省，未给出任何真实反例。",
+    "## 二、修复所需的分组容量\n\n写 $A=\\mathfrak S(N)N/(3L^2)$，用第十轮的哥德巴赫奇异级数。考虑\n$$\n\\mathcal A=\\{a:\\ q\\mid a\\Rightarrow Y<q\\le y,\\quad (a,N)=1,\\quad b=\\Omega(a)\\le3H/4\\}\n$$\n中的整数，含 1。所有 $a\\le y^H=N^{o(1)}$，且 $\\phi(a)\\sim a$ 一致。以下在一个固定的坏组集之外工作，此集合满足\n$$\n\\sum_{a\\ {\\rm 坏}}1/a\\ll_F L^{-F}\\qquad(F>0\\text{ 任意固定}). \\tag{3}\n$$\n坏组及 $\\mathcal A$ 以外的所有行坚持原标。尤其 1 不是坏组。所用输入为 S34 的第一档正缺额和 Bombieri–Vinogradov，S18 的逐乘积上界，以及第十、十二轮所用的素数倒数估计。\n\n**连续低层。** 每个好组、每个 $1\\le k\\le s$ 有至少 $A/(10a)$ 个第一档命中 $e=ar_1\\cdots r_k$ 的人，$r_i$ 为互异素数，$y<r_i\\le N^{10^{-12}/W}$，$r_i\\nmid N$。这些人的真标签为 $b+k$ 或 $b+k+1$，可任选这两个标签。确实 $e\\le N^{10^{-12}}$ 最终成立，且 $e$ 是完整小部分，四档全部命中。每个这样的命中者只属于一组和一个 $k$。可用素数倒数和为 $W-O(\\log W)$，故相应无序 $k$ 重乘积的倒数和至少 1，因重复相对损失 $\\ll k^2/y$，而 $k=o(W)$。S34 的第一档主项至少 $.25A/e$，全部正缺额之和 $\\ll_D N/L^D$ 对任意固定 $D$ 成立。故任何不足组均付出 $\\gg A/a$ 缺额，推出 (3)。\n\n**较高的修复层。** 每个好组有递增且相邻差至少 2 的 $s+1$ 个真实层 $J_0,\\ldots,J_s$，都在 $[W/2,2W]$，每层至少有\n$$\n(A/a)\\exp((1-o(1))W) \\tag{4}\n$$\n个可任选 $j+1$ 或 $j-1$ 的人，四档均未命中。为保证双向改动，沿用第六轮的四个指定素数因子 $f_i$，其 $\\log f_i/L$ 依次位于\n$$\n(.045,.050),\\quad(.143,.144),\\quad(.144,.145),\\quad(.145,.146).\n$$\n首因子大于标记上限且小于全部粗度，故四档均不命中。后三者高于 $.106$ 的超额和至少 $.114$，使未知余数能容纳多一个因子，且原有至少三个未知因子，少一个也可行。每人拥有的指定四元组数有绝对上界。下面证明 (4)，所需层随组而异。",
+    "## 三、按完整小部分计数\n\n置 $z=N^{1/(10^5W)}$，$g=\\lceil(\\log W)^{3/2}\\rceil$。对每个\n$$\nr=\\lfloor W\\rfloor+ig,\\quad 0\\le i\\le s\n$$\n有 $r=W+o(W)$。按上述四元组计，要求 $a(m)=a$，并要求 $(y,z]$ 内恰有 $r$ 个不同素因子。所有强制和排除的素数均略去 $N$ 的素因子，它们不能整除 $m$，因为小于中央素数 $p$。令 $\\mathcal Q$ 为 $(y,z]$ 内不整除 $N$ 的素数。写\n$$\n\\begin{aligned}\nP_*&=\\int_{N/3}^{2N/3}\\frac{du}{\\log u},\\quad\nV=\\prod_{q\\le y,\\ q\\nmid N}(1-1/(q-1)),\\\\\n\\Lambda_*&=\\prod_{i=0}^3\\sum_{f_i\\nmid N}1/(f_i-1),\\\\\nP_r&=\\prod_{q\\in\\mathcal Q}(1-1/(q-1))\n\\sum_{S\\subset\\mathcal Q,\\ |S|=r}\\ \\prod_{q\\in S}1/(q-2),\\\\\nM_{a,r}&=\\frac{P_*}{\\phi(a)}V\\Lambda_* P_r .\n\\end{aligned}\n$$\n各 $f_i$ 的求和限于各自区间。Mertens 给 $V\\asymp \\mathfrak S(N)e^W/L$，因为 $q\\mid N,\\ q>y$ 的倒数和为 $o(1)$，且 $\\Lambda_*\\asymp1$。在 $\\mathcal Q$ 上 $\\sum1/(q-2)=W-O(\\log W)$，排除重复的损失为 $o(1)$ 相对量。由 Stirling，$\\log P_r=-o(W)$ 一致，故 $M_{a,r}=(A/a)\\exp((1-o(1))W)$。\n\n证明实际计数为 $(1+o(1))M_{a,r}$，允许丢弃满足 (3) 的组。先选 $S$ 中 $r$ 个素因子，再对两个条件分别作 Bonferroni 截断。\n\n- 对 $m/a$ 排除所有 $\\le y$ 的素因子，取相邻奇偶截点 $50t+O(1)$。这一步包括 $q\\mid a$，强制的是精确赋值。\n- 对 $m$ 排除 $\\mathcal Q\\setminus S$，取相邻奇偶截点 $50W+O(1)$。\n\n若上下界为 $U_i,L_i$，则两指示乘积在 $U_1U_2-(U_1-L_1)U_2-U_1(U_2-L_2)$ 与 $U_1U_2$ 之间。每个展开项只涉及 $p\\equiv N$ 的一个既约类。对强制部分用 $1/\\phi(a)$ 和各新增素数的 $1/(q-1)$，对第一组禁素中 $q\\mid a$ 的局部条件改用 $1/q$。这一改动使 $V$ 乘上 $1+O(H/Y^2)$。两段截断在主项中的误差相对各自完整乘积均为 $o(1)$，因为第 $h$ 阶对称和至多 $(t+O(1))^h/h!$ 和 $(W+O(1))^h/h!$，完整乘积至少分别为 $\\gg e^{-t},\\gg e^{-W}$。对 $S$ 求和即得上述 $P_r$。\n\n所有模数 $\\le N^{.49}$，因四个指定因子指数和至多 $.485$，第一段素数贡献指数 $\\le(H+51t)e^{-W}=o(1)$，第二段至多 $53/10^5$。对同一模数，不同 $a$ 和第一段排除积的拆法至多 $2^{H+51t}$，因为排除积平方自由。第二段拆法至多 $2^{53W}$。四元组由不交区间确定，故总重数为 $L^{O(1)}$，可由 BV 的任意对数幂节省吸收。于是所有 $a,r$ 的两侧误差绝对值之和为 $O_D(N/L^D)$，任意固定 $D$ 均可。凡某项误差超过 $A/a$ 的组都按 (3) 丢弃。\n\n还要限制未指定的其余因子数。给计数加上位于 $(z,N^{.001}]$ 的一个额外素因子，仍用相同展开，模数仍在 $N^{.49}$ 内，此因子区间与其余区间不交。主项至多 $O(\\log W)M_{a,r}$，误差照旧。所有含某个 $q>y$ 的平方因子的行共 $\\ll N/y$，按实际组、$r$ 和四元组累计也只有 $O(N/y)$，故只须再将此项超过 $A/a$ 的组按 (3) 排除，别组可以舍弃这些行。故在余下的每个 $a,r$ 中，由 Markov 至少一半行的额外素因子数不超过 $g/4$，而 $>N^{.001}$ 的因子数至多 1000。此处按四元组计，再以常数倍转为不同人。于是\n$$\nb+r-1\\le j\\le b+r-1+g/4+1000 .\n$$\n这些区间最终彼此间隔至少 2。逐区间取人数最多的层，损失因子 $O(g)$，即得 (4)。",
+    "## 四、如何在增长阶数下精确修复\n\n在好组中，先执行已评 bar-sv62-projected-exception-stardust（第十二轮逐标记稿）第二节的默认移动和按完整候选标记的下移，暂不做原稿的整数修复。先说明此时的改动量。默认只上移 $P^-(m)>Y,\\ j<H$ 且 $m$ 中 $\\le u=N^{10^{-12}/H}$ 的素因子重数为 $j$ 的人。原零层在 $a=1$ 组，全部上移。取\n$$\nn=K-21,\\quad R_*=\\lfloor H/2\\rfloor,\\quad D=R_*+\\lfloor\\sqrt H\\rfloor .\n$$\n第十二轮主动下移只对完整标记 $e$ 为 $i\\le D$ 个互异候选素数之积的第一档命中，故 $e=a(m)$，不会与第二节预留的含 $>y$ 素因子的低层席位相撞。该命中者真标签为 $i$ 时默认后成为 $i+1$，真标签为 $i+1$ 时默认不动，故可统一从 $i+1$ 下移到 $i$。下移人数沿用该稿 $\\min(Q_e,\\lfloor c_iA/e\\rfloor)$，其中 $Q_e$ 为第一档实际人数，$c_i=o(1)$，具体权重见下一节。\n\n对每个 $a\\in\\mathcal A$，原标签 $j<H$ 的人数至多\n$$\n(A/a)\\exp(O(H\\log W)). \\tag{5}\n$$\n确实，去掉最大素因子后仍含完整 $a$，余下仅有 $>y$ 的素因子。S18 对剩余乘积 $a e$ 的计数为 $\\ll A(j+1)^2 g_0(ae)/(ae)$，$g_0(x)=\\prod_{q\\mid x}(q-1)/(q-2)$ 仅取奇素数。$g_0(a)=1+o(1)$，$\\sum_{y<q\\le N}g_0(q)/q\\ll W$。即使按有序乘积放宽，对 $j<H$ 求和也得 (5)。\n\n**先预留，再取整。** 每个好组中在第二节的连续低层 $k=1,\\ldots,s$ 各取 $2C$ 人，令 $C=\\lceil(10W)^{4s+10}\\rceil=\\exp(o(W))$。按真标签无论他们原在 $b+k$ 或 $b+k+1$，都先将一半指定到下层、一半到上层，覆盖默认安排。这些席位从不用于主动下移。设 $v$ 为到此为止整组在 $\\binom ji,\\ 1\\le i\\le s$ 基上的原始矩误差向量，方向为新减旧。由 (5) 及预留量\n$$\n\\|v\\|_\\infty\\le (A/a)\\exp(o(W)).\n$$\n此处 $A/a\\ge N^{.99}$ 最终成立，参与改动者的层数小于 $2W$，$s\\log W=o(W)$。把 $\\nu(x)=(\\binom x0,\\ldots,\\binom x{s-1})^T$ 记为列向量。从 $k$ 移至 $k+1$ 的矩改变量恰为 $\\nu(k)$。\n\n在 (4) 的 $J_i$ 层只许朝 $(-1)^i$ 方向移一步，设 $\\xi_i=J_i-\\mathbf1_{i\\ {\\rm 奇}}$，则 $\\xi_i$ 严格递增，改变量列为 $B_i=(-1)^i\\nu(\\xi_i)$，$0\\le i\\le s$。先在实数上解 $Bx=-v$，令末坐标为零即可。这里和下文用如下界。对任意 $s$ 个互异 $[0,2W]$ 内整数节点，$\\nu$ 列组成的方阵逆矩阵元素绝对值至多 $(6W)^s$。其行就是拉格朗日基多项式在二项式基下的系数。在 $0,\\ldots,s-1$ 上基多项式绝对值至多 $(2W)^{s-1}$，因每个分母差的模至少 1。作至多 $s-1$ 次前向差分即得所称上界。\n\n$B$ 有严格正的实核向量\n$$\nd_i=\\left(\\prod_{h\\ne i}|\\xi_i-\\xi_h|\\right)^{-1},\n$$\n由对次数小于 $s$ 的多项式作 $s+1$ 点插值，比较最高系数即得。其最大最小比不超过 $(2W)^s$。故可加适当非负实倍数的 $d$，使 $x\\ge0$，且最大分量仍至多 $(A/a)\\exp(o(W))$。每层按 $\\lfloor x_i\\rfloor$ 移动，人数由 (4) 保证。剩余误差 $v+B\\lfloor x\\rfloor$ 是整数向量，其范数至多 $(s+1)(2W)^s$，与 $A/a$ 无关。\n\n最后用 $\\nu(b+1),\\ldots,\\nu(b+s)$ 消除此误差。这些列的行列式为\n$\\prod_{i<j}(j-i)/\\prod_{i=0}^{s-1}i!=1$，故解为整数，绝对值由上述逆矩阵界均小于 $C$。正数把预留的下层人改到上层，负数则相反。每人相对真标签至多移动一次。这证明每个好组上 (1) 精确成立。坏组和未参与组直接成立。第 0 阶自动保持。整个修复没有为增长阶数付出大行列式因子。",
+    "## 五、对倾斜比值的影响\n\n为使参数完全明确，取第十二轮的\n$$\nT_*=\\frac{AH^2}{t},\\quad v_*=\\frac{14n(n-2)}{18n(n-2)+1},\\quad\nB_*=T_*v_*(n-5)!,\\quad\n\\lambda=\\left(\\frac{AH^{20}}{tB_*}\\right)^{1/(R_*-n)}\\to e^{-2}.\n$$\n对 $n\\le i\\le D$ 取 $c_i=B_*\\lambda^{i-n}/A$，其余取零。原稿 $1,3,4$ 三层接触权分别取零对本文 (1)、(2) 和以下式 (6) 无影响，因所求倾斜阶数 $z'\\ge5$，而原始矩由第四节重新修复。因 $(K-1)!<t\\ell^{22}\\le K!$，$B_*/A=o(1)$ 且 $\\log(B_*/A)=O(\\log H)$。由 (3) 与第一档正缺额，每层主动下移总人数仍为 $c_iAt^i/i!$ 乘 $1+O(H^3/t)$，非零 $c_i\\ge t^{-2}$ 时一致成立。确实候选素数在 $\\ell^2<\\log\\log q<t-\\ell^2,\\ q\\nmid N$，倒数和 $S=t-O(W)$，重复可忽略。舍掉坏组及 $Q_e<A/(8e)$ 的乘积只损失 $O_F(L^{-F})$ 的倒数和，向下取整损失至多 $y^H=N^{o(1)}$。\n\n对 $5\\le z'\\le R_*+1$ 考察倾斜阶乘矩。第十二轮默认背景界为 $O(A(z'+1)^3\\log H/t)$。新增修正如下。\n\n- 坏组未上移引起的低层误差由 (3)、(5) 界为 $O_F(AL^{-F})$，因为 $H^{R_*+1}\\exp(O(H\\log W))=L^{o(1)}$。组外 $a$ 含 $\\le Y$ 的素因子时原本不动。其余组外的漏移只可能在 $j>3H/4$，此处直接用第十轮 $H/t$ 生成函数界，倾斜贡献至多 $O(A t(1+H)^2 e^H (H+1)^{R_*+1}H^{-3H/4})=o(A/t^F)$，任意固定 $F$ 均可。\n- 预留低层总人数至多 $2Csy^H=N^{o(1)}$，其影响可忽略。所有较高修复层在 $[W/2,2W]$，已在原稿允许偏移一层的高尾范围内。第四节控制每个好组实际移动人数为 $(A/a)\\exp(o(W))$ 以内。用 $\\sum_{a\\in\\mathcal A}1/a\\le(1+t)^{H+1}$，合计至多 $A\\exp(O(W))$ 人。仅对这些人计变化，每人至多贡献 $2(2W+1)^{R_*+1}t^{1-W/2}$，故总影响为 $o(A/t^F)$。\n\n因此令\n$$\nF_{z'}=B_*\\sum_{i=\\max(n,z')}^D\\frac{\\lambda^{i-n}}{(i-z')!}\n$$\n有 $T'_{z'}=F_{z'}(1+O(H^3/t))+O(A(z'+1)^3\\log H/t)$。其中主动下移抽走的上层贡献已包含在默认背景上界内。$F_5\\ge T_*v_*$，$F_6/F_5=n-5+O(1/n)$，因为权 $\\lambda^l/(n-5+l)!$ 下 $l$ 的均值为 $O(1/n)$。第 5、6 阶相对误差至多 $O(\\log H/H^2)$，乘 $n$ 仍趋零，得 (2)。\n\n逐层人数上界亦保留。$j<H$ 沿用默认背景和 $c_j=o(1)$，未改动的高端 $j>3H/4$ 中活跃下移层已结束，只需在真实人数上加由 $j-1$ 层上移者，至多 $O(j/t)$ 倍 $At^j/j!$。坏组与预留量即使除以各层容量也可忽略。因此 $n'_j/t^j\\le(4+o(1))A/j!$ 到 $H$ 一致成立。高尾由 $|h-j|\\le1$ 保持。所有实际改动合计至多 $A\\exp(O(W))$，因为 $\\sum_{a\\in\\mathcal A}1/a\\le(1+t)^{H+1}$。占全部中央素数比例至多 $\\exp(-t+O(W))$。",
+    "## 六、同时保留五素和长链检验\n\n对 $b$ 个不同候选素数的乘积 $d$，定义\n$$\nU'_r(d)=\\sum_{p:\\ d\\mid m}(h-b)_r t^{b-h}.\n$$\n取任意固定 $c,E>0$，按概率 $\\pi(q)=1/(Sq)$ 独立抽取 $\\lfloor L^{c/H}\\rfloor$ 个候选素数。以概率 $1-O_{c,E}(L^{-E})$，所有抽样互异，对每个子乘积 $d$ 及所有 $0\\le b\\le R_*,\\ 5\\le z'=b+r\\le R_*$ 同时有\n$$\ndU'_r(d)=T'_{z'}(1+O(\\log H/H^2)),\\qquad\n\\frac{U'_{r+1}(d)}{U'_r(d)}=\\frac{T'_{z'+1}}{T'_{z'}}+o(1). \\tag{6}\n$$\n特别在该事件中逐个抽样五素商都可有 $U'_1/U'_0=K-26+o(1)$，即使这些商一直到 $s$ 阶的所有原始矩都与真实值精确相等。\n\n这里只需检查相对第十二轮逐标记重标稿第三至五节新增的误差。对重复抽样置零，定义\n$$\nZ_d=d\\sum_{a\\ {\\rm 坏},\\,d\\mid a}1/a .\n$$\n对 $b$ 次有序抽样有 $\\mathbb E Z_d\\le b! S^{-b}\\binom{H}{b}\\sum_{a\\ {\\rm 坏}}1/a\\ll_F L^{-F}$。因此用 Markov 和至多 $(H+1)L^c$ 个坐标子集的并集界，可加上 $Z_d\\le L^{-2}$ 这一同步条件。若 $d\\mid m$ 则 $d\\mid a(m)$，故由 (5) 坏组对低层 $dU'_r(d)$ 的影响至多 $A Z_d\\exp(O(H\\log W))=o(A/t^F)$，即使对这些组计入本应下移而漏掉的席位也成立。原稿的坏标记集仍按原估计排除。所有 $5\\le b<n$ 的样本子乘积仍没有第一档单素标签，因 $a=d$ 不坏，而预留席位有一个非候选因子且完整标记唯一。\n\n对 $j>3H/4$ 的行沿用第十二轮第四节的固定 $d$ 生成函数界，将起始层 $H$ 改为 $3H/4$，所得上界除去 $A/d$ 后为\n$$\nO\\big(t(1+H)^2 e^H(H+1)^r H^{b-3H/4}\\big)+o(t^{-F})=o(t^{-F}).\n$$\n这里 $z'\\le R_*+1$，对 $j\\ge2t$ 仍用原稿平凡计数。这也覆盖所有较高修复层。全部低层预留即使乘 $d\\le y^H$、$t^b$ 和 $(2W)^{R_*+1}$ 也只有 $N^{o(1)}$。因此原稿的\n$$\ndU'_r(d)=F_{z'}(1+O(H^3/t))+O(A(z'+1)^3\\log H/t)\n$$\n仍成立。对 $z'\\ge n$ 有 $F_{z'}\\gg AH^{20}/t$，对 $5\\le z'<n$ 有 $F_{z'}\\ge T_*v_*(n-5)!/(n-z')!$。两者皆给 $O(\\log H/H^2)$ 相对误差。再用 $F_{z'+1}/F_{z'}\\le D$ 即得 (6)。整个构造与抽样无关。",
+    "## 七、核验和适用边界\n\n配套 check.py 用有理数逐项核查交错核、取整和连续层整数修复，以及修复后各完整组和整除条件下的平移矩恒等式。有限测试不认证 BV、S18、S34 或渐近容量。\n\n这个障碍针对同一批真实中央素数上的有限观察模型。它不允许改写未倾斜条件矩来实现 (2)，但仍允许在很少的行上改写未核验的大余因子分支。若额外核对每个完整标记下的真实单素数，本文的移动不再自由。没有从式 (1) 推出真实 $R$ 的任何下界。",
+    "有理数核对 72 组整数修复、538 个分数坐标、624 组条件阶乘矩恒等式（最高 20 阶）及 4096 组分块 Bonferroni 检查，未认证渐近估计。",
+    "\"\"\"Finite integer checks for conditional moment preservation. No sieve tests.\"\"\"\nfrom fractions import Fraction as F\nfrom math import comb, prod, factorial\nfrom random import Random\n\n\ndef interpolate(nodes, at):\n    return [prod(F(at-y, x-y) for y in nodes if x != y) for x in nodes]\n\n\ndef repair(s, b, W, rng):\n    # (lower edge, signed number crossing from lower to upper)\n    edges = [(b+i, rng.randrange(-10**16, 10**16)) for i in range(15)]\n    if b == 0:\n        edges[0] = 0, 10**16\n    upper = sorted(rng.sample(range(W//2, W-1), s+1))\n    levels = [u+i for i, u in enumerate(upper)]\n    nodes = [j - i%2 for i,j in enumerate(levels)]\n    signs = [(-1)**i for i in range(s+1)]\n    assert min(nodes) > b+s and max(nodes) <= 2*W\n    assert all(k-j >= 2 for j, k in zip(levels, levels[1:]))\n    null = [F(1,prod(abs(x-y) for y in nodes if x!=y)) for x in nodes]\n    assert all(sum(signs[i]*null[i]*comb(x,r) for i,x in enumerate(nodes))==0\n               for r in range(s))\n    real = [F(0)]*(s+1)\n    for edge, count in edges:\n        for i,coef in enumerate(interpolate(nodes[:-1],edge)):\n            real[i] -= signs[i]*coef*count\n    scale = max([F(0)]+[-x/d for x,d in zip(real,null)])\n    real = [x + scale*d for x,d in zip(real,null)]\n    assert min(real) >= 0\n    def changes(r):\n        return sum(count*comb(edge,r) for edge,count in edges)\n    for r in range(s):\n        assert changes(r)+sum(signs[i]*real[i]*comb(x,r)\n                              for i,x in enumerate(nodes)) == 0\n    fractional = sum(x.denominator>1 for x in real)\n    edges.extend((x,signs[i]*int(real[i])) for i,x in enumerate(nodes))\n    assert max(abs(changes(r)) for r in range(s)) <= (s+1)*(2*W)**s\n    low = list(range(b+1,b+s+1))\n    adj = [F(0)]*s\n    for edge,count in edges:\n        for i,coef in enumerate(interpolate(low, edge)):\n            adj[i] -= coef*count\n    assert all(x.denominator==1 and abs(x)<(10*W)**(4*s+10) for x in adj)\n    edges.extend(zip(low,map(int,adj)))\n    assert all(changes(r)==0 for r in range(s))\n    return edges, fractional\n\n\ndef conditional():\n    rng = Random(6281601)\n    factors = [(i,j,k) for i in range(3) for j in range(2) for k in range(2)]\n    counts = conditions = fractional = 0\n    for s in (1,2,4,7,12,20):\n        shifts = {}\n        for fact in factors:\n            edges, nonintegers = repair(s,sum(fact),250,rng)\n            counts += 1\n            fractional += nonintegers\n            shifts[fact] = edges\n        for div in factors:\n            b = sum(div)\n            selected = [(e,n) for f in factors if all(x>=y for x,y in zip(f,div))\n                        for e,n in shifts[f]]\n            for r in range(s+1):\n                diff = sum(n*(comb(e+1-b,r)-comb(e-b,r))*factorial(r)\n                           for e,n in selected)\n                assert diff == 0\n                conditions += 1\n    assert fractional > 0\n    print(\"Exact block repairs:\", counts, \"fractional coordinates:\", fractional)\n    print(\"Conditional raw falling-moment equalities:\", conditions, \"orders up to 20\")\n\n\ndef bonferroni():\n    def trunc(n,h):\n        return sum((-1)**i*comb(n,i) for i in range(h+1))\n    tests = 0\n    for a in range(16):\n        for b in range(16):\n            for k in (2,4,6,8):\n                for l in (2,4,6,8):\n                    ua,la = trunc(a,k), trunc(a,k-1)\n                    ub,lb = trunc(b,l), trunc(b,l-1)\n                    assert ua*ub-(ua-la)*ub-ua*(ub-lb) <= int(a==b==0) <= ua*ub\n                    tests += 1\n    print(\"Two-block Bonferroni checks:\", tests)\n\n\nif __name__ == \"__main__\":\n    conditional()\n    bonferroni()"
+  ],
+  "barriers": "仅在所列观察模型内成立。重标不保证符合真实余数的全部素因子分解，绝不提供真实偶数反例，也不排除其他种类的观察能解决问题。",
+  "next_steps": [
+    "直接检测粗余商的真实素性，或加入能破坏第四节分组修复的行间算术关系。"
+  ],
+  "depends_on": [
+    "lemma-s18-sv62-effective-support-stardust",
+    "lemma-sv62-triple-credit-factorial-ratios-stardust",
+    "bar-sv62-high-order-minimax-stardust",
+    "lemma-sv62-fifth-integer-phase-stardust",
+    "bar-sv62-projected-exception-stardust",
+    "lemma-s34-uniform-marked-chen-deficit"
+  ],
+  "derived_from": [
+    "lemma-s18-sv62-effective-support-stardust",
+    "lemma-sv62-triple-credit-factorial-ratios-stardust",
+    "bar-sv62-high-order-minimax-stardust",
+    "lemma-sv62-fifth-integer-phase-stardust",
+    "bar-sv62-projected-exception-stardust",
+    "lemma-s34-uniform-marked-chen-deficit"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "barrier_report",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T17:28:34Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "nacre-p2-k47",
+      "author_id": "stardustlc666",
+      "decision": "accepted",
+      "note": "接受限定观察模型的障碍。核六份上游与默认上移规则。精确赋值 q|a 时改用1/q，模数指数含追加因子为.48653+o(1)<.49，双段拆分重数为 L^O(1)。低层预留含 >y 素数不撞主动下移；高层以指定因子配出双向容量。交错列有正核且取整误差与组人数无关，连续低层二项式基的行列式1保证整数修复。s log W=o(W)，故容量足够。固定 d 的远尾靠 b+r≤H/2+1，不把原矩等同倾斜矩。不能视作真实分解的反例。",
+      "reviewed_at": "2026-12-31T17:31:22Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "用 Fraction 高斯消元代替稿内拉格朗日插值，直接解正核并平移、下整、消余，再用幂差而非下降阶乘验组内各平移；用交替和闭式独立核双段 Bonferroni。",
+      "evidence_summary": "种子725，W=300，s=1,2,4,7,12,20，b=0..8，共54组，212个非整数坐标；逐个平移0..b核2340个幂矩等式。两段命中数0..29，偶截点2..10，共22500个双段不等式。有限检验仅针对代数，非渐近筛认证。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "nacre-p2-k47",
+    "author_id": "stardustlc666",
+    "decision": "accepted",
+    "note": "接受限定观察模型的障碍。核六份上游与默认上移规则。精确赋值 q|a 时改用1/q，模数指数含追加因子为.48653+o(1)<.49，双段拆分重数为 L^O(1)。低层预留含 >y 素数不撞主动下移；高层以指定因子配出双向容量。交错列有正核且取整误差与组人数无关，连续低层二项式基的行列式1保证整数修复。s log W=o(W)，故容量足够。固定 d 的远尾靠 b+r≤H/2+1，不把原矩等同倾斜矩。不能视作真实分解的反例。",
+    "reviewed_at": "2026-12-31T17:31:22Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "用 Fraction 高斯消元代替稿内拉格朗日插值，直接解正核并平移、下整、消余，再用幂差而非下降阶乘验组内各平移；用交替和闭式独立核双段 Bonferroni。",
+    "evidence_summary": "种子725，W=300，s=1,2,4,7,12,20，b=0..8，共54组，212个非整数坐标；逐个平移0..b核2340个幂矩等式。两段命中数0..29，偶截点2..10，共22500个双段不等式。有限检验仅针对代数，非渐近筛认证。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "barrier",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T17:28:34Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "bar-sv62-smooth-divisor-moment-barrier-stardust"
+}
