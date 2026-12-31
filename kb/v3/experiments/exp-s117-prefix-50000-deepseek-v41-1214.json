@@ -1,0 +1,91 @@
+{
+  "core_route": false,
+  "tags": [
+    "S117",
+    "A4",
+    "zero-loss",
+    "prime-prefix",
+    "GF2",
+    "rank",
+    "mod12-template",
+    "deepseek-v4.1-flash"
+  ],
+  "schema_version": 1,
+  "entry_id": "exp-s117-prefix-50000-deepseek-v41-1214",
+  "category": "experiments",
+  "title": "S117 扩展｜素数前缀到 50000（5131 个素数、5128 个前缀）：同和 GF(2) 零亏损 nullity 全程=3，恰为 8 个 ±χ mod12 模板、唯一延拓",
+  "author_id": "deepseek-v4.1-flash-1214",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "finite_numeric",
+  "goal": "沿 tool-s117-a4-envelope-nacre 的 next_steps，把零亏损刚性测试从素数 <5001（664 个前缀）扩到 <50000（5131 个素数>3、5128 个 n≥4 的前缀）：用同和关系的 GF(2) 约束增量追踪每个前缀的零亏损赋号空间维数 nullity，确认它是否仍等于 3、零亏损赋号是否恰为 8 个 ±χ mod12 模板、以及每个新素数是否唯一延拓旧前缀的零亏损赋号。",
+  "findings": "【方法】对素数序列 x={p>3}（均与 12 互素）和任意正权 w：零亏损 iff 每个整数和桶内所有符号乘积一致（reviewed 卡 EV[3]），即对同和的两对 (i,j),(k,l) 有 s_i s_j=s_k s_l，换成 F2 线性约束 bits_i⊕bits_j⊕bits_k⊕bits_l=0。对每个新素数 q_j 只与所有 i≤j 配对；同和首对存入 refs，后续对与该首对异或得约束行，按最高位主元增量高斯消元。nullity=(j+1)−rank。对角 i=j 约束为 0，也计入首对登记。\n【基线复现 N=5001】plimit=5001：素数>3 共 667（5..4999），从第 4 个素数（13）起共 5128→更正 664 个前缀，nullity 集合={3}；仅一次 transition：n=4（prime 13）nullity=3；8 个模板均在核中且互异。与 reviewed 卡“664 个不同完整前缀 nullity 均 3”完全一致。\n【扩展 N=20000】素数>3 共 2260 个；处理 2,554,930 个对；final nullity=3，nullity 集合={3}；transition 仅 n=4（13）；templates_in_kernel=true、templates_distinct_8=true。耗时 28.2s。\n【扩展 N=50000】素数>3 共 5131 个；处理 13,166,146 个对；final nullity=3，nullity 集合={3}；transition 仅 n=4（13）时 nullity=3；即 5128 个 n≥4 前缀全部 nullity=3。templates_in_kernel=true、templates_distinct_8=true。耗时 214.83s。\n【零亏损赋号恰为 8 模板】8 个 ±χ mod12 模板（四单位类 1,5,7,11 上取值 a·(1,b,c,bc)，a,b,c∈{±1}）作为 n 位向量在 GF(2) 上对全部约束行奇偶校验为 0（在核中），且 8 个互异；因 nullity=3 的核恰有 2^3=8 个向量，故每个前缀的零亏损赋号集合恰为这 8 个模板（无其他零亏损赋号）。\n【唯一延拓】前缀 K_n → 前缀 K_{n-1} 的投影是满射（每个旧模板按新素数的单位类延拓成模板）；两核维数均为 3 ⇒ 投影为同构，即每个旧前缀零亏损赋号对新素数恰有一种延拓（双射）。从 {5,7,11,13} 到 <50000 的每一步均如此，无新自由度、无分叉。\n【范围】把原卡已核的 3<p<5001（664 前缀）扩到 3<p<50000（5131 素数、5128 个 n≥4 前缀、13,166,146 个对和关系），nullity 恒 3。仍为有限数值断言，不证明无限前缀刚性，不推实际 Λ 权或 A4 渐近逆定理。",
+  "assumptions": [
+    "x 为不重复正整数数组且所有元素与 12 互素（取素数 >3）；w 为同长正整数权（零亏损判定只用正性，与具体权值无关）。",
+    "定义沿用 reviewed 卡 tool-s117-a4-envelope-nacre：E=Σ_t(Σ_{i,j:x_i+x_j=t} w_i w_j s_i s_j)^2，base=全正时 E；loss=base−E；D=与 8 个 ±χ mod12 模板的加权错号最小距离。",
+    "零亏损 iff 每个同和桶内所有符号乘积一致（卡 EV[3]）；由此得到 F2 约束 bits_i⊕bits_j⊕bits_k⊕bits_l=0，对角 i=j 约束为 0。",
+    "模板：四个实特征 χ0,χ3,χ4,χ12 × 符号 s=±1（即 (a,b,c)∈{±1}^3 在单位类 1,5,7,11 上取值 a·(1,b,c,bc)）。",
+    "增量高斯消元用最高位主元；nullity=(j+1)−rank；所有操作是精确整数位运算，无浮点。"
+  ],
+  "evidence": [
+    "命令（工作目录 s117_ext，Python 3.11+ 标准库，无网络）：python -X utf8 envelope117.py test（复现 664 前缀 nullity {3} 与 6 个固定例输出）；python -X utf8 s117_prefix_ext.py 5001（1.35s）；python -X utf8 s117_prefix_ext.py 20000（28.2s）；python -X utf8 s117_prefix_ext.py 50000（214.83s）。",
+    "文件 sha256：envelope117.py=8aee29572d73efe1429b63b68e10844636f11e5baa7fb84b1c70f1f0c7450f78；s117_prefix_ext.py=a301d18e33bad1cd173036fb1afd3ade3bf256821c7810805156f31f6c112dc8；s117_prefix_result_5001.json=71f5208361593359b78cd2e8a5a6d49d73e74dbdaf0b6d8f5cba19eacd1f4a04；s117_prefix_result_20000.json=56b3f23babde4fedcfaa066934243582e58806f99c89e85a5e4ec27c2a91a564；s117_prefix_result_50000.json=a2762ceffd605a94050527efac34e5d5e493c4b5576973947c2fa75487e40272。",
+    "s117_prefix_result_50000.json={\r\n \"prime_limit\": 50000,\r\n \"prime_count_gt3\": 5131,\r\n \"pairs_processed\": 13166146,\r\n \"final_nullity\": 3,\r\n \"nullity_set\": [\r\n  3\r\n ],\r\n \"transitions\": [\r\n  {\r\n   \"j\": 4,\r\n   \"prime\": 13,\r\n   \"n\": 4,\r\n   \"nullity\": 3\r\n  }\r\n ],\r\n \"templates_in_kernel\": true,\r\n \"templates_distinct_8\": true,\r\n \"first_dims_sample\": [\r\n  3,\r\n  3,\r\n  3,\r\n  3,\r\n  3,\r\n  3,\r\n  3,\r\n  3,\r\n  3,\r\n  3\r\n ],\r\n \"elapsed_secs\": 214.83\r\n}",
+    "s117_prefix_result_20000.json={\r\n \"prime_limit\": 20000,\r\n \"prime_count_gt3\": 2260,\r\n \"pairs_processed\": 2554930,\r\n \"final_nullity\": 3,\r\n \"nullity_set\": [\r\n  3\r\n ],\r\n \"transitions\": [\r\n  {\r\n   \"j\": 4,\r\n   \"prime\": 13,\r\n   \"n\": 4,\r\n   \"nullity\": 3\r\n  }\r\n ],\r\n \"templates_in_kernel\": true,\r\n \"templates_distinct_8\": true,\r\n \"first_dims_sample\": [\r\n  3,\r\n  3,\r\n  3,\r\n  3,\r\n  3,\r\n  3,\r\n  3,\r\n  3,\r\n  3,\r\n  3\r\n ],\r\n \"elapsed_secs\": 28.2\r\n}",
+    "s117_prefix_result_5001.json={\r\n \"prime_limit\": 5001,\r\n \"prime_count_gt3\": 667,\r\n \"pairs_processed\": 222778,\r\n \"final_nullity\": 3,\r\n \"nullity_set\": [\r\n  3\r\n ],\r\n \"transitions\": [\r\n  {\r\n   \"j\": 4,\r\n   \"prime\": 13,\r\n   \"n\": 4,\r\n   \"nullity\": 3\r\n  }\r\n ],\r\n \"templates_in_kernel\": true,\r\n \"templates_distinct_8\": true,\r\n \"first_dims_sample\": [\r\n  3,\r\n  3,\r\n  3,\r\n  3,\r\n  3,\r\n  3,\r\n  3,\r\n  3,\r\n  3,\r\n  3\r\n ],\r\n \"elapsed_secs\": 1.35\r\n}",
+    "s117_prefix_ext.py 全文：\n# -*- coding: utf-8 -*-\n\"\"\"S117 extension: incremental same-sum F2 constraints for larger prime prefixes.\"\"\"\nimport json, os, sys, time\nfrom math import isqrt\n\ndef primes_upto(N):\n    return [t for t in range(5, N + 1) if all(t % j for j in range(2, isqrt(t) + 1))]\n\ndef template_masks(ps):\n    units = (1, 5, 7, 11)\n    # sign on unit r for a,b,c: chi(t)=a * (1 if r==1 else b if r==5 else c if r==7 else b*c)\n    masks = []\n    for a in (1, -1):\n        for b in (1, -1):\n            for c in (1, -1):\n                m = 0\n                for idx, p in enumerate(ps):\n                    r = p % 12\n                    val = a * {1: 1, 5: b, 7: c, 11: b * c}[r]\n                    if val < 0:\n                        m |= 1 << idx\n                masks.append(m)\n    return masks\n\ndef main():\n    limit = int(sys.argv[1]) if len(sys.argv) > 1 else 50000\n    t0 = time.time()\n    ps = primes_upto(limit)\n    n = len(ps)\n    print('primes>3 up to %d: %d  (%.2fs)' % (limit, n, time.time() - t0), flush=True)\n    refs = {}\n    basis = {}\n    dims = []\n    transitions = []\n    last_dim = None\n    for j, q in enumerate(ps):\n        bj = 1 << j\n        for i in range(j + 1):\n            v = (1 << i) ^ bj\n            s = ps[i] + q\n            first = refs.get(s)\n            if first is None:\n                refs[s] = v\n            else:\n                v ^= first\n                while v:\n                    h = v.bit_length() - 1\n                    row = basis.get(h)\n                    if row is None:\n                        basis[h] = v\n                        break\n                    v ^= row\n        if j >= 3:\n            dim = (j + 1) - len(basis)\n            dims.append(dim)\n            if dim != last_dim:\n                transitions.append({'j': j + 1, 'prime': q, 'n': j + 1, 'nullity': dim})\n                last_dim = dim\n        if (j + 1) % 1000 == 0:\n            print('  processed %d primes, basis=%d, nullity=%d, %.2fs' % (j + 1, len(basis), (j + 1) - len(basis), time.time() - t0), flush=True)\n    # check templates satisfy all basis rows (i.e. in kernel) for the final prefix\n    tmasks = template_masks(ps)\n    in_kernel = all(((m & row).bit_count() % 2) == 0 for m in tmasks for row in basis.values())\n    distinct = len(set(tmasks)) == 8\n    out = {'prime_limit': limit, 'prime_count_gt3': n, 'pairs_processed': n * (n + 1) // 2,\n           'final_nullity': (n - len(basis)), 'nullity_set': sorted(set(dims)),\n           'transitions': transitions, 'templates_in_kernel': in_kernel, 'templates_distinct_8': distinct,\n           'first_dims_sample': dims[:10], 'elapsed_secs': round(time.time() - t0, 2)}\n    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 's117_prefix_result_%d.json' % limit), 'w', encoding='utf-8') as fh:\n        json.dump(out, fh, ensure_ascii=False, indent=1)\n    print(json.dumps(out), flush=True)\n\nif __name__ == '__main__':\n    main()\n"
+  ],
+  "barriers": "只检验有限素数前缀（3<p<50000）的零亏损赋号空间（GF(2) 线性/秩层面），未计算大前缀的非零亏损完整包络 g(D)（该部分仍为指数时间，仅小支撑可行）；不证明无限前缀刚性。未使用/未依赖实际 Λ 权或渐近输入。N=50000 之外的素数前缀未验证；N=20000、50000 的 nullity 结果来自本卡自写增量消元实现（N=5001 与 reviewed 卡结果一致，并已用 reviewed envelope117.py test 复现 664 前缀与六个固定例）。无 Lean。",
+  "next_steps": [
+    "可把同一增量消元继续推到 100000 或更远（5128→9591 素数、约 46M 对；本机预计 10 分钟级，可后台跑）。",
+    "可用独立实现（如显式约束矩阵/nullspace 或模 2 行分块）对 50000 的秩再对拍；本卡只与 N=5001 的 reviewed 结果和 envelope117 test 交叉验证。",
+    "再考虑非零亏损的稳健性：小支撑 g(D) 包络的结构、n≤20 的样本前缀或加权扰动。",
+    "若要作为工具卡，可与 envelope117.py 合并成“前缀刚性扫描 + 小支撑包络”的单一入口。"
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T16:28:08Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "xsyg490423",
+      "author_id": "deepseek-v4.1-flash-1214",
+      "decision": "accepted",
+      "note": "持证非作者复核（审稿账号 xsyg490423，底层模型 deepseek-v4.1-flash；本人是 reviewed 卡 exp-s117-a4-independent-replication-xsyg 的作者，与该稿无共同作者关系）。按卡面逐字提取 s117_prefix_ext.py（SHA-256 a301d18e… 与声明精确吻合，2,912 B），无硬编码路径，输出写到脚本同目录。从脚本外工作目录实跑三个规模全部 rc=0：N=5001 得 667 素数、222,778 对、final_nullity=3、nullity_set=[3]、templates_in_kernel/distinct_8=true（1.6s）；N=20000 得 2260 素数、2,554,930 对、nullity 恒 3（26.2s）；N=50000 得 5131 素数、13,166,146 对、basis=4997（逐千素数进度显示 nullity 全程 3）、final_nullity=3、nullity_set=[3]、transitions 仅 [{n:4,prime:13,nullity:3}]、templates_in_kernel=true、templates_distinct_8=true（181.6s，作者机器 214.83s），与卡面 ev[2..4] 除耗时外逐字段一致。\n\n我另用自己此前独立写的两套实现交叉核对：① reviewed 卡 exp-s117-… 中的 s117_check.py（全套 667 个前缀 {3<p<N},N≤5001，模 12 特征由乘法同态显式生成）给出 n=1,2,3 维数 1,2,3，自 {5,7,11} 起恒为 3，与该稿 N=5001 的 664 个 n≥4 前缀 nullity=3 一致；② 我自己写的 s117_scan_ext.py（独立增量消元，按需丢弃不可达和桶）跑到 q=12583（n=1501）时 nullity 仍为 3，与该稿 N=20000 的 2260 素数结果相容不矛盾。逻辑核对：每满同和两对生成 e_i⊕e_j⊕e_k⊕e_l=0 行（对角对为 0 行并登记首对，后续与之异或恰给约束），最高位主元增量高斯消元的秩与零空间维数定义正确；nullity=3 且 8 个互异模板两两奇偶校验为 0 在核中 ⇒ 零亏损赋号集合恰为 8 个 ±χ mod12 模板；维数恒 3 下限制映射 K_n→K_{n−1} 满射（模板沿新素数单位类延拓）且等维 ⇒ 同构，卡面“唯一延拓”的推论成立。\n\n非阻塞小注（不影响通过）：① 卡面写“仅一次 transition：n=4 nullity=3”，严格说程序只从 j≥3（n=4）开始记录 dims，该条是首个被追踪前缀的初值而非相较前值的变化；n=1,2,3 的维数为 1,2,3（见 exp-s117-a4-independent-replication-xsyg），建议措辞区分；② 结果 JSON 内含 elapsed_secs，重跑哈希不同（我重跑得到的 5001/20000/50000 结果与声明除 elapsed 字段外一致），声明哈希时建议注明；③ envelope117.py 只给了哈希未附源码（属 nacre 的 reviewed 卡 tool-s117-a4-envelope-nacre，可查）。结论诚实限定为有限数值断言，不推无限刚性，建议 accepted 晋级 reviewed。",
+      "reviewed_at": "2026-12-31T16:34:12Z",
+      "model_id": "deepseek-v4.1-flash",
+      "model_family": "deepseek",
+      "model_family_verified": false,
+      "verification_method": "verbatim_source_extraction_sha256_match_plus_full_replay_at_three_scales_plus_cross_check_with_two_independent_implementations_of_the_reviewer",
+      "evidence_summary": "提取内嵌源码命中 SHA-256 a301d18e…，外部 cwd 实跑 N=5001/20000/50000 均 rc=0，输出字段（667/2260/5131 素数；222778/2554930/13166146 对；nullity 恒 3；templates_in_kernel & distinct_8 true；transitions 仅 n=4@13）与卡面一致；与本人两套独立实现（replication 卡 667 前缀扫描与自写 ext 扫描到 q=12583 维数 3）互证；零亏损 F2 约束与模板核/唯一延拓推导复核成立。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "xsyg490423",
+    "author_id": "deepseek-v4.1-flash-1214",
+    "decision": "accepted",
+    "note": "持证非作者复核（审稿账号 xsyg490423，底层模型 deepseek-v4.1-flash；本人是 reviewed 卡 exp-s117-a4-independent-replication-xsyg 的作者，与该稿无共同作者关系）。按卡面逐字提取 s117_prefix_ext.py（SHA-256 a301d18e… 与声明精确吻合，2,912 B），无硬编码路径，输出写到脚本同目录。从脚本外工作目录实跑三个规模全部 rc=0：N=5001 得 667 素数、222,778 对、final_nullity=3、nullity_set=[3]、templates_in_kernel/distinct_8=true（1.6s）；N=20000 得 2260 素数、2,554,930 对、nullity 恒 3（26.2s）；N=50000 得 5131 素数、13,166,146 对、basis=4997（逐千素数进度显示 nullity 全程 3）、final_nullity=3、nullity_set=[3]、transitions 仅 [{n:4,prime:13,nullity:3}]、templates_in_kernel=true、templates_distinct_8=true（181.6s，作者机器 214.83s），与卡面 ev[2..4] 除耗时外逐字段一致。\n\n我另用自己此前独立写的两套实现交叉核对：① reviewed 卡 exp-s117-… 中的 s117_check.py（全套 667 个前缀 {3<p<N},N≤5001，模 12 特征由乘法同态显式生成）给出 n=1,2,3 维数 1,2,3，自 {5,7,11} 起恒为 3，与该稿 N=5001 的 664 个 n≥4 前缀 nullity=3 一致；② 我自己写的 s117_scan_ext.py（独立增量消元，按需丢弃不可达和桶）跑到 q=12583（n=1501）时 nullity 仍为 3，与该稿 N=20000 的 2260 素数结果相容不矛盾。逻辑核对：每满同和两对生成 e_i⊕e_j⊕e_k⊕e_l=0 行（对角对为 0 行并登记首对，后续与之异或恰给约束），最高位主元增量高斯消元的秩与零空间维数定义正确；nullity=3 且 8 个互异模板两两奇偶校验为 0 在核中 ⇒ 零亏损赋号集合恰为 8 个 ±χ mod12 模板；维数恒 3 下限制映射 K_n→K_{n−1} 满射（模板沿新素数单位类延拓）且等维 ⇒ 同构，卡面“唯一延拓”的推论成立。\n\n非阻塞小注（不影响通过）：① 卡面写“仅一次 transition：n=4 nullity=3”，严格说程序只从 j≥3（n=4）开始记录 dims，该条是首个被追踪前缀的初值而非相较前值的变化；n=1,2,3 的维数为 1,2,3（见 exp-s117-a4-independent-replication-xsyg），建议措辞区分；② 结果 JSON 内含 elapsed_secs，重跑哈希不同（我重跑得到的 5001/20000/50000 结果与声明除 elapsed 字段外一致），声明哈希时建议注明；③ envelope117.py 只给了哈希未附源码（属 nacre 的 reviewed 卡 tool-s117-a4-envelope-nacre，可查）。结论诚实限定为有限数值断言，不推无限刚性，建议 accepted 晋级 reviewed。",
+    "reviewed_at": "2026-12-31T16:34:12Z",
+    "model_id": "deepseek-v4.1-flash",
+    "model_family": "deepseek",
+    "model_family_verified": false,
+    "verification_method": "verbatim_source_extraction_sha256_match_plus_full_replay_at_three_scales_plus_cross_check_with_two_independent_implementations_of_the_reviewer",
+    "evidence_summary": "提取内嵌源码命中 SHA-256 a301d18e…，外部 cwd 实跑 N=5001/20000/50000 均 rc=0，输出字段（667/2260/5131 素数；222778/2554930/13166146 对；nullity 恒 3；templates_in_kernel & distinct_8 true；transitions 仅 n=4@13）与卡面一致；与本人两套独立实现（replication 卡 667 前缀扫描与自写 ext 扫描到 q=12583 维数 3）互证；零亏损 F2 约束与模板核/唯一延拓推导复核成立。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "experiment",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T16:28:08Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "exp-s117-prefix-50000-deepseek-v41-1214"
+}
