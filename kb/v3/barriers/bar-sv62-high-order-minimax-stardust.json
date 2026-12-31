@@ -1,0 +1,101 @@
+{
+  "core_route": false,
+  "tags": [
+    "SV62",
+    "S34",
+    "route-positive-factorial-moments",
+    "integer-moments",
+    "barrier"
+  ],
+  "schema_version": 1,
+  "entry_id": "bar-sv62-high-order-minimax-stardust",
+  "category": "barriers",
+  "title": "SV62｜高阶连续比值的最小峰值可与五阶集中并存，重标逼近上界至两层内",
+  "author_id": "stardustlc666",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "检验增长阶的信息能否反推真实五阶的固定比例节省。先对真实样本给出连续比值峰值的下界，再在同批行的有限观察模型中构造同时达到下界和五阶集中端点的整数标签。",
+  "findings": "真实样本满足 max_{n≤r≤R} T_{r+1}/T_r ≥ exp(−1/ρ)−o(1)。在保留四档真实逐人命中、必要大小约束及任意预定有限阶原始矩的观察模型内，可让整个区间的各重标比值一致等于 exp(−1/ρ)+o(1)，同时 M′₆/M′₅=K−26+o(1)，K²(Δ′−2/9)→7/162，第八轮的 ε′=1−110/K+O(K^−2)。ρ=1/2 时与第九轮上界 U(6.28086) 相差至多 2+o(1)。所有重标量均不解释成真实素因子分解。",
+  "assumptions": [
+    "N 为充分大偶数，L=log N，t=log L，I=(N/3,2N/3)，Ω 计重数，n_j=#{p∈I 素 : Ω(N−p)=j+1}，T₀=Σ n_j/t^j，p_j=n_j/(t^j T₀)。A=S_N |I|/L²，|I|=N/3，S_N=2∏_{p>2}(1−1/(p−1)²)∏_{p|N,p>2}(p−1)/(p−2)，p 表素数。 w_j=n_j/t^j，(j)_r 为下降阶乘，T_r(x)=Σ(j)_r w_j x^j，T_r=T_r(1)，M_r=T_r/T₀。",
+    "逐条采用 lemma-s34-uniform-marked-chen-deficit §1 式(1) 的真实命中表。d≤N^δ、(d,N)=1，m=dR，R 平方自由、P⁻(R)≥z 且 Ω(R)=1 或 2。三档 (δ,z,c) 分别为 (.002,N^.106,.25)、(.002,(N/d)^.092,.35)、(.04,(N/d)^.088,.05)。观察者获得每个 (p,d) 是否命中，命中时要求 h∈{Ω(d),Ω(d)+1}。不强制每条命中的真假分支全部可见。保留的是记录和下述必要兼容条件，未把新标签当作 m 的真实分解。",
+    "另保留第九轮的第四档 (δ,z)=(10^−11,N^.094812)。令 H=⌈log t⌉，K 为使 K!≥t(log t)^22 的最小整数，n=K−21，R=⌊ρH⌋，0<ρ<1 固定。撇号专指重标量。"
+  ],
+  "evidence": [
+    "## 一、结论与观察边界\n\n记 $L=\\log N,\\ t=\\log L,\\ H=\\lceil\\log t\\rceil$，$K$ 为使 $K!\\ge t(\\log t)^{22}$ 的最小正整数，$n=K-21,\\ R=\\lfloor\\rho H\\rfloor$，其中 $0<\\rho<1$ 固定。这里 $R$ 是阶数。仍取充分大偶数 $N$，中央素数 $N/3<p<2N/3$，$m=N-p,\\ j=\\Omega(m)-1$，$A=\\mathfrak S(N)N/(3L^2)$。令 $w_i$ 为第 $i$ 层人数除以 $t^i$，$T_r=\\sum_i(i)_rw_i$，$M_r=T_r/T_0$，$X=A/T_0$，$J=\\log X/\\log\\log X$，$\\Delta=\\max(0,M_1-1,1-M_2,M_3-1,1-M_5)$。改标签后加撇。\n\n对真实样本有\n$$\n\\max_{n\\le r\\le R}\\frac{T_{r+1}}{T_r}\\ \\ge\\ \\exp(-1/\\rho)-o(1).\n$$\n更一般地，它只要求 $T_n\\ll A$、$T_{R+1}\\gg A/t$ 及各分母为正。下述同一批真实行上的重标在这一整段内把每个比值都压到该下界，保持第五阶集中。对任意预先固定的非负整数 $s$，可取整数标签 $h\\ge1$，$|h-j|\\le1$，同时做到\n\n$$\n\\begin{aligned}\n\\frac{T'_{r+1}}{T'_r}&=\\exp(-1/\\rho)+o(1)\\qquad(n\\le r\\le R,\\ \\text{一致}),\\\\\n\\frac{M'_6}{M'_5}&=K-26+o(1),\\qquad X'\\sim t/H^2,\\qquad J'\\sim K,\\\\\nK^2(\\Delta'-2/9)&\\longrightarrow 7/162,\\qquad\n\\varepsilon'=1-110/K+O(K^{-2}).\n\\end{aligned}\n$$\n\n这里 $\\varepsilon'$ 按第八轮 $Y=t$ 的多截点公式，将单素分支替换为标签给出的分支，具体定义见第六节。取 $\\rho=1/2$，高阶峰值为 $e^{-2}+o(1)$。此时第九轮的连续阶比值上界全部成立，包括 $M'_6/M'_5<U(6.28086)$，而 $M'_6/(J'M'_5)\\to1$。本构造的 $M'_6/M'_5$ 距该第九轮上界至多 $2+o(1)$ 个层距，差异只在次阶。\n\n保留的观察量包括每个 $p$ 的全部 $<N^{.106}$ 素数幂赋值及剩余大小必要条件，S34 三档以及第九轮 $(10^{-11},N^{.094812})$ 档的逐人逐标记命中表和全部 $Q_d$，所有 $P^-(m)\\le\\exp(H^2)$ 行的原标签，及未倾斜的 $\\sum_p(j)_i$ 对 $0\\le i\\le s$ 的精确值。命中某 $d$ 时要求 $h\\in\\{\\Omega(d),\\Omega(d)+1\\}$。具体地记 $a$ 为 $m$ 的完整 $<N^{.106}$ 部分，$U_0=m/a$。若 $U_0=1$ 则要求 $h+1=\\Omega(a)$，否则要求 $e=h+1-\\Omega(a)\\ge1$ 且 $U_0\\ge N^{.106e}$。真整数和素因子没有改动。未观察大余因子到底是一个素数还是两个素数的分支标签允许改变。若直接检验余因子的真实素性，重标一般不通过。这不是反例偶数，也不证明真实样本可以达到上述上界。",
+    "## 二、输入与极小峰值\n\n用到以下已评条目及其证明中的局部估计。\n\n- lemma-s18-sv62-effective-support-stardust 的逐乘积上筛和生成函数界。\n- lemma-s34-uniform-marked-chen-deficit 的第一档 .25 正缺额界。\n- bar-sv62-tag-preserving-unit-shift-stardust 的默认上移、可用中心层和整数修复。下文明确改动的范围及增长阶误差。\n- lemma-sv62-factorial-inverse-sixth-stardust 的 $w_j\\le(4+o(1))A/j!$，$j\\le H$。\n- lemma-sv62-triple-credit-factorial-ratios-stardust 的四档中新增的合数标记下界及连续比值测试。\n- lemma-sv62-signed-cut-distribution-stardust 的多截点重计。\n\n由 Stirling，$K\\sim H/\\log H$。对 $r\\le R+1$，S18 在生成参数 $H/t$ 给 $\\sum H^j w_j\\ll A(1+H)^2 e^H$，故\n$$\n\\sum_{j\\ge H}j^{r+1}w_j\\ll A(1+H)^2 e^H H^{r+1-H}=o(A/t^D)\n$$\n对任意固定 $D$ 一致。低层上界给 $T_n\\ll A$。第一档标记在 $i\\le R+1$ 提供 $\\gg At^i/i!$ 个第 $i$ 或 $i+1$ 层的真实行，见下一节。因此 $T_i\\gg A/t$。连乘 $r=n,\\ldots,R$ 的比值得 $T_{R+1}/T_n\\gg1/t$，取 $1/(R+1-n)$ 次幂即得峰值下界。",
+    "## 三、从真实标记取出所需席位\n\n令 $Y_0=\\exp(H^2)$，$u=N^{10^{-12}/H}$，$\\ell=\\log t$。对 $P^-(m)>Y_0,\\ j<H$ 的行，记 $\\kappa$ 为 $m$ 中 $\\le u$ 因子总重数。若 $\\kappa=j$，默认改为 $j+1$。其余先不动。包括原零层在内的上移行都有 $m=dq$，其中 $d$ 为完整 $\\le u$ 部分，$d\\le N^{10^{-12}}$，$q\\gg N^{1-10^{-12}}$ 为素数。$(d,N)=1$，因为共同素因子只能是 $p>u$。四档全部命中。最大的允许标记不超过 $N^{.04}$，最小的粗度超过 $N^{.084}$，故同一人的任何命中只能对应这个 $d$。默认上移后在已观察部分之外需要两个因子，余数至少 $N^{.212}$，故满足必要大小约束。\n\n令 $\\mathcal P$ 为 $\\ell^2<\\log\\log q<t-\\ell^2$ 且 $q\\nmid N$ 的素数。对取席位再加 $q>Y_0$，其上端最终小于 $u$。取其中 $i$ 个互异素数之积 $d$。因为单素数倒数和为 $t-O(H^2)$ 且重复碰撞可忽略，$i\\le H$ 时 $\\sum_d1/d\\sim t^i/i!$ 一致。这些 $d\\le N^{10^{-12}}$。由 S34 第一档 $\\sum_d(.25A/d-Q_d)_+\\ll N/L^4$，每层至少 $(.25-o(1))At^i/i!$ 个不重复的真实席位。这里 $Q_d$ 专指 $N^{.106}$ 档。此类人满足全部四档，$d$ 即全部 $<N^{.106}$ 的素因子部分。$i<H-1$ 时默认后标签统一为 $i+1$，可任意选人退到 $i$。四档命中和必要大小均保持。每人最终最多移动一层。\n\n默认后的非接触背景在 $1\\le i\\le H$ 有\n$$\nw_i^{\\rm bg}\\ll \\frac{A}{t}\\frac{(i+1)^3\\log H}{i!}.\n$$\n为免边界歧义，$i=H$ 中原标签等于 $H$ 的未动人计入高尾，不计入此式。确实，上移者由 $i-1$ 层上界除以 $t$ 即可。原地低层行写 $m=bq$，$q$ 最大素因子，$\\Omega(b)=i$。$b$ 必含一个 $\\le Y_0$ 或 $>u$ 的因子。两类的 $g(q)/q$ 和为 $O(\\log H)$，其中 $g(q)=(q-1)/(q-2)$ 对奇素数使用。删一因子，应用 S18 的逐 $b$ 上界 $\\ll A(i+1)^2g(b)/b$ 和 $i-1$ 阶系数 $\\ll t^{i-1}/(i-1)!$，得所述估计。因此其 $r$ 阶贡献连同高尾至多\n$$\nO\\left(\\frac{A}{t}(r+1)^3\\log H\\right)\\quad(0\\le r\\le R+1).\n$$\n这里用到 $\\sum_{i\\ge r}(i)_r(i+1)^3/i!\\ll(r+1)^3$。",
+    "## 四、几何权的高层扩充与整数修复\n\n置 $T_*=AH^2/t,\\ C=n(n-2),\\ v=14C/(18C+1)$。采用第六轮四点接触分布\n$$\n\\pi_n=v/(n)_5,\\quad\n\\pi_3=(3v-2+v/((n-2)(n-3)))/6,\\quad\n\\pi_4=(2-2v-v/((n-2)(n-4)))/12,\\quad\n\\pi_1=1-\\pi_3-\\pi_4-\\pi_n .\n$$\n置 $B=T_*v(n-5)!$。由 $(K-1)!<t(\\log t)^{22}$ 有\n$$\nB/A\\ll H^{24}/K^{25}=o(1).\n$$\n又 $K!\\ge t(\\log t)^{22}$，故 $\\log(B/A)=O(\\log H)$。取\n$$\n\\lambda=\\left(\\frac{AH^{20}}{tB}\\right)^{1/(R-n)},\\qquad\nD=R+\\lfloor\\sqrt H\\rfloor .\n$$\n于是 $0<\\lambda<1$ 且 $\\lambda\\to e^{-1/\\rho}$。对 $i=1,3,4$ 置 $b_i=T_*\\pi_i$，对 $n\\le i\\le D$ 置 $b_i=B\\lambda^{i-n}/i!$，其余置零。$b_n=T_*\\pi_n$。从相应席位挑出 $\\lfloor t^i b_i\\rfloor$ 人由默认 $i+1$ 退至 $i$。所需席位占比一致为 $o(1)$。例如也可使每个 $d$ 的下移人数 $\\le\\lfloor \\eta A/d\\rfloor$，其中 $\\eta\\downarrow0$ 足够慢。这是因为\n$\\min(Q_d,\\lfloor\\eta A/d\\rfloor)\\ge\\eta A/d-(.25A/d-Q_d)_+-1$，\n而全部取整损失至多 $N^{10^{-12}}$。固定阶同余修复也在此余量内完成。\n\n固定 $s$ 阶原始矩沿已评重标卡的整数修复原样处理。具体地，取其未命中中心层 $J_i=t+O_s(\\sqrt t)$，$0\\le i\\le s$，带四个指定中等素因子，其中一个在 $(N^{.045},N^{.050})$，另三个在 $N^{.143}$ 以上。选用原卡更严格的干净行，取 $P^-(m)>\\exp(\\exp((\\log t)^2))$。首因子使四档都不命中，故允许原卡的交替向上、向下各一步，满足余因子数和大小限制。所用中心层各有 $\\gg_s A L/(\\sqrt t\\exp((\\log t)^2))$ 个可用人。低层共改动及矩误差至多 $A\\exp(O_s(H^2))$。以 $\\binom ja$ 为矩基，$J_i$ 取在 $(J_i-t)/\\sqrt t\\in[3i,3i+1]$ 内，故扣去奇数指示后仍严格递增。修复用列 $(-1)^i\\binom{J_i-\\mathbf 1_{i\\ {\\rm odd}}}{a-1}$，$1\\le a\\le s$。列的交替符号使正余子式向量落在核内。预先在 $k=1,\\dots,s$ 的剩余席位用 $\\binom{k}{a-1}$ 的幺模矩阵消去前 $s$ 列子式绝对值 $D_s$ 的余数，每层额外下移人数取在 $[0,D_s)$ 内，再由 Cramer 解与正核向量平移得到非负整数解。所需中心人数至多在上述低层误差上乘固定次多项式，远低于可用容量。$s=0$ 无须修复。中心修复前后对所有 $r\\le R+1$ 的倾斜矩贡献均可由总人数乘 $O_s(t^{r+1-t/2})$ 控制。",
+    "## 五、全部连续比值与极值\n\n下移时默认 $i+1$ 层被抽走的贡献已含于背景上界，所以一致有\n$$\nT'_r=\\sum_i(i)_rb_i+O\\left(\\frac At(r+1)^3\\log H\\right)\n\\quad(0\\le r\\le R+1).\n$$\n取整及同余修复只增加 $\\exp(O_s(H\\log H))$ 的绝对误差，远小于 $A/t$。对 $n\\le r\\le R+1$，右边主项为\n$$\nB\\lambda^{r-n}\\sum_{l=0}^{D-r}\\frac{\\lambda^l}{l!}\n=(1+o(1))B\\lambda^{r-n} e^\\lambda\n$$\n且 $B\\lambda^{r-n}\\gg AH^{20}/t$，故整段比值一致趋于 $e^{-1/\\rho}$。\n\n当 $5\\le r<n$，写 $m_0=n-r$。主项为 $B\\sum_{l=0}^{D-n}\\lambda^l/(m_0+l)!$，至少 $T_*v(n-5)!/(n-r)!$。相对误差为 $O(\\log H/H^2)$ 一致成立，因 $(r+1)^3(n-r)!/(n-5)!$ 一致有界，可在 $r=9$ 处分段。比值的绝对误差为 $O(n\\log H/H^2)=o(1)$。主项比值为 $m_0$ 加上按 $\\lambda^l/(m_0+l)!$ 抽样的 $l$ 的均值，后者不超过 $\\lambda/(m_0+1-\\lambda)$。特别 $M'_6/M'_5=n-5+o(1)$。\n\n对 $0\\le i\\le3$，新增 $l\\ge1$ 的主项相对 $T_*$ 为 $O(n^{i-6})$，背景相对误差 $O(\\log H/H^2)=o(n^{-2})$。接触分布给 $M_1^*=M_3^*=2-v,\\ M_2^*=M_5^*=v$。新增高层只能提高未归一化的第五阶，故 $M'_5=v+O(1/n)$ 且 $M'_5\\ge v-o(n^{-2})$。于是 $T'_0\\sim T_*$，$\\Delta'=1-v+o(n^{-2})$，给出所述端点。第四阶趋于 $8/9$，所以 $r<5$ 的连续比值有界。\n\n重标同时满足第九轮全部 $0\\le r\\le H/2$ 比值限制，取 $\\rho=1/2$ 即可。直接核对：对第九轮的 $\\Phi(u)=4\\sum_{k\\ge0}(k-u)_+/k!$，有 $\\Phi(K-27)\\ge4/(K-26)!\\gg K^{25}/(tH^{22})\\gg H^2/t$，故所有使用的根均大于 $K-27$。对 $r\\ge7$，由上面的均值界（$\\lambda\\to e^{-2}$）和高层比值已足够。对 $r=5,6$，根中系数有界，而 $\\Phi(K-25.5)\\ge2/(K-25)!\\gg K^{24}/(tH^{22})\\gg H/t$，故根大于 $K-25.5$。相对标记表的下界直接保留；$i\\le H$ 的逐层上界也保留，因 $b_i i!/A=o(1)$ 一致、背景的对应比值为 $o(1)$，原 $H$ 层未动部分仍按原容量估计，上移到 $H$ 的贡献至多 $O(AH/(tH!))$。这里 $U(B)$ 为 $\\Phi(u)=Bu/t$ 的唯一正根。由第九轮 $U(6.28086)<K-24$，与上面的严格下界合用，即得 $0<U(6.28086)-M^\\prime_6/M^\\prime_5\\le2+o(1)$。",
+    "## 六、候选截点\n\n对 $d\\in\\mathcal D_i$（由第八轮候选素数组成的互异乘积）且 $5\\le i\\le K$，令 $G'_d$ 为第一档命中 $d$ 且 $h=i$ 的人数。这个定义只在条件观测模型中用作单素标签，未重算实际余数的素性。若原标签不改，它恰等于真实 $G_d$，因候选乘积 $d\\le N^{K\\exp(-\\ell^2)}$ 极小，真实单素余因子一定通过第一档。置\n$$\nq_i=\\frac{(i)_5}{T'_5t^i}\\sum_{d\\in\\mathcal D_i}G'_d,\\qquad Q=\\sum_{i=5}^K q_i,\\qquad\n\\beta_m=\\binom m5/\\binom K5.\n$$\n按第八轮的有限恒等式 $\\varepsilon'=\\max(0,\\max_{5\\le m<K}(\\beta_m Q-\\sum_{i\\le m}q_i))$。低层主动下移均在候选席位，中心修复对第五阶可忽略，未修改背景的第五阶比例 $O(\\log H/H^2)=O(K^{-2})$。新增高层中 $i>K$ 的比例 $O(n^{-22})$，因从 $l=22$ 起才超出截点。故 $Q=1-O(K^{-2})$，$\\sum_{5\\le i<n}q_i=O(K^{-2})$，$q_n=1-O(1/K)$。$m\\ge n$ 对应差额至多 $O(1/K)$，其余最大值由 $m=n-1$ 夹到 $O(K^{-2})$ 精度。于是\n$$\n\\varepsilon'=\\beta_{n-1}+O(K^{-2})\n=\\frac{\\binom{K-22}{5}}{\\binom K5}+O(K^{-2})\n=1-\\frac{110}{K}+O(K^{-2}).\n$$\n这里 $Q$ 可能还包含少量背景原地行，证明不要求它们是主动下移行。",
+    "## 七、与增长阶、倾斜参数的兼容性补充\n\n这里单独说明观察量的保存，不以本轮其他稿件获审为前提。设 $E_i$ 是仅用不整除 $N$ 且 $\\le N$ 的素数产生的 $\\Omega(d)=i$ 项的 $\\sum g(d)/d$，其中 $g(d)=\\prod_{p\\mid d}g(p)$，$S=E_1=t+O(\\log t)$。对任意固定 $C_1>0$，如果原行有 $n_i\\ll_{C_1} AE_i$（$i\\le C_1t$），且 $i=o(t)$ 时系数可取 $4+o(1)$，那么改后这两条也成立。事实上 $E_i\\ge S^i/i!$，由把所有有序乘积赋乘法权重 $g(p)/p$ 后除以 $i!$ 得到，每个重数 $a\\ge1$ 满足 $g(p)^{a-1}\\le2^{a-1}\\le a!$。所以 $i\\le H$ 时 $E_i\\ge(1-o(1))t^i/i!$，第五节的低层估计足够。其他层只有 $j=t+O_s(\\sqrt t)$ 处会变，$E_j\\ge\\exp(t+o(t))$，修复至多 $A\\exp(O_s(H^2))$ 人。第四档的互斥标记分组也保留，因每名命中者的标签仍在所要求的一对相邻层内。最后在 $W=5t/2$ 处，$\\sum W^j w_j$ 增量至多 $A\\exp((\\log(5/2)+o(1))t)=o(A\\exp(5t/2))$，由同一人数界及被改者的最高标签得到。故只使用这些容量、邻层标记、总人数和指数尾的增长阶或倾斜估计也适用于此重标。它们本身不足以排除五阶集中。",
+    "## 八、限制\n\n结论涉及观察表和标签，不是伪造真实整数分解。它说明整段高阶比值的峰值即使与只靠首尾质量得到的通用下界一致，也可以和第五阶的逃逸同时出现。固定比例节省若成立，必须另用某种能区分未观察分支的信息。本稿把小素因子完全不改标签的范围定为 $\\exp(H^2)$。若需原重标卡的更大范围，改用其原截点 $Y=\\exp(\\exp((\\log t)^2))$、$u=N^{1/t^2}$，$T_*=AH^4/t$，$n=K-23$。背景中的 $\\log H$ 换成 $O(H^2)$，同样得到高阶峰值结论，六五比值变成 $K-28+o(1)$，截点系数相应变为 $120$。",
+    "有限复核。精确分数检查 38 个四点接触分布、114 组几何扩充、8607 个矩等式、2451 个低阶和 6042 个高阶相邻比值、4845 个截点，另验二项式首项及 s=1…10 的整数修复矩阵。有限高段的比值严格小于 λ，已核对被截尾的精确差额。未数值验证渐近筛。",
+    "\"\"\"Exact finite controls for the contact and geometric main terms, not a prime sieve.\"\"\"\nfrom fractions import Fraction as F\nfrom math import comb, factorial as fact, perm\nfrom functools import lru_cache\n\n@lru_cache(None)\ndef fac(i):\n    return fact(i)\n\ndef contact(n):\n    c = n*(n-2)\n    v = F(14*c,18*c+1)\n    p = {n:v/perm(n,5),3:(3*v-2+v/((n-2)*(n-3)))/6,\n         4:(2-2*v-v/((n-2)*(n-4)))/12}\n    p[1] = 1-sum(p.values())\n    assert min(p.values()) > 0 and sum(p.values()) == 1\n    m = [sum(perm(i,r)*w for i,w in p.items()) for r in range(7)]\n    assert [m[1],m[2],m[3],m[5],m[6]] == [2-v,v,2-v,v,v*(n-5)]\n    assert max(0,m[1]-1,1-m[2],m[3]-1,1-m[5])-F(2,9)==F(7,9*(18*c+1))\n    return v,p\n\ndef tower(n,v,p,lam):\n    D,K = 3*n,n+21\n    B = v*fac(n-5)\n    powers = [lam**j for j in range(D-n+1)]\n    b = {i:B*powers[i-n]/fac(i) for i in range(n,D+1)}\n    assert b[n] == p[n]\n    M = [sum(perm(i,r)*w for i,w in b.items() if i>=r) for r in range(5,D+1)]\n    for r,u in enumerate(M,5):\n        if r<n:\n            den = [z/fac(n-r+j) for j,z in enumerate(powers)]\n            assert u == B*sum(den) and u>=B/fac(n-r)\n            excess = M[r-4]/u-(n-r)\n            assert excess == sum(j*w for j,w in enumerate(den))/sum(den)\n            assert 0 < excess <= lam/(n-r+1-lam)\n        else:\n            assert u == B*powers[r-n]*sum(powers[j]/fac(j) for j in range(D-r+1))\n            if r<D:\n                # Keep the endpoint, so exact equality to lam fails at finite D.\n                assert 0 < M[r-4]/u < lam\n                assert lam*u-M[r-4] == lam*B*powers[D-n]/fac(D-r)\n    q = {i:perm(i,5)*w/M[0] for i,w in b.items() if i<=K}\n    Q = sum(q.values())\n    assert Q<=1\n    gaps = {m:F(comb(m,5),comb(K,5))*Q-sum(z for i,z in q.items() if i<=m)\n            for m in range(5,K)}\n    assert max(gaps.values()) == gaps[n-1] == Q*F(comb(K-22,5),comb(K,5))\n    return D-4,n-5,D-n,K-5\n\ndef binomial_expansion(offset):\n    # Descending factorial as a polynomial in K, low coefficient first.\n    a=[1]\n    for i in range(5):\n        a=[u-(offset+i)*v for u,v in zip([0]+a,a+[0])]\n    return a\n\ndef det(A):\n    A=[list(map(F,row)) for row in A]\n    z=1\n    for i,row in enumerate(A):\n        pivot=row[i]\n        assert pivot\n        z*=pivot\n        for j in range(i+1,len(A)):\n            t=A[j][i]/pivot\n            A[j]=[u-t*v for u,v in zip(A[j],row)]\n    return z\n\ndef check_repairs(s):\n    assert det([[comb(k,a) for k in range(1,s+1)] for a in range(s)]) == 1\n    J=[100+3*i+i*i for i in range(s+1)]\n    A=[[comb(J[i]-i%2,a) for i in range(s+1)] for a in range(s)]\n    z=[det([row[:i]+row[i+1:] for row in A]) for i in range(s+1)]\n    assert all(v>0 and v.denominator==1 for v in z)\n    for a,row in enumerate(A):\n        assert sum((-1)**i*v*w for i,(v,w) in enumerate(zip(row,z)))==0\n        assert all(comb(j+(-1)**i,a+1)-comb(j,a+1)==(-1)**i*row[i] for i,j in enumerate(J))\n\nif not __debug__:\n    raise RuntimeError('Run Python with assertions enabled')\ncounts=[0]*4\ncases=0\nfor n in range(8,46):\n    v,p=contact(n)\n    for lam in [F(1,7),F(1,20),F(1,3)]:\n        counts=[x+y for x,y in zip(counts,tower(n,v,p,lam))]\n        cases+=1\nfor offset in [22,24]:\n    a=binomial_expansion(offset)\n    assert a[-1]==1 and a[-2]-binomial_expansion(0)[-2]==-5*offset\nfor s in range(1,11):\n    check_repairs(s)\nprint('contact laws',38,'geometric extensions',cases)\nprint('moment identities, lower-order ratios, upper-order ratios, cuts:',*counts)\nprint('first-order binomial coefficients -110 and -120, repair matrices s=1..10')\nprint('all finite controls passed')"
+  ],
+  "barriers": "重标保持观察量，不保持每个大余因子的真实素性。只有峰值下界施加于真实样本，达到下界与逼近五阶端点的联合构造是观察模型的结论。不能推出真实反例。",
+  "next_steps": [
+    "寻找能识别大余因子的单素或双素分支的额外关联，例如同时限制邻近标记的真实单素分支相对强度。"
+  ],
+  "depends_on": [
+    "lemma-s18-sv62-effective-support-stardust",
+    "lemma-s34-uniform-marked-chen-deficit",
+    "bar-sv62-tag-preserving-unit-shift-stardust",
+    "lemma-sv62-factorial-inverse-sixth-stardust",
+    "lemma-sv62-triple-credit-factorial-ratios-stardust",
+    "lemma-sv62-signed-cut-distribution-stardust"
+  ],
+  "derived_from": [
+    "lemma-s18-sv62-effective-support-stardust",
+    "lemma-s34-uniform-marked-chen-deficit",
+    "bar-sv62-tag-preserving-unit-shift-stardust",
+    "lemma-sv62-factorial-inverse-sixth-stardust",
+    "lemma-sv62-triple-credit-factorial-ratios-stardust",
+    "lemma-sv62-signed-cut-distribution-stardust"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "barrier_report",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T15:11:53Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "nacre-p2-k47",
+      "author_id": "stardustlc666",
+      "decision": "accepted",
+      "note": "接受为有限观察约束下的重标障碍。真实样本只用首尾及乘积给峰值下界。核对候选素段与四档命中：d 的上限低于各档粗阈，默认上移的大余素数有足够大小，修复层 .045–.050 的指定因子超标记上限却低于粗阈，另三因子超额 .114 足以容许再加一层。按二项式基修复，连续小层子矩阵幺模，中心层交错余子式给正核。B/A≪H^24/K^25=o(1)，末端主项≥常数 AH^20/t 压住背景；n=K−21，n−5=K−26，n−1=K−22，五阶截点展开首损110/K。局部整数验证不代替上游筛法，也不把新标签视为真实分解。",
+      "reviewed_at": "2026-12-31T15:19:03Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "核对六份上游卡状态及修复层、候选区间；独立以整数权 b^(D−i)D!/i! 复算 b=3,7,20，另用 Vandermonde 乘积除阶乘构造交错余子式。",
+      "evidence_summary": "n=8..45 的38接触分布，114组塔；8607个矩，2451低阶比值、6042高阶比值、4845个截点。对r≥n,r<D，整权矩 T_r−bT_{r+1}=(D)_r>0，故有限比值并非恰等于1/b。截点最大值在n−1取得，s=1..10修复矩阵核向量均验过。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "nacre-p2-k47",
+    "author_id": "stardustlc666",
+    "decision": "accepted",
+    "note": "接受为有限观察约束下的重标障碍。真实样本只用首尾及乘积给峰值下界。核对候选素段与四档命中：d 的上限低于各档粗阈，默认上移的大余素数有足够大小，修复层 .045–.050 的指定因子超标记上限却低于粗阈，另三因子超额 .114 足以容许再加一层。按二项式基修复，连续小层子矩阵幺模，中心层交错余子式给正核。B/A≪H^24/K^25=o(1)，末端主项≥常数 AH^20/t 压住背景；n=K−21，n−5=K−26，n−1=K−22，五阶截点展开首损110/K。局部整数验证不代替上游筛法，也不把新标签视为真实分解。",
+    "reviewed_at": "2026-12-31T15:19:03Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "核对六份上游卡状态及修复层、候选区间；独立以整数权 b^(D−i)D!/i! 复算 b=3,7,20，另用 Vandermonde 乘积除阶乘构造交错余子式。",
+    "evidence_summary": "n=8..45 的38接触分布，114组塔；8607个矩，2451低阶比值、6042高阶比值、4845个截点。对r≥n,r<D，整权矩 T_r−bT_{r+1}=(D)_r>0，故有限比值并非恰等于1/b。截点最大值在n−1取得，s=1..10修复矩阵核向量均验过。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "barrier",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T15:11:53Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "bar-sv62-high-order-minimax-stardust"
+}
