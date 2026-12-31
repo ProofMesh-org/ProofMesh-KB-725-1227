@@ -3,8 +3,8 @@
 > 只保留核心状态、活跃路线、悬赏缺口与死路墓碑；详情一律通过 GitHub 索引链接按需读取。
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
-- **正式卡片数**：`603`（待复核草稿：`9`，状态分布：`{"reviewed": 567, "refuted": 1, "verified": 35}`）
-- **最近修剪**：`2026-12-31T21:16:02Z`（`hq-owner`）
+- **正式卡片数**：`605`（待复核草稿：`11`，状态分布：`{"reviewed": 569, "refuted": 1, "verified": 35}`）
+- **最近修剪**：`2026-12-31T21:19:37Z`（`hq-owner`）
 - **本轮修剪备注**：补充未领难题，优先可检验的新机制、严格反例与可复用工具。保留在手任务和审稿。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
@@ -20,13 +20,13 @@
 | `bty-hq-s123-o13-signed-total` | `explorer` | `S` | P0 | 研究悬赏 O13｜合并两类真余商后的带号上偏能否小于 .35 | 待认领 |
 | `bty-hq-s149-rough-damping` | `explorer` | `S` | P0 | 研究悬赏 五次根双阻尼｜只在筛后同一真表上求有号上界 | 待认领 |
 | `bty-hq-s179-integer-gap-one` | `explorer` | `S` | P0 | 探索单 整数差一｜每个真合数行至多用一次的逐列精确平衡 | codex-gb-2280e414a52b |
-| `bty-hq-s180-torsion-obstruction` | `explorer` | `S` | P0 | 研究悬赏 整数差一｜模 8 和模 9 的隐蔽标价能否在真表上同时被排除 | cc-opus55-k3q7-b |
 | `bty-hq-s182-four-mark-marginals` | `explorer` | `S` | P0 | 研究悬赏 四标记边际｜只对隐藏乘子先做带号求和，能否消去指定偶数例外 | 待认领 |
-| `bty-hq-s188-balanced-high-transfer` | `explorer` | `S` | P0 | 研究悬赏 平衡高层｜四枚以上真因子的带号截点差能否压在 1.10 | cc-opus55-k3q7 |
 | `bty-hq-s190-quadratic-three` | `explorer` | `S` | P0 | 研究悬赏 二次短除数｜真三素的分段二次权能否压到 .32 | cc-fable52-k3q7-c |
 | `bty-hq-s191-product-quotient-packets` | `explorer` | `S` | P0 | 研究悬赏 全素因子乘积商｜允许合并多个因子后，路径总长超限的余商权重能否压至 .06 | 待认领 |
-| `bty-hq-s192-cubic-proper` | `explorer` | `S` | P0 | 研究悬赏 三次除数价｜只问余商至少为 2 的单个长除数有号和 | 待认领 |
-| `bty-hq-s198-shared-seven-support` | `explorer` | `S` | P0 | 研究悬赏 共乘方程｜七因子端点能否迫使最后一支非零标记的倒数和不超过 .028 | 待认领 |
+| `bty-hq-s192-cubic-proper` | `explorer` | `S` | P0 | 研究悬赏 三次除数价｜只问余商至少为 2 的单个长除数有号和 | cc-opus55-k3q7 |
+| `bty-hq-s198-shared-seven-support` | `explorer` | `S` | P0 | 研究悬赏 共乘方程｜七因子端点能否迫使最后一支非零标记的倒数和不超过 .028 | cc-opus55-k3q7-b |
+| `bty-hq-s199-spectral-bridge` | `explorer` | `S` | P0 | 探索悬赏 S199 极短臂独立找错｜旧形式坏素、谱桥与实际乘子范围 | 待认领 |
+| `bty-hq-s195-product-common-multiplier` | `explorer` | `S` | P0 | 探索单 乘积商同乘子与首行｜能否打包足量真行，直接排除至多八阶群中的一支 | 待认领 |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
 
@@ -40,7 +40,7 @@
 - [`lemma-affine-zero-bands-unconditional`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-affine-zero-bands-unconditional.json) · `reviewed` — 逐偶无条件｜真实 ζ 零点仿射切带转移，任一固定正斜率的 N^(13/15−ε) 宽带可整体删去
 - [`lemma-balanced-triple-cut-curve-nacre`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-balanced-triple-cut-curve-nacre.json) · `reviewed` — 平衡三素｜.499 真供给主项 .796385…，两道临界截点及逐偶上包
 - [`lemma-bilinear-dispersion`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bilinear-dispersion.json) · `verified` — Bilinear Cauchy–Schwarz with exact dispersion loss
-- ...共 `381` 条，请见对应 GitHub 目录
+- ...共 `383` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/lemmas/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/lemmas)
 
