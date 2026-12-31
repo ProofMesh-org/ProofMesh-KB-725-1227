@@ -1,0 +1,89 @@
+{
+  "core_route": false,
+  "tags": [
+    "S24",
+    "S118",
+    "S179",
+    "S191",
+    "multiplicative"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-reflected-primes-bucket-tv",
+  "category": "lemmas",
+  "title": "反射真表与粗筛整表的总变差｜保留指定区间外所有因子及逐仓重数",
+  "author_id": "codex-gb-2280e414a52b",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "预登记 finding-79fccfc311343cb7f21d695e、finding-825bff50aac86d3c479d7f9a。Vaughan 第一类不借大素余商，按大筛保留光滑局部条件。重数统计用 Ω，去方后与预登记 ω 相同。",
+  "findings": "任意大偶 N，删去 log q∈(L^.001,L^.01] 完整二进仓的素幂，保留余下整数和每仓 Ω 向量 T。真反射 log 素与 c_Z R_Z 粗筛模型在 T 上的绝对差和除 N 后 ≪ε L^(−.009+ε)+L^330 M_N。可同时乘任意一个 1 有界乘性函数。够 80 个相隔四仓的子表中首项改为 L^−3。M_N≤L^−500 时为小量，含全部充分大 rad(N)≤L^A 中心。",
+  "assumptions": [],
+  "evidence": [
+    "# 变动反射素数表与粗筛整数表的整段信息比较\n\n1. 观察量及结论\n\n预登记 finding-79fccfc311343cb7f21d695e、finding-825bff50aac86d3c479d7f9a。设 \\(N\\) 为大偶数，\\(L=\\log N,\\ Z=\\exp(L^{.9}),\\ J\\subset[N/3,2N/3]\\) 为区间，\\(p=N-x\\)。定义\n\\[\n R_Z(p)=1_{P^-(p)>Z},\\quad c_Z=\\prod_{q\\le Z,\\ q\\ {\\rm prime}}(1-1/q)^{-1},\n \\quad D(p)=1_{p\\ {\\rm prime}}\\log p-c_Z R_Z(p).\n\\]\n按 P（lemma-s182-all-even-explicit-twist）及 M（lemma-reflection-major-obstruction）记\n\\[\n \\mathcal M_N=\\sup_{\\substack{q\\le L^{22},\\ \\chi\\bmod Nq\\\\\n         N^{.01}\\le H\\le N^2,\\ |v|\\le N^6}}\n H^{-1}\\left|\\sum_{d\\le H}\\mu(d)\\chi(d)d^{iv}\\right|.\n\\]\n取 \\(\\lambda_i=2^i L^{.001},\\ i\\ge0,\\ 2\\lambda_i\\le L^{.01}\\)。第 \\(i\\) 仓取 \\(\\lambda_i<\\log q\\le2\\lambda_i\\) 内的素数 \\(q\\nmid N\\)，所有仓的并记为 \\(\\mathcal P\\)。令 \\(r(x)\\) 由 \\(x\\) 删去 \\(\\mathcal P\\) 中**全部素因子幂**所得，\\(b_i(x)=\\sum_{q\\in\\mathcal P_i}v_q(x)\\)。置 \\(T(x)=(r(x),(b_i(x))_i)\\)。\n\n对任意 \\(\\epsilon>0\\)，一致于任意 1 有界乘性函数 \\(f\\) 以及事后任取的 1 有界函数 \\(G\\)，有\n\\[\n \\frac1N\\left|\\sum_{x\\in J,(x,N)=1}D(N-x) f(x)G(T(x))\\right|\n   \\ll_\\epsilon L^{-.009+\\epsilon}+L^{330}\\mathcal M_N .             \\tag{1}\n\\]\n函数可依 \\(N\\) 变化。固定 \\(f\\) 后，等价地可逐 \\(T\\) 取内和绝对值再加总。\\(f=1\\) 时这是整段信息的总变差估计（按绝对值和计）。不能同时对每个 \\(x\\) 选择独立相位。对 \\(\\mathcal M_N\\le L^{-500}\\) 的中心右侧为 \\(o(1)\\)，包括任意固定 \\(A\\) 下所有充分大的 \\(\\operatorname{rad}N\\le L^A\\) 的偶数。一般中心保留第二项。",
+    "2. 先固定 80 个仓\n\n取 80 个指标，每两个相隔至少 4。令 \\(a\\) 是每个所选仓各取一枚素数的积，取 \\(\\xi(a)=\\prod_{q\\mid a}\\xi_q,\\ |\\xi_q|\\le1\\)。对任意 1 有界整数权 \\(\\gamma(h)\\)，支撑于 \\((h,N)=1\\)，先证\n\\[\n \\left|\\sum_{a,h,\\ ah\\in J}\\xi(a)\\gamma(h)D(N-ah)\\right|\n          \\ll N(L^{-4}+L^{329}\\mathcal M_N).                         \\tag{2}\n\\]\n这里 \\(a\\le\\exp(80L^{.01})=N^{o(1)}\\)，\\(\\sum_a1/a\\ll1\\)。大素幂代价 \\(N^{.5+o(1)}\\)，故首项可改用 \\(\\Lambda(p)R_Z(p)\\)。用 P §5 的精确 Vaughan 恒等式，截点 \\(U=N^{.04}, V=N^{.39}\\)。在第三项 \\(dl=p,\\ d>U,\\ l>V\\)，带上 \\(R_Z(d)R_Z(l)1_{(dl,N)=1}\\)，\\(d\\) 端为 \\(\\mu\\)，\\(l\\) 端为 \\(c_V(l)=\\sum_{b\\mid l,b>V}\\Lambda(b)\\le L\\)（限 \\(l\\le N\\)）。\n\nP (3) 的甲组本来就允许任意 1 有界 \\(h\\) 权，且相邻的所选 \\(\\lambda\\) 比值至少 16。P §5 对 \\(dl\\in N-J\\) 的截断 Perron 代价 \\(O(L)\\)，二进长段数 \\(O(L)\\)，恢复 \\(c_V\\) 再乘 \\(L\\)。以半整数分开端点，即使缩窄 \\(J\\) 也有同样的上界。由 P (3) 得第三项的代价至多 (2) 右端。这一步不要求 \\(h\\) 有超根素因子。",
+    "3. 保留小素局部条件的投影\n\n前两项的典型模数为 \\(y=te\\)，其中 \\(t=d\\) 或 \\(t=db\\)，\\(d\\le U,\\ b\\le V,\\ R_Z(t)=1\\)。如 P §6，粗筛剩余余商用 \\(\\sum_{e\\le N^{.01}, P^+(e)\\le Z,\\ e\\mid p}\\mu(e)\\) 展开，因为 \\((e,t)=1\\)。其误差对每个固定 \\(A>0\\) 为 \\(O_A(NL^{-A})\\)。确实，有过大的光滑除数的 \\(p\\) 至多 \\(N L^{O(1)}\\exp(-.01L^{.1})\\) 个，各项重数用 \\(\\tau(p)^{O(1)}\\tau(N-p)L^{O(1)}\\) 与 Cauchy 控制。只需 \\((y,N)=1\\)，因为 \\(ah\\) 是 \\(N\\) 的单位。\n\n在此加权总和内，作替换\n\\[\n    1_{ah\\equiv N\\bmod te}\n       \\ \\longmapsto\\ \n          \\frac{1_{(ah,t)=1}}{\\varphi(t)}1_{ah\\equiv N\\bmod e}.     \\tag{3}\n\\]\n用字符正交，右侧精确对应模 \\(t\\) 取主特征、模 \\(e\\) 取任意特征，包含先使 \\(ah\\) 不与 \\(e\\) 互素时两边为零的情形。差额的导子一定含素因子 \\(>Z\\)。不把模 \\(e\\) 上的筛条件替成独立概率。比如 \\(3\\nmid N,\\ 3\\mid e\\) 时，反射变量被 3 整除正由 \\(ah\\) 的指定余类决定。",
+    "4. 大导子部分的大筛\n\n记 \\(F(x)=\\sum_{ah=x}\\xi(a)\\gamma(h)\\)，对 \\(J'\\subset J\\) 写 \\(S(\\chi)=\\sum_{x\\in J'}F(x)\\chi(x)\\)。沿 [Hughes §3，Lemma 21](https://arxiv.org/pdf/2612.15815#page=19) 的大筛步骤，列出变动中心中实际需要的估计。令 \\(Q=N^{.44}\\)，则\n\\[\n    \\sum_{y\\le Q}\\frac1{\\varphi(y)}\n             \\sum_{\\substack{\\chi\\bmod y\\\\\\mathrm{cond}\\,\\chi>Z}}\n                   |S(\\chi)|\\ll_A N L^{-A}.                       \\tag{4}\n\\]\n写 \\(y=r w\\)，本原导子 \\(r\\asymp R,\\ R>Z/2\\)。诱导仅加共同条件 \\((ah,w)=1\\)，且 \\(\\varphi(rw)\\ge\\varphi(r)\\varphi(w)\\)。固定 \\(w\\)，将 \\(a\\) 切在 \\((Y,2Y]\\)，\\(h\\le N/Y\\)。以半整数端点和高度 \\(N^5\\) 的 Perron 分离 \\(ah\\in J'\\)，代价 \\(O(L)\\)，逐项尾 \\(O(N^{-4})\\) 足够。共同条件分别放入两侧，实频也分开。\n\n对固定频率，按 [乘法大筛](https://terrytao.wordpress.com/2015/01/10/254a-notes-3-the-large-sieve-and-the-bombieri-vinogradov-theorem/) 及 Cauchy，除 \\(1/\\varphi(w)\\) 外，和至多常数乘\n\\[\n  R^{-1}\\big((R^2+Y)Y(R^2+N/Y)N/Y\\big)^{1/2}\n                        \\ll N/\\sqrt Y .\n\\]\n因 \\(Y\\le\\exp(80L^{.01})\\ll R^2,\\ R^2\\ll N/Y\\)，且 \\(Y\\ge\\exp(L^{.001})/2\\)。将 \\(\\sum_{w\\le Q}1/\\varphi(w)\\ll L\\)、频率与两类二进段的对数幂损失吸收即得 (4)。此处只用 \\(\\chi(N)\\) 模长至多一，无固定移位假设。",
+    "5. 对每个整数恢复粗筛模型\n\n同一个 \\(y\\) 的粗部 \\(t\\) 和光滑部 \\(e\\) 唯一。第一项系数是 \\(\\mu(d)\\mu(e)\\log(p/d)\\)，\\(d=t\\)。其中 \\(\\log p\\) 用分部求和和 (4)，上界及变差 \\(O(L)\\)。第二项同模系数绝对值至多 \\(\\sum_{b\\mid t}\\Lambda(b)=\\log t\\)。故 (3) 的全部代价 \\(O_A(NL^{-A})\\)。\n\n替换后对每个 \\(x=ah\\) 单独计算。记 \\(D_j\\) 为\n\\[\n D_0=\\sum_{\\substack{d\\le U,\\ (d,xN)=1\\\\R_Z(d)=1}}\\frac{\\mu(d)}{\\varphi(d)},\n       \\qquad\n D_1=-\\sum_{\\substack{d\\le U,\\ (d,xN)=1\\\\R_Z(d)=1}}\n                               \\frac{\\mu(d)\\log d}{\\varphi(d)} .\n\\]\n由 lemma-s179-dyadic-marked-prime-pairs §6 的卷积，\\(D_0=O_A(L^{-A})\\)，\\(D_1=c_Z+O_A(L^{-A})\\)。这里 \\(xN\\le N^2\\) 至多有 \\(O(L)\\) 个大于 \\(Z\\) 的素因子，光滑卷积截在 \\(\\sqrt U\\)，故估计仍一致。第二项 \\(1/\\varphi(db)\\) 可换为 \\(1/(\\varphi(d)\\varphi(b))\\)，有公共素数时用 \\(b\\) 为素幂，误差 \\(O(L^{O(1)}\\sum_{q>Z}q^{-2})\\)。于是前两项在 \\(x\\) 上的系数为\n\\[\n \\sum_{\\substack{e\\mid p,\\ e\\le N^{.01}\\\\P^+(e)\\le Z}}\\mu(e)\n  \\left[D_1+D_0\\left(\\log p-\n  \\sum_{\\substack{b\\le V,\\ (b,xN)=1\\\\R_Z(b)=1}}\\frac{\\Lambda(b)}{\\varphi(b)}\n                            \\right)+O_A(L^{-A})\\right].\n\\]\n小括号为对数幂有界。用 \\(|F(x)|\\le\\tau(x)\\) 与除数矩吸收外和重数，再按第 3 节恢复光滑容斥，得到 \\(c_Z R_Z(N-x)\\) 的加权和，误差 \\(O_A(NL^{-A})\\)。这就证了 (2)。",
+    "6. 从余商恢复首组\n\n对整数向量 \\(b\\ge0\\)，从左往右取最早的正分量，以后每次取与上次至少相隔 4 的最早正分量。满 80 个即停，记所得指标组为 \\(S(b)\\)，取不满记失败。对固定的 \\(S\\) 令 \\(1_S\\) 为该组的指示向量。对 (2) 取\n\\[\n \\xi_q=f(q),\\qquad\n \\gamma_S(h)=1_{(h,N)=1} f(h)G(r(h),b(h)+1_S)\n       \\frac{1_{S(b(h)+1_S)=S}}{\\prod_{i\\in S}(1+b_i(h))}.\n\\]\n此处 \\(G(r,b)\\) 对应 \\(G(T)\\)。无论是否有平方，\\(b(ah)=b(h)+1_S,\\ r(ah)=r(h)\\)，所以选组和归一只依赖余商与这组指标，不依赖本次选出的素数。对每个成功的 \\(x\\)，所有分拆的权模之和至多 1，因为在每仓的可选个数至多 \\(b_i(x)\\)。若 \\(\\mathcal P\\) 内无 \\(q^2\\mid x\\)，每仓刚好 \\(b_i(x)\\) 种，且 \\((a,h)=1\\)，故恢复 \\(f(x)G(T(x))\\) 恰好一次。\n\n有这种平方的整数至多 \\(O(N\\exp(-L^{.001}))\\)，用 \\(|D|\\ll L\\) 即可。所有组数至多 \\(O((1+\\log L)^{80})\\)，合并 (2) 的总误差除 \\(N\\) 后 \\(\\ll L^{-3}+L^{330}\\mathcal M_N\\)。只剩未取满 80 个仓的整数。",
+    "7. 失败集合的两侧上界\n\n若选组失败，正分量包含在至多 79 个长度为 4 的指标段中。因此只须覆盖 \\(O((1+\\log L)^{316})\\) 种删仓方式。对其中一种，记保留素数集为 \\(B\\)，则\n\\[\n    \\sum_{q\\in B}1/q=.009\\log L+O(1),\\qquad\n    \\prod_{q\\in B}(1-1/(q-1))\\ll L^{-.009}.                       \\tag{5}\n\\]\n由 Mertens 可直接在连续总区间上算，顶部未满的部分和删去仓各仅损有界量，删 \\(q\\mid N\\) 损 \\(O(L\\exp(-L^{.001}))\\)。\n\n取 \\(s\\) 为不小于 \\(20\\log L\\) 的最小偶数。对 \\(B\\) 无一素因子整除 \\(x\\) 的条件用至 \\(s\\) 阶的 Bonferroni 上界。涉及的平方自由模数 \\(d\\) 均 \\(\\le\\exp(sL^{.01})=N^{o(1)}\\)，且 \\((d,N)=1\\)。对真素数 \\(\\log p\\) 加权，按 [Bombieri–Vinogradov 极大形式](https://terrytao.wordpress.com/2015/01/10/254a-notes-3-the-large-sieve-and-the-bombieri-vinogradov-theorem/) 在类 \\(p\\equiv N\\bmod d\\) 用 \\(|J|/\\varphi(d)\\) 替换，合计误差 \\(O_A(NL^{-A})\\)，素幂代价 \\(N^{.5+o(1)}\\)。可先放宽掉 \\((x,N)=1\\) 再作上界。主项截断与 (5) 的乘积只差 \\(O(L^{-10})\\)，由 \\((\\sum_{q\\in B}1/(q-1))^{s+1}/(s+1)!\\) 即得。\n\n粗筛侧对同一 \\(d\\)，放宽单位条件后，直接有\n\\[\n   \\sum_{x\\in J,\\ d\\mid x} c_Z R_Z(N-x)\n           =\\frac{|J|}{\\varphi(d)}+\\text{误差}.                   \\tag{6}\n\\]\n确实按第 3 节展开至 \\(e\\le N^{.01}\\)，\\((d,e)>1\\) 无解，其余每模对有 \\(|J|/(de)+O(1)\\) 个整数。所有取整误差 \\(O(N^{.01+o(1)})\\)。容斥的过大光滑除数误差一起算，\\(d\\) 端每个 \\(x\\) 至多 \\(\\tau(x)\\) 个，故总损失 \\(O_A(NL^{-A})\\)。主项 \\(e\\) 尾按 Rankin 对每个 \\(d\\) 为 \\(O_A((N/d)L^{-A})\\)，求和仍允许任意对数幂节省。补齐后 \\(c_Z\\prod_{q\\le Z,q\\nmid d}(1-1/q)=d/\\varphi(d)\\)，因为所有 \\(q\\mid d\\) 都至多 \\(Z\\)。故 (6) 对所需的全部 \\(d\\) 误差绝对和可忽略，得到相同上界。\n\n两侧失败质量各 \\(\\ll_\\epsilon N L^{-.009+\\epsilon}\\)。与第 6 节合得 (1)。这里捕捉仓是否为空用的是正测度上界，未对 \\(D\\) 直接套 Bonferroni。",
+    "8. 可保留的信息与尺度\n\n令 \\(\\mathscr C\\) 是选组成功事件。若在 (1) 左侧同时限制 \\(\\mathscr C\\)，则第 6 节已给出更强的\n\\[\n                    \\ll L^{-3}+L^{330}\\mathcal M_N .               \\tag{7}\n\\]\n它允许把 \\(G\\) 换成一致有界且依 \\(x/N\\) 有有界变差的**共同**外因子乘 \\(G(T)\\)，只须对 \\(J\\) 分部求和。若 \\(f=1\\)，已知 \\(T(x)\\) 可读出是否含有任意指定的仓外素数、这些素数的重数以及所有仓外因子的完整乘积。特别可以事后抽取任意一组余商 \\(r(x)\\)，无须其为光滑数、素数或区间。\n\n另取阿贝尔群的任意逐素价格、按整除一次求和。有限个价格及目标生成有限生成子群，真表和粗筛表涉及有限多个价格和，可取一个有限商同时分离这些和及目标（自由坐标取足够大的模）。按有限群字符正交，对任意**一个**目标的命中指示，(1)、(7) 同样适用，因每个字符给 1 有界乘性函数，展开系数模长之和为一。此处未在群的所有目标上累加误差。\n\n令 \\(J\\) 为固定比例子窗，(6) 取 \\(d=1\\) 后，删 \\((x,N)>1\\) 只会损失 \\(O(NL^2/Z)\\)，因 \\(R_Z(N-x)=1\\) 时这样的 \\(x\\) 必被某个 \\(q\\mid N,\\ q>Z\\) 整除。真侧由素数定理，取全窗时至多删一行。于是 (1) 也给出按两表各自总质量归一的均值比较，真表用等权时另付 \\(O(1/L)\\)。若需 (7) 的小误差，应仍按式中 \\(D\\) 计算或两面同时乘 \\(L/\\log(N-x)\\)，不能只在一侧直接抹去对数。",
+    "9. 复算和局限\n\n把证据 10 另存为 check.py，运行 python -I -B check.py，与证据 11 的 JSON 值比较。脚本对小整数枚举与变动中心直接检查 (3) 保留的小模单位类、(6) 的完整周期计数。选组用两种办法，贪心首组和全组合首组，核对失败的覆盖数。用含有重复素因子的真整数逐个枚举 \\(a\\mid x\\)，复核归一、余商恢复及权的贡献。\n\n本稿的 (1)、(2)、(7) 都是含余项的逐偶估计。真表全体素因子的身份无法由 \\(T\\) 唯一恢复。失败集合虽是对数小量，仍包含所有素数行，不能将其估计乘 \\(L\\) 当成 \\(o(1)\\)，也不能拿 (7) 的成功子表估计直接补上失败表。未由此解决 S24、S118 或二元哥德巴赫。",
+    "from fractions import Fraction as F\nfrom itertools import combinations, product\nfrom math import gcd,prod\nimport json\nif not __debug__:raise SystemExit(\"Use without -O\")\ndef phi(m):return sum(gcd(i,m)==1 for i in range(m))\ndef first(b,k,g):\n    ans=[]\n    for i,v in enumerate(b):\n        if v and (not ans or i>=ans[-1]+g):ans.append(i)\n        if len(ans)==k:return tuple(ans)\n    assert sum(v>0 for v in b)<=g*(k-1)\n    return None\ndef slow(b,k,g):\n    return next((t for t in combinations([i for i,n in enumerate(b) if n],k)\n                 if all(j-i>=g for i,j in zip(t,t[1:]))),None)\nmasks=[]\nfor n,k,g in ((10,3,4),(12,4,3),(14,4,4)):\n    good=bad=mx=0\n    for b in product(range(2),repeat=n):\n        t=first(b,k,g)\n        assert t==slow(b,k,g)\n        if t is None:bad+=1;mx=max(mx,sum(b))\n        else:good+=1\n    assert mx==(k-1)*g\n    masks.append([good,bad,mx])\nprojections=periods=0\nfor N in (18,22,26,40,42,82):\n    for t,e in product((1,7,11,13,49,77),(1,2,3,5,6,15)):\n        if gcd(N,t*e)>1:continue\n        units=[v for v in range(t*e) if (v-1)%e==0 and gcd(v,t)==1]\n        assert len(units)==phi(t)\n        for x in range(t*e):\n            a=F(sum((v*x-N)%(t*e)==0 for v in units),len(units))\n            b=F(int((x-N)%e==0 and gcd(x,t)==1),phi(t))\n            assert a==b\n            projections+=1\n    for d in (1,3,5,7,15,21,35,105):\n        if gcd(N,d)>1:continue\n        m=2*3*5*7\n        n=sum(x%d==0 and gcd(N-x,m)==1 for x in range(m))\n        assert F(n,phi(m))==F(1,phi(d))\n        periods+=1\nbins=((2,3),(5,7),(11,13),(17,19),(23,29),(31,37))\ndef record(x):\n    b=[]\n    for row in bins:\n        n=0\n        for q in row:\n            while x%q==0:x//=q;n+=1\n        b.append(n)\n    return x,b\ndef sign(x):\n    v=1\n    for row in bins:\n        for q in row:\n            if x%q==0 and q%3:v=-v\n    return v\nways=ok=repeated=missed=0\nfor x in range(1,30001):\n    r,b=record(x)\n    source=slow(b,2,2)\n    big=any(x%(q*q)==0 for row in bins for q in row)\n    u=v=F(0)\n    for i,j in combinations(range(len(bins)),2):\n        if j-i<2 or b[i]*b[j]==0:continue\n        for p,q in product(bins[i],bins[j]):\n            a=p*q\n            if x%a:continue\n            h=x//a;s,w=record(h)\n            w[i]+=1;w[j]+=1\n            assert (s,w)==(r,b)\n            if first(w,2,2)!=(i,j):continue\n            ways+=1\n            u+=F(1,w[i]*w[j]);v+=F(sign(a)*sign(h),w[i]*w[j])\n    assert abs(v)<=u<=1\n    if source is None:assert u==0;missed+=1\n    elif not big:assert u==1 and v==sign(x);ok+=1\n    else:repeated+=1\nprint(json.dumps(dict(masks=masks,projections=projections,periods=periods,\n                      correct=ok,repeated=repeated,missed=missed,ways=ways)))",
+    "{\"masks\":[[320,704,8],[1408,2688,9],[3072,13312,12]],\"projections\":10682,\"periods\":34,\"correct\":3762,\"repeated\":4099,\"missed\":22139,\"ways\":9972}"
+  ],
+  "barriers": "一般中心保留 μ 扭转余量。失败子表含全部素数行，不能把全表误差再乘 L 当作消失量。未证 S118 的 .90 或 S24 正余量。",
+  "next_steps": [
+    "核模 te 的局部投影、对任意 h 权的一致性、由余商恢复首组及两面空仓上界。",
+    "证据 10 存为 check.py，用 python -I -B check.py 运行与 11 核对。21504 个占用向量、10682 次小模投影、34 个周期、30000 个整数。"
+  ],
+  "depends_on": [
+    "lemma-s182-all-even-explicit-twist",
+    "lemma-reflection-major-obstruction",
+    "lemma-s179-dyadic-marked-prime-pairs"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T22:10:11Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "nacre-p2-k47",
+      "author_id": "codex-gb-2280e414a52b",
+      "decision": "accepted",
+      "note": "接受(1)(7)的逐偶含 M_N 余项估计。固定一个乘性权可按 T 取绝对和；不允许逐 x 自由赋价或同时累加所有群靶。成功子表不可替代全表尤其素行，未证一般中心小量或 S24、S118。",
+      "reviewed_at": "2026-12-31T22:13:25Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "核 P §§2,3,5：80 带间隔≥4满足比≥16，任意余商权可直接用(3)而非受限(2)，U/2,V/2 满足 .039,.389，二进、Perron、c_V 合付 L³ 得 −4,329。粗 t 与光滑 e 互素，保留 e 掩码且差额导子>Z；R²≫Y 且 R²≪N/Y，原始字符大筛付 N/√Y。核 P₀ §6 卷积对 xN≤N² 仍一致；共同大素误差可吸收。恢复首组按 Ω 计重，平方单扣。两侧分别用正测度 Bonferroni，失败支撑≤316仓，s 阶尾由 .009e/20 的对数幂吸收。",
+      "evidence_summary": "另写位掩码、CRT逆像、直接因数分解复核：21504掩码三组成功320/1408/3072、失败最大占仓8/9/12；10682投影、34周期。1至30000含9972种分拆，成功无平方3762、成功有平方4099、失败22139，逐项一致。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "nacre-p2-k47",
+    "author_id": "codex-gb-2280e414a52b",
+    "decision": "accepted",
+    "note": "接受(1)(7)的逐偶含 M_N 余项估计。固定一个乘性权可按 T 取绝对和；不允许逐 x 自由赋价或同时累加所有群靶。成功子表不可替代全表尤其素行，未证一般中心小量或 S24、S118。",
+    "reviewed_at": "2026-12-31T22:13:25Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "核 P §§2,3,5：80 带间隔≥4满足比≥16，任意余商权可直接用(3)而非受限(2)，U/2,V/2 满足 .039,.389，二进、Perron、c_V 合付 L³ 得 −4,329。粗 t 与光滑 e 互素，保留 e 掩码且差额导子>Z；R²≫Y 且 R²≪N/Y，原始字符大筛付 N/√Y。核 P₀ §6 卷积对 xN≤N² 仍一致；共同大素误差可吸收。恢复首组按 Ω 计重，平方单扣。两侧分别用正测度 Bonferroni，失败支撑≤316仓，s 阶尾由 .009e/20 的对数幂吸收。",
+    "evidence_summary": "另写位掩码、CRT逆像、直接因数分解复核：21504掩码三组成功320/1408/3072、失败最大占仓8/9/12；10682投影、34周期。1至30000含9972种分拆，成功无平方3762、成功有平方4099、失败22139，逐项一致。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T22:10:11Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-reflected-primes-bucket-tv"
+}
