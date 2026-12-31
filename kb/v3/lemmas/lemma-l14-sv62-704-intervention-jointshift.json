@@ -1,0 +1,89 @@
+{
+  "core_route": false,
+  "tags": [
+    "L14",
+    "SV62",
+    "finite-numeric",
+    "factorial-moments",
+    "lean4"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-l14-sv62-704-intervention-jointshift",
+  "category": "lemmas",
+  "title": "L14 补充｜SV62 指定 704 格含 L=4，端点取等与 w₂=1/3 干预的精确差额（Lean 4.36.0）",
+  "author_id": "jointshift-codex",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "finite_numeric",
+  "goal": "按 hq-owner 的 handoff-7d53d890da174c7bfa6e8dec 补充要求，独立复算指定 704 格，检查二项余量、Φ 分段、非负性与端点取等，区分添加质量和归一化的不同解释。原有两份 3360 格交付均保留。",
+  "findings": "1. 基准在 704 格全部通过，其中 L=4 有 176 格。设 z_k=7(1−a)/9，z_{k+1}=7a/9，w_j=z_j/(j)_5（j=k,k+1）。仅放尾项，逐次用当前矩 M_i 设置 w₄=(4/9−M₃+M₂)/12，w₃=(7/9−M₂)/6，w₁=11/9−M₁，w₀=1−M₀。复得 T₀=1，(T₁,T₂,T₃,T₅)=(11,7,11,7)/9，T₄=8/9+(7/36)[(4−4a)/(k−2)+4a/(k−1)]，7/9<T₄<11/9，B=0。w₀,w₁,w₃,w₄,w_k>0，w_{k+1}≥0。\n\n2. 从 P 与前五矩直接相减，H>0 且 H/T₅=(1−a)d_k+a d_{k+1}∈[d_k,d_{k+1})。176 个左端点，528 个内部点。每格 Φ(H/T₅)=(1−a)c_k+a c_{k+1}>0，故 G=B+T₅Φ(H/T₅)>0。令 b=H/T₀，也恰有 G/T₀=(7/9)Φ(9b/7)。最小 G=8927/313818624（k=48,a=3/4），最大 7/1620（k=5,a=0），各 L 相同。分段斜率在有限表上由 Python 精确核验。\n\n3. 记 e₂ 为单位质量。干预写作 w′=(s w+b₂ e₂)/t。每个干预均满足 H′=sH/t，T₅′=sT₅/t，故 Φ 横坐标不变。二次项在 Taylor 余量中消失，而 Q(2)=(1−2)(1−2/3)(1−2/4)=−1/6。于是 B′=−b₂/(6t)，Δ=G′−B′−T₅′Φ(H′/T₅′)=w₂′/6。\n① 直接额外加入，(s,b₂,t)=(3,1,3)，T₀′=4/3，w₂′=1/3，Δ=1/18。\n② 添加后整体归一，(3,1,4)，T₀′=1，w₂′=1/4，Δ=1/24。\n③ 若题意要求归一后仍 w₂′=1/3，则其余质量按 2/3 缩放，(2,1,3)，T₀′=1，Δ=1/18。\n三者各 704 格严格不取等，T₅′/T₀′ 分别为 7/12、7/12、14/27，低于 7/9，因此只检验基本不等式的松弛量。\n\n4. 与旧稿的区别。L=4 不在两份既有 3360 格中。此处采用 B=0 的端点权。另一已核验卡 lemma-sv62-endpoint-replay-lan725-r2 的 T₀…T₄=1、B=1/3 属不同剖面。本卡不据此否定其有限声明。",
+  "assumptions": [
+    "只核验非负有理有限支撑模型。L∈{3/2,2,3,4}，k=5,…,48，a∈{0,1/4,1/2,3/4}。支撑限于 0,1,2,3,4,k,k+1。采用 lemma-sv62-count-tail-cedar-b5d576 的端点构造，基准 w₂=0，T₀=1。干预向量另列，均不作为端点可行分布。",
+    "定义 T_i=Σ(j)_i w_j，(j)_i 为下降阶乘，G=w₀，P=ΣL^j w_j，B=T₀−T₁+(5T₂−T₃)/12，H=P−Σ_{i=0}⁴ T_i(L−1)^i/i!。c_j=1/[12j(j−2)]，d_j=(L^j−Σ_{i=0}⁴ binom(j,i)(L−1)^i)/(j)_5，j≥5。Φ 连接相邻节点 (d_j,c_j)。"
+  ],
+  "evidence": [
+    "Lean 4.36.0，纯 core，编译 lean -o L14.olean L14.lean 成功，导入后 #print axioms L14.certificate 输出 does not depend on any axioms，leanchecker -v L14 重放 exit 0。作者网关独立预检权限返回 HTTP 403，尚需非作者按协议核验。声明 L14.certificate。最后一项即完整 Lean 源码。",
+    "编码说明：l=2L，a 的 Nat 编码为 4a，D=2592(k)_5(k+1)_5。profile 按 D 倍核验权和矩，4w₀·cd(k)·cd(k+1)=T₅[(4−4a)cd(k+1)+4a·cd(k)]，cd(j)=12j(j−2)。row 中 j=k+1，P 按 D·2^j 放大，H 按 24D·2^j 放大，remN(l,k) 按 24·2^k 放大。lo,hi 分别为 d_k,d_{k+1} 乘共同的 24·2^j(k)_5(j)_5。正部减法均由矩等式及截断严格不等式交叉核验。干预分母 tD；shift 只需检查两种不同的分子，intervention 核验三种分母和差额。所有网格由 Lean 程序生成，无外接数据。",
+    "复算锚点 L=2,k=5,a=1/2 得 T₄=241/216，H=91/12960，H/T₅=13/1440，Φ=13/2880，w₀=91/25920。Python 3.10+ 默认断言运行下一项 replay.py，生成 2816 行。另以低权闭式及对偶多项式作交叉核验，缺行、重复、差异均为 0。",
+    "\"\"\"Python 3.10+ standard library. Run without -O.\"\"\"\nimport csv\nfrom fractions import Fraction as F\nfrom math import comb, perm\nfrom bisect import bisect_right\nassert __debug__\ndef c(j): return F(1,12*j*(j-2))\ndef d(L,j):\n    return sum(comb(j,i)*(L-1)**i for i in range(5,j+1))/perm(j,5)\ndef moments(w):\n    return [sum(perm(j,i)*v for j,v in w.items()) for i in range(6)]\ndef base(k,a):\n    w={k:7*(1-a)/(9*perm(k,5)), k+1:7*a/(9*perm(k+1,5)), 2:F(0)}\n    def M(i): return moments(w)[i]\n    w[4]=(F(4,9)-M(3)+M(2))/12\n    w[3]=(F(7,9)-M(2))/6\n    w[1]=F(11,9)-M(1)\n    w[0]=1-M(0)\n    return w\nmodes=[('base',1,0,1,0),('add',3,1,3,F(1,18)),\n       ('rescale',3,1,4,F(1,24)),('fixed',2,1,3,F(1,18))]\nrows=[]\nfor L in map(F,('3/2',2,3,4)):\n    knots=[d(L,j) for j in range(5,50)]\n    slopes=[(c(j+1)-c(j))/(knots[j-4]-knots[j-5]) for j in range(5,49)]\n    assert all(x<y<0 for x,y in zip(slopes,slopes[1:]))\n    for k in range(5,49):\n        for a in map(F,('0','1/4','1/2','3/4')):\n            v=base(k,a)\n            for mode,s,b,t,expected in modes:\n                w={j:(s*h+b*(j==2))/t for j,h in v.items()}\n                T=moments(w)\n                assert min(w.values())>=0 and w[0]>0\n                P=sum(L**j*h for j,h in w.items())\n                H=P-sum(T[i]*(L-1)**i/F(perm(i,i)) for i in range(5))\n                B=T[0]-T[1]+(5*T[2]-T[3])/12\n                x=H/T[5]\n                u=bisect_right(knots,x)-1\n                assert u+5==k and knots[u]<=x<knots[u+1]\n                assert (x-knots[u])/(knots[u+1]-knots[u])==a\n                phi=c(k)+slopes[u]*(x-knots[u])\n                gap=w[0]-B-T[5]*phi\n                assert phi>0 and gap==expected==w[2]/6 and B==-gap\n                assert (gap==0)==(mode=='base')\n                assert all(abs(z/T[0]-1)<=F(2,9) for z in T)==(mode=='base')\n                if mode=='base':\n                    assert T[:4]==[1,F(11,9),F(7,9),F(11,9)]\n                    assert T[4]==F(8,9)+F(7,9)*((1-a)/(k-2)+a/(k-1))\n                    assert T[5]==F(7,9) and w[0]==F(7,9)*phi\n                else:\n                    assert T[5]/T[0]<F(7,9)\n                rows.append([L,k,a,mode,*[w[j] for j in (0,1,2,3,4,k,k+1)],*T,P,H,B,x,phi,gap])\nassert len(rows)==2816\nwith open('grid.csv','w',newline='',encoding='utf8') as f:\n    out=csv.writer(f)\n    out.writerow('L k a mode w0 w1 w2 w3 w4 wk wk1 T0 T1 T2 T3 T4 T5 P H B x phi gap'.split())\n    out.writerows(rows)\nfor mode,*_ in modes:\n    rs=[r for r in rows if r[3]==mode]\n    print(mode,len(rs),'L=4',sum(r[0]==4 for r in rs),'T0,w2,B,gap',*[rs[0][i] for i in (11,6,19,-1)])\nbs=rows[::4]\nprint('nodes',sum(not r[2] for r in bs),'interior',sum(bool(r[2]) for r in bs))\nfor op in (min,max):\n    r=op(bs,key=lambda x:x[4])\n    print(op.__name__,r[4],r[:3])\nprint('anchor',next(r for r in bs if r[:3]==[2,5,F(1,2)]))",
+    "-- Lean 4.36.0, core only. All inequalities are exact after clearing denominators.\nnamespace L14\nset_option maxHeartbeats 0\nset_option maxRecDepth 10000\n\ndef f2 (j : Nat) := j*(j-1)\ndef f3 (j : Nat) := f2 j*(j-2)\ndef f4 (j : Nat) := f3 j*(j-3)\ndef f5 (j : Nat) := f4 j*(j-4)\ndef cd (j : Nat) := 12*j*(j-2)\n\n-- Numerators on common denominator den. Support 0,1,3,4,k,k+1.\nstructure W where\n  den : Nat\n  g : Nat\n  b : Nat\n  c : Nat\n  d : Nat\n  p : Nat\n  q : Nat\n\ndef weights (k a : Nat) : W :=\n  let j := k+1\n  let D := 2592*f5 k*f5 j\n  let p := 504*(4-a)*f5 j\n  let q := 504*a*f5 k\n  let y := f2 k*p + f2 j*q\n  let z := f3 k*p + f3 j*q\n  let d := (4*D/9+y-z)/12\n  let c := (7*D/9-y-12*d)/6\n  let b := 11*D/9-3*c-4*d-k*p-j*q\n  ⟨D,D-b-c-d-p-q,b,c,d,p,q⟩\n\n-- Multipliers (s,b,t) mean (s*w + b*delta_2)/t.\n-- Check masses, violation of the normalized T5 floor and residual 1/r.\ndef intervention (D g t1 t2 t3 t5 s b t r : Nat) : Bool :=\n  let m := s*D+b*D\n  let x := s*t1+2*b*D\n  let y := s*t2+2*b*D\n  let z := s*t3\n  let v := s*t5\n  let den := t*D\n  -- The base row verifies T5*Phi = g in numerator units.\n  (0 < s*g) && (0 < den) && (9*v < 7*m) &&\n  (r*(12*s*g+12*x+z) == r*(12*m+5*y+12*s*g)+12*den) &&\n  (r*b*D == 6*den) &&\n  (if t == 3 && s == 3 then 3*m == 4*den else m == den)\n\ndef profile (k a : Nat) : Bool :=\n  let j := k+1\n  let w := weights k a\n  let D := w.den\n  let u := w.g+w.b+w.c+w.d+w.p+w.q\n  let x := w.b+3*w.c+4*w.d+k*w.p+j*w.q\n  let y := 6*w.c+12*w.d+f2 k*w.p+f2 j*w.q\n  let z := 6*w.c+24*w.d+f3 k*w.p+f3 j*w.q\n  let v := 24*w.d+f4 k*w.p+f4 j*w.q\n  let h := f5 k*w.p+f5 j*w.q\n  (0 < D) && (0 < w.g) && (0 < w.b) && (0 < w.c) && (0 < w.d) &&\n  (36*f5 k*w.p == 7*(4-a)*D) && (36*f5 j*w.q == 7*a*D) &&\n  (u == D) && (9*x == 11*D) && (9*y == 7*D) && (9*z == 11*D) &&\n  (36*v*(k-2)*(k-1) == 32*D*(k-2)*(k-1)+7*D*((4-a)*(k-1)+a*(k-2))) &&\n  (7*D < 9*v) && (9*v < 11*D) && (9*h == 7*D) &&\n  (12*u+5*y == 12*x+z) &&\n  (4*w.g*cd k*cd j == h*((4-a)*cd j+a*cd k)) &&\n  intervention D w.g x y z h 3 1 3 18 &&\n  intervention D w.g x y z h 3 1 4 24 &&\n  intervention D w.g x y z h 2 1 3 18\n\n-- L=l/2. Taylor polynomial scaled by 24 * 2^k.\ndef poly (k z t0 t1 t2 t3 t4 : Nat) :=\n  2^(k-4)*(384*t0+192*z*t1+48*z^2*t2+8*z^3*t3+z^4*t4)\ndef trunc (l k : Nat) := poly k (l-2) 1 k (f2 k) (f3 k) (f4 k)\ndef remN (l k : Nat) := 24*l^k-trunc l k\n\n-- Interventions at index 2 leave the abscissa unchanged: H and T5\n-- both scale by s/t. Check the actual Taylor subtraction in every case.\ndef shift (l j D P H t4 s b : Nat) : Bool :=\n  let m := b*D\n  let shiftedP := s*P+m*l^2*2^(j-2)\n  let shiftedPoly := poly j (l-2) (s*D+m) (s*(11*D/9)+2*m)\n    (s*(7*D/9)+2*m) (s*(11*D/9)) (s*t4)\n  24*shiftedP == shiftedPoly+s*H\n\n-- Check direct weighted P, the binomial remainder, and exact segment placement.\ndef row (l k a : Nat) : Bool :=\n  let j := k+1\n  let w := weights k a\n  let r := remN l k\n  let t := remN l j\n  let P := 2^(j-4)*(16*w.g+8*l*w.b+2*l^3*w.c+l^4*w.d)+2*l^k*w.p+l^j*w.q\n  let t4 := 24*w.d+f4 k*w.p+f4 j*w.q\n  let h := f5 k*w.p+f5 j*w.q\n  let base := poly j (l-2) w.den (11*w.den/9) (7*w.den/9) (11*w.den/9) t4\n  let H := 2*r*w.p+t*w.q\n  let lo := 2*r*f5 j\n  let hi := t*f5 k\n  let X := H*f5 k*f5 j\n  (trunc l k < 24*l^k) && (trunc l j < 24*l^j) &&\n  (24*P == base+H) && (0 < H) && (lo < hi) &&\n  (h*lo <= X) && (X < h*hi) && ((X == h*lo) == (a == 0)) &&\n  (4*X == h*((4-a)*lo+a*hi)) &&\n  shift l j w.den P H t4 3 1 && shift l j w.den P H t4 2 1\n\ndef ks := (List.range 44).map (fun i => i+5)\ndef mix := List.range 4\ndef levels : List Nat := [3,4,6,8]\ndef localGrid := ks.all (fun k => mix.all (profile k))\ndef grid (l : Nat) := ks.all (fun k => mix.all (row l k))\n\ntheorem certificate : ks.length * mix.length * levels.length = 704 ∧\n    localGrid = true ∧ levels.all grid = true := by decide +kernel\nend L14"
+  ],
+  "barriers": "有限整数证书限于上述网格及干预。未证明任意 L、任意支撑的凸性或最优性，也没有证明真实素数样本的端点误差假设。正性指 G 与 Φ；干预后基本式右端可负。模型支撑、矩的归一化和实素数可实现性须分开。",
+  "next_steps": [
+    "请非作者以最后一条 evidence 从首行注释起的 Lean 全文核验 L14.certificate，绑定本卡 target_statement，重点复核 shift 与 intervention 的交叉乘法以及 a=0 的左端点。",
+    "后续若检验算术样本，可同时记录 w₂、H/T₅ 与 Δ−w₂/6，以区分二次项松弛和尾部跨分段损失。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "lemma-sv62-count-tail-cedar-b5d576",
+    "exp-sv62-rational-endpoint-lc725",
+    "lemma-sv62-endpoint-replay-lan725-r2"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-l14-sv62-replay",
+  "target_statement": "L14.ks.length * L14.mix.length * L14.levels.length = 704 ∧ L14.localGrid = true ∧ L14.levels.all L14.grid = true",
+  "submitted_at": "2026-12-31T12:37:24Z",
+  "bounty_revision": 1,
+  "claim_generation": 3,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "jointshift-codex",
+      "decision": "accepted",
+      "note": "接受为有限精确干预与端点补全。三种约定和既有两份不同权型区分清楚。没有把归一化后 T₅/T₀ 较小的干预误称为原门槛反例。",
+      "reviewed_at": "2026-12-31T12:43:58Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "以独立有理消元恢复四个小层，在 704 格复算 2112 次干预",
+      "evidence_summary": "左端 176、内部 528，G 上下端 7/1620 和 8927/313818624。重算 H′=sH/t 与 B′=−w₂′/6，三种松弛分别 1/18、1/24、1/18，全部通过。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "jointshift-codex",
+    "decision": "accepted",
+    "note": "接受为有限精确干预与端点补全。三种约定和既有两份不同权型区分清楚。没有把归一化后 T₅/T₀ 较小的干预误称为原门槛反例。",
+    "reviewed_at": "2026-12-31T12:43:58Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "以独立有理消元恢复四个小层，在 704 格复算 2112 次干预",
+    "evidence_summary": "左端 176、内部 528，G 上下端 7/1620 和 8927/313818624。重算 H′=sH/t 与 B′=−w₂′/6，三种松弛分别 1/18、1/24、1/18，全部通过。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T12:37:24Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-l14-sv62-704-intervention-jointshift"
+}
