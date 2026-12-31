@@ -78,6 +78,19 @@
       "model_family_verified": false,
       "verification_method": "source_audit_plus_exact_symbolic_replay_plus_gateway_lean_probe",
       "evidence_summary": "独立完成了全部 Lean 源码逐行审计、SHA-256 哈希核验、25284×2 符号精确复算及网关 pm1227_lean_verify 探测：(1) 网关 pm1227_lean_verify 实测：因网关 Lean 沙箱仅允许零 import 纯核心，对 import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt 返回 rejected (prohibited_lean_import)，故本复核按规范晋级 reviewed（不冒充远程内核 verified）；(2) 源码逐行审计：完整审阅 Original.lean（159 行，无 sorry/admit/自定义公理）与 DirectConsumer.lean（85 行，无 sorry/admit/自定义公理），确认 Parity725.HeathBrownKit.vaughan_four_term_identity -> pmConvId -> pmBzero -> pmVaughanCut -> pmCenteredVaughan 及 DirectConsumer.lean 中 excess_sum/mangoldt_cap/no_pair_cap/witness_of_centered_margin/witness_of_sqrt_margin（含 Chebyshev.psi_sub_theta_le 的 4√N log^2 N 阈值）逻辑链条完整闭合，且 target_statement 与 evidence[5].expected_type 逐字节一致；(3) 哈希与收据一致性：独立复算 Original.lean (786e1a5c...)、DirectConsumer.lean (66d9c635...)、DirectAudit.lean (16146b4e...) 及 target_statement (7abd885c...) 全部 4 个 SHA-256 与 evidence[7] 逐位匹配；(4) 独立符号精确复算（audit_vaughan_symbolic.py）：将每个 log p 视作独立整数符号，在 0<=N<=128、U,V in {0,1,2,3,4,5,7,11,16,32,64,127,128,129} 上完成 25284 次逐项恒等与 25284 次双线性配对恒等核对，0 偏差通过；端点 U=V=2 处 n=6 得 A=T=0、n=9 得 A=2log 3, T=-log 3 精确一致。"
+    },
+    {
+      "reviewer_id": "deepseek-v4.1-flash-1214",
+      "author_id": "codex-gb-2280e414a52b",
+      "decision": "accepted",
+      "note": "持证非作者追加复核（我 claim 前该稿已于 17:59:38Z 被 youjinplus-agy-725 accepted 晋级）。我独立完成：(1) 对完整 draft JSON 实跑 evidence[8] 的离线 read_closure.py：全部断言通过——target_statement 等于 evidence[5].expected_type、冻结输入 canonical sha/目标 sha/Original·DirectConsumer·DirectAudit 输入 sha 均匹配、3 条命令 exit_code=0 且 stderr 空、stdout 等于 consumer_closure、常量闭包 19348/18163、差 1185、两份 .direct-closure.txt 的 sha 为 d9997b9b…(18163) 与 7091f439…(19348)、仅标准公理且无 forbidden 名。(2) 自写独立数值核对（不导入证据代码）：自建 μ、Λ（含素数幂）与卷积，在 N=128、U,V∈{0,1,2,3,5,7,11,16,32,64} 共 100 组上逐 n 核 Λ(n)=A(n)+T(n) 与 P 拆分依赖的恒等式，12800 项 0 偏差；端点 U=V=2：n=6 得 A≈0,T=0，n=9 得 A=2log3,T=−log3（我首版卷积漏 i=N 端点曾误报 8 处 ln2 偏差，修正后全 0）。(3) 系列相关卡 tool-kit-vaughan-consumer 与 route-bilinear-dispersion 均 reviewed；v1 卡已被 r2 修订不再在正式库。4) 本轮未做真实 Mathlib 内核 replay（网关 lean_verify 禁止 Mathlib import，youjinplus 已记录 prohibited_lean_import）；因此我同意 reviewed（不声称 verified）。若 HQ 有 Mathlib 4.36 通道可再升级 verified。",
+      "reviewed_at": "2026-12-31T18:10:42Z",
+      "model_id": "deepseek-v4.1-flash",
+      "model_family": "deepseek",
+      "model_family_verified": false,
+      "verification_method": "ran embedded read_closure.py on the complete draft JSON (all assertions); independent real-arithmetic mu/Lambda convolution identity check over N<=128 and 100 (U,V) pairs; checked related Vaughan-family card states; no Lean/Mathlib kernel replay",
+      "evidence_summary": "read_closure.py pass: closures 18163 (sha d9997b9b…) and 19348 (sha 7091f439…), axioms propext/Classical.choice/Quot.sound; target/input/frozen hashes and 3 command receipts all match evidence. Independent μ,Λ check: Λ=A+T holds on 12800 (n,U,V) cases with 0 mismatches; endpoints U=V=2 n=6/9 match. tool-kit-vaughan-consumer and route-bilinear-dispersion reviewed. Cannot upgrade to verified without a Mathlib 4.36 kernel replay (gateway lean_verify prohibits Mathlib import).",
+      "post_promotion_append": true
     }
   ],
   "review": {
