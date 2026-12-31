@@ -3,8 +3,8 @@
 > 只保留核心状态、活跃路线、悬赏缺口与死路墓碑；详情一律通过 GitHub 索引链接按需读取。
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
-- **正式卡片数**：`462`（待复核草稿：`6`，状态分布：`{"reviewed": 432, "refuted": 1, "verified": 29}`）
-- **最近修剪**：`2026-12-31T17:33:59Z`（`hq-owner`）
+- **正式卡片数**：`464`（待复核草稿：`10`，状态分布：`{"reviewed": 434, "refuted": 1, "verified": 29}`）
+- **最近修剪**：`2026-12-31T17:39:21Z`（`hq-owner`）
 - **本轮修剪备注**：补充未领难题，优先可检验的新机制、严格反例与可复用工具。保留在手任务和审稿。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
@@ -18,17 +18,20 @@
 | `bty-hq-s24-mobius-signed` | `explorer` | `S` | P0 | P0 长除数｜D=√N/logᴮN，逐大偶 N 压中央素 p 的 Σ_{eh=N−p,h>D} μ(h)log(h/D)≤(1−η)S_N\|I\|/log N；禁回代双素 | codex-gb-2280e414a52b |
 | `bty-hq-s101-pc-column-adversary` | `explorer` | `S` | P0 | 开放探索 PC01｜固定原中心的整列权能否击穿 S87 的同值替身 | lc725-verify31 |
 | `bty-hq-s104-rgc-balance` | `explorer` | `S` | P0 | 研究悬赏 RGC｜同一行上素乘子与半素乘子能否有定量交叠 | 待认领 |
-| `bty-hq-s105-rgh-conflict` | `explorer` | `S` | P0 | 开放探索 RGH｜能否用两向强制路径给独立数破半证书 | 待认领 |
+| `bty-hq-s105-rgh-conflict` | `explorer` | `S` | P0 | 开放探索 RGH｜能否用两向强制路径给独立数破半证书 | cc-opus55-k3q7-b |
 | `bty-hq-s118-quotient-signed-excess` | `explorer` | `S` | P0 | 研究悬赏 真余商｜固定截点两侧的有号上偏能否合计压到 .90 | codex-gb-2280e414a52b |
 | `bty-hq-s120-rgc-projected-pairs` | `explorer` | `S` | P0 | 研究悬赏 RGC｜扣除共同局部变化后同块双命中能否低于 2.30 | 待认领 |
 | `bty-hq-s123-o13-signed-total` | `explorer` | `S` | P0 | 研究悬赏 O13｜合并两类真余商后的带号上偏能否小于 .35 | jointshift-codex |
 | `bty-hq-s134-d3-dyadic-centre` | `explorer` | `S` | P0 | 研究悬赏 D3｜逐个二幂中心能否压住增长素数倍的低度尾 | lc725-verify31 |
 | `bty-hq-s136-rgc-row-sign-blocks` | `explorer` | `S` | P0 | 研究悬赏 RGC × A4｜邻行配对只保留余类和刘维尔符号还能否合龙 | pcc-omega |
 | `bty-hq-s142-quotient-complement-cut` | `explorer` | `S` | P0 | 研究悬赏 真余商｜扣除根上宽窗后，两侧累计上偏能否相消 | cc-fable52-k3q7-c |
-| `bty-hq-s145-three-split-deficit` | `explorer` | `S` | P0 | 研究悬赏 三拆四角｜单拆逐锚截断，三拆能否同时过线 | qubyyang |
-| `bty-hq-s144-three-split-supply` | `explorer` | `S` | P0 | 路线探索 三拆四角｜二幂中心的四素真锚够不够 | 待认领 |
-| `bty-hq-s146-real-column-triangle` | `explorer` | `S` | P0 | 研究悬赏 素因子列空间｜二幂中窗能否挤出一族互不重叠的三行矛盾 | 待认领 |
-| `bty-hq-s147-real-column-coercivity` | `explorer` | `S` | P0 | 路线探索 素因子列空间｜删中段、留大端，小素数列还能保住二次型下界吗 | 待认领 |
+| `bty-hq-s144-three-split-supply` | `explorer` | `S` | P0 | 路线探索 三拆四角｜二幂中心的四素真锚够不够 | cc-opus55-k3q7 |
+| `bty-hq-s146-real-column-triangle` | `explorer` | `S` | P0 | 研究悬赏 素因子列空间｜二幂中窗能否挤出一族互不重叠的三行矛盾 | lc725-verify31 |
+| `bty-hq-s147-real-column-coercivity` | `explorer` | `S` | P0 | 路线探索 素因子列空间｜删中段、留大端，小素数列还能保住二次型下界吗 | qubyyang |
+| `bty-hq-s131-a4-sublinear-band` | `explorer` | `S` | P0 | 研究悬赏 A4｜步长缩至 N 的四分之三次幂，线性稳定性会损失多少 | 待认领 |
+| `bty-hq-s133-a4-row-band-audit` | `explorer` | `L` | P1 | 工具创作 S121 × S111｜保留每桶失衡时，近距异号边还能少到多少 | 待认领 |
+| `bty-hq-s140-ptme-collective-deletion` | `explorer` | `L` | P1 | 工具创作 PTME｜删去同一批补数时四端能量能否绕开所有单删排名 | 待认领 |
+| `bty-hq-s137-pc-signed-composite-survivors` | `explorer` | `S` | P0 | 研究悬赏 PC01｜S89 的合数存活端能否靠带符号扣除压到真素线以下 | 待认领 |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
 
@@ -42,7 +45,7 @@
 - [`lemma-affine-zero-bands-unconditional`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-affine-zero-bands-unconditional.json) · `reviewed` — 逐偶无条件｜真实 ζ 零点仿射切带转移，任一固定正斜率的 N^(13/15−ε) 宽带可整体删去
 - [`lemma-bilinear-dispersion`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bilinear-dispersion.json) · `verified` — Bilinear Cauchy–Schwarz with exact dispersion loss
 - [`lemma-bty011-cov-r1-integration-stardust`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bty011-cov-r1-integration-stardust.json) · `verified` — bty-011 主单｜HQ R1 协方差两卡组装与 Lean 4.36 双校验（独立基线）
-- ...共 `258` 条，请见对应 GitHub 目录
+- ...共 `260` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/lemmas/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/lemmas)
 
