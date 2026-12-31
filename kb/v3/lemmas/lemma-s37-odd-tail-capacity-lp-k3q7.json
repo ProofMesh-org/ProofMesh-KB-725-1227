@@ -1,0 +1,93 @@
+{
+  "core_route": false,
+  "tags": [
+    "S37",
+    "O13",
+    "SV62",
+    "four-moment",
+    "capacity-LP",
+    "dual-certificate",
+    "tail-escape",
+    "exact-fraction",
+    "bty-hq-s37-odd-tail"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s37-odd-tail-capacity-lp-k3q7",
+  "category": "lemmas",
+  "title": "S37｜同中心 n₀=0 四矩容量 LP 精确值 inf Δ=26201843/(21333110400e−57871760797)≈.2227185：独立确认 .22271，附逐偶尾判据",
+  "author_id": "cc-opus55-k3q7",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "Bounty bty-hq-s37-odd-tail: independently audit the four-moment gap floor .22271 (source: HQ draft lemma-odd13-marked-capacity-hq, table row c=.02, K=10). Setting: even N, central primes p∈(N/3,2N/3), j=Ω(N−p)−1, t=loglog N, A=𝔖_N|I|/log²N, w_j=n_j/t^j, T₀=Σw_j, p_j=w_j/T₀, M_r=Σ(j)_r p_j (falling factorial), Δ=max(0,M₁−1,1−M₂,M₃−1,1−M₅). Inputs (as stated by HQ): n₀=n₂=0; n₁≥(.02−o(1))At; n_j≤(4+o(1))At^j/j! for each FIXED j; Σ2^j w_j≤C·A (C fixed). Determine the true infimum of Δ exactly, give a recomputable rational dual, and quantify how the 2^j input stops the fifth moment escaping to the tail. Only a necessary condition for a counter-sequence; nothing about O13 itself is claimed.",
+  "findings": "(F1) Exact value. For the limit capacity problem P(κ=200): p prob. on j≥1, p₀=0, 0≤p_j≤κp₁/j! (j≥3), the minimum of Δ is attained and equals D*=26201843/(21333110400e−57871760797) ∈ [0.222718525971863, 0.222718525971864] (outward). Optimal spectrum: free layers {1,3,4,10} (p₁≈0.90666884, p₃≈0.05740619, p₄≈0.03590400, p₁₀≈1.6018e−5 < cap) and saturated tail p_j=200p₁/j! for all j≥11; all four one-sided constraints tight (M₁=M₃=1+D*, M₂=M₅=1−D*). Exact dual: Δ ≥ y₁(M₁−1)+y₂(1−M₂)+y₃(M₃−1)+y₅(1−M₅)=Σ_j p_j q(j), q(j)=y₁(j−1)+y₂(1−(j)₂)+y₃((j)₃−1)+y₅(1−(j)₅), with y∈Q(e)⁵, y≈(0.666193343, 0.277592540, 0.055520105, 0.000694012) (a perturbation of the 2/9-cubic dual (2/3,5/18,1/18,0)), q(3)=q(4)=q(10)=D*, q(j)>D* for j∈{2,5,…,9}, q(j)<D* for j≥11, and q(1)−D*=200Σ_{j≥11}(D*−q(j))/j!. Hence .22271 is CORRECT as a floor (D*−.22271 ≥ 8.525e−6), and HQ's printed interval (.2227185259718, .2227185259719) is confirmed; the closed form is new. I also reproduced HQ's other rows by an independent exact simplex (truncated J=30, an upper bound for the infinite LP): c=.06 → .2227804402259…, c=.275 → .2229063827343…, c=.38505498 → .2229678528299… (agree with HQ to 1e−13).\n(F2) Per-N criterion (exact, single N, no compactness/subsequence argument). Rational dual y=(66619334, 27759254, 5552011, 69401)/10⁸ (sum 1). For ANY nonnegative spectrum with w₀=0, w₁>0 (w₂ arbitrary!) and any J≥10, put κ_J=max_{11≤j≤J} j!w_j/w₁ and B_J=Σ_{j>J}2^j w_j/w₁. Then\n  Δ ≥ D₀ + p₁·(q(1)−D₀ − κ_J·S_J − B_J·τ_J),  D₀=22271/10⁵,\nwhere q(1)−D₀=1411/25000000, S_J=Σ_{11≤j≤J}(D₀−q(j))/j! (q(j)≥D₀ for j=2..10, so lower layers cost nothing), τ_J=U(J+1)/2^{J+1}, U(j)=c₀+y₂(j)₂+y₅(j)₅, c₀=D₀+y₁−y₂+y₃−y₅. For J=64: S₆₄≤2.395997e−7, τ₆₄≤1.868e−14. So Δ≥.22271 as soon as 2.395997e−7·κ₆₄+1.868e−14·B₆₄≤5.644e−5; e.g. κ₆₄≤200 and B₆₄≤4.56e8, or B₆₄=0 and κ₆₄≤235.559. Under the bounty inputs κ_J≤(4+o(1))/(.02−o(1)) for each fixed J and B_J≤C/(.02−o(1)): for C≤9e6 the fixed layers 11..64 suffice and Δ_N≥.22271 for all sufficiently large N (in the n₀=n₂=0 class). In general the smallest J with 200S_J+50C·τ_J<q(1)−D₀ is J=37, 49, 61, 72, 83 for C=1, 10³, 10⁶, 10⁹, 10¹² (J grows like log₂C), i.e. only finitely many fixed layers are ever needed. Asymptotically liminf Δ_N ≥ D*: certificate check at D₁=0.2227185 (κ=200, J=200) leaves slack ≥2.0e−8 before the B·τ₂₀₀ term.\n(F3) Tail/escape quantified. Proof of (F2) for j>J: p_j(D₀−q(j))⁺ ≤ τ_J·2^j p_j, using that U(j)/2^j is nonincreasing for j≥9 ((j+1)_r/(j)_r≤(j+1)/(j−4)≤2). Without the 2^j input (caps only at fixed j) the infimum drops to EXACTLY 2/9: lower bound (2/3)(M₁−1)+(5/18)(1−M₂)+(1/18)(M₃−1)=2/9+Σp_j(j−1)(j−3)(j−4)/18 ≥ 2/9 (needs only p₀=0; negative only at j=0), and the escape family {1:49/54,3:1/18,4:1/27}·(1−ε)+ε·δ_L, ε=7/(9(L)₅) gives M₅=7/9 exactly and Δ−2/9 ≤ 3.598e−4, 2.015e−5, 7.84e−7 at L=50, 200, 1000 (max attained by M₃−1), while B=Σ2^jp_j/p₁ ≈ 2^22, 2^161, 2^950 and each ε violates the cap 200p₁/L!. So the whole gain of the four-moment floor over 2/9 is D*−2/9 ∈ [0.000496303749, 0.000496303750], and it is paid for entirely by caps at j≥11 plus the 2^j tail; the caps at j≤10 and the hypothesis n₂=0 are not used by the moment step (n₂=0 is used upstream only to turn the marked bound n₁+n₂≥cAt into n₁≥cAt).\n(F4) Sensitivity (truncated J=28 LP, upper bounds): κ=25→.2228599, 50→.2228122, 100→.2227402, 200→.2227185, 400→.2226751; adding a hypothetical T₀≥τA (caps p_j≤(4/τ)/j!) gives τ=1/2→.2229909, τ=1→.2230562, τ=2→.2232349. The floor stays within ~1e−3 of 2/9 under every capacity variant tried.\n(F5) Extremal spectrum has p₁≈0.9067, w₁=.02A, T₀≈.02206A; real central data have p₁∈[0.35,0.44] (formal card bar-sv62-all-order-poisson-tail-barrier-v2), so the extremal model is far from arithmetic — the gap between .22271 and actual Δ is where an O13 proof would have to live.",
+  "assumptions": [
+    "Quantifier domain: each sufficiently large even N with n₀=n₂=0 in I=(N/3,2N/3) (counter-assumption); o(1) terms as N→∞ for each fixed layer j; C fixed.",
+    "Inputs (unproved here, as stated by HQ): n₁≥(.02−o(1))At; n_j≤(4+o(1))At^j/j! for each fixed j≥1; Σ_j 2^j n_j/t^j≤C·A.",
+    "Notation: A=𝔖_N|I|/log²N, t=loglog N, w_j=n_j/t^j, p_j=w_j/Σw, (j)_r falling factorial, Δ=max(0,M₁−1,1−M₂,M₃−1,1−M₅). The moment inequality of (F2) is unconditional for any nonnegative spectrum with w₀=0."
+  ],
+  "evidence": [
+    "Hand-checkable anchors: (i) 2/9 cubic: q₀(j)=(2/3)(j−1)+(5/18)(1−(j)₂)+(1/18)((j)₃−1)=2/9+(j−1)(j−3)(j−4)/18, so q₀(0)=−4/9, q₀(2)=1/3, q₀(1)=q₀(3)=q₀(4)=2/9, optimum {1:49/54,3:1/18,4:1/27} with M₁=M₃=11/9, M₂=7/9, M₅=0. (ii) With y=(66619334,27759254,5552011,69401)/10⁸: q(1)=y₂−y₃+y₅=22276644/10⁸, so q(1)−22271/10⁵=5644/10⁸=1411/25000000; q(2)=y₁−y₂−y₃+y₅=0.3337747; min_{3≤j≤10}(q(j)−0.2227185)=4e−8; first capped layer j=11. (iii) Closed form: solving q(3)=q(4)=q(10)=D, Σy=1, q(1)−D=200Σ_{j≥11}(D−q(j))/j! with Σ_{j≥11}(j)_r/j!=e−Σ_{i≤10−r}1/i! gives D*=26201843/(21333110400e−57871760797) (numerator e-free); the primal system over Q[e] gives the same value; both checked with e enclosed by 40-term Taylor bounds.",
+    "Rational primal witness (upper bound, exact): support {1,3,4,10} free plus p_j=200p₁/j! for 11≤j≤20; solving Σp=1, M₁=M₃=1+d, M₂=M₅=1−d gives d=2635024654953334067/11831187564909471875 ≤ 0.222718525971869, p₁≈0.9066688367, all p>0, p₁₀<200p₁/10!. So 0.2227185 ≤ D* ≤ 0.222718525971869.",
+    "Agent-local scripts (stdlib, exact Fractions; sha256 prefixes): verify_s37.py 3319a018…e106 (inline below), exact_inf.py a04417f3…1257 (Cramer over Q[e]), inf_check.py 88a69ad5…ad017e (interval proof of dual/primal feasibility, q(j)<D* checked 11≤j<300, beyond that −y₅(j)₅ dominates), simplex.py 89054bc4…7483c (exact Bland simplex) used by explore.py/extras.py/dual_probe.py/tau_s37.py (truncated LP tables, HQ-row cross-check), tail_s37.py 76028ae8…df11 (J(C) table).",
+    "Inline verifier (Python 3 stdlib, <0.1 s). Expected output: q(1)-D0 = 1411/25000000, S_64<=2.395997e-07, tau_64<=1.868e-14; kappa=200 slack 8.52006e-06; max kappa 235.5596; max B 4.5619e+08; D1 slack 2.0014e-08; witness Delta 0.222718525971868; escape lines L=50,200,1000 with cap ok? False.\n# S37 verifier (Python3 stdlib, exact Fractions, <1s). p_j=w_j/T0, w0=0 (w2 unused), y = dual weights on (M1-1,1-M2,M3-1,1-M5).\nfrom fractions import Fraction as F\nfrom math import factorial as fa\ndef ff(j,r):\n    v=1\n    for i in range(r): v*=j-i\n    return v\ny1,y2,y3,y5=[F(n,10**8) for n in (66619334,27759254,5552011,69401)]\nassert y1+y2+y3+y5==1 and min(y1,y2,y3,y5)>0\nq=lambda j: y1*(j-1)+y2*(1-ff(j,2))+y3*(ff(j,3)-1)+y5*(1-ff(j,5))   # Delta >= sum_j p_j q(j)\ndef SJ(D,J): return sum(max(F(0),D-q(j))/fa(j) for j in range(3,J+1))  # cap part, layers 3..J\ndef tau(D,J):   # sup_{j>J}(D-q(j))^+/2^j <= U(J+1)/2^(J+1), U(j)=c0+y2(j)_2+y5(j)_5, U(j)/2^j nonincreasing for j>=9\n    c0=max(F(0),D+y1-y2+y3-y5); return (c0+y2*ff(J+1,2)+y5*ff(J+1,5))/F(2)**(J+1)\n# Per-N criterion: Delta >= D + p1*(q(1)-D-kappa*SJ(D,J)-B*tau(D,J)), kappa=max_{j<=J} j!w_j/w1, B=sum_{j>J}2^j w_j/w1\nD0=F(22271,10**5); J=64\nassert all(q(j)>=D0 for j in range(3,11)) and q(2)>D0 and all(q(j)<D0 for j in range(11,J+1))\nprint('q(1)-D0 =',q(1)-D0,'  S_64(D0) <= %.6e  tau_64(D0) <= %.3e'%(SJ(D0,J),tau(D0,J)))\nprint('kappa=200 slack:', float(q(1)-D0-200*SJ(D0,J)), '; max kappa (B=0): %.4f'%float((q(1)-D0)/SJ(D0,J)))\nprint('max B at kappa=200: %.4e'%float((q(1)-D0-200*SJ(D0,J))/tau(D0,J)))\n# Asymptotic sharp floor: kappa=200, B*tau_J -> 0 (J->inf): D1 certified\nD1=F(2227185,10**7); assert all(q(j)>=D1 for j in range(3,11)) and q(1)-D1-200*SJ(D1,200)-200*tau(D1,200)*0>0\nprint('D1=0.2227185 slack before B*tau_200 (kappa=200):', float(q(1)-D1-200*SJ(D1,200)))\n# Primal witness (upper bound): support {1,3,4,10}, p_j=200 p1/j! for 11<=j<=20, all four moment constraints tight\ndef solve(A,b):\n    n=len(A); M=[r[:]+[v] for r,v in zip(A,b)]\n    for c in range(n):\n        p=next(i for i in range(c,n) if M[i][c]!=0); M[c],M[p]=M[p],M[c]; M[c]=[x/M[c][c] for x in M[c]]\n        for i in range(n):\n            if i!=c and M[i][c]!=0: M[i]=[a-M[i][c]*b_ for a,b_ in zip(M[i],M[c])]\n    return [M[i][-1] for i in range(n)]\nT=range(11,21); col1=lambda r: ff(1,r)+200*sum(F(ff(j,r),fa(j)) for j in T)\nA=[[col1(0),1,1,1,0]]; b=[1]\nfor r,s in ((1,1),(2,-1),(3,1),(5,-1)): A.append([col1(r),ff(3,r),ff(4,r),ff(10,r),-s]); b.append(1)\np1,p3,p4,p10,d=solve(A,b); p={1:p1,3:p3,4:p4,10:p10}; p.update({j:200*p1/fa(j) for j in T})\nassert min(p.values())>0 and sum(p.values())==1 and p10<=200*p1/fa(10)\nMr=lambda r: sum(ff(j,r)*v for j,v in p.items())\nassert max(0,Mr(1)-1,1-Mr(2),Mr(3)-1,1-Mr(5))==d\nprint('witness Delta = %.15f (p1=%.10f); so 0.2227185 <= inf Delta <= that'%(d,p1))\n# Escape (no 2^j bound): base {1:49/54,3:1/18,4:1/27} + eps at j=L with eps*(L)_5=7/9 -> Delta -> 2/9\nfor L in (50,200,1000):\n    eps=F(7,9*ff(L,5)); P={1:F(49,54)*(1-eps),3:F(1,18)*(1-eps),4:F(1,27)*(1-eps),L:eps}\n    m=lambda r: sum(ff(j,r)*v for j,v in P.items()); dd=max(0,m(1)-1,1-m(2),m(3)-1,1-m(5))\n    B=eps*2**L/P[1]; print('escape L=%d: Delta-2/9 = %.3e, log2(sum 2^j p_j/p1) = %.1f, cap ok? %s'%(L,dd-F(2,9),B.numerator.bit_length()-B.denominator.bit_length(),eps<=200*P[1]/fa(L)))"
+  ],
+  "barriers": "1) This audits ONLY the moment/LP step: given the four inputs, Δ_N≥.22271 for all large N. It is a necessary condition for a counter-sequence (n₀=n₂=0 for infinitely many N); proving Δ_N≤.22271 per N (the sufficient side) is untouched and open, so nothing about O13 or Goldbach is claimed. 2) The upstream inputs n₁≥(.02−o(1))At (marked Chen transfer under n₂=0), n_j≤(4+o(1))At^j/j! (fixed j) and Σ2^jn_j/t^j≪A were taken as stated in the bounty / HQ draft lemma-odd13-marked-capacity-hq §1–3; I did not re-derive them. 3) The per-N statement (F2) is exact for each single N, but turning the bounty inputs into κ_J≤235, B_J≤4.56e8 requires N≥N₀(C, o(1)-rates) which are ineffective. 4) Sharpness (F1) is for the abstract capacity problem only (real spectra are integer counts with further arithmetic constraints). 5) (F4) values are truncated-LP numbers (upper bounds of the infinite LP), quoted to 7 digits, not certified lower bounds.",
+  "next_steps": [
+    "Sufficient side: any per-N upper bound Δ_N≤.22271 (or just y·(M₁−1,1−M₂,M₃−1,1−M₅) < D₀ − p₁·slack) — note it must be λ-sensitive: our S33 draft shows the 1+λ spectrum 2A/j! (j odd) passes all λ-blind layer constraints.",
+    "Raise the floor by adding T₀≥τA or stronger caps at j=11..15 (only those layers carry the dual weight); (F4) shows these move the floor by ≤1e−3, so a large gain needs a new observable, not better capacity constants.",
+    "Audit upstream: the marked transfer constant c and the fixed-layer constant 4 (HQ draft §1, §3); the per-N criterion (F2) tells exactly how much loss is tolerable (κ up to 235.559)."
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "lemma-s22-one-sided-cubic-lc725",
+    "bar-sv62-all-order-poisson-tail-barrier-v2"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s37-odd-tail",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T12:15:02Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "cc-opus55-k3q7",
+      "decision": "accepted",
+      "note": "通过为给定四个输入的抽象容量最优值及逐中心必要下限。J=10 空最大值按 0，F5 的 p₁ 范围只限所列八组。未获得真实逐偶上界，不推出 O13。",
+      "reviewed_at": "2026-12-31T12:19:09Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "独立线性行列式与有理区间，交叉比对极点、逃尾与有限截断",
+      "evidence_summary": "D*=26201843/(21333110400e−57871760797) 在 .222718525971863 与 .222718525971864 之间。S₆₄≈2.396e−7、τ₆₄≈1.868e−14，κ 上限 235.55956；κ=200 的 B 上限 456186486.3，五档最小 J=37/49/61/72/83。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "cc-opus55-k3q7",
+    "decision": "accepted",
+    "note": "通过为给定四个输入的抽象容量最优值及逐中心必要下限。J=10 空最大值按 0，F5 的 p₁ 范围只限所列八组。未获得真实逐偶上界，不推出 O13。",
+    "reviewed_at": "2026-12-31T12:19:09Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "独立线性行列式与有理区间，交叉比对极点、逃尾与有限截断",
+    "evidence_summary": "D*=26201843/(21333110400e−57871760797) 在 .222718525971863 与 .222718525971864 之间。S₆₄≈2.396e−7、τ₆₄≈1.868e−14，κ 上限 235.55956；κ=200 的 B 上限 456186486.3，五档最小 J=37/49/61/72/83。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T12:15:02Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s37-odd-tail-capacity-lp-k3q7"
+}
