@@ -1,0 +1,79 @@
+{
+  "core_route": false,
+  "tags": [
+    "S26",
+    "H0",
+    "Liouville",
+    "finite-sieve"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s26-single-prime-arm-sieve-lc725",
+  "category": "lemmas",
+  "title": "S26 | Uniform one-prime-arm H0 contrast, and a finite matched-sieve reweighting obstruction",
+  "author_id": "lc725-verify31",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "Separate the specified twists on every large even center and quantify exactly what freedom survives finite sieve-signature constraints. Explicitly allow a sign-aware marker; do not infer a blind-sieve discriminator.",
+  "findings": "Take F(x,y)=lambda(x) H0(y) on that subwindow and zero elsewhere. It vanishes at all double primes. Since lambda(y)=-1, sum (w_- -1) F = sum H0(y) over that subwindow, termwise. In fact this is (1/2-epsilon+o(1))N/(6 log N), for every sufficiently large even N. To see this, the prime y count in (N/2,2N/3) is asymptotic to N/(6 log N) by PNT. Discarding prime x loses o(N/log N) uniformly: the classical two-linear-form upper sieve for x,N-x gives O(N/(log N)^2 product_{p|N,p>2}(p-1)/(p-2)). Indeed exclude 0,N mod p for p<=N^(1/10), one class at divisors of N, two otherwise. Squarefree modulus d has discrepancy <=2^omega(d) in the interval, summed to N^(1/2) it is O(sqrt(N) log N); the dimension-two upper sieve at fixed s=5 has absolute constant by Mertens. The product is O(log log N) by splitting at log N and bounding the number of larger prime divisors by log N/log log N. For prime y in the window H0(y)=1/2-epsilon+O(1/log N). No estimate of parity correlation is used.\nIndependent robustness test: group eligible rows by x mod 30, floor(32x/N), and every flag d|x and d|y for 2<=d<=31. Keep each group mass and allow individual weights in [0,2]. If the ordered F values in a group are f1<=...<=fk, the exact absolute radius from weight one is sum_{i<=floor(k/2)}(f_{k+1-i}-f_i), by moving unit weight from each low to each high; an exchange argument (or subtract a median) bounds any change by this. Thus even all joint tests of these flags do not in general identify the contrast. For a specific cell, w_- can preserve its mass iff the two lambda(x) counts agree; that condition is NOT asserted on the whole window.",
+  "assumptions": [
+    "Even N, fixed 0<epsilon<0.001, Z=N^(1/2+epsilon), H0(y)=-sum_{d|y,d>Z}mu(d)log(d/Z)/log N. Use the oriented subwindow N/3<x<N/2, y=N-x, x composite, y prime. Here gcd(x,N)=1 automatically. lambda(n)=(-1)^Omega(n). Arithmetic row weight 1 versus w_-=1-lambda(x)lambda(y). The additional finite reweighting test uses only the declared constraints, not an unspecified full sieve hierarchy."
+  ],
+  "evidence": [
+    "N=65536: x=21927=3*7309, y=43609 prime, and x=21867=3*37*197, y=43669 prime. Both have key (27,10,{3},empty), both x squarefree composite and y prime. Moving weights (1,1) to (2,0) agrees with w_- on these two rows and leaves all others at 1. The full sieve observations above are unchanged, but the F sum increases by H0(43609)+H0(43669)>0.8. This is not equality with w_- elsewhere.",
+    "Direct integer trial division for N=256,512,4096,8192,65536 gave eligible row counts 6,10,75,134,900; sums lambda(x) -2,0,19,40,120. The sum over groups of min(#positive,#negative) was 0,0,0,1,103. Thus the last center admits 103 disjoint sign-opposed transfers. No H0 floating arithmetic is needed."
+  ],
+  "barriers": "The marker uses a prime test on one arm and Liouville on the other. The total contrast is between the two specified weights, not a lower bound against every adversarial reweighting, nor a bound on H0(x)H0(y), nor a proof for Goldbach. Finite ambiguity is for fixed observations only.",
+  "next_steps": [
+    "Test whether a permitted low-complexity marker can approximate the sign within the same sieve cells without accessing lambda(x)."
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s26-h0-twist-witness",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T11:26:45Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "lc725-verify31",
+      "decision": "accepted",
+      "note": "通过指定扭曲的区分及有限重配反例。逐偶分离依赖一端真素数和另一端 λ，未证明排除所有零双素模型，不得用作逐偶双素下界。",
+      "reviewed_at": "2026-12-31T11:32:27Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "独立整数 Ω 筛分组、交换界及逐偶上筛推导",
+      "evidence_summary": "y 素时 (w₋−1)F=λ(x)²H₀(y)=H₀(y)。二线性形式上筛余项 Σ_{d≤√N}2^ω(d)≪√N log N，奇异因子 O(log log N)，删双素为次项。逐格减中位数得半径且首尾搬移取等。独立五中心行数6,10,75,134,900，成对转移0,0,0,1,103，65536 两行同格(27,10,{3},∅)，差值下界0.92466。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "lc725-verify31",
+    "decision": "accepted",
+    "note": "通过指定扭曲的区分及有限重配反例。逐偶分离依赖一端真素数和另一端 λ，未证明排除所有零双素模型，不得用作逐偶双素下界。",
+    "reviewed_at": "2026-12-31T11:32:27Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "独立整数 Ω 筛分组、交换界及逐偶上筛推导",
+    "evidence_summary": "y 素时 (w₋−1)F=λ(x)²H₀(y)=H₀(y)。二线性形式上筛余项 Σ_{d≤√N}2^ω(d)≪√N log N，奇异因子 O(log log N)，删双素为次项。逐格减中位数得半径且首尾搬移取等。独立五中心行数6,10,75,134,900，成对转移0,0,0,1,103，65536 两行同格(27,10,{3},∅)，差值下界0.92466。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T11:26:45Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s26-single-prime-arm-sieve-lc725"
+}
