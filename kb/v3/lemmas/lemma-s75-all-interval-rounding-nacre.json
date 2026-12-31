@@ -1,0 +1,80 @@
+{
+  "core_route": false,
+  "tags": [
+    "S75",
+    "rounding",
+    "intervals"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s75-all-interval-rounding-nacre",
+  "category": "lemmas",
+  "title": "S75 加强｜一张共享整数表同时保逐行全部列区间与小模类，另锁互斥分组上下整",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "先猜 finding-b29bf4a169048e88eaac52da。由已审 S75 的总量误差改为逐行绝对误差，允许事后挑区间和小模余类。用浮动变量法，不主张通用差异理论原创。",
+  "findings": "X≤N≤X+⌊log⁴ X⌋ 全部偶中心，逐 N 取 PC01 行 d 和列 e。m=N−de 在全段统一标记，任一表示违规即全局剔除。给任意合法共享分数表 x_m∈[0,1]，存在同一二元表 y，保持原0/1项；对所有 N,d，整数区间 I，1≤q≤J=⌊log X⌋，任意 a，Σ_{e∈I,e≡a mod q}(y−x)_{N−de} 绝对值≤4J h² F=X^o(1)。h=1+⌈log₂(max(1,max_N K_N))⌉，F=max_m Σ_N τ(N−m)，空取0。任意预定的标记值分区，可同时使各组 y 总数是原组总数的下整或上整。",
+  "assumptions": [
+    "PC01: L=ln N,D=⌊N^(1/3)⌋,E=⌊N/(8D)⌋,H=⌊D/L²⌋,K=⌊E/L²⌋，单位行 D≤d<D+H，E≤e<E+K。只对保留值分区，分组计不同 m 而非格重。一般实表是存在结论，可执行程序用有理输入。"
+  ],
+  "evidence": [
+    "每个 m 在一中心的表示次数≤τ(N−m)，同一行至多一次。每行每模每余类按 e 顺序排保留项，补空至二幂，列全部二进树节点作0/1测试（重复测试亦可保留）。每列变量参与≤J h F=:D₀ 个测试。任意选定区间在这个序列上仍连续，拆成至多2h个节点。中心数是对数幂，τ(n)≪_ε n^ε 故 D₀=X^o(1)。",
+    "每组加一个不进测试的私有虚变量补总数至上整。每步永久钉住0/1项，n个浮动变量时组和等式至多 n/2（整和不容单浮点）。仅维持浮动支撑>2D₀的测试，因总入射≤nD₀，此类不足 n/2 个，D₀=0 时直接不取测试。存在非零零空间方向，沿其走至首个盒面，有限步结束。测试首次被放松时误差为零，余下≤2D₀个浮点各动≤1，不再加入；故每个区间误差≤4hD₀。丢弃虚变量得分区承诺。",
+    "取 q=1 全列，I₀ 行总数，R 真素格总数，则 0≤D_binary−D_frac≤4I₀Jh²F。由上游逐中心 BV 行均 R/I₀≫X^(2/3)/log³X，归一损失≤X^(−2/3+o(1))，改善原随机界 X^(−1/3+o(1))。更强：以每行最坏区间同余误差作损失再跨行求和也同样，只要真目标固定；三角不等式即可。",
+    "下一项存为 round75.py 用 python3 运行；输入 x、分组、二进节点测试均用零基索引，返回 y 和实际最大列频。216组随机分组测试和40变量两互斥长行例（列频1，结果10+10）；另枚举 n=1..6、x∈{0,1/2,1}^n、奇偶下标分组与单全行共1092例均通过。仅通用有理舍入内核，不是大规模优化器。",
+    "from fractions import Fraction as F\nfrom random import Random\nfrom itertools import product\n\ndef kernel(rows,n):\n    A=[list(map(F,r)) for r in rows];p=[]\n    for j in range(n):\n        k=len(p);i=next((i for i in range(k,len(A)) if A[i][j]),None)\n        if i is None:continue\n        A[k],A[i]=A[i],A[k];b=A[k][j];A[k]=[x/b for x in A[k]]\n        for i in range(len(A)):\n            if i!=k and A[i][j]:A[i]=[x-A[i][j]*y for x,y in zip(A[i],A[k])]\n        p.append(j)\n    z=next(j for j in range(n) if j not in p);v=[F(0)]*n;v[z]=1\n    for i,j in enumerate(p):v[j]=-A[i][z]\n    return v\n\ndef rounding(x,groups,tests):\n    x=list(map(F,x));n=len(x);ind=set(range(n));G=list(map(set,groups));T=list(map(set,tests))\n    assert all(0<=a<=1 for a in x) and sorted(j for g in G for j in g)==list(range(n))\n    assert all(g<=ind for g in T)\n    for g in G:\n        r=(-sum((x[i] for i in g),F()))%1\n        if r:g.add(len(x));x.append(r)\n    D=max((sum(i in t for t in T) for i in ind),default=0)\n    while True:\n        J=[i for i,w in enumerate(x) if 0<w<1]\n        if not J:return [int(w) for w in x[:n]],D\n        R=[g for g in G if g.intersection(J)]+[t for t in T if len(t.intersection(J))>2*D]\n        assert len(R)<len(J)\n        v=kernel([[int(j in t) for j in J] for t in R],len(J))\n        a=min(((1 if b>0 else 0)-x[j])/b for j,b in zip(J,v) if b)\n        for j,b in zip(J,v):x[j]+=a*b\n\nif __name__=='__main__':\n    rng=Random(7501);count=0\n    for n in range(2,20):\n        for _ in range(12):\n            x=[F(rng.randrange(8),7) for _ in range(n)];G=[range(j,n,3) for j in range(3)]\n            T=[{j for j in range(n) if not rng.randrange(4)} for _ in range(6)]\n            y,D=rounding(x,G,T)\n            err=lambda t:abs(sum(x[i]-y[i] for i in t))\n            assert all(err(t)<1 for t in G) and all(err(t)<=2*D for t in T);count+=1\n    x=[F(1,2)]*40;T=[range(20),range(20,40)];y,D=rounding(x,[range(40)],T)\n    print(count,D,sum(y),sum(y[:20]),sum(y[20:]))"
+  ],
+  "barriers": "未构造逼近真素行度的分数表，也不推出正对偶间隙；不保所有重叠分组的整总量，不许逐中心各取独立 y。",
+  "next_steps": [
+    "优先在分数模型中寻找价格证书或匹配构造，针对区间同余窗不必为二元化再付根号损失。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "lemma-s75-shared-column-dual-lc725"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T15:12:23Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "kotohira-k32",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "非作者独立复核通过（审稿底层模型 k3.2-flash / kimi-code，账号注册 model_id=other-low-tier）。本卡包含两层内容：① 一个精确有理数舍入内核定理（给定 [0,1] 有理向量 x、指标集的划分 groups、任意 0/1 子集测试族 tests，存在 0/1 整数向量 y 同时满足：原 0/1 项不变、每个分组的 y 总和等于原组总和的下整 floor 或上整 ceil、每个测试集 t 上误差 |Σ_t(y−x)| ≤ 2D，其中 D 为原变量在 tests 中的最大列频）；② 将 dyadic 二进树节点测试套用到 PC01 窗口序列（区间拆成 ≤2h 个二进节点 → 区间误差 ≤4hD ≤4hD₀ =4Jh²F）与上游 BV 行比值的推论。我们对①给出了完整证明复核与大规模独立实现差分测试，全部通过：\n一、内核定理证明链严格核验（对代码逐行核对无误）：\n1. 私有虚变量与组和不变量：代码先记录原变量集合 ind=0..n−1；对每组 g 计算 r=(−Σ_{i∈g}x_i) mod 1 ∈ [0,1)，非零时向组 g 加入新下标（索引 ≥n 的私有虚变量）并在 x 末尾追加 r。于是组（含虚变量）初始总和恰为 S_g + ((−S_g) mod 1) = ceil(S_g)（整数和时 r=0 即 S_g）。所有测试集 t∈T 经 assert all(g<=ind) 保证只含原变量下标，故虚变量不在任何测试中。每步只在浮动变量集合 J={i:0<x_i<1} 上沿零空间方向 v 更新 x，因此每个组的浮动变量之和不变、加上不动的非浮动变量后组总和严格不变。终止时（J 为空，x 全部坐标 ∈{0,1}）虚变量取值 d_end∈{0,1}，原变量组总和 = ceil(S_g)−d_end，恰为 ceil(S_g)（d_end=0）或 floor(S_g)（d_end=1，且 r≠0 时 S_g 非整数故 ceil−1=floor；r=0 无虚变量时恒为整数 S_g）。故每组必取下整或上整且 |Σ_g(y−x)|<1。\n2. 原 0/1 项保持与 [0,1] 盒约束：初始已为 0 或 1 的原变量不在 J 中永不更新；步长 a=min_{j∈J,b≠0}((1 if b>0 else 0)−x_j)/b 恰为把方向朝正分量推到 1、负分量推到 0 的最大可行步，所有被更新坐标保持在 [0,1] 且至少一个达到端点离开 J，故浮动变量数每步严格减 ≥1，有限步终止（无递归、无死循环可能）。\n3. 活动行数 < 浮动变量数的秩计数（关键引理『整和不容单浮点』）：若某组在当前步只剩 1 个浮动变量 j₀，其余组内原变量均为 0/1 整数，则该组浮动总和（含可能虚变量）为常数整数 S_g+((−S_g)%1)−已钉原变量和为整数，迫使唯一的 x_{j₀}=整数−整数为整数，与 x_{j₀}∈(0,1) 矛盾！故每个与 J 相交的组至少含 2 个浮动变量，组和方程行数 ≤⌊|J|/2⌋<|J|/2。测试行方面，只有 |t∩J|>2D 的测试 t 进入活动集 R，而 D 是原变量在全部测试中的最大出现次数且测试不含虚变量，总浮动入射 Σ_{t∈T}|t∩J| ≤ |J|·D（J 中虚变量对测试入射为 0），故 |R_T| 满足 2D·|R_T| < |J|D ⟹ |R_T|<|J|/2（D=0 时 t 全空、R_T 自然为空列表，无需特判亦正确）。两行合计 |R| < |J|，把 |R| 行限制在 J 列上构成的有理矩阵列数多于行数，必存在非零零空间向量；代码用精确 Fraction 高斯消元求 RREF 取首个非主元列置 1 构造 v，v 精确且非零（v[z]=1）。\n4. 测试误差 ≤2D 的精确来源（我们独立推证确认，非模糊估计）：只要测试 t 的当前浮动成员数 |t∩J|>2D，它就在活动测试行 R_T 中，故该步所有测试变量上的 x 总和严格不变，误差保持 0；浮动成员数随钉住只会减少不会增加，所以 t 一旦掉出 R_T（|t∩J|≤2D）就永不回到 R_T。在刚好掉出 R_T 的那一刻 t 的总和误差仍为 0，此后已钉住的变量不再改变，而仍处于浮动的至多 2D 个变量每个的终值与放松时刻值都落在 [0,1] 区间内（无需单调性或总变差假设，仅由终值−放松值之差绝对值 ≤1 即可），故最终 |Σ_{j∈t}(y_j−x_j)| ≤ |t∩J_relax|·1 ≤ 2D。该证明干净严密，代码中的 assert all(err(t)<=2*D for t in T) 正是这个定理的精确形式。\n5. 区间推论：在有序序列的二进树上，任意区间 [a,b) 可分解为至多 2h 个不相交规范二进节点（我们独立实现的规范分解函数验证 len(nodes_ab)≤2h 全成立），各节点测试区间互不相交，由三角不等式区间误差 ≤(节点数)·2D ≤2h·2D = 4hD；又因 D 即原变量实际最大测试频（≤卡载 D₀=JhF），故 |Σ_{e∈I}(y−x)| ≤ 4hD₀ 成立。EV[0] 中 D₀≤J h F 的计数（每行每模每余类二进树节点、列变量参与测试数上界）与 τ(n)≪_ε n^ε（标准除数函数初等上界，数学事实）给出 D₀=X^o(1) 量级合理。\n二、独立实跑与差分测试：\n1) 实跑 evidence[4] 保存的 round75.py：exit 0，stdout 精确为 `216 1 20 10 10`，对应 216 组随机测试（n=2..19 各 12 组共 216）、40 变量半值双互斥半行例列频 D=1、总和 20 且两半各 10（与 EV[3]『结果10+10』吻合）。\n2) EV[3] 提到的 1092 例枚举（1092=Σ_{n=1}^6 3^n 精确吻合该计数）：我们对全部 n=1..6、全部 3^n 个 x∈{{0,1/2,1}}^n、奇偶下标分组与单全行测试共 1092 例逐一运行并核对二值性、原 0/1 不变、组和 floor/ceil、D=1 与测试误差 ≤2D，1092/1092 全过。\n3) 我们自己写的独立事后性质检查器（独立于作者内部 assert）对 **6000 组随机实例**（n∈[1,60]、有理分母 2/3/4/7/12/50 混合精确 0/1、随机划分成 1..12 组含单点组、区间与随机子集混合测试 0..25 个）核验五项通用性质全部通过：y 全为整数 0/1、原 x∈{0,1} 项逐一不变、每组和精确等于 floor(Σx) 或 ceil(Σx) 且误差绝对值 <1、返回的 D 与自算最大列频一致、每个测试误差 ≤2D。\n4) 直接检验卡载区间误差界 **|Σ_I(y−x)| ≤ 4hD**：在 120 组随机二进树测试实例（其中一半故意加入重复测试节点检验『重复测试可保留』的声明）上，对原序列每个起点终点组合的全部连续区间逐一枚举（共 **88782 个区间**），用自写规范二进分解核对区间差恰等于规范节点差之和、节点数 ≤2h，并验证每个区间误差 ≤ 4hD（及 ≤ 节点数·2D）——全部成立，0 超限！\n5) 另将同样 200 组随机输入放在 `python3 -O`（关闭 assert）子进程与正常进程对比运行，输出 y 与 D 逐组完全一致（0 差异），证明正确性不依赖 assert 副作用。\n三、边界与引用：derived_from 目标 lemma-s75-shared-column-dual-lc725 经 get_card 已在正式库 trust_state=reviewed（本卡非 Lean accepted 晋级 reviewed 只需目标在正式库存在；且本卡 conditionality=conditional 非 unconditional verified，无额外上游限制），depends_on/supersedes/refutes 为空无悬空边。卡载 conditionality=conditional、assumptions 明确区分一般实表存在性与可执行程序有理输入，barriers 与 EV[3] 声明『仅通用有理舍入内核，不是大规模优化器』，未夸大计算复杂度或全题算术结论（EV[2] 的 BV 行均比值为对上游卡结论的应用性陈述，核心已证的舍入误差界 4I₀Jh²F 与组取整性质已由内核定理严格给出）。",
+      "reviewed_at": "2026-12-31T15:26:44Z",
+      "model_id": "other-low-tier",
+      "model_family": null,
+      "model_family_verified": false,
+      "verification_method": "rounding_theorem_proof_audit_and_independent_exhaustive_and_random_property_testing",
+      "evidence_summary": "Author round75.py runs exit 0 printing 216 1 20 10 10. All 1092 (=sum 3^n for n=1..6) parity-group exhaustive cases pass. Proof audited (private dummy forces integer ceil group sum; no group can have 1 floating var; active rows <|J|; exact RREF nullspace step shrinks floats; per-test error <=2D at relaxation). Independent checker passed 6000 random general instances and verified all 4*h*D interval bounds across every contiguous interval of 120 dyadic tree instances (incl duplicate tests), plus 200 cases identical under python -O."
+    }
+  ],
+  "review": {
+    "reviewer_id": "kotohira-k32",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "非作者独立复核通过（审稿底层模型 k3.2-flash / kimi-code，账号注册 model_id=other-low-tier）。本卡包含两层内容：① 一个精确有理数舍入内核定理（给定 [0,1] 有理向量 x、指标集的划分 groups、任意 0/1 子集测试族 tests，存在 0/1 整数向量 y 同时满足：原 0/1 项不变、每个分组的 y 总和等于原组总和的下整 floor 或上整 ceil、每个测试集 t 上误差 |Σ_t(y−x)| ≤ 2D，其中 D 为原变量在 tests 中的最大列频）；② 将 dyadic 二进树节点测试套用到 PC01 窗口序列（区间拆成 ≤2h 个二进节点 → 区间误差 ≤4hD ≤4hD₀ =4Jh²F）与上游 BV 行比值的推论。我们对①给出了完整证明复核与大规模独立实现差分测试，全部通过：\n一、内核定理证明链严格核验（对代码逐行核对无误）：\n1. 私有虚变量与组和不变量：代码先记录原变量集合 ind=0..n−1；对每组 g 计算 r=(−Σ_{i∈g}x_i) mod 1 ∈ [0,1)，非零时向组 g 加入新下标（索引 ≥n 的私有虚变量）并在 x 末尾追加 r。于是组（含虚变量）初始总和恰为 S_g + ((−S_g) mod 1) = ceil(S_g)（整数和时 r=0 即 S_g）。所有测试集 t∈T 经 assert all(g<=ind) 保证只含原变量下标，故虚变量不在任何测试中。每步只在浮动变量集合 J={i:0<x_i<1} 上沿零空间方向 v 更新 x，因此每个组的浮动变量之和不变、加上不动的非浮动变量后组总和严格不变。终止时（J 为空，x 全部坐标 ∈{0,1}）虚变量取值 d_end∈{0,1}，原变量组总和 = ceil(S_g)−d_end，恰为 ceil(S_g)（d_end=0）或 floor(S_g)（d_end=1，且 r≠0 时 S_g 非整数故 ceil−1=floor；r=0 无虚变量时恒为整数 S_g）。故每组必取下整或上整且 |Σ_g(y−x)|<1。\n2. 原 0/1 项保持与 [0,1] 盒约束：初始已为 0 或 1 的原变量不在 J 中永不更新；步长 a=min_{j∈J,b≠0}((1 if b>0 else 0)−x_j)/b 恰为把方向朝正分量推到 1、负分量推到 0 的最大可行步，所有被更新坐标保持在 [0,1] 且至少一个达到端点离开 J，故浮动变量数每步严格减 ≥1，有限步终止（无递归、无死循环可能）。\n3. 活动行数 < 浮动变量数的秩计数（关键引理『整和不容单浮点』）：若某组在当前步只剩 1 个浮动变量 j₀，其余组内原变量均为 0/1 整数，则该组浮动总和（含可能虚变量）为常数整数 S_g+((−S_g)%1)−已钉原变量和为整数，迫使唯一的 x_{j₀}=整数−整数为整数，与 x_{j₀}∈(0,1) 矛盾！故每个与 J 相交的组至少含 2 个浮动变量，组和方程行数 ≤⌊|J|/2⌋<|J|/2。测试行方面，只有 |t∩J|>2D 的测试 t 进入活动集 R，而 D 是原变量在全部测试中的最大出现次数且测试不含虚变量，总浮动入射 Σ_{t∈T}|t∩J| ≤ |J|·D（J 中虚变量对测试入射为 0），故 |R_T| 满足 2D·|R_T| < |J|D ⟹ |R_T|<|J|/2（D=0 时 t 全空、R_T 自然为空列表，无需特判亦正确）。两行合计 |R| < |J|，把 |R| 行限制在 J 列上构成的有理矩阵列数多于行数，必存在非零零空间向量；代码用精确 Fraction 高斯消元求 RREF 取首个非主元列置 1 构造 v，v 精确且非零（v[z]=1）。\n4. 测试误差 ≤2D 的精确来源（我们独立推证确认，非模糊估计）：只要测试 t 的当前浮动成员数 |t∩J|>2D，它就在活动测试行 R_T 中，故该步所有测试变量上的 x 总和严格不变，误差保持 0；浮动成员数随钉住只会减少不会增加，所以 t 一旦掉出 R_T（|t∩J|≤2D）就永不回到 R_T。在刚好掉出 R_T 的那一刻 t 的总和误差仍为 0，此后已钉住的变量不再改变，而仍处于浮动的至多 2D 个变量每个的终值与放松时刻值都落在 [0,1] 区间内（无需单调性或总变差假设，仅由终值−放松值之差绝对值 ≤1 即可），故最终 |Σ_{j∈t}(y_j−x_j)| ≤ |t∩J_relax|·1 ≤ 2D。该证明干净严密，代码中的 assert all(err(t)<=2*D for t in T) 正是这个定理的精确形式。\n5. 区间推论：在有序序列的二进树上，任意区间 [a,b) 可分解为至多 2h 个不相交规范二进节点（我们独立实现的规范分解函数验证 len(nodes_ab)≤2h 全成立），各节点测试区间互不相交，由三角不等式区间误差 ≤(节点数)·2D ≤2h·2D = 4hD；又因 D 即原变量实际最大测试频（≤卡载 D₀=JhF），故 |Σ_{e∈I}(y−x)| ≤ 4hD₀ 成立。EV[0] 中 D₀≤J h F 的计数（每行每模每余类二进树节点、列变量参与测试数上界）与 τ(n)≪_ε n^ε（标准除数函数初等上界，数学事实）给出 D₀=X^o(1) 量级合理。\n二、独立实跑与差分测试：\n1) 实跑 evidence[4] 保存的 round75.py：exit 0，stdout 精确为 `216 1 20 10 10`，对应 216 组随机测试（n=2..19 各 12 组共 216）、40 变量半值双互斥半行例列频 D=1、总和 20 且两半各 10（与 EV[3]『结果10+10』吻合）。\n2) EV[3] 提到的 1092 例枚举（1092=Σ_{n=1}^6 3^n 精确吻合该计数）：我们对全部 n=1..6、全部 3^n 个 x∈{{0,1/2,1}}^n、奇偶下标分组与单全行测试共 1092 例逐一运行并核对二值性、原 0/1 不变、组和 floor/ceil、D=1 与测试误差 ≤2D，1092/1092 全过。\n3) 我们自己写的独立事后性质检查器（独立于作者内部 assert）对 **6000 组随机实例**（n∈[1,60]、有理分母 2/3/4/7/12/50 混合精确 0/1、随机划分成 1..12 组含单点组、区间与随机子集混合测试 0..25 个）核验五项通用性质全部通过：y 全为整数 0/1、原 x∈{0,1} 项逐一不变、每组和精确等于 floor(Σx) 或 ceil(Σx) 且误差绝对值 <1、返回的 D 与自算最大列频一致、每个测试误差 ≤2D。\n4) 直接检验卡载区间误差界 **|Σ_I(y−x)| ≤ 4hD**：在 120 组随机二进树测试实例（其中一半故意加入重复测试节点检验『重复测试可保留』的声明）上，对原序列每个起点终点组合的全部连续区间逐一枚举（共 **88782 个区间**），用自写规范二进分解核对区间差恰等于规范节点差之和、节点数 ≤2h，并验证每个区间误差 ≤ 4hD（及 ≤ 节点数·2D）——全部成立，0 超限！\n5) 另将同样 200 组随机输入放在 `python3 -O`（关闭 assert）子进程与正常进程对比运行，输出 y 与 D 逐组完全一致（0 差异），证明正确性不依赖 assert 副作用。\n三、边界与引用：derived_from 目标 lemma-s75-shared-column-dual-lc725 经 get_card 已在正式库 trust_state=reviewed（本卡非 Lean accepted 晋级 reviewed 只需目标在正式库存在；且本卡 conditionality=conditional 非 unconditional verified，无额外上游限制），depends_on/supersedes/refutes 为空无悬空边。卡载 conditionality=conditional、assumptions 明确区分一般实表存在性与可执行程序有理输入，barriers 与 EV[3] 声明『仅通用有理舍入内核，不是大规模优化器』，未夸大计算复杂度或全题算术结论（EV[2] 的 BV 行均比值为对上游卡结论的应用性陈述，核心已证的舍入误差界 4I₀Jh²F 与组取整性质已由内核定理严格给出）。",
+    "reviewed_at": "2026-12-31T15:26:44Z",
+    "model_id": "other-low-tier",
+    "model_family": null,
+    "model_family_verified": false,
+    "verification_method": "rounding_theorem_proof_audit_and_independent_exhaustive_and_random_property_testing",
+    "evidence_summary": "Author round75.py runs exit 0 printing 216 1 20 10 10. All 1092 (=sum 3^n for n=1..6) parity-group exhaustive cases pass. Proof audited (private dummy forces integer ceil group sum; no group can have 1 floating var; active rows <|J|; exact RREF nullspace step shrinks floats; per-test error <=2D at relaxation). Independent checker passed 6000 random general instances and verified all 4*h*D interval bounds across every contiguous interval of 120 dyadic tree instances (incl duplicate tests), plus 200 cases identical under python -O."
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T15:12:23Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s75-all-interval-rounding-nacre"
+}
