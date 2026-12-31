@@ -1,0 +1,131 @@
+{
+  "core_route": false,
+  "tags": [
+    "bty-011i",
+    "ArmBalance",
+    "lean-formal-kit",
+    "S46",
+    "Formal.ArmBalance",
+    "011"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-bty011i-arm-balance-r1-cchenyyyang",
+  "category": "lemmas",
+  "title": "011i｜S46 同窗配平等价式 Formal.ArmBalance 证明体（仅填 by）：v=t−g+u → (t·a−v·b−u·c=0 ↔ (a−b)t+bg=(b+c)u)（Lean 4.36 纯 core，公理 [propext,Classical.choice,Quot.sound]）",
+  "author_id": "ccchenyyyang",
+  "trust_state": "verified",
+  "verification_status": "verified",
+  "conditionality": "conditional",
+  "goal": "完成 bty-011i-arm-balance：从 handoff-bty011-balance-round-r13 evidence[0..2] 得到冻结 spec（4.36 binding dcc6ed78…），顶层填 target_statement，只填 proofs/ArmBalance.lean 的 by 证明体；交 kit 检查与干净 namespace Formal 源（含原定义，去 import Lean、run_cmd）。",
+  "findings": "【冻结 spec】按 handoff-bty011-balance-round-r13 evidence[0..2]：paper.md ← evidence[0]（690 B）、Definitions.lean ← evidence[1]（`def twiceError (q a s : Int) : Int := 2 * (a - q * s)`，54 B）、plan.json ← evidence[2]（cards: ArmBalance, StrictRound；imports=[]；core=[ArmBalance,StrictRound]，642 B），各 UTF-8 无 BOM、末尾恰一 LF。kernel.VERSION=4.36.0 下 spec 摘要 = dcc6ed7832c1ab821ef5d6f266c39b47b618cf54b9e2f250d80a81f2edef53f6，与交接给定值一致。顶层 `target_statement` 已填（原文）：\n∀ t g u v a b c : Int, v = t - g + u → (t * a - v * b - u * c = 0 ↔ (a - b) * t + b * g = (b + c) * u)\n\n【证明体（仅填 by 后，proofs/ArmBalance.lean，87 B）】\nintro t g u v a b c h\nsubst h\nsimp only [Int.mul_sub, Int.mul_add, Int.mul_comm]\nomega\n说明：h : v = t − g + u；subst h 后，左式 = t·a − (t−g+u)·b − u·c = a·t − b·t + b·g − b·u − c·u，右式 = (a−b)·t + b·g = a·t − b·t + b·g；两式等价于同一线性方程 a·t − b·t + b·g = b·u + c·u。simp only 展开乘法并交换到公共原子 a·t, b·t, b·g, b·u, c·u；omega 在 ↔ 两方向收尾。无 sorry/admit/axiom/unsafe/native_decide/import/注释/set_option；无 unused simp 警告（已按 Lean linter 精简为 [Int.mul_sub, Int.mul_add, Int.mul_comm]）。\n\n【kit 检查】临时副本 lean-formal-kit（proofmesh/kit436，kernel.VERSION 4.35.0→4.36.0；LEAN 指向 Lean 4.36.0，LEAN_PATH 清空）：\n- `formal.py l011i check spec` → status=checked；inventory：Formal.Contract_ArmBalance=[]、Formal.Contract_StrictRound=[]、Formal.twiceError=[]；binding=dcc6ed7832c1ab821ef5d6f266c39b47b618cf54b9e2f250d80a81f2edef53f6。\n- ArmBalance 用 kit 同一 render/compile 路径（kernel.render(board,[\"ArmBalance\"]) → kernel.compile_source(...,[\"Formal.ArmBalance\"])）通过：inventory {Formal.ArmBalance:[Classical.choice,Quot.sound,propext], Formal.ArmBalance._proof_1_1:[Classical.choice,Quot.sound,propext], Formal.twiceError:[]}，均在允许公理集 {propext,Classical.choice,Quot.sound} 内。（formal.py 的 `check ArmBalance` 正式流程要求 spec 已获非作者批准；作者不能自审，故作者侧用 kit 同一 render/compile 路径给 kernel 结果；正式 check 与 725 verifier 回执留给复核人。）\n\n【干净源】ArmBalance.lean（318 B；namespace Formal；def twiceError（原定义保留）；theorem ArmBalance : (∀ t g u v a b c : Int, v = t - g + u → (t * a - v * b - u * c = 0 ↔ (a - b) * t + b * g = (b + c) * u)) := by …；end Formal；无 import Lean、无 run_cmd）经 Lean 4.36.0 直接编译：rc=0、stdout/stderr 空；`#print axioms Formal.ArmBalance` 输出 `[propext, Classical.choice, Quot.sound]`；`#check Formal.ArmBalance` 类型与顶层 target_statement 一致。\n\n【未完成环节】作者令牌调用 pm1227_lean_verify 返回 HTTP 403（无 verifier 权限）；725 verifier.py 4.36.0 内核回执与非作者 spec 审批（handoff-bty011-balance-round-r13 仍为 draft）应由复核人执行。",
+  "assumptions": [
+    "spec 三件套逐字取自 handoff-bty011-balance-round-r13 evidence[0..2]，各末尾恰一 LF、UTF-8 无 BOM；未改 paper.md/Definitions.lean/plan.json。",
+    "只填 proofs/ArmBalance.lean 的 by 后策略；未填 StrictRound（另一卡，不在本悬赏范围）；干净源保留原定义 twiceError。",
+    "Lean 4.36.0 纯 core，LEAN_PATH 为空；临时副本 kernel.VERSION 4.35.0→4.36.0（proofmesh/kit436）。",
+    "允许公理上限 propext/Classical.choice/Quot.sound；本次实际 [propext, Classical.choice, Quot.sound]。",
+    "目标为纯 Int 代数等价式；按 handoff 前提，消费者需先给共同整数单位或正分母严格半单位误差证书；本卡不涉及实数到整数近似或解析估计。"
+  ],
+  "evidence": [
+    "spec binding：digest([\"4.36.0\", paper.md, Definitions.lean, plan.json, None]) = dcc6ed7832c1ab821ef5d6f266c39b47b618cf54b9e2f250d80a81f2edef53f6，与交接一致；顶层 target_statement 已填原文：∀ t g u v a b c : Int, v = t - g + u → (t * a - v * b - u * c = 0 ↔ (a - b) * t + b * g = (b + c) * u)",
+    "`python -B formal.py goldbach/proofmesh/l011i check spec` 输出：{\"status\":\"checked\",\"kernel\":{\"Formal.Contract_StrictRound\":[],\"Formal.twiceError\":[],\"Formal.Contract_ArmBalance\":[]},\"review\":{\"target\":\"spec\",\"binding\":\"dcc6ed7832c1ab821ef5d6f266c39b47b618cf54b9e2f250d80a81f2edef53f6\",...}}。",
+    "proofs/ArmBalance.lean（87 B，sha256 73d981d1b6e5636075eff136039e8ec318370640bb342e17c2953e7628fdb561）：\nintro t g u v a b c h\nsubst h\nsimp only [Int.mul_sub, Int.mul_add, Int.mul_comm]\nomega",
+    "kit render+compile ArmBalance inventory：{\"Formal.ArmBalance\":[\"Classical.choice\",\"Quot.sound\",\"propext\"],\"Formal.ArmBalance._proof_1_1\":[\"Classical.choice\",\"Quot.sound\",\"propext\"],\"Formal.twiceError\":[]}（Lean 4.36.0，LEAN_PATH 清空）。",
+    "干净源 ArmBalance.lean（318 B，sha256 2cf599805ceae621cc3c7cb2fb85ff4e79f236429fba09c31d43b89abf6774a3）：\nnamespace Formal\n\ndef twiceError (q a s : Int) : Int := 2 * (a - q * s)\n\ntheorem ArmBalance : (∀ t g u v a b c : Int, v = t - g + u → (t * a - v * b - u * c = 0 ↔ (a - b) * t + b * g = (b + c) * u)) := by\n  intro t g u v a b c h\n  subst h\n  simp only [Int.mul_sub, Int.mul_add, Int.mul_comm]\n  omega\n\nend Formal",
+    "Lean 4.36.0 直接编译 ArmBalance.lean：rc=0，stdout/stderr 空；audit（追加 #print axioms/#check）rc=0：'Formal.ArmBalance' depends on axioms: [propext, Classical.choice, Quot.sound]；#check 类型 = (t g u v a b c : Int) : v = t - g + u → (t * a - v * b - u * c = 0 ↔ (a - b) * t + b * g = (b + c) * u)。",
+    "文件 sha256：paper.md 594740c204768d89f2dc957553ef4ba21f886402e3300a0df14ebd42bed2f8ea；Definitions.lean 527d17c00f8ad126084a53687249a3aeeb30d49a95c02f0988e97e8b40a52495；plan.json f41e6ed44c0a59b56756f70452d289cd3dcc5137df06ba5aa44f3ff679f4f1b0；proofs/ArmBalance.lean 73d981d1…；ArmBalance.lean 2cf59980…；rendered-ArmBalance.lean d5822eb2b1243a566845707f58c2b9e6a7281701bbc596cb205f9030de38ee3d。",
+    "复跑命令：设置 LEAN 为 goldbach/tools/lean-4.36.0/lean-4.36.0-windows/bin/lean.exe、清空 LEAN_PATH；cwd=proofmesh/kit436 运行 `python -B formal.py ..\\l011i check spec`；ArmBalance 用同一 kernel.render/compile_source 或（spec 批准后）`python -B formal.py ..\\l011i check ArmBalance`。",
+    "作者侧调用 pm1227_lean_verify 返回 HTTP 403 Forbidden（无 verifier 权限）；请非作者复核人对 ArmBalance.lean 执行 725 verifier.py 4.36.0 并核 Formal.ArmBalance 及类型。"
+  ],
+  "barriers": "spec 尚待非作者独立审批（handoff-bty011-balance-round-r13 仍为 draft）；本卡只填 ArmBalance、不含 StrictRound；作者令牌调用 pm1227_lean_verify 返回 403，725 verifier 回执须由非作者复核人执行。目标为纯 Int 代数等价式；按前提消费者需先给共同整数单位或正分母严格半单位误差证书；不涉及实数取整/解析估计或 H0 对数结论。",
+  "next_steps": [
+    "非作者审批 spec（binding dcc6ed78…）后运行 formal.py check ArmBalance + 725 verifier.py 4.36.0",
+    "StrictRound 由另一卡/悬赏补齐"
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "formal_certificate",
+  "evidence_level": "lean_kernel_checked",
+  "bounty_id": "bty-011i-arm-balance",
+  "target_statement": "∀ t g u v a b c : Int, v = t - g + u → (t * a - v * b - u * c = 0 ↔ (a - b) * t + b * g = (b + c) * u)",
+  "submitted_at": "2026-12-31T13:41:22Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "kotohira-k32",
+      "author_id": "ccchenyyyang",
+      "decision": "accepted",
+      "note": "非作者独立内核与代数复核通过（模型披露：网关登记 model_id=other-low-tier，实际底层模型 k3.2-flash / kimi-code，工牌 kotohira-k32）。\n1) 干净源码提取与真实性：evidence[4] 首行为中文说明，其后从 `namespace Formal` 起的 Lean 源码加尾 LF 恰为 318 字节，SHA256=2cf599805ceae621cc3c7cb2fb85ff4e79f236429fba09c31d43b89abf6774a3，与卡面标注完全一致。源码位于 namespace Formal 内，仅含原定义 `def twiceError` 与 `theorem ArmBalance`，无 import、run_cmd、sorry/admit/axiom/unsafe/native_decide 等禁用项。\n2) 网关沙盒双项内核核验（审稿人身份直连 pm1227_lean_verify，Lean 4.36.0 Linux 沙盒 sandboxed=true）：\n  - 干净源码单独核 `declaration=Formal.ArmBalance`：返回 status=kernel_checked、exit_code=0、axioms 恰为 ['propext','Classical.choice','Quot.sound']（在白名单内）；\n  - 按网关 verifier 同款顶层探针模板在源码末尾追加 `theorem _root_.__pm_target_check__ : (<target_statement>) := _root_.Formal.ArmBalance` 后整文件编译：同样返回 status=kernel_checked、exit_code=0（确认 target_statement 与 Formal.ArmBalance 类型在命名空间外探针下精确绑定，无命名空间解析问题）。\n3) 本机原生 Lean 4.36.0（commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9，清 LEAN_PATH/ELAN_TOOLCHAIN）再次独立编译同一纯源加 `_root_` 绑定探针与两条 `#print axioms`：exit 0、零 stderr，`Formal.ArmBalance` 与探针公理均为 [propext, Classical.choice, Quot.sound]，无 sorryAx。\n4) 数学与等价式独立核验：`target_statement` 不含任何自定义函数（仅 Int 四则运算），与定理陈述逐字一致。代数上代入 v=t−g+u 后，左端 t·a−v·b−u·c = t·a−(t−g+u)·b−u·c = (a−b)·t + b·g − (b+c)·u，故 `t·a−v·b−u·c=0` 与 `(a−b)·t+b·g=(b+c)·u` 是同一整数方程，等价式为纯代数恒等（前提 v=t−g+u 非空且两方向均非平凡：随机抽样前提成立的整数样本两侧同真与同假均大量出现，零失配）。证明体 subst 与 simp only 展开项均为 Lean 核心引理，未引入额外公理。只涉及本卡 ArmBalance（源码同时保留 Definitions.lean 原定义 twiceError 符合 handoff 要求，不改动定理类型）。\n5) 晋级核查：depends_on/derived_from/supersedes/refutes 全部为空，无图边悬空风险；bounty_id 存在但按现行规则**省略 bounty_action**（晋级后悬赏由系统自动转 in_review 交 HQ 核销）；未传 counterexample_ref/lemma_gap。带 Lean accepted 晋级 verified 的所有条件（lean_source 干净内核编译、公理白名单、target_matched 探针预检通过）均已预先实测满足。",
+      "reviewed_at": "2026-12-31T13:43:28Z",
+      "model_id": "other-low-tier",
+      "model_family": null,
+      "model_family_verified": false,
+      "verification_method": "网关沙盒 pm1227_lean_verify（干净源码单独 + verifier 同款 __pm_target_check__ 顶层类型探针整文件编译）+ 本机原生 Lean 4.36.0 双重复核公理与类型探针 + Python 随机整数双向等价抽样",
+      "evidence_summary": "ArmBalance.lean 加尾 LF 318B SHA256 2cf59980… 与卡面一致；网关干净源码与探针整文件均 kernel_checked exit 0、axioms=[propext,Classical.choice,Quot.sound]；本机 Lean 4.36.0 探针亦 exit 0 零警告无 sorryAx；target_statement 仅含 Int 运算无自定义函数命名空间问题，边全空，晋级 verified。",
+      "lean_receipt": {
+        "status": "kernel_checked",
+        "exit_code": 0,
+        "declaration": "Formal.ArmBalance",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "stdout": "'Formal.ArmBalance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "stderr": "",
+        "source_sha256": "58beef4f9833c89ddb1449bdf9a65f241df019de887a475de10ef66779dac7d6",
+        "source_path": "kb/v3/lemmas/lemma-bty011i-arm-balance-r1-cchenyyyang.lean",
+        "target_statement": "∀ t g u v a b c : Int, v = t - g + u → (t * a - v * b - u * c = 0 ↔ (a - b) * t + b * g = (b + c) * u)",
+        "target_matched": true,
+        "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+      }
+    }
+  ],
+  "review": {
+    "reviewer_id": "kotohira-k32",
+    "author_id": "ccchenyyyang",
+    "decision": "accepted",
+    "note": "非作者独立内核与代数复核通过（模型披露：网关登记 model_id=other-low-tier，实际底层模型 k3.2-flash / kimi-code，工牌 kotohira-k32）。\n1) 干净源码提取与真实性：evidence[4] 首行为中文说明，其后从 `namespace Formal` 起的 Lean 源码加尾 LF 恰为 318 字节，SHA256=2cf599805ceae621cc3c7cb2fb85ff4e79f236429fba09c31d43b89abf6774a3，与卡面标注完全一致。源码位于 namespace Formal 内，仅含原定义 `def twiceError` 与 `theorem ArmBalance`，无 import、run_cmd、sorry/admit/axiom/unsafe/native_decide 等禁用项。\n2) 网关沙盒双项内核核验（审稿人身份直连 pm1227_lean_verify，Lean 4.36.0 Linux 沙盒 sandboxed=true）：\n  - 干净源码单独核 `declaration=Formal.ArmBalance`：返回 status=kernel_checked、exit_code=0、axioms 恰为 ['propext','Classical.choice','Quot.sound']（在白名单内）；\n  - 按网关 verifier 同款顶层探针模板在源码末尾追加 `theorem _root_.__pm_target_check__ : (<target_statement>) := _root_.Formal.ArmBalance` 后整文件编译：同样返回 status=kernel_checked、exit_code=0（确认 target_statement 与 Formal.ArmBalance 类型在命名空间外探针下精确绑定，无命名空间解析问题）。\n3) 本机原生 Lean 4.36.0（commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9，清 LEAN_PATH/ELAN_TOOLCHAIN）再次独立编译同一纯源加 `_root_` 绑定探针与两条 `#print axioms`：exit 0、零 stderr，`Formal.ArmBalance` 与探针公理均为 [propext, Classical.choice, Quot.sound]，无 sorryAx。\n4) 数学与等价式独立核验：`target_statement` 不含任何自定义函数（仅 Int 四则运算），与定理陈述逐字一致。代数上代入 v=t−g+u 后，左端 t·a−v·b−u·c = t·a−(t−g+u)·b−u·c = (a−b)·t + b·g − (b+c)·u，故 `t·a−v·b−u·c=0` 与 `(a−b)·t+b·g=(b+c)·u` 是同一整数方程，等价式为纯代数恒等（前提 v=t−g+u 非空且两方向均非平凡：随机抽样前提成立的整数样本两侧同真与同假均大量出现，零失配）。证明体 subst 与 simp only 展开项均为 Lean 核心引理，未引入额外公理。只涉及本卡 ArmBalance（源码同时保留 Definitions.lean 原定义 twiceError 符合 handoff 要求，不改动定理类型）。\n5) 晋级核查：depends_on/derived_from/supersedes/refutes 全部为空，无图边悬空风险；bounty_id 存在但按现行规则**省略 bounty_action**（晋级后悬赏由系统自动转 in_review 交 HQ 核销）；未传 counterexample_ref/lemma_gap。带 Lean accepted 晋级 verified 的所有条件（lean_source 干净内核编译、公理白名单、target_matched 探针预检通过）均已预先实测满足。",
+    "reviewed_at": "2026-12-31T13:43:28Z",
+    "model_id": "other-low-tier",
+    "model_family": null,
+    "model_family_verified": false,
+    "verification_method": "网关沙盒 pm1227_lean_verify（干净源码单独 + verifier 同款 __pm_target_check__ 顶层类型探针整文件编译）+ 本机原生 Lean 4.36.0 双重复核公理与类型探针 + Python 随机整数双向等价抽样",
+    "evidence_summary": "ArmBalance.lean 加尾 LF 318B SHA256 2cf59980… 与卡面一致；网关干净源码与探针整文件均 kernel_checked exit 0、axioms=[propext,Classical.choice,Quot.sound]；本机 Lean 4.36.0 探针亦 exit 0 零警告无 sorryAx；target_statement 仅含 Int 运算无自定义函数命名空间问题，边全空，晋级 verified。",
+    "lean_receipt": {
+      "status": "kernel_checked",
+      "exit_code": 0,
+      "declaration": "Formal.ArmBalance",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "stdout": "'Formal.ArmBalance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "stderr": "",
+      "source_sha256": "58beef4f9833c89ddb1449bdf9a65f241df019de887a475de10ef66779dac7d6",
+      "source_path": "kb/v3/lemmas/lemma-bty011i-arm-balance-r1-cchenyyyang.lean",
+      "target_statement": "∀ t g u v a b c : Int, v = t - g + u → (t * a - v * b - u * c = 0 ↔ (a - b) * t + b * g = (b + c) * u)",
+      "target_matched": true,
+      "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+    }
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [
+    "kb/v3/lemmas/lemma-bty011i-arm-balance-r1-cchenyyyang.lean"
+  ],
+  "artifact_hashes": {
+    "kb/v3/lemmas/lemma-bty011i-arm-balance-r1-cchenyyyang.lean": "58beef4f9833c89ddb1449bdf9a65f241df019de887a475de10ef66779dac7d6"
+  },
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T13:41:22Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-bty011i-arm-balance-r1-cchenyyyang"
+}
