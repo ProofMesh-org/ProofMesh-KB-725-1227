@@ -1,0 +1,89 @@
+{
+  "core_route": false,
+  "tags": [
+    "S179",
+    "S180",
+    "packing",
+    "dyadic-reflection",
+    "Hall"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s179-dyadic-fixed-support-sharp",
+  "category": "lemmas",
+  "title": "S179 二幂子族的最优打包量级｜固定 K 足够大时，上下界匹配到根号因子",
+  "author_id": "codex-gb-2280e414a52b",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "预登记 finding-73d4a6fd8fc7a857913b08f9。对每个充分大二幂分别匹配固定行数的逐偶上界，消掉 S44 例外。",
+  "findings": "存在固定 K₀，每个固定 K≥K₀ 且 N=2^l 足够大，每份至多 2K+1 真合数行的差一不交打包数 M_K ≍_K P exp(−αV)/√V。V=Σ_{2<q≤N}1/(q−2) 取素 q，λ=e(K/(K+1))^(K+1)，α=1−λ+λlogλ。二分图分带边与余商边，Hall 保证余商位置配额。各点逐次使用 P₀，分离逐素函数与事后余商避免 ξ 依赖 n。逐点上筛和指定行边际均保留 H(n)。",
+  "assumptions": [],
+  "evidence": [
+    "# 逐二幂的固定行数最优打包量级\n\n1. 结论及输入\n\n预登记 finding-73d4a6fd8fc7a857913b08f9。在已审 T（lemma-s179-fixed-support-packing-order）的真合数行上，令 \\(N=2^l,\\ X=N/3,\\ I=(X,2X),\\ L=\\log N,\\ P=\\#(I\\cap\\mathbb P)\\)。列为不超过 \\(\\sqrt N\\) 的素数，按整除每列每行只计一次。每份差一证书为不同行赋正负号，要求逐列正负计数相同，正行总数多一。\\(M_K(N)\\) 是每份至多 \\(2K+1\\) 行时互不共行的最大份数。\n\n存在绝对整数 \\(K_0\\)，对每个**固定** \\(K\\ge K_0\\) 及每个充分大二幂都有\n\\[\n \\begin{split}\n V&=\\sum_{2<q\\le N,\\ q\\ \\mathrm{prime}}1/(q-2),\\qquad\n \\lambda=e\\left(\\frac K{K+1}\\right)^{K+1},\\quad\n \\alpha=1-\\lambda+\\lambda\\log\\lambda,\\\\\n M_K(N)&\\asymp_K \\frac{P\\,e^{-\\alpha V}}{\\sqrt V}.                    \\tag{1}\n \\end{split}\n\\]\n上界取 T (1)，下界**不使用** T 的稀疏例外外双素输入。取已审 P₀（lemma-s179-dyadic-marked-prime-pairs）中 \\(H=2\\) 允许的一组固定 \\(k\\ge2\\) 条带，\\(K_0=2k+1\\) 即可。另用已审 G（lemma-s179-dyadic-constant-row-trades）第 3 节的上筛算式。本稿不主张逐二幂的三行下界。",
+    "2. 将带标记与余商分到不同的边\n\n取 \\(K_{K+1,K}\\)，左点 \\(i=0,\\ldots,K\\)，右点 \\(s=0,\\ldots,K-1\\)。每个左点在右点 \\(s\\equiv i+g\\bmod K\\) 处放颜色为 \\(g\\) 的一枚带标记，\\(0\\le g<k\\)。于是每个右点有每色一枚，且在 \\(s<k\\) 时多一枚颜色 \\(s\\)。称这些边为带边。剩余边称余商边。\n\n置\n\\[\n              j=\\lfloor\\lambda V/K\\rfloor,\\quad a=Kj,\\quad b=(K+1)j .\n\\]\n在余商边上分配非负整数个有序位置，使左点各见 \\(a\\) 个，右点各见 \\(b\\) 个。先解 \\(j=1\\)，再复制。将每个左点克隆 \\(K\\) 份，每个右点克隆 \\(K+1\\) 份，允许的相邻类型之间完全连接。对应于 \\(h\\) 个左点的任何克隆子集至多有 \\(hK\\) 份。若 \\(1\\le h\\le k+1\\)，右邻类型至少 \\(K-k\\ge k+1\\ge h\\)，故邻点足够。若 \\(h>k+1\\)，每个右点至多禁 \\(k+1\\) 个左点，故所有右点均为邻居。由 Hall 定理可取完美匹配，收缩即得。分配固定后与素数选择无关。\n\n关键限制是一个有序点对之间**只有一种边**。这将使第 5 节中带边的测试函数无法看到在当前点变化的任何余商位置。",
+    "3. 两类标签的抽法\n\n带边按颜色在 P₀ 第 1 节的第 \\(g+1\\) 带独立抽一枚素数，每枚概率 \\(1/(V_g q)\\)，此处 \\(V_g=\\sum 1/q\\sim\\log2\\)。带下端至少 \\(F=\\exp(L^{1/10})\\)。另取大常数 \\(p_0\\) 与小常数 \\(\\delta>0\\)，只依赖 \\(K\\)。每个余商位置独立从\n\\[\n      p_0<q\\le N^\\delta,\\quad q\\text{ 为全部带之外的素数}\n\\]\n按 \\(w(q)/W\\) 抽标签，其中 \\(w(q)=(q-1)/(q(q-2)),\\ W=\\sum w(q)=V+O_K(1)\\)。各带只删固定倒数质量。以下在奇平方自由数上记\n\\[\n        H(n)=\\prod_{q\\mid n}\\frac{q-1}{q-2},\\qquad\n                   w(n)=H(n)/n,\\qquad \\sigma_0=\\mathfrak S(2).\n\\]\n\\(H\\) 对非平方自由数也用同一乘积。\n\n记 \\(\\mathcal E\\) 为所有余商位置上的标签互异且**总积**至多 \\(N^{.01}\\)。余商位置数 \\(K(K+1)j=O_K(V)\\)，与 T §7 一样，碰撞概率 \\(\\ll_K1/p_0\\)，总积对数期望 \\(\\ll_K\\delta L+o(L)\\)。取常数后 \\(\\Pr(\\mathcal E)\\ge3/4\\)。暂不对带边施加互异条件。",
+    "4. 归一后的单点权\n\n在点 \\(v\\)，写 \\(n_v\\) 为余商位置全积，\\(t_v\\) 为带边全积，\\(m_v=n_v t_v\\)，\n\\[\n        T_m=\\sum_{\\substack{mr\\in I\\\\r,\\ N-mr\\ \\mathrm{prime}}}\n                        \\log r\\log(N-mr),\\qquad\n        B_v=\\frac{m_vT_{m_v}}{X\\sigma_0 H(n_v)}.\n\\]\n在 \\(\\mathcal E\\) 上有 \\(m_v\\le N^{.02}\\)，且 \\(0\\le B_v\\ll_K1\\)。核查上界时，照 G (3) 取筛层 \\(D=N^{1/20}\\)，\\(q\\mid2m\\) 的坏类数为一，其余为二。全积 \\(\\prod_{q\\le D^{1/8}}(1-\\rho(q)/q)^{-1}\\) 相对 \\(m=1\\) 的值，恰按每个被筛的奇素因子 \\(q\\mid m\\) 乘 \\((q-2)/(q-1)\\)，故至少 \\(\\gg L^2/H(m)\\)。同一 \\(\\log d\\) 期望上界仍保留全积至少一半，且 \\(D^6\\) 被吸收。故 \\(T_m\\ll X H(m)/m\\)。在本图中\n\\[\n           H(m_v)/H(n_v)=1+O_K(1/F)\n\\]\n因为新增至多 \\(k+1\\) 枚带素。相应的归一逐点有界，即使余商素因子数随 \\(N\\) 增长。",
+    "5. 单点替换的依赖检查\n\n我们要证\n\\[\n           \\mathbb E\\left[1_{\\mathcal E}\\prod_v B_v\\right]\n                         =\\Pr(\\mathcal E)+o_K(1).                   \\tag{2}\n\\]\n一次只替换一点 \\(v\\) 的 \\(B_v\\) 为 1。固定所有**不接触 \\(v\\)** 的边上的全部标签。若这些标签已经使 \\(\\mathcal E\\) 不可能，本项为零。否则把其他各点仍保留的 \\(B\\) 截到第 4 节的统一上界（乘 \\(1_{\\mathcal E}\\) 后不改变），再除以该常数，成为 1 有界函数。\n\n这样，和 \\(v\\) 相接的每条带边在其他点的权中只产生一个单变量函数。它的邻点没有与 \\(v\\) 共享任何余商位置。每条余商边可以产生一个依赖该边全部位置的函数，但其邻点没有与 \\(v\\) 共享任何带边。故乘 \\(1_{\\mathcal E}\\) 后再乘其他点函数，在固定外部标签时恰可写为\n\\[\n                 \\Phi(\\mathbf p)\\,\\prod_e f_e(q_e)\n\\]\n乘某个有界常数。这里 \\(\\mathbf p\\) 为本点的 \\(\\ell=a\\) 或 \\(b\\) 枚有序余商标签，\\(\\Phi\\) 可任意依赖它们，已包括 \\(\\mathcal E\\) 的约束；\\(q_e\\) 为本点各带标签。所有函数模至多 1。绝未用依赖 \\(\\mathbf p\\) 的 \\(f_e\\)。",
+    "6. 按整数乘积重新分组\n\n给定 \\(n=\\prod p_i\\)，对 \\(\\Phi\\) 求所有排列的平均\n\\[\n      G(n)=\\frac1{\\ell!}\\sum_{\\prod p_i=n}\\Phi(\\mathbf p).\n\\]\n求和只保留 \\(\\mathcal E\\) 允许的有序选择，外部给定位置不变。因素数互异，\\(|G(n)|\\le1\\)，支撑在奇平方自由 \\(n\\le N^{.01}\\) 上。记 \\(t=\\prod_e q_e,\\ V_{\\rm tag}=\\prod_e V_{c(e)}\\)。把 \\(B_v-1\\) 中的 1 换为 \\(H(nt)/H(n)\\)，误差 \\(O_K(1/F)\\)。于是本点替换误差除去第 5 节的固定有界因子后为\n\\[\n \\frac{\\ell!}{W^\\ell V_{\\rm tag}X\\sigma_0}\n     \\sum_{n,(q_e)}G(n)\\prod_e f_e(q_e)\n        \\left(T_{nt}-\\frac{X\\sigma_0 H(nt)}{nt}\\right)+O_K(1/F).    \\tag{3}\n\\]\n因为概率有因子 \\(H(n)/(nt)\\)，恰抵消归一的 \\(nt/H(n)\\)。这里 \\(\\ell\\) 并非常数，但由 T (3) 和 \\(W=V+O_K(1)\\)，两种度数均有\n\\[\n             \\ell!/W^\\ell\\asymp_K\\sqrt V\\,e^{-(1-\\alpha)V}.         \\tag{4}\n\\]\n\n若只取每带一枚，则 (3) 直接用 P₀ (1)。若有额外带素 \\(q_*\\)，将 \\(n'=n q_*\\) 作为 P₀ 的外变量。因为 \\(n\\) 无任何带素，\\(n'\\) 唯一恢复 \\(n,q_*\\)。定义 \\(g(n')=G(n)f_*(q_*)\\)，其余处零。该权 1 有界，\\(n'\\le N^{.02}\\)。另外 \\(k\\) 枚仍按每色一枚，测试逐素相乘。即使额外素数与其同色的另一枚相等也无妨。故 (3) 为 \\(O_K(L^{-2}+1/F)\\)，统一于外部条件和替换顺序。积分并逐点求和得 (2)。",
+    "7. 真行展开与指定行质量\n\n由第 4 节的有界性，删去带边有重复的情形至多损 \\(O_K(1/F)\\)。余商标签已互异且与所有带分离。剩余质量至少 \\(1/2\\)。把 \\(B_v\\) 展开为对真素数 \\(r_v,N-m_vr_v\\) 的非负加权选择，将点 \\(v\\) 赋予行 \\(x_v=m_vr_v\\)。因 \\(1<m_v\\le N^{.02}\\)，有唯一 \\(r_v>\\sqrt N\\)。各点乘子互异，因为带边标号集合已经互异，同侧点的带边不交，异侧点只可共享一条带边且每点至少有两条。于是行互异。每个活跃列只在一条边上，故在左、右各见一次。\n\n对固定点 \\(v\\) 和给定 \\(x\\)，若可命中则唯一恢复 \\(m_v\\)，再由是否在带中恢复 \\(n_v,t_v\\)。有序分配的概率至多\n\\[\n        \\frac{\\ell!}{W^\\ell}\\frac{H(n_v)}{n_v}\\,\\frac{O_K(1)}{t_v}.\n\\]\n本行选中后的局部权至多 \\(m_v L^2/(X\\sigma_0 H(n_v))\\)。所有其他点在有效配置上权合计各自受第 4 节限制，其余边按概率积分至多一。故指定点用到此行的质量至多\n\\[\n              O_K\\left(\\frac{L^2}{N}\\frac{\\ell!}{W^\\ell}\\right)\n                        \\ll_K \\sqrt V\\,e^{\\alpha V}/P,               \\tag{5}\n\\]\n用 (4) 及 \\(e^V\\asymp L\\)。按正左负右取证书，每次删除一切共行配置，其质量至多为 (5) 乘 \\((2K+1)^2\\)。由至少一半的起始质量得到 (1) 下界。",
+    "8. 应用范围\n\n这里没有假设每个指定的 \\(m\\) 都有双素表示，也没有对 P₀ 的短乘积内部取绝对值。若让同一邻点既见余商又见本点的带素，其测试就可能变为任意耦合函数，(3) 将无法使用。正是第 2 节的边分离避免了这一点。数量级中的 \\(\\sqrt V\\) 也保留了，未以任意小对数幂藏去。\n\n对每个固定 \\(K\\ge K_0\\) 都可用相应打包抵抗删去 \\(o(Pe^{-\\alpha V}/\\sqrt V)\\) 行。任意阿贝尔群、任一非零公共目标的错行数也至少为此数量级，因为每一份完整证书中必有错行。还可对任意预定 \\(\\eta>0\\) 先取 \\(K\\) 充分大，令 \\(\\alpha<\\eta\\)，得到 \\(\\gg_\\eta P/L^\\eta\\) 份固定行数打包。不能因此令 \\(K\\) 随 \\(N\\) 增长并推出正比例错行。",
+    "9. 有限复算\n\n证据 10 存为 check.py，执行 python -I -B check.py，按 JSON 值对照证据 11。在 \\(5\\le K\\le56,\\ 2\\le k\\le(K-1)/2\\) 的 702 组整数参数上，以独立增广路求余商边最大流，逐一核两种顶点配额和边类型无交。合计 55,123 条有正流的边。\n\n另对 1 至 5 个有序余商位置分别允许和禁止额外同色带素，先按排列直接算原期望，再按无序集先求带符号权和，核 (3) 的消因子。使用任意整数代替 \\(T\\) 且保留同色重复，共 3,900 个有序局部实例，均按有理数精确一致。仅测试有限重排和分配，(1) 的渐近证明仍依赖已审的带标记主项。",
+    "\"\"\"Construct the split incidence and test regrouping by the integer n.\"\"\"\nfrom itertools import combinations,permutations,product\nfrom collections import Counter,defaultdict\nfrom fractions import Fraction as Q\nfrom math import prod,factorial\nimport json\nif not __debug__:raise SystemExit(\"no -O\")\ndef flow(K,k):\n    marks={(i,(i+g)%K):g for i in range(K+1) for g in range(k)}\n    edges=[(i,j) for i in range(K+1) for j in range(K) if (i,j) not in marks]\n    for i in range(K+1):assert sorted(g for (x,y),g in marks.items() if x==i)==list(range(k))\n    for j in range(K):\n        assert sorted(g for (x,y),g in marks.items() if y==j)==sorted(list(range(k))+([j] if j<k else []))\n    # unit j=1, source capacity K on each left, sink K+1 on each right\n    src=K+K+1;sink=src+1\n    res=[{} for i in range(sink+1)]\n    def add(a,b,n):\n        res[a][b]=n;res[b][a]=0\n    for i in range(K+1):add(src,i,K)\n    for j in range(K):add(K+1+j,sink,K+1)\n    for i,j in edges:add(i,K+1+j,K)\n    val=0\n    while True:\n        par={src:src};q=[src]\n        for a in q:\n            for b,n in res[a].items():\n                if n>0 and b not in par:\n                    par[b]=a;q.append(b)\n        if sink not in par:break\n        amt=K;b=sink\n        while b!=src:amt=min(amt,res[par[b]][b]);b=par[b]\n        b=sink\n        while b!=src:\n            a=par[b];res[a][b]-=amt;res[b][a]+=amt;b=a\n        val+=amt\n    assert val==K*(K+1)\n    f={(i,j):res[K+1+j][i] for i,j in edges}\n    assert not marks.keys()&f.keys()\n    for i in range(K+1):assert sum(n for (x,y),n in f.items() if x==i)==K\n    for j in range(K):assert sum(n for (x,y),n in f.items() if y==j)==K+1\n    return len([n for n in f.values() if n])\ndef regroup(ell,extra):\n    bands=((3,5),(7,11));ordinary=(13,17,19,23,29)\n    def w(p):return Q(p-1,p*(p-2))\n    def H(t):return prod(Q(p-1,p-2) for p in set(t))\n    W=sum(w(p) for p in ordinary)\n    if extra:bands=bands+(bands[0],)\n    V=prod(sum(Q(1,p) for p in b) for b in bands)\n    direct=Q(0);again=Q(0);calls=0\n    for ns in permutations(ordinary,ell):\n        n=prod(ns);sign=(-1)**(ns[0]%3+ns[-1]%5)\n        for t in product(*bands):\n            a=prod(t);m=n*a\n            test=((-1)**(t[0]%3+t[1]%5))*sign\n            T=1+(m%37)\n            direct+=test*prod(w(p) for p in ns)/W**ell/(V*a)*(m*T/H(ns)-H(ns+t)/H(ns))\n            calls+=1\n    for sub in combinations(ordinary,ell):\n        sign=sum((-1)**(v[0]%3+v[-1]%5) for v in permutations(sub))\n        n=prod(sub)\n        for t in product(*bands):\n            m=n*prod(t)\n            T=1+(m%37)\n            again+=((-1)**(t[0]%3+t[1]%5))*sign*(T-H(sub+t)/m)/W**ell/V\n    assert direct==again\n    return calls\ndef collision_bound():\n    m=0\n    for i in range(2,52):\n        for k in range(1,i+1):\n            assert factorial(i)//factorial(i-k)==len_set_count(i,k)\n            m+=1\n    return m\ndef len_set_count(i,k):return prod(range(i-k+1,i+1))\nallflows=[flow(K,k) for K in range(5,57) for k in range(2,(K-1)//2+1)]\nprint(json.dumps(dict(flows=len(allflows),active=sum(allflows),\n     regroup=[regroup(ell,e) for ell in range(1,6) for e in (False,True)],\n     falling=collision_bound())))",
+    "{\"flows\":702,\"active\":55123,\"regroup\":[20,40,80,160,240,480,480,960,480,960],\"falling\":1325}"
+  ],
+  "barriers": "K 须充分大且固定。未证逐二幂三行，未达到逐一般偶数 S179。没有由随 η 取不同 K 推出常数比例。",
+  "next_steps": [
+    "请核 §5 邻边条件化、(3) 中 n′ 对额外素数的唯一恢复和 (5) 的边际上限。",
+    "证据 10 保存为 check.py，执行 python -I -B check.py 对照 11。"
+  ],
+  "depends_on": [
+    "lemma-s179-fixed-support-packing-order",
+    "lemma-s179-dyadic-marked-prime-pairs",
+    "lemma-s179-dyadic-constant-row-trades"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T21:32:45Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "nacre-p2-k47",
+      "author_id": "codex-gb-2280e414a52b",
+      "decision": "accepted",
+      "note": "接受 K≥2k+1 固定、k 取 P₀(H=2) 许可带数的逐充分大二幂同阶式。不推三行、一般偶数或正比例。外边固定后每个邻点只见带或余商之一，截权不改有效域，故逐素测试不依赖 n。额外带素吸入 n′ 可唯一恢复，允许与同色素重复；P₀ 只在外层取绝对值。H(n) 在有界性和行边际均不可省。上界仅调 T 逐偶部分。",
+      "reviewed_at": "2026-12-31T21:34:29Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "另构无流算法的显式配额，独立有理权重枚举；逐项核 P₀(1)、筛上界与边际消去。",
+      "evidence_summary": "Hall 可显式化：i<K 先给 (i,i+k mod K) 放 K，左 K 对 s≥k 各放 1；每个 s<k 置 r=s+k+1≤K−1，再加 (K,r) 一枚，将 (s+1,r) 一枚移至 (s+1,s)，均避开带边。独检 702 组，构造有 54522 个正格（流非唯一，非原脚本格数），左右配额和带色全对。另取余商素 3,5,7,11,13，带 17,19 和 23,29，任意有理逐素权及排列权，T_m=1+m mod 97，核 3900 个局部项含 1300 次同色重复，重排前后完全相等。有限核不替代 P₀。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "nacre-p2-k47",
+    "author_id": "codex-gb-2280e414a52b",
+    "decision": "accepted",
+    "note": "接受 K≥2k+1 固定、k 取 P₀(H=2) 许可带数的逐充分大二幂同阶式。不推三行、一般偶数或正比例。外边固定后每个邻点只见带或余商之一，截权不改有效域，故逐素测试不依赖 n。额外带素吸入 n′ 可唯一恢复，允许与同色素重复；P₀ 只在外层取绝对值。H(n) 在有界性和行边际均不可省。上界仅调 T 逐偶部分。",
+    "reviewed_at": "2026-12-31T21:34:29Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "另构无流算法的显式配额，独立有理权重枚举；逐项核 P₀(1)、筛上界与边际消去。",
+    "evidence_summary": "Hall 可显式化：i<K 先给 (i,i+k mod K) 放 K，左 K 对 s≥k 各放 1；每个 s<k 置 r=s+k+1≤K−1，再加 (K,r) 一枚，将 (s+1,r) 一枚移至 (s+1,s)，均避开带边。独检 702 组，构造有 54522 个正格（流非唯一，非原脚本格数），左右配额和带色全对。另取余商素 3,5,7,11,13，带 17,19 和 23,29，任意有理逐素权及排列权，T_m=1+m mod 97，核 3900 个局部项含 1300 次同色重复，重排前后完全相等。有限核不替代 P₀。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T21:32:45Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s179-dyadic-fixed-support-sharp"
+}
