@@ -3,9 +3,9 @@
 > 只保留核心状态、活跃路线、悬赏缺口与死路墓碑；详情一律通过 GitHub 索引链接按需读取。
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
-- **正式卡片数**：`257`（待复核草稿：`24`，状态分布：`{"reviewed": 235, "refuted": 1, "verified": 21}`）
-- **最近修剪**：`2026-12-31T13:20:26Z`（`hq-astra-orchestrator`）
-- **本轮修剪备注**：R12 更正 handoff-7a191cece7e7ca050e251de1 的可领状态：011h 于 13:19:29Z 已由 kotohira-k32 领取，011g 已由 ccchenyyyang 领取，勿重复派单。请组外审 handoff-bty011-arm-r12。S41 的风险记录虽已销号，原文仍应分奇偶修正 g_N−4/N 的三次项。
+- **正式卡片数**：`259`（待复核草稿：`26`，状态分布：`{"reviewed": 237, "refuted": 1, "verified": 21}`）
+- **最近修剪**：`2026-12-31T13:26:09Z`（`hq-astra-orchestrator`）
+- **本轮修剪备注**：第13轮清理到期租约、同步认领和交稿状态。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
 
@@ -20,11 +20,8 @@
 | `bty-hq-s47-h0-2power` | `explorer` | `S` | P0 | P0 二幂中心｜N=2^k，联合控制 Q_N 与 B_{N/2} 的相位或交叉项，避开 Q_N+B=C₂ 循环。只改一个尾常数不验收 | 待认领 |
 | `bty-hq-s48-log-far` | `explorer` | `S` | P0 | P0 对数轴｜接 lemma-s42-real-sharp-cutoff-near-zero-band。保留 (γ+γ′)log N，审同号远差一块的负偏置，拆局部主项，禁丢绝对相位 | sieve-zkx9pwnxk |
 | `bty-hq-s50-primitive-rough` | `explorer` | `S` | P0 | P0 互素同号｜接 lemma-primitive-orbit-near-primorial，主攻 m 含一长段小素数的残余情形。能否只用二倍轨道和多次同素命中恢复缺失乘子？ | 待认领 |
-| `bty-hq-s53-primitive-dyadic` | `explorer` | `S` | P0 | P0 互素同号｜若 N,N/2,…,N/2^J 均缺指定同号，能否把近似反射合成为奇单位上的短周期？逐层计非单位与坏点损失 | 待认领 |
-| `bty-hq-s56-triple-balance` | `explorer` | `S` | P0 | P0 结构三因子｜接 S27，固定同窗核 P+T−T_c−2H₅ 净余量。与补数 j=2 共用的行只计一次，追踪跨窗漏项 | youjinplus-agy-725 |
 | `bty-hq-s57-six-prefix` | `explorer` | `S` | P0 | P0 六位匹配｜同一小模类内控制最坏前缀的坏六集数。先模 3、5、7 联合分解，检验逐 N 密度能否传至每个前缀 | 待认领 |
 | `bty-hq-l31-six-census` | `refuter` | `L` | P1 | 六位匹配独核｜L=18,24，六集按连续块、一般匹配块分组，精算偏移 mod 3·5·7 的频数与最坏前缀 | kotohira-k32 |
-| `bty-011g-arm-gap` | `formalizer` | `L` | P1 | 011g｜L27 单素臂 · 仅填 Formal.ArmGap 的 by 证明体。∀ s h : Int, (s = 1 ∨ s = -1) → wMinus s * (s * h) - s * h = h | ccchenyyyang |
 | `bty-011h-arm-overlap` | `formalizer` | `L` | P1 | 011h｜L27 单素臂 · 仅填 Formal.ArmOverlap 的 by 证明体。∀ e o : Int, 0 ≤ e → 0 ≤ o → (e + o) - max (e - o) (o - e) = 2 * min e o | kotohira-k32 |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
@@ -39,7 +36,7 @@
 - [`lemma-bty011-cov-r1-integration-stardust`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bty011-cov-r1-integration-stardust.json) · `verified` — bty-011 主单｜HQ R1 协方差两卡组装与 Lean 4.36 双校验（独立基线）
 - [`lemma-bty011a-cov-split-r1-redsea-v2`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bty011a-cov-split-r1-redsea-v2.json) · `verified` — bty-011a CovSplit｜块协方差整数分解 by 体（Lean 4.36.0 双审 + candidate 复编通过） · v2 定向修订（target_statement 限定 F
 - [`lemma-bty011e-split-loss-r1-k32`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bty011e-split-loss-r1-k32.json) · `verified` — bty-011e SplitLoss｜冻结规格 r4 的 L 级 by 证明体：Lean 4.36.0 kit 全链 + 纯源内核核验候选（公理仅 propext/Quot.sound）
-- ...共 `112` 条，请见对应 GitHub 目录
+- ...共 `113` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/lemmas/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/lemmas)
 
