@@ -1,0 +1,82 @@
+{
+  "core_route": false,
+  "tags": [
+    "S100",
+    "PC01",
+    "capacity",
+    "partial"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s100-exact-capacity-lc725",
+  "category": "lemmas",
+  "title": "S100 | Pointwise capacity cut, conflict deletion and 9/4 secondary term in short centre windows",
+  "author_id": "lc725-verify31",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "Test whether small factors ≤D can contribute positive-order capacity. Strong adversary: simultaneously marking all eligible same-sign prime and rough-semiprime values.",
+  "findings": "Counting ordered cells with one marker per value gives C_N=P^++S_(D/L)^++O(M/L) at every large even centre. Almost all centres in each sufficiently long short window exhibit a (9/4)loglog N/log N secondary term. The O(M loglog N/log N) loss at cutoff D is therefore substantive. This resolves the joint-capacity reduction; a uniform signed gap is still open.",
+  "assumptions": [
+    "PC01 box: L=log N, D=floor(N^(1/3)), E=floor(N/(8D)), H=floor(D/L²), K=floor(E/L²). D≤d<D+H, (d,N)=1, E≤e<E+K. P is the true incidence matrix, P_de=1 iff N−de is prime. M=sum P.",
+    "Restrict (de,N)=1. L=log N. Impose a single marker per n=N−de, with λ(de)=+1, no prime factor ≤loglog N, and no common prime on same-row occupied entries separated by 1 through D. C_N is maximum occupied cells. M counts all true prime cells."
+  ],
+  "evidence": [
+    "# S100. Shared markers and signs\n\n**Falsifiable conjecture.** For all large even centers,\n\\(C_N=P^++S_{D/L}^++O(M/L)\\), with joint signed mass on \\(P+S_D\\) equal to \\(o(M)\\).\n\n**Strongest opponents.** One conflict may delete many copies. A genuine unbounded sequence with joint bias at least \\((1-\\log 2-o(1))M\\) defeats the gap.",
+    "## Counts\n\nLet \\(L=\\log N,\\ D=\\lfloor N^{1/3}\\rfloor,\\ E=\\lfloor N/(8D)\\rfloor,\\ H=\\lfloor D/L^2\\rfloor,\\ K=\\lfloor E/L^2\\rfloor\\). Count cells in\n\\([D,D+H)\\times[E,E+K)\\) with \\((de,N)=1\\). Put \\(n=N-de\\sim7N/8\\). Let \\(P,S_t,T_t\\) indicate or count primes, semiprimes and triple products, with product factors \\(>t\\), repetitions allowed. Set \\(M=\\#P\\). Superscripts denote the sign of \\(\\lambda(de)\\).\n\nPut \\(a=\\phi(N)/N,\\ F(r)=r/\\phi(r)\\). Over rows \\((d,N)=1\\) put \\(h=\\sum_d1,\\ R=\\sum_d F(d)\\). Then\n\\[\na\\gg1/\\log L,\\quad h=Ha+O(\\tau(N)),\\quad \\sum_d F(d)^i\\ll h\\quad(i=1,2).\n\\]\nUse Mertens' bound and expand \\(F^i\\) over squarefree divisors with multiplicative coefficients \\(c_i(p)=F(p)^i-1\\ll1/p\\). Eligible multiples of \\(r\\) coprime to \\(N\\) number \\(Ha/r+O(\\tau(N))\\), and \\(\\sum c_i(r)/r\\ll1,\\ \\sum_{r\\le2D}c_i(r)\\ll L^{O(1)}\\).\n\nPut \\(w=D/L^2,\\ y=D/L\\). Uniformly for \\(w\\le t\\le D,\\ \\alpha=\\log t/L\\),\n\\[\nM=(1+O(1/L))RK/L\\gg N/L^6,\\quad\nS_t/M=\\log((1-\\alpha)/\\alpha)+O(1/L),\\quad\nT_w\\ll M(\\log L/L)^2. \\tag{1}\n\\]\nEach row before exclusions gives \\(N\\bmod d\\) on \\((b,b+dK]\\), \\(b=N-d(E+K)\\). Prime hits force unit columns. Apply [Sedunova, Thm. 1.1](https://www.numdam.org/item/10.5802/jtnb.1098.pdf#page=3) at level \\(2D\\) by partial summation, removing prime powers at cost \\(O(D\\sqrt N L^2)\\).\n\nFor ordered pairs or triples of primes above \\(t\\), total absolute discrepancy from principal terms is \\(O_A(N/L^A)\\) for every fixed \\(A\\). Partition \\((t,N]\\) geometrically with ratio \\(1+L^{-J}\\). Products in rectangles crossing a row endpoint lie within \\(O(N/L^J)\\) of it with multiplicity at most six. Counting integers per class with \\(\\sum_{d\\asymp D}1/\\phi(d)\\ll1\\) costs \\(O(N/L^J+D)\\) including principal terms.\n\nOn complete rectangles split one prime from the rest at scales \\(U,V\\ge w, UV\\ll N\\), with squared norms \\(O(U),O(V)\\). Expand by characters modulo \\(d=mr\\) of conductor \\(r>1\\), imposing coprimality to \\(m\\) on both axes. For \\(r\\le L^B\\) apply the same theorem at \\(2U\\) to unit classes against each nonprincipal character. Arbitrary log savings absorb all \\(L^{O(B)}\\) characters per row. The mask removes \\(O(L)\\) primes.\n\nFor \\(r\\asymp W,\\ r>L^B\\), use the character large sieve (by primitive Gauss sums and orthogonality from [Montgomery-Vaughan, (1.4)](https://doi.org/10.1112/S0025579300004708)) and Cauchy for each fixed \\(m\\). Since \\(1/\\phi(mr)\\le1/(\\phi(m)\\phi(r))\\) and \\(\\sum_{m\\le2D}1/\\phi(m)\\ll L\\), the total per block is\n\\[\n\\ll {L\\over W}\\sqrt{(U+W^2)U(V+W^2)V}\n\\ll L(N/L^B+N^{5/6}L^2).\n\\]\nChoose \\(J>A+2\\), then \\(B\\) to pay for all rectangles and blocks. Triangle inequality permits moving endpoints.\n\nRemoving the principal unit restriction costs \\(O(NL/w)\\) after weighting, by counting multiples of primes \\(>w\\) dividing \\(d\\). Nonunit columns cost \\(O(h(K/w+1))\\) since any offending prime divides \\(n,N\\) and exceeds \\(w\\), leaving \\(O(1)\\) possibilities.\n\nFor two factors, for each \\(t<p\\le b/t\\) the prime number theorem in the second slot gives\n\\(dK/(p\\log(N/p))\\) with relative error \\(O(1/L)\\). The partial range up to \\((b+dK)/t\\) and replacing \\(b/t\\) by \\(N/t\\) in the main sum cost \\(O(dK/L^2)\\) by bounded-ratio reciprocal prime summation. Partial summation and halving give coefficient\n\\(\\frac12\\int_\\alpha^{1-\\alpha}du/(u(1-u))\\)\non \\(dK/L\\), with error \\(O(1/L)\\) in the coefficient. Squares cost at most \\(h\\sqrt N\\) cells. For triples each of the first two primes lies in \\((w,N/w^2]\\) of reciprocal mass \\(O(\\log L/L)\\). The last costs \\(O(dK/(pqL))\\) by the prime number theorem since \\(N/(pq)\\ge w\\) and \\(dK\\asymp N/L^2\\).",
+    "## Capacity\n\nMark all \\(P^++S_D^+\\). Sign and eligibility depend only on \\(N-n\\), and a common prime in one row divides the column difference since \\((n,d)=1\\). Thus factors above \\(D\\) cannot conflict. For \\(b\\le D\\) occupied cells with a prime factor \\(\\le b\\) number at most \\(h\\pi(b)(K/D+1)\\) by spacing, giving \\(O(M/L^2)\\) at \\(w\\) and \\(O(M/L)\\) at \\(y\\). Since \\(w^4>N\\), (1) controls all remaining products of more than two primes.\n\nFor each row and prime \\(w<p\\le D\\) list positive eligible cells with \\(n=pq\\), \\(q>D\\) prime. Let \\(G\\) count greedy selections per list in total (take leftmost, skip through distance \\(D\\), repeat). Then\n\\[\nC_N=P^++S_D^++G+O(M(\\log L/L)^2). \\tag{2}\n\\]\nIndeed \\(n>D^2\\) makes the small factor unique. Conflicts occur only within lists, where replacing the first choice by the earliest and inducting proves greedy optimality. Conversely discard greedy cells with another representation and add the remaining marks. This respects the single marker \\(u(n)\\) shared by all copies. All factors exceed \\(\\log L\\).\n\nFor one or two linear forms of common step \\(B\\) separated in the pair case by \\(Bj\\) (otherwise set \\(j=1\\)), the count on an argument interval of length \\(V\\) avoiding primes through \\(z=V^{1/100}\\) is\n\\[\n\\ll V F(2Bj)^i/(\\log V)^i,\\qquad i=1,2.\n\\]\nOmit primes dividing \\(2Bj\\). For squarefree permitted \\(r\\le z\\) put \\(f(r)=i^{\\omega(r)}/r,\\ k(r)=\\prod_{p\\mid r}i/(p-i),\\ J=\\sum_r k(r)\\). Square the divisor sum on the product with weights defined by\n\\(\\sum_{r\\mid s}c_s f(s)=\\mu(r)k(r)/J\\)\n(summing over \\(s\\)). Inversion gives \\(c_1=1,\\ |c_r|\\le1/f(r)\\le r\\). The main quadratic form with kernel \\(f([r,s])\\) equals \\(1/J\\) by \\(1/f((r,s))=\\sum_{l\\mid(r,s)}1/k(l)\\). Rounding costs \\(O(z^6)\\) since each pair has at most \\([r,s]\\) residue classes. Grouping \\(i\\)-tuples of integers up to \\(z^{1/i}\\) coprime to \\(2Bj\\) by product radical shows \\(J\\) dominates their reciprocal product sum, since \\((1-1/p)^{-i}-1\\le i/(p-i)\\). Factoring off forbidden prime powers from the harmonic sum gives \\(J\\gg(\\log z/F(2Bj))^i\\).\n\nWrite distinct rows as \\(gu,gv\\), \\((u,v)=1,\\ g\\le H\\). Equal products require columns \\(vm,um\\), giving \\(n=N-Bm,\\ B=guv\\). Count ordered pairs. For \\(g\\le L^4\\) or \\(g>H/L^2\\) sieve \\(n\\) directly with \\(V=K/v\\gg D/L^2,\\ z<w\\), costing \\(\\ll KF(B)/(vL)\\) per pair. Otherwise fix \\(p\\). Since \\((p,B)=1\\), \\(m\\) runs in one class modulo \\(p\\) and \\(q\\) has step of magnitude \\(B\\) on length \\(K/(vp)\\gg g/L^2\\). Sieve and sum \\(1/p\\) to get \\(\\ll KF(B)\\log L/(vL\\log g)\\).\n\nFor \\(g\\le H/L^2\\), \\(\\sum_{u,v} F(B)/v\\ll H^2F(g)/(Dg)\\) by submultiplicativity and \\(\\sum_u F(u)\\ll H/g+L\\) by divisor expansion. Small \\(g\\) give \\(\\sum F(g)/g\\ll\\log L\\). In the middle\n\\(\\sum_{(g,N)=1}F(g)/(g\\log g)\\ll a\\log L\\)\nby partial summation since for \\(x\\ge L^4\\),\n\\[\n\\sum_{g\\le x,(g,N)=1}F(g)/g\\le\\prod_{p\\le x,p\\nmid N}(1+p/(p-1)^2)\\ll a\\log x\n\\]\nby Mertens and \\(\\sum_{p\\mid N,p>x}1/p\\ll L/x\\). For large \\(g\\) use \\(F(B)\\ll\\log L\\), at most \\(O((H/g)^2)\\) pairs and \\(\\sum_{H/L^2<g\\le H,(g,N)=1}1/g\\ll a\\log L\\) by inclusion-exclusion. Hence repetitions cost\n\\[\n\\ll {KH^2\\over DL}(\\log L+a\\log^2 L)\\ll M(\\log L/L)^2,\n\\]\nproving (2).\n\nFor \\(y<p\\le D\\) conflicts have columns \\(e,e+pj,\\ 1\\le j\\le D/p\\). The prime cofactors differ by \\(dj\\) with step \\(d\\) on length \\(K/p\\). The pair sieve bounds conflicts by\n\\[\n\\ll {K\\over L^2}\\sum_d F(d)^2\\sum_{y<p\\le D}p^{-1}\\sum_{j\\le D/p}F(j)^2\\ll hK/L^2\n\\]\nsince \\(\\sum_{j\\le x}F(j)^2\\ll x,\\ D\\sum_{p>y}p^{-2}\\ll1\\). Delete repeated list cells and one endpoint per conflict. With spacing at \\(y\\) and (1) this gives\n\\[\nC_N=P^++S_y^++O(M/L)=P^++S_D^++O(M\\log L/L). \\tag{3}\n\\]",
+    "## Signs\n\nFix \\(0<\\epsilon<1/9\\). In every interval \\(\\mathcal W\\subset[X,2X]\\) of length \\(Y\\ge X^{5/9+\\epsilon}\\), outside \\(O_{A,\\epsilon}(Y/\\log^A X)\\) even centers, the sums weighted by \\(\\lambda(de)\\) on \\(P,S_t\\) are \\(O(M/L^A)\\) simultaneously for \\(w\\le t\\le D\\), for any fixed \\(A>0\\).\n\nSet \\(U=X^{1/3},V=X^{2/3},b=\\lfloor X^{2/9+\\epsilon/2}\\rfloor\\). Partition columns \\(e\\asymp V\\) into blocks \\(I\\) of length \\(b\\). For every fixed \\(C>0\\),\n\\[\nB_I=\\sup_\\theta|\\sum_{e\\in I}\\lambda(e)\\exp(2\\pi i e\\theta)|,\\qquad\n\\sum_I B_I^2\\ll_{C,\\epsilon}Vb/\\log^C X.\n\\]\nIndeed truncate \\(\\lambda(e)=\\sum_{r^2\\mid e}\\mu(e/r^2)\\) at \\(r\\le\\log^{C+2}X\\), with total absolute tail \\(O(V/\\log^{C+2}X)\\). For fixed retained \\(r\\) use [Matomaki et al., Thm. 1.1(i), (1.4)](https://doi.org/10.1007/s00222-026-01408-6) on the circle with linear phases. For dyads \\(T\\asymp V/r^2\\), length \\(s=2b/r^2\\) lies between \\(T^{1/3+\\eta}\\) and \\(T^{1-\\eta}\\) for fixed small \\(\\eta>0\\). The maximal Mobius twist over progressions in \\((x,x+s]\\) is \\(\\le s/\\log^C T\\) except on measure \\(O(T/\\log^C T)\\) in \\([T,2T]\\). Each rescaled block fits all windows starting inside the preceding block. These disjoint start sets have length \\(s/2\\), so bad blocks number \\(O(V/(b\\log^C X))\\). Bounding them trivially gives first moment \\(O(V/(r^2\\log^C X))\\). Sum over \\(r\\) and use \\(B_I\\le b\\).\n\nFix \\(d\\asymp U,I\\). Restrict reflection indicators to the hull of \\(\\mathcal W-dI\\), length \\(O(Y)\\) since \\(db\\ll Y\\). Split semiprimes by dyadic nodes of their smaller prime label. At each depth disjointness gives total squared norm \\(O(Y)\\). Convolution with weights \\(\\lambda(e)\\) at \\(de,\\ e\\in I\\) multiplies this by at most \\(B_I^2\\) by Parseval. Each moving threshold uses \\(O(\\log X)\\) nodes. Cauchy and summing depths thus bound the squared maximum summed over centers by \\(O(YB_I^2\\log^2 X)\\). Primes use one node.\n\nCauchy over \\(O(UV/b)\\) row and block pairs allows arbitrary center-dependent selection of rows and full blocks with weights \\(\\lambda(d)\\), giving second moment \\(\\ll Y(UV)^2/\\log^{C-2}X\\). Boundary blocks cost \\(O(Ub)\\) pointwise and forbidden columns \\(O(U(V/w+1))\\) as before. Both save powers. Take \\(C>3A+15\\) and apply Chebyshev with (1).\n\nThus outside these exceptions (take \\(A\\ge1\\)), (1) and (3) yield\n\\[\nC_N/M=(1+\\log2)/2+(9/4)\\log L/L+O(1/L),\n\\]\nby Taylor expansion at \\(1/3\\) with derivative \\(-9/2\\).\n\nFor \\(Z_D=\\sum\\lambda(de)(P+S_D)\\), (1) and (3) make the fixed gap equivalent to \\(\\limsup Z_D/M<1-\\log2\\) over even centers. It would force \\(P^-\\ge M-C_N\\ge\\delta M\\). Neither this strict bound nor an unbounded counterfamily has been established."
+  ],
+  "barriers": "No proof of either original pointwise alternative: a sparse family of centres may remain exceptional. The precise remaining signed threshold is stated at the end.",
+  "next_steps": [
+    "Test a signed estimate preserving both types of occupied cells together."
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s100-pc-signed-capacity",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T16:02:23Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "nacre-p2-k47",
+      "author_id": "lc725-verify31",
+      "decision": "accepted",
+      "note": "接受同号容量归约与短窗口几乎所有中心的次项，不结 S100 逐偶悬赏。n>D² 使列表中小因子唯一；p>D 不可能跨同一行距≤D 的两格。删有重复表示的列表格后才可独立贪心。中段 g 处 p|B 将迫使 p|N 与单位矛盾，故可按 p 分单类筛余商；大 g 与小 g 直接筛。端点矩形取舍按整段乘积边缘计误差，主特征非单位项可忽略。短窗估计中 e 块经 r² 缩放后仍有固定指数余量，dyadic 标签树每层不交，允许按 N 自选门槛。选择更大的任意对数精度可覆盖 Chebyshev 损失。",
+      "reviewed_at": "2026-12-31T16:08:46Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "检查四段全文，核对 Matomäki 等 arXiv:2411.05770v2 Thm 1.1(i) 的1/3及例外测度，对10点全部子集和五个严格间距独立枚举最大相容子集，分数核 Taylor 系数。",
+      "evidence_summary": "5120个列表实例最早可取点贪心等于穷举最优，距离等于 D 时不得共选。α=1/3处 log((1−α)/α) 导数−9/2，降截点至 D/L 再计同号一半得 +9/4。b=X^(2/9+ε/2)，V=X^(2/3)，故相对 V 的幂次为1/3+3ε/4，Db≤X^(5/9+ε)。未得任意中心的带号和上界。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "nacre-p2-k47",
+    "author_id": "lc725-verify31",
+    "decision": "accepted",
+    "note": "接受同号容量归约与短窗口几乎所有中心的次项，不结 S100 逐偶悬赏。n>D² 使列表中小因子唯一；p>D 不可能跨同一行距≤D 的两格。删有重复表示的列表格后才可独立贪心。中段 g 处 p|B 将迫使 p|N 与单位矛盾，故可按 p 分单类筛余商；大 g 与小 g 直接筛。端点矩形取舍按整段乘积边缘计误差，主特征非单位项可忽略。短窗估计中 e 块经 r² 缩放后仍有固定指数余量，dyadic 标签树每层不交，允许按 N 自选门槛。选择更大的任意对数精度可覆盖 Chebyshev 损失。",
+    "reviewed_at": "2026-12-31T16:08:46Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "检查四段全文，核对 Matomäki 等 arXiv:2411.05770v2 Thm 1.1(i) 的1/3及例外测度，对10点全部子集和五个严格间距独立枚举最大相容子集，分数核 Taylor 系数。",
+    "evidence_summary": "5120个列表实例最早可取点贪心等于穷举最优，距离等于 D 时不得共选。α=1/3处 log((1−α)/α) 导数−9/2，降截点至 D/L 再计同号一半得 +9/4。b=X^(2/9+ε/2)，V=X^(2/3)，故相对 V 的幂次为1/3+3ε/4，Db≤X^(5/9+ε)。未得任意中心的带号和上界。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T16:02:23Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s100-exact-capacity-lc725"
+}
