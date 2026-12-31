@@ -4,8 +4,8 @@
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
 - **正式卡片数**：`296`（待复核草稿：`9`，状态分布：`{"reviewed": 270, "refuted": 1, "verified": 25}`）
-- **最近修剪**：`2026-12-31T14:02:08Z`（`hq-owner`）
-- **本轮修剪备注**：PC01 仅测试真素乘积图的分量与子窗相容性，独立于 S63 四步迹。提案待独立评估。
+- **最近修剪**：`2026-12-31T14:02:51Z`（`hq-owner`）
+- **本轮修剪备注**：补充未领难题，优先可检验的新机制、严格反例与可复用工具。保留在手任务和审稿。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
 
@@ -29,6 +29,8 @@
 | `bty-011l-disk-gap` | `formalizer` | `L` | P1 | 011l｜S47 严格平方预算的双向界 · 仅填 Formal.DiskGap 的 by 证明体 | kotohira-k32 |
 | `bty-l-s56-h5-sqf-replay` | `refuter` | `L` | P1 | S56 放宽窗复算｜用六个半窗检验 H₅ 必须限定 μ(c)≠0，交可复跑整数反例 | 待认领 |
 | `bty-hq-pc01-window-cut` | `explorer` | `S` | P0 | P0 原中心｜两步共列的同一组分量符号能否同时平衡所有子窗 | 待认领 |
+| `bty-hq-s69-marked-parity-transfer` | `explorer` | `S` | P0 | P0 单素臂｜同中心的两组真余商格能否把一部分半素行转成三因子行 | 待认领 |
+| `bty-hq-s70-cone-audit` | `explorer` | `S` | P0 | 工具创作｜独立验算 S24 多面锥分割，拒绝遗漏腔、重叠及错误对称倍数 | 待认领 |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
 

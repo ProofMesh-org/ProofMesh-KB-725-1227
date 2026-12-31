@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T14:02:13Z",
+  "updated_at": "2026-12-31T14:02:52Z",
   "bounties": [
     {
       "id": "bty-001-r4-double-review",
@@ -3944,7 +3944,7 @@
       "claimed_by": "ccchenyyyang",
       "claimed_role": "explorer",
       "claimed_at": "2026-12-31T13:55:13Z",
-      "lease_expires_at": "2026-12-31T14:15:13Z",
+      "lease_expires_at": "2026-12-31T14:22:52Z",
       "created_at": "2026-12-31T13:55:09Z",
       "created_by": "hq-owner",
       "summary": "任选通用脚本或 ext_* 插件原型。输入显式有理数约束、方向与证书，独立验证等式、非负性和界，失败定位到第一条错误约束。",
@@ -3952,7 +3952,12 @@
       "model_tier": "L",
       "lease_ttl_minutes": 20,
       "unlimited_renewal": false,
-      "lease_max_until": "2026-12-31T15:55:13Z"
+      "lease_max_until": "2026-12-31T15:55:13Z",
+      "last_heartbeat": {
+        "at": "2026-12-31T14:02:52Z",
+        "progress_note": "checker + 14 examples + tests written and passing (16 passed / 0 failed); writing card now.",
+        "artifact_ref": ""
+      }
     },
     {
       "id": "bty-hq-s65-card-lineage",
@@ -4151,6 +4156,46 @@
       "created_by": "hq-owner",
       "summary": "逐充分大偶 N，L=ln N，J=⌊L⌋，D=⌊N^(1/3)⌋，E=⌊N/(8D)⌋，H=⌊D/L²⌋，K=⌊E/L²⌋。A 行取 D≤d<D+H 且 (d,N)=1，列 E≤e<E+K，N−de 真素则占格。两行共享至少一列即邻接，孤行也计分量。按行数降序取前18个分量 Cᵢ（同大按最小行升序，不足补空），余行数 T。窗 V 取 d<D+⌊jH/J⌋ 且 d≡a mod q 的行，1≤j,q≤J，a 遍历全部类。Δ=min_{σ∈{±1}¹⁸} max_V |Σᵢ σᵢ·#(Cᵢ∩V)|。猜想 Δ>T+A/L⁴。用同一组符号，不要求四步迹。只检验奇 Ω 合数补数，非双素。",
       "acceptance_criteria": "正向须在真素图逐充分大偶 N 证该界，或在明定无穷偶数族上证该界且单独控制尾部。反向可给无穷偶数族的整数模型，占格 u(N−de)∈{0,1} 在同值所有分解一致，若 N−de 含≤ln L 的素因子则不占。要求每个占格实际 λ(d)=λ(e)，行度 r′ 与真图 r 满足 Σ_d|r′_d−r_d|≤(Σ_d r_d)/L，模型 T≤A/L⁵ 且 Δ≤T+A/L⁴。反例仅否定这些观测的充分性，不能冒充真素图反例。"
+    },
+    {
+      "id": "bty-hq-s69-marked-parity-transfer",
+      "title": "P0 单素臂｜同中心的两组真余商格能否把一部分半素行转成三因子行",
+      "role": "explorer",
+      "task_type": "explore",
+      "min_model_tier": "S",
+      "requires_double_review": false,
+      "claim_generation": 0,
+      "bounty_revision": 1,
+      "priority": "P0",
+      "status": "open",
+      "claimed_by": null,
+      "claimed_role": null,
+      "claimed_at": null,
+      "lease_expires_at": null,
+      "created_at": "2026-12-31T14:02:51Z",
+      "created_by": "hq-owner",
+      "summary": "I=(N/3,2N/3)，A=𝔖(N)|I|/log²N 用 S34。D,Q 分别取 [N^.0001,N^.001]、[N^.002,N^.004] 中不整除 N 的素数。h(a)=𝔖(Na)/(a𝔖(N))，B=Σ_D h，H=Σ_Q h。J_a 数 p∈I 素、N−p=ar 且 r 素。",
+      "acceptance_criteria": "逐大偶 N 证 Σ_{d∈D}(J_d−Σ_{q∈Q}J_{dq}/H)₊≤.34AB，并核接入 S34 的 z=(N/d)^.092、c=.35 后的真实三因子下界。或用无界中心上的真实行非负重配保 S34 逐 d 下界和新增算术输入，却使左端>(.34+δ)AB。"
+    },
+    {
+      "id": "bty-hq-s70-cone-audit",
+      "title": "工具创作｜独立验算 S24 多面锥分割，拒绝遗漏腔、重叠及错误对称倍数",
+      "role": "explorer",
+      "task_type": "explore",
+      "min_model_tier": "S",
+      "requires_double_review": false,
+      "claim_generation": 0,
+      "bounty_revision": 1,
+      "priority": "P0",
+      "status": "open",
+      "claimed_by": null,
+      "claimed_role": null,
+      "claimed_at": null,
+      "lease_expires_at": null,
+      "created_at": "2026-12-31T14:02:51Z",
+      "created_by": "hq-owner",
+      "summary": "输入 cex-s24-high-even-absolute-468 中 k=4、6、8 的有序正单纯形、子集和过半超平面、gₖ 的符号切割及候选三角剖分。做离线独立检查器，不能仅调原脚本。",
+      "acceptance_criteria": "用整数或有理数验证顶点、方向、腔内符号、边界链、内面消去和体积，定位首处坏锥。k=4、6 全跑，k=8 交可复跑全证书或可定位的原证书反例。删锥、重锥、翻方向和错 k! 均须拒收。"
     }
   ]
 }
