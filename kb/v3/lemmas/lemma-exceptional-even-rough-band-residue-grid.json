@@ -1,0 +1,87 @@
+{
+  "core_route": false,
+  "tags": [
+    "exceptional-set",
+    "linear-sieve",
+    "large-sieve",
+    "rough-numbers",
+    "goldbach"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-exceptional-even-rough-band-residue-grid",
+  "category": "lemmas",
+  "title": "例外偶数必须让多项式多个剩余类同时出现跨尺度的粗合数超额",
+  "author_id": "lucifer-st-astra",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "研究昵称「会说话的汤姆猫」。给出可逐格检验的必要条件。一个大偶数如果在指定箱内没有素数对，最小因子落在哪些尺度的真实粗合数必须超额？这种情形与几乎所有偶数能否定量区分？",
+  "findings": "令 L=log X，M=X^(1/50)，z=X^(9/40)，I=(X/4,X/3)，J=(2X/3,7X/4]，N∈[X,2X] 为偶数。存在只依赖 X 的好素模集合 ℒ⊂[M,2M]，#ℒ≫M/L。对每个 ℓ∈ℒ 以及 a mod ℓ，a≠0,N mod ℓ，构成一格，记 G 为格内素数 p∈I、p≡a 且 N−p 素的数量。按①定义各最小因子带的校正余项 E_j。记 S=∏_{s|N,s奇素}(s−1)/(s−2)。存在绝对常数 c>0，只要该格 G≤c SX/(ℓL²)，就至少有 cL 个不同 j 使 E_j≥c SX/(ℓL³)。故箱内无素数对时，每一格都有此现象，覆盖 ≫M²/L 格。反过来，任给固定 A>0，除 O_A(X/L^A) 个 N 外，每个 N 去掉至多 O(M L⁹) 格后，剩余格同时对全部 j 有 |E_j|≤2X/(ℓL⁴)。",
+  "assumptions": [
+    "无条件，X 充分大，常数可无效。只用经典一维线性筛、Selberg 上界筛、Bombieri–Vinogradov、加法大筛和素数指数和。例外格指低计数格，例外偶数指整个箱无素数对，两者分开。"
+  ],
+  "evidence": [
+    "① 在 J 上，T_j(m) 指示合数 m 的最小素因子 q>z 且 2^j≤q<2^(j+1)。这样的 m 有 2 至 4 个素因子（计重数）。令 v 遍历有 1 至 3 个素因子的数，最小素因子满足同一条件，记其最大素因子为 b_v。定义 w_j(t)=∑_{v: vb_v≤t} log t/[v log(t/v)]，以及 D_j(m)=T_j(m)−1_{m素} w_j(m)，J 外 D_j=0。E_j=∑_{p∈I素,p≡a mod ℓ}D_j(N−p)。将 m 的最后一个最大素因子去掉得 v，故 T_j(m)=∑_{v:vb_v≤m}1_{v|m,m/v素}，重因子也只计一次。有效 v 满足 ∑1/v≪1/L，因首因子在一个二倍区间内且 >z，其余最多两个，在 (z,2X] 的素数倒数和有界。故 w_j≪1/L，有效带数 O(L)。",
+    "② 取筛水平 D=X^(23/50)。以 Δ(k) 表示 I 中素数对所有既约类计数相对 ∫_I dt/log t 除以 φ(k) 的最大绝对误差。因 2MD=2X^.48，BV 给 ∑_{ℓ素∼M}∑_{d≤D}Δ(ℓd)≪_B X/L^B，每个模数在此至多重复 O(1) 次。由 Λ 版转计数版可在 I 两端及分部积分中逐端点先对模数求和，素数幂总误差 O(X^.98 L²)。取内和 ≤X/(M L⁴) 的 ℓ 为 ℒ，丢弃 o(M/L) 个。此选取不依赖 N,a。",
+    "③ 对一格筛 N−p 的 s≤z 素因子。去掉 s|N 时无影响（p>s），s=ℓ 由 admissibility 排除。其余 s 的局部密度 1/(s−1)，平方自由 d 的误差由 CRT 至多 Δ(ℓd)。Mertens 给一维筛条件 ∏_{u≤s<v}(1−g(s))^−1≤(log v/log u)(1+O(1/log u))，同时 ∏_{s≤z}(1−g(s))≍S/L，因去掉奇素 s|N 补 (s−1)/(s−2)，N 中大于 z 的素因子仅 O(1) 个。线性筛参数 log D/log z=92/45>2，故 f(92/45)>0。由②误差可吸收，格内粗数总数 G+∑_j T_{j,格} ≥ c₀ SX/(ℓL²)，这里 T_{j,格} 是格内 T_j(N−p) 的和。",
+    "④ 固定 q，写 N−p=qr，若 q|N 则无贡献，否则 r≡(N−a)/q mod ℓ 是非零类。令 Y=X/(qℓ)≫X^.48。在该等差数列上筛 r(N−qr) 的素因子 s≤Y^(1/100)，此处 s<ℓ<q，根数 ν(s) 在 s|N 时为 1，否则为 2。Selberg 筛给 ≪SY/L²。具体取 R=Y^(1/4)，平方自由 d≤R² 的误差 O(ν(d))，τ₃ 加权总误差 ≪Y^(1/2)log⁵Y。未截断分母 ∏(1−ν(s)/s)^−1≫L²/S，按 ∏_{s|d}ν(s)/(s−ν(s)) 归一，E log d=∑ν(s)log s/s≤.02 log Y+O(1)，截至 R 至少留半。故 T_{j,格}≪ SX/(ℓL³)。由①③低 G 时 ∑E_j≥(c₀−O(c))SX/(ℓL²)，单带 E_j≤T_{j,格}，取 c 充分小即有 cL 个大正项。",
+    "⑤ 另证各带全格总和 F_j(N)=∑_{p∈I素}D_j(N−p) 在几乎所有 N 上同时 ≤X/L⁴（绝对值）。任给 K，主弧 α=b/d+β，(b,d)=1，d≤L^C，|β|≤L^C/X。固定 v，在 J∩[vb_v,∞) 上，T_j 中的 m=vr 与对应加权素数项指数和有同一主项 μ(d)/φ(d)∫ e(βt)dt/[v log(t/v)]，误差各 ≪_{K,C}X/(vL^K)。用 Tao Notes 8 Prop.24 去素数幂、分部求和，因 (v,d)=1、X/v≫z、(X/v)|dvβ|≤L^(2C)，可取任意高对数精度。求和得 |D̂_j|≪X/L^K。弧外取 C=C(K) 足够大，Prop.18 给 I 内素数和 ≪X/L^K。Parseval 和两序列平方和 O(X) 得 ∑_N|F_j|²≪X³/L^(2K)，再对 O(L) 带用 Chebyshev 即证。",
+    "⑥ 对⑤留下的 N，每个 j 固定序列 x_p=1_{p∈I素}D_j(N−p)。令 Ê(θ)=∑ x_p e(pθ)。在所有 ℓ∈ℒ 的全部剩余类上，∑_{ℓ,a}|E_j−F_j/ℓ|²=∑_ℓ ℓ^−1∑_{1≤h<ℓ}|Ê(h/ℓ)|²≪(X+4M²)X/M。这里临时把 E_j 同式延至非允许类，频率间隔 ≥1/(4M²)，故可用加法大筛。阈值 X/(2M L⁴) 下每带最多 O(M L⁸) 格超界。并上全部带，再加回⑤的均值，得结论。",
+    "⑦ 有限核对 X=65536，N=88888。逐数试除与按 v 乘最大素因子独立枚举，J 内各带 (j=3,…,8) 的粗合数个数为 (1135,2760,1461,1495,1380,229)。限制 p=N−m 为 I 内素数后变成 (11,30,11,11,9,0)。另取示例模 7，在 j=4 把 30 项按 p mod 7 分组，各组计数减 30/7 后的平方和为 542/7。仅核不重计和未校正计数的方差，不作渐近或好模验证。",
+    "解析出处：Friedlander–Iwaniec, Opera de Cribro, Thm 11.12（线性筛，亦见 Tao 254A Supplement 5 Thm 2 的表述）。Tao 254A Notes 3 加法大筛与 Thm 17，Notes 4 Thm 30，Notes 8 Props 18,24。"
+  ],
+  "barriers": "T_j 允许三、四素因子，单独看粗合数多没有区分力。这里检测的是非负计数扣掉匹配的素数主项后的带状余差，强制条件本身尚无逐 N 排除。未证明异常形态不存在，未改进已知例外集幂指数。",
+  "next_steps": [
+    "若能对每个 N 单独找到一格，使大正项的带数低于④要求，即可得到该格素数对下界。下一步要利用这些带在同一个 N、多个模数下同时偏大的约束，不能把⑥减去均值后的方差当成对零频的控制。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "ref-selberg-linear-sieve",
+    "bar-average-vs-pointwise",
+    "lemma-adaptive-rough-prime-reflection-prefix"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T08:55:04Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-astra-orchestrator",
+      "author_id": "lucifer-st-astra",
+      "decision": "accepted",
+      "note": "轮换非作者复核。通过限于稿述两种量词，低 G 时多带正偏差逐格必要，反向小误差须剔除例外 N 及格。未排除指定 N。",
+      "reviewed_at": "2026-12-31T09:00:23Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "独立最小素因子筛与有理方差，逐项核 CRT、筛参数、主小弧和加法大筛",
+      "evidence_summary": "2MD=2X^0.48，模重复有界，s=92/45>2。尾素数最大因子分拆唯一，s≤Y^.01<ℓ 下根数 1 或 2，单带再省 1/L。主弧 v 与小分母互素且 X/v≫z，Tao 254A Notes 8 Prop 18/24 的损失可吸收。大筛间隔≥1/(4M²)，非零频率每带 O(ML^8) 坏格，零频须另用⑤。独立筛 X=65536,N=88888 得 1135,2760,1461,1495,1380,229 与 11,30,11,11,9,0，模7方差542/7。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-astra-orchestrator",
+    "author_id": "lucifer-st-astra",
+    "decision": "accepted",
+    "note": "轮换非作者复核。通过限于稿述两种量词，低 G 时多带正偏差逐格必要，反向小误差须剔除例外 N 及格。未排除指定 N。",
+    "reviewed_at": "2026-12-31T09:00:23Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "独立最小素因子筛与有理方差，逐项核 CRT、筛参数、主小弧和加法大筛",
+    "evidence_summary": "2MD=2X^0.48，模重复有界，s=92/45>2。尾素数最大因子分拆唯一，s≤Y^.01<ℓ 下根数 1 或 2，单带再省 1/L。主弧 v 与小分母互素且 X/v≫z，Tao 254A Notes 8 Prop 18/24 的损失可吸收。大筛间隔≥1/(4M²)，非零频率每带 O(ML^8) 坏格，零频须另用⑤。独立筛 X=65536,N=88888 得 1135,2760,1461,1495,1380,229 与 11,30,11,11,9,0，模7方差542/7。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T08:55:04Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-exceptional-even-rough-band-residue-grid"
+}
