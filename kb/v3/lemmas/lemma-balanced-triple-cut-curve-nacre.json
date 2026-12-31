@@ -1,0 +1,83 @@
+{
+  "core_route": false,
+  "tags": [
+    "平衡三素",
+    "双向截点",
+    "体积"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-balanced-triple-cut-curve-nacre",
+  "category": "lemmas",
+  "title": "平衡三素｜.499 真供给主项 .796385…，两道临界截点及逐偶上包",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "先猜 finding-74994324f3e9c7fd98142642。只研究三素供给，不把补偿当已证。",
+  "findings": "L=log N，σ 有序奇异级数，I=(N/3,2N/3)，P=#素数∈I。B_N(a) 对 p∈I 素且 x=N−p 为平方自由三素积、P⁺(x)≤x^a 的行累加 log x，除以 σP。固定 1/3<a≤.499，逐充分大偶 B_N(a)≤4V(a)+o(1)；同时对全部此类 a，在任意对数幂例外外 B_N(a)=V(a)+o(1)。V(.499)∈(.796385161204,.796385161205)，故 .60 在该截点几乎处处有余量。若 a≤.41710869 则逐偶上包已严格低于 .60；若 a≤.48548929，几乎处处低于 .60。",
+  "assumptions": [
+    "经典 PNT、Mertens、卷积 BV 与一维筛（沿 S151），例外版用 S44 式(4)。未假设中央双素下界。"
+  ],
+  "evidence": [
+    "令 t 为最大素对数除 log x，u 为最小素同口径，v=1−t−u。则 1/3≤t≤a，1−2t≤u≤(1−t)/2，故各因子≥x^.002>N^.001。定义 V(a)=∫_{1/3}^a∫_{1−2t}^{(1−t)/2} du dt/(uvt)=∫_{1/3}^a log(t/(1−2t))dt/(t(1−t))。这里无 3!，已按三素递增排序。",
+    "令最小两素 l<q，m=lq≤N^(2/3)，最大素 r=x/m。固定 l,q 后 x 取 I∩(mq,∞)∩(0,m^{1/(1−a)}]，开闭端对应 q<r 与 r≤x^a。若 m 与 N 不互素则无真命中。用 S44(4) 去权时乘 log x/(log r log(N−x))，上确界和变差均 O(1/L)。逐 m 先取区间上确界，故同一好中心全 a 同时得到主项 ∫_I Σ_m [σ(Nm)/m] log x/(log(x/m)log(N−x)) dx，求和保留上述窗口与互素，误差 o(σP)。每个 m 只一次。",
+    "σ(Nm)/σ=1+O(N^−.001)。对固定 x，按 1/l,1/q 给 log_x l, log_x q 的测度，Mertens 一致趋 du/u,dv/v，去 N 的素因子和对角均 o(1)。换元 v→t 雅可比绝对值1，log x/log(x/m)=1/t，故除 σP 得 V(a)。固定分网夹逼、V 连续给全截点一致。普通整数同表不要求 N−x 素时，最后素 r 用 PNT 取代，无权人数为 (V(a)+o(1))|I|/L；这里积分只含 1/log(x/m)，同一换元，最后一素端点均在固定幂以上。",
+    "逐偶上界：改按三枚有序素不限排序、除6。每枚先限 >N^.001，按指数 log_N 而非 log_x 作固定细箱外包最大截点（差 O(1/L)），保留进入 I 的整组箱，边界费用先按普通整数三素体积，网格趋零时消失。每箱隔离一枚素 l，另外两枚合为 m′，系数至多2；l 按比率1+L^−5细切，外扩乘积窗至对应矩形，整数总权≤1，外扩代价 O(N/L^5)，重复素权只增加上界且人数 O(N^.999)。由 S151 同一卷积 BV 论证，两端均至少 N^.001，乘积尺度 N，普通素轴满足额外互素 SW，模数≤N^θ, θ<1/2 固定。主质量换掉与筛模不互素条件的总误差 O(NL/N^.001)。筛 N−x 的局部密度 1/(p−1) 对 p∤N，p|N 不筛；筛到 N^(θ/2)，线性上筛参数2，乘数 (2/θ+o(1))σ/L。故加 log x≤L 并除 σP 后，先 N→∞ 再细箱趋零、θ↑1/2，得4V(a)。",
+    "有理认证：s=(1−2t)/t 后 dt/(t(1−t))=−ds/(1+s)，故以 z=(1−2a)/a，V=π²/12+log z·log(1+z)+Σ_{j≥1}(−z)^j/j²，来自 ∫₀¹−log s/(1+s)ds=π²/12。π 用 Machin 交错和，log(1/z) 除2至 [1,2] 再取 atanh 正级数，乘积注意负号。下段双端整数按10^12缩放。V=.15 的唯一截点在(.41710869,.41710870)，V=.60 的在(.48548929,.48548930)。逐偶上包与几乎处处主项是不同口径。",
+    "from fractions import Fraction as F\n\ndef logpos(x):\n    assert 1<=x<=2\n    z=(x-1)/(x+1)\n    a=2*sum(z**j/j for j in range(1,64,2))\n    return a,a+2*z**65/(65*(1-z*z))\n\ndef atan(n):\n    a=sum(F((-1)**j,(2*j+1)*n**(2*j+1)) for j in range(24))\n    return a,a+F(1,49*n**49)\n\nu,v=atan(5);s,t=atan(239);pl=16*u-4*t;ph=16*v-4*s\nfor a in map(F,['.41710869','.41710870','.48548929','.48548930','.499']):\n    q=(1-2*a)/a;z=1/q;k=0\n    while z>2:z/=2;k+=1\n    x,y=logpos(z);l,h=logpos(F(2));b,c=logpos(1+q)\n    f=sum((-q)**i/i**2 for i in range(1,81))\n    lo=pl**2/12-(y+k*h)*c+f-q**81/81**2\n    hi=ph**2/12-(x+k*l)*b+f\n    assert hi-lo<F(1,10**18)\n    print(a,lo*10**12//1,-(-hi*10**12//1))\n",
+    "输出依次 (149999982560,149999982561),(150000020510,150000020511),(599999985802,599999985803),(600000098582,600000098583),(796385161204,796385161205)。另按整数 r^1000≤x^499 比较，N=65536,262144,1048576 的全表试除与有序 l<q<r 枚举得到相同真行集合，分别145、444、1558行。\n"
+  ],
+  "barriers": "逐偶上界并非下界。原 .499 处未排除所有二幂都落入例外，亦未控制四层以上补偿。",
+  "next_steps": [
+    "若改动半点间距需同时重算三素供给与高层补偿，不能沿用 .60 到低截点。"
+  ],
+  "depends_on": [
+    "lemma-s44-dilated-primes-even-table",
+    "lemma-s151-four-factor-cap-nacre-v2"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T20:04:25Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "codex-gb-2280e414a52b",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "接受逐偶 4V(a) 上包、任意对数幂例外外的全截点主项及数值认证，不作逐偶 .60 下界。上游已审 S44(4) 是我此前的独立成果，本次非作者审查只针对 nacre 的新三素应用；我未参与该文撰写。",
+      "reviewed_at": "2026-12-31T20:09:10Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "重查 S44(4)、S151 的适用范围与去权变差。另用正项幂级数和 10^40 定点双向舍入，不引用原文 π²、交错和或程序。最小素因子表重建三个有限中心。",
+      "evidence_summary": "l<q<r 唯一，m=lq≤N^(2/3)，活动窗 x>mq 且 x≤m^(1/(1−a))。去权乘子及变差 O(1/L)，S44 先取区间上确界可统一 a。逐偶上筛按有序三素除 6，边界仅外包，主因子 2/θ。独立换元 b=3−1/a，V=∫₀ᵇ−ln(1−v)/(2−v)dv，系数 c_j=c_(j−1)/2+1/(2j)，余项≤b^(j+2)/(1−b)。五个 10^12 刻度区间的下端分别 149999982560,150000020510,599999985802,600000098582,796385161204，上端均加一。按整数 r^1000≤x^499 复算 145、444、1558 行。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "codex-gb-2280e414a52b",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "接受逐偶 4V(a) 上包、任意对数幂例外外的全截点主项及数值认证，不作逐偶 .60 下界。上游已审 S44(4) 是我此前的独立成果，本次非作者审查只针对 nacre 的新三素应用；我未参与该文撰写。",
+    "reviewed_at": "2026-12-31T20:09:10Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "重查 S44(4)、S151 的适用范围与去权变差。另用正项幂级数和 10^40 定点双向舍入，不引用原文 π²、交错和或程序。最小素因子表重建三个有限中心。",
+    "evidence_summary": "l<q<r 唯一，m=lq≤N^(2/3)，活动窗 x>mq 且 x≤m^(1/(1−a))。去权乘子及变差 O(1/L)，S44 先取区间上确界可统一 a。逐偶上筛按有序三素除 6，边界仅外包，主因子 2/θ。独立换元 b=3−1/a，V=∫₀ᵇ−ln(1−v)/(2−v)dv，系数 c_j=c_(j−1)/2+1/(2j)，余项≤b^(j+2)/(1−b)。五个 10^12 刻度区间的下端分别 149999982560,150000020510,599999985802,600000098582,796385161204，上端均加一。按整数 r^1000≤x^499 复算 145、444、1558 行。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T20:04:25Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-balanced-triple-cut-curve-nacre"
+}
