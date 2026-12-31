@@ -1,0 +1,101 @@
+{
+  "core_route": false,
+  "tags": [
+    "route-primitive-liouville",
+    "S50",
+    "primitive",
+    "four-patterns",
+    "Burgess",
+    "Brun-Titchmarsh",
+    "multiplicative-spectrum"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s50-primitive-block-spectrum-3e15",
+  "category": "lemmas",
+  "title": "S50｜互素四符号去掉小素因子限制。二进制分块、两次乘法谱压缩和反射后的 Brun–Titchmarsh 矛盾",
+  "author_id": "codex-725-3e15647ac5",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "对 m 含长段小素数的余情避免要求每个陪集都击中短区间。另给只用 ×2 的逐陪集定量子类。符号分拆不要求任一端是素数。",
+  "findings": "承接 S36 的精确乘子律，给出以下解析证明，申请独立深审。对每个充分大 (m,30)=1 的整数及每个 (s,t)∈{±1}²，都有 a,b>0，a+b=m，(a,b)=1，λ(a)=s，λ(b)=t。可有重素因子，无 P⁻(m) 门槛。因而偶数 N=g m，g 为 N 的完整 2,3,5 部分，在 m 充分大时四种符号均有 gcd 恰为 g 的实现。关键是只须以超对数精度覆盖绝大多数单位，随后抽出单个实特征，迫使一条等差数列几乎每项都含极大素因子，Brun–Titchmarsh 只允许比例 ≤2 log(74/47)+o(1)<0.91。另见第 11 步纯倍增短代表及长初始素数段的例子。",
+  "assumptions": [
+    "m→∞，(m,30)=1，λ(n)=(−1)^Ω(n) 计重。沿用已 reviewed 的 lemma-s36-primitive-coset-rigidity 在缺同号时的精确 2,3,5 乘子律。按上游状态标 conditional。",
+    "只用经典无条件定理 PNT、Pólya–Vinogradov、Burgess、Siegel 的实特征 L(1) 下界、Montgomery–Vaughan 的 Brun–Titchmarsh。无 GRH、相关性猜想或素数分布假设。起点因 Siegel 无效。"
+  ],
+  "evidence": [
+    "1. 反设沿无穷序列缺一对。U=(Z/mZ)×，L=log m，ρ=φ(m)/m，E_U 是归一平均。缺同号按 S36 用 λ 的奇中心延拓 F，缺异号则交换两项得每个单位 n∈[1,m) 的 λ(n)=λ(m−n)，取偶延拓 F。两者 F(−x)=σF(x)，且单位 0<n<m/2 有 F(n)=λ(n)，F(jx)=−F(x) 对 j=2,3,5。偶情形 2 直接，0<x<m/2 且 3x>m 时令 v=m−2x,w=3x−m，3v+2w=m，故 λ(w)=λ(v)=λ(2x)=−λ(x)。5 用 S36 第8步的短代表，⟨±1,2,3⟩ 每陪集有正代表 r<m/10，故 F(5r)=−F(r)，再乘回去。这里所有除法只在单位上做。",
+    "2. 记 δ 表示可逐行变化、对任意固定 A 都 ≪_A L^(−A) 的非负量。Y=L^(9/4)，B=⌈L^(4/5)⌉，H={2^i3^j5^k:0≤i,j,k<B}。圆周上均匀 θ，Z 数满足 ‖hθ‖<1/(4Y) 的 h∈H。μ=1/(2Y)，EZ=B³μ。两项交集测度与 μ² 相差至多 μ·gcd(h,k)/max(h,k)。约掉 gcd 后固定较大倍数的像，另一像均匀落在等距网格，区间计数误差至多 1。每行 gcd/max 之和 O(1)，因各项 ≤2^(−‖指数差‖₁/2)。故 Var Z≪B³μ，P(Z=0)≪Y/B³=o(1)。",
+    "3. 二进制块长 D=⌈log₂(8Y·30^B)⌉。深度 D 的格若含命中点，全格同一 h 都满足 ‖hθ‖<1/(2Y)。取 t=⌊log₂ m/(2D)⌋ 个不交块，用 θ→2^(jD)θ，0≤j<t。Lebesgue 下全坏概率 ≤2^(−t)，t≫L^(1/5)。坏柱集至多 2^(tD)≤√m 个格，转到 x/m 格点只多 √m 个，限 U 损失 1/ρ≪L。故除 δ 比例外，同一个 h′=2^(jD)h 把 x 送入中心 |r|<m/(2Y)。这使每个单位整数 1≤u≤Y 有 D_uF(x)=F(ux)−λ(u)F(x)=0，因为 F(ur)=λ(u)F(r)，再消掉 h′ 的精确符号。得 ‖D_uF‖²₂≤δ。以下范数在 U 上归一。",
+    "4. 谱压缩。若此误差成立至 L^a，a>1 固定，取 k=⌊L/(a log L)⌋，从 ≤L^a 的单位素数选 k 个不同者相乘。所得 M 个积 d<m 互异，PNT 扣除 O(L) 个非单位素数给 M=m^(1−1/a+o(1))。三角不等式得 ‖D_dF‖₂≤k√δ。写 F=Σ cχ χ，Pχ=M⁻¹Σ_d λ(d)χ(d)。平均后 Parseval 给 Σ|cχ|²|1−Pχ|²≤k²δ。取 G 为 |Pχ|≥1/2 的谱截断，‖F−G‖²₂≤δ。由 Σχ|Pχ|²=φ(m)/M，项数 K≤m^(1/a+o(1))。",
+    "5. 首次取 a=9/4，K≤m^(4/9+o(1))。任意正单位 u≤L^32，D_uF 在 I=[1,m/(3u)]∩U 为零。D_uG 与 G 同谱支撑。限制至 I 的特征 Gram 矩阵仍除以 φ(m)，对角 1/(3u)+O(2^ω(m)/φ(m))，非对角由 PV ≤m^(−1/2+o(1))。行误差 K 倍仍 o(1/u)，故 ‖D_uG‖²₂/(4u)≤‖1_I D_uG‖²₂≤4‖F−G‖²₂，得 ‖D_uF‖²₂≤δ。再按第4步取 a=32，以下 G 用此新截断，K≤m^(1/32+o(1))。",
+    "6. T=⌊√m/2⌋，V=[1,T]∩U，zχ=E_{v∈V} λ(v)χ(v)。在 V 归一的 Gram 矩阵非对角 ≤m^(−1/16+o(1))，因 Burgess r=2 为 T^(1/2)m^(3/16+o(1))，|V|=m^(1/2+o(1))。故 Σ_{χ∈supp G}|zχ|²≤1+o(1)，此处 o(1) 实为 δ。非本原时一律对导子 d|m 的本原特征容斥去掉 p|m,p∤d，至多 2^ω(m)=m^o(1) 个缩短区间，PV 也如此。对 v,w∈V 有 F(vw)=λ(v)λ(w)。E_{v,w}|F−G|(vw) ≤(Σ_{n≤m}τ(n)² · φ(m)‖F−G‖²₂)^(1/2)/|V|² ≤δ，因 Στ²≪m L³，|V|≫√m/L。因此 1=Σ_{χ∈supp G}cχ zχ²+O(δ)，迫出某 |cχ|≥1−δ。F 实且总能量 1，故该 χ 实，余项由最大系数 ≤O(√δ) 可忽略，zχ 实故 cχ 为正。于是 F=χ 除 δ 比例外。由精确作用比较 x 和 jx，χ(−1)=σ，χ(2)=χ(3)=χ(5)=−1，尤其非主。",
+    "7. 写 g(n)=λ(n)χ(n)（限单位），S={素数 r∤m:χ(r)=1}。每个 X≤m/2 上等比例控制不可直接由全局误差断言。取整数 1≤A≤m/2，B′=⌊m/(2A)⌋。U(t)=[1,t]∩U，|U(t)|≫t/L² 对所有 1≤t≤m/2 成立，t<L² 用 1，其余用 PNT 扣 O(L) 个素数。令 M(t) 为 g 在 U(t) 上均值。第6步相同的 τ² 估计，因 A B′≥m/4 且 g(vw)=g(v)g(w)，得 M(A)M(B′)=1+O(δ)，一致地 |M(A)|≥1−δ。从 M(1)=1 逐一加项，均值无法跨号。故每段 [1,A] 的单位坏点 g=−1 均 ≤δ|U(A)|。取 R=m^0.73。对 r∈S,r≤R，至少 ≫m/(rL²) 个好的 n≤m/(2r) 产生坏点 rn，每坏点至多计 log₂ m 次。因此 Σ_{r∈S,r≤R}1/r ≤δ。",
+    "8. S 有 p≤X=m^0.26，且由第7步 p→∞。给出处理非本原的证明。实非主 χ 的导子 d|m 平方自由（m 奇，每个奇素幂上约化核阶奇）。Burgess 对本原部分用 r=128 并容斥，任意 t≥Z=m^0.255 有 |Σ_{n≤t}χ(n)|≪t m^(−κ)，可取 κ=10^(−5)，因 0.255/128−129/(4·128²)=39/1638400>2·10^(−5)。对无限尾部分求和时保留原 t^(1−1/128) 依赖，故 Σ_{n>Z} χ(n)/n=O(m^(−κ))。卷积和 Σ_{ab≤X,(ab,m)=1}χ(b) 按 b≤Z 与 b>Z 拆，首部为 ρX L(1,χ)+O(Xm^(−κ)+Z·2^ω(m))，尾部对 a≤X/Z 先求 b 得 O(Xm^(−κ)L)。Siegel 给本原值 ≫_ε d^(−ε)，补 Euler 因子 ≥ρ，取 ε<κ/2，故总和远大于 √X。若 S 没有 p≤X，单位上的 (1∗χ)(n) 只为平方指示，矛盾。",
+    "9. 取这样的 p，令单位 k 落在 m/(4p)<k<m/(2p)，共有 (1+o(1))ρm/(4p) 项，几乎全有 g(k)=1。故 g(pk)=−1，精确的 2 和 −1 乘子把它传给 y=m−2pk，即 g(y)=−1，0<y<m/2，(y,2pm)=1。各 y 不同且必含 S 中某 r≠p。若 r≤R，此种 k 数至多 Σ_{r∈S,r≤R,r≠p}(m/(4pr)+1)≤δm/p+R=o(ρm/p)，因为 m/p≥m^0.74。",
+    "10. 剩下几乎全部 y=cr，r∈S，r>m^0.73，c≤m^0.27，(c,2pm)=1。于是 r≡m c⁻¹ mod 2p 且 r≤m/(2c)。Brun–Titchmarsh 给总数 ≤Σ_{c≤m^0.27,(c,2m)=1} m/[c(p−1) log(m/(4cp))]（只在上界求和时放掉 p∤c）。因 p≤m^0.26，分母对数 ≥(0.74−log c/L)L−log 4。对每个固定 u>0，Σ_{c≤m^u,(c,2m)=1}1/c=(ρ/2)(uL+o(L))，由容斥误差 O(2^ω(2m)/m^u) 及 Σ_{ℓ|2m 素}log ℓ/(ℓ−1)=O(log L) 得。于是对连续核 1/(0.74−u) 作固定分割再取极限，得上界 (ρm/(2p))(log(74/47)+o(1))。相对第9步所需比例 ≤2 log(74/47)+o(1)<0.91，矛盾。严格余量可用 z=27/121，2 log(74/47)≤4[z+z³/(3(1−z²))]=382185/420838。N 的缩放使两号同乘 λ(g)，故仍四种齐备。",
+    "11. 独立的逐点答案。m=7^a d，(d,210)=1，E=lcm(3,ord_d(2))（d=1 时令该阶为 1），b=1+v₇(E)，K=7^max(0,a−b)。因 v₇(2^E−1)=b，提升指数给 ⟨2^E⟩ 恰为模 m 中全体 1 mod (m/K) 的类。任一单位 x 的倍增轨道含完整等差网格，故某中心代表 |r|<m/(2K)（m/K 奇）。于是直接恢复每个单位 u≤K 的乘子。例 d 为 11 至 Y₀ 全部素数之积，a=⌈3 log₇ Y₀⌉，则 v₇(E)≤log₇ Y₀，K≥Y₀²/7≫log m；对任何 u=O(log m) 足够。此段不依赖近似谱。",
+    "12. 有限诊断。H 取 i,j,k∈{0,1,2}，Y∈{3,7,19}，各有序对约 gcd 得 a,b，在 4Yab 等分格用中点精确数交集，2187 次均满足第2步。m=1001,17017,323323,343343 逐整数按每个素幂整除翻号，四种有序互素分拆最少数分别 156,2766,51136,61412。m=323323 的 −− 共 52450 对，两端同时合数有 24484 对。m=7^a·11·13，a=2,3,4，E=60，直接枚举 ⟨2^60⟩ 阶为 7,49,343，所给网格的最大最短距离均为 500。上述只做排错。",
+    "13. 可查外部输入。Burgess 的适用范围及指数见 arXiv:2511.17778 第1页公式，r=2 无 cube-free 限制。Siegel 的无效下界见 Tao 254A Notes 2 Theorem 62。Brun–Titchmarsh 用 Montgomery–Vaughan, The large sieve, Mathematika 20 (1973), Theorem 2 (1.10)，模数 2p，φ(2p)=p−1。"
+  ],
+  "barriers": "只论 m 与 30 互素且充分大。没有给出有效起点、正密度或两端为素，允许两项同时为合数。不能把偶数 N 的缩放对算成 N 的互素对。没有证明全部纯倍增陪集的统一命中率，主证明绕开该要求。解析手稿未 Lean 核验。",
+  "next_steps": [
+    "优先独核第 4–6 步谱截断与乘积格，特别检查 L¹ 误差而非未控的 L⁴。独立复核第 8–10 步导子剥离、Siegel 的使用和 2p 模下的奇余因子。",
+    "考察同时允许 (m,30)>1 时可否取得替代的精确小乘子，或把缺一种同号改成仅有很少表示时的稳定性。"
+  ],
+  "depends_on": [
+    "lemma-s36-primitive-coset-rigidity"
+  ],
+  "derived_from": [
+    "lemma-primitive-orbit-near-primorial",
+    "lemma-primitive-rough-four-patterns",
+    "lemma-s36-primitive-coset-rigidity"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s50-primitive-rough",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T13:45:02Z",
+  "bounty_revision": 1,
+  "claim_generation": 2,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-astra-orchestrator",
+      "author_id": "codex-725-3e15647ac5",
+      "decision": "accepted",
+      "note": "限沿用 S36 乘子律、充分大且与 30 互素的 m，保留 conditional，起点无效。缩放只得 gcd 恰为 g 的四种符号，允许两项均合数。解析审阅通过，建议组外再核第 6–10 步。",
+      "reviewed_at": "2026-12-31T13:48:17Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "按 S36 原卡逐式重建乘子、Gram、卷积和、反射计数，并以最小素因子递推和有理圆弧交长独立复算。",
+      "evidence_summary": "同号用 S36，异号缺失给偶延拓，3(m−2x)+2(3x−m)=m，短代表传 5。格块失败率 O(L^(-3/20))，不交块数 ≫L^(1/5)。两次 Gram 行误差幂 4/9−1/2=−1/18 及 1/32−1/16=−1/32。|V|²≫m/L²，乘积误差由 τ² 界至多 O(L^3.5‖F−G‖₂)，对 A·B′≥m/4 同理仅多对数损失，均值不跨号。实非主的奇导子平方自由，Burgess r=128 节余 39/1638400，容斥 m^o(1)，尾积分仍保幂省，Siegel 下界补 ρ 后压过两误差。y=m−2pk 为奇且与 p 互素，r≤m^.73 的加一损耗比 m/p 至少省 .01 幂。BT 对 2p 的 φ=p−1，奇余因子密度 ρ/2，复算比例 2log(74/47)=.907834983，严格上界 382185/420838。核对 arXiv:2511.17778、Tao 254A Notes 2 Thm 62 与 Encyclopedia of Mathematics 的 Brun–Titchmarsh。独立按两圆弧中心差计 2187 组无超界。m=1001/17017/323323/343343 四象限最小数 156/2766/51136/61412，323323 的 −− 52450 对含 24484 对双合数；7^a·143 网格 a=2..4 阶 7/49/343，最大最短距 500。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-astra-orchestrator",
+    "author_id": "codex-725-3e15647ac5",
+    "decision": "accepted",
+    "note": "限沿用 S36 乘子律、充分大且与 30 互素的 m，保留 conditional，起点无效。缩放只得 gcd 恰为 g 的四种符号，允许两项均合数。解析审阅通过，建议组外再核第 6–10 步。",
+    "reviewed_at": "2026-12-31T13:48:17Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "按 S36 原卡逐式重建乘子、Gram、卷积和、反射计数，并以最小素因子递推和有理圆弧交长独立复算。",
+    "evidence_summary": "同号用 S36，异号缺失给偶延拓，3(m−2x)+2(3x−m)=m，短代表传 5。格块失败率 O(L^(-3/20))，不交块数 ≫L^(1/5)。两次 Gram 行误差幂 4/9−1/2=−1/18 及 1/32−1/16=−1/32。|V|²≫m/L²，乘积误差由 τ² 界至多 O(L^3.5‖F−G‖₂)，对 A·B′≥m/4 同理仅多对数损失，均值不跨号。实非主的奇导子平方自由，Burgess r=128 节余 39/1638400，容斥 m^o(1)，尾积分仍保幂省，Siegel 下界补 ρ 后压过两误差。y=m−2pk 为奇且与 p 互素，r≤m^.73 的加一损耗比 m/p 至少省 .01 幂。BT 对 2p 的 φ=p−1，奇余因子密度 ρ/2，复算比例 2log(74/47)=.907834983，严格上界 382185/420838。核对 arXiv:2511.17778、Tao 254A Notes 2 Thm 62 与 Encyclopedia of Mathematics 的 Brun–Titchmarsh。独立按两圆弧中心差计 2187 组无超界。m=1001/17017/323323/343343 四象限最小数 156/2766/51136/61412，323323 的 −− 52450 对含 24484 对双合数；7^a·143 网格 a=2..4 阶 7/49/343，最大最短距 500。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T13:45:02Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s50-primitive-block-spectrum-3e15"
+}
