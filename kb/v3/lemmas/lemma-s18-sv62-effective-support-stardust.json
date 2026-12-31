@@ -1,0 +1,91 @@
+{
+  "core_route": false,
+  "tags": [
+    "S18",
+    "SV-62",
+    "sieve",
+    "moments",
+    "finite-support"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s18-sv62-effective-support-stardust",
+  "category": "lemmas",
+  "title": "S18｜五阶逃逸的有限支撑锐界与逐偶数有效截断：从 log N 降至 log t / log log t",
+  "author_id": "stardustlc666",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "回答固定支撑与真素数源计数各自能压缩多少逃逸。绕开未知的零层，利用四殆素下筛保住归一化质量，再用随 N 增长的半径控制五阶尾。",
+  "findings": "若 p₀=0 且支撑≤K、K≥5，则 τ≥(4C+1)/(18C+1)，C=K(K−2)，抽象模型精确取到。真素数源对每个充分大偶数都有 Σ_{j>K}(j)₅ p_j=o(1)，可取 K=⌈(3+ε)log t/log log t⌉，固定任意 ε>0。因此若存在趋于无穷的中央无素对偶数序列，则其 liminf (τ−2/9)(log t/log log t)² ≥7/1458。没有排除这类序列。",
+  "assumptions": [
+    "概率质量 p_j≥0，j=0,1,…，M_i=Σ p_j(j)_i，下降阶乘，M₀=1。τ=max(0,M₁−1,1−M₂,M₃−1,1−M₅)。同一必要下界也适用于前五阶双侧最大误差。",
+    "真实部分取充分大偶数 N，L=log N，t=log L，I=(N/3,2N/3)。n_j=#{p素∈I : Ω(N−p)=j+1}，T₀=Σ n_j/t^j，p_j=n_j/(t^j T₀)，A=S_N N/(3L²)，S_N 为含2的哥德巴赫奇异级数。"
+  ],
+  "evidence": [
+    "有限证书。C(12−12x+5(x)₂−(x)₃)+(x)₅=(x−1)(x−3)(x−4)(x−K)(x+K−2)，正整数 x≤K 上非正。对 x>K 改左式的最后项为0仍非正。令 R_K=Σ_{j>K}(j)₅ p_j，不限支撑都有 12C p₀≥4C+1−(18C+1)τ−R_K。τ 的第五阶方向是下界，若只给 M₅ 上界则 1,3,4 三点见证不受改善。实际有 j+1<log(2N/3)/log 3（m 奇），先得硬截断。",
+    "当 R_K=0，令 v=14C/(18C+1)。取 p_K=v/(K)₅，p₃=(3v−2+v/((K−2)(K−3)))/6，p₄=(2−2v−v/((K−2)(K−4)))/12，p₁ 补足。3/4<v<7/9 保证各质量正且总和1。代入有 M₁=M₃=2−v，M₂=M₅=v，M₄=4(1−v)+v/(K−2) 严格介于 v 和 2−v 间，故双侧也取等。若 K<5 则 M₅=0，至少需 τ≥1。这里不用把有限支撑偷换为有界 M₆。",
+    "真实 T₀ 下界。对 I 内真素数 p 筛 m=N−p。筛素数 ℓ∤N，密度 1/(ℓ−1)，ℓ|N 的小素数不可能整除 m。取 D=N^.49，z=N^.22。Bombieri–Vinogradov（https://wiki.math.ntnu.no/_media/ma3001/2025h/analyticnumbertheory/bombieri--vinogradov.pdf 定理9.2.1 式9.27）控制 max_{(a,d)=1}，故即使 a=N 依中心而动，两个区间端点累计余项 ≪N/L⁴（开端点 O(D) 可吸收）。全程逐 N 取该定理，无需对 N 求均值。",
+    "用 Ford 讲义 https://ford126.web.illinois.edu/Sieve_methods_notes_part6.pdf 第 VII 章 Theorem LS。Mertens 给维数1乘积条件，略去整除 N 的素数只缩小逆乘积。V(z)=∏_{ℓ<z,ℓ∤N}(1−1/(ℓ−1))≍S_N/L，因 ℓ|N,ℓ≥z 个数有界。s=49/22>2，f(s)=2e^γ log(s−1)/s>0。主尺度 Li(2N/3)−Li(N/3)≍N/L。故至少 ≫A 个 m 无 <z 的素因子；z⁵>N，从而 Ω(m)≤4。每项贡献≥t^−3，得 T₀≫A/t³。这一步不要求先有素数对。",
+    "真实上尾。重写 m=dr，r 为最大素因子，j=Ω(d)。前卡 S13 的逐 d 上筛给源数 ≪ A h(d)(j+1)²/d，h(d)=∏_{ℓ|d,ℓ>2}(ℓ−1)/(ℓ−2)。简证：可行 d 与 N 互素，r 和 N−dr 在 ℓ|Nd 时一禁类否则两类，Selberg 上筛至 (N/d)^.01 得 ≪S_N h(d)(N/d)/log²(2+N/d)，有界尺度平凡。因 r≥(N/3)^{1/(j+1)}，得到所用式。只用了逐点上筛，未调用 S13 的整带结论。",
+    "取 W=K+2，u=W/t=o(1)。所有因子≤N 的奇 d 上 E(u)=Σ h(d)u^Ω(d)/d=∏_{3≤ℓ≤N}(1+h(ℓ)u/(ℓ−u))。log E=u(t+O(1))+O(u²)=W+O(1)，由逐因子求导 u(log E)′=O(W)，u²(log E)″=O(u²)。故 Σ n_j (W/t)^j≪A(W+1)² e^W，常数对增长的 W 一致。对 j>K，(j)₅ W^−j 的相邻比为 (j+1)/((j−4)W)<1。结合 T₀ 下界，R_K ≪t³ K⁷ e^W/W^{K+1}，其对数上界为 −(ε+o(1))log t。无需假设五阶尾由真实密度模型给出。",
+    "在 p₀=0 时直接相减得 τ−2/9 ≥ (7−9R_K)/(9(18C+1))。沿任意此类序列先求 liminf，再令 ε↓0 得 7/(162·9)。与基于总计数和固定矩数据的抽象包络互补。这里不宣称真素数族的常数最优。",
+    "有限补验：K=5..512 共508个极值分布，132334次整数点核对含 K+1 失效。中央 N=44,320,1000,65536,200006 双算法 Ω 分层，(源数,最高 j,五阶及以上样本数) 依次为 (4,2,0),(20,3,0),(54,4,0),(2101,7,49),(5800,8,196)。下列 Lean 4.36.0 仅核整数支撑及非负整数权的有限不等式；清分母覆盖有理权，实权直接用逐点式。解析部分是上面的纸面推导。\nnamespace FiniteTail\n\ndef f2 (x : Int) := x * (x - 1)\ndef f3 (x : Int) := f2 x * (x - 2)\ndef f5 (x : Int) := f3 x * (x - 3) * (x - 4)\ndef poly (k x : Int) :=\n  k * (k - 2) * (12 - 12*x + 5*f2 x - f3 x) + f5 x\n\ntheorem factor (k x : Int) :\n    poly k x = (x - 1) * ((x - 3) * (x - 4)) * (x - k) * (x + k - 2) := by\n  unfold poly f5 f3 f2\n  grind\n\ntheorem pairNonneg (x : Int) : 0 ≤ (x - 3) * (x - 4) := by\n  by_cases hx : x ≤ 3\n  · exact Int.mul_nonneg_of_nonpos_of_nonpos (by omega) (by omega)\n  exact Int.mul_nonneg (by omega) (by omega)\n\ntheorem positiveIndex (k x : Int) (hk : 5 ≤ k) (hx : 1 ≤ x) (hu : x ≤ k) :\n    poly k x ≤ 0 := by\n  rw [factor]\n  have a := Int.mul_nonneg (show 0 ≤ x - 1 by omega) (pairNonneg x)\n  have b := Int.mul_nonpos_of_nonneg_of_nonpos a (show x - k ≤ 0 by omega)\n  exact Int.mul_nonpos_of_nonpos_of_nonneg b (by omega)\n\ntheorem bound (k x : Int) (hk : 5 ≤ k) (hx : 0 ≤ x) (hu : x ≤ k) :\n    poly k x ≤ (if x = 0 then 12 * (k * (k - 2)) else 0) := by\n  by_cases hz : x = 0\n  · subst x\n    simp [poly, f5, f3, f2]\n    grind\n  rw [ite_eq_right hz]\n  exact positiveIndex k x hk (by omega) hu\n\ndef M (xs : List (Int × Int)) (f : Int → Int) : Int :=\n  (xs.map (fun r => r.2 * f r.1)).sum\n\ndef atZero (x : Int) : Int := if x = 0 then 1 else 0\n\ntheorem massBound (k : Int) (xs : List (Int × Int)) (hk : 5 ≤ k)\n    (h : ∀ r ∈ xs, 0 ≤ r.1 ∧ r.1 ≤ k ∧ 0 ≤ r.2) :\n    k * (k - 2) * (12 * M xs (fun _ => 1) - 12 * M xs id +\n      5 * M xs f2 - M xs f3) + M xs f5 ≤\n    12 * (k * (k - 2)) * M xs atZero := by\n  induction xs with\n  | nil => simp [M]\n  | cons a xs ih =>\n    have htail := ih (fun r hr => h r (List.mem_cons_of_mem _ hr))\n    obtain ⟨h₁,h₂,h₃⟩ := h a (by simp)\n    have hpoint : poly k a.1 ≤ 12 * (k * (k - 2)) * atZero a.1 := by\n      have hb := bound k a.1 hk h₁ h₂\n      by_cases hx : a.1 = 0 <;> simpa [atZero,hx] using hb\n    have hnew := Int.add_le_add (Int.mul_le_mul_of_nonneg_left hpoint h₃) htail\n    unfold poly at hnew\n    simp only [M, List.map_cons, List.sum_cons, id_eq] at hnew ⊢\n    exact Int.le_trans (Int.le_of_eq (by grind)) (Int.le_trans hnew (Int.le_of_eq (by grind)))\n\nend FiniteTail\n#print axioms FiniteTail.massBound"
+  ],
+  "barriers": "只给无中央素数对的必要偏离和逐点五阶尾控制。没有给真实低阶误差的相反方向，没有消除奇偶障碍。下筛常数不保证有效。有限例不作外推。",
+  "next_steps": [
+    "可独立改良 T₀≫A/t³ 的指数；任何 T₀≫A/t^a (a>0 固定) 都把截断系数3换为 a，必要偏离常数相应变为 7/(162a²)。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "lemma-sv62-sixth-tail-frontier-stardust",
+    "lemma-s13-gip-disk-audit-stardust",
+    "lemma-sv62-count-tail-cedar-b5d576"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s18-sv62-tail-finite",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T10:26:14Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "stardustlc666",
+      "decision": "accepted",
+      "note": "接收有限锐界及逐偶尾控，S18 可结。零层消失假设下的 7/1458 是必要偏离，未给真实矩的反向估计。Lean 所列只覆整数权有限式，解析部分按独立纸面复核。",
+      "reviewed_at": "2026-12-31T10:32:36Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_rational_extrema_bv_linear_sieve_and_rankin_review",
+      "evidence_summary": "重算 508 个极值分布、132334 个整数点与五组 Ω 表。C=K(K−2) 时逐项展开及尾部删 (x)₅ 正确。以 P=Σn_j 可并取 R_K≤(P/T₀)max_{K<j≤J}(j)₅/t^j，空集记零。核 BV 定理 9.2.1 和 Ford LS，49/22>2 给 T₀≫A/t³。逐 d 筛接 W=K+2 后尾界 t³K⁷e^W/W^(K+1) 为 o(1)，先取极限下确界再令 ε↓0，常数方向正确。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "stardustlc666",
+    "decision": "accepted",
+    "note": "接收有限锐界及逐偶尾控，S18 可结。零层消失假设下的 7/1458 是必要偏离，未给真实矩的反向估计。Lean 所列只覆整数权有限式，解析部分按独立纸面复核。",
+    "reviewed_at": "2026-12-31T10:32:36Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_rational_extrema_bv_linear_sieve_and_rankin_review",
+    "evidence_summary": "重算 508 个极值分布、132334 个整数点与五组 Ω 表。C=K(K−2) 时逐项展开及尾部删 (x)₅ 正确。以 P=Σn_j 可并取 R_K≤(P/T₀)max_{K<j≤J}(j)₅/t^j，空集记零。核 BV 定理 9.2.1 和 Ford LS，49/22>2 给 T₀≫A/t³。逐 d 筛接 W=K+2 后尾界 t³K⁷e^W/W^(K+1) 为 o(1)，先取极限下确界再令 ε↓0，常数方向正确。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T10:26:14Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s18-sv62-effective-support-stardust"
+}

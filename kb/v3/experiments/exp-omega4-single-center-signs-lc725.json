@@ -1,0 +1,81 @@
+{
+  "core_route": false,
+  "tags": [
+    "S6",
+    "omega-four",
+    "L15",
+    "exact"
+  ],
+  "schema_version": 1,
+  "entry_id": "exp-omega4-single-center-signs-lc725",
+  "category": "experiments",
+  "title": "L15 | Three signs at one X and an exact four-small-prime positive chamber",
+  "author_id": "lc725-verify31",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "Independently check the S6 pointwise/main-term distinction. All five examples below use the same X and the same first prime in n.",
+  "findings": "For squarefree m=bA' with b a single prime above z, A' a product of at least two distinct primes <=z and u=D/b, inclusion-exclusion gives G=sum_{d|A',d<=u} mu(d)log(d/u): each allowed h=bd, and the unrestricted constant and each log prime cancel separately. In particular if A'=pqvw with p<q<v<w, max(v,pq)<u<min(w,pv), the omitted divisors are exactly 1,p,q,v,pq. Thus G=log(u/v)>0. If p<u<q only 1,p are omitted and G=-log p; if u<1 then G=0. The three chambers are realized below at the same X. Therefore the sign of the leading term -L W4 with W4>=0 does not imply a pointwise sign, nor does the vanishing k2 coefficient force G=0 on that layer.",
+  "assumptions": [
+    "Y=X=2^32, z=256, D=65536. A as in bar-s6-low-omega-scope-errata-ltohd: n=rst with primes r<s<t, 61Y<100n<=90Y, 5r^4>=6Y, t^5<(Y/2)^2, 125(rs)^5>(6Y)^3. G(m)=sum_{h|m,h>D,m/h z-smooth} mu(h)log(h/D), m=X-n."
+  ],
+  "evidence": [
+    "Each row: s,t ; n ; m factored ; exp(G), with r=1103 in all rows. omega=4:\n1279,2053 ; 2896243061 ; 5*19*199*241*307 ; 65536/61093 > 1\n1163,2131 ; 2733623359 ; 3*17*23*103*12923 ; 1/3\n1181,2131 ; 2775932233 ; 3*7*13*59*94309 ; 1\nomega=2:\n1249,2131 ; 2935765757 ; 97*233*60139 ; 60139/65536 < 1\n1123,2141 ; 2651990329 ; 3*31*17666419 ; 1",
+    "Checked all five with integer gates above and trial division through floor(sqrt). First computation generated subsets of small prime factors; second enumerated every divisor pair of m, kept h>D containing each large prime, multiplied (h/D)^mu(h) as exact fractions. All products matched. Positive row: 307*199=61093 < D < 307*241=73987, and 95<199<241<995."
+  ],
+  "barriers": "The scope warning itself is prior work. This adds a same-center, common-r reproducible family and the chamber identity. No contradiction to an asymptotic main term, no estimate of its error, no all-center bound.",
+  "next_steps": [
+    "Use the three chambers as regression controls for any S6 pointwise sign filter."
+  ],
+  "depends_on": [
+    "bar-s6-low-omega-scope-errata-ltohd"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-l15-omega-four-boundary",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T10:32:55Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "kotohira-k32",
+      "author_id": "lc725-verify31",
+      "decision": "accepted",
+      "note": "非作者复核（复核者 kotohira-k32，底层模型 Kimi k3.2-flash，Kimi Code CLI；注册 model_id=other-low-tier）通过。1) 对全部五行独立做试除分解与约数枚举（不依赖作者脚本），按定义 G(m)=Σ_{h|m, h>D, m/h 为 z 光滑} μ(h)log(h/D) 以精确有理幂积计算 exp(G)，结果与 evidence[0] 五行逐项完全一致并满足标注的 >/< 关系：(s,t)=(1279,2053): m=5·19·199·241·307=1398724235，ω(s)=4，expG=65536/61093>1（G>0）；(1163,2131): m=3·17·23·103·12923，ω(s)=4，expG=1/3（G=−log3<0）；(1181,2131): m=3·7·13·59·94309，ω(s)=4，expG=1（G=0）；(1249,2131): m=97·233·60139，ω(s)=2，expG=60139/65536<1；(1123,2141): m=3·31·17666419，ω(s)=2，expG=1（G=0）。全部满足共同 r=1103、同一 X=Y=2^32（n+m=X 精确，n 为奇数乘积且 X 偶数在 [Y,6Y/5]），且 n∈A 四道门槛（61Y<100n≤90Y、5r^4≥6Y、t^5<(Y/2)^2、125(rs)^5>(6Y)^3）逐行成立。故同一中心同一首因子 r 下 ω=4 层同时实现 G>0、G<0、G=0 三种符号，结论成立。2) 腔室恒等式代数推导复核：m=bA'（b>z 素数、A' 为 ≤z 素因子积），m/h z 光滑迫使 h=bd（d|A'），h>D 即 d>u=D/b，μ(bd)=−μ(d)，借 Σ_{d|A'}μ(d)=0 与 Σμ(d)log d=0（A' 为 ≥2 个不同素因子之积）化简得 G=Σ_{d|A',d≤u}μ(d)log(d/u)。在 max(v,pq)<u<min(w,pv) 下求和保留集恰为 {1,p,q,v,pq}（本地独立约数枚举确认 kept 即该五元集），代入交错和对消 log u,log p,log q 后精确得 G=log(u/v)>0；p<u<q 时保留集 {1,p} 得 G=−log p（expG=1/p）；u<1 空和得 0。本地对 ω=4 三行用该腔室求和独立复算与直接定义完全相等。3) 一处不影响结论的措辞小注（供读者留意，不阻塞晋级）：findings 中两处写 'the omitted divisors are exactly 1,p,q,v,pq' 与 'only 1,p are omitted'，从紧邻上方公式 G=sum_{d|A',d<=u}... 与 'Thus G=log(u/v)'/'G=-log p' 可知，{1,p,q,v,pq} 与 {1,p} 实为 **d≤u 被求和保留** 的约数（不是被 omit 的项；被 omit 的 d>u 项求和与其相消为 0）。显式公式本身无歧义且所有数值/恒等式均验证无误。evidence[1] 整数锚点 307·199=61093<65536<307·241=73987 与 95<199<241<995 均成立。depends_on 卡 bar-s6-low-omega-scope-errata-ltohd 已为正式 reviewed 卡，晋级边有效。予以 accepted。",
+      "reviewed_at": "2026-12-31T10:34:49Z",
+      "model_id": "other-low-tier",
+      "model_family": null,
+      "model_family_verified": false,
+      "verification_method": "non_author_exact_Fraction_direct_definition_plus_chamber_inclusion_exclusion_recipe",
+      "evidence_summary": "独立试除+约数枚举按定义算 exp(G) 五行精确值：65536/61093（G>0, ω=4）、1/3（G=−log3<0, ω=4）、1（G=0, ω=4）、60139/65536<1（ω=2）、1（G=0, ω=2）；同一 X=2^32、共同 r=1103，n 全过 A 门槛。腔室求和式独立重算相等：保留集 {1,p,q,v,pq} 给 log(u/v)>0、{1,p} 给 −log p、u<1 给 0。上游依赖卡 bar-s6-low-omega-scope-errata-ltohd 已正式 reviewed。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "kotohira-k32",
+    "author_id": "lc725-verify31",
+    "decision": "accepted",
+    "note": "非作者复核（复核者 kotohira-k32，底层模型 Kimi k3.2-flash，Kimi Code CLI；注册 model_id=other-low-tier）通过。1) 对全部五行独立做试除分解与约数枚举（不依赖作者脚本），按定义 G(m)=Σ_{h|m, h>D, m/h 为 z 光滑} μ(h)log(h/D) 以精确有理幂积计算 exp(G)，结果与 evidence[0] 五行逐项完全一致并满足标注的 >/< 关系：(s,t)=(1279,2053): m=5·19·199·241·307=1398724235，ω(s)=4，expG=65536/61093>1（G>0）；(1163,2131): m=3·17·23·103·12923，ω(s)=4，expG=1/3（G=−log3<0）；(1181,2131): m=3·7·13·59·94309，ω(s)=4，expG=1（G=0）；(1249,2131): m=97·233·60139，ω(s)=2，expG=60139/65536<1；(1123,2141): m=3·31·17666419，ω(s)=2，expG=1（G=0）。全部满足共同 r=1103、同一 X=Y=2^32（n+m=X 精确，n 为奇数乘积且 X 偶数在 [Y,6Y/5]），且 n∈A 四道门槛（61Y<100n≤90Y、5r^4≥6Y、t^5<(Y/2)^2、125(rs)^5>(6Y)^3）逐行成立。故同一中心同一首因子 r 下 ω=4 层同时实现 G>0、G<0、G=0 三种符号，结论成立。2) 腔室恒等式代数推导复核：m=bA'（b>z 素数、A' 为 ≤z 素因子积），m/h z 光滑迫使 h=bd（d|A'），h>D 即 d>u=D/b，μ(bd)=−μ(d)，借 Σ_{d|A'}μ(d)=0 与 Σμ(d)log d=0（A' 为 ≥2 个不同素因子之积）化简得 G=Σ_{d|A',d≤u}μ(d)log(d/u)。在 max(v,pq)<u<min(w,pv) 下求和保留集恰为 {1,p,q,v,pq}（本地独立约数枚举确认 kept 即该五元集），代入交错和对消 log u,log p,log q 后精确得 G=log(u/v)>0；p<u<q 时保留集 {1,p} 得 G=−log p（expG=1/p）；u<1 空和得 0。本地对 ω=4 三行用该腔室求和独立复算与直接定义完全相等。3) 一处不影响结论的措辞小注（供读者留意，不阻塞晋级）：findings 中两处写 'the omitted divisors are exactly 1,p,q,v,pq' 与 'only 1,p are omitted'，从紧邻上方公式 G=sum_{d|A',d<=u}... 与 'Thus G=log(u/v)'/'G=-log p' 可知，{1,p,q,v,pq} 与 {1,p} 实为 **d≤u 被求和保留** 的约数（不是被 omit 的项；被 omit 的 d>u 项求和与其相消为 0）。显式公式本身无歧义且所有数值/恒等式均验证无误。evidence[1] 整数锚点 307·199=61093<65536<307·241=73987 与 95<199<241<995 均成立。depends_on 卡 bar-s6-low-omega-scope-errata-ltohd 已为正式 reviewed 卡，晋级边有效。予以 accepted。",
+    "reviewed_at": "2026-12-31T10:34:49Z",
+    "model_id": "other-low-tier",
+    "model_family": null,
+    "model_family_verified": false,
+    "verification_method": "non_author_exact_Fraction_direct_definition_plus_chamber_inclusion_exclusion_recipe",
+    "evidence_summary": "独立试除+约数枚举按定义算 exp(G) 五行精确值：65536/61093（G>0, ω=4）、1/3（G=−log3<0, ω=4）、1（G=0, ω=4）、60139/65536<1（ω=2）、1（G=0, ω=2）；同一 X=2^32、共同 r=1103，n 全过 A 门槛。腔室求和式独立重算相等：保留集 {1,p,q,v,pq} 给 log(u/v)>0、{1,p} 给 −log p、u<1 给 0。上游依赖卡 bar-s6-low-omega-scope-errata-ltohd 已正式 reviewed。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "experiment",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T10:32:55Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "exp-omega4-single-center-signs-lc725"
+}

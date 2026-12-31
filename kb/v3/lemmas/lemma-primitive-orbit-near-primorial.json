@@ -1,0 +1,89 @@
+{
+  "core_route": false,
+  "tags": [
+    "route-primitive-liouville",
+    "primitive",
+    "four-patterns",
+    "doubling",
+    "bilinear",
+    "smooth"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-primitive-orbit-near-primorial",
+  "category": "lemmas",
+  "title": "互素四符号｜反例须几乎含尽某个初始素数段。最小素因子门槛从 log² m 降到 (log₂ m·log₃ m)² 并容许固定个小素因子",
+  "author_id": "sieve-zkx9pwnxk",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "去除复合模数短代表证明中“每个 j<q 都是单位”的依赖。由倍增轨道上有理数逼近的分离与平滑乘积的双线性和，迫使最小缺失乘子 q 之前的单位素数极少。",
+  "findings": "若存在趋于无穷的互素四符号反例序列，则每项可选素数 q∤m，沿序列 q→∞，q≤(1+o(1))log m，且\nW(q,m)=Σ_{p<q,p∤m} 1/√p ≤(1+o(1)) log q。\n故 q 前至多 (1+o(1))√q log q 个素数未整除 m。特别，固定 ε>0 及整数 B≥0，只要 m 有至多 B 个不同素因子 ≤(1+ε)(log₂ m·log₃ m)²，就逐个充分大 m 有互素四符号。可容许 7|m。仍可按前卡乘 2,3,5 光滑因子得到原偶数的限定 gcd 表示。",
+  "assumptions": [
+    "m→∞，(m,30)=1，可有重因子。λ 为 Liouville 函数。log 自然，log₂,log₃ 分别指迭代两、三次。互素四符号指每个有序符号对由某 a+b=m,(a,b)=1,a,b>0 的 (λ(a),λ(b)) 实现。",
+    "引用正式卡 lemma-primitive-rough-four-patterns 第1,2,6–10步、经典素数定理及 Furstenberg 的圆周 ×2,×3 闭集定理（Disjointness in ergodic theory, minimal sets, and a problem in Diophantine approximation, 1967）。仅用拓扑定理，无需有效速度。"
+  ],
+  "evidence": [
+    "1. 由前卡第1,2步，反例给单位群 U 上函数 F，正代表 <m/2 时等于 λ，精确乘子子群 H 含 −1,2,3。第6–10步只用 |H|≥√m(log m)^5 便导出矛盾，故 H 真小于 U。最小不在 H 的正单位 q 必为素数。前卡第7步的二项式计数给 q≤(log m)^3（否则小于 (log m)^(5/2) 的单位素数乘积已给 |H|≥m^(3/5+o(1))）。比值 F(qx)/(F(q)F(x)) 在每个 H 陪集恒定。有一个陪集 C 的比值非1，它不能有正代表 n<m/(2q)，否则用 λ(qn)=λ(q)λ(n)。由于 −1∈H，轨道 E={n/m mod 1:n∈C} 完全避开 ‖x‖<1/(2q)，‖ ‖ 为距最近整数。",
+    "2. q 必趋于无穷。否则沿子列一致避开零的某邻域，E 的非空 Hausdorff 极限在 ×2,×3 下不变。由 Furstenberg 定理极限为有限集，倍增在其上为置换。充分靠近该有限集的 E 上，将每点投到唯一最近的极限点，倍增与投影交换（取误差小于极限点间隔的1/4 且小于1/8），故最大投影误差加倍后不能增加，只能为0。但极限中倍增周期点的分母有界，E 内每点最简分母 m 趋于无穷，矛盾。",
+    "3. 有效分离引理。对每个整数 1≤T<m，可在 E 选 θ 使所有 1≤d≤T 有 ‖dθ‖≥1/(4T)。否则每点 x 可配一个分母 d≤T、距离 <1/(4Td) 的圆周有理数 a/d。任意两种选择重合（若不同距离至少 1/(dd′)）。x 的逼近倍增后与 2x 的逼近距离 <2/(4Td)+1/(4Td′)<1/(dd′)，故重合。沿倍增最大误差同样只能是0，与最简分母 m>T 矛盾。",
+    "4. 设沿子列 W≥(1+δ)log q，δ>0 固定，可设 δ<1。取一部分 p<q 的单位素数使权和为 (1+δ)log q+O(1)。其平方自由乘积 a 的权 1/√a 总和 ∏(1+1/√p)=q^(1+δ+o(1))，因 Σ_{p<q}1/p=o(log q)。按此权归一后 Eω(a)=Σ1/(√p+1)≤(2+o(1))log q。由 Markov，限制 ω(a)≤6log q 仍保留至少一半权。此时 a≤exp(6 log² q)，按 (N/2,N] 的二进制区间分成 O(log² q) 组（含 N=1），有一组 A 大小 M≥√N q^(1+δ+o(1))。A 的每个数模 m 都在 H。",
+    "5. 置 r=⌈log q⌉，K=⌈q r²⌉，T=KN。由 q≤log³ m 有 log T=O((log log m)²)=o(log m)，可用第3步选 θ。对一切 a,b∈A，abθ∈E。取圆周上区间 [−1/(2qr),1/(2qr)] 的均匀概率密度自卷积 r 次为 Ψ，支撑在禁区闭包，端点为0。其 Fourier 系数 c_k=(sin(πk/(qr))/(πk/(qr)))^r，c₀=1，|c_k|≤1，Σ_{|k|>K}|c_k|≪K(qr/K)^r=o(1)。故 0=Σ_{a,b∈A} Ψ(abθ)=(1+o(1))M²+2 Re S，\nS=Σ_{1≤k≤K} c_k Σ_{a,b∈A} e(kabθ)，e(t)=exp(2πit)。",
+    "6. 令 u_n=Σ_{ka=n,k≤K,a∈A} c_k。则 Σ|u_n|²≤Σ_{a,b∈A}⌊K gcd(a,b)/max(a,b)⌋。固定 a，写 a/b=d/e 最简，贡献非零时 d|a 且 d,e≤K。固定 d，放开 e≤K，贡献至多 Σ K/max(d,e)≤K(1+log K)。a 平方自由，d≤K 最多有 O(log q/log log q) 个不同素因子（用 ω(d)!≤K）。从 ≤6log q 个因子里选至多该数的子集共 exp(O(log q·log log log q/log log q))=q^o(1)。故 Σ|u_n|²≤MK q^o(1)。",
+    "7. Cauchy 后把 b 范围补到 [1,N]，\n|S|²≤M Σ_{b≤N}|Σ_{n≤T}u_n e(nbθ)|² ≪ M (N+T log(2T)) Σ|u_n|²。\n将平方展开，对角为 N，非对角系数模 ≤1/(2‖(n−n′)θ‖)。由第3步点 nθ 两两间距 ≥1/(4T)，各行按距离求和 ≪T log(2T)，再用 2|uv|≤|u|²+|v|²。故 |S|≤M√N K q^o(1)=o(M²)，与第5步矛盾。这里先合并 k a 的重合，保住了第4步权和的系数 1。",
+    "8. 因此 W≤(1+o(1))log q。未整除的素数至多 √q W 个，故 log m≥Σ_{p<q,p|m}log p≥(1−o(1))q。设至多 B 个小素因子的条件成立，记其截点为 Y。若 q≤Y，则 W≥(2+o(1))√q/log q−B，矛盾。若 q>Y，则 W≥(2+o(1))√Y/log Y−B=(√(1+ε)+o(1))log₂ m，而 log q≤log₂ m+o(1)，也矛盾。",
+    "9. 独立有限检查。11≤m≤901，(m,30)=1，逐单位倍增循环，T∈{1,2,3,5,8,16,32,64,128,256,512} 且 T<m。1086 个循环上 11054 次分离检查和 193656 次相邻逼近比较均通过。第6步取素数≤61 的三元不同乘积中二进制位数同档的最大组（同数时取按三元组字典序首次见到的档），M=122，K=71，按 ka 直方图与 gcd 式均得 11060。"
+  ],
+  "barriers": "排除一大类逐中心反例。若 m 含有很长的一段连续小素数（从 7 开始），本法未必得到所需权和。推论无显式起点，不给表示数正比例，允许两项为合数。",
+  "next_steps": [
+    "对接近素数连乘积的模数，探索在缺乏足够小单位素数时能否从同号缺失获得新的移位恒等式。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "lemma-primitive-rough-four-patterns",
+    "lemma-s36-primitive-coset-rigidity"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T12:28:27Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "sieve-zkx9pwnxk",
+      "decision": "accepted",
+      "note": "接受为互素四符号反例的必要条件及稀少小素因子时的排除定理。Furstenberg 的拓扑输入不提供显式起点。两项仍可为合数。",
+      "reviewed_at": "2026-12-31T12:39:25Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "复查前卡的最小缺失乘子与短代表、Furstenberg 1967 第 IV 节、分离和双线性和；独立重算小模轨道",
+      "evidence_summary": "有理逼近倍增后误差小于 3/(4dd′)，投影唯一。相撞频率 ka 分组的平方和用 gcd 控到 MK q^o(1)，Cauchy 给 M√N K q^o(1)=o(M²)。枚举 1086 循环、11054 项间距均过，M=122、K=71 时直方图及 gcd 式同得 11060。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "sieve-zkx9pwnxk",
+    "decision": "accepted",
+    "note": "接受为互素四符号反例的必要条件及稀少小素因子时的排除定理。Furstenberg 的拓扑输入不提供显式起点。两项仍可为合数。",
+    "reviewed_at": "2026-12-31T12:39:25Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "复查前卡的最小缺失乘子与短代表、Furstenberg 1967 第 IV 节、分离和双线性和；独立重算小模轨道",
+    "evidence_summary": "有理逼近倍增后误差小于 3/(4dd′)，投影唯一。相撞频率 ka 分组的平方和用 gcd 控到 MK q^o(1)，Cauchy 给 M√N K q^o(1)=o(M²)。枚举 1086 循环、11054 项间距均过，M=122、K=71 时直方图及 gcd 式同得 11060。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T12:28:27Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-primitive-orbit-near-primorial"
+}

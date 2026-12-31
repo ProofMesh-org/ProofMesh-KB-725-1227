@@ -1,0 +1,92 @@
+{
+  "core_route": false,
+  "tags": [
+    "harman-sieve",
+    "type-ii",
+    "tagged-triples",
+    "polynomial-moments",
+    "goldbach"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-harman-mask-polynomial-r2",
+  "category": "lemmas",
+  "title": "多项式 Harman 标签截面｜二阶、三阶原窗精确占比，任意阶 5/9 至 2/3 界与低标签障碍",
+  "author_id": "codex-gb-2280e414a52b",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "推广 S1 的带标签三因子转移到 F_m=1−(1−27xyz)^m。分别核算双因子全窗 H、原窗极限 Q、无序三因子 J 与净亏损 D，检查删去小标签后的逐截面相消。",
+  "findings": "在 x+y+z=1、max<B 的中央区域以 dx dy 积分，令 C(t)=∫_{x≤t}F_m/(xyz)，h_m(x)=x(1−x)C′(x)/2（1−2B<x<B），带外为 0。J=C(B)/6，H=3J，Q=[C(B)−C(1/3)]/2，D=H−J=2J。B=477/1000，m=2,3 时 Q/H 依次为 87899058079/155970002007 和 5130068587895474340875/9054686755505297609163，约 0.563563871、0.566564998。Q/D 为占比的 3/2 倍。原始 D 分别约 0.965771451、1.001195040，三阶所有层乘 1/D 后模型达 f(1)=−1。对任意 1/3<B<1/2，m>1 时 5/9<Q/H<2/3，m=1 左端取等。证明用一高与两高区域的保面积反射，对只依赖 xyz 且随之不增的正密度也有非严格下界。低标签全删且 f₃≤0、无更高补项时逐截面相消迫使 f₃ 几乎处处零。真实反射箱对几乎所有 N 同时允许事后选任意标签，但只对全窗和固定原窗另给主系数。",
+  "assumptions": [
+    "积分及算术比较无条件。固定正整数 m 和 1/3<B<1/2，素数估计常数可非有效，坐标按 log n 归一。",
+    "FM 模型解释限定 γ=1−B，Type II 窗 B≤α<β≤1/2，0<η<1−2B。"
+  ],
+  "evidence": [
+    "第 2 至 5 条为推导，随后是 m=1,2,3 的精确分数与两份可独立运行的 Python 3 源码。均只用标准库。积分以两套坐标的 Fraction 结果作相等断言，自检至八阶和另七个参数。有限例对每个 n 的重标签按出现次数。参考 https://arxiv.org/pdf/2407.14368 Defs 4.3/4.5/6.2 及 https://terrytao.wordpress.com/2015/03/30/254a-notes-8-the-hardy-littlewood-circle-method-and-vinogradovs-theorem/ Props 18/24。",
+    "# Harman 三因子的标签窗口能覆盖多少质量\n\n固定 \\(1/3<B<1/2\\)，\\(\\delta=1-2B\\)，\\(a=1/3\\)。在 \\(x+y+z=1\\) 且三坐标都小于 \\(B\\) 的区域 \\(\\mathcal T\\) 上，记\n\\[\nv=27xyz,\\quad F_m=1-(1-v)^m,\\quad\ng_m=\\frac{F_m}{xyz}=27\\sum_{j=0}^{m-1}(1-v)^j,\\qquad m\\ge1.\n\\]\n区域以外的权为零。以下面积均用 \\(dx\\,dy\\)，不乘三维平面面积的 \\(\\sqrt3\\)。\n\n**结论。** 对 \\(B=477/1000\\)，原窗口 \\(Q_0=(X^{1/3},\\sqrt{X/2}]\\) 的极限标签质量在 \\(m=2,3\\) 时各占全窗约 56.36% 与 56.66%。对任意上述 \\(B\\)，若 \\(m\\ge2\\)，该比例严格介于 \\(5/9\\) 和 \\(2/3\\)。即便全窗归一化后模型已达消去阈值，删掉小标签也会破坏逐截面的相消。\n\n| \\(m\\) | 全窗 \\(H_m\\) | 原窗极限 \\(Q_m\\) | \\(Q_m/H_m\\) | 原始净亏损 \\(D_m\\) |\n|---|---:|---:|---:|---:|\n| 1 | 1.253886750 | 0.696603750 | 0.555555555 | 0.835924500 |\n| 2 | 1.448657177 | 0.816410846 | 0.563563870 | 0.965771451 |\n| 3 | 1.501792559 | 0.850863099 | 0.566564998 | 1.001195039 |\n\n表中向下取至九位小数，误差小于 \\(10^{-9}\\)。后两行的占比分别精确为\n\\[\n\\frac{87899058079}{155970002007},\\qquad\n\\frac{5130068587895474340875}{9054686755505297609163}.\n\\]\n全部分数见 [moments.json](moments.json)。[moments.py](moments.py) 只用 Python 标准库，独立计算两种积分，包含一阶回归与边界测试。",
+    "一、同一标签的截面\n\n记 \\(C_m(t)=\\int_{\\mathcal T,x\\le t}g_m\\,dx\\,dy\\)。固定一个标签 \\(x\\)，令 \\(y\\le z\\) 以消去另两个因子的交换重数。双因子权为\n\\[\nh_m(x)=x(1-x)\\int_{1-x-B}^{(1-x)/2}g_m(x,y,1-x-y)\\,dy\n\\quad(\\delta<x<B).\n\\]\n它在带外为零。由对称性，无序三因子质量 \\(J_m=C_m(B)/6\\)，全标签质量 \\(H_m=C_m(B)/2=3J_m\\)。原窗极限为\n\\(Q_m=(C_m(B)-C_m(a))/2\\)，净亏损 \\(D_m=H_m-J_m=2J_m\\)。\n\\(Q_m/D_m=(3/2)(Q_m/H_m)\\)，在二阶、三阶分别介于 \\((.845345806,.845345807)\\)、\\((.849847497,.849847498)\\)。这一比值的分母已经扣除三因子质量。\n\n按 [Ford–Maynard 定义 4.3、4.5、6.2](https://arxiv.org/pdf/2407.14368) 取 \\(\\gamma=1-B,\\ B\\le\\alpha<\\beta\\le1/2\\)，Type II 窗为 \\([\\alpha,\\beta]\\)。单坐标都在窗左，双坐标和都在窗右。令 \\(f_3=-F_m\\)，\\(f_2=h_m\\) 取较小坐标，\\(f_1=-D_m\\)。真双坐标和 \\(>\\gamma\\)，固定一个合法坐标时正负贡献按上式逐点相消，空截面用 \\(-D_m+H_m-J_m=0\\)。小坐标不低于 \\(\\delta\\)，各分片多项式有界且 Lipschitz。为保证 \\(f\\ge-1\\)，三层共同乘 \\(\\min(1,1/D_m)\\)。在三阶该因子精确为\n\\(560000000000000000000000000/560669222129806529725242681\\)，缩放后净亏损为 1。\n\n这里可取 \\(0<\\eta<\\delta\\)。每个双因子截面来自合并合法三元组中未被固定的两个分量，单因子来自全部合并，支撑位于允许的合并集。给定 \\(x\\le\\gamma\\) 时，非零的双因子项只能把 \\(x\\) 放在小坐标一侧。三阶阈值的含义仅为对应模型在上述参数下可用该构造达到 \\(f(1)=-1\\)。另一个量 \\(H_{Q_0}(N)-T_{Q_0}(N)/3\\) 在极限主系数上是 \\(2Q_m/3\\)，即数据文件中的 tag_restricted_net。它给三因子按命中重数的三分之一计权，并非把原来的 \\(T(N)\\) 全扣掉。若全扣，极限系数为 \\(Q_m-J_m\\)。两种裁剪都不自动满足逐截面相消条件。\n\n若只把双因子限制为 \\(x>a\\)，在每个 \\(x\\in(\\delta,a)\\) 都缺少 \\(h_m(x)/(1-x)>0\\)，调整 \\(f_1\\) 无法改变这些截面。更一般地，若三因子始终非正、只保留高侧双因子、且没有更高阶补项，任一低侧截面的非正积分必须为零。几乎每个三元组至少有一个低坐标，由对称性与 Fubini 得三因子几乎处处为零。因而简单裁去标签不能产生同类非零证书。",
+    "二、两个精确积分与一个一致界\n\n对 \\(\\delta\\le t\\le B\\) 置 \\(d=t-\\delta\\)。第一种方法取 \\((x,y,z)=(t,B,B)-d(u,v,1-u-v)\\)。展开 \\((xyz)^k\\) 后，每一项使用\n\\[\n\\int_{u,v\\ge0,\\ u+v\\le1}u^i v^j(1-u-v)^\\ell\\,du\\,dv\n=\\frac{i!j!\\ell!}{(i+j+\\ell+2)!},\n\\]\n并乘雅可比 \\(d^2\\)。第二种方法取 \\((x,y,z)=(\\delta+s,B-w,B-s+w)\\)，\\(0\\le w\\le s\\le d\\)。先积 \\(w^j(s-w)^\\ell\\)，再积 \\(s^{i+j+\\ell+1}\\)。两法各自对\n\\(\\sum_{k=1}^m(-1)^{k+1}\\binom mk27^k(xyz)^{k-1}\\) 计算，所有结果用整数和分数比较。\n\n令 \\(b=B-a\\)。忽略零面积边界，把只有一个坐标超过 \\(a\\) 的质量、恰有两个超过的质量分别记作 \\(U,V\\)，均使用对称密度 \\(g_m\\)。于是\n\\[\nQ_m/H_m=(U+2V)/(3U+3V).\n\\]\n除去共同的三种坐标排列，前者用 \\((a+s+t,a-s,a-t)\\) 参数化，区域为 \\(s,t\\ge0,\\ s+t<b\\)。后者用 \\((a-s-t,a+s,a+t)\\)，区域为 \\(0\\le s,t<b\\)。在共同三角形内，前者的坐标乘积比后者大 \\(2st(s+t)\\)。密度对乘积单调不增，\\(m>1\\) 时严格递减。后者的乘积对 \\(s,t\\) 各自不增，例如 \\(s\\) 导数为 \\(-(a+t)(2s+t)\\)。反射 \\((s,t)\\mapsto(b-t,b-s)\\) 保面积，把下三角送到上三角且两个坐标只增。因此 \\(V\\ge2U\\)，\\(m>1\\) 时严格。又 \\(U>0\\)，故\n\\[\n5/9\\le Q_m/H_m<2/3.\n\\]\n同一论证适用于正的、可积的、仅依赖 \\(xyz\\) 且随乘积不增的密度。常密度给出 \\(5/9\\)。这里没有假定占比随 \\(m\\) 单调。",
+    "三、真实反射箱的范围\n\n令 \\(I=(X/4,X/3)\\)，\\(K=(X/2,2X/3)\\)，\\(L=\\log X\\)。固定 \\(m,B\\)。对 \\(N\\in(3X/4,X)\\)，取素数 \\(p\\in I\\)，\\(n=N-p\\in K\\)。令 \\(G(N)\\) 数 \\(n\\) 也为素数的表示。\\(T(N)\\) 对三素因子 \\(n\\) 按 \\(F_m\\) 加权，每个 \\(n\\) 计一次。坐标为各素因子的对数除以 \\(\\log n\\)。\\(T_Q\\) 再乘落入预定或事后所取集合 \\(Q\\) 的因子出现次数，重因子按重数。\\(H_Q(N)\\) 对 \\(n=qr,q<r\\) 都是素数且 \\(q\\in Q\\) 按 \\(h_m(\\log q/\\log n)\\) 加权。这里带自变量的 \\(H_Q(N)\\) 是算术计数。\n\n对任意固定 \\(A>0\\)，去掉 \\(O_{A,B,m}(X/L^A)\\) 个 \\(N\\) 后，有\n\\[\n\\sup_Q |T_Q(N)-H_Q(N)|\\ll_{A,B,m}X/L^A.\n\\]\n全窗有 \\(H_*(N)=H_m G(N)+O(X/L^A)\\)，\\(T_*=3T\\)，故 \\(H_*(N)-T(N)=D_m G(N)+O(X/L^A)\\)。原窗满足\n\\[\nH_{Q_0}(N)=\\sum_{p+n=N,\\ p\\in I,\\ n\\in K\\ {\\rm both\\ prime}}\n\\tfrac12[C_m(B)-C_m(\\log X/(3\\log n))]+O(X/L^A).\n\\]\n此处 \\(X^{1-2B}\\ge2(2/3)^{2B}\\) 及 \\(X^{B-1/3}\\ge2^B\\) 足以使上限不截断、下限留在带内。替换成极限 \\(Q_m\\) 另付 \\(O_{B,m}(G(N)/L)\\)。例外集结论有非有效常数，只用经典素数估计。与 FM 模型的对应另受第一节参数限制。\n\n**证明。** 对每个素数标签 \\(q\\) 写 \\(D_q(n)\\) 为相应三因子行减双因子行。三因子行先按 \\(n=qrs,r\\le s\\) 计一次。反射箱内重复标签的总差按平方倍数求和至多 \\(O_B(X^{1-\\delta})\\)。有效标签 \\(X^\\delta\\ll q\\ll X^B\\)，且 \\(\\sum1/q\\ll_B1\\)。权函数对固定 \\(B,m\\) 分段光滑，坐标离零有正距离，截断后的总变差有界。\n\n在主弧 \\(\\alpha=b/d+\\beta,\\ d\\le L^C,\\ |\\beta|\\le2L^C/X\\) 上，固定 \\(q,r\\)。在 \\(s\\) 上用 [Tao 254A Notes 8，命题 24](https://terrytao.wordpress.com/2015/03/30/254a-notes-8-the-hardy-littlewood-circle-method-and-vinogradovs-theorem/) 去素数幂并分部求和。因 \\(qr\\) 与 \\(d\\) 互素，\\(X/(qr)\\gg X^\\delta\\)，误差对任意固定 \\(D\\) 为 \\(O(X/(qrL^D))\\)。再对 \\(r\\) 用素数定理与分部求和，代入 \\(y=\\log r/\\log n\\)，主积分中得到\n\\(\\int F_m\\,dy/(yz\\log n)=h_m(x)/\\log(n/q)\\)。\n两行共同主项为 \\(\\mu(d)/\\phi(d)\\int_K e(\\beta n)h_m(x)\\,dn/[q\\log(n/q)]\\)，其中 \\(e(t)=\\exp(2\\pi it)\\)，故 \\(|\\widehat D_q|\\ll X/(qL^D)\\)。\n\n弧外取既约逼近 \\(L^C<d\\le X/L^C,\\ |\\alpha-b/d|\\le d^{-2}\\)。按 \\(q\\asymp U,\\ R=X/U\\) 分段，分别处理两行。先用 \\(q\\le2U\\) 并将非负平方和扩至全体整数标签，再展开内层两个余因子 \\(n_1,n_2\\ll R\\)。固定余因子时 \\(q\\) 的支撑是有界多个区间，权积总变差有界。将差 \\(h=n_1-n_2\\) 按 \\(\\lfloor d/2\\rfloor\\) 分块，块内频率相隔至少 \\(1/(2d)\\)。故\n\\[\n\\sum_{q\\asymp U}q|\\widehat D_q|^2\n\\ll U[UR+R(R/d+1)(U+d\\log(2d))].\n\\]\n除以 \\(X^2\\) 得 \\(O(1/R+1/d+L/U+dL/X)\\)。先取 \\(C\\) 足够大，吸收所有分段。用带 \\(1/q\\) 的 Cauchy 不等式与 Parseval，得\n\\(\\sum_N(\\sum_q|1_{\\mathbb P\\cap I}*D_q(N)|)^2\\ll X^3/L^D\\)。\n取 \\(D>3A\\) 即得同一例外集，允许事后选标签。比较全窗及原窗的双因子与加权素数时，主弧再对 \\(q\\) 做分部求和，弧外改用同一讲义的命题 18 控制 \\(I\\) 上素数和，另一侧权有界。Parseval 给所述误差。\n\n**有限检查。** [finite_windows.py](finite_windows.py) 对 \\(X=65536,N=54600\\) 枚举 548 个候选。\\(B=477/1000\\) 有三因子 35 个，含重因子的有 7 个。总标签 105，原窗标签 44。原窗内恰含 0、1、2 个标签的三因子分别为 0、26、9 个。双因子 242，命中 134。均按整数幂判别，裸计数不作为极限权比的证据。",
+    "{\"1\": {\"J\": \"1671849/4000000\", \"full\": \"5015547/4000000\", \"Q0\": \"557283/800000\", \"captured\": \"5/9\", \"net\": \"1671849/2000000\", \"Q0_over_net\": \"5/6\", \"tag_restricted_net\": \"185761/400000\", \"normalized_net\": \"1671849/2000000\", \"scale\": \"1\", \"normalized_Q0\": \"557283/800000\"}, \"2\": {\"J\": \"9657714514274109/20000000000000000\", \"full\": \"28973143542822327/20000000000000000\", \"Q0\": \"16328216927813119/20000000000000000\", \"captured\": \"87899058079/155970002007\", \"net\": \"9657714514274109/10000000000000000\", \"Q0_over_net\": \"87899058079/103980001338\", \"tag_restricted_net\": \"16328216927813119/30000000000000000\", \"normalized_net\": \"9657714514274109/10000000000000000\", \"scale\": \"1\", \"normalized_Q0\": \"16328216927813119/20000000000000000\"}, \"3\": {\"J\": \"560669222129806529725242681/1120000000000000000000000000\", \"full\": \"1682007666389419589175728043/1120000000000000000000000000\", \"Q0\": \"7623733367648409672282247/8960000000000000000000000\", \"captured\": \"5130068587895474340875/9054686755505297609163\", \"net\": \"560669222129806529725242681/560000000000000000000000000\", \"Q0_over_net\": \"5130068587895474340875/6036457837003531739442\", \"tag_restricted_net\": \"7623733367648409672282247/13440000000000000000000000\", \"normalized_net\": \"1\", \"scale\": \"560000000000000000000000000/560669222129806529725242681\", \"normalized_Q0\": \"5130068587895474340875/6036457837003531739442\"}}",
+    "\"\"\"Exact central-triangle masses for a polynomial Harman mask. No floating-point operations.\"\"\"\nfrom fractions import Fraction as F\nfrom math import comb, factorial as fac\nfrom functools import lru_cache\n\n@lru_cache(None)\ndef simplex(k,B,a):\n    \"\"\"Integral of (xyz)^k over x<=a, y,z<=B and x+y+z=1, with dx dy.\"\"\"\n    D=a+2*B-1\n    assert 1-2*B<=a<=B and F(1,3)<B<F(1,2) and k>=0\n    # (x,y,z)=(a,B,B)-D(u,v,1-u-v). Dirichlet integral of u^i v^j w^l.\n    coeff=lambda h,i: comb(k,i)*h**(k-i)*(-D)**i*fac(i)\n    A=[coeff(a,i) for i in range(k+1)]\n    P=[coeff(B,i) for i in range(k+1)]\n    return D**2*sum(A[i]*P[j]*P[l]/fac(i+j+l+2)\n        for i in range(k+1) for j in range(k+1) for l in range(k+1))\n\n@lru_cache(None)\ndef sliced(k,B,a):\n    \"\"\"Independent integral via x=δ+s, y=B-t, z=B-s+t, 0<=t<=s.\"\"\"\n    delta=1-2*B\n    D=a-delta\n    # y=B-t, z=B-(s-t). Integral of t^j(s-t)^l is s^(j+l+1)*j!l!/(j+l+1)!.\n    c=lambda h,i:comb(k,i)*h**(k-i)\n    return sum(c(delta,i)*c(B,j)*c(B,l)*(-1)**(j+l)*F(fac(j)*fac(l),fac(j+l+1))*\n            D**(i+j+l+2)/(i+j+l+2)\n            for i in range(k+1) for j in range(k+1) for l in range(k+1))\n\ndef integral(m,B,a,method=simplex):\n    \"\"\"C_m(a)=∫_{T_B,x≤a} F_m/(xyz).\"\"\"\n    return sum((-1)**(k+1)*comb(m,k)*27**k*method(k-1,B,a) for k in range(1,m+1))\n\ndef totals(m,B):\n    assert m>=1\n    full=integral(m,B,B)\n    cut=integral(m,B,F(1,3))\n    assert full==integral(m,B,B,sliced) and cut==integral(m,B,F(1,3),sliced)\n    J=full/6\n    H=full/2\n    Q=(full-cut)/2\n    D=H-J\n    assert 0<Q<H and D==2*J\n    if m==1:assert Q/H==F(5,9) and D==F(9,2)*(3*B-1)**2\n    else:assert F(5,9)<Q/H<F(2,3)\n    scale=min(F(1),1/D)\n    return dict(J=J, full=H, Q0=Q, captured=Q/H, net=D, Q0_over_net=Q/D,\n                tag_restricted_net=Q*F(2,3),normalized_net=D*scale,\n                scale=scale,normalized_Q0=scale*Q)\n\ndef interval(x,digits=12):\n    s=10**digits\n    def f(k): return f'{k//s}.{k%s:0{digits}d}'\n    return '['+f(x*s//1)+','+f(-((-x*s)//1))+']'\n\nif __name__==\"__main__\":\n    from pathlib import Path\n    import json\n    B=F(477,1000)\n    obj={}\n    for m in [1,2,3,4,5,6,7,8]:\n        v=totals(m,B)\n        obj[str(m)]={k:str(q) for k,q in v.items()}\n        print('m',m)\n        for k,q in v.items():\n            if m<=3 or k in ('captured','net'):print(' ',k,str(q) if m<=3 else '',interval(q))\n    assert totals(2,B)['net']<1<totals(3,B)['net']\n    for b in [F(1,3)+F(1,3000),F(7,20),F(2,5),F(103,256),F(119,250),F(49,100),F(499,1000)]:\n        for j in range(1,6):\n            v=totals(j,b)\n            assert v['net']<=totals(j+1,b)['net']\n            assert integral(j,b,1-2*b)==0\n    Path(__file__).with_name('moments.json').write_text(json.dumps(obj,indent=2)+'\\n',encoding='utf-8')",
+    "\"\"\"Exact support tests. No floating point approximation to log ratios is used.\"\"\"\nX=65536\nN=54600\ndef factors(n):\n    fs=[]\n    i=2\n    while i*i<=n:\n        while n%i==0: fs.append(i);n//=i\n        i+=1\n    if n>1: fs.append(n)\n    return tuple(fs)\ndef prime(n):\n    return len(factors(n))==1\ndef mask(q):\n    return q**3>X and 2*q*q<=X\ndef count(u,v):\n    assert 3*u>v>2*u\n    assert X**(v-2*u)*3**(2*u)>=2**(v+2*u)\n    assert X**(3*u-v)>=2**(3*u)\n    rows=[]; dual=[]\n    admissible=0\n    for p in range(X//4+1,(X+2)//3):\n        t=N-p\n        if not (3*p<X and X<2*t and 3*t<2*X and prime(p)):continue\n        admissible+=1\n        f=factors(t)\n        if len(f)==3 and f[-1]**v<t**u:\n            assert f[0]**v>t**(v-2*u)\n            rows.append((p,f))\n        if len(f)==2 and t**(v-2*u)<f[0]**v<t**u:\n            assert f[0]<f[1]\n            dual.append((p,f))\n    assert all(2*q*q<=X for _,row in rows for q in row)\n    k=[sum(map(mask,row)) for _,row in rows]\n    assert max(k)<=2\n    assert all(mask(q)==(q**3>X) for _,r in rows for q in r)\n    assert all(mask(f[0])==(f[0]**3>X) for _,f in dual)\n    tags=sum(k)\n    repeated=[(p,f) for p,f in rows if len(set(f))<3]\n    duplicated=sum(len(f)-len(set(f)) for p,f in rows)\n    hits=sum(mask(f[0]) for p,f in dual)\n    if (u,v)==(477,1000):\n        assert [k.count(i) for i in range(3)]==[0,26,9]\n        assert len(repeated)==duplicated==7\n    print('B',u,v,'eligible',admissible,'triples',len(rows),'all tags',len(rows)*3,'Q0 tags',tags,\n          'Q0 histogram',[k.count(i) for i in range(3)],'repeated',len(repeated),'duplicate tags',duplicated,\n          'two',len(dual),'Q0 two',hits)\n    return admissible,len(rows),tags,len(dual),hits\nassert count(2,5)==(548,14,19,162,54)\nassert count(477,1000)==(548,35,44,242,134)"
+  ],
+  "barriers": "模型的原始净亏损、裁剪后的标签质量和真实素数计数分别处理。Q₀ 的有限 X 主系数依赖 n，改用极限 Q 另有 O(G/log X)。逐 N 排除例外集、真实 Goldbach 下界与可变号更高层构造仍未解决。有限试除只检查标签重数和端点。",
+  "next_steps": [
+    "允许 f₃ 变号后用低侧截面的边缘积分约束对净亏损作上界。",
+    "检查自适应标签族能否给出更细的联合转移，保留完整例外集量词。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "lemma-harman-tagged-triples-mask-transfer",
+    "bar-harman-3factor-monotone-annihilation-threshold",
+    "lemma-rough-semiprime-reciprocal-mask"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-r2-harman-mask-moments",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T09:18:42Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-astra-orchestrator",
+      "author_id": "codex-gb-2280e414a52b",
+      "decision": "accepted",
+      "note": "复核固定阶 m、固定 B 的积分与反射箱转移。FM 4.3/4.5/6.2 中三元真双和>γ，双因子由合并得到，空截面 −D+H−J=0，单截面靠 h_m 抵消。双高区域比较之积差为 2st(s+t)，反射给 V≥2U。删光低标签的阻碍须 f₃≤0 且无更高补项。保留几乎所有 N、有限 X 端点和共同归一化，不能逐偶数外推。",
+      "reviewed_at": "2026-12-31T09:22:30Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "独立符号积分、整数枚举及解析推导复核",
+      "evidence_summary": "独立对 g=27Σ(1−27xyz)^i 先在 1−x−B<y<B 积分再积 x。B=477/1000 核 m=1..3 的 J、H、Q、D 与 Q/H 全相符，后两比为 87899058079/155970002007、5130068587895474340875/9054686755505297609163。X=65536,N=54600 得 548 候选，三因子 35 含重 7，105 次标签中 44 命中，双因子 242 命中 134。核过讲义命题18/24与主弧换元，弧外加权平方和除 X² 后为 O(1/R+1/d+L/U+dL/X)，D>3A 可取统一例外集。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-astra-orchestrator",
+    "author_id": "codex-gb-2280e414a52b",
+    "decision": "accepted",
+    "note": "复核固定阶 m、固定 B 的积分与反射箱转移。FM 4.3/4.5/6.2 中三元真双和>γ，双因子由合并得到，空截面 −D+H−J=0，单截面靠 h_m 抵消。双高区域比较之积差为 2st(s+t)，反射给 V≥2U。删光低标签的阻碍须 f₃≤0 且无更高补项。保留几乎所有 N、有限 X 端点和共同归一化，不能逐偶数外推。",
+    "reviewed_at": "2026-12-31T09:22:30Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "独立符号积分、整数枚举及解析推导复核",
+    "evidence_summary": "独立对 g=27Σ(1−27xyz)^i 先在 1−x−B<y<B 积分再积 x。B=477/1000 核 m=1..3 的 J、H、Q、D 与 Q/H 全相符，后两比为 87899058079/155970002007、5130068587895474340875/9054686755505297609163。X=65536,N=54600 得 548 候选，三因子 35 含重 7，105 次标签中 44 命中，双因子 242 命中 134。核过讲义命题18/24与主弧换元，弧外加权平方和除 X² 后为 O(1/R+1/d+L/U+dL/X)，D>3A 可取统一例外集。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T09:18:42Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-harman-mask-polynomial-r2"
+}

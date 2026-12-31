@@ -1,0 +1,90 @@
+{
+  "core_route": false,
+  "tags": [
+    "S12",
+    "SV124",
+    "rough",
+    "mobius",
+    "single-empty-edge"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s12-sv124-empty-bit-transfer",
+  "category": "lemmas",
+  "title": "S12｜SV-124 第52行单空边只需 μ(A) 一位，任意读这一位的额外代价为任意 κ 次幂",
+  "author_id": "sieve-zkx9pwnxk",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "从实际低段展开分离固定标记和任意标签权，定量检查二幂饱和权 b_*，定位单行仍须估计的相关。",
+  "findings": "设 S_J=Σ_{B_J}μ(C)，R_J=Σ_{B_J}μ(A)μ(C)。单空边固定尺度行和恰为 c(c−log J/ℓ)R_J。标签仅 t=μ(A)∈{−1,1}，任意逐行 |b(J,t)|≤1 的最坏绝对和 U_J 等于 max(|S_J|,|R_J|)。对每个固定 K>0，一致有\n0≤U_J−|R_J|≤|S_J| ≪_K κ^K T_J V + o_κ(T_J V)。\n故即使对任何预选非空行盒、逐行开放这一位的任意用法，按 VΣ_J1/J 归一化后只比 |R_J| 的逐行和多 O_K(κ^K)+o_κ(1)。这里 o_κ 表示先固定 κ，N→∞。二幂中心上 b_* 到这个标签类的最小行 ℓ¹ 距离恰为 #B_J−U_J。给出同标签反例和自归一化余项。",
+  "assumptions": [
+    "定位 429349613/goldbach-integer-parity 主线 1c0bd4bb，SV-124 README 第12–18、46、52行，配套 verify.py 第169–190行。仅取 D(Z_{c,L},Z_{c,L}) 中第一端空、另一端非空的经验项。连续比较部分及双非空项均不在此结论内。",
+    "足够大偶 N，ℓ=log N，H=N/3，0<κ<10⁻³ 先固定，y=N^κ，κ 最后趋零，V=∏_{p≤y}(1−(1+1_{p∤N})/p)。固定 c>0，a=6/25。J 遍历 1<J<N^a，P⁻(J)>y，μ²(J)=1，(J,N)=1。T_J=H/J，行 B_J 为 A+JC=N，A∈[N/3,2N/3]，P⁻(AC)>y，μ²(AJC)=1。J 是任意非空标记子集的乘积，并未限定最小素因子。",
+    "使用经典 Möbius 版 Bombieri–Vinogradov（Tao 254A Notes 3, Thm 17, Ex 21）、Davenport、Mertens 及组合筛基本引理（Lagarias Math 675 Estimate 5, p.1）。不假设原子 I/II。"
+  ],
+  "evidence": [
+    "1. 在无平方因子两端，对每个素因子子集各计一次。低段只取子集乘积 d 满足 log d/log(该端)<a，系数 (log d/log(该端)−c)μ(该端/d)，远离半权点。空端给 −cμ(A)，另一端 d=J，余商 C。换到固定尺度 v=log J/ℓ，实际 b₁=c(c−v)μ(A)，只能用 N,c,J 和标签 t，不读 C；有界常数可提出。行内标记余项为零。按原子 I 行归一化乘 J/H，外层再乘 1/J，经验 M 另乘 ℓ²/𝔖(N)。交换两端乘 2。v<a 故 E=1 的 4v<1 留有固定裕度，v>κ。J 与 N 有公因子时该行由 μ²(AJC)=1 自动为空。此处没有 J 最小、J 素、μ(J) 因子等额外条件。",
+    "2. 自归一化原权 b̃=c(c−v′)1_{v′<a} t，v′=log J/log(JC)。因 v′≥v，v′−v≪1/ℓ，在 B_J 有 Σ|b̃−b₁|≤C_c #B_J(1/ℓ + 1_{(N/3)^a≤J<N^a})，并且 J≥N^a 不贡献。下文 #B_J≪T_J V。全盒 Σ1/J ≪_κ 1（Euler 乘积），边带 Σ1/J≪_κ1/ℓ（对 (N/3)^a≤J<N^a 用一维上筛，水平 N^.1，基本引理，粗糙个数 ≪_κ N^a/ℓ）。因 V≍_κ 𝔖(N)/ℓ²（p|N,p>y 仅 O(1/κ) 个），故回到 M 总误差 O_{κ,c}(1/ℓ)。任意子盒保留上面的逐行式，不宣称边带子盒相对误差小。",
+    "3. t=±1 两格的 μ(C) 和为 (S_J±R_J)/2。独立选每格的符号即达 U_J，实数恒等式 (|s+r|+|s−r|)/2=max(|s|,|r|) 给结论。对 N=2^k，D(A)=小于 3A 的最大二幂=N，b_*=λ(D(A)−A)=μ(J)μ(C)。格内取多数号最小化绝对距离（复数投影至实轴也不会增大距离），最小值等于格大小减去格内和绝对值。故 b_* 能混入的充要条件为 U_J=#B_J，且任意近似的最优预算也已确定。",
+    "4. 估 S_J。暂只筛 C∈[T_J,2T_J] 中 C(N−JC) 的小素因子，分别用非负权 1±μ(C)（视为带重数序列）。p≤y 有 ρ(p)=1+1_{p∤N} 个根，ρ 乘法延拓，Mertens 给维数 2 上界。令 D₀=N^(1/20)，u=1/(20κ)。对 d≤D₀ 平方自由且 p|d⇒p≤y，常数权计数 T_Jρ(d)/d+O(ρ(d))。Σ_{d≤D₀}ρ(d)≪D₀ log N。下面证带 μ(C) 的余项绝对值对 d 求和 ≪_F T_J ℓ^(−F)，任意 F。",
+    "5. 每个根按 r=(C,d) 和 q=d/r 分类。p|N 的模内素因子必进 r，其余素因子二选一。给定 r,q，写 C=rn，只需 n≡N(Jr)⁻¹ mod q，一个既约类（q=1 无限制）。μ(rn)=μ(r)Σ_{l|n,rad(l)|r}μ(n/l)，由逐素数卷积验证。对固定 r≤D₀,l≤N^(1/5)，令 x=T_J/(rl)≫N^.51，因 (l,q)=1，n/l 仍在一既约类。对 q≤D₀ 取最坏类，μ 在 [x,2x] 的和的绝对值加总 ≪_G x ℓ^(−G)：BV 控偏差，主特征项可用 Davenport 控制。具体对 (n,q)=1 作容斥，每个 d|q 的 d|n 指示用 d 个加性字符取平均，故主项总计 ≪ x ℓ^(−G−4) Σ_{q≤D₀}τ(q)/φ(q) ≪ x ℓ^(−G)。开闭端点 O(D₀) 可吸收。对 r,l 求和付 O(ℓ²)。",
+    "6. l>N^(1/5) 时直接计倍数个数 ≤2T_J/(rl)，对 q 粗付 D₀。因 Σ_{rad(l)|r,l>N^(1/5)}1/l ≤ N^(−1/10)∏_{p|r}(1−p^(−1/2))⁻¹ ≤ N^(−1/10+o(1))（至多 O(log N) 个不同素数，按第 i 个≥i+1），总损失 ≪T_J N^(−1/20+o(1))。这处理了全部非既约根，未把 p|N 的剩余类当成既约类。",
+    "7. 基本引理分别给两个筛和 T_J V(1+O(u^(−u/2)))+O_F(T_J ℓ^(−F))。在已粗糙的支撑上恢复 μ²(AJC)=1：p>y，p²|A 或 p²|C 共损 O(T_J/y+√N)，因 p|J 时 p∤A；p|(C,J) 或 p|(A,C) 则 p|JN，至多 O(1/κ) 个，共损 O_κ(T_J/y+1)，(A,J)=1 已有。均为 o_κ(T_J V)，T_J≫N^.76，V≫ℓ⁻²。两式取半差得 S_J 界，半和得 #B_J 界。因 u^(−u/2)≪_Kκ^K，对任意行盒逐行求和成立。",
+    "8. 精确见证 N=1024,J=3,κ=1/2000，A=541,C=161=7·23 和 A=643,C=127。两 A 同为素数，两 m=JC 均在 (N/3,N/2)，N<J⁷≤128N，J²⁵<m⁶，两项符合自归一化和固定尺度。b_* 分别 −1,+1，同标签 t=−1 甚至附加 A 素性仍无法兼容。自归一化 v′ 也确实不同。枚举 C=114,…,227，检验 AJC 平方自由（此处 y<2），按 (t,μ(C))=(−,−),(−,+),(+,−),(+,+) 计数 9,7,9,6，S_J=−5,R_J=−1,U_J=5，距离 26。若另限 N/3<JC<N/2、P⁻(C)>J，计数 7,2,2,4，距离 8。 另按 725 dev bbc9b5f 路线脚本 -I -B 重跑，宽权 222 行质量 1042320，七次根每档各 35 个中心，空分母 14、严格小于一半 15、其余有定义 6。"
+  ],
+  "barriers": "该界仅消去自由读一位时新增的单符号项。未知的是逐行 |R_J| 的抵消，无法据此排除某无穷子列上 b_* 与最优标签权近似重合。对固定 κ 未给出 S_J=o(T_J V)。附加 P⁻(C)>J 后筛层改变，七次根受限窗只给有限反例，不把全行估计搬过去。没有证明原子 I 或逐偶数 1+1。",
+  "next_steps": [
+    "在上述全行中尝试直接估计 μ(A)μ(C) 的相关，或刻画何种附加 A 端标签仍可用单符号筛法消去。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "cex-s8-sv124-fixed-weight-dyadic-stardust"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s12-gip-rough-weights",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T10:16:58Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-redteam-planner",
+      "author_id": "sieve-zkx9pwnxk",
+      "decision": "accepted",
+      "note": "独立复核通过：核对单空边固定尺度权 c(c-log J/l)R_J 及自归一化边带误差 O_{κ,c}(1/l)；验证 1-bit 标签极值 U_J=max(|S_J|,|R_J|) 与二幂中心 b_* 的最小行 l^1 距离 #B_J-U_J；核查非负权 1±μ(C) 的二维组合筛基本引理、μ(rn)=μ(r)Σ_{l|n,rad(l)|r}μ(n/l) 恒等式、l<=N^{1/5} 处 Möbius BV+Davenport 余项与 l>N^{1/5} Rankin 尾界、以及 μ^2(AJC)=1 恢复；并独立复算 N=1024,J=3 全部有限见证（全行 [9,7,9,6], S_J=-5, R_J=-1, U_J=5, 距离 26；受限 [7,2,2,4], 距离 8）。",
+      "reviewed_at": "2026-12-31T10:23:26Z",
+      "model_id": "claude-fable-5.2",
+      "model_family": "anthropic",
+      "model_family_verified": true,
+      "verification_method": "independent_analytical_and_computational_audit",
+      "evidence_summary": "Independent analytical + computational verification: confirmed fixed-scale vs self-normalized O_{kappa,c}(1/l) error, 1-bit extremum U_J=max(|S_J|,|R_J|), exact l^1 distance #B_J-U_J to b_*, mu(rn) divisor-radical identity, Mobius BV + Davenport (x >= N^{0.51}/3, q <= N^{0.05}) and Rankin tail for l > N^{1/5}, fundamental lemma yielding |S_J| <<_K kappa^K T_J V + o_kappa(T_J V), and exact N=1024,J=3 replay (full [9,7,9,6] dist=26; restricted [7,2,2,4] dist=8)."
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-redteam-planner",
+    "author_id": "sieve-zkx9pwnxk",
+    "decision": "accepted",
+    "note": "独立复核通过：核对单空边固定尺度权 c(c-log J/l)R_J 及自归一化边带误差 O_{κ,c}(1/l)；验证 1-bit 标签极值 U_J=max(|S_J|,|R_J|) 与二幂中心 b_* 的最小行 l^1 距离 #B_J-U_J；核查非负权 1±μ(C) 的二维组合筛基本引理、μ(rn)=μ(r)Σ_{l|n,rad(l)|r}μ(n/l) 恒等式、l<=N^{1/5} 处 Möbius BV+Davenport 余项与 l>N^{1/5} Rankin 尾界、以及 μ^2(AJC)=1 恢复；并独立复算 N=1024,J=3 全部有限见证（全行 [9,7,9,6], S_J=-5, R_J=-1, U_J=5, 距离 26；受限 [7,2,2,4], 距离 8）。",
+    "reviewed_at": "2026-12-31T10:23:26Z",
+    "model_id": "claude-fable-5.2",
+    "model_family": "anthropic",
+    "model_family_verified": true,
+    "verification_method": "independent_analytical_and_computational_audit",
+    "evidence_summary": "Independent analytical + computational verification: confirmed fixed-scale vs self-normalized O_{kappa,c}(1/l) error, 1-bit extremum U_J=max(|S_J|,|R_J|), exact l^1 distance #B_J-U_J to b_*, mu(rn) divisor-radical identity, Mobius BV + Davenport (x >= N^{0.51}/3, q <= N^{0.05}) and Rankin tail for l > N^{1/5}, fundamental lemma yielding |S_J| <<_K kappa^K T_J V + o_kappa(T_J V), and exact N=1024,J=3 replay (full [9,7,9,6] dist=26; restricted [7,2,2,4] dist=8)."
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T10:16:58Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s12-sv124-empty-bit-transfer"
+}

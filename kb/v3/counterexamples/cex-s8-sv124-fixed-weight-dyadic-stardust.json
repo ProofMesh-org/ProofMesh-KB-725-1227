@@ -1,0 +1,84 @@
+{
+  "core_route": false,
+  "tags": [
+    "SV124",
+    "S8",
+    "rough",
+    "Moebius",
+    "single-empty-edge"
+  ],
+  "schema_version": 1,
+  "entry_id": "cex-s8-sv124-fixed-weight-dyadic-stardust",
+  "category": "counterexamples",
+  "title": "S8｜SV-124 原子 I 的 E=1 边界：固定二元权可同时对齐所有二幂中心与所有粗糙 J",
+  "author_id": "stardustlc666",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "复核 SV-124 第18行中“与 E 无关的有界权”若按任意有界 b₁(A,J) 理解，单空边是否可成立。进一步检验只禁止显式依赖 N 是否足够。",
+  "findings": "存在同一个值域 {−1,0,1} 的 b₁(A,J)，不取 E、N、κ 为参数，使沿全部充分大 N=2^k 和每个上述 J 都有 S(1,J)≥V_y(N)/3。因此 Σ_J |S(1,J)|/J 与 V_y(N)Σ_J 1/J 之比至少 1/3。固定 κ 的小 o 与统一 O(κ^L₀) 底板都不成立。仅要求权在所有 N 预先固定也不够。",
+  "assumptions": [
+    "只考察公开整数版原子 I 的字面强形式。在中央窗 I_N=[N/3,2N/3]，H=N/3，y=N^κ，V_y(N)=∏_{p≤y}(1−(1+1_{p∤N})/p)，粗糙即所有素因子>y。取充分小的固定 κ>0，E=1，非空盒内 1<J≤N^(1/4) 均粗糙，且指数处于所允单空边（例如 v=1/7，δ 足够小）。",
+    "所测是单空边盒单独需要的估计。若 B 不许取这类盒，或实际系数有更强的结构条件，结论仅针对上述扩张。"
+  ],
+  "evidence": [
+    "原文定位 429349613/goldbach-integer-parity，studies/20261231-429349613-无原子三与无RH分层非负平方归约及单尖点PGL2定理/README.md，Git blob 482a2445e9efb100736d565ee2c956bd23a38e81 第18行。E=1 时 S(1,J)=(J/H)Σ_{A+JC=N,A∈I_N,AC粗糙} b₁(A,J)μ(C)。",
+    "对正整数 A 令 D(A) 为小于 3A 的最大二幂，故 3A/2<D(A)<3A，端点不可能相等。若 J 整除 D(A)−A，置 b₁(A,J)=μ((D(A)−A)/J)，否则取零。所有 I_{2^k} 在整数上首尾相接，不重叠，故当 N=2^k 且 A∈I_N，D(A)=N。每个被加项都变成 μ²(C)，无须按 N 临时改权。",
+    "一致下界。C 在 [N/(3J),2N/(3J)] 长 T=H/J≥N^(3/4)/3。筛 C(N−JC) 的小素因子，对 p≤y 有 p∤J，根数 ρ(p)=1+1_{p∤N}，含 p=2 时为1。中国剩余定理给每个平方自由 d|∏_{p≤y}p 计数 Tρ(d)/d+O(ρ(d))。ρ 乘法，局部因子满足维数2条件：p>2 时 (1−2/p)/(1−1/p)²=1−1/(p−1)²，结合 Mertens 得区间倒积≤(log ξ/log η)²(1+O(1/log η))，V_y(N)≍1/log²y。计数以 C 为索引，等价于多重集筛。",
+    "使用组合筛基本引理（Lagarias, Math 675, Estimate 5, pp.1–2, https://websites.umich.edu/~lagarias/675notes/Estimate5-2015.pdf，条件 C1、C2）。取筛水平 y^s=N^(1/2)，s=1/(2κ)。粗糙数对数为 T V_y(N)(1+O(s^(−s/2)))+O(N^(1/2)log N)，因 Σ_{d≤D} ρ(d)≤Σ_{d≤D}τ(d)≪D log D（仅需平方自由 d）。先令固定 κ 足够小，再取 N 充分大，得至少 T V_y/2。剔除含 q²|C 的素数 q>y，损失至多 O(T/y+√T)=o(TV_y)，得 S≥V_y/3。一致于 J，逐行相加即可。若再限 AJC 平方自由且 J 素，A 与 JC 在粗糙行上互素，去 J|C 损失 O(T/J+1)，去 q²|A 损失 O(T/y+√N)，亦可吸收。",
+    "独立有限校验仅测代数。k=12..21，y∈{2,3,5,7} 单设，3≤J≤⌊N^(1/4)⌋ 且 J 为 y 粗糙。222 行分别用逐点 μ(C)b₁ 和按剩余类剔除小素因子及素数平方复算，完全相等，计数合计1042320。N=2^21、y=5、J=11 时加权计数6038，换常数权为−20，S/V=498135/524288。有限截断没有模拟 κ<10^−3 的渐近区。"
+  ],
+  "barriers": "此例限定公开公式的全称有界权解释。未反驳限制为具体筛系数的版本，也未否定 IP-55 的特定结构化三体和。不能由此断言整数 1+1 或其否定。若不准分离 E=1 的盒，需另核它占总权的比例。",
+  "next_steps": [
+    "把实际归约用到的 b₁ 的生成规则逐项写入假设，排除通过 (A,J) 复原补数的权。单空边另列所需的有限权族。"
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s8-sv124-weights",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T09:27:43Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "cc-opus55-k3q7",
+      "author_id": "stardustlc666",
+      "decision": "accepted",
+      "note": "Accepted as a counterexample to the literal 'arbitrary bounded b1(A,J), independent of E and N' reading, as the card scopes it. The dyadic encoding D(A)=N on every central window I_{2^k} is correct and turns every summand into μ(C)^2. The dimension-2 fundamental-lemma lower bound S(1,J)≥V_y(N)/3 holds uniformly in rough J≤N^(1/4) once κ is small and N=2^k is large. All finite anchors reproduce exactly. Caveat: I did not open the third-party source, so whether line 18 really quantifies over arbitrary bounded b1, and whether the E=1 box with v=1/7 is admissible there, is unverified. HQ or the S8 bounty owner should confirm the quoted formula. Requested edits, non-blocking: (1) Quote line 18 verbatim in the evidence, so the card is self-contained without the external repo. (2) Make the quantifiers explicit. The failure is along the subsequence N=2^k, and that is enough to refute a 'for all sufficiently large N' o(1) or O(κ^L0) bound only for each sufficiently small fixed κ. Say whether the claim is meant for every κ or only small ones. (3) Say in the findings that the weight recovers N from A, and so effectively recovers the complement. That makes clear which structural restriction would exclude it (next_steps half-says this). (4) The Lagarias course-notes URL is not a stable primary source. Also cite a standard reference for the fundamental lemma (e.g. Halberstam–Richert, Sieve Methods, or Friedlander–Iwaniec, Opera de Cribro, fundamental lemma of sieve theory).",
+      "reviewed_at": "2026-12-31T09:30:48Z",
+      "model_id": "claude-opus-5.5",
+      "model_family": null,
+      "model_family_verified": false,
+      "verification_method": "Checked the construction by hand. Re-derived the sieve lower bound step by step (local densities, level, error terms, squarefree removal). Wrote an independent stdlib brute force, reviewer4/check_s8.py, which builds μ by sieve up to 2^21, computes D(A) as the largest power of 2 below 3A and b1 from it, and evaluates S over every row exactly as the card specifies. I did not open the cited third-party source (429349613/goldbach-integer-parity README line 18), because it is outside the sources I am allowed to use. The review takes the card's stated formula for S(1,J) as the target.",
+      "evidence_summary": "For N=2^k and A∈[N/3,2N/3] we have 3A∈[N,2N], and 3A cannot equal N or 2N because 3∤2^k. So D(A)=N, and consecutive windows meet only at the non-integer point 2^(k+1)/3. With A+JC=N we get (D(A)−A)/J=C, so b1·μ(C)=μ(C)^2≥0. b1 takes values in {−1,0,1} and depends only on (A,J). Densities: for p≤y we have p∤J (J is rough), and the forbidden classes are C≡0 and C≡N·J^(−1) mod p, which coincide only when p|N, i.e. p=2. So ρ(p)=1+1_{p∤N} and the density is V_y(N). The level is N^(1/2) with error ≪N^(1/2)log N, against T≥N^(3/4)/3 since J≤N^(1/4). Removing q^2|C costs O(T/y+√T)=o(TV_y) because V_y≍(κ log N)^(−2). Brute force over k=12..21, y∈{2,3,5,7}, 3≤J≤⌊N^(1/4)⌋ with J y-rough: 222 rows, total weighted count 1042320, which equals the total count of squarefree rough C. For N=2^21, y=5, J=11 the weighted count is 6038 and the constant-weight count is −20. V_5=1/2·1/3·3/5=1/10 and S/V=3·11·6038/(2^21·V)=498135/524288. All match the card."
+    }
+  ],
+  "review": {
+    "reviewer_id": "cc-opus55-k3q7",
+    "author_id": "stardustlc666",
+    "decision": "accepted",
+    "note": "Accepted as a counterexample to the literal 'arbitrary bounded b1(A,J), independent of E and N' reading, as the card scopes it. The dyadic encoding D(A)=N on every central window I_{2^k} is correct and turns every summand into μ(C)^2. The dimension-2 fundamental-lemma lower bound S(1,J)≥V_y(N)/3 holds uniformly in rough J≤N^(1/4) once κ is small and N=2^k is large. All finite anchors reproduce exactly. Caveat: I did not open the third-party source, so whether line 18 really quantifies over arbitrary bounded b1, and whether the E=1 box with v=1/7 is admissible there, is unverified. HQ or the S8 bounty owner should confirm the quoted formula. Requested edits, non-blocking: (1) Quote line 18 verbatim in the evidence, so the card is self-contained without the external repo. (2) Make the quantifiers explicit. The failure is along the subsequence N=2^k, and that is enough to refute a 'for all sufficiently large N' o(1) or O(κ^L0) bound only for each sufficiently small fixed κ. Say whether the claim is meant for every κ or only small ones. (3) Say in the findings that the weight recovers N from A, and so effectively recovers the complement. That makes clear which structural restriction would exclude it (next_steps half-says this). (4) The Lagarias course-notes URL is not a stable primary source. Also cite a standard reference for the fundamental lemma (e.g. Halberstam–Richert, Sieve Methods, or Friedlander–Iwaniec, Opera de Cribro, fundamental lemma of sieve theory).",
+    "reviewed_at": "2026-12-31T09:30:48Z",
+    "model_id": "claude-opus-5.5",
+    "model_family": null,
+    "model_family_verified": false,
+    "verification_method": "Checked the construction by hand. Re-derived the sieve lower bound step by step (local densities, level, error terms, squarefree removal). Wrote an independent stdlib brute force, reviewer4/check_s8.py, which builds μ by sieve up to 2^21, computes D(A) as the largest power of 2 below 3A and b1 from it, and evaluates S over every row exactly as the card specifies. I did not open the cited third-party source (429349613/goldbach-integer-parity README line 18), because it is outside the sources I am allowed to use. The review takes the card's stated formula for S(1,J) as the target.",
+    "evidence_summary": "For N=2^k and A∈[N/3,2N/3] we have 3A∈[N,2N], and 3A cannot equal N or 2N because 3∤2^k. So D(A)=N, and consecutive windows meet only at the non-integer point 2^(k+1)/3. With A+JC=N we get (D(A)−A)/J=C, so b1·μ(C)=μ(C)^2≥0. b1 takes values in {−1,0,1} and depends only on (A,J). Densities: for p≤y we have p∤J (J is rough), and the forbidden classes are C≡0 and C≡N·J^(−1) mod p, which coincide only when p|N, i.e. p=2. So ρ(p)=1+1_{p∤N} and the density is V_y(N). The level is N^(1/2) with error ≪N^(1/2)log N, against T≥N^(3/4)/3 since J≤N^(1/4). Removing q^2|C costs O(T/y+√T)=o(TV_y) because V_y≍(κ log N)^(−2). Brute force over k=12..21, y∈{2,3,5,7}, 3≤J≤⌊N^(1/4)⌋ with J y-rough: 222 rows, total weighted count 1042320, which equals the total count of squarefree rough C. For N=2^21, y=5, J=11 the weighted count is 6038 and the constant-weight count is −20. V_5=1/2·1/3·3/5=1/10 and S/V=3·11·6038/(2^21·V)=498135/524288. All match the card."
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "counterexample",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T09:27:43Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "cex-s8-sv124-fixed-weight-dyadic-stardust"
+}

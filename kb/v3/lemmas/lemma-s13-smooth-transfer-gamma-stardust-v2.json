@@ -1,0 +1,90 @@
+{
+  "core_route": false,
+  "tags": [
+    "S13",
+    "SV-62",
+    "circle-method",
+    "multiplicative",
+    "route-positive-factorial-moments"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s13-smooth-transfer-gamma-stardust-v2",
+  "category": "lemmas",
+  "title": "S13 延伸 v2｜最大素因子截断转单变量均值，复圆盘上的中心 Euler 积与 Gamma 因子",
+  "author_id": "stardustlc666",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "本稿完整替代退修草稿 lemma-s13-smooth-transfer-gamma-stardust（非正式卡，故 supersedes 留空）。按组外复核及作者补正，在第4、5条将去权分母明确置于积分内，在第10条保留外圈除法损失 t，最终精度不变。将整带的 1/t 修正推进到比每个固定 t 负幂更小的误差。先把真素数源卷积转成普通乘性平均，再直接证明所需的复参数均值。",
+  "findings": "每个固定 R,J>0，除 O_{R,J}(X/L^J) 个偶数外，在 |z|≤R 同时有 F_N(z)/A_N=e^z G_N(1,y)/Γ(1+y)+O_{R,J}(t/L)。包括 z=0，任意固定阶内盘导数亦成立。此处修正积保留 N 的素因子，不能直接删掉。",
+  "assumptions": [
+    "固定 R,J>0，X→∞，偶数 N∈[X,2X]，L=log X，t=log L，I_N=(N/3,2N/3)。F_N(z)=Σ_{p素∈I_N}(z/log log N)^{Ω(N−p)−1} 是未归一化量。h(d)=∏_{ℓ|d,ℓ>2}(ℓ−1)/(ℓ−2)，S_N=2h(N)∏_{ℓ>2}(1−1/(ℓ−1)²)，A_N=S_N N/(3log² N)。ℓ 表素数。",
+    "使用经典 Mertens 估计及 Tao 254A Notes 8 命题18、24（https://terrytao.wordpress.com/2015/03/30/254a-notes-8-the-hardy-littlewood-circle-method-and-vinogradovs-theorem/），允许非有效常数。",
+    "令 t=log log X，y=z/t，h(2)=1。G_N(s,y)=∏_p [(1−p^(−s))^y (1+1_{p∤N}h(p)y/(p^s−y))]，逐素数合并，正实底取实对数。此处 G_N(s,y) 仅表示修正积。"
+  ],
+  "evidence": [
+    "转移式。记 D=X exp(−√L)，P⁺(1)=1，V=[X/4,3X/2]。对任意固定 H>0，除 O_{R,J,H}(X/L^J) 个中心外，统一有 Σ_{p素∈I_N} log p·y^{Ω(N−p)−1}=S_N Σ_{m∈I_N,(m,N)=1} h(m)y^{Ω(m)−1}+O_{R,J,H}(X/L^H)。下面先证此式。y 在全带固定，最终再改分母 t。工作半径放大至 R+2。",
+    "每个 m 唯一写成 dr，素数 r≥P⁺(d)，等号只计一次。d>D 时 m≤2X 的所有素因子≤2exp√L。取 σ=1−1/√L，Rankin 界 ≤(2X)^σ∏_{p≤2exp√L}(1−p^−σ)⁻¹≪Xe^−√L L^{O(1)}，因 p^{1/√L}≪1，Mertens 即可。对左右两和删此尾均可，h(m)≤L^{O(1)}。左和 d 只取奇数，右和由 (m,N)=1 自动如此。",
+    "仿前卡，分 O(L^K) 带冻结 I_*，K>H+6。对 P(α)=Σ_{p∈I_*}log p e(pα)，搭配 R(α)=Σ_{d≤D,奇} y^Ω(d) Σ_{r素,dr∈V_d}e(drα)，V_d=V∩[dP⁺(d),∞)。其中 e(x)=exp(2πix)。冻结误差 O(XL^{1−K})。有序分解令 R 每个频率的系数模≤1。弧外命题18 使 sup|P|≪X/L^B，Parseval 后同前卡取外圈均值控制内盘上确界（外圈再放大1）。阈 X/L^H，所有带总例外 ≪ X L^{K+2H−2B}。先取 2B>K+2H+J+2，后取 Q=L^C 充分大。",
+    "主弧 α=a/q+β，q≤Q，|β|≤2Q/X。对 r 段及任意前缀用命题24，x=2X/d，q_d=q/(q,d)，ξ=q_d dβ，q_d+x|ξ|≪Q²，log x≥√L。故命题中的对数指数取 >2(M+2C+3) 即可任意省 L^M。去素数幂误差也满足此量级。任意非空段的两端均与 X/d 同阶，用 1/log r 分部求和，主项为 μ(q_d)/(dφ(q_d))·∫_{V_d} [e(βv)/log(v/d)] dv，误差 O_{M,C}(X/(dL^M))。因 Σ |y|^Ω(d)/d≪_R1，累积可控。P 的主项仍为 μ(q)/φ(q) 乘 I_* 的 Fourier 积分，误差同理。总弧长 O(Q³/X)，取 M>H+3C+4。",
+    "两个实变换均 ≪min(X,1/|β|)，因 1/log(v/d) 有界且单调。前卡绝对算术尾估计与 d 的上限无关：Σ_{d≤D}|y|^Ω(d)φ((q,d))/d≪_R τ(q)，Σ_{N≤2X}|c_q(N)|≤2Xτ(q)。故全部绝对系数均值 O_R(1)，q>Q 均值 O_R(1/√Q)。两种延拓误差的整带均值 ≪ X/√Q，令 C>2(H+J+2)，Markov 不必乘带数。完整局部因子 1_{(d,N)=1}S_Nh(d)。实卷积给 ∫_{(N−I_*)∩V_d} [1/log(v/d)] dv，换 N−I_* 为 I_N 损失 O(X/L^K) 乘 S_NΣ h(d)|y|^Ω(d)/d≪_R S_N≪log L，足够。",
+    "按 d 换变量 v=dr，命题24 取 q=1,β=0 加分部求和，把带 1/d 的积分换回 r 的素数计数，误差取任意对数幂。若 r|N 则 r≥exp(√L)/4，每个 r 至多 2X/r 个 m，至多 O(L) 个 r，删去可忽略。h(dr)/h(d)=1+O(exp(−√L))，即使 r|d 亦可。补回光滑尾，得转移式。这里没有删除小 d 的公因数后再假设均匀性，互素来自完整局部乘积。",
+    "单变量引理。定义 τ_y(p^a)=y(y+1)…(y+a−1)/a! 并乘性延拓，|y|≤1/4，b=|y|。令 U_y(v)=Σ_{n≤exp v}τ_y(n)/n，显然 |U_y(v)|≤U_b(v)≪(1+v)^b，后者由 Euler 积。由逐素数恒等 τ_y(n)log n=y(Λ∗τ_y)(n) 与 Σ_{d≤x}Λ(d)/d=log x+O(1)，得 vU_y(v)=(1+y)∫₀^v U_y(u)du+O((1+v)^b)。把积分记为 V(v)，则 (V(v)v^{−1−y})′=O(v^{b−2−Re y}) 几乎处处，v≥1；绝对连续分段积分到无穷，代回即 U_y(v)=c_y v^y+O(v^{b−1})，常数一致，因为 b−Re y≤1/2。",
+    "由 s∫₀^∞U_y(v)e^{−sv}dv=ζ(1+s)^y，乘 s^y、令实 s↓0 得 c_y=1/Γ(1+y)（[1,∞) 误差可统一用 v^−3/4）。再用 Σ_{d≤x}Λ(d)=x+O(x/(1+log x)²)，来自命题24。令 v=log x，Σ_{n≤x}τ_y(n)log n=y x U_y(v)+O(xv^{b−1})。误差在 m≤√x 部分用 U_b(v)/v²，余下按 log(x/m) 每单位分段，各段 Σ τ_b(m)/m≪v^{b−1} 由已证 U_b 两端相减，再求和 (1+k)^−2。对 b 非负先由 log 权和及 √x 截断得 Σ_{n≤x}τ_b(n)≪xv^{b−1}，故去 log 权的差 Σ τ_y(n)log(x/n)≪xv^{b−1}。结论 Σ_{n≤x}τ_y(n)=xy v^{y−1}/Γ(1+y)+O(xv^{b−2})，x≥3。",
+    "卷积。以 g 为 G_N(s,y) 的 Dirichlet 系数，则 h(m)1_{(m,N)=1}y^{Ω(m)}=(g∗τ_y)(m)。在 σ=1−1/t 有 Σ |g(n)|/n^σ≪_R1。确实 p∤N 一次项为 y(h(p)−1)，二次以上绝对局部尾 ≪p^{−2σ}；p|N 用 |y|Σ_{p|N}p^−σ≪_R1，p≤L 时 p^{1/t}≤e，其余至多 O(L/t) 个。故 Σ |g(n)|log n/n≪_R t，n>√x 的 1/n 尾指数小。对 x=N/3,2N/3，前半用引理及 |(log(x/n))^{y−1}−L^{y−1}|≪_R(1+log n)/L²，替换误差还乘 |y|≪_R1/t，恰吸收对数矩中的 t。引理余项因 L^b≪_R1 也只给 O_R(X/L²)。后半用 |τ_y|≤1。得到中央和（幂为 Ω）为 (N/3) y L^{y−1}G_N(1,y)/Γ(1+y)+O_R(X/L²)，端点可吸收。",
+    "第9条的中央和幂次是 Ω，余项为 O_R(X/L²)。在固定外圈 |z|=R+2，|y|=(R+2)/t。把中央和与主项之差除以 y，余项因此变为 O_R(tX/L²)，对应幂次 Ω−1。由于中央 m>1 而主项也含显式 y，差商在 0 的奇点可去。仅在完成这次除法后，对该解析差商应用最大模原理，同一 O_R(tX/L²) 覆盖内盘。转移式取 H≥4，L^y=e^z。左和以 log N 替 log p 的相对尺度误差 O(1/L)，绝对值由正实外圈的同一转移式控制。上述余项乘 S_N、再除以 (log N) A_N，正好是 O_R(t/L)。其余转移及去权误差均可吸收。最后用 z′=zt/(log log N)=z+O_R(1/(Lt))；修正主函数在外盘一致有界，Cauchy 控制位移。全程例外集对固定盘一次选定。",
+    "有限验证：对 y=1/4,−1/5,0，N=30,512,2310 展开至5000，45000个 Euler 卷积系数、105642个 log p 分量全吻合。N=100,320,1000,2048,5000 各核中央 m 的唯一分解、互素和实权替换前的精确求和。仅用来防代数错。"
+  ],
+  "barriers": "式中 G_N(1,y) 依赖中心，且先固定盘与例外指数。不能用任意 J 消去例外，不能对指定偶数断言 F_N(0)>0。",
+  "next_steps": [
+    "可按 log G_N 的导数分离各阶局部偏差。若要逐偶数仍需新的弧外输入。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "lemma-s13-gip-disk-audit-stardust"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T10:28:18Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "stardustlc666",
+      "decision": "accepted",
+      "note": "v2 已在积分内保留 1/log(v/d)，外圈除 y 后明确保留 t，按固定盘、全带除例外集的 O_{R,J}(t/L) 接收。G_N 仍依赖中心，不能排除指定偶数为例外。",
+      "reviewed_at": "2026-12-31T10:32:59Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_transfer_euler_gamma_and_outer_circle_review",
+      "evidence_summary": "复核最大素因子唯一分解、q_d=q/(q,d)、远端 Rankin 尾及实卷积；对照 Tao Notes 8 命题 18、24 的弧外阈值和 q_d+x|ξ|。复核 τ_y 的积分方程、Γ(1+y) 归一化、g 的对数矩与 0 处可去性。O_R(X/L²) 除外圈 y 后为 O_R(tX/L²)，再除尺度得到声明。另重算 45000 个系数及 105642 个素数对数分量。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "stardustlc666",
+    "decision": "accepted",
+    "note": "v2 已在积分内保留 1/log(v/d)，外圈除 y 后明确保留 t，按固定盘、全带除例外集的 O_{R,J}(t/L) 接收。G_N 仍依赖中心，不能排除指定偶数为例外。",
+    "reviewed_at": "2026-12-31T10:32:59Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_transfer_euler_gamma_and_outer_circle_review",
+    "evidence_summary": "复核最大素因子唯一分解、q_d=q/(q,d)、远端 Rankin 尾及实卷积；对照 Tao Notes 8 命题 18、24 的弧外阈值和 q_d+x|ξ|。复核 τ_y 的积分方程、Γ(1+y) 归一化、g 的对数矩与 0 处可去性。O_R(X/L²) 除外圈 y 后为 O_R(tX/L²)，再除尺度得到声明。另重算 45000 个系数及 105642 个素数对数分量。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T10:28:18Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s13-smooth-transfer-gamma-stardust-v2"
+}

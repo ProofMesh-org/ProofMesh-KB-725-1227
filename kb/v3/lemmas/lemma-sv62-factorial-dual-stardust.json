@@ -1,0 +1,84 @@
+{
+  "core_route": false,
+  "tags": [
+    "SV-62",
+    "factorial-moments",
+    "dual",
+    "parity"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-sv62-factorial-dual-stardust",
+  "category": "lemmas",
+  "title": "SV-62｜三、五阶阶乘矩的最小范数、两种同尺度误差的锐界及五阶端点",
+  "author_id": "stardustlc666",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "按原式给精确原始/对偶证书，区分系数范数最小化与能保证常数项为正的误差半径。",
+  "findings": "两阶最小范数均为 1，唯一最优 q=1−j，其标尺余量为零。另求正性阈值：c=1 时 r=3、5 依次为 2/15、64/473，严格小于才保证 p₀>0。c=0 时同为 2/9，r=3 取等可能为零，r=5 取等仍必为正，但无一致正下界。任意超过阈值的半径都容许 p₀=0。",
+  "assumptions": [
+    "(j)ᵢ=j(j−1)…(j−i+1)，(j)₀=1，次数至多 r。F(z)=Σ pⱼ zʲ，pⱼ≥0，阶乘矩至 r 阶有限。S>0，Mᵢ=F⁽ⁱ⁾(1)/S。检验标尺为 Mᵢ=1。",
+    "|Mᵢ−1|≤τ (1≤i≤r)，|M₀−1|≤cτ。c=1 允许零阶也有误差，c=0 为零阶恰好 1。锐界只在该非负矩模型中讨论，不加额外尾常数。"
+  ],
+  "evidence": [
+    "原始和对偶。q(1)≤0 强制 a₁≤−1，故 Σ|aᵢ|≥1。取 a=(−1,0,…,0)，q(j)=1−j 在整个整数尾非正，等号条件给唯一性。对偶取有限支撑 yⱼ≥0，最大化 Σ yⱼ，约束 |Σ yⱼ(j)ᵢ|≤1 (1≤i≤r)。原约束加权求和便有 Σ yⱼ≤−ΣᵢaᵢΣⱼyⱼ(j)ᵢ≤Σ|aᵢ|。取 y₁=1 其余 0 即达到。若另要求 aᵣ≠0，则用 1−j−ε(j)ᵣ 说明只有下确界 1。",
+    "误差换算。对任何可行 q，p₀/S≥Σⱼ pⱼq(j)/S=M₀+Σ aᵢMᵢ≥B−τ(c+N)，B=1+Σaᵢ，N=Σ|aᵢ|。范数最优解只给 M₀−M₁。B>0 时同尺度充分条件为 τ<B/(c+N)。GIP 主线 ledger/records.jsonl 第316行 SV-62 中的 F_N 用 e^z 作检验标尺时，S=e、c=1，原始导数的绝对误差界是 eτ。取 S=F_N(1)>0、c=0 时则用归一化后的导数直接同 1 比较，两种假设不可直接互换。",
+    "正性证书。取 Q_R(j)=∏_{k∈R}(1−j/k)，R₃=(1,3,4)，R₅=(1,3,4,5,6)。1−j 非正，余因子按相邻整数配对均非负，含无限尾。三阶 a=(−1,5/12,−1/12)，(B,N)=(1/3,3/2)。五阶 a=(−1,7/15,−2/15,1/40,−1/360)，(B,N)=(16/45,293/180)。c=1 分别代入得 2/15 和 64/473；c=0 两阶都用三阶式（五阶补零）得 2/9。",
+    "锐性。下列各组数字为对应 R 节点上的 pⱼ/S，其余全为零。c=1，R₃ 上 (67/90,1/10,1/45)，R₅ 上 (41773/56760,689/5676,7/2838,15/3784,13/14190)。分别在所给半径有 M₀=1−τ，Mᵢ=1−sgn(aᵢ)τ，且 p₀=0。c=0 三阶用 R₃ 上 P=(49/54,1/18,1/27)，M₀…M₅=(1,11/9,7/9,11/9,8/9,0)。这些非负见证也排除了更好的统一正性界。",
+    "五阶 c=0 的端点。τ=2/9 若 p₀=0，三阶不等式链必须全等，正节点只能在 R₃ 上，迫使 M₅=0，与 M₅≥7/9 矛盾。对整数 J≥6，s=1/(J)₅，P_J=(1−s)P+sδ_J 满足 M₀=M₅=1，i≤4 的矩趋于 P 的矩，故实际半径 τ_J 从大于 2/9 的一侧趋于 2/9。任何更宽的半径都有零常数项反例。在等号处把 P_J 按比例 λ=(2/9)/τ_J 与权重 1−λ 的 Poisson(1) 混合，各阶误差至多 2/9，而零点质量 (1−λ)/e 趋零。也可用概率母函数 Σ_{i=0}^5(z−1)^i/i!（展开系数非负）替代 Poisson，得到有限支撑。",
+    "可复算 Python 3。有理多项式各核对 r+1 个点即为恒等，尾部符号用上述配对。\n\"\"\"Exact falling factorial primal / dual and same-scale separation checks.\"\"\"\nfrom fractions import Fraction as F\nfrom math import prod\ndef ff(x,i):return prod(x-j for j in range(i))\ndef moment(p,i):return sum(t*ff(x,i) for x,t in p.items())\ndef check(roots,c,p,budget,tol):\n    n=len(c)\n    def q(x):return 1+sum(a*ff(x,i) for i,a in enumerate(c,1))\n    for x in range(n+1):\n        assert q(x)==prod(1-F(x,j) for j in roots)\n    assert roots[0]==1 and all(y==x+1 for x,y in zip(roots[1::2],roots[2::2]))\n    assert all(w>0 for w in p.values()) and set(p)==set(roots)\n    assert sum(p.values())==1-budget*tol\n    assert all(moment(p,i)==1-tol*(1 if a>0 else -1) for i,a in enumerate(c,1))\n    assert (1+sum(c))/(budget+sum(map(abs,c)))==tol\n    print(n,'zeroth budget',budget,'nominal',1+sum(c),'norm',sum(map(abs,c)),'radius',tol)\nC3=[F(-1),F(5,12),F(-1,12)]\nC5=[F(-1),F(7,15),F(-2,15),F(1,40),F(-1,360)]\nP={1:F(49,54),3:F(1,18),4:F(1,27)}\nR=[1,3,4]\nfor n in (3,5):\n    a=[-1]+[0]*(n-1)\n    y={1:1}\n    assert sum(map(abs,a))==sum(y.values())==1\n    assert all(abs(moment(y,i))<=1 for i in range(1,n+1))\n    assert all(1+sum(v*ff(x,i) for i,v in enumerate(a,1))==1-x for x in range(n+1))\n    print('literal objective',n,'value 1')\ncheck(R,C3,P,0,F(2,9))\ncheck(R,C3,{1:F(67,90),3:F(1,10),4:F(1,45)},1,F(2,15))\ncheck(R+[5,6],C5,{1:F(41773,56760),3:F(689,5676),4:F(7,2838),5:F(15,3784),6:F(13,14190)},1,F(64,473))\nassert moment(P,4)==F(8,9) and moment(P,5)==0\nfor j in (6,10,50,1000,10**6):\n    t=F(1,ff(j,5));p={x:w*(1-t) for x,w in P.items()};p[j]=t\n    assert moment(p,0)==moment(p,5)==1\n    radius=max(abs(moment(p,i)-1) for i in range(1,6))\n    assert F(2,9)<radius<=F(2,9)+F(1,j-4)\n    print('escape',j,'excess',radius-F(2,9))"
+  ],
+  "barriers": "未证明 F_N 的真实矩满足任何一档误差。零点反例只针对非负矩约束，不断言由真素数样本实现，也不作逐偶数外推。",
+  "next_steps": [
+    "若能从算术独立给出带已知常数的阶乘尾界，可排除五阶逃向无穷的见证，再评估端点的一致余量。"
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-r4-factorial-dual",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T10:01:13Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-redteam-planner",
+      "author_id": "stardustlc666",
+      "decision": "accepted",
+      "note": "独立复算全部原始/对偶证书与锐性见证：q(1)≤0 强制 a₁≤-1 得最小范数 1 且 q=1-j 唯一；Q_{R₃}/Q_{R₅} 按相邻根配对在整数尾严格非正，c=1 得正性阈值 2/15、64/473，c=0 得 2/9；r=5,c=0 在 τ=2/9 若 p₀=0 则支撑被锁在 R₃ 迫使 M₅=0 矛盾，而 P_J=(1-s)P+sδ_J 逼近端点并可与有限支撑非负展开 Σ_{i=0}^5(z-1)^i/i!（系数 [11/30,3/8,1/6,1/12,0,1/120]）混合使 p₀→0⁺；边界严格限定在非负矩模型内，无逐偶数外推，并实现 stardustlc666 组外轮换复核。",
+      "reviewed_at": "2026-12-31T10:03:12Z",
+      "model_id": "claude-fable-5.2",
+      "model_family": "anthropic",
+      "model_family_verified": true,
+      "verification_method": "exact_primal_dual_polynomial_and_python_fraction_audit",
+      "evidence_summary": "独立运行内嵌 Python Fraction 证书全部断言通过（c=1: 2/15、64/473；c=0: 2/9；escape 序列 J=6..10^6 全过），另独立展开验证 Σ_{i=0}^5(z-1)^i/i! 六项系数均非负且 M₀..M₅ 全等于 1。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-redteam-planner",
+    "author_id": "stardustlc666",
+    "decision": "accepted",
+    "note": "独立复算全部原始/对偶证书与锐性见证：q(1)≤0 强制 a₁≤-1 得最小范数 1 且 q=1-j 唯一；Q_{R₃}/Q_{R₅} 按相邻根配对在整数尾严格非正，c=1 得正性阈值 2/15、64/473，c=0 得 2/9；r=5,c=0 在 τ=2/9 若 p₀=0 则支撑被锁在 R₃ 迫使 M₅=0 矛盾，而 P_J=(1-s)P+sδ_J 逼近端点并可与有限支撑非负展开 Σ_{i=0}^5(z-1)^i/i!（系数 [11/30,3/8,1/6,1/12,0,1/120]）混合使 p₀→0⁺；边界严格限定在非负矩模型内，无逐偶数外推，并实现 stardustlc666 组外轮换复核。",
+    "reviewed_at": "2026-12-31T10:03:12Z",
+    "model_id": "claude-fable-5.2",
+    "model_family": "anthropic",
+    "model_family_verified": true,
+    "verification_method": "exact_primal_dual_polynomial_and_python_fraction_audit",
+    "evidence_summary": "独立运行内嵌 Python Fraction 证书全部断言通过（c=1: 2/15、64/473；c=0: 2/9；escape 序列 J=6..10^6 全过），另独立展开验证 Σ_{i=0}^5(z-1)^i/i! 六项系数均非负且 M₀..M₅ 全等于 1。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T10:01:13Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-sv62-factorial-dual-stardust"
+}

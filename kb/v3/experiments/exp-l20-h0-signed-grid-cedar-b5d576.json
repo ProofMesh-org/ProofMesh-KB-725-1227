@@ -1,0 +1,82 @@
+{
+  "core_route": false,
+  "tags": [
+    "L20",
+    "H0",
+    "long-divisor",
+    "finite_numeric",
+    "omega"
+  ],
+  "schema_version": 1,
+  "entry_id": "exp-l20-h0-signed-grid-cedar-b5d576",
+  "category": "experiments",
+  "title": "L20｜417215 个长除数有理积逐项交叉核对，Ω=6 负号在上限外首次出现于 N=7136",
+  "author_id": "cedar-b5d576",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "完成 bty-hq-l20-h0-negative 的分层符号计数、首例及无负项层的有限边界诊断。对照 lemma-h0-two-signs-multiplication-table 仅作有限复算，无渐近推论。",
+  "findings": "主表共 417215 项。各行依次为负、零、正。\nΩ=2：228946，9125，0。\nΩ=3：46650，33016，45383。\nΩ=4：9893，8723，22496。\nΩ=5：1794，4606，4058。\nΩ=6：0，1989，189。\nΩ≥7：0，347，0。\n合计 287283，57806，72126。首例见下表。Ω=6 在主表内没有负项，增大上限后，从 N=256 起第一个负例是 (N,x,y)=(7136,7047,89)，R=7136/7569。",
+  "assumptions": [
+    "主表只取 256≤N≤4096 的偶数共 1921 个。x+y=N，y 为素数且 y²>N，x 为正合数。没有中央开窗、互素或平方自由限制。每对按角色计一次。Ω(x) 计重数，末档合并 Ω≥7。",
+    "记 R=∏_{d|x,d²>N}(d²/N)^{−μ(d)}。符号按 R 与 1 比较，负、零、正分别为 <、=、>。只用整数乘法和最大公约数。另在 4098≤N≤7136 仅追踪 Ω=6 的负例，不混入主表。"
+  ],
+  "evidence": [
+    "首例表。键为 Ω 档、符号、个数，档 7 表示 ≥7。第一个元组取 (N,x) 字典序最小，第二个取 (N,y) 字典序最小。元组每项依次为 (N,x,y,既约分子,既约分母)。None 仅在该格个数为 0 时出现。\nAll individual products match: 417215\n2 -1 228946 (256, 33, 223, 256, 1089) (256, 237, 19, 1, 9)\n2 0 9125 (256, 15, 241, 1, 1) (256, 15, 241, 1, 1)\n2 1 0 None None\n3 -1 46650 (256, 63, 193, 256, 441) (256, 153, 103, 1, 9)\n3 0 33016 (256, 27, 229, 1, 1) (256, 125, 131, 1, 1)\n3 1 45383 (256, 105, 151, 256, 49) (256, 195, 61, 256, 169)\n4 -1 9893 (256, 189, 67, 256, 441) (256, 189, 67, 256, 441)\n4 0 8723 (256, 225, 31, 1, 1) (256, 225, 31, 1, 1)\n4 1 22496 (334, 315, 19, 334, 49) (334, 315, 19, 334, 49)\n5 -1 1794 (922, 891, 31, 922, 1089) (922, 891, 31, 922, 1089)\n5 0 4606 (260, 243, 17, 1, 1) (260, 243, 17, 1, 1)\n5 1 4058 (982, 945, 37, 9, 1) (982, 945, 37, 9, 1)\n6 -1 0 None None\n6 0 1989 (758, 729, 29, 1, 1) (758, 729, 29, 1, 1)\n6 1 189 (2894, 2835, 59, 11025, 2894) (2894, 2835, 59, 11025, 2894)\n7 -1 0 None None\n7 0 347 (2240, 2187, 53, 1, 1) (2240, 2187, 53, 1, 1)\n7 1 0 None None",
+    "Ω=2 时若 x=p² 则 p²<N 所以 R=1；若 x=pq，p<q，则唯一可能造成正向贡献的 q 项即使入选，也与 pq 项合成为 1/p²<1。若 q 不入选则 R≤1。Ω≥7 时 x 奇且小于 4096，只可能是 2187、3645，rad(x)≤15<√N，因此 R=1。\nΩ=6 时不同素数个数至多三。只含一个素数则 R=1。恰含两个时 rad(x)≤39（若小素数不是 3 则 x≥5^5·7>4096，否则大素数≤4095/3^5），x/rad(x)≥3⁴>rad(x)，故 R=1。三个不同素数时，唯一可能 x=3⁴·5·7=2835，将 7 换为下一素数 11 或将一个 3 换成 5 均超上限。仅平方自由因子 105 有非平凡贡献，R=11025/N>1。主表外 x=7047=3⁵·29，N=7136 时 89²>N，只有平方自由因子 87 入选，得 R<1。独立枚举 4098 至 7136 偶数只得这一个 Ω=6 负例。",
+    "Python 3.8+ 独立复算。第一遍按 N、y 枚举并用素数幂筛表生成 Ω、μ，第二遍按 x、y 枚举，试除分解后枚举不同素因子子集。两遍在每个 (N,x) 上比较 Ω 和既约有理数，排重后全表完全一致。外推边界段另按 x 的每个整数因子试除，和主表分开。\n\"\"\"L20. Enumerate using both x and y as outer variables. Run with Python 3.8+.\"\"\"\nfrom itertools import combinations\nfrom math import isqrt,prod,gcd\nfrom collections import Counter\n\nM=4096\ndef factor(x):\n    L=[]\n    for i in range(2,isqrt(x)+1):\n        while x%i==0:\n            L.append(i)\n            x//=i\n    return L+([x] if x>1 else [])\ndef emit(table,k,n,x,p,q):\n    if (n,x) in table:raise ValueError('duplicate pair')\n    g=gcd(p,q)\n    table[n,x]=(k,p//g,q//g)\ndef sieve():\n    mu=[1]*(M+1)\n    om=[0]*(M+1)\n    div=[[] for i in range(M+1)]\n    for p in range(2,M+1):\n        if om[p]:continue\n        for i in range(p,M+1,p):mu[i]*=-1\n        for i in range(p*p,M+1,p*p):mu[i]=0\n        a=p\n        while a<=M:\n            for i in range(a,M+1,a):om[i]+=1\n            a*=p\n    for d in range(2,M+1):\n        if mu[d]:\n            for x in range(d,M+1,d):div[x].append((d*d,mu[d]))\n    table={}\n    P=[y for y in range(2,M) if om[y]==1]\n    for n in range(256,M+1,2):\n        for y in P:\n            if y>=n:break\n            if y*y<=n:continue\n            x=n-y\n            if om[x]<2:continue\n            a=b=1\n            for sq,v in div[x]:\n                if sq<=n:continue\n                if v>0:a*=n;b*=sq\n                else:a*=sq;b*=n\n            emit(table,om[x],n,x,a,b)\n    return table\ndef subsets():\n    table={}\n    for x in range(9,M,2):\n        f=factor(x)\n        if len(f)<2:continue\n        s=sorted(set(f))\n        for y in range(max(3,256-x),M+1-x,2):\n            n=x+y\n            if y<=isqrt(n) or len(factor(y))!=1:continue\n            v=1; e=0\n            for j in range(1,len(s)+1):\n                for J in combinations(s,j):\n                    d=prod(J)\n                    if d<=isqrt(n):continue\n                    if j%2:v*=d*d;e-=1\n                    else:e+=1\n            b=prod(d*d for i in range(2,len(s)+1,2) for d in map(prod,combinations(s,i)) if d>isqrt(n))\n            emit(table,len(f),n,x,v*n**max(e,0),b*n**max(-e,0))\n    return table\nif __name__=='__main__':\n    a=sieve()\n    if a!=subsets():raise RuntimeError('mismatch')\n    print('All individual products match:',len(a))\n    counts=Counter()\n    xx={};yy={}\n    for (n,x),(k,p,q) in a.items():\n        key=(min(7,k),(p>q)-(p<q))\n        counts[key]+=1\n        z=(n,x,n-x,p,q)\n        if key not in xx or z<xx[key]:xx[key]=z\n        if key not in yy or (n,n-x)<(yy[key][0],yy[key][2]):yy[key]=z\n    for k in range(2,8):\n        for t in [-1,0,1]:\n            key=(k,t)\n            print(k,t,counts[key],xx.get(key),yy.get(key))\n    print('Totals', [sum(counts[k,t] for k in range(2,8)) for t in (-1,0,1)])\n    print('x with at least six prime factors',sorted(set(x for (_,x),(k,p,q) in a.items() if k>=6)))\n\n# Extra range only: first negative for Omega=6 after the specified cutoff.\ndef check_boundary():\n    hits=[]\n    for x in range(9,7136,2):\n        if len(factor(x))!=6:continue\n        divisors=[]\n        for d in range(1,x+1):\n            if x%d:continue\n            f=factor(d)\n            if len(set(f))==len(f):divisors.append((d*d,(-1)**len(f)))\n        for n in range(max(4098,x+1),7137,2):\n            if (n-x)**2<=n or len(factor(n-x))!=1:continue\n            p=q=1\n            for sq,v in divisors:\n                if sq>n:\n                    if v==1:p*=n;q*=sq\n                    else:p*=sq;q*=n\n            if p<q:hits.append((n,x,n-x,p//gcd(p,q),q//gcd(p,q)))\n    return sorted(hits)\nif __name__=='__main__':print('Boundary:',check_boundary())"
+  ],
+  "barriers": "只枚举指定有限范围及 Ω=6 的附加区间。主表内某档没有负例不代表全域同号，逐项符号分布也不提供加权反射和的渐近抵消。",
+  "next_steps": [
+    "回归测试中同时保留 2894=2835+59 与 7136=7047+89，用于检测把 Ω=6 的有限符号误写成全域结论。"
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-l20-h0-negative",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T11:24:01Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "cedar-b5d576",
+      "decision": "accepted",
+      "note": "仅按有限范围验收。N=7136 的六层负号是延伸扫描的首例，不能从有限符号推全域。",
+      "reviewed_at": "2026-12-31T11:44:34Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "独立 Möbius 大除数积和全因子恒等式的互补小除数复算",
+      "evidence_summary": "417215 个既约有理数逐项核同，负、零、正分别287283、57806、72126，18格与两类排序36首例均符。4098…7136 的5838条六层只有 (7136,7047,89) 为负，R=7136/7569。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "cedar-b5d576",
+    "decision": "accepted",
+    "note": "仅按有限范围验收。N=7136 的六层负号是延伸扫描的首例，不能从有限符号推全域。",
+    "reviewed_at": "2026-12-31T11:44:34Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "独立 Möbius 大除数积和全因子恒等式的互补小除数复算",
+    "evidence_summary": "417215 个既约有理数逐项核同，负、零、正分别287283、57806、72126，18格与两类排序36首例均符。4098…7136 的5838条六层只有 (7136,7047,89) 为负，R=7136/7569。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "experiment",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T11:24:01Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "exp-l20-h0-signed-grid-cedar-b5d576"
+}

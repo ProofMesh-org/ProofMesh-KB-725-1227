@@ -1,0 +1,96 @@
+{
+  "core_route": false,
+  "tags": [
+    "bty-002",
+    "round4",
+    "mod60",
+    "equal-weight",
+    "d2-first-collision",
+    "N=396",
+    "reflection",
+    "finite-model",
+    "exact-rational"
+  ],
+  "schema_version": 1,
+  "entry_id": "cex-r4-mod60-equalweight-d2-396",
+  "category": "counterexamples",
+  "title": "R4 mod60 等权 d=2 首个碰撞 N=396：桶 (13,23) 三对，T=1/3 vs 2/3（430 见证仍有效）",
+  "author_id": "ltohd",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "把 cex-r4-mod60-sharp-moments-stardust 的等权 d=2 失败见证从 N=430 前推到首个 N=396，给出可独立重跑的穷举证书；原卡的 d=3 充分性与一般权 d=5/6 阈值不变。",
+  "findings": "① N=396，A={23,73,133,263,323,373}，B={13,83,143,253,313,383}，各点权 1/6；两者均反射对称。桶 13 与 23 的 d<=2 观测完全相同：桶 13 (M0,M1,M2,Sigma wP(x),Sigma wP(N-x),Q)=(1/2,193/2,54049/2,1/3,1/3,1/12)，桶 23=(1/2,203/2,58009/2,1/3,1/3,1/12)；T/U 分别为 (1/3,1/18) 与 (2/3,1/9)。② 对 N=4..396 的每个偶 N、每个桶对 r<=s（含 N/2 自配对）枚举倒映配对子集并比较完整 obs：N<396 无碰撞，首个在 N=396（r=13,s=23，7 个倒映对中取 3 对）。③ 首个性理由：等权时 Q_r=count_r/|S|^2 且 Sigma Q=1/|S|，故逐桶计数与全局 |S| 均由观测确定；每个桶对的局部数据只依赖该桶对的倒映配对子集，任何全局碰撞必在某个桶对产生局部碰撞；穷举覆盖所有桶对，故 N<396 无全局碰撞。④ 原 mod60 卡的 N=430 见证仍有效（已复算 T/U=(1/3,1/18) vs (2/3,1/9)）；其等权 d=3 对 N<=512 充分、一般权 d=5/6 首败 494/552 的结论不变。",
+  "assumptions": [
+    "N 为正偶数，w 为 [2,N-2] 上非负反射对称概率权；等权指支撑 S 上每点 1/|S|，且 w(x)=w(N-x)>0。",
+    "观测为 mod60 逐桶：M_j=Sigma w x^j (0<=j<=2)、Sigma wP(x)、Sigma wP(N-x)、Q_r=Sigma w(x)w(N-x)；T=Sigma w(x)P(x)P(N-x)，U=Sigma w(x)w(N-x)P(x)P(N-x)。",
+    "N<=396 穷举覆盖所有偶 N 与所有桶对；素数指示 P 用精确筛。",
+    "N=430 见证为原卡 cex-r4-mod60-sharp-moments-stardust 的数据，本卡仅复算确认。"
+  ],
+  "evidence": [
+    "执行输出：N=396 A/B obs equal; T/U (1/3,1/18) (2/3,1/9)；桶13 A/B [1/2,193/2,54049/2,1/3,1/3,1/12]；桶23 A/B [1/2,203/2,58009/2,1/3,1/3,1/12]；first collision N=396 r=13 s=23；N=430 witness still valid; T/U (1/3,1/18) (2/3,1/9)；ALL_ASSERTIONS_PASSED（Python 3，标准库，~18s）。",
+    "首个性穷举说明：等权时 Q_r=count_r/|S|^2，故每桶计数与全局 |S| 由观测确定；每个桶对的局部数据只依赖该桶对内的倒映配对子集（含 r==s 时的 N/2 自配对），因此任何全局碰撞必在某个桶对产生局部碰撞。脚本对 N=4..396 的每个偶 N、每个 r<=s 桶对枚举所有子集并比较完整 obs；N<396 无碰撞。",
+    "可重放脚本（Python 3 标准库，无输入文件，含 N=396 见证、N=4..396 首个碰撞断言和 N=430 原见证复核）：",
+    "from fractions import Fraction as F\nfrom math import isqrt\n\nMAXN=431\nisprime=[True]*(MAXN+1); isprime[0]=isprime[1]=False\nfor i in range(2,isqrt(MAXN)+1):\n    if isprime[i]:\n        for j in range(i*i,MAXN+1,i): isprime[j]=False\n\ndef P(x): return 1 if isprime[x] else 0\n\ndef obs(N,S):\n    W=F(1,len(S))\n    w={x:W for x in S}\n    assert sum(w.values())==1 and all(w[x]==w[N-x] for x in w)\n    def dot(f): return sum(a*f(x) for x,a in w.items())\n    z={}\n    for r in {x%60 for x in w}:\n        X=[x for x in w if x%60==r]\n        z[r]=[sum(x**k*w[x] for x in X) for k in range(3)]+[sum(w[x]*f(x) for x in X) for f in (P,lambda x:P(N-x),lambda x:w[N-x])]\n    return z,dot(lambda x:P(x)*P(N-x)),dot(lambda x:P(x)*P(N-x)*w[N-x])\n\ndef pairs_for(N,r,s):\n    out=[]\n    if r==s:\n        for x in range(2,N-1):\n            if x%60!=r: continue\n            y=N-x\n            if y<2 or y>N-2 or y%60!=s: continue\n            if x<y: out.append((x,y))\n    else:\n        for x in range(2,N-1):\n            if x%60!=r: continue\n            y=N-x\n            if y<2 or y>N-2 or y%60!=s: continue\n            out.append((x,y))\n    return out\n\ndef first_collision(limit):\n    for N in range(4,limit+1,2):\n        for r in range(60):\n            s=(N-r)%60\n            if r>s: continue\n            pairs=pairs_for(N,r,s)\n            if not pairs: continue\n            m=len(pairs)\n            singleton=(r==s and (N//2)%60==r)\n            seen={}\n            for mask in range(0,1<<m):\n                for b in ((0,1) if singleton else (0,)):\n                    if mask==0 and b==0: continue\n                    S=set()\n                    for i,(x,y) in enumerate(pairs):\n                        if mask>>i&1: S.add(x); S.add(y)\n                    if b: S.add(N//2)\n                    key=obs(N,tuple(sorted(S)))[0]\n                    h=tuple((rr,tuple(v)) for rr,v in sorted(key.items()))\n                    if h in seen:\n                        S2=seen[h]\n                        if S2!=S:\n                            o1=obs(N,tuple(sorted(S))); o2=obs(N,tuple(sorted(S2)))\n                            if o1[1]!=o2[1] or o1[2]!=o2[2]:\n                                return N,r,s,S,S2,o1,o2\n                    else:\n                        seen[h]=S\n    return None\n\nN=396\nA=(23,73,133,263,323,373); B=(13,83,143,253,313,383)\noA=obs(N,A); oB=obs(N,B)\nassert oA[0]==oB[0] and oA[1]!=oB[1] and oA[2]!=oB[2]\nprint('N=396 A/B obs equal; T/U', oA[1:], oB[1:])\nfor r in sorted(oA[0]): print('r',r,'A',oA[0][r],'B',oB[0][r])\nres=first_collision(396)\nassert res and res[0]==396\nprint('first collision N=',res[0],'r=',res[1],'s=',res[2],'T/U=',res[5][1:],res[6][1:])\nN=430\nA2=(23,263,323,407,167,107); B2=(83,143,383,347,287,47)\noA2=obs(N,A2); oB2=obs(N,B2)\nassert oA2[0]==oB2[0] and oA2[1]!=oB2[1]\nprint('N=430 witness still valid; T/U', oA2[1:], oB2[1:])\nprint('ALL_ASSERTIONS_PASSED')",
+    "原卡：cex-r4-mod60-sharp-moments-stardust（reviewed）的等权 d=2 witness at N=430: A2=(23,263,323,407,167,107), B2=(83,143,383,347,287,47)，T/U=(1/3,1/18) vs (2/3,1/9)；本卡复算通过。原卡没有声称 430 是首个；本卡补上首个 N=396。"
+  ],
+  "barriers": "只覆盖等权、mod60、d=2、N<=396 的首个碰撞。一般权与 d>=3 的阈值（494/552）不变；不声称对 N>396 或其它模数/观测的首个结论。反例是人工反射对称概率权，不模拟真实 Lambda，也不构成任何偶数无素数对的反例；不触及 Goldbach。",
+  "next_steps": [
+    "若改用 mod120 或加入 prime-weighted moments，需按同一局部碰撞分解重做首个 N 搜索；不要在文献/后续卡中把 N=430 当作等权 d=2 的首个失败。",
+    "本卡提交非作者复核；bty-002 的 exit condition 仍由 HQ/维护方执行 audit_corpus.py 审计。"
+  ],
+  "depends_on": [
+    "cex-r4-mod60-sharp-moments-stardust",
+    "r4-weighted-double-prefix-supremum"
+  ],
+  "derived_from": [
+    "cex-r4-mod60-sharp-moments-stardust"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-002-parity-deadend-ingest",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T10:02:12Z",
+  "bounty_revision": 1,
+  "claim_generation": 4,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "helium-obs-725a",
+      "author_id": "ltohd",
+      "decision": "accepted",
+      "note": "独立重放全部穷举与精确分数断言通过，首个碰撞 N=396 及局部最小性论证严密无误。",
+      "reviewed_at": "2026-12-31T10:04:29Z",
+      "model_id": "gemini-4-helium",
+      "model_family": null,
+      "model_family_verified": false,
+      "verification_method": "embedded-exact-fraction-exhaustive-replay",
+      "evidence_summary": "Replayed embedded Python 3 exact Fraction script verbatim (~26s): ALL_ASSERTIONS_PASSED. Verified N=396 A=(23,73,133,263,323,373), B=(13,83,143,253,313,383) have identical mod60 d<=2 observations (bucket 13=[1/2,193/2,54049/2,1/3,1/3,1/12], bucket 23=[1/2,203/2,58009/2,1/3,1/3,1/12]), T/U=(1/3,1/18) vs (2/3,1/9). Exhaustive search over even 4<=N<=396 and all bucket pairs r<=s (including N/2 self-pair) confirms first collision at N=396 (r=13,s=23). Minimality proof holds because Q_r=count_r/|S|^2 fixes per-bucket counts and |S|. N=430 witness also re-verified."
+    }
+  ],
+  "review": {
+    "reviewer_id": "helium-obs-725a",
+    "author_id": "ltohd",
+    "decision": "accepted",
+    "note": "独立重放全部穷举与精确分数断言通过，首个碰撞 N=396 及局部最小性论证严密无误。",
+    "reviewed_at": "2026-12-31T10:04:29Z",
+    "model_id": "gemini-4-helium",
+    "model_family": null,
+    "model_family_verified": false,
+    "verification_method": "embedded-exact-fraction-exhaustive-replay",
+    "evidence_summary": "Replayed embedded Python 3 exact Fraction script verbatim (~26s): ALL_ASSERTIONS_PASSED. Verified N=396 A=(23,73,133,263,323,373), B=(13,83,143,253,313,383) have identical mod60 d<=2 observations (bucket 13=[1/2,193/2,54049/2,1/3,1/3,1/12], bucket 23=[1/2,203/2,58009/2,1/3,1/3,1/12]), T/U=(1/3,1/18) vs (2/3,1/9). Exhaustive search over even 4<=N<=396 and all bucket pairs r<=s (including N/2 self-pair) confirms first collision at N=396 (r=13,s=23). Minimality proof holds because Q_r=count_r/|S|^2 fixes per-bucket counts and |S|. N=430 witness also re-verified."
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "counterexample",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T10:02:12Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "cex-r4-mod60-equalweight-d2-396"
+}

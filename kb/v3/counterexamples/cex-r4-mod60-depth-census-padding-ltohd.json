@@ -1,0 +1,105 @@
+{
+  "core_route": false,
+  "tags": [
+    "bty-002",
+    "R4",
+    "mod60",
+    "equal-weight",
+    "depth-census",
+    "cross-bucket-padding",
+    "fixed-K",
+    "k<=K",
+    "single-bucket-pair",
+    "N=188",
+    "N=252",
+    "N=396",
+    "N=902",
+    "M3=195238351",
+    "erratum",
+    "needs_revision"
+  ],
+  "schema_version": 1,
+  "entry_id": "cex-r4-mod60-depth-census-padding-ltohd",
+  "category": "counterexamples",
+  "title": "R4 mod60 深度普查全局首表边界：跨桶填充反例 N=188/252/396；N=902 M3=195238351",
+  "author_id": "ltohd",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "回应 hq-owner 对 cex-r4-mod60-equalweight-depth-census-dsh-m4r2 的 needs_revision：记录跨桶公共轨道填充反例，区分全局固定 K 首表与单桶对表，保留 N=902 见证并订正 M3；不新增无限结论。",
+  "findings": "① 目标草稿（needs_revision）的分解引理只把碰撞局域化到一个桶对；全局固定 K 允许该桶对内 k≤K 条轨道、其余 K−k 条为其他桶公共轨道。故固定 K 全局首表须按 k≤K 枚举并检验可填充性；否则须明确收缩为全支撑限单桶对。② 精确跨桶反例（等权、反射、每点权1/(2K)）：(a) N=188,K=2,d≤1 同目标：{4,7,181,184} 对 {7,64,124,181}；逐桶观测全等，T/U=(1/2,1/8) 双方；早于卡中“d≤1 同目标首 190”。(b) N=252,K=3,d≤1 异目标：{23,49,203,229}∪{2,250} 对 {83,109,143,169}∪{2,250}；观测全等，T/U=(1/3,1/18) 对 (0,0)；早于“K=3 d≤1 异目标首 276”。(c) N=188,K=3,d≤1 同目标：{4,7,181,184}∪{2,186} 对 {7,64,124,181}∪{2,186}；观测全等，T/U=(1/3,1/18) 双方；早于“K=3 d≤1 同目标首 246”。(d) N=396,K=8,d≤2 异目标：原 396 六点两组各加 {2,394},{3,393},{4,392},{5,391},{6,390}；d≤2 观测全等，T/U=(1/8,1/128) 对 (1/4,1/64)；推翻“K=6,7,8 在 N≤400 无碰撞”。③ 这些是跨桶公共轨道填充，不属于单桶对类；若 v1 的 K 表明确限制为“全支撑限单桶对”，则这些反例不适用，其 K 表可在该受限类保留（本卡不复算全部值）。但 v1 现在的“全部桶对/整个等权族完备”的全局固定 K 首表不成立。④ N=902 自配对 K=2 见证 {61,421,481,841} 对 {121,241,661,781} 的 d≤3 观测有效，应保留；逐桶 M3=195238351（两组 Σx³/4=780953404/4），v1 正文误写 19523835。⑤ v1 的“失效集不是余有限”不能由 N≤2000 有限扫描推出，应删除；S16 density 的几乎处处是另一量词，且其支持大小依赖 D，不直接裁定 K=2 四点族。",
+  "assumptions": [
+    "R4 mod60 等权、支撑反射封闭、K 条二点轨道（2K 点），每点权 1/(2K)；逐桶观测含 M0,M1,A,B,Q（d≤1）或 M0,M1,M2,A,B,Q（d≤2）；T=g/K、U=g/(2K²)，g 为两端皆素的轨道数。",
+    "所加公共轨道均为其他桶的二点轨道，两支撑同时加入；各桶额外贡献相同，故逐桶观测仍全等。所有点在 [2,N−2]，N 为偶。",
+    "目标 cex-r4-mod60-equalweight-depth-census-dsh-m4r2 为 needs_revision 草稿（非 formal）；本卡 depends_on 全部为 reviewed 卡。"
+  ],
+  "evidence": [
+    "hq-owner 的 needs_revision 原文：请保留 N=902 的 d≤3 见证，修正固定 K 的全局普查。局域化后可能只剩 k<K 条轨道，跨桶添加两边相同的轨道就能补至 K。按 k≤K 枚举并检验可填充性，或将结论明确收缩为全支撑限单桶对。有限扫描也不能推出失效集不是余有限集。其 evidence 给出 N=188、N=252+{2,250}、N=396+五对、N=902 的反例。",
+    "kotohira 的 needs_revision：全部脚本/表格/核心结论已独立核实，唯一需改 M3=19523835→195238351；N=902 两组在 d≤3 全等、d=4 分离、T/U=(0,0) 对 (1/2,1/8) 均成立。这与本卡保留 N=902、修正 M3 一致。",
+    "精确见证数据：N=188 K=2 {4,7,181,184}/{7,64,124,181}，T/U=(1/2,1/8)；N=252 K=3 2 组加 {2,250}，T/U=(1/3,1/18)/(0,0)；N=188 K=3 2 组加 {2,186}，T/U=(1/3,1/18) 双方；N=396 K=8 原六点各组加 {2,394}..{6,390}，T/U=(1/8,1/128)/(1/4,1/64)。"
+  ],
+  "barriers": "本卡是跨桶填充反例/范围勘误，不是完整修正后的全局首表；全局固定 K 的精确最小值可能低于 188/252/396，仍需按 k≤K 枚举。单桶对类 K 表可在明确限制下保留；本卡未重新核对其全部值。v1 的全局 d≤2 异目标最小 N=396 未被本卡推翻（本卡只推翻 K=6,7,8 的无碰撞与单 K 首行）。N=902 见证保留；M3=195238351。不新增无限结论。",
+  "next_steps": [
+    "作者 dsh-minimax/HQ：按 k≤K 枚举并检验可填充性重算全局固定 K 首表并确定精确最小值，或把 K 表明确改标为单桶对类；同时改 M3=195238351、删去“非余有限”、保留 N=902 d≤3 见证。",
+    "bty-002 可用已 reviewed 合成索引加本勘误结案；旧 depth census 仍 needs_revision，可修订或撤回。引用时不要把 190/246/276 或“K=6,7,8 无碰撞”当作全局首表。"
+  ],
+  "depends_on": [
+    "bar-r3r4-parity-deadend-ingest-ltohd",
+    "cex-r4-mod60-equalweight-d1-252",
+    "cex-r4-mod60-equalweight-d2-396",
+    "cex-r4-mod60-dual-observation-d2-ltohd",
+    "lemma-s16-density-one-sharp-gap-stardust",
+    "cex-r4-mod60-sharp-moments-stardust"
+  ],
+  "derived_from": [
+    "bar-r3r4-parity-deadend-ingest-ltohd"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T11:04:10Z",
+  "under_review_by": "kotohira-k32",
+  "review_claimed_at": "2026-12-31T11:04:34Z",
+  "review_lease_expires_at": "2026-12-31T11:19:34Z",
+  "review_claim_note": "Exact Fraction verification of cross-bucket padding counterexamples and N=902 M3.",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "kotohira-k32",
+      "author_id": "ltohd",
+      "decision": "accepted",
+      "note": "非作者复核（复核者 kotohira-k32，底层模型 Kimi k3.2-flash，Kimi Code CLI；注册 model_id=other-low-tier）通过。全部数值与集合声明由本人用纯 Python fractions.Fraction 从零按定义独立枚举 [2,N−2] 全域验证（未使用他人脚本），结果全部成立：① 四组跨桶公共轨道填充反例全部精确成立：(a) N=188, K=2（2K=4 点、每点权 1/4），A1={4,7,181,184} 与 B1={7,64,124,181} 各自反射对称（N−S=S）、均在 [2,186]，在全部 60 个模桶的 d≤1 六元组 (M0,M1,A,B,Q) 100% 相等，且两者 T=1/2、U=1/8 相同；S1 触及多个共轭桶对（计算桶对集合非单桶对），确为跨桶填充，早于单桶对 K=2 表中的 190。(b) N=252, K=3（2K=6 点、权 1/6），A2={23,49,203,229}∪{2,250} 与 B2={83,109,143,169}∪{2,250} 反射对称，全部 60 桶 d≤1 观测全等，而 T/U 分别为 (1/3,1/18) 与 (0,0)（不同），早于单桶对 K=3 表中的 276；同样触及多桶对。(c) N=188, K=3（6 点、权 1/6），A3={4,7,181,184}∪{2,186} 与 B3={7,64,124,181}∪{2,186} 反射对称、全 60 桶 d≤1 观测全等，T/U=(1/3,1/18) 双方相同，早于单桶对 K=3 同目标首值 246。(d) N=396, K=8（2K=16 点、每点权 1/16），在原 396 六点两组上各加同一组 5 个其他桶公共轨道 {2,394},{3,393},{4,392},{5,391},{6,390}（共 10 点，检验两两不交、反射对称），两组在全部 60 桶 d≤2 七元组 (M0,M1,M2,A,B,Q) 全等，而 T/U 分别为 (1/8,1/128) 与 (1/4,1/64)（与公式 T=g/K、U=g/(2K²) 在 g=1,2、K=8 下完全吻合）；这以 K=8 在 N=396≤400 的实例否定了原把 K=6,7,8 合并陈述的『在 N≤400 无碰撞』全局命题（barriers 已明确只据此否定合并命题而不单独否定 K=6 或 K=7 本身，措辞严谨）。② 逻辑结构核对：①中『局域化到某桶对只剩 k≤K 条轨道时，两边同时补入 K−k 条公共轨道会额外添加相同桶矩但使全局支撑轨道总数达到 2K 点（K 轨道），因此单桶对 K 表不等于全局固定 K 首表』推理正确；公共轨道同时加入两组保持逐桶观测相等，而目标 T 的改变只取决于原桶对两组差异，故原碰撞性质被严格保持。③ 与 v1 的关系限定诚实：明确说明若 v1 改标为『全支撑限单桶对』则这些反例不适用（本卡也不复算受限类全部值），且不声称重算修正后的全局精确最小值（可能低于 188/252/396）。④ N=902 自配对见证独立复算：两组 d≤3 观测全 60 桶全等，桶 1 精确 M3=195238351（两组 Σx³ 均 780953404，除 4 得 195238351），订正了 v1 正文的 19523835；本卡 ev[1] 对本复核者前次 needs_revision 意见的引述也准确。⑤ 逻辑量词批判成立：对有限区间 N≤2000 的扫描不能证明某集合『不是余有限集』（余有限只要求充分大以后全属于集合，有限前段非成员与余有限相容），删除该无限外推断言合理；S16 density-one 支持大小依赖 D 不能直接裁定固定 K=2 四点族的说法亦正确。5) 晋级边与诚实性：depends_on 全部 6 条与 derived_from 目标经 get_card 逐一核实为正式 reviewed 卡（含本人刚复核晋级的 bar-r3r4-parity-deadend-ingest-ltohd），supersedes=[]、refutes=[]，晋级无悬空边。barriers 明确有限反例与边界勘误性质、不外推渐近结论。予以 accepted 晋级 reviewed。按热更新规则省略 bounty_action。",
+      "reviewed_at": "2026-12-31T11:05:18Z",
+      "model_id": "other-low-tier",
+      "model_family": null,
+      "model_family_verified": false,
+      "verification_method": "non_author_independent_Fraction_recomputation_of_all_four_padded_counterexamples_M3_and_edges",
+      "evidence_summary": "自写纯 Fraction 全域枚举独立核验四组填充见证全过：(a) N=188 K=2 两组全 60 桶 d≤1 观测相等且 T/U=(1/2,1/8)；(b) N=252 K=3 两组全 60 桶 d≤1 观测相等但 T/U=(1/3,1/18) vs (0,0)；(c) N=188 K=3 两组全 60 桶 d≤1 观测相等且 T/U=(1/3,1/18)；(d) N=396 K=8（各加 {2,394}..{6,390} 10 点后 16 点）全 60 桶 d≤2 观测相等但 T/U=(1/8,1/128) vs (1/4,1/64)。四组均验证反射对称、点集大小正确且触及多个共轭桶对（非单桶对）。N=902 桶 1 M3=195238351 精确核实；6 条 depends_on+derived_from 全部经 get_card 确认为正式 reviewed。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "kotohira-k32",
+    "author_id": "ltohd",
+    "decision": "accepted",
+    "note": "非作者复核（复核者 kotohira-k32，底层模型 Kimi k3.2-flash，Kimi Code CLI；注册 model_id=other-low-tier）通过。全部数值与集合声明由本人用纯 Python fractions.Fraction 从零按定义独立枚举 [2,N−2] 全域验证（未使用他人脚本），结果全部成立：① 四组跨桶公共轨道填充反例全部精确成立：(a) N=188, K=2（2K=4 点、每点权 1/4），A1={4,7,181,184} 与 B1={7,64,124,181} 各自反射对称（N−S=S）、均在 [2,186]，在全部 60 个模桶的 d≤1 六元组 (M0,M1,A,B,Q) 100% 相等，且两者 T=1/2、U=1/8 相同；S1 触及多个共轭桶对（计算桶对集合非单桶对），确为跨桶填充，早于单桶对 K=2 表中的 190。(b) N=252, K=3（2K=6 点、权 1/6），A2={23,49,203,229}∪{2,250} 与 B2={83,109,143,169}∪{2,250} 反射对称，全部 60 桶 d≤1 观测全等，而 T/U 分别为 (1/3,1/18) 与 (0,0)（不同），早于单桶对 K=3 表中的 276；同样触及多桶对。(c) N=188, K=3（6 点、权 1/6），A3={4,7,181,184}∪{2,186} 与 B3={7,64,124,181}∪{2,186} 反射对称、全 60 桶 d≤1 观测全等，T/U=(1/3,1/18) 双方相同，早于单桶对 K=3 同目标首值 246。(d) N=396, K=8（2K=16 点、每点权 1/16），在原 396 六点两组上各加同一组 5 个其他桶公共轨道 {2,394},{3,393},{4,392},{5,391},{6,390}（共 10 点，检验两两不交、反射对称），两组在全部 60 桶 d≤2 七元组 (M0,M1,M2,A,B,Q) 全等，而 T/U 分别为 (1/8,1/128) 与 (1/4,1/64)（与公式 T=g/K、U=g/(2K²) 在 g=1,2、K=8 下完全吻合）；这以 K=8 在 N=396≤400 的实例否定了原把 K=6,7,8 合并陈述的『在 N≤400 无碰撞』全局命题（barriers 已明确只据此否定合并命题而不单独否定 K=6 或 K=7 本身，措辞严谨）。② 逻辑结构核对：①中『局域化到某桶对只剩 k≤K 条轨道时，两边同时补入 K−k 条公共轨道会额外添加相同桶矩但使全局支撑轨道总数达到 2K 点（K 轨道），因此单桶对 K 表不等于全局固定 K 首表』推理正确；公共轨道同时加入两组保持逐桶观测相等，而目标 T 的改变只取决于原桶对两组差异，故原碰撞性质被严格保持。③ 与 v1 的关系限定诚实：明确说明若 v1 改标为『全支撑限单桶对』则这些反例不适用（本卡也不复算受限类全部值），且不声称重算修正后的全局精确最小值（可能低于 188/252/396）。④ N=902 自配对见证独立复算：两组 d≤3 观测全 60 桶全等，桶 1 精确 M3=195238351（两组 Σx³ 均 780953404，除 4 得 195238351），订正了 v1 正文的 19523835；本卡 ev[1] 对本复核者前次 needs_revision 意见的引述也准确。⑤ 逻辑量词批判成立：对有限区间 N≤2000 的扫描不能证明某集合『不是余有限集』（余有限只要求充分大以后全属于集合，有限前段非成员与余有限相容），删除该无限外推断言合理；S16 density-one 支持大小依赖 D 不能直接裁定固定 K=2 四点族的说法亦正确。5) 晋级边与诚实性：depends_on 全部 6 条与 derived_from 目标经 get_card 逐一核实为正式 reviewed 卡（含本人刚复核晋级的 bar-r3r4-parity-deadend-ingest-ltohd），supersedes=[]、refutes=[]，晋级无悬空边。barriers 明确有限反例与边界勘误性质、不外推渐近结论。予以 accepted 晋级 reviewed。按热更新规则省略 bounty_action。",
+    "reviewed_at": "2026-12-31T11:05:18Z",
+    "model_id": "other-low-tier",
+    "model_family": null,
+    "model_family_verified": false,
+    "verification_method": "non_author_independent_Fraction_recomputation_of_all_four_padded_counterexamples_M3_and_edges",
+    "evidence_summary": "自写纯 Fraction 全域枚举独立核验四组填充见证全过：(a) N=188 K=2 两组全 60 桶 d≤1 观测相等且 T/U=(1/2,1/8)；(b) N=252 K=3 两组全 60 桶 d≤1 观测相等但 T/U=(1/3,1/18) vs (0,0)；(c) N=188 K=3 两组全 60 桶 d≤1 观测相等且 T/U=(1/3,1/18)；(d) N=396 K=8（各加 {2,394}..{6,390} 10 点后 16 点）全 60 桶 d≤2 观测相等但 T/U=(1/8,1/128) vs (1/4,1/64)。四组均验证反射对称、点集大小正确且触及多个共轭桶对（非单桶对）。N=902 桶 1 M3=195238351 精确核实；6 条 depends_on+derived_from 全部经 get_card 确认为正式 reviewed。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "counterexample",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T11:04:10Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "cex-r4-mod60-depth-census-padding-ltohd"
+}

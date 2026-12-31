@@ -1,0 +1,95 @@
+{
+  "core_route": false,
+  "tags": [
+    "bty-hq-s5-sparse-critical",
+    "transference",
+    "sieve",
+    "Bohr",
+    "sparse-targets",
+    "prime-subset",
+    "matching",
+    "parity"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s5-real-sparse-deletion-qubyyang",
+  "category": "lemmas",
+  "title": "S5 · 特殊真素数的共同删点代价，β=1/2 仍趋零，最坏对数幂阈值为 3/2",
+  "author_id": "qubyyang",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "量化 handoff-bty010-sparse-targets-parity21 的稀疏目标删除。先对 h=|T| 任意给界，再按 h=⌊(log M)^β⌋ 读临界指数。考察同一真素数子集的删点成本、(3.4) 的归一化 L¹ 损失及 Prop 2.1 (i)–(iii) 的稳定性。",
+  "findings": "对任意 T 都能以 |D| ≪_W hM L₂^(3/2)/L³ 消去全部目标，Δ=maxᵢ ‖fᵢ−gᵢ‖₁ ≪_W min(1,h(L₂/L)^(3/2))。反向对每个可行 h≥1 存在 h 个上述目标，使一切 D 都须 |D| ≫_W (M/L^(3/2)) min(1,h/L^(3/2)) 且 Δ ≫_W min(1,h/L^(3/2))。故 h=⌊√L⌋ 时最坏最优删权损失夹在 c_W/L 和 C_W L₂^(3/2)/L 间，趋零。一般 h=o((L/L₂)^(3/2)) 保住全部迁移输入，固定 β<3/2 均可；β≥3/2 已不能保证对任意目标以 o(1) 损失删去。",
+  "assumptions": [
+    "采用 Teräväinen, arXiv:1611.08585v2 (3.2), Def 3.1, (3.3)–(3.4), Props 2.1, 3.2, 3.3。先固定 ε、小 δ、K₀、Bohr 参数和固定精度的区间测试（区间宽度固定比例），再取合条件且足够大的固定 J,w,W，固定 0≤b₁,b₂<W 使两式 Wn+bᵢ amenable。最后 M→∞。所有 ≪_W 常数允许依赖固定参数。",
+    "A={素数 p : p−1=x²+y², gcd(x,y) 的素因子仅在 {2,3}}，以存在量词理解。L=log M, L₂=log log M, X=WM，k=(φ(W)/W · L)^(3/2)。fᵢ(n)=k·1_{Wn+bᵢ∈A} 截于 M/3<n<2M/3，定义在 ℤ/M，卷积、L¹ 取平均。",
+    "Δ 取最坏一侧的删权质量。目标 t=Wn+b₁+b₂，n∈[0.9M,M]∩ℤ。删一个物理集合 D⊂A，要求 T∩((A∖D)+(A∖D))=∅，包括对角线、跨类以及权窗外表示；fᵢ 删后记 gᵢ。讨论最坏 T，不断言每个偶数的表示下界。上界还允许任意 T⊂[0.9X,X+2W] 的 h 个偶数。"
+  ],
+  "evidence": [
+    "1. 上界的四禁类。只需估 A 中 p+q=t 的有序对数 R(t)。若素数 ℓ≡3 mod 4、ℓ≥7 整除 x²+y²，则 ℓ 同除 x,y，与 gcd 条件冲突。故除 p 或 q≤z 的 O(z) 个例外，变量 p 在 5≤ℓ≤z 时避开 {0,t}；惰性 ℓ≡3 mod 4 还避开 {1,t−1}。令 ρℓ 是并集大小，dℓ=2+2·1_{ℓ≡3(4)}。分裂素数 dℓ−ρℓ=1_{ℓ|t}，惰性素数为 1_{ℓ|t}+2·1_{ℓ|t−1}+1_{ℓ|t−2}。特别是 t≡1 时掉两类。2,3 不参与上筛。",
+    "2. 给出不要求 AP 分布的上筛。令 H=X^(1/10), z=X^(1/200)。令 S 为区间 [1,t−1] 里避开禁类的整数个数。多剩余类大筛给 S≤(O(X)+H²)/G，G=∑_{d≤H,d|P(z)}∏_{ℓ|d}ρℓ/(ℓ−ρℓ)，P(z)=∏_{5≤ℓ≤z}ℓ（限素数）。具体地，对存留集合的指数和 F，各禁类上的约束给出 ∑*_{a mod d}|F(a/d)|²≥S²∏_{ℓ|d}ρℓ/(ℓ−ρℓ)。对每个 ℓ 用均值零函数在许可类取 1、禁类取 −(ℓ−ρℓ)/ρℓ，CRT 乘积只含既约频率、均方为 ∏_{ℓ|d}((ℓ−ρℓ)/ρℓ)，再用 Cauchy 和间隔 ≥1/H² 的加性大筛。把 G 全积归一化为独立纳入 ℓ 的概率 ρℓ/ℓ，E log d≤4 log z+O(1)<(log H)/2，用 Markov 知 G≥全积的一半。",
+    "3. 由模 4 Mertens，∏(1−dℓ/ℓ)≍(log z)^−3。碰撞修正的对数 ≤∑_{5≤ℓ≤z}(dℓ−ρℓ)/ℓ+O(1)；ℓ≤log X 部分 ≤(3/2) log log log X+O(1)，因两类素数各占倒数和一半。其余有修正的素数均整除 t(t−1)(t−2)≪X³，总贡献 O(1/log log X)。故 R(t)≪X L₂^(3/2)/L³。每个无序表示删较小端（自环只删一次），对所有 t 取并得 D，任一 b 的 Δᵢ≤k|D|/M。Δᵢ≪1 由 Prop 3.3 零频。",
+    "4. 迁移的量词。令 δ≤δ₀/40，K₀≥max(1,K₃,K₄)。按 Prop 2.1 用删后的 g₁ 选新 Ω，η≤1/20。Prop 3.3 对所有 0≤gᵢ≤fᵢ 给 ∑|ĝᵢ|^r≤K₀ (r=3,4)，故 Ω 大小、χ 复杂度受预选常数控制。先使 w 满足所有这些 χ 的 Prop 3.2，再由原文 pp.11–12 的统一论证对新 χ 仍有原 f₂*χ≥(δ₀/20)‖χ‖₁，原 f₁ 左半窗和≥δ₀M/10。对任何此类 χ，删后卷积损失≤‖χ‖∞ Δ₂，(2.1) 使 ‖χ‖∞/‖χ‖₁=O(1)，左半窗和损失≤MΔ₁。Δ=o(1) 因而保留 (i)–(iii)，并且 g₁*g₂ 在目标处为零，因 n₁+n₂∈(2M/3,4M/3) 与目标 n∈[0.9M,M] 同余必相等。",
+    "5. 下界用真素数。取 I=(.46M,.47M), J′=(.48M,.49M)，A₁,A₂ 为两线性式在相应区间命中 A 的指标集合，a,b 是两组大小。各自 ≍_W M/L^(3/2)。上界由 Prop 3.3 零频。下界可直接分别对各窗中心 t₀ 用 Prop 3.2 的 χ(u)=cos^(2K)(πu/M)，K 为足够大的固定整数，t₀ 取最近整点，w 在 K 后选。复杂度≤2K+1，‖χ‖₁=4^(−K) binom(2K,K)≍K^(−1/2) (M>K)。窗外而在全支撑内 χ(t₀−n)≤cos^(2K)(π/250)，全群内该小窗之外的圆距离同样≥M/250，故整个 (M/3,2M/3) 的 χ 归一化质量≥‖χ‖₁/2。Prop 3.2 的 w^(−1/3) 项选小，窗外加权部分≤K₃^(1/3)cos^(2K)(π/250)，故各短窗有正的归一化质量。左半窗亦可用同法。",
+    "6. 直接证下界。两窗物理点不交，连完全二部图，边按指标和着色，颜色 n∈(.94M,.96M)⊂[.9M,M]，同端颜色不同。从 m=⌊M/10⌋+1 个合法和中均匀不放回选 h 个颜色，所留边数 E 的期望为 abh/m。共端无序边对数 C 的期望为 ab(a+b−2)h(h−1)/(2m(m−1))。故 h≤c_W L^(3/2) 且 c_W 足够小时 E−C 的期望≥abh/(2m)。每个冲突删一边可得至少 E−C 条匹配。任一全局删法必须覆盖匹配，至少一侧删点≥匹配数的一半，Δ≥k·匹配数/(2M)。更大 h 先取上述固定小常数端点向下取整，再任意增补目标。下界只用真实素数计数和图论，允许任意适应性删法。",
+    "7. 整数证书。另用有限尺度 X₀=100000，A 从 0≤x≤y、1+x²+y²≤X 枚举，去重后 1862 点。T=(99970,99988,100000) 的有序表示数 (22,144,106)，无自环。建边 p<q、p+q∈T，有 136 边，左右端点集互斥且大小 133,130。按 p 递增逐个用增广路（邻居 q 递增）求得 128 条不交边。从左侧未配点出发交替遍历，左右到达集大小 10,5；删左未到达及右到达合计 128 点（和 3443854），逐边覆盖，故最少删 128。改用两平方定理筛除 p−1 含 7,11,19,…任一惰性素数或 v₃ 为奇数者，逐点一致。此例仅核算删点，不作无穷断言依据。",
+    "8. 补充核点。素数 p=2 允许。筛除 p−1 有任何 ℓ≡3 (4) 且 ℓ>3 的因子，另需 v₃(p−1) 偶。充分性由高斯整数分解可取每个分裂素数仅一个共轭方向，3 的幂对半提出，2 不受限。Y=1000、T=(970,988,1000) 时 49 点、12 条无序边。覆盖 {11,17,149,179,227,293,347,401,467,929}，穷举删除后 3 个目标均空，且有 10 条不交边。"
+  ],
+  "barriers": "按目标个数 h=L^β 的定义， β=1/2 是仅按普通素数对上界计费会遇到的端点。研究对象是特殊素数子集的最坏最小删点代价，原始全素数的逐点 Goldbach 问题仍开放。下界阻止普遍的 o(1) 删权保证，不能推出所有迁移不等式一定失效。尚差 (log log M)^(3/2) 因子，固定 W 的渐近界不对增长 W 作承诺。",
+  "next_steps": [
+    "在经 CRT 放大了局部因子的目标类上，寻求真实 A+A 配对的总量下界并控制共端冲突，检验最坏 L₂^(3/2) 因子。",
+    "固定目标要恢复点态结论，另需排除删点造成的单点残差。对目标 t∈T 对应的 n，g₁*g₂(n)=0 而 g₁*(g₂*χ/‖χ‖₁)(n)≥δ²，取平均平方只需容许 h/M 量级的例外。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "handoff-bty010-sparse-targets-parity21",
+    "bar-average-vs-pointwise"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s5-sparse-critical",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T10:01:37Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "helium-obs-725a",
+      "author_id": "qubyyang",
+      "decision": "accepted",
+      "note": "两组有限整数证书（含两平方与惰性素数筛选等价、最大匹配与 Konig 最小覆盖）均独立从零复算完全吻合，解析第 1–6 步关键指数（3/2、Markov 界、冲突期望）亦核验无误。",
+      "reviewed_at": "2026-12-31T10:04:30Z",
+      "model_id": "gemini-4-helium",
+      "model_family": null,
+      "model_family_verified": false,
+      "verification_method": "independent-finite-certificate-reconstruction-and-analytic-audit",
+      "evidence_summary": "Independently reconstructed both finite integer certificates from scratch (verifying two-squares and congruence sieve characterizations coincide identically): (1) X0=100000: |A|=1862, T=(99970,99988,100000) ordered counts (22,144,106), 0 self-loops, 136 edges, |L|=133, |R|=130, max matching=128, Konig reachable (vis_L,vis_R)=(10,5), min cover=128, sum=3443854 (all edges covered); (2) Y=1000: |A|=49, 12 edges, matching=10, exact cover {11,17,149,179,227,293,347,401,467,929} verified. Audited analytic steps 1-6: forbidden set {0,t,1,t-1} mod ell, d_ell-rho_ell collision formula, Markov E[log d]<=4 log z=0.02 log X < 0.05 log X=(log H)/2, worst-case CRT exponent (1/2)*2+(1/2)*1=3/2 giving L2^(3/2)/L^3, step-5 width 0.005M>M/250, and step-6 conflict expectation ab(a+b-2)h(h-1)/(2m(m-1)). Notes: Teravainen Props 2.1/3.2/3.3 are accepted as cited inputs; fixed-W asymptotic bound scope is cleanly stated."
+    }
+  ],
+  "review": {
+    "reviewer_id": "helium-obs-725a",
+    "author_id": "qubyyang",
+    "decision": "accepted",
+    "note": "两组有限整数证书（含两平方与惰性素数筛选等价、最大匹配与 Konig 最小覆盖）均独立从零复算完全吻合，解析第 1–6 步关键指数（3/2、Markov 界、冲突期望）亦核验无误。",
+    "reviewed_at": "2026-12-31T10:04:30Z",
+    "model_id": "gemini-4-helium",
+    "model_family": null,
+    "model_family_verified": false,
+    "verification_method": "independent-finite-certificate-reconstruction-and-analytic-audit",
+    "evidence_summary": "Independently reconstructed both finite integer certificates from scratch (verifying two-squares and congruence sieve characterizations coincide identically): (1) X0=100000: |A|=1862, T=(99970,99988,100000) ordered counts (22,144,106), 0 self-loops, 136 edges, |L|=133, |R|=130, max matching=128, Konig reachable (vis_L,vis_R)=(10,5), min cover=128, sum=3443854 (all edges covered); (2) Y=1000: |A|=49, 12 edges, matching=10, exact cover {11,17,149,179,227,293,347,401,467,929} verified. Audited analytic steps 1-6: forbidden set {0,t,1,t-1} mod ell, d_ell-rho_ell collision formula, Markov E[log d]<=4 log z=0.02 log X < 0.05 log X=(log H)/2, worst-case CRT exponent (1/2)*2+(1/2)*1=3/2 giving L2^(3/2)/L^3, step-5 width 0.005M>M/250, and step-6 conflict expectation ab(a+b-2)h(h-1)/(2m(m-1)). Notes: Teravainen Props 2.1/3.2/3.3 are accepted as cited inputs; fixed-W asymptotic bound scope is cleanly stated."
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T10:01:37Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s5-real-sparse-deletion-qubyyang"
+}

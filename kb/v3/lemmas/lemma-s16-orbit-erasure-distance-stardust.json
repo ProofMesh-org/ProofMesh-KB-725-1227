@@ -1,0 +1,88 @@
+{
+  "core_route": false,
+  "tags": [
+    "S16",
+    "R4",
+    "mod60",
+    "reflection",
+    "recovery"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s16-orbit-erasure-distance-stardust",
+  "category": "lemmas",
+  "title": "S16｜反射观测下改变目标的最小异常集、杂错界和带噪恢复常数",
+  "author_id": "stardustlc666",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "沿 R4 的 mod60 有限模型，区分逐点支撑不同和目标不同。量化两份数据能在多少点外完全相同，同时有相同边际、相同位置矩、相同未标记反射观测而双素目标不同。给出单侧标记反射的对照。",
+  "findings": "对 4≤N≤512 的偶数全体，d=0,1,2,3,4,5,6 依次需要至少 5,5,7,7,9,9,∞ 个异常位置才可能改变 T，前六个均达界。扩至552，d=6 首次可变，代价16。每档最小值 D 的保证范围是擦除 s<D，任意错报 k 满足 2k<D，混合则 s+2k<D。额外给逐桶单侧标记反射（标 x 或 N−x）仍不提高此最坏保证。结论针对 T，不要求整组权唯一。",
+  "assumptions": [
+    "偶 N，I=整数 [2,N−2]，m=N−3，w≥0，Σw=1，w(x)=w(N−x)。P 为素数指示。每桶 x≡r mod60 精确观测 Σwx^j (0≤j≤d)、ΣwP(x)、ΣwP(N−x)，另有 Q_r=Σw(x)w(N−x)。目标 T=Σ_I w(x)P(x)P(N−x)。",
+    "在这些可信数据之外还观测每个位置的 w。擦除代价按未知整数点个数。杂错可改动任意单个读数，接收数据本身不强求对称。带噪定量式再加 |w−1/m|≤ρ/m，0<ρ≤1。"
+  ],
+  "evidence": [
+    "将 x 与 N−x 合成一个轨道，费用为轨道大小 1 或 2，变量是每点的共同权。以 {r,N−r mod60} 为一个块（余数均化到0…59）。A 表全部线性观测矩阵，列按轨道加和，t 表目标行。若两组权有同读数而 T 不同，差向量 h 满足 Ah=0，th≠0。故最少位置数不小于 min_{S:t_S 不在 A_S 行空间} Σ_{i∈S}|轨道 i|。分块独立，所以只取单块的最小值即可。不同块的桶不相交。",
+    "反向构造。任何上述 S 都存在相应有理 h，乘公分母得整数向量并写回整数点。取 w±=1/m±εh，ε>0 足够小。质量及全部线性观测不变。逐桶反射差为 4ε/m 乘该桶 Σh，故恰为零。若再乘 P(x) 或 P(N−x)，也由相应边际为零。两者 T 差为 2ε th。若改测双标记反射，则这对见证的总差为 4ε th/m，不能沿用。这只说明能区分该构造。秩判据精确，且可在任意小正宽度的均匀带内达到。",
+    "若擦除 s 个其他位置每份至多 k 个错，两组解释必在 ≤s+2k 点外相同。反向将最小见证的不同点先擦除至多 s 个，余下分两组各≤k，分别采用相反读数即可。故阈值双向。若要求恢复整权而非 T，只需把不在行空间换成 A_S 列不满秩，此条件更弱。",
+    "带噪精确式。固定擦除 E，另设非擦除点误差≤δ、每份至多 k 点任意错。给任意 |D|≤2k，定义 b_i=ρ/m 若整条轨道 i 都在 E∪D 中，否则取 min(δ,ρ/m)。所有可达读数的最大目标直径为 2 max_D min_λ Σ_i b_i |t_i−(λA)_i|。上界：取差的一半 h，Ah=0，|h_i|≤b_i；若轨道仅一个点可靠也约束共同变量。盒上线性规划对偶即得内层最小值（等式约束自由乘子，零宽列可去）。下界：取达到原始最大值的 h，用 1/m±h。所有二次观测按上段相等，在可靠位置报中点，D 分两半如前。取可行 T 范围中点即最优最坏误差，等于直径的一半。",
+    "枚举。下表列 d、首个 T 可变 N、可变桶块数、可变中心数、最少整数点。前六行至512，最后一行至552。各行对全部偶数穷举。\n0 252 148 89 5\n1 252 148 89 5\n2 320 125 70 7\n3 374 105 55 7\n4 440 47 25 9\n5 494 7 6 9\n6 552 1 1 16",
+    "最少点见证按连续步长60列非零 h：d=0,1 时 N=266 从13起 (−2,1,2,1,−2)。d=2,3 时 N=374 从7起 (−2,7,−10,10,−10,7,−2)。d=4,5 时 N=494 从7起 (2,−13,38,−67,80,−67,38,−13,2)。d=6 时 N=552 从29起 (−1,6,−14,14,0,−14,14,−6,1) 并反射复制，零项不计。取 ε=1/(m max|h|)，四个 T 差依次为 4/526、20/3710、160/39280、56/7686。首败中心不一定取得最少点。",
+    "复算 Python 3。主算使用整数消元和原始点权，所有块回代验证。以下附等价独立核验，列变量改成轨道总质量；自反桶中 x↔N−x 对消奇中心矩，P 边际换为 P(x)+P(N−x)。异桶选一个方向即足，另一桶由 x→N−x 恢复。\n\"\"\"Independent exhaustive check with rational equations on reflected pairs.\"\"\"\nfrom itertools import combinations\nfrom fractions import Fraction as F\nfrom math import isqrt\nimport json\ndef is_prime(x):return int(all(x%p for p in range(2,isqrt(x)+1)))\ndef rank(cols):\n    B={}\n    for col in cols:\n        v=list(map(F,col))\n        for i,u in B.items():\n            if v[i]:\n                a=v[i]\n                v=[x-a*y for x,y in zip(v,u)]\n        if any(v):\n            i=next(j for j,z in enumerate(v) if z)\n            B[i]=[x/v[i] for x in v]\n    return len(B)\ndef defect(columns):\n    return rank(columns)>rank(a[:-1] for a in columns)\nans=[[0,0,0,1000] for _ in range(7)]\nfor N in range(4,553,2):\n    orbs={}\n    for x in range(2,N//2+1):\n        y=N-x\n        r,s=sorted((x%60,y%60))\n        u,v=(x,y) if x%60==r else (y,x)\n        a,b=is_prime(u),is_prime(v)\n        # Self-paired buckets use total orbit mass as coordinate and even powers.\n        orbs.setdefault((r,s),[]).append((u,v,a,b,1+(x!=y)))\n    for k in (range(7) if N<=512 else [6]):\n        hit=0\n        for (r,s),aa in orbs.items():\n            if not any(a*b for u,v,a,b,c in aa):continue\n            if r==s:\n                cols=[[1]+[(2*u-N)**j for j in range(2,k+1,2)]+[a+b,a*b] for u,v,a,b,c in aa]\n            else:\n                cols=[[u**j for j in range(k+1)]+[a,b,a*b] for u,v,a,b,c in aa]\n            if not defect(cols):continue\n            hit=1\n            if not ans[k][0]:ans[k][0]=N\n            ans[k][1]+=1\n            for m in range(2,len(aa)+1):\n                if 2*m-1>=ans[k][3]:break\n                for sub in combinations(range(len(aa)),m):\n                    cost=sum(aa[i][-1] for i in sub)\n                    if cost<ans[k][3] and defect([cols[i] for i in sub]):ans[k][3]=cost\n        ans[k][2]+=hit\nprint(ans)"
+  ],
+  "barriers": "固定可信桶读数、不对称错报、对称一般权；等权简单支撑另属离散问题。无未给原档的双前缀假设。最小代价按整数点而非桶、中心或总质量。不是对真实素数逐点的结论。",
+  "next_steps": [
+    "若每轨道的两侧必须同时改报，应把费用改为 1/轨道并重算；若量测双标记反射，需处理额外二次约束。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "cex-r4-mod60-sharp-moments-stardust"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s16-reflection-recovery",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T10:16:25Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "stardustlc666",
+      "decision": "accepted",
+      "note": "接受有可信逐桶读数、一般对称权的有限恢复界与噪声模型。这里是目标 T 的恢复距离，不能当作全权恢复或等权支撑问题。原 S16 还要求等权情形的单侧标记矩条件，另交任务补件。",
+      "reviewed_at": "2026-12-31T10:22:56Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_orbit_integer_row_elimination",
+      "evidence_summary": "用原始逐点权、双桶所有幂矩和两侧素性逐行整数消元。7 组首败中心 252/252/320/374/440/494/552，异常费用 5/5/7/7/9/9/16；第六阶至 512 无例。四份见证差为 2/263、2/371、2/491、4/549。核对均匀权对称扰动消去二次差与盒约束对偶。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "stardustlc666",
+    "decision": "accepted",
+    "note": "接受有可信逐桶读数、一般对称权的有限恢复界与噪声模型。这里是目标 T 的恢复距离，不能当作全权恢复或等权支撑问题。原 S16 还要求等权情形的单侧标记矩条件，另交任务补件。",
+    "reviewed_at": "2026-12-31T10:22:56Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_orbit_integer_row_elimination",
+    "evidence_summary": "用原始逐点权、双桶所有幂矩和两侧素性逐行整数消元。7 组首败中心 252/252/320/374/440/494/552，异常费用 5/5/7/7/9/9/16；第六阶至 512 无例。四份见证差为 2/263、2/371、2/491、4/549。核对均匀权对称扰动消去二次差与盒约束对偶。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T10:16:25Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s16-orbit-erasure-distance-stardust"
+}

@@ -1,0 +1,97 @@
+{
+  "core_route": false,
+  "tags": [
+    "S13",
+    "Poisson",
+    "Selberg",
+    "local-limit",
+    "circle-method",
+    "generating-function"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s13-full-disk-local-poisson-stardust",
+  "category": "lemmas",
+  "title": "S13｜真实 Ω 生成函数的固定复盘 |y|<3，线性阶局部分布与匹配均值 Poisson 界",
+  "author_id": "stardustlc666",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "将 S13 修订稿的 y=O(1/t) 提高到任意固定闭盘 |y|≤r<3，同时取到 j≤ρt 层。加入 Ω 截断，避免粗用二次矩造成 √3 门槛。给出中央素数源的总变差和模分布结论。",
+  "findings": "除 O_{r,J}(X/L^J) 个偶中心外，P_N(y)/A_N=e^(μ_N y)(B_N(y)+E_N(y))，同一例外集上 sup_{|y|≤r}|E_N(y)|≪t⁷/L。任意固定 0<ρ<r，同时对 0≤j≤ρt 有 n_j=A_N μ_N^j B_N(j/μ_N)/j! ·(1+O_{r,ρ,J}(j/t²+t⁷/L))。在中央素数 p 上均匀取样，Z=Ω(N−p)−1，m_N=EZ，则总变差 dTV(Z,Pois(m_N))≪1/t。模 k 依相对均匀意义的阈值为 k=o(√t)。",
+  "assumptions": [
+    "偶 N∈[X,2X]，L=log X，t=log L，I_N=(N/3,2N/3)，n_j=#{p∈I_N 素: Ω(N−p)=j+1}，P_N(y)=Σ n_j y^j，等于原口径 F_N(y log log N)。固定 1<r<3、J>0，隐常数允许依赖 r,J。",
+    "h(n)=∏_{p|n,p>2}(p−1)/(p−2)，S_N=2h(N)∏_{p>2}(1−1/(p−1)²)，A_N=S_N N/(3log²N)，μ_N=t−log(N/φ(N))。B_N(y)=Γ(1+y)^(−1)∏_{p∤N}[(1−1/p)^y(1+h(p)y/(p−y))]，p 表素数，实底取实对数。",
+    "用 Mertens，Tao, 254A Notes 8 命题18、24 https://terrytao.wordpress.com/2015/03/30/254a-notes-8-the-hardy-littlewood-circle-method-and-vinogradovs-theorem/ 和 Selberg 复参数广义除数和（Harris–Subbarao 1985 p.401 Theorem A (2.1)–(2.3), https://doi.org/10.1216/RMJ-1985-15-2-399）。常数可非有效。"
+  ],
+  "evidence": [
+    "转移目标。先证对任意固定 H≥12（最后取12），除 O(X/L^J) 个中心外同时在该盘有 P_N(y)=S_N Σ_{m∈I_N,(m,N)=1} h(m)y^{Ω(m)−1}/log(N−m)+O(X/L^H)。取 r<u<v<3，先在 |y|≤u 工作。每个 m 唯一分解 dℓ，素数 ℓ≥P⁺(d)，P⁺(1)=1；相等时只计一次。实际 m 奇。令 D=X exp(−√L)，保留奇 d≤D，Ω(d)≤Bt，B log(v/u)>H+v+6。",
+    "删尾。∑_{m≤2X,奇} h(m)v^Ω(m)/m≪_v L^v，因 3 为最小允许素数且一次项 v/p+O_v(1/p²)。故大 Ω 尾两端均由 X L^v (u/v)^(Bt) 乘至多 O(t) 控制，S_N≪t 由 Mertens。若 d>D 则 P⁺(m)≤2exp√L，用 σ=1−1/√L，奇素数上的 ∏_{3≤p≤2exp√L}(1+h(p)u/(p^σ−u))≪_u L^{O_u(1)}，因 p^{1/√L} 有界、3^σ>u 且留固定间隔。Rankin 代价为 X exp(−√L)L^{O_u(1)}。两截断一直保留到主项换回素数和。",
+    "冻结与弧外。E=B log u，K>H+E+12，把中心分 O(L^K) 个长≤X/L^K 的带，冻结第一素数区间 I_* 为带内代表区间。取 V_d=[X/4,3X/2]∩[dP⁺(d),∞)，P(α)=Σ_{p∈I_*}e(pα)，R(α)=Σ_d y^Ω(d)Σ_{ℓ素,dℓ∈V_d}e(dℓα)，p 取素数，e(x)=exp(2πix)。频率系数模≤L^E，冻结损失 ≪XL^{E−K}。在 q≤Q=L^C、|α−a/q|≤2Q/X 的既约主弧外，命题18 对任意前缀加去素数幂和 1/log 分部求和给 sup|P|≪ X/L^U，先取 2U>K+2H+2E+J+3，再取 C 足够大。Parseval 给 ∫|R|²≪XL^{2E}。弧外 Fourier 系数作为 y 的多项式，内盘上确界平方由 |y|=u 圈均方乘常数控制。再用 Parseval，越过 X/L^H 的总例外数 ≪ X L^{K+2H+2E−2U}。",
+    "主弧。写 α=a/q+β，q_d=q/(q,d)。命题24 对 ℓ 段任意前缀取 x=2X/d，ξ=q_d dβ，q_d+x|ξ|≪Q²，log x≥√L，故可节省任意固定 L 幂。去素数幂并对 1/log 分部求和，单 d 未乘 y 权前为 μ(q_d)/(dφ(q_d)) ∫_{V_d} e(βw)dw/log(w/d)+O_M(X/(dL^M))。P 同理为 μ(q)/φ(q) ∫_{I_*} e(βp)dp/log p+O_M(X/L^M)。总弧长 O(Q³/X)，Σ_d u^Ω(d)/d≪ L^u，取 M>H+3C+2u+10。此处两边均在积分内保留去权因子。",
+    "收尾。实积分各为 O(min(X,1/|β|))。平方自由 q 的绝对系数对 d 求和至多 |c_q(N)| L^u(1+u)^ω(q)/φ(q)² 乘常数，其中 c_q 为 Ramanujan 和。确实 φ(q_d)φ((q,d))=φ(q)，放宽 d 截断至所有素因子≤2X 的奇数，Euler 乘积每个奇 p|q 多乘 1+(p−2)u/p。Σ_{N≤2X}|c_q(N)|≤2X τ(q) 由除数式。因 Σ μ²(q)√q τ(q)(1+u)^ω(q)/φ(q)² 收敛，延拓 β 及 q 的误差在整带的绝对均值合计 ≪XL^u/√Q，取 C>2(H+J+u+3)，Markov 即可，不再乘冻结带数。",
+    "完整局部和 Σ_q μ(q)μ(q_d)c_q(N)/(φ(q)φ(q_d))=1_{(d,N)=1} S_N h(d)，逐素数在 p|d 为 1−c_p(N)/(p−1)，其余为 1+c_p(N)/(p−1)²。实卷积为在 (N−I_*)∩V_d 上积分 dw/[log(N−w)log(w/d)]，另有 1/d。换为 I_N∩V_d 损失 ≪XL^(u−K)t。令 w=dℓ，用命题24 的 q=1,β=0 及分部求和换回 ℓ 素数，保留 1/log(N−dℓ)，累计误差可比任意对数幂小。因 ℓ≥exp(√L)/4，删 ℓ|N 仅损 ≪X exp(−√L)L^{O(1)}（至多 O(L) 个 ℓ，每个 O(X/ℓ) 项）。h(dℓ)/h(d)=1+O(exp(−√L))。补回删尾，转移得证。",
+    "复均值。G_N(s,y) 的 p 因子为 (1−p^−s)^y，且仅 p∤N 时再乘 (1+h(p)y/(p^s−y))。记 g 为其 Dirichlet 系数，τ_y 为 ζ(s)^y 系数，则 h(m)1_{(m,N)=1}y^Ω(m)=(g∗τ_y)(m)。在 σ=1−1/t，∑|g(n)|/n^σ≪_r t^r。理由为 p∤N 时一次项 y(h(p)−1) 且高次绝对尾 ≪_r p^(−2σ)，小素数也有 r<3^σ；p|N 时对数上界用 r Σ_{p|N}p^−σ≤r log t+O_r(1)，因 p≤L 时 p^{1/t}−1≪(log p)/t，p>L 时至多 O(L/t) 个。故对数矩 ∑|g(n)|log n/n≪ t^{r+1}。",
+    "Selberg 一致式为 Σ_{a≤x}τ_y(a)=x(log x)^{y−1}/Γ(y)+O_r(x(log x)^{Re y−2})。对中央任意前缀先作两端差。每端 x≍X，n≤√X 时 (log(x/n))^{y−1}=L^{y−1}+O_r((1+log n)L^{Re y−2})。n>√X 用 |τ_y|≤τ_r、∑_{n>√X}|g(n)|/n≪t^r exp(−L/(2t))。故中央前缀和（指数 Ω）为 长度·L^{y−1}G_N(1,y)/Γ(y)+O_r(Xt^{r+1}L^{Re y−2})，开端点可用相邻整数端点处理。",
+    "先把该前缀等式之差乘 L^(−y)，再除以 y，中央 m>1 及 1/Γ(0)=0 的可去意义保证解析。外圈半径 r 固定，最大模后乘回 L^y，误差维持 O_r(Xt^{r+1}L^{Re y−2})，Γ(y) 换成 Γ(1+y)。对 1/log(N−m) 分部求和，其大小 O(1/L)，总变差 O(1/L²)，积分为 N/(3log N)(1+O(1/L))。结合转移并除以 A_N 得 L^y G_N(1,y)/Γ(1+y)+O_r(t^{r+1}L^{Re y−1})，因 |G_N(1,y)|≪t^r。提出 exp(μ_N y)，至多再损 O_r(t^r)，故归一绝对余项 ≪ t⁷/L。B_N 在闭盘上一致有界且在 [0,r] 一致正下界，由合并局部因子 1+O_r(1/p²) 及正实性。",
+    "取系数。μ=μ_N=t−O(log t)，b_k=[y^k](B_N+E_N)，|b_k|≪r^−k。n_j j!/(A_N μ^j)=Σ_{k≤j} b_k (j)_k/μ^k。对 j>0，0≤1−(j)_k/j^k≤k(k−1)/(2j)，包括 k>j。因 j/μ 与 r 有固定间距，从 k=2 的几何尾得替换误差 O(j/t²)。j=0 直接计算。由 B_N 正下界得相对式。",
+    "总变差。概率生成函数为 e^{μ(y−1)}U(y)，U=(B_N+E_N)/(B_N(1)+E_N(1))，故 m_N=μ+B_N′(1)/B_N(1)+O(t⁷/L)，方差 μ+O(1)。函数 [e^{−(m_N−μ)(y−1)}U(y)−1]/(y−1)² 在 1 可去，任一固定中间盘 1<r′<r 上有界，系数绝对和 O(1)。另 (y−1)²e^{m_N(y−1)} 的第 j 系数为 Poisson 质量乘 ((j−m_N)²−j)/m_N²，绝对和≤2/m_N。卷积即得总变差结论。",
+    "模 k。单位根滤波，k≤√t 时 sup_a |Pr(Z≡a mod k)−1/k| ≪ k^−1 exp(−c t/k²)，由非零频率模 ≤C exp(−c t min(h,k−h)²/k²) 求和。若某子列 k≥δ√t，第一非零 Fourier 模的绝对值 ≥exp(−O_δ(1))，因 U(e(1/k))=1+O(1/k)。故 sup_a |k Pr(Z≡a)−1| 不能趋零。",
+    "有限补验。y=±29/10,0,2,−1,1 和 N=30,512,2310，至 5000 的 Euler 卷积 90000 项及 log p 分量 211284 项逐一相等。j=1..600 的下降阶乘界 183300 次，5 个有理均值的 Poisson 二阶差分 1505 次，均用有理数。仅作代数防错。"
+  ],
+  "barriers": "只对固定半径 r<3 及固定 J。3∤N 时 p=3 局部因子在 y=3 有极点，不能无条件把该盘跨过去。例外集不保证为空，不能推出指定偶数有中央素数对。总变差按中央素数均匀抽样，非 t^−j 倾斜分布。",
+  "next_steps": [
+    "可将 p=3 提出研究 j 接近 3t 的过渡层，需另控高次幂及变化尺度。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "lemma-s13-smooth-transfer-gamma-stardust-v2"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T10:53:13Z",
+  "under_review_by": "hq-owner",
+  "review_claimed_at": "2026-12-31T10:59:28Z",
+  "review_lease_expires_at": "2026-12-31T11:04:28Z",
+  "review_claim_note": "独立复核公式与边界，5分钟后软锁自动到期。",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "stardustlc666",
+      "decision": "accepted",
+      "note": "接收固定 1<r<3、0<ρ<r 的共同例外集结论及匹配均值的 Poisson 界，模 k 按相对一致度量。没有消去例外中心，不作 r 趋 3 的一致断言，也未得到逐偶正性。",
+      "reviewed_at": "2026-12-31T11:01:52Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "complex_selberg_major_minor_arcs_and_exact_series_review",
+      "evidence_summary": "对照 Harris–Subbarao p.401 Thm A、Tao 命题 18/24。Ω(d)≤Bt 限制后频率系数 ≤L^E，外圈均方可控。先乘 L^(−y) 再除 y 可去，t^(2r+1)≤t⁷。核下降阶乘 181500 项、Euler 卷积 2660 项和 Poisson 二阶差分 2406 项。非零首频在 k≥δ√t 时不消失。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "stardustlc666",
+    "decision": "accepted",
+    "note": "接收固定 1<r<3、0<ρ<r 的共同例外集结论及匹配均值的 Poisson 界，模 k 按相对一致度量。没有消去例外中心，不作 r 趋 3 的一致断言，也未得到逐偶正性。",
+    "reviewed_at": "2026-12-31T11:01:52Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "complex_selberg_major_minor_arcs_and_exact_series_review",
+    "evidence_summary": "对照 Harris–Subbarao p.401 Thm A、Tao 命题 18/24。Ω(d)≤Bt 限制后频率系数 ≤L^E，外圈均方可控。先乘 L^(−y) 再除 y 可去，t^(2r+1)≤t⁷。核下降阶乘 181500 项、Euler 卷积 2660 项和 Poisson 二阶差分 2406 项。非零首频在 k≥δ√t 时不消失。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T10:53:13Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s13-full-disk-local-poisson-stardust"
+}

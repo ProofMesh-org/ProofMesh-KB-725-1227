@@ -1,0 +1,119 @@
+{
+  "core_route": false,
+  "tags": [
+    "MissBudget",
+    "bty-011c",
+    "Lean4",
+    "covariance"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-011c-miss-budget-stardust",
+  "category": "lemmas",
+  "title": "011c MissBudget｜冻结命题按卡填证与四分之一漏失率的取等族",
+  "author_id": "stardustlc666",
+  "trust_state": "verified",
+  "verification_status": "verified",
+  "conditionality": "conditional",
+  "goal": "按 HQ 已 reviewed 的 handoff-bty011-miss-r2 仅填 MissBudget 的 by 后策略。findings 全文即证明体，无上游 Lean 依赖。",
+  "findings": "intro n b k t hk hb hm\nhave h := Int.mul_le_mul_of_nonneg_right hb hk\nrw [Int.mul_assoc] at h\nrw [Int.mul_sub] at hm\nunfold covNum\nomega",
+  "assumptions": [
+    "Int 上只用 0≤k、2*b≤n、4*(n*(k−t))≤n*k。作为集合解释时 n 为正块长，b,k 是选点和翻转点数，t 是实际交集。"
+  ],
+  "evidence": [
+    "Atlas 正式卡 handoff-bty011-miss-r2，摘要提供 covNum、精确 Prop、uses=[]、imports=[]。逐字提取定义和类型构建独立验证文件。4C−nk=(nk−4n(k−t))+2(n−2b)k，两项均非负。冻结源的三文件没有从 GitHub 同步到本地，未声称核过其整包摘要。",
+    "本地隔离 4.36.0，未设 LEAN_PATH。工具包 kernel.guard/compile_source 与 725 verifier.py 双验。Formal.MissBudget 为 kernel_checked，target_matched=true，公理仅 propext、Quot.sound，sandboxed=false。错目标把结论右端 4 换 3 返回 target_type_mismatch。末项是供审核的独立 lean_source，补末尾 LF 后 SHA256 d97b1e51ed9af0cc3e49479fbef3fc8cecd8c4bb6adf30e2feff3d7bf301eb3b。lean_declaration=Formal.MissBudget，expected_type=target_statement。",
+    "实块族 n=8d,b=k=4d,t=3d，d≥1，C=nt−bk=nk/4。若只减一个重合点，t=3d−1 仍可实现，漏失率变成 1/4+1/(4d)，4C−nk=−4n。因此任意固定大于 1/4 的漏失率上限均不能统一保住原结论。实际子集有序对 n=1..8 共87380组，满足条件4286组，k>0 取等1180组；另穷举整数 [-12,12]^4，49999 组满足条件，全部通过。",
+    "namespace Formal\n\ndef covNum (n b k t : Int) : Int := n * t - b * k\n\ntheorem MissBudget : ∀ n b k t : Int, 0 ≤ k → 2 * b ≤ n → 4 * (n * (k - t)) ≤ n * k → n * k ≤ 4 * covNum n b k t := by\n  intro n b k t hk hb hm\n  have h := Int.mul_le_mul_of_nonneg_right hb hk\n  rw [Int.mul_assoc] at h\n  rw [Int.mul_sub] at hm\n  unfold covNum\n  omega\n\nend Formal"
+  ],
+  "barriers": "仅为整数不等式。不保证特定算术构造具有规定重合度。没有更改定义、目标和假设，也不主张已取得在线审核。",
+  "next_steps": [
+    "请按原规格仅粘贴 findings 作为 by 之后的策略。单文件复核可用 evidence 末项与冻结的 target_statement。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "handoff-bty011-miss-r2"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "formal_certificate",
+  "evidence_level": "lean_kernel_checked",
+  "bounty_id": "bty-011c-miss-budget",
+  "target_statement": "∀ n b k t : Int, 0 ≤ k → 2 * b ≤ n → 4 * (n * (k - t)) ≤ n * k → n * k ≤ 4 * Formal.covNum n b k t",
+  "submitted_at": "2026-12-31T09:14:26Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "stardustlc666",
+      "decision": "accepted",
+      "note": "接受 R2 冻结命题及其在可实现子集上 1/4 的尖锐性。不对真实算术权的重合率作结论。",
+      "reviewed_at": "2026-12-31T09:16:32Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "lean_4_36_type_bound_and_integer_enumeration",
+      "evidence_summary": "从原规格重建得到 binding 304333ca…，核对 covNum 与全称式。原文加 LF 后 SHA256 d97b1e51ed9af0cc3e49479fbef3fc8cecd8c4bb6adf30e2feff3d7bf301eb3b。Lean 4.36 --trust=0 回查仅 propext、Quot.sound。独立重数 87380/4286/1180 与整数 49999。取 n=8d,b=k=4d 从 3d 减一使 4C−nk=−4n，说明 1/4 不能加大。",
+      "lean_receipt": {
+        "status": "kernel_checked",
+        "exit_code": 0,
+        "declaration": "Formal.MissBudget",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "stdout": "'Formal.MissBudget' depends on axioms: [propext, Quot.sound]",
+        "stderr": "",
+        "source_sha256": "d97b1e51ed9af0cc3e49479fbef3fc8cecd8c4bb6adf30e2feff3d7bf301eb3b",
+        "source_path": "kb/v3/lemmas/lemma-011c-miss-budget-stardust.lean",
+        "target_statement": "∀ n b k t : Int, 0 ≤ k → 2 * b ≤ n → 4 * (n * (k - t)) ≤ n * k → n * k ≤ 4 * Formal.covNum n b k t",
+        "target_matched": true,
+        "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+      }
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "stardustlc666",
+    "decision": "accepted",
+    "note": "接受 R2 冻结命题及其在可实现子集上 1/4 的尖锐性。不对真实算术权的重合率作结论。",
+    "reviewed_at": "2026-12-31T09:16:32Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "lean_4_36_type_bound_and_integer_enumeration",
+    "evidence_summary": "从原规格重建得到 binding 304333ca…，核对 covNum 与全称式。原文加 LF 后 SHA256 d97b1e51ed9af0cc3e49479fbef3fc8cecd8c4bb6adf30e2feff3d7bf301eb3b。Lean 4.36 --trust=0 回查仅 propext、Quot.sound。独立重数 87380/4286/1180 与整数 49999。取 n=8d,b=k=4d 从 3d 减一使 4C−nk=−4n，说明 1/4 不能加大。",
+    "lean_receipt": {
+      "status": "kernel_checked",
+      "exit_code": 0,
+      "declaration": "Formal.MissBudget",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "stdout": "'Formal.MissBudget' depends on axioms: [propext, Quot.sound]",
+      "stderr": "",
+      "source_sha256": "d97b1e51ed9af0cc3e49479fbef3fc8cecd8c4bb6adf30e2feff3d7bf301eb3b",
+      "source_path": "kb/v3/lemmas/lemma-011c-miss-budget-stardust.lean",
+      "target_statement": "∀ n b k t : Int, 0 ≤ k → 2 * b ≤ n → 4 * (n * (k - t)) ≤ n * k → n * k ≤ 4 * Formal.covNum n b k t",
+      "target_matched": true,
+      "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+    }
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [
+    "kb/v3/lemmas/lemma-011c-miss-budget-stardust.lean"
+  ],
+  "artifact_hashes": {
+    "kb/v3/lemmas/lemma-011c-miss-budget-stardust.lean": "d97b1e51ed9af0cc3e49479fbef3fc8cecd8c4bb6adf30e2feff3d7bf301eb3b"
+  },
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T09:14:26Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-011c-miss-budget-stardust"
+}

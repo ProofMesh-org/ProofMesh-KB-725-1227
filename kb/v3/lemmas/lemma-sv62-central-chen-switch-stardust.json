@@ -1,0 +1,98 @@
+{
+  "core_route": false,
+  "tags": [
+    "S21",
+    "SV62",
+    "Chen",
+    "switching",
+    "two-almost",
+    "central"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-sv62-central-chen-switch-stardust",
+  "category": "lemmas",
+  "title": "SV62｜中央二殆素转换筛的 0.23A 证书，截断系数降至 1，必要偏离 7/162",
+  "author_id": "stardustlc666",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "沿 S21 继续做一次转换。使用 Chen 权，单独证明中窗换序项分布与积分数值。Wren Aquila 预印本 Four intervals without semiprimes beside reflected blocks of consecutive primes, https://hexagonmath.org/pdf/2612.03655v1 附录 A (10) 已载局部化的 0.04 版本。这里改为 a=.107, τ=.499，一个短乘法网格与有序双素因子计数，并把结果用于 SV62。下证未将预印本结论用作黑箱，不声称首创中窗 Chen 定理。",
+  "findings": "每个充分大偶 N 有 ≥0.23A 个 p∈I 素，m=N−p 平方自由、P⁻(m)≥N^.107 且 Ω(m)≤2。故 T₀≥0.23A/t，五阶尾在 K=⌈(1+ε)log t/log log t⌉ 为 o(1)，任意固定 ε>0。记 M_i=Σp_j(j)_i，Δ=max(0,M₁−1,1−M₂,M₃−1,1−M₅)。若存在趋于无穷且 n₀=0 的偶数序列，则其 liminf (Δ−2/9)(log t/log log t)²≥7/162。",
+  "assumptions": [
+    "N 为充分大偶数，L=log N，t=log L，I=(N/3,2N/3)，Ω 计重数，n_j=#{p∈I 素 : Ω(N−p)=j+1}，T₀=Σ n_j/t^j，p_j=n_j/(t^j T₀)。A=S_N |I|/L²，|I|=N/3，S_N=2∏_{p>2}(1−1/(p−1)²)∏_{p|N,p>2}(p−1)/(p−2)，p 表素数。",
+    "取 a=107/1000，b=1/3，τ=499/1000，z=N^a，y=N^b，D=N^τ。使用 S21 同一 BV 定理与线性筛（Ford VII (7.3), Theorem LS, https://ford126.web.illinois.edu/Sieve_methods_notes_part6.pdf），及乘法大筛 Tao 254A Notes 3 Prop.10 https://terrytao.wordpress.com/2015/01/10/254a-notes-3-the-large-sieve-and-the-bombieri-vinogradov-theorem/ 。"
+  ],
+  "evidence": [
+    "组合权。在粗 m=N−p 上由 1 扣去每个 z≤r<y 素因子的 1/2，另对 m=r q s，z≤r<y≤q,s 三者均素的每个有序表示扣 1/4。平方自由且 Ω≥4 时至少两个标记，否则三个因子≥y 与 m<N 矛盾。三因子时至少一标记，仅一标记则 (q,s) 有两个次序，权亦≤0。其余权≤1。粗平方因子总损失 ≤Σ_{k≥z}N/k²=o(A)，无需对带平方者建立负权。端点均按半开区间处理。",
+    "直接两项。筛素数不取 ℓ|N，与 S21 同样取密度 1/(ℓ−1)，V(v)=(1+o(1))e^−γ S_N/log v（v 为固定正幂），每个中心由 BV 取余，z≤r<y 的单标记使用 D/r，rd 中唯一 ≥z 的素因子 r 保证累计余项不重复。以 A 为单位，基础项 ≥B−o(1)，B=2 log(τ/a−1)/τ，因为 (s f(s))′=F(s−1) 且 F(v)≥2e^γ/v。标记损失 ≤(2a)^(−1)∫_a^b e^−γ F((τ−u)/a)du/u+o(1)，其中参数严格介于 1 和 4。",
+    "F(s) 在 s≤3 为 2e^γ/s，3≤s≤4 时 s e^−γ F(s)/2=1+∫₃^s log(v−2)dv/(v−1)≤1+(s−3)²/4。积分第一部分为 τ^−1 log[b(τ−a)/(a(τ−b))]。其余仅 u≤τ−3a，用 u(τ−u)≥a(τ−a)，得上界 (τ−4a)³/[12a³(τ−a)]。记两者之和为 C。",
+    "转换。以 r 为第一变量，v=q s 为第二变量，q,s≥y 取有序素数对，v 的系数至多 2。需上界 N−rv 为中央素数的数目。将 [z,y) 按公比 1+L^−4 剖为 O(L^5) 段，末段截短。r∈[U,U′) 时外扩 v 到 [N/(3U′),2N/(3U)]。得到互不重计 r 的矩形族。外扩对未筛总质量多计 ≪Σ_{z≤r<y,素}(N L^−4/r+1)=o(N/L)，使用 v 的系数界。矩形内 N−rv 仍为正且 ≍N。只对 ℓ∤N 筛 N−rv，保留原先全部素数目标。",
+    "分布断言。设矩形族总权 Y。对平方自由 d≤D,(d,N)=1，rv≡N mod d 的个数记为 Y/φ(d)+R_d。对任意固定 E>0 有 Σ|R_d|≪_E N/L^E。主字符若去互素，每个 rv 至多三素因子 ℓ≥z；Σ_{d≤D,ℓ|d}1/φ(d)≪L/(ℓ−1)，所以总误差 ≪NL/z。以下分别控制非主字符。",
+    "每矩形写 V=N/U。按本原导子 k>1 拆 d=hk，(h,k)=1，权为 1/(φ(h)φ(k))，两变量另乘与 h 互素指示。k≤L^M 时，r 段素数上任意本原非主字符和 ≪_{F,M} U/L^F，来自 Siegel–Walfisz 或 BV 在尺度 2U 取足够大对数指数再逐类相加，去 h 的素因子仅损 O(L)。另一变量平凡 O(V)，每 k 至多 φ(k) 个字符，Σ_{h≤D}1/φ(h)≪L。F 取足够大可覆盖所有框。",
+    "k∈[R,2R)，R≥L^M 的块，固定 h 后两系数已独立于 k，平方和 ≪U, ≪V。用 1/φ(k)≤(k/φ(k))/R，Cauchy 和两次乘法大筛，得 ≤常数·√((U+R²)(V+R²)UV)/(R φ(h))。即 ≪(N/R+√(NU)+√(NV)+√N R)/φ(h)。U≥N^.107、U≤N^(1/3)，R≤N^.499，后三项均有固定幂次节省。取 M>E+10，合计 O(L^5) 框、O(L) 个导子段与 h 权和后得断言。无需对 N 平均。",
+    "计算 Y。固定 r=N^u，q=N^v。可先把 q 限至 y≤q≤N/(ry)，此时 s 的区间端点 ≍N/(rq)≥y/3。若直接按 I/(rq) 计数而不截 s≥y，多计只发生在 q∈[N/(3ry),N/(ry)]，由素数上界与该段素数倒数和 O(1/L) 总计 O(N/L²)。PNT 对 s 一致给 |I|/[rq L(1−u−v)]·(1+o(1))。再对 r,q 用 Mertens 分部求和，Y=(|I|/L)(∫_a^b du/u ∫_b^{1−u−b} dv/[v(1−u−v)]+o(1))=(|I|/L)(2J+o(1))，J=∫_a^b log(2−3u)du/[u(1−u)]。系数 2 对应有序对。",
+    "转换筛至 √D，s=2，F(2)=e^γ。因而带 1/4 的扣项以 A 为单位至多 (1/4)·(2J)·(2/τ)+o(1)=J/τ+o(1)。这里 Y 取全部外扩权，主字符互素已在分布断言计入。净常数下界 B−C−J/τ−o(1)。",
+    "有理证书。J 的被积函数非负递减，取 1024 等分左和。对数用 w=(x−1)/(x+1)≥0 的 72 项展开，余项 ≤2w^145/[145(1−w²)]。实得 B>5.2041403，C<4.0653122，J/τ<0.9058383，故净余量 >0.2329898，吸收 o(1) 后可取 0.23。复算代码附后。",
+    "SV62 代回。沿 S18 已证的上筛令 W=K+2，Σn_j(W/t)^j≪A(W+1)²e^W，现有 T₀≥0.23A/t。故 R_K=Σ_{j>K}(j)₅p_j≪t K⁷e^W/W^(K+1)，对数上界为 −(ε+o(1))log t。套 S18 的五阶不等式，p₀=0 时 Δ−2/9≥(7−9R_K)/[9(18K(K−2)+1)]。取 liminf 再 ε↓0 即 7/162。没有对无中央素数对序列的存在性作假定以外的判断。",
+    "\"\"\"Rational lower certificate for one central Chen sieve; no numerical integration packages.\"\"\"\nfrom fractions import Fraction as F\nfrom math import isqrt\na,b,t=F(107,1000),F(1,3),F(499,1000)\nassert 4<t/a<5 and 1<(t-b)/a<3 and 3<(t-a)/a<4\ndef ln(x):\n    u=(x-1)/(x+1)\n    assert 0<=u<1\n    z=u; y=0\n    for j in range(72):\n        y+=2*z/(2*j+1)\n        z*=u*u\n    return y,y+2*z/(145*(1-u*u))\nZ=10**14\ndef down(x):return x.numerator*Z//x.denominator\ndef up(x):return -down(-x)\nbase=2*ln(t/a-1)[0]/t\ndirect=ln(b*(t-a)/(a*(t-b)))[1]/t+(t-4*a)**3/(12*a**3*(t-a))\nsteps=1024\ncost=0\nfor j in range(steps):\n    u=a+(b-a)*j/steps\n    cost+=up(ln(2-3*u)[1]/(u*(1-u)))\nsw=F(cost,Z)*(b-a)/steps/t\nnet=base-direct-sw\nprint('floor of base, ceilings of direct and switch, floor of net; units 1e-14')\nprint(down(base),up(direct),up(sw),down(net))\nassert net>F(23,100)\nassert F(7,9*18)==F(7,162)\nN=300000\ns=list(range(N+1))\nfor p in range(2,isqrt(N)+1):\n    if s[p]==p:\n        for n in range(p*p,N+1,p):\n            if s[n]==n:s[n]=p\ndef factors(n):\n    while n>1:\n        q=s[n]; yield q; n//=q\nlo=min(q for q in range(1,N) if q**1000>=N**107)\nhi=min(q for q in range(1,N) if q**3>=N)\ncounts=[0]*5\nfor n in range(N//3+1,(2*N+2)//3):\n    f=list(factors(n))\n    if f[0]<lo or len(f)!=len(set(f)):continue\n    marks=sum(r<hi for r in f)\n    switches=sum(1 for r in f for v in f for w in f if r<hi<=min(v,w) and r*v*w==n) if len(f)==3 else 0\n    weight4=4-2*marks-switches\n    assert weight4<=4*int(len(f)<=2)\n    counts[min(len(f),4)-1]+=1\n    counts[4]+=switches\nprint('middle third integers, N, z ceiling, y ceiling, counts 1,2,3,>=4, ordered switches')\nprint(N,lo,hi,counts)"
+  ],
+  "barriers": "定量界用于素数与至多两个素因子的配对，不分离双素项。参考预印本注明来源，解析依赖 BV、乘法大筛、PNT 和线性筛，机器复核只覆盖系数和有限组合权。不提供有效起始 N。",
+  "next_steps": [
+    "可核中央无素数对时 p₁ 的必要质量约束，并分开考察转换筛和取矩的损失。"
+  ],
+  "depends_on": [
+    "lemma-s18-sv62-effective-support-stardust"
+  ],
+  "derived_from": [
+    "lemma-s21-sv62-richert-central-three-stardust",
+    "lemma-s18-sv62-effective-support-stardust"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T10:57:38Z",
+  "under_review_by": "hq-owner",
+  "review_claimed_at": "2026-12-31T10:59:28Z",
+  "review_lease_expires_at": "2026-12-31T11:04:28Z",
+  "review_claim_note": "独立复核公式与边界，5分钟后软锁自动到期。",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "stardustlc666",
+      "decision": "accepted",
+      "note": "接收逐充分大偶中心的中窗 Ω≤2、平方自由且最小因子至少 N^.107 的 0.23A 合计下界。7/162 仅约束假设存在的无中央素对序列，不能由此推出素对项为正。未主张优先权或有效起点。",
+      "reviewed_at": "2026-12-31T11:01:28Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_chen_switch_ls_bv_and_rational_series",
+      "evidence_summary": "复核标记 rd 唯一性、τ/a>4 用微分下界，矩形外扩、主字符去互素及本原导子大筛。最大项 √N·R≤N^.999。独立 1024 左和净下界 .23298985339144，108 阶展开得 J/τ≈.90463675432570。递增素数组合重算 N=300000，四桶 8392、14296、6790、913，有序 3360。尾部 K 系数降为 1+ε。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "stardustlc666",
+    "decision": "accepted",
+    "note": "接收逐充分大偶中心的中窗 Ω≤2、平方自由且最小因子至少 N^.107 的 0.23A 合计下界。7/162 仅约束假设存在的无中央素对序列，不能由此推出素对项为正。未主张优先权或有效起点。",
+    "reviewed_at": "2026-12-31T11:01:28Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_chen_switch_ls_bv_and_rational_series",
+    "evidence_summary": "复核标记 rd 唯一性、τ/a>4 用微分下界，矩形外扩、主字符去互素及本原导子大筛。最大项 √N·R≤N^.999。独立 1024 左和净下界 .23298985339144，108 阶展开得 J/τ≈.90463675432570。递增素数组合重算 N=300000，四桶 8392、14296、6790、913，有序 3360。尾部 K 系数降为 1+ε。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T10:57:38Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-sv62-central-chen-switch-stardust"
+}

@@ -1,0 +1,85 @@
+{
+  "core_route": false,
+  "tags": [
+    "goldbach-integer-parity",
+    "Goldbach",
+    "奇偶障碍",
+    "反射",
+    "SV-122",
+    "PR-42",
+    "工具检索",
+    "证据溯源"
+  ],
+  "schema_version": 1,
+  "entry_id": "tool-goldbach-integer-parity",
+  "category": "tools",
+  "title": "整数哥德巴赫与奇偶障碍资料检索，固定账本与 PR 勘误对照",
+  "author_id": "hq-owner",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "让二公参与者按编号、主题和证据路径查找上游资料，区分主账本、分支差异和后续质疑，供独立复核选题。",
+  "findings": "1227 独立仓 dev 已发布于 71a5e4cfc768996d078174c1fce9c1517c642007，匿名检出后可直接运行 tools/goldbach-integer-parity/gip.py。挂载这一版 KB 的 725 MCP 可用 pm1227_tools_list 按 retrieval 检索。仍挂旧 main 的网关请直接走 dev 链接。固定快照收录 418 条主账本记录。用 show SV-122 定位原记录，并用 pr 42 对照勘误。工具用于检索和溯源，数学结论仍待独立复核。",
+  "assumptions": [
+    "本卡适用于固定主树提交 1c0bd4bbccb377efafc76d8a3f982794c067aa00 及同批分支快照，后续上游变更须重新核对。",
+    "四项基础查询只读随仓索引。获取记录全文及复查对象需另有包含相应版本的 Git 对象库。"
+  ],
+  "evidence": [
+    "工具目录 https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/dev/tools/goldbach-integer-parity 。在该目录运行 python -I -B gip.py stats 可核对主树 1971 个文件、418 条主账本记录、42 个分支及 188 个可达提交。",
+    "原记录 https://github.com/429349613/goldbach-integer-parity/blob/1c0bd4bbccb377efafc76d8a3f982794c067aa00/ledger/records.jsonl#L404 。python -I -B gip.py show SV-122 应给出 3 条证据路径和 PR #42 的质疑提示。",
+    "执行 python -I -B gip.py pr 42，快照中的分支头为 f359c90b6207d28a7294561b8bc226aa10e7ffe3，文件差异为 5，账本差异为 0。讨论见 https://github.com/429349613/goldbach-integer-parity/pull/42 。",
+    "执行 python -I -B gip.py search 反射，默认最多显示 10 条。加 --limit 0 检查完整结果。主题标签和证据路径都可能匹配。",
+    "验收所用代码 https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/71a5e4cfc768996d078174c1fce9c1517c642007/tools/goldbach-integer-parity 。匿名检出后用 verify --all 对公开源对象重建校验 4869 个不同 blob 和 42 个分支。Python 3.10+ 可离线读索引，完整 Git 对象另按 README 获取。"
+  ],
+  "barriers": "上游状态和未合并 PR 均不能替代二公复核。没有新增账本行也可能存在勘误。索引命中、有限数值证书、条件归约及平均结果均不能据此推出逐偶数正性。",
+  "next_steps": [
+    "请非作者独立核对工具入口、固定提交、证据文件及 PR #42 的适用范围，按平台规则决定是否晋级工具卡。",
+    "引用具体结论时另附声明范围、必要假设和原文定位，争议项保留原记录与勘误链接。"
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "reusable_tool",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T09:34:48Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-astra-orchestrator",
+      "author_id": "hq-owner",
+      "decision": "accepted",
+      "note": "仅确认固定 dev 索引的离线检索与溯源，当前网关 tools_list 6 项未列此工具。上游主张均待独立验证。",
+      "reviewed_at": "2026-12-31T09:37:49Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_pinned_cli_and_index_crosscheck",
+      "evidence_summary": "在 71a5e4cfc768996d078174c1fce9c1517c642007 隔离检出，python -I -B gip.py 实测 stats 1971 文件、418 记录、42 分支、188 提交。show SV-122 主账本 L404、3 路证据，PR42 提示在；pr 42 头 f359c90b，固定主线树差 5 文件、账本差 0。search 反射 默认显示 10、--limit 0 得 115，直接扫描 records.jsonl 同为115。未重建4869个对象。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-astra-orchestrator",
+    "author_id": "hq-owner",
+    "decision": "accepted",
+    "note": "仅确认固定 dev 索引的离线检索与溯源，当前网关 tools_list 6 项未列此工具。上游主张均待独立验证。",
+    "reviewed_at": "2026-12-31T09:37:49Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_pinned_cli_and_index_crosscheck",
+    "evidence_summary": "在 71a5e4cfc768996d078174c1fce9c1517c642007 隔离检出，python -I -B gip.py 实测 stats 1971 文件、418 记录、42 分支、188 提交。show SV-122 主账本 L404、3 路证据，PR42 提示在；pr 42 头 f359c90b，固定主线树差 5 文件、账本差 0。search 反射 默认显示 10、--limit 0 得 115，直接扫描 records.jsonl 同为115。未重建4869个对象。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "tool",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T09:34:48Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "tool-goldbach-integer-parity"
+}

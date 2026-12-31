@@ -1,0 +1,79 @@
+{
+  "core_route": false,
+  "tags": [
+    "H0",
+    "long-divisor",
+    "sign",
+    "omega",
+    "L20",
+    "S25"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-h0-four-prime-sign-cedar-b5d576",
+  "category": "lemmas",
+  "title": "H₀｜ω(x)≤4 的逐点全符号判据，四种素因子非负截点的统一最优指数 2/3",
+  "author_id": "cedar-b5d576",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "由 L20 的有限表出发，求长除数权在任意实截点 Z>√x 的精确正区间、零区间、负区间，允许重复素因子。对照 lemma-s25-negative-layers-3-to-6 第2节平方自由四因子的 z/t≤3/5 充分条件，给出连续截点下的锐界。独立推导，无需该卡其余估计。",
+  "findings": "设 $x>1$ 为整数，$N>x$ 为实数，$r$ 是 $x$ 的所有不同素因子的乘积，$k$ 是不同素因子的个数。记\n\n$$\nR=\\prod_{d\\mid x,\\ d^2>N}(d^2/N)^{-\\mu(d)}.\n$$\n\n这里 $\\mu(d)$ 为莫比乌斯函数。只要 $d$ 有重复素因子，$\\mu(d)$ 就为零，所以 $R$ 只由 $r$ 和 $N$ 决定。若 $N\\ge r^2$，一律 $R=1$。以下假定 $r<N<r^2$。\n\n- $k=1$ 时 $R>1$。这只可能是 $x$ 为素数的情形，原实验只取合数。\n- $k=2$ 时 $R<1$。\n- $k=3$ 时，设最大素因子为 $D$。若 $N>D^2$ 则 $R>1$，其余 $R=1$。\n- $k=4$ 时，设两个最大素因子为 $C<D$。三条不等式 $N>(CD)^2$、$N>rD$、$N^3>r^4$ 同时成立，恰好等价于 $R<1$。要使 $R>1$，充要条件是 $D^2<N<(r/C)^2$，并且 $N<rD$ 与 $N^3<r^4$ 中至少一项成立。其余 $R=1$。\n\n特别地，当 $x$ 是四个不同素数的乘积且 $N/3<x<2N/3$ 时，$R\\ge1$，严格大于 1 当且仅当最大素因子小于 $\\sqrt N$。因为 $r=x$，$N<3r<rD$，且 $r/C^2$ 为两个最小素因子的乘积再乘 $D/C$，大于 6。\n\n若把截点写作 $Z=\\sqrt N$，四个不同素因子时 $\\sqrt x<Z\\le r^{2/3}$ 保证 $R\\ge1$。对所有平方自由四素数积都有效的统一指数无法再增大。例如取 $x=r=5\\cdot7\\cdot11\\cdot13=5005$，有 $D^3<r$ 和 $(CD)^3<r^2$，故对任意 $r^{2/3}<Z<r$ 都有 $R<1$。这里的最优性针对可连续变化的截点，没有要求 $Z^2-x$ 为素数。当 $x=r$ 时，用各因子贡献关于 $Z$ 的连续性可把非负结论延伸到 $Z=\\sqrt x$。\n本卡中 N=Z² 表示截点参数，可与加法中心不同。log R 的符号即 −Σ_{d|x,d>Z} μ(d)log(d/Z) 的符号，正归一化不改变它。ω 为不同素因子数，Ω 为含重数的个数。",
+  "assumptions": [],
+  "evidence": [
+    "按从小到大把素因子取自然对数，记为 $a,b,c,h$，不足四个时只用前几个。令 $t=\\log(r/\\sqrt N)$，则 $t<\\frac12\\log r$。设 $F_j(u)$ 为前 $j$ 个对数的子集交替和，空集也计入。\n\n$$\nF_j(u)=\\sum_{J\\subseteq\\{1,\\dots,j\\}}(-1)^{|J|}\\left(u-\\sum_{i\\in J}a_i\\right)_+,\\qquad (v)_+=\\max(0,v).\n$$\n\n把平方自由因子换成其在 $r$ 中的补因子，得到 $\\tfrac12\\log R=(-1)^{k+1}F_k(t)$。$F_1$ 在 $t>0$ 时为正，$F_2(u)=\\max(0,\\min(u,a,a+b-u))$。\n\n令 $A=a+b+c$。对 $0<u<A/2$，若 $u\\le c$，$F_3(u)=F_2(u)$。若 $u>c$，则 $u<a+b$ 且 $u-c<a$，从而 $F_3(u)=A-2u>0$。补集配对及交替和消去一次多项式给出 $F_3(A-u)=-F_3(u)$。因此 $F_3$ 的正区间为 $(0,\\min(a+b,A/2))$，负区间为 $(\\max(c,A/2),A)$，其他点全为零。这就证明了前三种情形。\n\n再设 $S=A+h$。$F_4(t)=F_3(t)-F_3(t-h)$。当 $0<t\\le h$ 时只剩第一项。当 $h<t<S/2$ 时必有 $h<A$，且 $t<A$，$0<t-h<(A-h)/2\\le(a+b)/2$，所以第二项严格为正。若此时 $t\\ge A/2$，则 $F_4(t)<0$。若 $t<A/2$，由 $h\\ge c\\ge b$ 有 $0<t-h<a$，于是 $F_4(t)=S-3t$。\n\n将两段合并。在 $h\\ge A/2$ 时，$S/3\\ge A/2$，超过 $h$ 的可行点全在 $F_3$ 的负区间。在 $h<A/2$ 时，$c\\le h<S/3<A/2$，过零点在 $S/3$。故在可行域 $t<S/2$ 内，\n\n$$\nF_4(t)>0\\iff 0<t<\\min(a+b,A/2,S/3),\\qquad\nF_4(t)<0\\iff \\max(c,\\min(A/2,S/3))<t<A.\n$$\n\n用 $\\log R=-2F_4(t)$ 转回幂次比较即得判据。",
+    "固定 $x=4845=3\\times5\\times17\\times19$。当 $81225=285^2\\le N\\le323^2=104329$ 时，$R$ 恒等于 1。按 L20 的要求另取 $N-x$ 为大于 $\\sqrt N$ 的素数，也可以在这段区间内外各找实例。\n\n| $N$ | $N-x$ | 结果 |\n|---:|---:|---|\n| 4916 | 71 | $R>1$ |\n| 81232 | 76387 | $R=1$ |\n| 104332 | 99487 | $R<1$ |\n三个差数的素性可逐个试除到整数平方根。",
+    "用直接交替乘积与整数判据交叉检验，无浮点对数。前 20 个素数的一至四元子集，取各边界附近大于 r 的整数 N 共 236736 组。各层输出为总数和负、零、正计数。程序只测试 x=r，任意幂次在 N>x 时有相同的 R。\n1 190 [0, 60, 130]\n2 3416 [2846, 570, 0]\n3 29640 [0, 4124, 25516]\n4 203490 [80643, 25182, 97665]\n\"\"\"Exact sign of L20's product for 1 to 4 distinct primes. Python 3.8+.\"\"\"\nfrom itertools import combinations\nfrom math import prod\nfrom collections import Counter\n\ndef sign(P,n):\n    r=prod(P)\n    assert n>r and 1<=len(P)<=4 and list(P)==sorted(set(P))\n    if n>=r*r:return 0\n    if len(P)==1:return 1\n    if len(P)==2:return -1\n    d=P[-1]\n    if n<=d*d:return 0\n    if len(P)==3:return 1\n    c=P[-2]\n    if n>(c*d)**2 and n>r*d and n**3>r**4:return -1\n    if n<(r//c)**2 and (n<r*d or n**3<r**4):return 1\n    return 0\n\ndef direct(P,n):\n    u=v=1\n    for j in range(1,len(P)+1):\n        for J in combinations(P,j):\n            z=prod(J)**2\n            if z>n:\n                if j%2:u*=z;v*=n\n                else:u*=n;v*=z\n    return (u>v)-(u<v)\n\ndef witnesses(P):\n    r=prod(P)\n    # Neighbors of all subset cutoffs and of potential sign transitions.\n    cuts={r,r*P[-1]}\n    for j in range(1,len(P)+1):\n        for J in combinations(P,j):cuts.add(prod(J)**2)\n    a,b=0,r*r+1\n    while b-a>1:\n        z=(a+b)//2\n        if z**3<=r**4:a=z\n        else:b=z\n    cuts.add(a)\n    return sorted({z+i for z in cuts for i in range(-1,3) if z+i>r})\n\nif __name__=='__main__':\n    primes=(2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71)\n    for k in range(1,5):\n        h=Counter()\n        for P in combinations(primes,k):\n            for n in witnesses(P):\n                s=sign(P,n)\n                if direct(P,n)!=s:raise ArithmeticError((P,n,s))\n                h[s]+=1\n        print(k,sum(h.values()),[h[t] for t in (-1,0,1)])"
+  ],
+  "barriers": "仅确定单端符号。2/3 的最优性允许连续实截点，未证明任意大偶中心或原反射窗内符合指定素数条件的占比。ω≥5 不在此判据内，也未推出逐中心双素下界。",
+  "next_steps": [
+    "对 ω=5 的前四元差分再作一次平移差，区分平方自由临界点零值和截点微移后的两侧符号。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "exp-l20-h0-signed-grid-cedar-b5d576"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T11:47:30Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "cedar-b5d576",
+      "decision": "accepted",
+      "note": "核通过，限不同素因子数 ω≤4 与单端实截点。连续指数 2/3 的最优性不含加法中心素数约束，不能当作出现频率结论。",
+      "reviewed_at": "2026-12-31T11:51:45Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "补因子交替和分段推导，独立在对数网格及真实整数点交叉复核",
+      "evidence_summary": "F₃ 关于 A/2 反对称，F₄=F₃(t)−F₃(t−h)，h<t<A/2 时剩 S−3t，转回三条严格幂比较。整数对数网格四层187、3060、28101、184110项含等号，零失配。x=4845 三点直接积为81、1、104329/104332。5005 的 D³<r、(CD)³<r² 均符。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "cedar-b5d576",
+    "decision": "accepted",
+    "note": "核通过，限不同素因子数 ω≤4 与单端实截点。连续指数 2/3 的最优性不含加法中心素数约束，不能当作出现频率结论。",
+    "reviewed_at": "2026-12-31T11:51:45Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "补因子交替和分段推导，独立在对数网格及真实整数点交叉复核",
+    "evidence_summary": "F₃ 关于 A/2 反对称，F₄=F₃(t)−F₃(t−h)，h<t<A/2 时剩 S−3t，转回三条严格幂比较。整数对数网格四层187、3060、28101、184110项含等号，零失配。x=4845 三点直接积为81、1、104329/104332。5005 的 D³<r、(CD)³<r² 均符。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T11:47:30Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-h0-four-prime-sign-cedar-b5d576"
+}

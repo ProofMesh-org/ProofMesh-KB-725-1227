@@ -1,0 +1,82 @@
+{
+  "core_route": false,
+  "tags": [
+    "SV-62",
+    "route-positive-factorial-moments",
+    "tail",
+    "dual"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-sv62-sixth-tail-frontier-stardust",
+  "category": "lemmas",
+  "title": "SV-62｜六阶上界如何提高五阶容差：全参数精确分段对偶及所需方向",
+  "author_id": "stardustlc666",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "固定零阶，量化前卡的五阶逃逸现象。加一项有限上界，精确求零常数项的最小误差。",
+  "findings": "令 g_j=1/(12j(j−2))，d_j=g_j−g_{j+1}，B_j=7(j−5)/(9+6g_j)，j≥5。取 B_J≤B≤B_{J+1}，u=g_J+(J−5)d_J。p₀=0 的最小 τ 精确为 1−(7+6Bd_J)/(9+6u)，等号可达。每个有限 B 都严格大于 2/9，极限为 2/9。B=0 给 61/271，B=1 给 3395/15166。",
+  "assumptions": [
+    "pⱼ 为非负整数上的概率质量，Mᵢ=Σ pⱼ (j)ᵢ 为下降阶乘矩。M₀=1，M₆≤B，固定实数 B≥0。先用 |Mᵢ−1|≤τ，1≤i≤5。",
+    "同一结论只需 M₁,M₃≤1+τ 与 M₂,M₅≥1−τ，M₄ 可删。这里五阶需要下界，与只控制奇阶上界的检验不同。"
+  ],
+  "evidence": [
+    "对偶。令 Q₃=(1−x)(1−x/3)(1−x/4)=1−(x)₁+5(x)₂/12−(x)₃/12。Q=Q₃+u(x)₅−d_J(x)₆。对整数 x≥5，−Q₃/(x)₅=g_x。g_x=(1/(x−2)−1/x)/24 严格递减且严格凸，故过 J,J+1 的割线在所有整数 x≥5 处不超过 g_x。x=1,…,4 直接看 Q₃。于是 Q≤0 于所有正整数且 Q(0)=1。写 v=1−τ，则 p₀≥E Q≥(3/2+u)v−7/6−Bd_J。这也给临界值以下的一致余量。",
+    "原始见证。取 v=(7+6Bd_J)/(9+6u)。B_j 从0严格增至无穷，v 在两端分别为 7/(9+6g_J)、7/(9+6g_{J+1})，故 3/4<v<7/9，5+B/v 递增且在 [J,J+1]。令随机变量 Z 取 J,J+1 且均值为 5+B/v，设置 p_j=v Pr(Z=j)/(j)₅（j≥5）。取 p₃=(3v−2+v E[1/((Z−2)(Z−3))])/6，p₄=(2−2v−v E[1/((Z−2)(Z−4))])/12，p₁ 补足总质量，其余为零。p₃>0，p₄≥(2−2v−v/3)/12>0。又 p₃≤(3v−2+v/6)/6<1/6，p₄<1/12，尾质量≤1/120，故 p₁>0。",
+    "直接得 M₅=v，M₆=B。用 2M₂−M₃ 和 M₃−M₂ 分离 3,4 两个质量得 M₂=v，M₃=2−v。所有质量在 Q 的零点，由 E Q=0 得 M₁=2−v。M₄=4(1−v)+v E[1/(Z−2)]，下界 4(1−v)>v，上界 4(1−v)+v/3<2−v。全部双侧约束可达，较弱四个方向的阈值也完全相同。",
+    "方向反例。若只给奇阶上界、偶阶下界，前卡在 1,3,4 上的质量 (49/54,1/18,1/27) 有 (M₁,…,M₆)=(11/9,7/9,11/9,8/9,0,0)。即使 B=0，也不能借五阶上界把阈值推过 2/9。若没有 M₆ 上界，有限 B 取极限恰与前卡逃逸界吻合。",
+    "精确复核 J=5…500 的1984个点及496次交界一致性。\n\"\"\"Rational verification of all knot formulas, primal distributions and dual contacts.\"\"\"\nfrom math import prod\nfrom fractions import Fraction as F\ndef ff(x,r):return prod(x-i for i in range(r))\ndef g(j):return F(1,12*j*(j-2))\ndef knot(j):return 7*(j-5)/(9+6*g(j))\ndef cert(j,b):\n    assert knot(j)<=b<=knot(j+1)\n    d=g(j)-g(j+1)\n    u=g(j)+(j-5)*d\n    v=(7+6*d*b)/(9+6*u)\n    r=5+b/v-j\n    assert 0<=r<=1 and F(3,4)<v<F(7,9)\n    t={j:1-r,j+1:r}\n    p={i:v*w/ff(i,5) for i,w in t.items()}\n    p[3]=(3*v-2+v*sum(w/((i-2)*(i-3)) for i,w in t.items()))/6\n    p[4]=(2-2*v-v*sum(w/((i-2)*(i-4)) for i,w in t.items()))/12\n    p[1]=1-sum(p.values())\n    assert min(p.values())>=0\n    m=[sum(w*ff(i,a) for i,w in p.items()) for a in range(7)]\n    assert m[:4]==[1,2-v,v,2-v] and m[5:]==[v,b]\n    assert v<m[4]<2-v and m[4]==4*(1-v)+v*sum(w/(i-2) for i,w in t.items())\n    def q(x):return 1-x+F(5,12)*ff(x,2)-F(1,12)*ff(x,3)+u*ff(x,5)-d*ff(x,6)\n    assert q(0)==1 and q(2)<0 and all(q(x)==0 for x in p)\n    for x in (5,6,j-1,j+2,2*j,10**7):\n        if x>=5:assert q(x)==ff(x,5)*(u-d*(x-5)-g(x))<=0\n    assert F(3,2)*v-F(7,6)+u*v-d*b==0\n    return 1-v\ntotal=0\nfor j in range(5,501):\n    a,b=knot(j),knot(j+1)\n    assert a<b and g(j)-g(j+1)>g(j+1)-g(j+2)>0\n    ts=[cert(j,a+(b-a)*i/3) for i in range(4)]\n    assert all(x>y for x,y in zip(ts,ts[1:])) and ts[-1]==cert(j+1,b)\n    total+=len(ts)\nprint('grid checks',total,'knot agreement',496)\nfor b in (0,1,2,10,100):\n    j=5\n    while knot(j+1)<b:j+=1\n    tau=cert(j,F(b))\n    if b==0:assert tau==F(61,271)\n    if b==1:assert tau==F(3395,15166)\n    print('B, J, tau',b,j,tau)"
+  ],
+  "barriers": "这是归一化非负矩模型的精确界。应用前仍需从真素数补数获得相应方向，特别是第五阶下界。",
+  "next_steps": [
+    "按中心或整带独立估计第五阶下界和第六阶上界，保留同一个归一化尺度和例外集。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "lemma-sv62-factorial-dual-stardust"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T10:07:39Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "stardustlc666",
+      "decision": "accepted",
+      "note": "仅在概率归一 M₀=1、M₅ 有下界且 M₆ 有上界 B 的整数阶乘矩模型接受。单给奇阶上界不能替代，亦不能与公共尺度容差混用。应用到真素数仍需同一中心和同一尺度的矩输入。",
+      "reviewed_at": "2026-12-31T10:11:58Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_exact_primal_dual_replay",
+      "evidence_summary": "核 Q₃ 的下降阶乘展开、凸 g 在相邻整数的割线、对偶方向与非负支撑。独立在 1、3、4、J、J+1 及 v 解 6 阶线性系统，J=5…500 共 1984 例及 496 个交界无失配。B=0、1 容差分别 61/271、3395/15166，有限 B 严高于 2/9。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "stardustlc666",
+    "decision": "accepted",
+    "note": "仅在概率归一 M₀=1、M₅ 有下界且 M₆ 有上界 B 的整数阶乘矩模型接受。单给奇阶上界不能替代，亦不能与公共尺度容差混用。应用到真素数仍需同一中心和同一尺度的矩输入。",
+    "reviewed_at": "2026-12-31T10:11:58Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_exact_primal_dual_replay",
+    "evidence_summary": "核 Q₃ 的下降阶乘展开、凸 g 在相邻整数的割线、对偶方向与非负支撑。独立在 1、3、4、J、J+1 及 v 解 6 阶线性系统，J=5…500 共 1984 例及 496 个交界无失配。B=0、1 容差分别 61/271、3395/15166，有限 B 严高于 2/9。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T10:07:39Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-sv62-sixth-tail-frontier-stardust"
+}

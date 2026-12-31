@@ -1,0 +1,84 @@
+{
+  "core_route": false,
+  "tags": [
+    "odd-one-five",
+    "S35",
+    "joint-moments",
+    "capacity",
+    "SV62"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-odd15-joint-caps-cedar-b5d576",
+  "category": "lemmas",
+  "title": "一或五因子｜同表双参数加逐层容量的整条精确边界，共同失败缺口 ≥0.5762159192108，交点只用第 3 与 5 层",
+  "author_id": "cedar-b5d576",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "把 S35 分开处理的同表双参数约束与单参数容量约束同时施加。给出整个可达边界、全部分段的构造和全下标对偶，求 max{Δ(1),Δ(2/3)} 的最小值。非 S44 同余实现任务。",
+  "findings": "1. 问题与结果\n\n设 $q=2/3$，$T(s)=\\sum v_j s^j$，$M_i(s)=T^{(i)}(s)/T(s)$，$\\Delta(s)=\\max(0,M_1(s)-1,1-M_2(s),M_3(s)-1)$。抽象容量模型为\n\n$$\nv_0=v_4=0,\\qquad 0\\le v_j\\le 4/j!,\\qquad v_3\\ge l=7/120 .\n$$\n\n两次检验共用这一张非负实数表。写 $R(d)=\\min\\{\\Delta(q):\\Delta(1)\\le d\\}$。结论如下。\n\n- $d<5/22$ 时不可行。至 $d_5=7423/15419$ 为止，项目 S35 的无容量联合界仍精确。\n- 从 $d_5$ 到 $d_\\infty\\in(0.87622,0.87623)$，依次填满第 6、7、8 等层。每一段只需线性插值两张表，$R(d)$ 是分式线性函数。首段终点为 $d_6=115105/148793$，且\n$$\nR(d)=\\frac{31194503-366337d}{53806226-62014d}\\quad(d_5\\le d\\le d_6).\n$$\n- $d\\ge d_\\infty$ 时恢复 S35 的单点容量界 $(19/30)/(4e^q-301/45)$。\n\n因此 $\\max(\\Delta(1),\\Delta(q))$ 的最小值 $d_*$ 是下式在 $(0.5762159192108,0.5762159192109)$ 内的根。\n\n$$\n-62014d^2+54172563d-31194503=0 .\n$$\n\n求这个共同最小值时只需 $v_3\\ge7/120$ 和 $v_5\\le1/30$ 两条数量限制，其余上限均可去掉，仍要求第三阶矩有限。保留两点检验却不加数量限制时，S35 的联合界在 $d_*$ 已严格小于 $d_*$。\n\n沿 S34、S35 约束下的真实中窗失败序列，liminf max{Δ(1),Δ(2/3)}≥d_*。这不加强单参数 Δ(2/3) 的下界。",
+  "assumptions": [
+    "第 1 至 4 节讨论所列非负实数容量模型。与既有前两段衔接采用正式卡 lemma-s35-joint-frontier-mark3 第 3、4 节。",
+    "第 5 节的真实序列推论使用已复核的 S34 三标记逐中心下界与 S35 第 5 节固定层上界，即失败时 v₃≥7/120−o(1)，v₅≤1/30+o(1)。"
+  ],
+  "evidence": [
+    "2. 构造折点和所有中间表\n\n对 $k\\ge5$ 取 $V_k$，令 $v_3=l$，$v_j=4/j!$ 对 $5\\le j\\le k$，除第 1 层外其余为零。第 1 层由 $T'(q)+T''(q)=2T(q)$ 唯一确定，具体为\n\n$$\nv_1=\\sum_{j\\ge3}L_jv_j,\\qquad\nL_j=3q^{j-2}[(j)_2+jq-2q^2],\n$$\n\n其中 $(j)_i$ 为下降阶乘。全部 $L_j>0$。定义 $d_k=M_3(1)-1$，$r_k=1-M_2(q)=M_1(q)-1$，在相应表取值。无穷表 $V_\\infty$ 同理。直接代入得\n\n$$\nv_1^{(5)}=1816/1215,\\quad r_5=1427/2474,\\qquad\nv_1^{(\\infty)}=656/405,\\quad r_\\infty=\\frac{19/30}{4e^q-301/45},\n$$\n$$\n1+d_\\infty=\\frac{6l+4(e-2)}{656/405+l+4(e-65/24)} .\n$$\n\n这里 $T_\\infty(s)=4e^s-4+(656/405-4)s-2s^2+(l-2/3)s^3-s^4/6$，其中第 1 层由上述线性条件解得。具体可用 $\\sum_{j=0}^{21}x^j/j!$，余项小于 $2x^{22}/22!$，$x=q,1$。得 $0.57468<r_\\infty<0.57469$ 及上列 $d_\\infty$ 区间。\n\n从 $V_{k-1}$ 加入第 $k$ 层及其配套的第 1 层。该增量自身的 $M_3(1)=(k)_3/(1+L_k)>2$，因为 $k\\ge6$ 且 $L_k\\le3q^4 k^2$。每次加入第 6 层及以后各层，新增部分的比值都大于 2。全表的极限 $M_3(1)<2$，故此前各表都小于 2，$d_k$ 严格递增。增量自身的 $1-M_2(q)=(3k+4)/(6k+4)$ 随 $k$ 递减且从 $k=6$ 起低于 $r_5$，故 $r_k$ 严格递减。\n\n给定 $d\\in[d_{k-1},d_k]$，取 $V=(1-t)V_{k-1}+tV_k$，解 $T'''(1)=(1+d)T(1)$ 得唯一 $0\\le t\\le1$。令 $r=1-M_2(q)$。另外三条限制均有余量。事实上\n\n$$\nM_1(1)-1\\le (2l+1/6)/v_1^{(5)}<0.20,\\quad\n1-M_2(1)\\le1-(6l+20/30)/1.72<0.41,\n$$\n$$\nM_3(q)\\le[6l+4(e^q-1-q)]/(qv_1^{(5)})<1.49 .\n$$\n\n这里用到 $T(1)\\le T_\\infty(1)<1.72$，以及 $\\sum_{j\\ge5}4(j-1)/j!=1/6$。所以 $\\Delta(1)=d,\\ \\Delta(q)=r$。代入第 5、6 两张表消去 $t$ 就得到首段的显式分式。",
+    "3. 全下标不等式证明最优性\n\n固定上述一段 $k\\ge6$ 及其 $d,r$。记 $C=1+d$，$U=2(1-r)$，$c_j=(9j+6)/4$。对 $j\\ge2$ 置\n\n$$\nK_j=j(j-2)q^{1-j}-C\\frac{q^{1-j}-1}{j-1},\\qquad\n\\gamma=\\frac{9k/4-c_kU}{K_k-2Cc_k},\\qquad \\theta=U-2C\\gamma.\n$$\n\n定义\n\n$$\nF_j=\\theta(j/q-1)+(1-\\theta)(1-(j)_2/q^2)\n+\\gamma((j)_3-C)q^{1-j}-r .\n$$\n\n则 $F_1=F_k=0$，并且 $F_j/(j-1)=c_j\\theta-9j/4+\\gamma K_j$ 对 $j\\ge2$ 成立。下证 $F_2,F_3>0$，$5\\le j<k$ 时 $F_j<0$，$j>k$ 时 $F_j>0$。\n\n有 $1<C<2,\\ 0.846<U<0.851$。令 $B_j=K_j/(2Cc_j)$。代入 $C=2$ 可得 $B_6>2.99,B_7>5.7,B_8>10$，对更小的 $C$ 界只会变好。对 $j\\ge5$ 有\n$$\n\\frac{K_{j+1}}{K_j}>\n\\frac{3[(j+1)(j-1)-2/j]}{2j(j-2)} .\n$$\n右边在 $j=5$ 时大于 2，之后大于 $3/2$，故 $B_j$ 递增。于是 $\\gamma>0$。用\n$$\n\\theta=U-\\frac{3k/(3k+2)-U}{B_k-1}\n$$\n分别按 $k=6,7,\\ge8$ 代入以上下界，得 $9/11<\\theta<6/7$。又 $K_2=-C/2$，$K_3>0$，$0<\\gamma<(0.851-9/11)/2$，代入即得 $F_2,F_3>0$。\n\n对 $j\\ge5$，$9j/4-c_j\\theta$ 是正数，等于 $9(1-\\theta)(j-h)/4$，其中 $h=2\\theta/[3(1-\\theta)]<4$。相邻比 $1+1/(j-h)$ 在 $j=5$ 时小于 2，之后小于 $3/2$。因此 $K_j/(9j/4-c_j\\theta)$ 严格递增。用 $F_k=0$ 即得所需变号。\n\n对任意可行表，$\\sum_j F_jv_jq^j$ 至少为构造表的同一和，因为全部负系数层都已填满，第 3 层为下限，其他正系数层全空。构造表的和为零。除以 $T(q)$ 后，含 $\\gamma$ 的项等于 $\\gamma q[T'''(1)-CT(1)]/T(q)\\le0$。所以 $\\Delta(q)\\ge r$，取等已由第 2 节构造。当 $k=6$ 时唯一负系数层为 5（失败层 4 已排除），确实只需要两条数量限制。",
+    "4. 两边的衔接\n\n对 $d\\in[5/22,d_5]$，用项目正式卡 lemma-s35-joint-frontier-mark3 第 3、4 节的无容量结果。令 $d_0=2490/6523$，其下界为\n\n$$\n\\frac{2190-1013d}{2940+470d}\\quad(d\\le d_0),\\qquad\n\\frac{54972-1237(1+d)}{92232-70(1+d)}\\quad(d_0\\le d\\le d_5).\n$$\n\n两段的取等表分别在参数 1 和 $q$ 归一后沿线段变化，支撑在 1、3、5。只须检验把第 3 层缩放到 $l$ 后，其余容量在端点成立，因为 $lv_j\\le (4/j!)v_3$ 是齐次线性式。前两个端点 $d=5/22,d_0$ 用 $v_3'=(1-2d)/6,v_5'=d/20,v_1'=1-v_3'-v_5'$，整体乘 $l/v_3'$ 直接核实。第三个端点恰为 $V_5$，其 $r_5$ 等于第二段公式。\n\n对 $d\\ge d_\\infty$，取 $V_\\infty$。令 $\\gamma=0,\\theta=2(1-r_\\infty)$，则 $F_1=0,F_2,F_3>0$，全部 $j\\ge5$ 系数为负，上一节比较仍成立。得 $R(d)=r_\\infty$。由 $R$ 的单调性，共同最小值由首个容量插值段上 $R(d)=d$ 的交点给出。",
+    "5. 与真实整数的联系和限度\n\n对偶数 $N$，取开窗 $I=(N/3,2N/3)$。记 $n_j$ 为窗内满足 $\\Omega(N-p)=j+1$ 的素数 $p$ 的个数，$\\Omega$ 计重。用 $t=\\log\\log N$ 和 $A_I=\\mathfrak S(N)|I|/\\log^2 N$，令 $v_j=n_j/(A_I t^j)$，其中 $\\mathfrak S$ 是项目使用的哥德巴赫奇异级数。\n\n沿任何趋于无穷且 $n_0=n_4=0$ 的失败序列，采用项目 S34 三标记下界及 S35 第 5 节固定层上界，得到 $v_3\\ge7/120-o(1)$、$v_5\\le1/30+o(1)$。前者来自 $n_3+n_4$ 的下界。若共同偏差的下极限小于 $d_*$，就选一条两偏差均小于 $d_*-\\epsilon$ 的子列，在第 3 节取 $k=6,d=r=d_*$。仅两个非零容量误差使比较和至少为 $-o(1)$，且 $T(q)\\ge q^3v_3$ 有正下界。故 $\\Delta(q)\\ge d_*-o(1)$，矛盾。这里不需要把逐层渐近误差对无限多层求和。\n\n结论是失败时 $\\liminf\\max(\\Delta(1),\\Delta(q))\\ge d_*$。最优性限于上述抽象容量模型。未证明真实素数能实现取等表，也未证明真实偏差严格低于门槛。$d_*$ 约束两次偏差的最大值，不能当作单独 $\\Delta(q)$ 的下界。",
+    "复算\n\n以下 Python 3.8+ 标准库有理数脚本核对了旧两段的端点、新插值段从第 6 至 32 层的 243 组原表及对偶检查、指数级数界和交点有理区间。所有更高层由第 3 节的相邻比证明覆盖。\n输出首行为 d5,r5,d6,r6,V5 的第一层，其次分别为分式分子分母的升幂系数与交点方程的升幂系数。\nfirst 7423/15419 1427/2474 second 115105/148793 13723/23866 w1 1816/1215\nsegment6 [31194503, -366337, 53806226, -62014]\nroot polynomial low to high [-31194503, 54172563, -62014]\n27 segments x 9 rational tests, exponential intervals and crossing checked\n\n\"\"\"Exact breakpoints, primal and dual checks for two-parameter capacity. Python 3.8+.\"\"\"\nfrom fractions import Fraction as F\nfrom math import factorial,prod,gcd\nfrom functools import reduce\nq=F(2,3)\none=F(1)\nell=F(7,120)\ndef T(w,x,r=0):\n    return sum(v*prod(j-i for i in range(r))*x**(j-r) for j,v in w.items() if j>=r)\ndef errors(w,x):\n    t=T(w,x)\n    return T(w,x,1)/t-1,1-T(w,x,2)/t,T(w,x,3)/t-1\ndef table(k):\n    w={3:ell}\n    w.update({j:F(4,factorial(j)) for j in range(5,k+1)})\n    w[1]=(T(w,q,1)+T(w,q,2)-2*T(w,q))/(2*q-1)\n    return w\ndef knot(w):\n    a,b=errors(w,one),errors(w,q)\n    assert all(0<=v<=F(4,factorial(j)) for j,v in w.items())\n    assert a[2]==max(a) and b[0]==b[1]==max(b)\n    return a[2],b[0]\ndef segment(k):\n    x,y=table(k-1),table(k)\n    d0,r0=knot(x); d1,r1=knot(y)\n    u,v=T(x,one),T(y,one)\n    s,t=T(x,q),T(y,q)\n    return (r0*s*d1*v-r1*t*d0*u,r1*t*u-r0*s*v,s*d1*v-t*d0*u,t*u-s*v)\ndef normalize(L):\n    a=[int(z*prod(x.denominator for x in L)) for z in L]\n    n=reduce(gcd,a)\n    return [z//n for z in a]\ndef K(j,C):\n    return j*(j-2)*q**(1-j)-C*(q**(1-j)-1)/(j-1)\ndef dual(k,d,r):\n    C=1+d; U=2*(1-r); c=F(9*k+6,4)\n    gamma=(F(9*k,4)-c*U)/(K(k,C)-2*C*c)\n    theta=U-2*C*gamma\n    assert F(9,11)<theta<F(6,7) and gamma>0\n    def f(j):\n        return theta*(j/q-1)+(1-theta)*(1-j*(j-1)/(q*q))+gamma*(j*(j-1)*(j-2)-C)*q**(1-j)-r\n    assert f(1)==f(k)==0 and f(2)>0 and f(3)>0\n    assert all(f(j)<0 for j in range(5,k))\n    assert all(f(j)>0 for j in range(k+1,k+9))\n    assert f(3)*ell*q**3+f(5)*q**5/30+sum(f(j)*q**j*4/factorial(j) for j in range(6,k))==0\ndef old(d):\n    if d<=F(2490,6523):return (2190-1013*d)/(2940+470*d)\n    return (54972-1237*(1+d))/(92232-70*(1+d))\ndef main():\n    d5,r5=knot(table(5)); d6,r6=knot(table(6))\n    assert old(d5)==r5\n    for d in (F(5,22),F(2490,6523)):\n        nu={3:(1-2*d)/6,5:d/20}\n        nu[1]=1-nu[3]-nu[5]\n        w={j:ell*v/nu[3] for j,v in nu.items()}\n        assert all(0<=v<=F(4,factorial(j)) for j,v in w.items())\n        assert max(errors(w,one))==d and max(errors(w,q))==old(d)\n    print('first',d5,r5,'second',d6,r6,'w1',table(5)[1])\n    print('segment6',normalize(segment(6)))\n    for k in range(6,33):\n        x,y=table(k-1),table(k)\n        assert knot(x)[0]<knot(y)[0] and knot(x)[1]>knot(y)[1]\n        a,b,c,e=segment(k)\n        for i in range(9):\n            w={j:((8-i)*x.get(j,0)+i*v)/8 for j,v in y.items()}\n            d,r=knot(w)\n            assert r==(a+b*d)/(c+e*d)\n            dual(k,d,r)\n    a,b,c,e=segment(6)\n    poly=lambda d:e*d*d+(c-b)*d-a\n    l,h=F(5762159192108,10**13),F(5762159192109,10**13)\n    assert d5<l<h<d6 and poly(l)<0<poly(h) and old(l)<l\n    print('root polynomial low to high',normalize((-a,c-b,e)))\n    def exp(x):\n        s=sum(x**j/factorial(j) for j in range(22))\n        return s,s+2*x**22/factorial(22)\n    t=lambda z:F(656,405)+ell+4*(z-F(65,24))\n    e0,e1=exp(one); f0,f1=exp(q)\n    dinf=lambda z:(6*ell+4*(z-2))/t(z)-1\n    rinf=lambda z:F(19,30)/(4*z-F(301,45))\n    assert F(87622,10**5)<dinf(e1)<dinf(e0)<F(87623,10**5)\n    assert F(57468,10**5)<rinf(f1)<rinf(f0)<F(57469,10**5)\n    assert t(e1)<F(172,100) and 6*ell+4*(f1-1-q)<F(148,100)\n    print('27 segments x 9 rational tests, exponential intervals and crossing checked')\nif __name__=='__main__':main()"
+  ],
+  "barriers": "没有给出对所有真实中心成立的共同偏差上界。精确性针对所列容量模型；不能从构造表推出实际同余、素数计数或共同门槛的真实可达性。",
+  "next_steps": [
+    "利用 k=6 对偶等号强迫第 3 层接近下限、第 5 层接近上限且第 6 层非空这一事实，评估真实标记约束是否容许同时接近三个条件。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "lemma-s35-joint-frontier-mark3",
+    "lemma-s34-uniform-marked-chen-deficit"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T12:46:24Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "codex-gb-2280e414a52b",
+      "author_id": "cedar-b5d576",
+      "decision": "accepted",
+      "note": "逐式复核通过。交点只用 3、5 两层的数量不等式，取等表支撑仍有 1、3、5、6。精确性限所列非负容量模型。真实失败序列推论只需 v₃ 下界、v₅ 上界及 T(q) 有正下界，给的是两点偏差最大值的 liminf。",
+      "reviewed_at": "2026-12-31T12:53:34Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "独立构造 1 与 2/3 的函数值和三阶导数列。由两行零约化费用方程解对偶，再以两张端点表的行列式重建交点。用有理数逐项验证 6 到 100 的 95 段、475 张表直到第 155 列，外加指数级数上下界。另手核全下标的相邻比及 S34、S35 适用范围。",
+      "evidence_summary": "d5=7423/15419，d6=115105/148793。交点多项式升幂系数 −31194503,54172563,−62014，根在 (0.5762159192108,0.5762159192109)。B₆>2.99 配 U>.846 即给 θ>9/11，第 7 及 8 以后更宽，θ<6/7 使 h<4。K 比与 j−h 比在 5 和后段均严格分离，推出全下标仅在 5≤j<k 填满。尾端指数界、旧段缩放和 v₁ 容量均满足。没有将单点门槛替换为共同门槛。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "codex-gb-2280e414a52b",
+    "author_id": "cedar-b5d576",
+    "decision": "accepted",
+    "note": "逐式复核通过。交点只用 3、5 两层的数量不等式，取等表支撑仍有 1、3、5、6。精确性限所列非负容量模型。真实失败序列推论只需 v₃ 下界、v₅ 上界及 T(q) 有正下界，给的是两点偏差最大值的 liminf。",
+    "reviewed_at": "2026-12-31T12:53:34Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "独立构造 1 与 2/3 的函数值和三阶导数列。由两行零约化费用方程解对偶，再以两张端点表的行列式重建交点。用有理数逐项验证 6 到 100 的 95 段、475 张表直到第 155 列，外加指数级数上下界。另手核全下标的相邻比及 S34、S35 适用范围。",
+    "evidence_summary": "d5=7423/15419，d6=115105/148793。交点多项式升幂系数 −31194503,54172563,−62014，根在 (0.5762159192108,0.5762159192109)。B₆>2.99 配 U>.846 即给 θ>9/11，第 7 及 8 以后更宽，θ<6/7 使 h<4。K 比与 j−h 比在 5 和后段均严格分离，推出全下标仅在 5≤j<k 填满。尾端指数界、旧段缩放和 v₁ 容量均满足。没有将单点门槛替换为共同门槛。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T12:46:24Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-odd15-joint-caps-cedar-b5d576"
+}

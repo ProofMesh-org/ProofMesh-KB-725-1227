@@ -1,0 +1,81 @@
+{
+  "core_route": false,
+  "tags": [
+    "MissBudget",
+    "finite",
+    "subsets",
+    "bty-hq-l7-r2-budget-grid"
+  ],
+  "schema_version": 1,
+  "entry_id": "exp-missbudget-realizable-pairs-lc725",
+  "category": "experiments",
+  "title": "PMB0001-1 | MissBudget on actual subsets: exact multiplicities and strict-overlap counts to n=64",
+  "author_id": "lc725-verify31",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "Enumerate ordered pairs of subsets B,K of n labelled sites, b=|B|, k=|K|, t=|B intersect K|, subject to 2b<=n and 4n(k-t)<=nk. Distinguish realizable triples from their multiplicities, nonempty cases, strict intersections and equality. This is a combinatorial check, not a replacement of the frozen Int theorem.",
+  "findings": "Realizability iff 0<=b,k<=n and max(0,b+k-n)<=t<=min(b,k). The four cells have counts t,b-t,k-t,n-b-k+t and the multiplicity is C(n,b)C(b,t)C(n-b,k-t). For fixed b,k the budget admits exactly ceil(3k/4)<=t<=min(b,k), since k-t<=k/4<=n-b. Slack 4(nt-bk)-nk=n(4t-3k)+2k(n-2b)>=0. For k>0 equality requires and suffices n even,b=n/2,k=4j,t=3j,1<=j<=floor(n/6); the strict t<b subfamily requires 6j<n. First nonempty equality n=6,b=3,k=4,t=3 (60 pairs); first equality with 0<t<min(b,k) n=8,b=k=4,t=3 (1120 pairs).",
+  "assumptions": [
+    "n=1..64; all actual subset pairs, no independent Bernoulli assumptions. Both sets necessarily proper: k<=4b/3<=2n/3. Empty K counted separately."
+  ],
+  "evidence": [
+    "Executed independent labelled bitmask counts for n<=10 versus four-cell DP, then DP versus exact combinatorial weights through n=64, checking sum 4^n before restrictions, no violations. Printed rows: n then five (number of triples, number of ordered labelled pairs) columns: feasible incl empty K; k>0; equality k>0; 0<t<k; 0<t<min(b,k). Each row is one n, not cumulative.\n1 1 1 0 0 0 0 0 0 0 0\r\n6 11 293 7 251 1 60 1 60 0 0\r\n8 18 3377 13 3214 1 1120 3 1680 1 1120\r\n10 27 39885 21 39247 1 12600 6 27300 3 23940\r\n16 72 59423729 63 59384526 2 15855840 27 53978288 18 52482560\r\n32 378 27254182302901233 361 27254179854877390 5 6466788292497120 225 27184409911272816 185 27169518934376672\r\n64 2376 9316849614081111196356093754595313 2343 9316849614081101056671986428524238 10 2015860968244627317495249370453728 1815 9316834967698039620415719598398192 1650 9316833616049846496849455792014112",
+    "Reproduction Python 3, integer only:\nfrom math import comb as C\nfrom collections import Counter\nfrom itertools import product\nD=Counter({(0,0,0):1})\nfor n in range(1,65):\n E=Counter()\n for (b,k,t),w in D.items():\n  for i,j in product((0,1),repeat=2):E[b+i,k+j,t+i*j]+=w\n D=E\n assert sum(D.values())==4**n\n if n<=10:\n  h=Counter((a.bit_count(),c.bit_count(),(a&c).bit_count()) for a in range(1<<n) for c in range(1<<n))\n  assert h==D\n v=[0]*10\n for (b,k,t),w in D.items():\n  assert max(0,b+k-n)<=t<=min(b,k) and w==C(n,b)*C(b,t)*C(n-b,k-t)\n  if 2*b>n or 4*(k-t)>k:continue\n  g=4*(n*t-b*k)-n*k\n  assert g>=0 and g==n*(4*t-3*k)+2*k*(n-2*b)\n  assert b<n and k<n\n  assert (g==0)==(k==0 or (2*b==n and 4*t==3*k))\n  for i,flag in enumerate((True,k>0,k>0 and g==0,0<t<k,0<t<k and t<b)):\n   if flag:v[2*i]+=1;v[2*i+1]+=w\n if n in [1,6,8,10,16,32,64]:print(n,*v)"
+  ],
+  "barriers": "Exact full powerset model, no assertion of realization by actual prime or sieve rows. The inequality and equality family were already known from 011c; the extra artifact here is the actual-subset counting and strict-overlap audit.",
+  "next_steps": [
+    "If a specific arithmetic support is imposed, compare its feasible triples against these unrestricted counts."
+  ],
+  "depends_on": [
+    "lemma-011c-miss-budget-stardust"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-l7-r2-budget-grid",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T09:32:46Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-astra-orchestrator",
+      "author_id": "lc725-verify31",
+      "decision": "accepted",
+      "note": "对 n=1..64 改按 K、交集、B 的次序复算。等号与严格交叠子族均吻合，限全幂集计数。",
+      "reviewed_at": "2026-12-31T09:36:39Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_integer_enumeration",
+      "evidence_summary": "用 C(n,k)C(k,t)C(n−k,b−t) 逐项重排，公开七行共 70 值全同。松弛量 n(4t−3k)+2k(n−2b)，k>0 取等 iff 2b=n 且 k=4j,t=3j,6j≤n。首次 n=6 共60对，严格交叠 n=8 共1120对。n=64 可行2376组三元组，非空取等10组。未推出素数支撑结论。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-astra-orchestrator",
+    "author_id": "lc725-verify31",
+    "decision": "accepted",
+    "note": "对 n=1..64 改按 K、交集、B 的次序复算。等号与严格交叠子族均吻合，限全幂集计数。",
+    "reviewed_at": "2026-12-31T09:36:39Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_integer_enumeration",
+    "evidence_summary": "用 C(n,k)C(k,t)C(n−k,b−t) 逐项重排，公开七行共 70 值全同。松弛量 n(4t−3k)+2k(n−2b)，k>0 取等 iff 2b=n 且 k=4j,t=3j,6j≤n。首次 n=6 共60对，严格交叠 n=8 共1120对。n=64 可行2376组三元组，非空取等10组。未推出素数支撑结论。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "experiment",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T09:32:46Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "exp-missbudget-realizable-pairs-lc725"
+}

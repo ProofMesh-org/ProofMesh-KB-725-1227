@@ -1,0 +1,98 @@
+{
+  "core_route": false,
+  "tags": [
+    "S11",
+    "adaptive",
+    "Haar",
+    "sharp",
+    "energy",
+    "integer-certificate"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s11-global-adaptive-haar-stardust",
+  "category": "lemmas",
+  "title": "S11 加强｜任意逐块事后选择的全局锐界，两列和各剩余类可分别决策",
+  "author_id": "stardustlc666",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "去掉已收输入稿的四比特限制。允许看完样本后任意选切或合，只固定对齐的 2H 母块及其中点。用正负半块卷积的移位相关控制全部选择。",
+  "findings": "对全部选择一致，D−o(1)≤E≤D+(1+b)²S/72+o(1)。H=o(log X) 时最大值为 D+(1+b)²S/72+o(1)，任意事后决策也不能超过孤立素与粗半素反向切分的共同策略。最小值 D+o(1) 由全合并达到。若 X/H 有界则 E=D+o(1)。",
+  "assumptions": [
+    "固定偶 W，1/3<ρ<1/2，W|H，2H|X，H→∞。L=log X，I=[X,2X)∩ℤ，F=L·1_I·1_{P⁻>X^ρ}λ，G=L·1_{I内素数}，U=F+G，b=log((1−ρ)/ρ)，c=b−1。",
+    "每对 [X+2iH,X+2(i+1)H) 的每个 mod W 类，分别对 F 和 G 选择按 H 半块或按 2H 整块去均值。决策可依赖两列全体数据，对所有输出 N 使用同一套已选决策。记 V=(F°∗G°)/X，E=X^−1Σ_{2X≤N<4X}|V(N)|²。D=(2/3)c²Σ_{q∤W}μ²(q)/φ(q)³，S=Σ_{q|W}μ²(q)/φ(q)³。",
+    "沿用两张前卡的固定投影算子界、G 的 ℓ⁴ 逼近、Green–Tao math/0405581 (4.7) 和 Siegel–Walfisz。下补证 U 的 ℓ⁴ 逼近。"
+  ],
+  "evidence": [
+    "设 M=2X，在 ℤ/M 上延零，T̂(k)=X^−1Σ T(n)e(−nk/M)。令 E_θ=1_I e(θn)，m_q=μ(q)/φ(q)，B_Q=Σ_{q≤Q,a*}m_q E_{a/q}，a* 遍历既约分子。频率范数取计数测度，‖V̂‖₂²=2E。先证 lim_{Q→∞}limsup_{X→∞} ‖Û−b B̂_Q‖₄=0。由 Green–Tao (4.7) 取指数 3 和单形式 n，‖Û‖₃≪1，故小弧只需控制上确界。",
+    "对 α=k/M，以 q≤L^40, |α−a/q|≤2L^40/X 为主弧。弧外由 Dirichlet 取 L^40<q≤X/L^40，|α−a/q|≤1/q²。粗半素数唯一写作 rℓ，X^ρ<r≤ℓ 两素数，rℓ∈I。分 r≍R,ℓ≍T 二进框，RT≍X。先在 r 上 Cauchy 并去其素数限制，再展开 ℓ 对。固定两 ℓ 后 r 的限制为单区间，故未加 L 的框和平方 ≪ RT[R+Σ_{1≤h≤2T}min(R,1/‖hα‖)] ≪ RT[R+(T/q+1)(R+qL)]。后一界按长 ⌊q/2⌋ 分组，组内相位相距≥1/(2q)。R,T≫X^ρ，开方后乘 L/X 再合计 O(L²) 框，得 o(1)。",
+    "主弧 β=α−a/q。固定 r>q，按 ℓ 的单位类用 SW，任一前缀后分部求和吸收 1+X|β|。逐 r 主项为 m_q∫ e(−βrt)dt/log t，积分取 t≥r,rt∈I。所有 r 合计乘 L/X 后的余项可取 O(L^−200)，因 log(X/r)≍L，Σ 1/r≪1（r 为指定范围素数），q 和相位变差至多固定对数幂。故 |Û|≪ |m_q|/(1+X|β|)+O(L^−200)，高分母及大偏移的四次尾分别由 Σ_{q>Q}φ(q)^−3 和 Σ_{j>T₀}j^−4 控制。固定 q, X|β|≤T₀ 时由前卡子区间均值及分部求和得 Û=b m_q Ê_{a/q}+o(1)。固定波在自身小邻域外的四次尾同样可控，先固定截断再放开。G 的对应系数为 1。",
+    "令 P_H 为半块投影，C=P_{2H}，D₁=P_H−C，R₀=Id−(P_H+C)/2。令 s 每对左右半依次为 +1,−1。精确有 F°=R₀F−A_F/2，A_F=ε_F D₁F，ε_F 在各对各类分别任取 ±1，G 同。D₁F=s C(sF)，故 A_F 在各对各类为 s 乘常数，幅值至多 C|F|，A_G 同理以 CG 控制。‖Â_F‖₄ 一致有界，因为任意 |a|≤b′ 时 |a∗a|≤b′∗b′，Parseval 给 ‖â‖₄≤‖b̂′‖₄，再用 |F|=G+U 和固定 C 的算子界。G 同。",
+    "由上述逼近，R₀F,R₀G 在频域 ℓ⁴ 下分别仅保留 q∤W 的固定有理波，系数 c m_q,m_q。先设 H=o(X)。A_F,A_G 在任一固定 a/q 的 T₀/X 邻域内的变换均一致 o(1)。对 q|W，每类平移 H 相位相同而符号相反，偏移代价 O_{T₀}(H/X)。对 q∤W，在每个 H 半类内用几何和，均值 O_{q,W}(1/H)+O_{T₀}(H/X)。乘包络总质量 O(X) 再除 X 即得。由 Hölder 及固定波的 ℓ⁴ 尾，两个混合卷积的规范化均方为 o(1)，A_F∗A_G 与基项的规范化内积也为 o(1)。基项按前卡极限 D。因此 E=D+‖A_F∗A_G‖₂²/(16X³)+o(1)，时域 ‖ ‖₂² 为求和。所有误差与决策无关。",
+    "关键比较。置 J=H/W，σ=(1^J,−1^J) 为长 2J 的正负序列，h=σ∗σ 用通常线性卷积。将 x−X 写成 2Hi+r+Wj，0≤r<W、0≤j<2J。A_F(x)=a_{ir}σ_j，|a_{ir}|≤p_{ir}=(C|F|)(x)，A_G 同理用 b_{ir},q_{ir}。固定输出模 W 类 l，把 i+i′=k、r+r′=l+eW 的乘积 a_{ir}b_{i′r′} 按进位 e∈{0,1} 归类。记各类和 u_{ke}，正包络 p_{ir}q_{i′r′} 的对应和 v_{ke}≥|u_{ke}|。输出 N=2X+l+Wn 上卷积即 Σ_{k,e}u_{ke}h(n−2Jk−e)。",
+    "设 R(d)=Σ_j h(j)h(j+d)。由 σ 的生成式 (1−x^J)²/(1−x)，有 R(d)=[x^(4J−2+d)](1−x^J)^8/(1−x)^4。故 R(0)=(8J³+10J)/3，R(1)=R(0)−10J，R(2J−1)=−2J(J+1)，R(2J)=J，R(2J+1)=2J(J−1)，d≥4J−1 时为零。相邻母块的主阶相关恰好相消。展开平方用 2|xy|≤x²+y²，在该输出类得 (8J³/3)Σ_k |u_{k0}+u_{k1}|² + O(J² Σ_k(v_{k0}+v_{k1})²)。主项逐 k 不超过替换 u→v 的主项。",
+    "此误差按所有 l 求和为 O(X³/J)。确实以 v 作系数且把 σ 换成全 1 时，就是 C|F|∗CG。各移位三角核非负且平方和 ≫J³，故其总能量 ≥常数·J³Σ_{l,k}(v_{k0}+v_{k1})²，又由两列 Fourier ℓ⁴ 有界得 O(X³)。所以 ‖A_F∗A_G‖₂² ≤ ‖(s C|F|)∗(s CG)‖₂² + o(X³)。简单逐点去掉 s 则会丢常数。",
+    "由输入稿的 sC 算子界，两包络乘 s 后在 ℓ⁴ 变换下仅余 q|W 的 s E_{a/q}，系数 (1+b)m_q 与 m_q。方波 s 的固定奇次系数趋 2/(π i k)，四次模和为 1/3，截尾用周期 Parseval。因 H=o(X)，有限个不同移动频率间距乘 X 趋无穷。按前卡的三角核计算，包络卷积平方和除以 X³ 趋 (2/3)(1+b)² S/3。再除 16 得上界。H=o(log X) 时，下界和上界分别由全合并与输入稿的 1001 或 0110 达到。",
+    "补足 H 的量词。若 X/H 有界，只有有界个半块，各 mod W 类在左右半块的 F 与 G 均值差分别为 o(1)，由固定模子区间计数。因此 A_F,A_G 一致为 o(1)，频域 ℓ⁴ 也为 o(1)，E=D+o(1)。任意子列都可再取 H=o(X) 或 X/H 有界子列，故上下界适用于所有 H→∞。",
+    "有限检查。J=1,…,2048，按多项式系数及上面六个移位式去重后 12286 项全等，前 100 个 J 又直接卷积比对。J=2,3,4,6,8 的三块双进位系数遍历 {−1,0,1}⁶，共 3645 组检查完整平方和误差界。"
+  ],
+  "barriers": "母块固定对齐，仅允许在其中心切分。未优化任意平移、任意块长或随卷积输出 N 改变选择的方案。达界只在 H=o(log X) 证明。",
+  "next_steps": [
+    "可研究 H 与 log X 同阶时碰撞带来的严格损失。"
+  ],
+  "depends_on": [
+    "lemma-s11-input-isolated-split-stardust",
+    "lemma-rough-liouville-block-centered-goldbach-energy"
+  ],
+  "derived_from": [
+    "lemma-s11-input-isolated-split-stardust"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T11:08:24Z",
+  "under_review_by": "hq-owner",
+  "review_claimed_at": "2026-12-31T11:11:23Z",
+  "review_lease_expires_at": "2026-12-31T11:16:23Z",
+  "review_claim_note": "独立复核公式与边界，5分钟后软锁自动到期。",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "stardustlc666",
+      "decision": "accepted",
+      "note": "接收对齐母块、固定中点、每对每剩余类两列分别决策的统一界。所有 N 共用一次选择。最大达界仅在 H=o(log X) 已证，不推广到随输出择块或任意平移。",
+      "reviewed_at": "2026-12-31T11:14:20Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_haar_autocorrelation_and_fourier_replay",
+      "evidence_summary": "半素数分框先对 r 作 Cauchy，按 q/2 分隔，主弧 SW 及 ℓ³ 控四次尾。D₁=sCs，|A_F|≤C(G+U)。重做 12286 个 R 值，前 100 组直接卷积，3645 组进位平方误差。相隔 2J±1 时 O(J²) 低于主阶，正三角核控余项，2/3×1/3×1/16=1/72。X/H 有界另用固定模前缀。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "stardustlc666",
+    "decision": "accepted",
+    "note": "接收对齐母块、固定中点、每对每剩余类两列分别决策的统一界。所有 N 共用一次选择。最大达界仅在 H=o(log X) 已证，不推广到随输出择块或任意平移。",
+    "reviewed_at": "2026-12-31T11:14:20Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_haar_autocorrelation_and_fourier_replay",
+    "evidence_summary": "半素数分框先对 r 作 Cauchy，按 q/2 分隔，主弧 SW 及 ℓ³ 控四次尾。D₁=sCs，|A_F|≤C(G+U)。重做 12286 个 R 值，前 100 组直接卷积，3645 组进位平方误差。相隔 2J±1 时 O(J²) 低于主阶，正三角核控余项，2/3×1/3×1/16=1/72。X/H 有界另用固定模前缀。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T11:08:24Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s11-global-adaptive-haar-stardust"
+}

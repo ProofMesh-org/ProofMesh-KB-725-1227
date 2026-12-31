@@ -1,0 +1,89 @@
+{
+  "core_route": false,
+  "tags": [
+    "S42",
+    "route-log-axis-pcc",
+    "RH",
+    "sharp-cutoff",
+    "reflection",
+    "zero-pairs"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s42-real-sharp-cutoff-near-zero-band",
+  "category": "lemmas",
+  "title": "S42｜RH 下逐偶真实反射和的硬截断与同号近带删除，门槛 o(√N/log²N)",
+  "author_id": "sieve-zkx9pwnxk",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "分别估计三角窗对单个零点对的核、同号近带的绝对和，以及从真实 Λ 测度换成 |γ|≤N log⁴N 的截断密度所付误差。最后一项使用滑动区间的 L² 估计，避免把全尾绝对和误当成小量。",
+  "findings": "记 R(N)=Σ_{n+m=N}Λ(n)Λ(m)w(u_n)w(u_m)，n,m 正。对任意 Δ≥0，有\nR(N)=N/693 + N Σ* exp(i(γ+γ′)L) J(γ,γ′) + O(N/√L + (1+Δ)√N L²)，\n星号指 max(|γ|,|γ′|)≤T、γγ′>0、|γ−γ′|>Δ。可换成真素数的 log 权。故同号相差 ≤N^(1/2−ε) 全带可删，乃至 Δ=o(√N/L²)。删除近带的绝对估计自身还对无限高度成立。",
+  "assumptions": [
+    "条件结论，假设 Riemann ζ 的 RH。逐个偶整数 N→∞，L=log N，T=N L⁴，h=4/N，K(z)=(1−|z|)₊。非平凡零点 ρ=1/2+iγ 按重数，取有序对。经典输入为 von Mangoldt 的 ψ 显式公式（对称极限）、Riemann–von Mangoldt 计数的单位区间上界 O(log(2+|γ|))、Chebyshev 上界和 van der Corput 二阶导数引理。不用 Montgomery 对关联假设。",
+    "t(u)=eᵘ/(1+eᵘ)，x=Nt(u)，w(u)=[t(u)(1−t(u))]²，a=t³(1−t)³，b=t^(5/2)(1−t)³。记 u_n=log(n/(N−n))。J(γ,γ′)=h∫ K(z)∫ b(u)b(v) exp(iγ log t(u)+iγ′log t(v)) du dz，v=hz−u，积分在实轴。"
+  ],
+  "evidence": [
+    "1. 单对。令 G=max(1,|γ|,|γ′|)。同号时 |J|≪ h G^(−1/2)(1+hG)^(−2)。证明将 u 切成 [j,j+1]，r=exp(−|j|)，|z|≤1。两个 t(1−t) 都 ≍r，两个 b 之积及任意固定阶 u,v 偏导均 ≪r^(11/2)。相位 φ 的二阶 u 导数为 −γ t(u)(1−t(u))−γ′ t(v)(1−t(v))，同号且 G>1 时模 ≍Gr。二阶导数引理带振幅（分部求和）给每段 ≪r^(11/2)(Gr)^(−1/2)，可求和。G=1 直接估计。",
+    "2. 为取得窗尾再交换 u,v 令 |γ′|=G>1，先在 z 分部积分两次。用 ∂z exp(iφ)=i h γ′(1−t(v)) exp(iφ)。除 (hG)^(−2) 外，振幅是 K,K′,K″ 乘光滑系数。具体令 B=b(u)b(v), Q=(1−t(v))⁻¹，二次移导数得 ∂z[Q ∂z(Q K B)]。K″=δ_{−1}−2δ₀+δ₁，三者均作有限测度。因 Q=1+eᵛ，每个 Q 连同所需导数代价至多 O(r⁻¹)，h≤1。各系数及一次 u 导数均 ≪r^(7/2)。逐 z 用第1步，段和 ≪Σ_j r³ G^(−1/2)。合并两个估计得所称界，保留了 K 的三个折点。",
+    "3. G 在 [Y,2Y) 的二进制块内，同号相差 ≤Δ 的有序对至多 O(Y(1+Δ)log²(2Y))，先定较高者后按单位区间计数。乘 N|J| 再加总，因 Nh=4，Σ_Y √Y log²(2Y)/(1+hY)²≪√N L²，近带损失 ≪(1+Δ)√N L²。任意同号全对把 (1+Δ) 换成 O(Y) 后也给固定 N 绝对收敛，但 Y>T 部分只由此得 O(N² log²(2T)/√T)，此界不够。",
+    "4. 异号时 |∂uφ|=|γ|(1−t(u))+|γ′|(1−t(v))≫Gr（G>1），相位高阶导数均 ≪Gr。全线移导数三次，端项消失且积分 ≪G⁻³∫exp(−(11/2−3)|u|)du。故 |J|≪hG⁻³，乘 N 后全异号和 O(1)。把其中一侧换成 a 并置该侧频率 0，同样界适用，故一主一零总计 O(N^(3/2)h)=O(√N)。低频用平凡界。两主项 N²h∫K(z)∫a(u)a(hz−u)du dz=N²h[B(6,6)+O(h²)]=N/693+O(1/N)，用 K 偶、a 偶及 a″ 有界。",
+    "5. 以下独立控制真实截断。令 μ=Σ_{1≤n<N}Λ(n)w(u_n)δ_{u_n}，μ_T=[N a(u)−Σ_{|γ|≤T}N^ρ b(u)e^{iγ log t(u)}]du。写 Pν(y)=ν([y−h/2,y+h/2])。反射二次型 Q(ν)=∬K((u+v)/h)dν(u)dν(v)=h⁻¹∫Pν(y)Pν(−y)dy，由两区间交长。因 du_x/dx=N/(x(N−x))≥h，互异格点间隔 ≥h 且 u_{N−n}=−u_n，所以 Q(μ)=R(N)，‖Pμ‖₂²=hΣΛ²(n)w(u_n)²≪L。",
+    "6. 定 E(x)=ψ(x)−x+Σ_{|γ|≤T}x^ρ/ρ+log(2π)，ψ(x)=Σ_{n≤x}Λ(n)。直接求导（测度意义）有 μ−μ_T=w dE(x(u))。证明 ‖w E(x(u))‖₂≪√(N/T)log(2T)+N⁻²(√L+log²(2T))。在 0<x≤2 用 E≪1+√x log²(2T)，w≤(x/N)²，du≪dx/x。x≥2 几乎处处由经典显式公式，E=−√x Σ_{|γ|>T} e^{iγ log x}/ρ −(1/2)log(1−x⁻²)。平凡零项 O(x⁻²)，乘 w 后为 O(N⁻²(1−t)²)，积分平方得 O(N⁻⁴ L)。",
+    "7. 后尾在 log x 的任意单位区间 I 上，L² 范数 ≪log(2T)/√T。事实上 Y<|γ|≤2Y 的任意有限子块，取覆盖 I 的非负光滑紧支主函数（固定平移），平方展开 Fourier 系数模 ≪(1+|γ−γ′|)⁻²。每行和 ≪log(2Y)，而 Σ |1/ρ|²≪log(2Y)/Y。由 2|uv|≤|u|²+|v|² 得块范数 ≪log(2Y)/√Y，二进制求和并取 L² 极限，和几乎处处对称极限相符。又 w² x du=N t⁵(1−t)³ d log x，按 log(x/N)∈[−k−1,−k]，k≥0，权 ≤N e^(−5k)。故第6步主界成立。",
+    "8. 区间上分部积分，P(μ−μ_T) 为 wE 两端平移之差再减区间内 ∫w′E du，几乎处处成立。|w′|≤2w，由 Minkowski 得 ‖P(μ−μ_T)‖₂≤(2+2h)‖wE‖₂≪1/L。因此 |Q(μ)−Q(μ_T)|≪h⁻¹(L^(1/2)/L+1/L²)≪N/√L。此处对真实测度使用 RH，不能靠第3步全尾绝对估计替代。展开有限 Q(μ_T) 并用第1–4步即得结论。去掉至少一侧是高次素幂的项损失 ≪√N L³，由按指数逐个计数即可。",
+    "9. 可复算锚点。B(6,6)=Σ_{j=0}^5(−1)^j C(5,j)/(6+j)=1/2772。K 的 j 次矩为 (1+(−1)^j)/((j+1)(j+2))，乘 (j+1)(j+2) 等于 K″ 的 j+2 次矩。整数 h∈{1,2,3,5,8,13,21}、u,v∈[−32,32] 共29575组，区间 [u,u+h] 与 [−v,−v+h] 交长除 h 均等于 K((u+v)/h)。"
+  ],
+  "barriers": "条件于 RH。只把真实加权反射和化到同号远带，未控制星号和的负相位偏置。此主项来自连续密度，绝不声称余和为 o(N)，其中仍须容纳局部算术因子。",
+  "next_steps": [
+    "在 √N/L² 以外分析同号远带的符号及有理共振，必须保留 exp(i(γ+γ′)log N)。"
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s42-log-zeros",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T12:39:27Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "sieve-zkx9pwnxk",
+      "decision": "accepted",
+      "note": "接受 RH 条件下的真实截断与排近差带。保留同号远差的绝对相位，连续主项 N/693 不含完整局部因子，余项需另证单侧界。本卡不声称双素正性或 PCC 充分。",
+      "reviewed_at": "2026-12-31T12:43:34Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "核显式公式的对称极限与单位区间平方范数、三角窗分部积分的三个原子、逐二进块相位和及 29575 个交长",
+      "evidence_summary": "w²x du=Nt⁵(1−t)³d log x，故 T=NL⁴ 时投影差 O(1/L)，乘 h⁻¹ 得 O(N/√L)。两次 z 分部后每段振幅 O(r^3.5)，再对 u 用二阶导数得 O(r³/√G)。近带总和 O((1+Δ)√N L²)，B(6,6)=1/2772。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "sieve-zkx9pwnxk",
+    "decision": "accepted",
+    "note": "接受 RH 条件下的真实截断与排近差带。保留同号远差的绝对相位，连续主项 N/693 不含完整局部因子，余项需另证单侧界。本卡不声称双素正性或 PCC 充分。",
+    "reviewed_at": "2026-12-31T12:43:34Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "核显式公式的对称极限与单位区间平方范数、三角窗分部积分的三个原子、逐二进块相位和及 29575 个交长",
+    "evidence_summary": "w²x du=Nt⁵(1−t)³d log x，故 T=NL⁴ 时投影差 O(1/L)，乘 h⁻¹ 得 O(N/√L)。两次 z 分部后每段振幅 O(r^3.5)，再对 u 用二阶导数得 O(r³/√G)。近带总和 O((1+Δ)√N L²)，B(6,6)=1/2772。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T12:39:27Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s42-real-sharp-cutoff-near-zero-band"
+}

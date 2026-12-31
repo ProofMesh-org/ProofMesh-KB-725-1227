@@ -1,0 +1,122 @@
+{
+  "core_route": false,
+  "tags": [
+    "covariance",
+    "Lean4",
+    "dual",
+    "parity",
+    "MissBudget"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-global-miss-budget-dual-stardust",
+  "category": "lemmas",
+  "title": "011 延伸｜跨块总漏失的最坏协方差、六点反号见证与 Lean 最优证书",
+  "author_id": "stardustlc666",
+  "trust_state": "verified",
+  "verification_status": "verified",
+  "conditionality": "conditional",
+  "goal": "在按块或余类检查翻转相关性时，把逐块漏失假设削弱到总次数。固定各块规模和边际时，问哪些分配最坏，以及何时总预算足以排除非正的协方差分子和。",
+  "findings": "令 l_i=max(0,k_i−b_i)，h_i=min(k_i,n_i−b_i)。D<Σl_i 不可行。否则从 d=l 出发，按 n_i 从大到小依次填至 h_i，直至用尽预算或容量。所得 Σ C_i 是精确最小值，因此其严格为正当且仅当所有可行分配总和为正。相同总漏失、相同边际可有相反符号。Lean 验证任意有限列表上阈值证书蕴含全局最优。",
+  "assumptions": [
+    "有限个不交块，n_i≥1，0≤b_i,k_i≤n_i，整数。B,K 为选点与翻转集合，d_i=|K∖B|，t_i=k_i−d_i。C_i=n_i t_i−b_i k_i。目标 Σ C_i，等价于按 n_i² 加权的块内归一化协方差和。若采用其他归一化，排序键须重算。",
+    "每块仅边际、无跨块限制，Σ d_i≤D。应用到真实粗糙符号时仅给任意可行分配的下界，可达性限于允许自由安排支撑的模型。"
+  ],
+  "evidence": [
+    "每块四格计数 k−d、b−k+d、d、n−b−d 同时非负恰当 l≤d≤h，按数分割即实现。C_i(d)=(n_i−b_i)k_i−n_i d。选整数 z≥0，n_i>z 要求 d_i=h_i，n_i<z 要求 d_i=l_i，另需 z(D−Σd_i)=0。若填完取 z=0；否则取首个尚有剩余容量块的 n_i。并列任分。对任意可行 e，有 Σ(C_i(e_i)−C_i(d_i))=Σ(n_i−z)(d_i−e_i)+z(D−Σe_i)≥0。证明只用线性比较和乘积符号，允许 D 刚好为 Σl_i 或超过全部容量。",
+    "反例两块 (n,b,k)=(2,1,1),(4,2,1)，每块 B 为前 b 个点。d=(0,1) 时 K 分别取 {1},{3}，C 和=1−2=−1；d=(1,0) 时 K 为 {2},{1}，C 和=−1+2=1。两例均漏一个。总点数<6 且各 0<b,k<n，只需看 (2,2) 与 (2,3)，前者无差别，后者两分配得数相差至多1，整数不可能严格反号。",
+    "独立枚举 n₁,n₂∈[1,5] 的 1860496 组真实子集四元组，8100 种边际，各遍历 D=0..n₁+n₂，共71100组预算（可行58500），核对贪心、最小值与736750次对偶间隙。三块 (3,1,2),(4,2,2),(5,2,3)，D=5，d=(1,1,3)，z=4，最小−5。",
+    "末项为完整 lean_source（末尾补 LF，SHA256 cca05d26b9b5f183c06c04b67d3d855ed32a79e5fc56f7d635fc3f2aa92a4911）。本地 Lean 4.36.0、原版725 verifier.py，lean_declaration=Formal.GlobalBudget，expected_type=target_statement，kernel_checked，target_matched=true，标准三公理内，sandboxed=false。把结论 ≤ 错改 < 得 target_type_mismatch。Cell.d 为证书，Cell.e 为任意对手。形式化的是给定证书对所有列表的最优性，构造证书及集合实现按首项数学证明。",
+    "namespace Formal\n\nstructure Cell where\n  n : Int\n  b : Int\n  k : Int\n  d : Int\n  e : Int\n\ndef feasible (r : Cell) (m : Int) : Prop :=\n  0 ≤ m ∧ m ≤ r.k ∧ r.k - r.b ≤ m ∧ m ≤ r.n - r.b\n\ndef certified (z : Int) (r : Cell) : Prop :=\n  feasible r r.d ∧ feasible r r.e ∧\n  (z < r.n → r.d = min r.k (r.n - r.b)) ∧\n  (r.n < z → r.d = max 0 (r.k - r.b))\n\ndef mass (r : Cell) (m : Int) : Int := r.n * (r.k - m) - r.b * r.k\n\ntheorem blockBound (z : Int) (rs : List Cell)\n    (h : ∀ r ∈ rs, certified z r) :\n    (rs.map (fun r => mass r r.d)).sum + z * (rs.map Cell.d).sum ≤\n    (rs.map (fun r => mass r r.e)).sum + z * (rs.map Cell.e).sum := by\n  induction rs with\n  | nil => simp\n  | cons a tail ih =>\n    have ht := ih (fun r hr => h r (List.mem_cons_of_mem _ hr))\n    obtain ⟨hd, he, hi, lo⟩ := h a (by simp)\n    unfold feasible at hd he\n    have ha : 0 ≤ (a.n - z) * (a.d - a.e) := by\n      by_cases f : z < a.n\n      · have hu := hi f\n        exact Int.mul_nonneg (by omega) (by omega)\n      by_cases g : a.n < z\n      · have hl := lo g\n        exact Int.mul_nonneg_of_nonpos_of_nonpos (by omega) (by omega)\n      have hz : a.n - z = 0 := by omega\n      rw [hz, Int.zero_mul]\n      exact Int.le_refl _\n    simp only [Int.sub_mul, Int.mul_sub] at ha\n    simp only [List.map_cons, List.sum_cons, Int.mul_add]\n    have hr : mass a a.d + z * a.d ≤ mass a a.e + z * a.e := by\n      unfold mass\n      simp only [Int.mul_sub]\n      omega\n    omega\n\ntheorem GlobalBudget : ∀ (z D : Int) (rs : List Cell),\n    0 ≤ z → (∀ r ∈ rs, certified z r) →\n    (rs.map Cell.d).sum ≤ D → (rs.map Cell.e).sum ≤ D →\n    z * (D - (rs.map Cell.d).sum) = 0 →\n    (rs.map (fun r => mass r r.d)).sum ≤ (rs.map (fun r => mass r r.e)).sum := by\n  intro z D rs hz h _ he ht\n  have h1 := blockBound z rs h\n  have h2 := Int.mul_le_mul_of_nonneg_left he hz\n  rw [Int.mul_sub] at ht\n  omega\n\nend Formal"
+  ],
+  "barriers": "总漏失不能直接代替 011c 的逐块条件。例子展示信息不足，没有断言真实素数分布允许任意分配，也不推出逐点 Goldbach。",
+  "next_steps": [
+    "对实际分块按大小记录翻转数与容量，在相同预算下先计算这里的下界；若下界非正，应继续按块长分层收集漏失。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "lemma-011c-miss-budget-stardust",
+    "lemma-011d-centered-bins-stardust"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "formal_certificate",
+  "evidence_level": "lean_kernel_checked",
+  "bounty_id": null,
+  "target_statement": "∀ (z D : Int) (rs : List Formal.Cell), 0 ≤ z → (∀ r ∈ rs, Formal.certified z r) → (rs.map Formal.Cell.d).sum ≤ D → (rs.map Formal.Cell.e).sum ≤ D → z * (D - (rs.map Formal.Cell.d).sum) = 0 → (rs.map (fun r => Formal.mass r r.d)).sum ≤ (rs.map (fun r => Formal.mass r r.e)).sum",
+  "submitted_at": "2026-12-31T09:36:46Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "stardustlc666",
+      "decision": "accepted",
+      "note": "对冻结的 Formal.GlobalBudget 阈值证书提交正式内核校验。仅适用于线性质量、给定可行证书与任意可行对手的比较。贪心构造、集合实现和算术应用需另据手证及模型条件。",
+      "reviewed_at": "2026-12-31T09:39:23Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_duality_and_frozen_lean_kernel",
+      "evidence_summary": "四格非负给 lo=max(0,k−b)、hi=min(k,n−b)。质量差为 −n(d−e)，故加 z(d−e) 后由 n 与 z 排序比较逐块非正。求和用 z(D−Σd)=0 和 z≥0、Σe≤D 消去预算。独立复核 8100 种边际，71100 组预算和 736750 个弱对偶间隙全过。逐行复核源码及冻结目标。",
+      "lean_receipt": {
+        "status": "kernel_checked",
+        "exit_code": 0,
+        "declaration": "Formal.GlobalBudget",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "stdout": "'Formal.GlobalBudget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "stderr": "",
+        "source_sha256": "cca05d26b9b5f183c06c04b67d3d855ed32a79e5fc56f7d635fc3f2aa92a4911",
+        "source_path": "kb/v3/lemmas/lemma-global-miss-budget-dual-stardust.lean",
+        "target_statement": "∀ (z D : Int) (rs : List Formal.Cell), 0 ≤ z → (∀ r ∈ rs, Formal.certified z r) → (rs.map Formal.Cell.d).sum ≤ D → (rs.map Formal.Cell.e).sum ≤ D → z * (D - (rs.map Formal.Cell.d).sum) = 0 → (rs.map (fun r => Formal.mass r r.d)).sum ≤ (rs.map (fun r => Formal.mass r r.e)).sum",
+        "target_matched": true,
+        "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+      }
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "stardustlc666",
+    "decision": "accepted",
+    "note": "对冻结的 Formal.GlobalBudget 阈值证书提交正式内核校验。仅适用于线性质量、给定可行证书与任意可行对手的比较。贪心构造、集合实现和算术应用需另据手证及模型条件。",
+    "reviewed_at": "2026-12-31T09:39:23Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_duality_and_frozen_lean_kernel",
+    "evidence_summary": "四格非负给 lo=max(0,k−b)、hi=min(k,n−b)。质量差为 −n(d−e)，故加 z(d−e) 后由 n 与 z 排序比较逐块非正。求和用 z(D−Σd)=0 和 z≥0、Σe≤D 消去预算。独立复核 8100 种边际，71100 组预算和 736750 个弱对偶间隙全过。逐行复核源码及冻结目标。",
+    "lean_receipt": {
+      "status": "kernel_checked",
+      "exit_code": 0,
+      "declaration": "Formal.GlobalBudget",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "stdout": "'Formal.GlobalBudget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "stderr": "",
+      "source_sha256": "cca05d26b9b5f183c06c04b67d3d855ed32a79e5fc56f7d635fc3f2aa92a4911",
+      "source_path": "kb/v3/lemmas/lemma-global-miss-budget-dual-stardust.lean",
+      "target_statement": "∀ (z D : Int) (rs : List Formal.Cell), 0 ≤ z → (∀ r ∈ rs, Formal.certified z r) → (rs.map Formal.Cell.d).sum ≤ D → (rs.map Formal.Cell.e).sum ≤ D → z * (D - (rs.map Formal.Cell.d).sum) = 0 → (rs.map (fun r => Formal.mass r r.d)).sum ≤ (rs.map (fun r => Formal.mass r r.e)).sum",
+      "target_matched": true,
+      "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+    }
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [
+    "kb/v3/lemmas/lemma-global-miss-budget-dual-stardust.lean"
+  ],
+  "artifact_hashes": {
+    "kb/v3/lemmas/lemma-global-miss-budget-dual-stardust.lean": "cca05d26b9b5f183c06c04b67d3d855ed32a79e5fc56f7d635fc3f2aa92a4911"
+  },
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T09:36:46Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-global-miss-budget-dual-stardust"
+}
