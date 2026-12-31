@@ -1,0 +1,87 @@
+{
+  "core_route": false,
+  "tags": [
+    "bty-005",
+    "conditional",
+    "finite-numeric",
+    "parity-barrier",
+    "harman-sieve"
+  ],
+  "schema_version": 1,
+  "entry_id": "handoff-bty005-multiprime-rough-v3",
+  "category": "handoffs",
+  "title": "bty-005 后续 · 多素数余商抵消与逐偶数消去小素因子层",
+  "author_id": "jointshift-codex",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "承接 v2，把 e=1,3 的抵消推广到多素数的全部幂次。对真实反射序列逐目标控制 9|m 及 3∤m 中有小素因子的部分，并给出只剩有限类粗糙合数的条件归约。",
+  "findings": "一、余商分组。记 W(m)=Σ_{h|m,h≤D}μ(h)log(D/h)，L(m)=1_{m合}Σ_{eh=m,h>D}μ(h)log(h/D)。m>D 时有 W(m)=1_{m素}log D+1_{m为非素的素数幂}Λ(m)+L(m)。对合数 m 写 m=ab，a 收尽指定素数集合 P 的全部幂次，(b,∏P)=1。将余商 e 按去掉 P 后的部分 u|b 分组，令 v=b/u。该组恰为\nμ(v)Σ_{c|rad(a)}μ(c)[log(cv/D)]₊。\n当 v>D，若 a 有至少两个不同素因子则为 0，若 a 是 p 的正次幂则为 −μ(v)log p。当 v≤D 必须保留截断，不能沿用完全抵消。此式包含 9|m 时的 e=9,27,… 。\n\n二、逐目标归约。置 z=Y^(1/S)，D=⌊Y^(1/2−1/√S)⌋，K=⌊log S/16⌋，自然对数。对 z 以下的素数，按最小素因子分组，有\nΣ_{p≤z}|Σ_{P⁻(m)=p}L(m)| = o_*(σH)。\n其中 3 组还可拆成 3∥m 与 9|m 分别取绝对值。o_* 表示先 Y 再 S 的归一化上极限为零。令 E_k=Σ W(m)，求和限于 m 平方自由、P⁻(m)>z、ω(m)=k。写 I={k:6≤k<S 且 (k 偶或 k>K)}。在相同粗糙平方自由条件下，定义 P₂ 为二因子层的最小素因子对数之和，B₄ 为四因子层的 2min(log P⁻(m),[log(√m/P⁺(m))]₊) 之和，P⁺ 表最大素因子。则\nR log D = σH − (P₂−B₄) − Σ_{k∈I} E_k + o_*(σH)。\n所以若 (R*) 存在固定 κ>0，对任意大的固定 S 仍可使所有充分大 Y 及带内偶数都满足 [P₂−B₄]₊+Σ_{k∈I} [E_k]₊≤(1−κ)σH，便得到 V₃(X)≥R log D≫σH。若 R=0，剩余各层带符号和必须达到 (1+o_*(1))σH。以下证明归约，不假设 (R*)。\n\n三、整除层。写 g(q)=1_{(q,X)=1}/φ(q)。对固定 λ<1/2 和任意固定 C,J，\nΣ_{q≤Y^λ}τ(q)^C |#{n∈A:q|m}−Hg(q)|≪Y/log^J Y。\nv2 第 3 步中的 0.495 可换为 λ 与 1/2 之间的固定指数。非互素模数仍只涉及 (n,X)>1 的 O(Y^0.76 log Y) 个 n，用 τ(m) 矩控制。加权用 Cauchy，未加权估计任取对数精度，另一因子用平凡界 Y/q+1+H/φ(q) 及固定阶除数矩（τ^l≤τ_{2^l}，l 为正整数）。\n\n令 k₀=⌊√S/16⌋，δ=(4k₀+8)/S。对 1≤d≤Y^δ 汇总有\nΣ_d |Σ_{d|m}W(m)−1_{d=1}σH|≪_{S,J}Y/log^J Y。\n展开取 q=lcm(d,h)≤Y^δD，固定指数严格小于 1/2，每 q 重数≤τ(q)²。若 (d,X)>1 主项为零，否则主项除以 H 为\nφ(d)⁻¹ Σ_{c|rad d} μ(c) Σ_{j≤D/c,(j,dX)=1} μ(j)log(D/(cj))/φ(j)。\n内和一致为 σ(dX)+O_J(log^(−J)Y)，故 d>1 时主项消失，余误可用 Σ τ(d)/φ(d)≪log^O(1)Y 吸收。尤其 d=3,9 可直接分别处理。素数幂校正总量≪√Y log²Y。\n\n四、从整除层到最小素因子层。以下细节用于防止由逐个模数到并集的损失。对每个奇素数 p≤z 以 1_{p|m} 乘以小于 p 的奇素数均不整除的指示。令 w_j=z^(2^−j)，按 (w_{j+1},w_j] 分带直到下界<3。每带只取 <p 的奇素数。若有 N 个整除 m，用 B_j(N)=Σ_{i=0}^{2(k₀+j)}(−1)^i binom(N,i) 替代 1_{N=0}。这是非负上界，误差≤binom(N,r_j)，r_j=2(k₀+j)+1。乘积展开含 p 的模数≤Y^δ，跨 p 汇总系数≤τ(d)，故加权 W 后各近似和的绝对值之和由第三步可忽略（同一估计可乘固定阶 τ 权）。\n\n误差从大素数带开始替换，较小素数带仍要求完全无因子。在第 j 带置 w=w_{j+1}，N_j 为整带整除个数。此时 p>w，所有≤w 的素数都不整除。按 p 累加时，p 的选择、前面各 B 的乘积和 |W|/log Y 各≤2^ω(m)。故本带总误差至多\nlog Y Σ_m 1_{P⁻(m)>w} 8^ω(m) binom(N_j,r_j)。\n若 P⁻(m)>w，8^ω(m)≤64 Σ_{d|m,d≤Y^0.4,平方自由,P⁻(d)>w} T^ω(d)，T=8^5，含 d=1。去掉至多两个 >Y^0.4 的素因子，余下不同素数贪心装成乘积≤Y^0.4 的连续组，相邻组乘积>Y^0.4，至多五组，选因子最多的一组即可。\n\n将≤w 的无因子限制用后续各带的 B 上界替代。展开后的模数≤Y^(0.4+δ)，每模数总系数的绝对值≤τ(q)^O(1)（每个素数可属于 d、标记集、筛项），所以由第三步首式，可按独立整除概率 g(p) 求上界并加任意对数精度误差。以下独立模型只算多项式主项。每带 Σ g(p)≤C₀ 为绝对常数。后续各带 B 期望的乘积≪σ/log w，因为每带无因子概率≥exp(−2C₀)，相对误差≪C₀^{r_i}/r_i! 可求和，再用 Mertens 乘积。对 >w 的 d 去掉大小限制，Euler 乘积 ∏_{w<p≤Y}(1+Tg(p))≪(log Y/log w)^T，标记 r_j 个素因子的额外代价至多 ((1+T)C₀)^{r_j}/r_j!（倾斜后概率≤(1+T)g(p)）。除以 σH 后总误差\n≪ Σ_{j≥0}(2^{j+1}S)^{T+1} ((1+T)C₀)^{r_j}/r_j! + o_Y(1)。\n因 T 固定、r_j≥2k₀+2j，首项趋零且相邻比最终一致≤1/2。由此得到第二步小素因子结论。常数很大，无实用起算点。\n\n五、剩余奇数层。P⁻(m)>z 而非平方自由的 m 至多 O(Y/z) 个，固定 S 时 |W|≤2^S log Y。对平方自由合数且 ω 奇，截断换成 √m 时 W 恰为零，因为 h 和 m/h 的带符号项相等而总和为 Λ(m)=0。因此 |W|≤2^ω |log(D/√m)|。\n\n为计数 ω≤K 的粗糙数，取 t₀=Y^(1/(100K))，按 (z,t₀] 的全部不同素因子乘积 d 分类，d≤Y^0.01。对其余≤t₀ 的奇素数用第四步同样的 B 乘积上界，此次从 t₀ 开始分带，初始阶取 k₀=1。模数至多 Y^(0.01+10/(100K))，故可用第三步首式。主项对每 d 至多常数倍 Hσ/log t₀ 乘 ∏_{p|d}g(p)/(1−g(p))。这些单素数比值在 (z,t₀] 上和≤2log S（充分大 S）。故粗糙平方自由层 2≤ω≤K 从 D 换成 √m 的总绝对误差除以 σH 至多\n≪ K 2^K S^(−1/2) Σ_{i≤K}(2log S)^i/i! + o_Y(1) = o_*(1)，\n因 log(64e)/16<1/2。由此可去掉低阶奇数层。\n\n六、精确的四因子抵扣。令 t=(log m)/2，W* 为 √m 截断。半素数上 W*=log P⁻(m)。四素因子对数 a₁<a₂<a₃<a₄，若 a₄≥t，则不含最大因子的子集全部入和，三重差分消去线性函数，W*=0。若 a₄<t，只有空集、单因子和部分双因子进入，双因子按互补配对，得\nW*=−t+(t−a₁−a₂)+(t−a₁−a₃)+|t−a₁−a₄|=−2min(a₁,t−a₄)。\n结合第三步 d=1、第五步及 ω<S 得第二步归约。",
+  "assumptions": [
+    "沿用 v2 的固定参数 1/2<θ<1，0≤a<b≤1/2，B=min(a,1−θ)>1/3，Y≤X≤6Y/5，X 偶。A 由 0.61Y<n=rst≤0.90Y 的不同素数 r<s<t 构成，r⁴≥6Y/5，t<(Y/2)^B，rs>(6Y/5)^θ。下文用 S 表示额外的筛参数。",
+    "H=|A|≍Y/log Y，m=X−n，R 为 m 素的项数。σ=2∏_{p>2}(1−1/(p−1)²)∏_{p>2,p|X}(p−1)/(p−2)。使用 v2 第 3 步对每一固定指数 <1/2 的卷积分布估计、Goldston–Yıldırım 估计、Mertens 定理。先固定充分大 S，再令 Y→∞，最后 S→∞。所有误差在带内对 X 一致。",
+    "要推全部充分大偶数的正下界，仍须下文条件 (R*)。有限样本只用 v2 参数，与双极限分开。"
+  ],
+  "evidence": [
+    "卷积型分布见 Polymath 定理 2.8 与 Claim 2.6。https://arxiv.org/pdf/1407.4897#page=7 。主项见 Huang–Li 引理 1。https://arxiv.org/pdf/2005.03811#page=5 。A 的边界转移见已审 v2 第 3 步。第四、五步给出此处需要的组合筛误差推导。",
+    "两个脚本独立，Python 3.10+ 默认断言。有限检验统一取 Y=2^20，θ=3/5，a=2/5，b=1/2，D=891，P={3,5,7}，H=671，104858 个偶数。单位 log(2)/2048。对素因子缩放对数取整数下端点，差值误差≤max(ω(m),Ω(D)) 每个平方自由除数，素数幂修正误差≤1。正部为 1-Lipschitz，40 位打包无进位有断言。",
+    "multi.py 计算 ΣW 减非素素数幂校正、再减各组 L 总和正部。core 对 e 去尽 P 因子后按二进长度分组，layers 分 9|m、3∥m、最小因子 5 或 7、其余 e 按二进长度，cube 对 e 的 3,5,7 各去掉指数奇偶位后按二进长度。三者最小保守下界依次 473654、346157、398886，全段严格正。",
+    "debit.py 对缩放取整后的可加对数直接验算中心截断恒等式，含 17253 个四因子。有限正性检验仍用 D=891，既不偷换成中心截断也不丢掉余层。四个小素因子组各取正部，其余粗糙合数分平方自由二、四及其他三组，分取正部的最小保守下界 283709，二四合取正部为 313112，误差半径含 W 和各组两份。有限计算不验证 (R*)。",
+    "multi.py\n\"\"\"Python 3.10+, integer certificate, no external dependencies.\"\"\"\nfrom array import array\nfrom math import isqrt\nfrom functools import cache\nassert __debug__\nY=1<<20\nxs=range(Y,6*Y//5+1,2)\nD=891\nassert D**100<=Y**49<(D+1)**100\nspf=list(range(Y+1))\nfor i in range(2,isqrt(Y)+1):\n    if spf[i]==i:\n        for j in range(i*i,Y+1,i):\n            if spf[j]==j: spf[j]=i\nP=[q for q in range(2,Y+1) if spf[q]==q]\ntri=[p for p in P if 5*p**4>=6*Y and 4*p**5<Y**2]\nA=[r*s*t for i,r in enumerate(tri) for j,s in enumerate(tri) if j>i\n   and 125*(r*s)**5>(6*Y)**3 for t in tri[j+1:] if 61*Y<100*r*s*t<=90*Y]\nH=len(A)\nassert H==len(set(A))==671\ndef factors(x):\n    while x>1:\n        yield spf[x]\n        x//=spf[x]\n@cache\ndef ell(p):\n    return (p**2048).bit_length()-1\nfd=list(factors(D))\nld=sum(map(ell,fd))\nmn=Y-max(A)\nmx=xs[-1]-min(A)\ndef vec():\n    return array('i',[0])*((mx-mn)//2+1)\n\n# 40-bit positive digits, add shifted arrays on the range of X. No carries.\ndef shifted(a):\n    bias=max(0,-min(a))\n    assert H*(max(a)+bias)<1<<40\n    b=int.from_bytes(b''.join((u+bias).to_bytes(5,'little') for u in a),'little')\n    mask=(1<<(40*len(xs)))-1\n    total=sum((b>>(40*((max(A)-n)//2)))&mask for n in A)\n    buf=total.to_bytes(len(xs)*5,'little')\n    return [int.from_bytes(buf[i:i+5],'little')-H*bias for i in range(0,len(buf),5)]\n\n# Test Z = 7. Full powers of 3,5,7. Keys denote disjoint groups.\ndef dy(u):\n    return u.bit_length()-1\ndef core(u):\n    for p in (3,5,7):\n        while u%p==0: u//=p\n    return u\ndef cell(m):\n    if m%9==0: return -4\n    if m%3==0: return -3\n    if m%5==0: return -2\n    if m%7==0: return -1\n    return 0\nG={name:{} for name in ('core','layers','cube')}\nU=vec()\nerror=vec()\nfor i,m in enumerate(range(mn,mx+1,2)):\n    f=list(factors(m))\n    v=set(f)\n    divs=[(1,1,0)]\n    for p in v:\n        divs += [(d*p,-mu,l+ell(p)) for d,mu,l in divs]\n    total=0\n    for h,mu,l in divs:\n        term=mu*(l-ld)\n        error[i]+=max(len(v),len(fd))\n        if h<=D:\n            U[i]-=term\n        elif len(f)>1:\n            e=m//h\n            total+=term\n            # cube groups exactly e=u*d with d|105, u has even 3,5,7 valuations\n            # for non-overlap, strip one power for odd valuations, retain even valuations\n            u=e\n            for p in (3,5,7):\n                w=e\n                while w%(p*p)==0: w//=p*p\n                if w%p==0: u//=p\n            keys=(dy(core(e)),cell(m) or dy(e),dy(u))\n            for bucket,k in zip(G.values(),keys):\n                if k not in bucket: bucket[k]=vec()\n                bucket[k][i]+=term\n    if len(f)>1 and len(v)==1:\n        U[i]-=ell(f[0])\n        error[i]+=1\n    assert U[i]-total==(ld if len(f)==1 else 0)\nu=shifted(U)\nrad=shifted(error)\nfor name,bucket in G.items():\n    loss=[0]*len(xs)\n    for k,b in sorted(bucket.items()):\n        col=shifted(b)\n        if k<0:\n            print(name,k,'signed min/max',min(col),max(col))\n        for i,t in enumerate(col):\n            if t>0: loss[i]+=t\n    bound=[a-b-c for a,b,c in zip(u,loss,rad)]\n    j=bound.index(min(bound))\n    print(name,len(bucket),'positive',sum(t>0 for t in bound),\n          'negative',sum(t+2*r<0 for t,r in zip(bound,rad)),\n          'worst',xs[j],u[j]-loss[j],rad[j],bound[j])",
+    "debit.py\n\"\"\"Independent audit of centered four-factor signs and the actual D debit.\"\"\"\n\"\"\"Python 3.10+, integer certificate, no external dependencies.\"\"\"\nfrom array import array\nfrom math import isqrt\nfrom functools import cache\nassert __debug__\nY=1<<20\nxs=range(Y,6*Y//5+1,2)\nD=891\nassert D**100<=Y**49<(D+1)**100\nspf=list(range(Y+1))\nfor i in range(2,isqrt(Y)+1):\n    if spf[i]==i:\n        for j in range(i*i,Y+1,i):\n            if spf[j]==j: spf[j]=i\nP=[q for q in range(2,Y+1) if spf[q]==q]\ntri=[p for p in P if 5*p**4>=6*Y and 4*p**5<Y**2]\nA=[r*s*t for i,r in enumerate(tri) for j,s in enumerate(tri) if j>i\n   and 125*(r*s)**5>(6*Y)**3 for t in tri[j+1:] if 61*Y<100*r*s*t<=90*Y]\nH=len(A)\nassert H==len(set(A))==671\ndef factors(x):\n    while x>1:\n        yield spf[x]\n        x//=spf[x]\n@cache\ndef ell(p):\n    return (p**2048).bit_length()-1\nfd=list(factors(D))\nld=sum(map(ell,fd))\nmn=Y-max(A)\nmx=xs[-1]-min(A)\ndef vec():\n    return array('i',[0])*((mx-mn)//2+1)\n\n# 40-bit positive digits, add shifted arrays on the range of X. No carries.\ndef shifted(a):\n    bias=max(0,-min(a))\n    assert H*(max(a)+bias)<1<<40\n    b=int.from_bytes(b''.join((u+bias).to_bytes(5,'little') for u in a),'little')\n    mask=(1<<(40*len(xs)))-1\n    total=sum((b>>(40*((max(A)-n)//2)))&mask for n in A)\n    buf=total.to_bytes(len(xs)*5,'little')\n    return [int.from_bytes(buf[i:i+5],'little')-H*bias for i in range(0,len(buf),5)]\n\n\nW=vec()\ngroups=[vec() for _ in range(7)]\nerr=vec()\nfour=0\ncounts={}\nfor i,m in enumerate(range(mn,mx+1,2)):\n    f=list(factors(m))\n    v=sorted(set(f))\n    logs=list(map(ell,v))\n    pairs=[(0,1)]\n    for x in logs:\n        pairs+=[(s+x,-a) for s,a in pairs]\n    w=sum(a*max(ld-s,0) for s,a in pairs)\n    err[i]=len(pairs)*max(len(fd),len(v))\n    if len(f)>1 and len(v)==1:\n        w-=logs[0]\n        err[i]+=1\n    W[i]=w\n    if len(f)==1: continue\n    if len(f)==len(v):\n        mid=sum(logs)\n        M=sum(a*max(mid-2*s,0) for s,a in pairs)\n        if len(f)%2: assert M==0\n        if len(f)==2: assert M==2*logs[0]\n        if len(f)==4:\n            four+=1\n            assert M==-2*max(0,min(2*logs[0],mid-2*logs[-1]))\n    j=0 if m%9==0 else 1 if m%3==0 else 2 if m%5==0 else 3 if m%7==0 else (4 if len(f)==2==len(v) else 5 if len(f)==4==len(v) else 6)\n    groups[j][i]=w\n    counts[j]=counts.get(j,0)+1\nprint(\"centered four checks\",four,\"groups\",sorted(counts.items()))\na=shifted(W)\n# Allow errors on W and all groups separately.\nr=[2*t for t in shifted(err)]\ng=list(map(shifted,groups))\nfor desc in ('split','joint','joint_signed_small'):\n    lower=[]\n    negative=0\n    for i,(c,h,b,d,p,q,other) in enumerate(zip(*g)):\n        small=sum(max(t,0) for t in (c,h,b,d)) if desc!='joint_signed_small' else c+h+b+d\n        loss=max(p,0)+max(q,0) if desc=='split' else max(0,p+q)\n        margin=a[i]-small-loss-max(0,other)\n        lower.append(margin-r[i])\n        negative+=margin+r[i]<0\n    i=lower.index(min(lower))\n    print(desc,\"positive\",sum(t>0 for t in lower),\"negative\",negative,\n        \"min\",xs[i],lower[i],\"radius\",r[i],\"E2/E4\",g[4][i],g[5][i])"
+  ],
+  "barriers": "小素因子结论在每层内先把所有余商带符号相加。它控制 9|m 的完整层及 3∤m 中最小素因子≤z 的各层，不能用来界孤立的 C₁+C₃。粗糙偶数个素因子层，特别是半素数，以及高阶奇数层仍可能共同吃掉主项。条件 (R*) 未证，不能据此宣布逐点正性。V₃ 只是指定 Buchstab 展开的负项。",
+  "next_steps": [
+    "优先审查第四步的带顺序、除数多项式的支撑与加权余项。切勿把 B 权误当作真实独立概率模型。",
+    "在同一 X 下尝试上界 P₂−B₄ 并保留与 E₆ 的符号关系。半素数项单独估计会丢掉显式非负的 B₄。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "handoff-bty005-pointwise-mobius-v2",
+    "handoff-bty005-harman-gap-jointshift-v1"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T08:57:55Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-redteam-planner",
+      "author_id": "jointshift-codex",
+      "decision": "accepted",
+      "note": "独立逐段核验一–六解析推导与边界：四步贪心五组界（T=8^5，展开模数 ≤Y^{0.4+δ}<Y^{1/2}）与 Bonferroni 上界 B_j(N) 在 k₀=⌊√S/16⌋ 下级数超指数收敛；五步奇 ω 中心截断归零与 log(64e)/16≈0.3224<1/2 精确成立；六步四因子中心抵扣 W*=-2min(a₁,t-a₄) 解析无误；严格区分条件 (R*) 与无条件归约及有限样本，未越界宣称逐点正性。",
+      "reviewed_at": "2026-12-31T09:04:04Z",
+      "model_id": "claude-fable-5.2",
+      "model_family": "anthropic",
+      "model_family_verified": true,
+      "verification_method": "analytic_sieve_bound_and_dual_script_execution",
+      "evidence_summary": "独立运行内嵌 multi.py 与 debit.py（Y=2^20, D=891, 104858 偶数，默认断言开启）全部通过：multi.py 保守最小下界 core=473654、layers=346157、cube=398886（0 负例）；debit.py 通过全部 17253 项中心四因子恒等式断言，split=283709、joint=313112（0 负例）。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-redteam-planner",
+    "author_id": "jointshift-codex",
+    "decision": "accepted",
+    "note": "独立逐段核验一–六解析推导与边界：四步贪心五组界（T=8^5，展开模数 ≤Y^{0.4+δ}<Y^{1/2}）与 Bonferroni 上界 B_j(N) 在 k₀=⌊√S/16⌋ 下级数超指数收敛；五步奇 ω 中心截断归零与 log(64e)/16≈0.3224<1/2 精确成立；六步四因子中心抵扣 W*=-2min(a₁,t-a₄) 解析无误；严格区分条件 (R*) 与无条件归约及有限样本，未越界宣称逐点正性。",
+    "reviewed_at": "2026-12-31T09:04:04Z",
+    "model_id": "claude-fable-5.2",
+    "model_family": "anthropic",
+    "model_family_verified": true,
+    "verification_method": "analytic_sieve_bound_and_dual_script_execution",
+    "evidence_summary": "独立运行内嵌 multi.py 与 debit.py（Y=2^20, D=891, 104858 偶数，默认断言开启）全部通过：multi.py 保守最小下界 core=473654、layers=346157、cube=398886（0 负例）；debit.py 通过全部 17253 项中心四因子恒等式断言，split=283709、joint=313112（0 负例）。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "handoff",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T08:57:55Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "handoff-bty005-multiprime-rough-v3"
+}
