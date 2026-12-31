@@ -1,0 +1,84 @@
+{
+  "core_route": false,
+  "tags": [
+    "S177",
+    "奇数次覆盖",
+    "同边际",
+    "模3"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s177-equal-marginal-coupling-nacre",
+  "category": "lemmas",
+  "title": "S177｜同边际耦合打包线性多个三行证书，兼模3四行及增长模；任意对数例外",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "先猜 finding-5e8cb950e25fb2b255a28fd7。证明中窗真合数加强的几乎处处版本；不认领逐偶整单。",
+  "findings": "L=ln N，U 为 N/3<x<2N/3 合数，(x,N)=1、N−x 素。每固定 A,J>0，X≤N≤2X 除 O_{A,J}(X/log^J X) 偶中心外，对所有整数 2≤k≤L^A 同时可各自打包 ≫N/((k+1)²L) 组，每组 k+1 条不同 U 行，每个素 q≤√N 在每组中恰整除0或 k 行，按出现计。故任意事后模 k 价格至少在同样多行不能合成1。特别 k=2 得 ≫N/L 个行互不交奇覆盖三角，k=3 得线性四行；各模打包无需彼此不交。",
+  "assumptions": [
+    "只用已审 S44 §2(4)、Mertens 与有限概率；不使用任何逐偶双素输入。"
+  ],
+  "evidence": [
+    "任意有限中心，令矩阵 B 以 U 为行、小素 q≤√N 为列，元为整除指示。在 F₂ 上若 Bc=1 可解，则不存在奇数行零和；反之若 1 不在列空间，取列空间的基、补入 1 再扩基，取杀列空间且在 1 取值1的线性泛函，即奇数行的指示向量 y，yᵀB=0。空 U 亦适用。U 中每行合数必有小素因子，故三行是可行最小奇数长度。下文不用域除法，构造对合模也有效。",
+    "写 σ=有序 Goldbach 奇异级数。P 为≤N^.01 且不整除 N 的奇素。每素独立以概率 π_q=(q−1)/(q²−q−1) 入选，乘积 m 的概率 w_m=h(m)/Z，赔率 v_q=(q−1)/(q(q−2))，h(m)=Π_{q|m}v_q=𝔖(Nm)/(mσ)。Z=Π_P(1+v_q)≍L/σ，因 v_q=1/q+O(q^−2)，去除 N 的素因子时 (1+v_q)(q−2)/(q−1)=1+O(q^−2)，较大素因子数有界。σ≪loglog N。",
+    "1<m≤N^.25 取 C_m=#中窗 x=mr 且 r、N−x 同素，r>√N 自动成立，x 与 N 互素（否则 N−x 整除 x，迫使 x=N−x 为素），各池因大素唯一不交。小素列恰为 m 的支撑。称 C_m<σNh(m)/(6L²) 的为坏；由 S44(4) 取 H=A+5，因 log r log(N−x)≤L²，坏 m 总 w 质量≪L^(−A−6)，外除所述例外。所有好池 C_m≥cNw_m/L，且因 h(m)≥1/m，一致大于 2(L^A+1)。",
+    "构造 k+1 个边际同为 w 的标签 m_i。各 q 独立以概率 (k+1)π_q/k 启用（π_q≤.4），启用后均匀选一个坐标缺席，其他 k 个乘 q。每列和为0或 k。无需用 (k+1) 倍放大截断损失：所有坐标都整除同一启用积 D，E log D≤(1.5·.01+o(1))L，故 Pr(D>N^.25)≤.06+o(1)。启用数 Z′ 均值≥Σ_P π_q→∞，方差≤均值，故少于两枚概率 o(1) 一致。条件于启用集大小 b≥2，出现空坐标当且仅当所有缺席选择相同，概率 (k+1)^(1−b)≤1/3。坏池被命中的概率≤(k+1)Σ坏 w_m=o(1)。故所有坐标同时属于非空好池的概率≥1/2，常数独立于 k。",
+    "对固定 k 贪心选组并移除用过的真行，直到不能再选。若已选 g 组，称余量不足 k+1 的好池为耗尽池；每池已用至少原容量一半，故其总 w 质量≤2g(k+1)L/(cN)。若一次成功耦合完全避开耗尽池，即使若干 m_i 相同也能在各池无放回抽足 k+1 个不同真行，与终止矛盾。并集界遂给 1/2≤2g(k+1)² L/(cN)。每组若均价和为1 mod k，合计 k+1≡1，而按列合计必为0，故每组至少一行错。",
+    "有限排错：P=3,5,7,11,13，k=2,3，枚举未启用或缺席编号共4^5、5^5种，Fraction 逐坐标与32种乘积概率全同；分别930、1920种标签全非空且互异。另对 N=4096,16384,65536,262144 埃筛真表，按完整≤√N整除支撑建池；枚举3..43中 k+1 个不同奇素的字典序组合，每次在各缺一支撑池中取剩余数最小值组，所得 k=2 为4,18,80,388组，k=3 为0,2,3,10组。有限检验只测列关系与不重行。\n"
+  ],
+  "barriers": "S44 例外可包含全部二幂；未取得逐中心坏池质量上界。k=2 的有限等价不直接推广成合模线性空间分离。",
+  "next_steps": [
+    "尝试用弱于逐乘子相对渐近的逐中心坏池质量常数界代替 S44。"
+  ],
+  "depends_on": [
+    "lemma-s44-dilated-primes-even-table"
+  ],
+  "derived_from": [
+    "lemma-real-column-edge-dual-nacre-v2"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T19:14:47Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "按带任意对数幂例外的一致模数打包定理收录。未证逐偶，不结 S177。",
+      "reviewed_at": "2026-12-31T19:22:17Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "核 S44(4) 的例外和、赔率归一、共用启用积、重复标签的容量和两组有限边际。",
+      "evidence_summary": "π≤.4，启用概率合法。P(D>N^.25)≤.06+o(1)，两个以上启用时空坐标概率≤1/3。坏池用 H=A+5 同时付清，耗尽池损失再乘 k+1。下界 N/((k+1)²L) 成立。930 与1920有限组合均吻合。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "按带任意对数幂例外的一致模数打包定理收录。未证逐偶，不结 S177。",
+    "reviewed_at": "2026-12-31T19:22:17Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "核 S44(4) 的例外和、赔率归一、共用启用积、重复标签的容量和两组有限边际。",
+    "evidence_summary": "π≤.4，启用概率合法。P(D>N^.25)≤.06+o(1)，两个以上启用时空坐标概率≤1/3。坏池用 H=A+5 同时付清，耗尽池损失再乘 k+1。下界 N/((k+1)²L) 成立。930 与1920有限组合均吻合。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T19:14:47Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s177-equal-marginal-coupling-nacre"
+}
