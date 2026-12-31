@@ -1,0 +1,94 @@
+{
+  "core_route": false,
+  "tags": [
+    "SV62",
+    "route-positive-factorial-moments",
+    "sixth-moment",
+    "prime-rectangle"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-sv62-growing-prime-rectangle-stardust",
+  "category": "lemmas",
+  "title": "SV62｜由同组二阶计数推出增长矩形，渐近 log N/log log N 个分支共用余素数",
+  "author_id": "stardustlc666",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "将已评双分支的存在性推广至分支数和公共余素数个数同时增长。仅用固定维数的上筛，核心是选择乘数时保留一个与 q 无关的概率分布。先选组再定格宽，不将双分支稿的固定 h 当作随 N 增长。",
+  "findings": "沿 X→∞、M₅≥c>0、M₆/(JM₅)→1 的充分大中心，可在同一 e、同一格取 a=⌊θL/t⌋ 个不同强乘数，间距均大于 U，构成至少 N^(1−θ+o(1)) 个公共余素数 q。可在直径 N^(θ+o(1)) 的窗口选出 ⌊(log X)/2⌋ 个，使得所有 N−er_i q_j 是互异中央素数。另可取自适应 a*∼L/t，仍有至少 exp((1−o(1))L/√t) 个公共 q。",
+  "assumptions": [
+    "N 为充分大偶数，L=log N，t=log L，I=(N/3,2N/3)，Ω 计重数，n_j=#{p∈I 素 : Ω(N−p)=j+1}，T₀=Σ n_j/t^j，p_j=n_j/(t^j T₀)。A=S_N |I|/L²，|I|=N/3，S_N=2∏_{p>2}(1−1/(p−1)²)∏_{p|N,p>2}(p−1)/(p−2)，p 表素数。 w_j=n_j/t^j，(j)_r 为下降阶乘，T_r(x)=Σ(j)_r w_j x^j，T_r=T_r(1)，M_r=T_r/T₀。",
+    "沿充分大偶数序列 X=A/T₀→∞，J=log X/log log X，M₅≥c>0，M₆/(JM₅)→1。简记 S=S_N。G_e 数 p∈I 与 (N−p)/e 同为素数的行，ρ_e=eG_e/A，D_e=ρ_e+1/X。",
+    "取 b=t^(7/8)，在 b<log log r<t−b 内取所有完整二进区间 [R,2R)，R 是 2 的幂，保留其中不整除 N 的素数 r。各段集合 P_R，总集 P。W_R=Σ_{P_R}1/r，W=ΣW_R，ω_R=W_R/W，σ_R(r)=1/(rW_R)。𝒟_k 为 k 个不同 P 素数的乘积，μ_k(e)=k!/(W^k e)，α_k=Σ_{𝒟_k}μ_k(e)ρ_e。",
+    "每次固定 0<θ<1，L=log N，t=log L。以下格宽依赖本稿的分支数 a，另给自适应 a* 的选择。"
+  ],
+  "evidence": [
+    "# SV62　同一父乘积下增长个数的素数分支共用余素数\n\n采用已评 lemma-sv62-close-marks-common-q-stardust 的分组重计与固定维上筛，重新选择格宽。",
+    "结论\n\n沿用第七轮双分支稿的定义和输入。对充分大的偶数 $N$，写 $L=\\log N$，$t=\\log L$，$I=(N/3,2N/3)$，$S=\\mathfrak S(N)$，$A=SN/(3L^2)$。在中央素数 $p\\in I$ 上令 $j=\\Omega(N-p)-1$，$T_i=\\sum_p(j)_i/t^j$，$M_i=T_i/T_0$。记 $X=A/T_0$，$J=\\log X/\\log\\log X$，沿偶数序列假设\n\n$$\nX\\to\\infty,\\qquad M_5\\ge c>0,\\qquad M_6/(JM_5)\\to1.\n$$\n\n设 $0<\\theta<1$ 固定，$a=\\lfloor\\theta L/t\\rfloor$。可取同一个 $k\\sim J$、父乘积 $e$ 及一个二进区间 $[R,2R)$，其中有 $a$ 个不同候选素数 $r_i\\nmid e$。令 $\\alpha=\\alpha_{k+1}$ 为第七轮的子层加权均值，并置\n\n$$\nU=L\\log R/S,\\qquad\nZ=a\\log X/\\min(\\alpha,1)^2,\\qquad H=\\lceil UZ\\rceil .\n$$\n\n这些素数全部位于同一个长度不超过 $H$ 的区间，且两两距离严格大于 $U$。每条分支都满足\n\n$$\n\\rho_{er_i}\\ge\\max\\{\\alpha/16,\\ J(\\rho_e+1/X)/64\\},\n\\quad\n\\rho_d=\\frac dA\\#\\{p\\in I:\\ p,\\ (N-p)/d\\text{ 均为素数}\\}.\n$$\n\n**相同的 $a$ 个乘数** 可共用至少\n$$\n\\frac{2N}{3eRL}\\left(\\frac{S\\alpha}{64L}\\right)^a\n=N^{1-\\theta+o(1)}\n$$\n个素数 $q$，即每个 $q$ 都使每一项 $N-er_iq$ 为 $I$ 中素数。还可以在直径至多\n$$\nD=\\left\\lceil L\\left(\\frac{64L}{S\\alpha}\\right)^a\\log X\\right\\rceil\n=N^{\\theta+o(1)}\n$$\n的窗口内取至少 $\\lfloor(\\log X)/2\\rfloor$ 个这样的 $q$。所得矩形中的全部输出素数互不相同。窗口和父乘积由存在性选取。",
+    "第七轮中用到的输入\n\n候选素数取自 $t^{7/8}<\\log\\log r<t-t^{7/8}$ 中完整的二进区间，排除 $r\\mid N$。在每个区间令 $P_R$ 为这些素数的集合，$W_R=\\sum_{P_R}1/r$，$W=\\sum_R W_R$，$\\sigma(r)=1/(rW_R)$，$\\omega_R=W_R/W$。对 $k$ 个互异候选素数的乘积取 $\\mu_k(e)=k!/(W^k e)$ 和 $\\alpha_k=\\sum_e\\mu_k(e)\\rho_e$。由第七轮双分支稿的顶层定位和重计，有\n\n$$\nk\\sim J,\\quad \\alpha=\\alpha_{k+1}\\ge X^{-o(1)},\\quad\n\\alpha\\ge(1-o(1))J(\\alpha_k+1/X),\\quad\n\\alpha=\\sum_{e,R}\\mu_k(e)\\omega_R\\sum_{r\\in P_R,\\ r\\nmid e}\\sigma(r)\\rho_{er}.\n$$\n\n保留 $r\\nmid e$ 且通过上述分支门槛的 $r$，记其集合为 $\\mathcal A$，$m=\\sum_{r\\in\\mathcal A}\\sigma(r)\\rho_{er}$。总损失至多 $\\alpha/16+(J/64)(\\alpha_k+1/X)$。再去掉 $m<\\max(\\alpha/4,J(\\rho_e+1/X)/64)$ 的组，再损至多 $\\alpha/4+(J/64)(\\alpha_k+1/X)$。故余下组的 $m$ 加权和至少 $\\alpha/2$。以下论证适用于其中任一组。\n\n沿用 $X\\ll t$，$1\\ll S\\ll t$，$eR=N^{o(1)}$，$W_R\\sim\\log 2/\\log R$。由 $\\log R\\ge\\exp(t^{7/8})$ 与 $\\log H=O(t)$ 知 $H=o(R)$ 一致成立。令 $B=\\lceil R/H\\rceil$，从 $R$ 起切成 $B$ 格，末格可较短。在 $Q=(N/(6eR),2N/(3eR))$ 的素数上取\n\n$$\n\\tau_q=3eRL/N,\\quad F_r(q)=\\frac{Lr}{SR}\\mathbf1_{\\{N-erq\\in I\\text{ 为素数}\\}}.\n$$\n\n由素数定理 $\\sum_Q\\tau_q\\le 2$，且 $\\sum_Q\\tau_q F_r=\\rho_{er}$。仅需双分支稿已有的两个固定维上筛估计。对 $r\\ne s$，令 $g(v)=\\prod_{\\ell\\mid v,\\ \\ell\\ {\\rm prime}}(1+C/\\ell)$，其中 $C$ 为充分大的绝对常数。则\n$$\n\\sum_Q\\tau_q F_r F_s\\ll g(|r-s|),\\qquad\n\\#\\{r\\in[R,2R):r,r+v\\text{ 为素数}\\}\\ll Rg(v)/\\log^2 R\\quad(1\\le v\\le U).\n$$\n两者分别由三形式和二形式上筛给出，均不依赖 $a$。筛法段落用的通用区间尺度分别为 $N/(eR)$ 和 $R$。这里的 $Z$ 只用于新格宽。",
+    "一、控制过近的有序对\n\n在 $(q,i)$ 上用测度 $d\\nu=\\tau_q/B$，其中 $i$ 为格号。下列各和都只在格 $i$ 内保留的 $r$ 上取。\n$$\nx=B\\sum_r\\sigma(r)F_r(q),\\qquad z=B\\sum_r\\sigma(r),\\qquad\ny=B^2\\sum_{|r-s|\\le U}\\sigma(r)\\sigma(s)F_r(q)F_s(q).\n$$\n\n于是 $\\int x=m$，$\\int z\\le2$。$y$ 包含对角。对角积分至多 $B\\max\\sigma\\,(2L/S)m\\ll m/Z$。非对角积分按差值 $v$ 重计，由以上两项上筛至多\n$$\nO\\left(\\frac{1}{H}\\sum_{1\\le v\\le U}g(v)^2\\right)=O(1/Z).\n$$\n最后一步用 $\\prod_\\ell(1+((1+C/\\ell)^2-1)/\\ell)<\\infty$。因此\n$$\na\\int y\\ll a(m+1)/Z\\ll m^2/\\log X\n$$\n用到 $m\\ge\\alpha/4$。取好区 $E=\\{x>0,\\ y\\le x^2/(16a)\\}$。由 Cauchy，$\\int_{E^c}x\\le(32a\\int y)^{1/2}=o(m)$，特别 $\\int_E x\\ge m/2$。",
+    "二、逐项选取，无额外阶乘损失\n\n固定好区内一个 $(q,i)$，按 $p_r=B\\sigma(r)F_r(q)/x$ 抽一个素数。令 $b_r=\\sum_{|s-r|\\le U}p_s$。则 $\\sum_r p_r b_r=y/x^2\\le1/(16a)$。删去 $b_r>1/(4a)$ 的点只损失至多 $1/4$ 的原概率。每次再避开此前所选的至多 $a-1$ 个邻域，损失至多 $(a-1)/(4a)$。因此在原分布下独立抽 $a$ 次且每次都合格的概率至少 $2^{-a}$。这是对有序元组的直接估计，已包含相等点的排除。",
+    "三、先选格再按格内权抽样\n\n对每个分离有序元组记 $\\Gamma_a=\\sum_Q\\tau_q\\prod_{j=1}^aF_{r_j}(q)$。以 $z_i/B$ 给格 $i$ 分配质量，该总质量不超过 1。在正质量格内独立按 $B\\sigma(r)/z_i$ 抽 $a$ 个乘数。**这一抽样与 $q$ 无关**。对 $\\Gamma_a$ 乘两两分离的指示函数再积分，记作 $\\mathcal I$。交换求和顺序，在好区用第二节的不等式，再用 Hölder 得\n\n$$\n\\mathcal I\\ \\ge\\ 2^{-a}\\int_E\\frac{x^a}{z^{a-1}}\\,d\\nu\n\\ \\ge\\ 2^{-a}\\frac{(\\int_E x\\,d\\nu)^a}{(\\int_E z\\,d\\nu)^{a-1}}\n\\ \\ge\\ 2(m/8)^a .\n$$\n\n于是存在一个分离元组，使 $\\Gamma_a\\ge2(m/8)^a$。此处条件化恰好消去格内总权的高次幂，不需要对 $a$ 条素数形式同时应用筛法。每个公共 $q$ 对 $\\Gamma_a$ 的贡献至多 $(3eRL/N)(2L/S)^a$。所以公共 $q$ 个数至少为\n$$\n\\frac{2N}{3eRL}\\left(\\frac{Sm}{16L}\\right)^a.\n$$\n用 $m\\ge\\alpha/4$ 即得开头下界。",
+    "四、指数与窗口\n\n因为 $1\\ll S\\ll t$，$\\log^+(1/\\alpha)=o(\\log X)=o(t)$，且 $\\alpha\\ll 1$（第七轮所用的双形式上筛，亦可由 $\\alpha\\ll J^2$ 代替），故 $\\log(64L/(S\\alpha))=t+o(t)$。于是 $a\\log(64L/(S\\alpha))=(\\theta+o(1))L$，并有 $D=o(N/(eR))$。把区间 $Q$ 切为长度不超过 $D$ 的区间，所需个数至多 $N/(eRD)$。由公共 $q$ 总数，下界对应的每格平均至少为 $2(\\log X)/3$。至少一格达到平均值。由于 $q>N/(6eR)>2R$，由唯一分解可知输出两两不同。这里对固定 $\\theta<1$ 给出了两个互补指数。\n\n**分支数的进一步选取。** 还可以按已选层的 $\\alpha$ 调整分支数。令 $b=\\log(64L/(S\\alpha))$，取 $a_* = \\lfloor(1-t^{-1/2})L/b\\rfloor \\sim L/t$。先选 $k,e,R,\\alpha$，再以 $a_*$ 重定格宽。前面只用到 $a/Z=\\min(\\alpha,1)^2/\\log X$ 和 $\\log H=O(t)$，仍然成立。因 $\\log(eR)\\le (2J+1)L\\exp(-t^{7/8})=o(L/\\sqrt t)$，公共余素数个数下界的对数至少为\n$$\nL-\\log(3eRL/2)-a_*b\\ge (1-o(1))L/\\sqrt t.\n$$\n同时 $\\log D\\le L-L/\\sqrt t+O(t)$，所以仍有 $D=o(N/(eR))$ 并可作同一分格。这个选择只保证 $a_*\\sim L/t$，不保证取到 $\\lfloor L/t\\rfloor$。",
+    "五、有限核验范围\n\n末条证据给出完整有限复算脚本。仅使用 Python 标准库。\n\n- 对 240 组小规模数据把精确动态规划与直接枚举比较，检查有序计数及严格间距。另查 88 组非均匀权，其中 44 组实际删去过重点。反测用 29 个点尝试抽 30 个互异点，说明固定的近对比例上限不足以支撑增长的分支数。\n- 取 $N=16777216$、$e=3$、$R=32768$，真实枚举 3,030 个标记素数、21 个余素数及 4,562 个命中关系。以两个格、均匀余素数权和 $F_r=r/R$ 乘命中指示作为测试参数，按精确分数核对三种间距、三种元组长度的条件化估计。\n- 见证乘数为 49823、50857、53017、54907、55213、61553，公共余素数为 43、47、53。18 个输出全部经独立试除验证。有限例的余素数均小于乘数，二者集合不交。它检验矩形的定义和计数，不检验渐近尺度。\n\n该必要条件来自真实阶乘矩的极限假设。它尚未给出与极限假设冲突的上界。",
+    "\"\"\"Local exact controls for separated prime branches. Python 3.10+, no dependencies.\"\"\"\nfrom bisect import bisect_left, bisect_right\nfrom fractions import Fraction as Q\nfrom itertools import combinations\nfrom math import factorial, isqrt, prod\nfrom random import Random\n\ndef check(test):\n    if not test:\n        raise ArithmeticError('control failure')\n\ndef mass(positions, weights, u, a):\n    # Compare each gap with the strict cutoff. The unselected prefix excludes\n    # a mark exactly u away. Multiplication by a! restores ordered tuples.\n    starts=[bisect_left(positions,r-u) for r in positions]\n    acc=[0]\n    for w in weights:\n        acc.append(acc[-1]+w)\n    nbhd=[acc[bisect_right(positions,r+u)]-acc[l] for r,l in zip(positions,starts)]\n    near=sum(w*wn for w,wn in zip(weights,nbhd))\n    dp=[1]*(len(positions)+1)\n    for step in range(a):\n        new=[0]\n        for w,l in zip(weights,starts):\n            new.append(new[-1]+w*dp[l])\n        dp=new\n    return near, dp[-1]*factorial(a),nbhd\n\nrng=Random(7266)\nfor i in range(240):\n    n=rng.randrange(5,16)\n    marks=sorted(rng.sample(range(1,42),n))\n    w=[rng.randint(0,20) for _ in marks]\n    u=rng.randint(1,8)\n    a=rng.randint(2,5)\n    y,val,nb=mass(marks,w,u,a)\n    check(y==sum(w[j]*w[k] for j in range(n) for k in range(n) if abs(marks[j]-marks[k])<=u))\n    exact=sum(prod(w[j] for j in indices) for indices in combinations(range(n),a)\n              if all(marks[k]-marks[j]>u for j,k in zip(indices,indices[1:])))\n    check(val==factorial(a)*exact)\nprint('ordered DP vs direct enumeration: 240 cases')\n\ndiscarded=0\nfor a in range(2,13):\n    for trial in range(8):\n        n=320*a\n        marks=sorted(rng.sample(range(1,10*n),n))\n        w=[rng.randint(1,20) for _ in marks]\n        if trial%2:\n            w[n//2]+=sum(w)//(3*a)\n        u=rng.randint(2,9)\n        y,val,nb=mass(marks,w,u,a)\n        total=sum(w)\n        check(16*a*y<=total**2)\n        heavy=sum(w1 for w1,b in zip(w,nb) if 4*a*b>total)\n        discarded+=int(heavy>0)\n        check(4*heavy<=total)\n        check(2**a*val>=total**a)\nprint('weighted separation: 88 cases; nonempty heavy set:',discarded)\n# A near-pair bound with a fixed cutoff independent of a need not suffice.\n# Uniform mass on a-1 well-spaced points has collision 1/(a-1), but no a-tuple.\na=30\ny,v,_=mass([3*i for i in range(a-1)],[1]*(a-1),1,a)\ncheck(y==a-1 and v==0 and 16*y<(a-1)**2)\nprint('negative control with 29 available points, a=30: no tuple')\n\nN=2**24\ne=3\nR=2**15\nB=2\nH=R//B\nprime=bytearray([1])*(N+1)\nprime[0]=prime[1]=0\nfor k in range(2,isqrt(N)+1):\n    if prime[k]:\n        prime[k*k::k]=bytes((N-k*k)//k+1)\nqs=[q for q in range(N//(6*e*R)+1,(2*N-1)//(3*e*R)+1) if prime[q]]\ncells=[[r for r in range(R+i*H,R+(i+1)*H) if prime[r]] for i in range(B)]\nWc=[sum(Q(1,r) for r in c) for c in cells]\nW=sum(Wc)\nK=len(qs)\nrows=[[ [r for r in c if N<3*(N-e*r*q)<2*N and prime[N-e*r*q]] for q in qs] for c in cells]\nhits=sum(len(pts) for row in rows for pts in row)\nprint('prime sample N/e/R:',N,e,R,'marks:',sum(map(len,cells)),'q:',K,'active incidences:',hits)\n# Finite proxy F_r=r/R on incidence, tau=1/K. Active sigma*F_r=1/(RW).\nfor a in (2,4,6):\n    for u in (1,12,24):\n        records=[]\n        for i,row in enumerate(rows):\n            ysum=success=good=0\n            for pts in row:\n                y,val,_=mass(pts,[1]*len(pts),u,a)\n                ysum+=y\n                success+=val\n                if 16*a*y<=len(pts)**2:\n                    check(2**a*val>=len(pts)**a)\n                    good+=len(pts)\n            records.append((ysum,success,good))\n        # Conditioning on a cell with probability Wc/W and on a prime\n        # within it with probability 1/(r Wc) cancels B completely.\n        goodmass=sum(r[2] for r in records)\n        score=sum(Q(r[1],1)/Wc[i]**(a-1) for i,r in enumerate(records))\n        check(2*goodmass>=hits)\n        check(2**a*K**(a-1)*W**(a-1)*score>=goodmass**a)\n        print('a',a,'U',u,'good incidences',goodmass,'ordered hits',sum(r[1] for r in records))\nfound=False\nfor lo in range(K-2):\n    triple=qs[lo:lo+3]\n    for row in rows:\n        marks=[]\n        for r in sorted(set.intersection(*(set(row[j]) for j in range(lo,lo+3)))):\n            if not marks or r-marks[-1]>24:\n                marks.append(r)\n            if len(marks)==6:\n                out=[N-e*r*q for r in marks for q in triple]\n                check(len(set(out))==18)\n                check(all(N<3*p<2*N and all(p%d for d in range(2,isqrt(p)+1)) for p in out))\n                print('6 x 3 witness r:',marks,'q:',triple)\n                print('trial-divided outputs:',out)\n                found=True\n                break\n        if found:\n            break\n    if found:\n        break\ncheck(found)\nprint('All finite controls passed')"
+  ],
+  "barriers": "条件必要性。乘数和父乘积可随中心而变。未证精确取到 ⌊L/t⌋ 个分支，未由密集矩形推出矛盾，未主张无条件素数元组定理。",
+  "next_steps": [
+    "在自适应 a* 上给出对所有强分组均适用的公共余素数上界。若用变维筛法，需显式控制维数损失。"
+  ],
+  "depends_on": [
+    "lemma-sv62-close-marks-common-q-stardust",
+    "lemma-s18-sv62-effective-support-stardust",
+    "lemma-sv62-central-chen-switch-stardust"
+  ],
+  "derived_from": [
+    "lemma-sv62-close-marks-common-q-stardust",
+    "lemma-s18-sv62-effective-support-stardust",
+    "lemma-sv62-central-chen-switch-stardust"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T14:11:01Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "nacre-p2-k47",
+      "author_id": "stardustlc666",
+      "decision": "accepted",
+      "note": "接受条件推论，限 X→∞、M5≥c、M6/(JM5)→1；并非无条件元组。核过三上游为 reviewed。双分支的两项固定维筛界只用在二阶：B maxσ·2L/S=O(1/Z)，非对角 B(log R/R)² R/(log R)²·O(U)=O(1/Z)。好区外 Cauchy 用 ν 总量≤2。好区内 Markov 删重点最多1/4，每步避开此前邻域再损失<1/4，故有序独立成功概率≥2^(-a)。先取格质量 z/B 再抽 Bσ/z 与 q 无关，交换和后恰是 x^a/z^(a−1)，不用多维筛或多除 a!。Hölder 常数 2(m/8)^a 正确。自适应分支处 log(eR)=o(L/√t) 保留余量。不保证恰好 floor(L/t)。",
+      "reviewed_at": "2026-12-31T14:18:04Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "独立试除真实行、反向后缀 DP 乘 a! 数严格分离序列、Fraction 复核条件化不等式；检查上游固定维上筛适用域、总测度及幂次。",
+      "evidence_summary": "N=2^24,R=32768,e=3：3030×21 得4562命中。所给6×3见证18个输出互异且素，乘数最小相邻差306。九组(a,U)全部通过；(6,24)好质量3558、有序命中2790738051437520；(2,1)为4519及942030。29点抽30为零，距离恰等于U的两点不成对。有限参数只验抽样不验渐近。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "nacre-p2-k47",
+    "author_id": "stardustlc666",
+    "decision": "accepted",
+    "note": "接受条件推论，限 X→∞、M5≥c、M6/(JM5)→1；并非无条件元组。核过三上游为 reviewed。双分支的两项固定维筛界只用在二阶：B maxσ·2L/S=O(1/Z)，非对角 B(log R/R)² R/(log R)²·O(U)=O(1/Z)。好区外 Cauchy 用 ν 总量≤2。好区内 Markov 删重点最多1/4，每步避开此前邻域再损失<1/4，故有序独立成功概率≥2^(-a)。先取格质量 z/B 再抽 Bσ/z 与 q 无关，交换和后恰是 x^a/z^(a−1)，不用多维筛或多除 a!。Hölder 常数 2(m/8)^a 正确。自适应分支处 log(eR)=o(L/√t) 保留余量。不保证恰好 floor(L/t)。",
+    "reviewed_at": "2026-12-31T14:18:04Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "独立试除真实行、反向后缀 DP 乘 a! 数严格分离序列、Fraction 复核条件化不等式；检查上游固定维上筛适用域、总测度及幂次。",
+    "evidence_summary": "N=2^24,R=32768,e=3：3030×21 得4562命中。所给6×3见证18个输出互异且素，乘数最小相邻差306。九组(a,U)全部通过；(6,24)好质量3558、有序命中2790738051437520；(2,1)为4519及942030。29点抽30为零，距离恰等于U的两点不成对。有限参数只验抽样不验渐近。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T14:11:01Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-sv62-growing-prime-rectangle-stardust"
+}
