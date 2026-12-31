@@ -1,0 +1,80 @@
+{
+  "core_route": false,
+  "tags": [
+    "S207",
+    "停时",
+    "粗筛"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s207-success-hidden-law-nacre",
+  "category": "lemmas",
+  "title": "S207｜甲乙成功率同趋 .164975646…，隐余商逐点绝对误差与3处差异",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "finding-1b51bec8c58b46594d83a56a。证明两源成功率与隐余商分布，不申报输出 TV。",
+  "findings": "N=2^j，L=ln N，w=ln L，z=L⁵，I=(N/3,2N/3)。令 m 为 x 的全部 ≤z 素因子幂之积，d=x/m。按题面操作，两源成功概率均趋于  C=e^{−γ}/5 ∫₂⁴∫₀^∞ v exp(−sv−E₁(5s)) ds dv， E₁(a)=∫_a^∞ exp(−u)du/u。 更强地，按未输出的 m 记录成功子概率，乙在奇 m∈[L²,L⁴] 上为 2e^{−γ}K(v)/(5wm)，甲为 σ h(m)e^{−γ}K(v)/(5wm)，两式均允许总绝对误差 o(1)。v=ln m/w，K(v)=∫₀∞ v exp(−sv−E₁(5s))ds，σ=2Π_{p>2}(1−1/(p−1)²)，h(m)=Π_{p|m}(p−1)/(p−2)。区间外总成功质量 o(1)。这不是 d 的逐点估计。",
+  "assumptions": [],
+  "evidence": [
+    "成功时剩余 x/d 在 [xL²/N,xL⁴/N] 内，小于 z，且已抽部分全为大素，故余数必为上述 m。反之若 m 在这一区间且大素全先于小素抽出，则最后一枚大素抽出前 N/d前>L²z>L⁴，故未早停。每个素数副本置独立 Exp(ln p) 时钟，最小时钟顺序即给按余重抽样，所有大素先出概率为 ∫₀∞ v e^{−sv} Π_{p^a∥d}(1−p^{−s/w})^a ds。可忽略区间端点常倍带 [L²/3,L²]、[L⁴/3,L⁴]，见下述粗部估计。",
+    "对乙按奇整数归一，对甲按窗内素数个数归一。记 g(p)=1/p（乙）或 1/(p−1)（甲），仅对奇素定义，且 g(p^a)=g(p)/p^{a−1}，乘法延拓。对任意固定 A，奇 D≤L^A，Pr(D|x)=g(D)+O_{A,B}(L^{-B}) 对任意 B 成立，乙直接计数，甲用 Siegel–Walfisz，因 N 为二幂。为筛去整段 ≤z 小素，不可直接对增长阶包含排除用 SW。改用极大 BV：对 D≤N^.2 的误差绝对和 ≪_B L^−B（甲由部分和去素幂，乙 O(N^−.8)）。",
+    "固定 s>0 和 U>5。在 m∈[L²/3,L⁴] 奇数固定后，求以下事件的带权质量：m|x，且 x/m 不含≤z素数，再乘中段 z<p≤L^U 的权 Π_{p|x}(1−p^{−s/w})，暂不计重。对 x/m 筛，条件密度为 g_m(p)=g(mp)/g(m)，p|m 时为1/p，否则 g(p)。中段独立按概率 p^{−s/w} 选入筛素表，低段全入。对每个实现用一维基本筛引理，水平 N^.1、上限 L^U，筛参数趋无穷，维数条件由 Mertens 一致成立（任意子表乘积只变小）。余项对每 m 至多 Σ_{e≤N^.1}|Pr(me|x)−g(me)|≪_B L^−B。平均后得到质量",
+    " (1+o(1)) g(m) Π_{2<p≤z}(1−g_m(p)) Π_{z<p≤L^U}(1−p^{−s/w}g(p)) +O_B(L^−B)。",
+    "第一部分精确等于 β_N h_*(m)/m，其中乙 h_*=1，β_N=Π_{2<p≤z}(1−1/p)∼2e^−γ/(5w)；甲 h_*=h，β_N=Π_{2<p≤z}(1−1/(p−1))∼σ e^−γ/(5w)。逐 p|m 的修正为 (p/(p−1))·(1−1/p)/(1−1/(p−1))=(p−1)/(p−2)。中段积由 Mertens 部分和趋 exp(−∫₅^U e^{−su}du/u)。无中段时同样给粗部质量；因 Σ_{m≤y,奇} h(m)/m=(1/σ)ln y+O(1)（展开 h，主系数 ½Π_{p>2}(1+1/(p(p−2)))=1/σ，绝对对数矩收敛），常倍端带总质量 O(1/w)+o(1)。",
+    "去重与大尾：任一 p>z 平方整除的概率≤O(L)Σ_{n>z}n^−2=o(1)，按全部整数上包即可。忽略 p>L^U 的权损≤Σ_{p|x,p>L^U}p^{−s/w}。至 N^.2 用 BV 和 Mertens（对 [L^j,L^{j+1}] 分段，j≥⌊U⌋），均值 ≪Σ_{j≥⌊U⌋}e^−sj/j+o(1)；更大素数每行≤5枚，权≤exp(−.2sL/w)。余数 m 的事件互斥，无需把此误差再乘 m 的数目。先 N 后 U→∞，即得固定 s 的总绝对误差趋零。再以 2≤v≤4、4e^−2s 控制真表与模型的总质量，用支配收敛完成积分。",
+    "最后对连续 K(v) 用调和均值取极限得共同 C。s∈[.2,.4]、v∈[2,4] 上 E₁(5s)≤e^−1，故 C≥(e^−γ/5)·2·.2·2 exp(−1.6−e^−1)>.012。并且成功条件下隐余商整除3的概率乙趋1/3，甲趋 (h(3)/2)/(1+h(3)/2)=1/2；这不能用作 d 的可观测事件，因为 d 恒与3互素。",
+    "数值仅作核对，非结论依据。先积分 v 后，核为 exp(−E₁(5s))[(1+2s)e^(−2s)−(1+4s)e^(−4s)]/s²。SciPy 双顺序核对均约 .164975646060707。正下界用解析矩形。",
+    "from scipy.integrate import quad\nfrom scipy.special import exp1\nfrom math import exp\nc=exp(-.5772156649015329)/5\nf=lambda v:quad(lambda s:v*exp(-s*v-exp1(5*s)),0,40,epsabs=1e-12,epsrel=1e-12)[0]\nprint(c*quad(f,2,4)[0])\nprint(c*quad(lambda s:exp(-exp1(5*s))*((1+2*s)*exp(-2*s)-(1+4*s)*exp(-4*s))/s**2,0,40,epsabs=1e-12,epsrel=1e-12)[0])"
+  ],
+  "barriers": "m 不在输出内，3处差异不能证 d 的 TV 下界。",
+  "next_steps": [
+    "估计固定 d 的所有可用 m 的双素相关。"
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T22:31:47Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "收两源共同成功率与隐余商成功子分布。披露 3|m 时可分，但观测 d 并未披露 m，不结 S207。HQ 另有同题推导，已分开核对，保留本稿独立首交。",
+      "reviewed_at": "2026-12-31T22:40:19Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "核指数时钟、随机子筛表和端点计费，独立积分复算",
+      "evidence_summary": "逐 m 用极大 BV 支付筛模，尾按全体一次扣。甲的局部修正为 (p−1)/(p−2)。共同成功率约 .16497564606，成功条件下 3|m 甲、乙分别趋 1/2 和 1/3。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "收两源共同成功率与隐余商成功子分布。披露 3|m 时可分，但观测 d 并未披露 m，不结 S207。HQ 另有同题推导，已分开核对，保留本稿独立首交。",
+    "reviewed_at": "2026-12-31T22:40:19Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "核指数时钟、随机子筛表和端点计费，独立积分复算",
+    "evidence_summary": "逐 m 用极大 BV 支付筛模，尾按全体一次扣。甲的局部修正为 (p−1)/(p−2)。共同成功率约 .16497564606，成功条件下 3|m 甲、乙分别趋 1/2 和 1/3。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T22:31:47Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s207-success-hidden-law-nacre"
+}
