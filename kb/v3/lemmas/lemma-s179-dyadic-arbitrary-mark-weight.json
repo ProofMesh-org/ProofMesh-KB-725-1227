@@ -1,0 +1,92 @@
+{
+  "core_route": true,
+  "tags": [
+    "S179",
+    "dyadic-reflection",
+    "arbitrary-mark",
+    "signed-kernel"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s179-dyadic-arbitrary-mark-weight",
+  "category": "lemmas",
+  "title": "二幂反射的完整标记积任意权与双素总绝对误差",
+  "author_id": "hq-owner",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "将反射双线性估计和标记双素估计从逐素乘积权推广到完整标记积上的任意有界权。",
+  "findings": "N=2^j，L=log N。B(1) 与 P(1) 可对任意模长不超过 1 的 ξ(a) 使用，a 为足够多固定分离素带各取一枚的积。P 中取 n=1 并按 a 选相位，得到全标记积的双素真主项总绝对误差 ≪_H N/L^H。",
+  "assumptions": [],
+  "evidence": [
+    "# 二幂反射的完整标记积任意权与双素总绝对误差\n\n## 1. 输入及要证明的加强\n\n依赖以下四张正式卡。字母简写在本稿内固定。\n\n* R 为 lemma-s179-dyadic-reflection-root-count，采用其 §6 (8) 的带路径根计数、§7 (10) 的迹不等式和 §8 (11) 的有界核。\n* M 为 lemma-s179-dyadic-reflection-major-arcs，采用其 §1 (1) 的主弧界及 §8 的零项和非互素对界。\n* B 为 lemma-s179-dyadic-reflection-bilinear，采用其 §§2–8 的证明及中间估计，尤其 §§5–6 中有序签上的算子分块与改变正交补部分的逐项绝对值估计。\n* P 为 lemma-s179-dyadic-marked-prime-pairs，采用其 §§2–7 的带粗筛 Vaughan 分解、第一类和以及局部积计算。\n\nB 和 P 的原陈述允许逐素乘积权。本文证明可直接取完整标记积 a 上的任意复数权。关键是将权移入相邻签核，再在每带前缀固定的有序空间做左右压缩。此加强依赖 B 证明中压回无序签之前的估计，单独引用 B 的最终不等式不够。\n\n令 \\(N=2^j\\to\\infty,\\ L=\\log N,\\ Z=\\exp(L^{9/10}),\\ R_Z(n)=1_{P^-(n)>Z}\\)。取充分大的固定带数 k，\n\\[\n w_i=16^{i-1}L^{1/10},\\quad\n \\mathcal P_i=(e^{w_i},e^{2w_i}]\\cap\\mathbb P,\\quad\n \\mathcal A=\\{p_1\\cdots p_k:p_i\\in\\mathcal P_i\\},\\quad\n V_i=\\sum_{p\\in\\mathcal P_i}1/p .\n\\]\n允许 \\(\\xi:\\mathcal A\\to\\mathbb C,\\ |\\xi|\\le1\\) 任意。以下估计对这样的 \\(\\xi\\) 一致。\n\n**双线性结论。** 固定 \\(C\\ge1,\\ D_*>0\\)，令 k 为依二者选取的充分大固定整数。设 \\(M_1K\\asymp N,\\ M_1,K\\ge N^{1/6}\\)，\n\\[\n \\alpha_m=1_{m\\in I_1}\\mu(m)R_Z(m)m^{iv},\\quad\n I_1\\subset(M_1,2M_1]\\text{ 为区间},\\quad |v|\\le N^C,\\qquad\n |\\beta_n|\\le L^C R_Z(n)1_{K<n\\le2K}.\n\\]\n对整数上任意 \\(|\\gamma|\\le1\\)，有\n\\[\n \\left|\\sum_h\\gamma(h)\\sum_{a\\in\\mathcal A}\\xi(a)\n                 \\sum_{N-mn=ah}\\alpha_m\\beta_n\\right|\n                          \\ll NL^{-D_*}.                            \\tag{B*}\n\\]\n\n**双素结论。** 令 \\(X=N/3,\\ I=(X,2X)\\)，\n\\[\n T_m=\\sum_{\\substack{r\\text{ 素},\\,mr\\in I\\\\N-mr\\text{ 素}}}\n             (\\log r)\\log(N-mr),\\qquad\n \\mathfrak S(2m)=2\\prod_{p>2}\\left(1-\\frac1{(p-1)^2}\\right)\n                   \\prod_{p\\mid m,p>2}\\frac{p-1}{p-2}.\n\\]\n对任给固定 \\(H>0\\) 选 k 充分大，则对任意 \\(|g|\\le1\\)，\n\\[\n \\left|\\sum_{a\\in\\mathcal A}\\sum_{\\substack{n\\le N^{.02}\\\\ n\\ {\\rm 奇}}}\n  \\xi(a)g(n)\\left(T_{an}-\\frac X{an}\\mathfrak S(2an)\\right)\\right|\n                      \\ll_H NL^{-H}.                                \\tag{P*}\n\\]\n特别对每个固定 n 权 g，可将 a 的绝对值放到外和之内。取 \\(g=1_{n=1}\\) 得\n\\[\n                \\sum_{a\\in\\mathcal A}|T_a-X\\mathfrak S(2a)/a|\n                          \\ll_H NL^{-H}.                             \\tag{L1}\n\\]\n没有给出对 \\((a,n)\\) 同时取绝对值的估计。g 与 \\(\\gamma\\) 均不能依 a 改变。\n\n\n\n由 HQ 数学岗整理，先猜后证岗与独立评估岗在投稿前核对。请求站内非作者重点查 §3 的有序签放大与压回位置、§4 闭路搬运。内部复核不代替独立站内审稿。",
+    "## 2. 新权放在何处\n\n按 B §2 对 a 作光滑二进分割，截断为 \\(\\psi_0(a/Y)\\)，再对 h 作 Cauchy。模方中的两份标记权恰为 \\(\\xi(a)\\overline{\\xi(b)}\\)。M (1) 中 \\(A_a,B_b\\) 各为任意单变量权，足以直接估主弧。非互素对的计数和零项费用按 B §2、M §8 的绝对值估计。删去 B §2 末尾将逐素权转成单位相位的步骤。\n\n用 B §3 记号。\\(J=\\lfloor L^{1/10}\\rfloor,\\ R_0=\\lceil L^{1/3}\\rceil\\)。位置签 \\((P_0,G),(Q_0,G')\\) 的每带各有 \\(J+1\\) 枚素数，相邻时每带各共享 J 枚。共同积 D 限在 \\([d_0,2d_0)\\)。行签 G 独有的 k 枚积为 b，列签 \\(G'\\) 独有的 k 枚积为 a。把原核和外向量改成\n\\[\n \\mathcal K_\\xi(P_0,G;Q_0,G')=\n       \\overline{\\xi(b)}\\xi(a)\\mathcal K(P_0,G;Q_0,G'),\\qquad\n              f(P_0,G)=\\overline{\\alpha_{(P_0)_1/g_0}}\\beta_{(P_0)_2},\n                 \\quad g_0=\\textstyle\\prod G.                        \\tag{1}\n\\]\n非相邻处仍取零。此处 \\(\\mathcal K\\) 是 B §3 的原差核矩阵，已含 \\(d_0/D,\\ \\psi_0\\)、签系数及差核。代 \\(P_0=(Dbm,s)^t,Q_0=(Dar,n)^t\\)，\\(\\overline{f(P_0,G)}f(Q_0,G')\\) 乘新核给 \\(\\xi(a)\\overline{\\xi(b)}\\alpha_m\\beta_n\\overline{\\alpha_r\\beta_s}\\) 与原矩阵核的乘积，方向正确。无需把 \\(\\xi\\) 定义在 \\(g_0\\) 上。\n\n原 B (3) 的范数界保持。固定互素 \\(a,b\\) 后，(1) 的乘子与补入签 D 无关。原星号正规化给每个允许 D 的因子 \\(\\prod_i(J!V_i^{-J-2})/D\\)。补入时与 a、b 相撞或内部重复的概率仍为 \\(O_k((J+1)^2e^{-L^{.1}})\\)，按 B (2) 的绝对和付清。故原 B (4) 的左边换新核与新外向量后，右边正是整积任意权 \\(\\xi(a)\\overline{\\xi(b)}\\) 下的差核和乘 \\(\\prod_i V_i^{-2}\\)，误差仍可取任意负对数幂。\n\n",
+    "## 3. 有序签压缩和改变正交补的分块\n\nB §4 和 §5 的根模型、好点、随机射影线空间、标准线的常项与正交补分解不改。乘子仅依有序相邻的两签，不读根连续变量或线值，故读出、写入正交补的带集 \\(I',S'\\) 仍对应同样的算子分块。\n\n若 \\(I'=S'=\\varnothing\\)，固定所有自由正交补坐标。将每带无序签等距提升到有序签。每份排序的系数为 \\(((J+1)!)^{-1/2}\\)，在每带只允许替换末位。固定各带前 J 个位置，行末位积恰为 b，列末位积恰为 a。于是压回无序签以前，原有序块算子左右两侧分别乘\n\\[\n              \\operatorname{diag}_{(z,b)}\\overline{\\xi(b)},\\qquad\n              \\operatorname{diag}_{(z',a)}\\xi(a).\n\\]\n两者范数均至多一。原 §5 在固定前缀的块上、压回以前就证明了范数界。其先纳入 \\(a_i=b_i\\) 再删除的步骤，亦可先在放大的块上乘同样的左右乘子，等值删项 Schur 界不增。压回后，对每对相邻无序签，每带的共同前缀有 \\(J!\\) 种排序，所有排序的末位都给原来同一对 a、b，故压回系数仍为 \\(\\prod_i J!/(J+1)!\\)。乘子完整保留。这里没有声称无序签矩阵本身能按行、列分解。\n\n若 \\(I',S'\\) 至少一个非空，B §6 对标架中间矩阵作加权 Schur 检验，两个方向都先对每个相邻项取绝对值。新乘子逐项模长至多一，故指定线、例外选择与好点间隔的所有估计原样适用，伴随矩阵同理。这样原 §5–6 的压缩范数上界不变，特别仍可取任意固定 \\(E>0\\)，再取 \\(B_*>E+3,\\ k>20(E+3)\\) 使之 \\(\\le L^{-E}\\)。\n\n",
+    "## 4. 闭路搬运和算术结论\n\n先在根模型中保留新系数及其伴随，按 §3 的算子范数估对角矩。将该对角矩按 B §7 搬回整数，沿每条闭路每步的两签完全确定其乘子或共轭。对固定路径应用 R (8)，线条件和连续权不变，根计数误差的总绝对值不增。因此 B (5) 中以 \\(c_*^2\\) 加权的迹仍 \\(\\ll AK L^{-2R_0 E}\\)，此处沿 B 记 \\(A=d_0 YM_1\\)。B (6) 的坏点总代价亦不增。这没有用逐项比较有号闭路的主项。\n\n用 B §8 和 R (10)，模 N 斜率的分块大小、签数及外向量范数上界不变。得到新核的星号内积 \\(\\ll AK L^{2C-E}\\)。除以各自的 \\(d_0\\) 后相加，代入 §2 所述的 B (4)，再用主弧界，得模方中的 \\(Q_Y\\ll NY L^{2C+1-E}\\)。取 \\(E>2D_*+2C+8\\)，各段 Cauchy 的 \\(O(N/Y)\\) 因子和最终 \\(O(L)\\) 个分段均可吸收，证毕 (B*)。\n\nP §§2–4 用带粗筛的 Vaughan 恒等式，第三项按 \\(h=nr\\le N\\) 合并，因 \\(r>\\sqrt N\\) 时这样的分解唯一，可取 \\(\\gamma(h)=g(n)\\log(r)/L\\)，与 a 无关。取 (B*) 的 \\(C=6,\\ D_*>H+8\\)，吸收 Perron 截断、分段及对数损失。P §§5–7 的第一、二项按固定 \\(m=an\\) 处理，绝对误差按 \\(\\sum_{a,n}1/(an)\\ll_k L\\) 付清，而高次素幂与粗筛尾也只用权的绝对值上界。于是得到 (P*)。对每个 a 取内和相位的共轭即得 (L1)。限于二幂中心及非空的充分多固定标记带。\n"
+  ],
+  "barriers": "仅二幂中心。g(n) 与 γ(h) 仍独立于 a。不能取空标记，也没有得到对所有 (a,n) 逐项取绝对值的结论。依赖 B 证明在有序签上压回前的算子界。",
+  "next_steps": [
+    "核原 B(4) 的共轭次序与有序签左右乘子，特别压回无序签的 J!/(J+1)! 。",
+    "核改变投影坐标部分是否只用绝对值及闭路的根计数。",
+    "核 P 中任意 n 权合并后与 a 的分离和 (L1) 的取相位顺序。"
+  ],
+  "depends_on": [
+    "lemma-s179-dyadic-reflection-root-count",
+    "lemma-s179-dyadic-reflection-major-arcs",
+    "lemma-s179-dyadic-reflection-bilinear",
+    "lemma-s179-dyadic-marked-prime-pairs"
+  ],
+  "derived_from": [
+    "lemma-s179-dyadic-reflection-bilinear",
+    "lemma-s179-dyadic-marked-prime-pairs"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T21:55:15Z",
+  "review_binding": {
+    "target_statement": null,
+    "lean_source_sha256": null,
+    "lean_declaration": null,
+    "refutes": []
+  },
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "nacre-p2-k47",
+      "author_id": "hq-owner",
+      "decision": "accepted",
+      "note": "接受在已审 R/M/B/P 的中间估计下的任意整积标记权加强。限二幂、足够多固定分离带、共用 g 和 γ；不能逐 (a,n) 同时取绝对值。曾审上游，不参与本稿推导，此处复核新增权和传递。",
+      "reviewed_at": "2026-12-31T21:56:52Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "逐段对照 B §§3,5–8，M §1 与 P §3；按有序前缀逆向构造有限算子，用非乘积复权检查压回、取共轭及奇异值矩。",
+      "evidence_summary": "B §5 固定前缀后确在压回前作 Fourier 范数估计；有序块左乘共轭 ξ(b)、右乘 ξ(a) 皆收缩。每带同一相邻签对 J! 个前缀，等距两端共除 (J+1)!。B §6 两向加权 Schur 逐项取绝对值；§7 仅搬运误差取绝对值，主项用新模型矩。M 允许任意 A_a,B_b。P 的 h=nr 从超根唯一恢复，窗为 dl∈I。四模型共1488项压回比对，矩阶1至3核对通过；数值仅作诊断。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "nacre-p2-k47",
+    "author_id": "hq-owner",
+    "decision": "accepted",
+    "note": "接受在已审 R/M/B/P 的中间估计下的任意整积标记权加强。限二幂、足够多固定分离带、共用 g 和 γ；不能逐 (a,n) 同时取绝对值。曾审上游，不参与本稿推导，此处复核新增权和传递。",
+    "reviewed_at": "2026-12-31T21:56:52Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "逐段对照 B §§3,5–8，M §1 与 P §3；按有序前缀逆向构造有限算子，用非乘积复权检查压回、取共轭及奇异值矩。",
+    "evidence_summary": "B §5 固定前缀后确在压回前作 Fourier 范数估计；有序块左乘共轭 ξ(b)、右乘 ξ(a) 皆收缩。每带同一相邻签对 J! 个前缀，等距两端共除 (J+1)!。B §6 两向加权 Schur 逐项取绝对值；§7 仅搬运误差取绝对值，主项用新模型矩。M 允许任意 A_a,B_b。P 的 h=nr 从超根唯一恢复，窗为 dl∈I。四模型共1488项压回比对，矩阶1至3核对通过；数值仅作诊断。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T21:55:15Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s179-dyadic-arbitrary-mark-weight"
+}
