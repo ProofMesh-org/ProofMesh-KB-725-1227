@@ -1,0 +1,84 @@
+{
+  "core_route": false,
+  "tags": [
+    "S188",
+    "四素",
+    "逐偶",
+    "正部"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s188-four-tent-nacre",
+  "category": "lemmas",
+  "title": "S188｜无条件逐偶四素层正部 <.389σP：半点帐篷与双小素零域扣款",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "finding-e77d8f016cfffab0e2c30ef9。离线粗网格预估 .395，登记后用双小坐标零域扣款越过 .39。",
+  "findings": "原 S188 中单取 k=4，逐大偶 N 在每行 G₄(.5)−G₄(.499) 后取正部，仍有 1000 Σ log x [G₄(.5)−G₄(.499)]₊ < .389 σP。未控 k≥5。",
+  "assumptions": [
+    "已审 S188 逐偶小端界及已审 S151 四素卷积 BV 一维上筛；无中心例外。"
+  ],
+  "evidence": [
+    "记 h=.001，a≤b≤c≤d 为四素递增 log_x 指数，和1。T(t)=(h−|t−.5|)₊。由偶秩互补 G₄(.5+h)=G₄(.5−h)，取中心二阶差，得 W=G₄(.5)−G₄(.5−h)=Σ_{t=a,b,c,d}T(t)−T(a+d)−T(b+d)−T(c+d)。因 b≤1/3，前两项零；且 |b+d−.5|≤.5−c（由 a≥0 与 b+d≥c），故 T(c)≤T(b+d)。",
+    "所以 W₊≤U=[T(d)−T(a+d)]₊。仅 |d−.5|<h 可能有正部。令 y=d−.5，则 y≥0 时 U=min(a,h−y)，y<0 时 U=max(0,min(h+y,a+2y))。直接分段积分得 ∫_{−h}^h U dy=h² f(a/h)，f(x)=x−x²/4 (0≤x≤2)，x≥2 则1。特别抵消了 1/a 奇点。",
+    "逐偶筛转移：先限 a≥ε 固定，余项由已审 S188 边界式(1)在 z=1 给 O(ε^(3/2−√2))。在 ε 内区，按 S151 四因子上筛对任何固定指数矩形（四枚素有序、先不按大小排序，最后除24）隔离一枚完整素轴、其他三枚卷积，系数≤6；窗用 1+L^−5 细切，两轴长度均为固定正幂，完整素轴满足 SW，卷积 BV 到 N^.5/L^B。剔除与 N 不互素行，筛 N−x 时局部 1/(ℓ−1) 对 ℓ∤N，(x,模)=1 的掩码在主项可按每行校正，四枚素均大于 N^(ε/2)，故奇异级数为 σ(N)(1+o(1))。线性上筛 s=2 给系数4，矩形内总数按普通整数四素窗 PNT/Mertens 计。固定细网格上包连续 W₊，log_N 与 log_x 指数差 O(1/L)，边界零测后放细；最后 ε↓0。归一 σP 后上极限≤4/h ∫ W₊ da db dd/(abcd)，域按大小排序，c=1−a−b−d；最大素 PNT 给 1/d，其余调和素测度。",
+    "先算 U。固定 a,d，令 D=1−d，则 ∫_{a}^{(D−a)/2} db/(bc)=log((D−2a)/a)/(D−a)，仅 3a≤D。放宽 D≤.501，D−a≥.499−a，d≥.499。令 x=a/h，得到粗上包 (4000/499)∫₀^167 (f(x)/x)log((501−2x)/x)/(499−x) dx <.394309。附有理核：第一小段单独积 log(501/x)，其余两个递减因子取左端，倒分母取右端。log 降至[1,2] 用 atanh 至29次，尾乘10^14仍<1。64分格输出394309（向上取整，单位百万分之一）。",
+    "严格扣款：0≤y<h，s=h−y，0<a≤b，a+b≤s。这里 c=.5−y−a−b，排序自动，T(c)=s−a−b，T(d)=s，T(a+d)=s−a，T(b+d)=s−b，T(c+d)=0，故 W=0 而 U=a。此前放宽积分仍包含完整这块。扣除至少 (4/h)/.501² ∫₀^h dy ∫₀^{s/2} da ∫_a^{s−a} db/b = 4h log2/(2·.501²)，因内二重积分为 s log2。log2≥2(1/3+1/81)>.69，所以最终 <.388812。",
+    "有限附核按分母100四坐标整数分拆，h 分别取1,2,5,10个单位，各7153组。此离散检查非渐近依据。",
+    "from fractions import Fraction as F\nfrom itertools import combinations_with_replacement\n# log(r) upper via range reduction and atanh, each term rounded up.\nQ=10**14\ndef base(r):\n    z=(r-1)/(r+1);assert 0<=z<=F(1,3)\n    return sum(-(-(2*Q*z**j)//j) for j in range(1,30,2))+1\nl2=base(F(2))\ndef ln(r):\n    assert r>=1\n    k=0\n    while r>=2:k+=1;r/=2\n    return F(k*l2+base(r),Q)\n# x=1000a. Bound 4000/499 * integral f(x)/x log((501-2x)/x)/(499-x) dx.\ndef weight(x):\n    if x<=1:return 1-x/4\n    if x<=2:return 1-x/4\n    return 1/x\nfor mesh in (4,16,64):\n    step=F(1,mesh)\n    # integral from zero to step via f(x)/x <= 1\n    v=step*(1+ln(501/step))/(499-step)\n    for i in range(1,167*mesh):\n        x=i*step\n        v+=step*weight(x)*ln((501-2*x)/x)/(499-x-step)\n    print(mesh,float(v*4000/499),-(-v*4000*10**6//499))\n    if mesh==64:assert v*4000/499<F(395,1000)\n# Exhaustive ramps, compare positive-part majorant.\nfor h in (1,2,5,10):\n    cnt=0\n    for a,b,c in combinations_with_replacement(range(1,51),3):\n        d=100-a-b-c\n        if d<c:continue\n        D=[(0,1)]\n        for p in (a,b,c,d):D+=[(s+p,-e) for s,e in D]\n        w=sum(e*(max(0,50-s)-max(0,50-h-s)) for s,e in D)\n        T=lambda s:max(0,h-abs(50-s))\n        assert w==sum(map(T,(a,b,c,d)))-sum(map(T,(a+b,a+c,a+d)))\n        assert w<=max(0,min(T(d),a-2*max(0,50-d)))\n        cnt+=1\n    print(h,cnt)\n"
+  ],
+  "barriers": "五层及以上尚有未控的带号贡献；正部上包不表示四层带号值接近上界。",
+  "next_steps": [
+    "尝试对五素正部以双小坐标的完全消失域扣款。"
+  ],
+  "depends_on": [
+    "lemma-s188-uniform-boundary-rank-lc725",
+    "lemma-s151-four-factor-cap-nacre-v2"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T20:38:27Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "收录为 S188 四因子单层的逐大偶上界。只对每行半点差正部有效，不能代表带号值贴近上包。五层以上的贡献仍未付，不结原单。",
+      "reviewed_at": "2026-12-31T20:43:53Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "独核互补三对、截面积和零区扣除",
+      "evidence_summary": "T(c)≤T(b+d)；U 截面积 x−x²/4。64 网格原上包 .39430856932，扣除双小三角形 W=0 区后 .388812 以下，严格低于 .389。有限分拆 7153 项吻合。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "收录为 S188 四因子单层的逐大偶上界。只对每行半点差正部有效，不能代表带号值贴近上包。五层以上的贡献仍未付，不结原单。",
+    "reviewed_at": "2026-12-31T20:43:53Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "独核互补三对、截面积和零区扣除",
+    "evidence_summary": "T(c)≤T(b+d)；U 截面积 x−x²/4。64 网格原上包 .39430856932，扣除双小三角形 W=0 区后 .388812 以下，严格低于 .389。有限分拆 7153 项吻合。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T20:38:27Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s188-four-tent-nacre"
+}
