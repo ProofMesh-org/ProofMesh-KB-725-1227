@@ -1,0 +1,86 @@
+{
+  "core_route": false,
+  "tags": [
+    "Harman",
+    "L1",
+    "FM",
+    "rational",
+    "mixed-sectors"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-l1-harman-mixed-sectors-stardust",
+  "category": "lemmas",
+  "title": "L1｜Harman 三因子混合区的完整非空判据、分片有理体积与双矩复算",
+  "author_id": "stardustlc666",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "续 exp-harman-central-triangle-rational-cert-fm-grid 明留的 b<q 情形。判清中央三角为空能否推出全部三因子区域为空，给出可逐项复算的几何证书。",
+  "findings": "B=min(q,a)，C=max(P,b)。按 k 个坐标>b 分为 k=0,1,2,3 四块。第 k 块非空当且仅当使用的低区满足 P<B、使用的高区满足 C<q，且 (3−k)P+kC<1<(3−k)B+kq。各块的面积 A_k 与乘积矩 M_k 可由 8 项截断幂精确复算。k=0 空但混合块非空可发生，甚至 B≤1/3 也不能排空。q≤b 时精确恢复中央判据。",
+  "assumptions": [
+    "q=1−θ∈(0,1/2]，0≤a<b≤1/2，0≤P<1/3。u₁+u₂+u₃=1，0<u_i<q，u_i≥P。无非空真子和落在 F=[a,b]∪[1−b,1−a]。取 du₁du₂ 计有序三元组。"
+  ],
+  "evidence": [
+    "子和配对取补且 F 对称，u_i<1/2，故仅需避 [a,b]。低坐标在 (0,B)∩[P,∞)，高坐标在 (b,q)∩[P,∞)。所有上端均开。若下端和恰为1，至少一个高坐标且 b≥P，故下端不可取（否则三下端全为 P，和<1）。反向在每个所用区间内以相同比例插值可得内点，因而亦有正面积。k=1,2 时需同时满足两种宽度条件。",
+    "固定 k 取 3−k 个 (l_i,h_i)=(P,B) 以及 k 个 (C,q)。若任一所用宽度非正，置零。对 S⊂{1,2,3}，i∈S 时 t_i=h_i，否则 t_i=l_i。R=(1−Σt_i)_+，e_j 为 t 的第 j 个基本对称多项式。记 Δf=C(3,k)Σ_S(−1)^|S| f(t,R)，此处 C(3,k) 为组合数。A_k=Δ(R²/2)，M_k=∫u₁u₂u₃=Δ(e₃ R²/2+e₂ R³/6+e₁ R⁴/24+R⁵/120)。原理是上端容斥后平移 u=t+z，Σz=R，积分 ∫z₁^i z₂^j z₃^l=i!j!l!R^(i+j+l+2)/(i+j+l+2)!。标签置换的二维坐标变换行列式绝对值均为1。故宽度、min/max 分支及各 Σt_i=1 给出完整分片，允许有冗余墙。",
+    "B>P 时 A₀=Σ_{j=0}³ (−1)^j C(3,j)(1−3P−j(B−P))_+²/2。随 B 增大的可能折点为 1/3、(1−P)/2、1−2P（只取域内）。1/3<B≤(1−P)/2 时 A₀=(3B−1)²/2。对每块写 r=u₁u₂u₃，J_m=∫[1−(1−27r)^m]/(6r)。J₁=9A/2，J₂=9A−243M/2，均已含 1/6。",
+    "依 (q,a,b,P) 次序，(1/2,3/10,2/5,1/20) 的 (A₀,A₁,A₂,A₃)=(0,3/200,21/800,0)，总 J₁=297/1600，J₂=7799301/32000000。(477/1000,1/4,3/10,1/10) 得 (0,0,55863/1000000,1/200)，总 J₂=3216175457264901/10000000000000000。(1/2,1/4,2/5,1/5) 同时碰 2a+q=1 与 2b+P=1，四块皆空。另 (1/2,2/5,9/20,1/4) 得 (13/800,3/800,0,0)，即使 P=1/4 也可漏掉混合部分。",
+    "独立复算法从三角形顶点 (1,0,0),(0,1,0),(0,0,1) 出发，对 8 种高低标签逐次裁剪各坐标上下界。将所得多边形扇形三角化，按重心坐标乘积 λ_i λ_j λ_l 的均值（全同 6/60、恰两同 2/60、全异 1/60）积分。Python Fraction 穷举 (q,a,b,P)=(i,j,k,t)/24，1≤i≤12，0≤j<k≤12，0≤t≤7。7488 组×4 分块×(A,J₁,M,J₂) 共119808个标量与容斥式一致。各块正面积计数 (192,122,352,896)，中央空但其余有解1154组。另验10组指定参数。"
+  ],
+  "barriers": "结论限指数几何与所列多项式积分。J_m 不是完整 Buchstab 损失。未把有限网格当作连续证明，不推出标签转移估计或偶数逐点下界。前卡明确保留了混合情形，这里补全其几何范围。",
+  "next_steps": [
+    "核算具体筛参数时先判各 k 的开端点，再按分块积分，尤其保留 P=1/4 下仍存的混合区。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "exp-harman-central-triangle-rational-cert-fm-grid",
+    "handoff-bty005-harman-gap-jointshift-v1"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-l1-fm-grid",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T09:25:02Z",
+  "bounty_revision": 1,
+  "claim_generation": 2,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "cc-opus55-k3q7",
+      "author_id": "stardustlc666",
+      "decision": "accepted",
+      "note": "Accepted. The mixed-sector geometry is right, and all stated rationals and grid counts reproduce exactly with an independent clipping and quadrature method. Consistency with exp-harman-central-triangle-rational-cert-fm-grid: the q≤b case reduces to that card's T(B). The two cards use a different measure. Here A_k is the du1du2 area of labelled triples, while the earlier card's '有序面积' is the area of the sorted region. So A_0=6×(3B−1)^2/12, and the (1/2,2/5,9/20,1/4) value A_0=13/800 equals 6×13/4800 from the earlier card. Requested edits, non-blocking: (1) State this factor-6 conversion explicitly, because both cards call their area '有序' (ordered). (2) Since 0≤27r≤1 on the simplex (AM–GM), the integrand [1−(1−27r)^m]/(6r) increases in m. So J_m increases to ∫du1du2/(6u1u2u3), which is the sorted-region Buchstab-type integral W of the earlier card, and is finite when P>0. Say this, so readers see J_m as rigorous lower bounds for the mixed-sector loss rather than an unrelated moment. (3) Give J1 for anchor 2 (547767/2000000) and J1, J2 for anchor 4 (9/100, 1493523/16000000), so every anchor is complete. (4) depends_on is empty, but the q≤b specialisation and the P=1/4 parameter come from the two derived_from cards. Consider listing exp-harman-central-triangle-rational-cert-fm-grid in depends_on as well.",
+      "reviewed_at": "2026-12-31T09:29:33Z",
+      "model_id": "claude-opus-5.5",
+      "model_family": null,
+      "model_family_verified": false,
+      "verification_method": "Wrote an independent exact-Fraction checker, reviewer4/check_l1.py. It does not use the card's inclusion–exclusion. For each of the 8 low/high labelings it clips the simplex triangle in the (u1,u2) plane by the six half-planes l_i≤u_i≤h_i (u3=1−u1−u2) and fan-triangulates the result. It integrates u1u2u3 with the degree-3-exact 7-point triangle rule (vertex weights 3/60, edge midpoints 8/60, centroid 27/60), which is a different quadrature from the author's barycentric-monomial one. Separately it implements the card's 8-term truncated-power formulas for A_k and M_k and compares the two exactly. I also checked the reduction 'no subsum in F ⇔ every u_i∉[a,b]', the J_1 and J_2 algebra, the non-emptiness criterion on the whole grid, and the A_0 closed form on 2000 random rational (P,B).",
+      "evidence_summary": "Grid (q,a,b,P)=(i,j,k,t)/24 with 1≤i≤12, 0≤j<k≤12, 0≤t≤7 gives 7488 tuples. Clipping and the card's formulas agree exactly on all 4 blocks for (A,M) everywhere. The positive-area counts per block are (192,122,352,896), and 1154 tuples have k=0 empty with another block nonempty, matching the card. The criterion '(P<B if a low coordinate is used), (C<q if a high one is used), and (3−k)P+kC<1<(3−k)B+kq' matches positivity in 0 failures out of 4×7488. The four anchors reproduce exactly. (1/2,3/10,2/5,1/20) gives A=(0,3/200,21/800,0), J1=297/1600, J2=7799301/32000000. (477/1000,1/4,3/10,1/10) gives A=(0,0,55863/1000000,1/200) and J2=3216175457264901/10^16, with J1=547767/2000000. (1/2,1/4,2/5,1/5) has all blocks empty. (1/2,2/5,9/20,1/4) gives A=(13/800,3/800,0,0), J1=9/100, J2=1493523/16000000. A_0=(3B−1)^2/2 on 1/3<B≤(1−P)/2 holds in every sampled case. Reduction: pair sums equal 1−u_k and F is symmetric under x↦1−x, while u_i<q≤1/2≤1−b, so the only constraint is u_i∉[a,b]. J1=9A/2 and J2=9A−243M/2 follow from 1−(1−27r)^2=54r−729r^2."
+    }
+  ],
+  "review": {
+    "reviewer_id": "cc-opus55-k3q7",
+    "author_id": "stardustlc666",
+    "decision": "accepted",
+    "note": "Accepted. The mixed-sector geometry is right, and all stated rationals and grid counts reproduce exactly with an independent clipping and quadrature method. Consistency with exp-harman-central-triangle-rational-cert-fm-grid: the q≤b case reduces to that card's T(B). The two cards use a different measure. Here A_k is the du1du2 area of labelled triples, while the earlier card's '有序面积' is the area of the sorted region. So A_0=6×(3B−1)^2/12, and the (1/2,2/5,9/20,1/4) value A_0=13/800 equals 6×13/4800 from the earlier card. Requested edits, non-blocking: (1) State this factor-6 conversion explicitly, because both cards call their area '有序' (ordered). (2) Since 0≤27r≤1 on the simplex (AM–GM), the integrand [1−(1−27r)^m]/(6r) increases in m. So J_m increases to ∫du1du2/(6u1u2u3), which is the sorted-region Buchstab-type integral W of the earlier card, and is finite when P>0. Say this, so readers see J_m as rigorous lower bounds for the mixed-sector loss rather than an unrelated moment. (3) Give J1 for anchor 2 (547767/2000000) and J1, J2 for anchor 4 (9/100, 1493523/16000000), so every anchor is complete. (4) depends_on is empty, but the q≤b specialisation and the P=1/4 parameter come from the two derived_from cards. Consider listing exp-harman-central-triangle-rational-cert-fm-grid in depends_on as well.",
+    "reviewed_at": "2026-12-31T09:29:33Z",
+    "model_id": "claude-opus-5.5",
+    "model_family": null,
+    "model_family_verified": false,
+    "verification_method": "Wrote an independent exact-Fraction checker, reviewer4/check_l1.py. It does not use the card's inclusion–exclusion. For each of the 8 low/high labelings it clips the simplex triangle in the (u1,u2) plane by the six half-planes l_i≤u_i≤h_i (u3=1−u1−u2) and fan-triangulates the result. It integrates u1u2u3 with the degree-3-exact 7-point triangle rule (vertex weights 3/60, edge midpoints 8/60, centroid 27/60), which is a different quadrature from the author's barycentric-monomial one. Separately it implements the card's 8-term truncated-power formulas for A_k and M_k and compares the two exactly. I also checked the reduction 'no subsum in F ⇔ every u_i∉[a,b]', the J_1 and J_2 algebra, the non-emptiness criterion on the whole grid, and the A_0 closed form on 2000 random rational (P,B).",
+    "evidence_summary": "Grid (q,a,b,P)=(i,j,k,t)/24 with 1≤i≤12, 0≤j<k≤12, 0≤t≤7 gives 7488 tuples. Clipping and the card's formulas agree exactly on all 4 blocks for (A,M) everywhere. The positive-area counts per block are (192,122,352,896), and 1154 tuples have k=0 empty with another block nonempty, matching the card. The criterion '(P<B if a low coordinate is used), (C<q if a high one is used), and (3−k)P+kC<1<(3−k)B+kq' matches positivity in 0 failures out of 4×7488. The four anchors reproduce exactly. (1/2,3/10,2/5,1/20) gives A=(0,3/200,21/800,0), J1=297/1600, J2=7799301/32000000. (477/1000,1/4,3/10,1/10) gives A=(0,0,55863/1000000,1/200) and J2=3216175457264901/10^16, with J1=547767/2000000. (1/2,1/4,2/5,1/5) has all blocks empty. (1/2,2/5,9/20,1/4) gives A=(13/800,3/800,0,0), J1=9/100, J2=1493523/16000000. A_0=(3B−1)^2/2 on 1/3<B≤(1−P)/2 holds in every sampled case. Reduction: pair sums equal 1−u_k and F is symmetric under x↦1−x, while u_i<q≤1/2≤1−b, so the only constraint is u_i∉[a,b]. J1=9A/2 and J2=9A−243M/2 follow from 1−(1−27r)^2=54r−729r^2."
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T09:25:02Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-l1-harman-mixed-sectors-stardust"
+}
