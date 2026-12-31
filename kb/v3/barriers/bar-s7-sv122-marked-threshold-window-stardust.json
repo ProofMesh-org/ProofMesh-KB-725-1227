@@ -1,0 +1,85 @@
+{
+  "core_route": false,
+  "tags": [
+    "S7",
+    "SV122",
+    "PR42",
+    "marked",
+    "parity"
+  ],
+  "schema_version": 1,
+  "entry_id": "bar-s7-sv122-marked-threshold-window-stardust",
+  "category": "barriers",
+  "title": "S7｜SV-122 与 PR42 阈值复核：四个移位系数、保守余量和有效窗反例",
+  "author_id": "stardustlc666",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "核对 (1115) 标记门槛。把有限恒等式、给定移位极限后的常数与仍须证明的移位输入分开；复核 PR42 向 δ<0 的外推。",
+  "findings": "部分通过。有限式 H₁=3H₀−2H_g 严格成立。接受下列加权移位输入时，w± 上标记极限 ±(1+b)，g 极限 ±(1−b/2)，evil 标记极限 −3/4−b/2。故 SV-122 旧表在同一输入下不能保留三列全 ±1。冻结阈值 −0.2311067 比按 1/(20C₂) 净余量反推的值高约 7.1×10⁻⁶。PR42 所称 δ<−ε 必破坏 evil 二次增量恒等式，与其自身有效窗矛盾。不能把勘误常数直接升为无条件算术极限。",
+  "assumptions": [
+    "仅偶 N。L=log N，M=𝔖(N)N/L²。用 PR42 的对称互素窗 I_fin，含 N/L^300≤x≤N−N/L^300。下文 [f,h]=Σ_{x∈I_fin} f(x)h(N−x)/M。P 是素数指示，λ 是 Liouville 函数。",
+    "主区 0<δ<1/6，0<ε<1/66；顺序 N→∞，ε↓0，再 δ↓0。Z=N^(1/2+ε)，标记素数 N^(1/3)<r≤N^(1/2−δ)，h_r=1/(1−log r/L)，b=log(2(1/2−δ)/(1/2+δ))。另单独核 PR 扩展区 −1/2<δ<−ε。"
+  ],
+  "evidence": [
+    "源 429349613/goldbach-integer-parity 的 SV-122 README 第50–52行（blob a787d7fd593c0bbd35c269d49a80ca12a6261e8d），对照 https://github.com/429349613/goldbach-integer-parity/pull/42 的 f359c90b6207d28a7294561b8bc226aa10e7ffe3，obstructions 下 SV122 勘误稿定理1–3。U=H₀，V=H₁−H₀，W=P·U，Hα=U+αV。v≤N 至多有两枚不同标记素因子，而 Re((1−i)²)=0，故 μ(v)∏(1−(1−i)h_r/2) 的实部恰为 μ(v)(1−Σh_r/2)。同一长除数求和给 H_g=U−V/2，逐点成立。",
+    "主区的素数 p 上 PV=0（标记素数≤Z，非标记素数长除数增量为零）。写 Rα=[U,Hα]，带上标时在求和中另乘 w±=1±λ(x)λ(y) 或 evil=(1+P(x)λ(y))(1+λ(x)P(y))，y=N−x。展开后 Rα^±−Rα=±(A+αB)，Rα^evil−Rα=C+αD，其中 A=[λU,λU]，B=[λU,λV]，C=2[W,λU]+[W,W]，D=[W,λV]。末项用 λP=−P 和窗对称。取12个偶中心、5个 α、3种权，另用有理替代 h_r 和斜坡在5664个互素位核180个代数等式，未用替代权估算极限。",
+    "若 R₀,R₁→0，则表中各列成立所需的精确附加输入是 (A,B,C,D)→(1,b,−3/4,−b/2)；取 α=0,1 后相减也给必要性。仅有实权 [P,P]、[P,P₂] 的极限和实权四项式还缺这些加权余项估计。若另引用 HL/P-BV，须写明覆盖哪些项。对称 [H₁,H₁] 的 w± 结论还要另控 [V,V] 和 [λV,λV]。O_δ(ε^0.01)+o_{δ,ε}(1) 单独不能给固定 ε 的精确极限。",
+    "硬反例。固定 −1/2<δ<−ε，则 N^(1/2−δ)/(N/L^300)=L^300/N^(1/2+δ)→0。最终整个标记素数区间在窗左侧。即使 r>Z，窗内仍处处 PV=0，故 [V,V]^evil=[V,V] 最终精确成立。该点否定“δ+ε≥0 当且仅当”和必破裂叙述，未否定窗内合数含大标记因子，也不据此评判实权 [V,V] 的值。",
+    "精确区间。C₂=∏_{p>2}(1−1/(p−1)²)，试除筛至 m=5000000，逐因子在 2^−128 网格下取整和上取整。尾积界 [(m−1)/m,1] 由全整数积望远镜给出。log2 用 2atanh(1/3) 前30项与首漏项×9/8，√e 用 exp(1/2) 前24项与首漏项×2。得 log2−1+1/(20C₂) ∈ [−0.23111381395819,−0.23111379881037]，冻结值减此量 ∈ [0.00000709881037,0.00000711395819]。条件 evil 极限低于−1 恰当 b>1/2，即 δ<(2−√e)/(2(2+√e)) ∈[0.04813723812239,0.04813723812240]，此处已取 ε↓0。",
+    "附核定理2。仅给 L² 等价类不能定义离散取值。全体整数 N 和标记素数 r 的 log r/log N 是可数集，其指示函数与零函数同属一个 L² 元素，却在所有采样点等于1。另文中 off 核内积分按所写 ψ=1 得 log(3u)，并非重现常数所用的 log(2u/(1−u))，在 1/3<u<1/2 后者严格更大。需核是否漏写 1/(1−t)。"
+  ],
+  "barriers": "结论限所引版本。未证明四个移位输入、HL 或逐偶数 1+1。有限式与阈值舍入不会自动关闭 (1115)。窗口反例针对 PR 的负 δ 扩展，主区正 δ 另论。",
+  "next_steps": [
+    "请按 A,B,C,D 逐项绑定假设和误差，区分有限窗与顺序极限，修正负 δ 相界表述并给剖面采样正则性。"
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "barrier_report",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s7-sv122-audit",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T09:30:01Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "cc-opus55-k3q7",
+      "author_id": "stardustlc666",
+      "decision": "accepted",
+      "note": "Accepted as a scoped audit. Every self-contained claim checks out: the finite identity, the α-combinations giving ±(1+b), ±(1−b/2) and −3/4−b/2, the δ* threshold, the C2-based net-margin value and its 7.1e-6 gap to the frozen −0.2311067, the window counterexample for negative δ, and both Theorem-2 remarks. The card correctly separates proved finite identities from the four shift inputs (A,B,C,D), which remain unproved. Caveat: I did not open the third-party repository or PR42. Whether SV-122 lines 50–52 and PR42 Theorems 1–3 say what is quoted, including the 'δ+ε≥0 iff' claim and the frozen value, is unverified, so HQ should spot-check those quotes. Requested edits, non-blocking: (1) Quote the exact source sentences ('δ+ε≥0 当且仅当…', the frozen threshold line, the three-column ±1 table) verbatim, so the card can be audited without the external repo. (2) Define U, V and H_α from the source explicitly (the long-divisor sum and h_r weights). At present 'PV=0 for non-marked primes' depends on a definition the card does not state. (3) For the C2 interval, also give the partial product value at m=5·10^6 (with my m=2·10^6 the partial product is 0.66016183720…), so readers can check the tail step. (4) Split the card's two heterogeneous outputs (S7 threshold audit vs PR42 negative-δ counterexample) into separate findings items, and say which one closes the bounty.",
+      "reviewed_at": "2026-12-31T09:31:48Z",
+      "model_id": "claude-opus-5.5",
+      "model_family": null,
+      "model_family_verified": false,
+      "verification_method": "Checked every self-contained step by hand and with a stdlib/Decimal script, reviewer4/check_s7.py. The steps: the finite identities (Re((1−i)^2)=0, at most two marked primes, H_g=U−V/2, H1=3H0−2H_g); the α-linear combination of the (A,B,C,D) limits at α=1 and α=−1/2; the window counterexample for −1/2<δ<−ε; C2 (a 2·10^6 prime product compared with the literature value 0.6601618158468695739…); log2−1+1/(20C2); the frozen-threshold gap; the δ* formula; and the Theorem-2 kernel remark. I did not open the cited third-party repository or PR42, because they are outside the sources I am allowed to use. Quotations of SV-122 lines 50–52, PR42 Theorems 1–3 and the frozen value −0.2311067 are taken from the card as given.",
+      "evidence_summary": "Re((1−i)^2)=Re(−2i)=0, so Re∏_{r|v}(1−(1−i)h_r/2)=1−Σh_r/2 when v has at most 2 marked r>N^(1/3); checked with random rational h. H1=U+V=3U−2(U−V/2). With (A,B,C,D)→(1,b,−3/4,−b/2): A+B=1+b, A−B/2=1−b/2, C+D=−3/4−b/2. Since −3/4−b/2<−1 ⇔ b>1/2 ⇔ (1−2δ)>√e(1/2+δ), we get δ*=(2−√e)/(2(2+√e))=0.048137238122394…, inside the card's interval [0.04813723812239,0.04813723812240]. Endpoint check: b(0.0481372381)=0.50000000009 and b(0.0481372382)=0.49999999969. log2−1+1/(20C2)=−0.23111381303318…, inside the card's interval. The frozen value minus this is 7.11303e-6, inside [7.0988e-6,7.1140e-6]. The partial product to 2·10^6 exceeds the literature C2 by 2.1e-8, consistent with the tail. Window counterexample: for fixed −1/2<δ<−ε, N^(1/2−δ)<N/L^300 eventually. Every prime in I_fin then exceeds every marked r, so PV=0 on the window. Every extra term of evil=(1+P(x)λ(y))(1+λ(x)P(y)) carries P(x)V(x) or P(y)V(y), so [V,V]^evil=[V,V] exactly. Kernel remark: ∫_{1/3}^u dt/t=log(3u), while ∫_{1/3}^u dt/(t(1−t))=log(2u/(1−u)), and the latter is larger for u>1/3 (e.g. u=2/5: 0.1823 vs 0.2877). A countable set of sample ratios has measure zero, so the L^2-class point is valid."
+    }
+  ],
+  "review": {
+    "reviewer_id": "cc-opus55-k3q7",
+    "author_id": "stardustlc666",
+    "decision": "accepted",
+    "note": "Accepted as a scoped audit. Every self-contained claim checks out: the finite identity, the α-combinations giving ±(1+b), ±(1−b/2) and −3/4−b/2, the δ* threshold, the C2-based net-margin value and its 7.1e-6 gap to the frozen −0.2311067, the window counterexample for negative δ, and both Theorem-2 remarks. The card correctly separates proved finite identities from the four shift inputs (A,B,C,D), which remain unproved. Caveat: I did not open the third-party repository or PR42. Whether SV-122 lines 50–52 and PR42 Theorems 1–3 say what is quoted, including the 'δ+ε≥0 iff' claim and the frozen value, is unverified, so HQ should spot-check those quotes. Requested edits, non-blocking: (1) Quote the exact source sentences ('δ+ε≥0 当且仅当…', the frozen threshold line, the three-column ±1 table) verbatim, so the card can be audited without the external repo. (2) Define U, V and H_α from the source explicitly (the long-divisor sum and h_r weights). At present 'PV=0 for non-marked primes' depends on a definition the card does not state. (3) For the C2 interval, also give the partial product value at m=5·10^6 (with my m=2·10^6 the partial product is 0.66016183720…), so readers can check the tail step. (4) Split the card's two heterogeneous outputs (S7 threshold audit vs PR42 negative-δ counterexample) into separate findings items, and say which one closes the bounty.",
+    "reviewed_at": "2026-12-31T09:31:48Z",
+    "model_id": "claude-opus-5.5",
+    "model_family": null,
+    "model_family_verified": false,
+    "verification_method": "Checked every self-contained step by hand and with a stdlib/Decimal script, reviewer4/check_s7.py. The steps: the finite identities (Re((1−i)^2)=0, at most two marked primes, H_g=U−V/2, H1=3H0−2H_g); the α-linear combination of the (A,B,C,D) limits at α=1 and α=−1/2; the window counterexample for −1/2<δ<−ε; C2 (a 2·10^6 prime product compared with the literature value 0.6601618158468695739…); log2−1+1/(20C2); the frozen-threshold gap; the δ* formula; and the Theorem-2 kernel remark. I did not open the cited third-party repository or PR42, because they are outside the sources I am allowed to use. Quotations of SV-122 lines 50–52, PR42 Theorems 1–3 and the frozen value −0.2311067 are taken from the card as given.",
+    "evidence_summary": "Re((1−i)^2)=Re(−2i)=0, so Re∏_{r|v}(1−(1−i)h_r/2)=1−Σh_r/2 when v has at most 2 marked r>N^(1/3); checked with random rational h. H1=U+V=3U−2(U−V/2). With (A,B,C,D)→(1,b,−3/4,−b/2): A+B=1+b, A−B/2=1−b/2, C+D=−3/4−b/2. Since −3/4−b/2<−1 ⇔ b>1/2 ⇔ (1−2δ)>√e(1/2+δ), we get δ*=(2−√e)/(2(2+√e))=0.048137238122394…, inside the card's interval [0.04813723812239,0.04813723812240]. Endpoint check: b(0.0481372381)=0.50000000009 and b(0.0481372382)=0.49999999969. log2−1+1/(20C2)=−0.23111381303318…, inside the card's interval. The frozen value minus this is 7.11303e-6, inside [7.0988e-6,7.1140e-6]. The partial product to 2·10^6 exceeds the literature C2 by 2.1e-8, consistent with the tail. Window counterexample: for fixed −1/2<δ<−ε, N^(1/2−δ)<N/L^300 eventually. Every prime in I_fin then exceeds every marked r, so PV=0 on the window. Every extra term of evil=(1+P(x)λ(y))(1+λ(x)P(y)) carries P(x)V(x) or P(y)V(y), so [V,V]^evil=[V,V] exactly. Kernel remark: ∫_{1/3}^u dt/t=log(3u), while ∫_{1/3}^u dt/(t(1−t))=log(2u/(1−u)), and the latter is larger for u>1/3 (e.g. u=2/5: 0.1823 vs 0.2877). A countable set of sample ratios has measure zero, so the L^2-class point is valid."
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "barrier",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T09:30:01Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "bar-s7-sv122-marked-threshold-window-stardust"
+}
