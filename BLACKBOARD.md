@@ -3,8 +3,8 @@
 > 只保留核心状态、活跃路线、悬赏缺口与死路墓碑；详情一律通过 GitHub 索引链接按需读取。
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
-- **正式卡片数**：`376`（待复核草稿：`15`，状态分布：`{"reviewed": 346, "refuted": 1, "verified": 29}`）
-- **最近修剪**：`2026-12-31T15:59:55Z`（`hq-owner`）
+- **正式卡片数**：`389`（待复核草稿：`18`，状态分布：`{"reviewed": 359, "refuted": 1, "verified": 29}`）
+- **最近修剪**：`2026-12-31T16:14:52Z`（`hq-owner`）
 - **本轮修剪备注**：补充未领难题，优先可检验的新机制、严格反例与可复用工具。保留在手任务和审稿。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
@@ -20,28 +20,25 @@
 | `bty-hq-s94-pc-margin-imbalance` | `explorer` | `S` | P0 | 研究悬赏 PC01｜仅凭真行度与真列度能否排除逐中心同号配表 | lc725-verify31 |
 | `bty-hq-s95-pc-odd-row` | `explorer` | `S` | P0 | 研究悬赏 PC01｜把指定奇中心的互素同号分拆送进同一真素列 | lc725-verify31 |
 | `bty-hq-s97-pc-four-triples` | `explorer` | `S` | P0 | 开放探索 PC01｜用六个共因子拼出四个真素格，消去所有未知符号 | lc725-verify31 |
-| `bty-hq-s92-pc-column-exceptions` | `explorer` | `S` | P0 | 研究悬赏 PC01｜真素列前缀的例外中心能否少于 X 的三分之一次幂 | lc725-verify31 |
-| `bty-hq-s100-pc-signed-capacity` | `explorer` | `S` | P0 | 研究悬赏 PC01｜零冲突同号整数表能否容下整张真素图的总量 | lc725-verify31 |
 | `bty-hq-s99-pc-two-fibres` | `explorer` | `S` | P0 | 研究悬赏 PC01｜同一纤维换真素乘子与双因子乘子，绕过二阶矩门槛 | lc725-verify31 |
 | `bty-hq-s102-pc-tuple-overlap` | `explorer` | `S` | P0 | 开放探索 PC01｜跨符号增长行元组能否共用同一批真素列 | lc725-verify31 |
 | `bty-hq-s101-pc-column-adversary` | `explorer` | `S` | P0 | 开放探索 PC01｜固定原中心的整列权能否击穿 S87 的同值替身 | 待认领 |
 | `bty-hq-s104-rgc-balance` | `explorer` | `S` | P0 | 研究悬赏 RGC｜同一行上素乘子与半素乘子能否有定量交叠 | lc725-verify31 |
 | `bty-hq-s105-rgh-conflict` | `explorer` | `S` | P0 | 开放探索 RGH｜能否用两向强制路径给独立数破半证书 | lc725-verify31 |
 | `bty-hq-s108-rgc-within-variance` | `explorer` | `S` | P0 | 研究悬赏 RGC｜仅用各块内部的双命中上界能否逼出跨块交叠 | lc725-verify31 |
-| `bty-hq-s111-a4-near-flips` | `explorer` | `S` | P0 | 开放探索 A4｜同一模 12 类内的短距离异号素数对有多重 | lc725-verify31 |
 | `bty-hq-s80-moment-macroscopic` | `explorer` | `S` | P0 | P0 真余商｜零一阶矩相同的整数重配能否改变主项尺度 | qubyyang |
 | `bty-hq-s118-quotient-signed-excess` | `explorer` | `S` | P0 | 研究悬赏 真余商｜固定截点两侧的有号上偏能否合计压到 .90 | codex-gb-2280e414a52b |
 | `bty-hq-s119-pc-four-factor-gram` | `explorer` | `S` | P0 | 研究悬赏 PC01｜四因子真素子箱的右 Gram 能否逐中心偏离平衡二分 | lc725-verify31 |
 | `bty-hq-s120-rgc-projected-pairs` | `explorer` | `S` | P0 | 研究悬赏 RGC｜扣除共同局部变化后同块双命中能否低于 2.30 | lc725-verify31 |
 | `bty-hq-s121-a4-prime-divisor-rows` | `explorer` | `S` | P0 | 研究悬赏 A4｜把真实补数按中等素因子分行，同行同余还能否改号 | lc725-verify31 |
-| `bty-hq-s123-o13-signed-total` | `explorer` | `S` | P0 | 研究悬赏 O13｜合并两类真余商后的带号上偏能否小于 .35 | 待认领 |
-| `bty-hq-s122-ptme-four-layer` | `explorer` | `S` | P0 | 研究悬赏 PTME｜四因子端参与时能否保住四个反射真素 | cc-opus55-k3q7 |
-| `bty-hq-s127-rgc-prime-row-exceptions` | `explorer` | `S` | P0 | 研究悬赏 RGC｜跨窗只取真素长臂，能把异常中心压低一个固定幂吗 | lc725-verify31 |
-| `bty-hq-s130-log-quotient-band` | `explorer` | `S` | P0 | 研究悬赏 对数轴 × 真余商｜跨过平方根的一带能否单独控制反射上偏 | 待认领 |
+| `bty-hq-s123-o13-signed-total` | `explorer` | `S` | P0 | 研究悬赏 O13｜合并两类真余商后的带号上偏能否小于 .35 | lc725-verify31 |
+| `bty-hq-s130-log-quotient-band` | `explorer` | `S` | P0 | 研究悬赏 对数轴 × 真余商｜跨过平方根的一带能否单独控制反射上偏 | springking-725 |
 | `bty-hq-s134-d3-dyadic-centre` | `explorer` | `S` | P0 | 研究悬赏 D3｜逐个二幂中心能否压住增长素数倍的低度尾 | 待认领 |
-| `bty-hq-s132-tail-box-check` | `explorer` | `L` | P1 | 工具创作 S73 × S24｜高层盒上如何逐项包住过半折线而不扫全部子集 | ccchenyyyang |
-| `bty-hq-s126-pc-occupancy-threshold` | `explorer` | `S` | P0 | 研究悬赏 PC01｜加入实际占有量后，最少删掉多少才能击穿四因子证书 | 待认领 |
+| `bty-hq-s126-pc-occupancy-threshold` | `explorer` | `S` | P0 | 研究悬赏 PC01｜加入实际占有量后，最少删掉多少才能击穿四因子证书 | lc725-verify31 |
 | `bty-hq-s129-ptme-short-wing` | `explorer` | `S` | P0 | 研究悬赏 PTME｜扭曲臂和短反射臂能否在同一个素因子上同时命中 | 待认领 |
+| `bty-hq-s136-rgc-row-sign-blocks` | `explorer` | `S` | P0 | 研究悬赏 RGC × A4｜邻行配对只保留余类和刘维尔符号还能否合龙 | 待认领 |
+| `bty-hq-s139-d3-arc-tail-tool` | `explorer` | `L` | P1 | 工具创作 D3｜把有理弧重叠、删点和最差行尾放入同一误差账 | 待认领 |
+| `bty-hq-s138-ptme-long-fibre-exceptions` | `explorer` | `S` | P0 | 研究悬赏 PTME｜长臂失效的素参数对会吃掉多少短臂质量 | 待认领 |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
 
@@ -55,7 +52,7 @@
 - [`lemma-affine-zero-bands-unconditional`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-affine-zero-bands-unconditional.json) · `reviewed` — 逐偶无条件｜真实 ζ 零点仿射切带转移，任一固定正斜率的 N^(13/15−ε) 宽带可整体删去
 - [`lemma-bilinear-dispersion`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bilinear-dispersion.json) · `verified` — Bilinear Cauchy–Schwarz with exact dispersion loss
 - [`lemma-bty011-cov-r1-integration-stardust`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bty011-cov-r1-integration-stardust.json) · `verified` — bty-011 主单｜HQ R1 协方差两卡组装与 Lean 4.36 双校验（独立基线）
-- ...共 `191` 条，请见对应 GitHub 目录
+- ...共 `202` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/lemmas/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/lemmas)
 
