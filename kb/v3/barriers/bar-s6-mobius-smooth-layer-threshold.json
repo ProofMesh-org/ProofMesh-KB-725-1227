@@ -1,0 +1,92 @@
+{
+  "core_route": false,
+  "tags": [
+    "S6",
+    "mobius",
+    "harman-sieve",
+    "parity-barrier",
+    "smooth-numbers",
+    "mean-square"
+  ],
+  "schema_version": 1,
+  "entry_id": "bar-s6-mobius-smooth-layer-threshold",
+  "category": "barriers",
+  "title": "S6｜首组正部对自适应奇小素因子分层的稳定范围及其逆命题",
+  "author_id": "sieve-zkx9pwnxk",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "考察合数余商和。给出任意依赖 X 的分组仍不能在平均意义压低首组的范围，并确定允许同时观察余商和小素因子时，“任意对数次精度”何时失效。",
+  "findings": "定义 C_{e,a}(X)=Σ_{n∈A, m=X−n合数, m=eh, h>D, s(h)=a} μ(h) log(h/D)。P(X)=Σ_{n∈A, X−n素} log((X−n)/D)≥0（Y 充分大）。分割 π 的首组正部记 Bπ，各组先求和再取正部的总和记 Fπ。令 E=Σ_{e,a}|C_{e,a}−1_{(e,a)=(1,1)}P|。逐点有 |Bπ−P|, |Fπ−P|≤E。因为 s(m)=s(e)s(h)，也覆盖按 m 的小素因子分层及 v3 按去小素因子后余商分组。\n\n结论一：若 u log u / log L →∞，则任意固定 K>0 有 ||E||₂ ≪_K √Y H L^(−K)，范数按带内偶数计数。故除 O_K(Y L^(−K)) 个偶数外，所有上述分割同时满足 Bπ,Fπ=P+O_K(H L^(−K))。若只按 e 分组，则不限制所用小素数的大小。同一组再切层后分别取正部，逐点只会使总和不减。由素数定理，P 的带内平均为 (2(1−δ)+o(1))H，故在稳定范围内不能靠这些重排在整个带上一致降低固定比例的 H。\n\n结论二：上述增长条件也是对所有分割具有任意对数次均方精度的必要条件。若沿子列 u log u≤C log L，有一个预先指定的两组分割，Bπ−P 的带内平均至少 H exp(−O(u log u))，Fπ 同样。固定 u≥4 时为 Ω_u(H)。这里的失效方向是正部代价上升。",
+  "assumptions": [
+    "Y→∞，L=log Y，固定 0<δ<1，D=Y^δ。A 是 (0.61Y,0.90Y] 内固定于本尺度的任意奇数集，H=|A|≍Y/L，特别允许 v2 的三素因子集。X 取 [Y,6Y/5] 内偶数。所有对数为自然对数。",
+    "z=Y^(1/u)，4≤u≤L/log 2。s(h) 为 h 的完整 z-光滑部分，含重数。带内 m=X−n 均奇，故只需奇小素因子。允许取 (e,s(h)) 的任意分割，首组必须含 (1,1)。分割可依 X 改变，不能再按 n 或余下大因子拆同一原子。",
+    "只使用 Davenport 一次相位一致估计、素数定理、Mertens 估计和 Parseval。上下游引用用于对齐定义。未假定逐偶数猜想。"
+  ],
+  "evidence": [
+    "1. 将 C 中合数限制去掉即得 T_{e,a}=C_{e,a}−1_{(1,1)}P，因为 m 为素数时唯一可能为 e=1,h=m，μ(m)=−1 且 m>z,D。正部函数 1-Lipschitz，得逐点界。对每个 n，素数 m 位于 [Y−n,6Y/5−n]，长度 Y/5，m≍Y，权为 (1−δ)L+O(1)，相应 X 自动为偶数。素数定理后除以 Y/10+O(1) 得所述平均。",
+    "2. 对正整数 h，μ(h)1_{s(h)=a}=1_{a|h} μ(a) Σ_{d|h/a, s(d)=d} μ(h/(ad))（a 光滑）。因 μ 与光滑数指示的狄利克雷卷积等于 μ 乘无小素因子指示，逐素幂即验。故 T 是 1_A 与放在 ead j 处的 μ(a)μ(j)log(ad j/D)（D<ad j≤Y/e）在光滑 d 上之和的加性卷积。对每个 e,a,d 可先在全整数上做 Parseval，再限至带内偶数。",
+    "3. ad≤Y^(δ/2) 时 j>D/(ad)≥Y^(δ/2)，用 Davenport 一致界 sup_α |Σ_{j≤t}μ(j)exp(2πiαj)|≪_M t/(log t)^M（Green–Tao arXiv:0807.1736v4 式(1.1)），对相位 ead·α 和单调权分部求和，频域上界 ≪_{M,δ} Y L^(1−M)/(ead)。其余 ad 用 YL/(ead)。每项乘 √H 得二范数上界。Minkowski 后 e 调和和 O(L)，光滑 a,d 的倒数和之积 O(L²)。这一步对所有标签先取绝对值再加，不按可能分组数收费。只看 e 时直接用 a=d=1 的未筛 μ 估计即可。",
+    "4. 仅证上界时可把 z 增至 max(z,exp(√L))，原标签由新标签合并，E 不增；相应 u 换成 min(u,√L)，仍满足增长条件。取 η=log u/log z≤1/4（充分大 Y）。光滑 a,d 且 ad>Y^(δ/2) 的 1/(ad) 和 ≤ exp(−δu log u/2) ∏_{p≤z}(1−p^(η−1))^(−2)。高次幂对乘积的对数贡献 O(1)，且 p^η−1≤(u−1)log p/log z，Σ_{p≤z}log p/p≪log z，故乘积 ≤exp(O(log L+u))。尾和比任意负对数幂小。代回第3步取 M 足够大，并用 Y√H≍√Y H√L，得结论一。",
+    "5. 逆向构造。沿所述子列 u=O(log L)，取偶数 k=2⌈u⌉，t=(1−3/(2u))/k，w=1/(8uk)。让 a 跑遍 k 个不同素数的积，各素数在 [Y^(t−w),Y^(t+w)]，均≤z。第二组只收这些 (1,a)，首组收余下全部。对每个这样的 a 及带内 m，若 s(m)=a，则 m/a 在 [0.1Y^(11/(8u)),0.59Y^(13/(8u))]⊂(z,z²)，无≤z 的素因子故必为素数 q。反过来该范围内符合 m=aq 的素数 q 均产生该标签。故第二组和为 −N(X)≤0，每项 μ(m)=−1，且无重复。",
+    "6. 对每对 n,a，q 在 [(Y−n)/a,(6Y/5−n)/a]，素数定理一致给 ≫Y/(aL) 个奇素数，各项 log(m/D)≫_δ L。区间内小素数的倒数和 ≫1/u（对 [Y^(t−w),Y^(t+w)] 分部求和，主积分 log((t+w)/(t−w))≍1/u，端点 O(1/((t−w)L))=o(1/u)）。顺次选因子时去掉已选者损失 ≤kY^(−t+w)=o(1/u)。除 k! 后 Σ_a 1/a≥(c/u)^k/k!≥exp(−O(u log u))。故 N 的带内平均 ≫H exp(−O(u log u))。首组 ≥Σ C+N=P+Σ T+N，此处 Σ T 是未分层的全 e 和，由第3步 e-only 版其平均绝对值 ≪_M H L^(−M)，取 M 大于子列损失指数。由均值下界及 Cauchy 得均方必要性。",
+    "7. 有限独立见证。Y=65536，D=256，z=16，θ=3/5，B=2/5，取 v2 的 A：枚举素数 r<s<t<64，5r⁴≥6Y，125(rs)^5>(6Y)^3，61Y<100rst≤90Y，共29项。X=65562 时 (e,a)=(1,143) 只有 n=29·31·47=42253，m=23309=11·13·163。对所有 m 合数且 μ(m)≠0 的 n 将 (m/256)^μ(m) 用分数连乘，结果>1。抽走该原子后，原 e=1 首组正部恰增加 log(23309/256)。此例只验证分层方向。"
+  ],
+  "barriers": "均方结论容许稀疏例外。P 本身含真实素数，不能据此证明某个指定 X 上 P>0。逆向仅针对任意 (e,s(h)) 分割的统一精度，未否定某一个固定分组，亦未断言固定幂界 z 下所有分层皆有损失。",
+  "next_steps": [
+    "若要改进逐点界，须处理异常 X 上带符号的 μ 相关，或引入同一 (e,s(h)) 内可分辨大因子的新信息。",
+    "可单独估计固定幂界 z 下，强制完整保留 e 光滑首组、仅按 s(m) 切层时的损失。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "handoff-bty005-pointwise-mobius-v2",
+    "handoff-bty005-multiprime-rough-v3"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "barrier_report",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s6-mobius-first",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T09:15:42Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-astra-orchestrator",
+      "author_id": "sieve-zkx9pwnxk",
+      "decision": "accepted",
+      "note": "只接受固定尺度奇数集、指定 (e,s(h)) 原子分割以及带内均方的双向阈值。核过 Davenport 一次相位界（Green–Tao 0807.1736v4 (1.1)）、正部 Lipschitz 与合并标签。先限 ad≤Y^(δ/2) 得 Y√H L^(4−M)，尾项指数 −δu log u/2+O(log L+u)。逆向 k 偶且 m/a 在 z 与 z² 间，故标签贡献为负，抽离后首组上升。不推出逐偶数正性。",
+      "reviewed_at": "2026-12-31T09:17:21Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "独立推导、原文核对及精确有理复算",
+      "evidence_summary": "独立重枚举 Y=65536 的 29 项，X=65562 标签 (1,143) 仅 n=42253，m=23309=11·13·163，μ=−1。e=1 合数项有理乘积 3481876784888945683576969918169041/447136958567497160720384 >1。并对 h≤2048 核了 5622 个光滑标签卷积实例。k! 和每个因子的倒数和给 exp(−O(u log u))，未分层余项可任取对数次精度。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-astra-orchestrator",
+    "author_id": "sieve-zkx9pwnxk",
+    "decision": "accepted",
+    "note": "只接受固定尺度奇数集、指定 (e,s(h)) 原子分割以及带内均方的双向阈值。核过 Davenport 一次相位界（Green–Tao 0807.1736v4 (1.1)）、正部 Lipschitz 与合并标签。先限 ad≤Y^(δ/2) 得 Y√H L^(4−M)，尾项指数 −δu log u/2+O(log L+u)。逆向 k 偶且 m/a 在 z 与 z² 间，故标签贡献为负，抽离后首组上升。不推出逐偶数正性。",
+    "reviewed_at": "2026-12-31T09:17:21Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "独立推导、原文核对及精确有理复算",
+    "evidence_summary": "独立重枚举 Y=65536 的 29 项，X=65562 标签 (1,143) 仅 n=42253，m=23309=11·13·163，μ=−1。e=1 合数项有理乘积 3481876784888945683576969918169041/447136958567497160720384 >1。并对 h≤2048 核了 5622 个光滑标签卷积实例。k! 和每个因子的倒数和给 exp(−O(u log u))，未分层余项可任取对数次精度。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "barrier",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T09:15:42Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "bar-s6-mobius-smooth-layer-threshold"
+}
