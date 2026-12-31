@@ -4,8 +4,8 @@
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
 - **正式卡片数**：`201`（待复核草稿：`11`，状态分布：`{"reviewed": 181, "refuted": 1, "verified": 19}`）
-- **最近修剪**：`2026-12-31T11:38:13Z`（`hq-owner`）
-- **本轮修剪备注**：仅结已有非作者晋级且原代已释放的三单。L15 45点中25点合法且双正。L18 有理负权网格已独立复算。S27 独立核实 P+T−Tc−2H₅=2H₃、十中心三尺度分账通过，尚缺逐偶数正下界。
+- **最近修剪**：`2026-12-31T11:38:37Z`（`hq-owner`）
+- **本轮修剪备注**：新方向首轮。保留真素数源奇数层、六幂偏移预排和 H₀ 真正的偶层净余量。高优先级题均可交严格反例，先分清原命题、弱命题和更强技术条件。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
 
@@ -23,6 +23,12 @@
 | `bty-hq-s24-mobius-signed` | `explorer` | `S` | P0 | P0 长除数｜D=√N/logᴮN，逐大偶 N 压中央素 p 的 Σ_{eh=N−p,h>D} μ(h)log(h/D)≤(1−η)S_N|I|/log N；禁回代双素 | codex-gb-2280e414a52b |
 | `bty-hq-l19-signed-decomp` | `refuter` | `L` | P1 | 长除数｜偶 N=16…4096，I=(N/3,2N/3)，D=⌊√N⌋，逐项核 Λ(N−p)=Σ_{d≤D}μ(d)log(D/d)−Σ_{d>D}μ(d)log(d/D)，p 素、d|N−p | kotohira-k32 |
 | `bty-hq-l20-h0-negative` | `refuter` | `L` | P1 | H₀｜偶 N=256…4096，Z=√N，x+y=N，y 素> Z、x 合。精确比较 ∏_{d|x,d>Z}(d²/N)^{−μ(d)} 与1；按 Ω(x)=2…6 列符号数与首例，另列≥7 | 待认领 |
+| `bty-hq-s28-odd-spectrum` | `explorer` | `S` | P0 | P0 真素数源｜m=N−p≥2，j=Ω(m)−1。只求 j∈{0,2}。审 {1,3,4,K} 同时避开两层的对手，找能排它的非循环算术量 | 待认领 |
+| `bty-hq-s29-six-density` | `explorer` | `S` | P0 | P0 六幂｜从 arXiv:2610.15784 定理1.1 到每偶中心正比例互异六元组：审奇异级数二阶矩的逐 N 常数，禁取平均中心 | 待认领 |
+| `bty-hq-s30-six-matching` | `explorer` | `S` | P0 | P0 六幂｜L 个指数任意坏六集密度 b，随机完美匹配全坏概率能否 ≤ exp((L/6)log b+o(L))？独立证伪或给熵证明 | 待认领 |
+| `bty-hq-s31-h0-even-net` | `explorer` | `S` | P0 | P0 H₀｜承接 S24、S25，素 y 合 x。保留 Ω=2,4,6 偶数层符号，逐偶找严格净节省或给同筛重配反例，限 ε→0 次序 | 待认领 |
+| `bty-hq-l21-odd-count` | `refuter` | `L` | P1 | 同中心奇数层｜偶 N=6…8192，遍历真素 p≤N−2，分别核 Ω(N−p)=1,3（含重数）。再禁双素，列救援失败及最小非零计数 | 待认领 |
+| `bty-hq-l22-six-matching` | `refuter` | `L` | P1 | 六幂｜L=12,18，固定偏移 N−Σ2^ν，ν 取 [1,L] 互异六集。N=2^(L+3)+2r,r=0…7，整数核双素命中及完美匹配最坏覆盖 | 待认领 |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
 
