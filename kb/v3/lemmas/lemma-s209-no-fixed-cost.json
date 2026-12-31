@@ -1,0 +1,90 @@
+{
+  "core_route": false,
+  "tags": [
+    "S209",
+    "prime-edit-cost",
+    "sieve",
+    "negative"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s209-no-fixed-cost",
+  "category": "lemmas",
+  "title": "S209 反向｜保留近满整除表而删尽双素，任何固定 C 的绝对改动预算在几乎所有偶中心失败",
+  "author_id": "codex-gb-2280e414a52b",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "认领代 1。预登记 finding-327151e65fe8a997c08719ad、finding-e1cb64666bbe24ea11b0697c 等。任意后选实权，改动量放宽至 Σ|v−1|≤C σ(M) X/L^(3/2)。",
+  "findings": "对每个固定 C>0，合规中心的双素行数合计 o_C(X²/L²)。按同一 x=M−p 以 L/(10X) 汇总全部合规真表，得到 1 有界、总变动 O_C(X/√L) 的整数列，逐模绝对误差≤X/L^60。在 x 素处改动全部同号，故由第三稿的 Λ 刚性得此结论。PNT 及独立上筛给每个充分大 X 至少 δX 个偶中心失败。再用 S44 (4) m=1 得合规者共 o_C(X)。位置数预算也失败。",
+  "assumptions": [],
+  "evidence": [
+    "# S209 反向结论　删除所有双素行的改动量不能只付固定常数倍\n\n1. 量词与结论\n\n预登记 finding-327151e65fe8a997c08719ad、finding-e1cb64666bbe24ea11b0697c、finding-041796ee52d11c53083397f8、finding-ec9d4201e2f6b355d46ac8a7。取\n\\[\n  L=\\log X,\\quad T=\\sqrt L,\\quad D=\\lfloor Xe^{-T}\\rfloor,\\quad\n  M\\in[X,2X]\\cap2\\mathbb Z,\\quad I_M=(M/3,2M/3).\n\\]\n\\(p\\) 遍历 \\(I_M\\) 中的素数，\\(x=M-p\\) 也在 \\(I_M\\)。记双素行数为 \\(G(M)=\\#\\{p:x\\ \\text{为素数}\\}\\)，记\n\\[\n \\sigma(M)=2\\prod_{q>2}\\left(1-\\frac1{(q-1)^2}\\right)\n          \\prod_{q\\mid M,\\ q>2}\\frac{q-1}{q-2},\n\\]\n乘积遍历素数。给任意固定 \\(C>0\\)，称 M 合规，若可后选一组实数 \\(w_M(p)\\) 同时满足\n\\[\n \\begin{split}\n   |w_M(p)|&\\le1,\\qquad w_M(p)=-1\\quad(x\\text{ 为素数}),\\\\\n   \\sum_{d\\le D}\\left|\\sum_{p:d\\mid x}w_M(p)\\right|&\\le X/L^{70},\\\\\n   \\sum_p |w_M(p)|&\\le C\\sigma(M)X/L^{3/2}.\n \\end{split}                                                        \\tag{1}\n\\]\n记合规中心的集合为 \\(\\mathcal E_C(X)\\)。由 \\(w=v-1\\) 可知原题每个可行中心均合规，因每次改动至多贡献一单位绝对量。\n\n**结论。** 对每个固定 C，\\(\\#\\mathcal E_C(X)=o_C(X)\\)。其中悬赏所需的反向结论，即对所有充分大 X 至少 \\(\\delta X\\) 个偶中心失败，证明只需第 2–7 节，不必引用几乎全体的双素渐近。第 8 节给出加强。",
+    "2. 奇异级数的平均\n\n写 \\(\\sigma_0=\\sigma(2)>0\\)，正性由 \\(\\sum_{q>2}1/(q-1)^2<\\infty\\) 给出。对于 \\(j=1,2\\)，\n\\[\n             \\sum_{M\\in[X,2X]\\cap2\\mathbb Z}\\sigma(M)^j\\ll X.        \\tag{2}\n\\]\n令 \\(b_j(q)=((q-1)/(q-2))^j-1=O(1/q)\\) 对奇素数定义，延拓至奇平方自由数为乘性函数。则 \\((\\sigma(M)/\\sigma_0)^j=\\sum_{d\\mid M,\\ d\\text{ 奇平方自由}}b_j(d)\\)。各项非负，和放大到不超过 \\(2X\\) 的全部正整数的相应除数展开，至多\n\\(2X\\prod_{q>2}(1+b_j(q)/q)=O(X)\\)。特别 \\(\\sigma(M)\\ge\\sigma_0\\)。并未把 \\(\\sigma\\) 逐 M 上包成绝对常数。",
+    "3. 同时放入一个整数序列\n\n对每个 \\(M\\in\\mathcal E_C(X)\\) 任取一组合规改动。令\n\\[\n       a(n)=\\frac{L}{10X}\n       \\sum_{\\substack{M\\in\\mathcal E_C(X)\\\\p=M-n\\ {\\rm prime}\\\\p\\in I_M}}\n                                                         w_M(p).\n\\]\n这是**按同一个反射整数 n** 叠加，因而 \\(d\\mid n\\) 与目标测试完全一致。固定 n 时每个 p 给唯一 M，上式至多有 \\(\\pi(2X)<10X/L\\) 项（素数定理）。于是 \\(|a|\\le1\\)，支撑在 \\([X/3,4X/3]\\)。用 (1)、(2) 得\n\\[\n \\begin{split}\n    \\sum_n |a(n)|&\\le \\frac L{10X}\\frac{CX}{L^{3/2}}\n                           \\sum_{M\\in\\mathcal E_C(X)}\\sigma(M)\n                         \\ll_C X/T,\\\\\n    \\sum_{d\\le D}\\left|\\sum_{d\\mid n}a(n)\\right|\n        &\\le\\frac L{10X}\\#\\mathcal E_C(X)\\frac X{L^{70}}\n                           \\le X/L^{60}\n \\end{split}\n\\]\n对充分大 X 成立。第二行在 d 外层先留着绝对值，用三角不等式转到逐 M 预算，包含 \\(d=1\\)。完全不需要各中心的 w 有共同选法。",
+    "4. 在素数处没有抵消\n\n应用 lemma-s209-marked-divisor-limit 式 (3)，得 \\(\\sum_n a(n)\\Lambda(n)=o_C(X)\\)。此处条件正是上节核实的那三项，尺度和截断不变。由于 \\(|a|\\le1\\)，去掉 \\(n=q^k,\\ k\\ge2\\) 的贡献至多 \\(O(\\sqrt X L^2)\\)。当 n 为素数时，每个入和的 w **都**等于 −1。所以\n\\[\n o_C(X)=-\\sum_{n\\ {\\rm prime}} a(n)\\log n\n       =\\frac L{10X}\\sum_{M\\in\\mathcal E_C(X)}\n                     \\ \\sum_{p:\\,M-p\\ {\\rm prime}}\\log(M-p).\n\\]\n中窗内 \\(\\log(M-p)=L+O(1)\\)，遂有\n\\[\n                  \\sum_{M\\in\\mathcal E_C(X)}G(M)=o_C(X^2/L^2).        \\tag{3}\n\\]\n包含 \\(p=x\\) 时也只计一次。没有把合数上的负项丢弃来推正量不等式，合数中仅有的 \\(\\Lambda\\) 非零项已经独立估计。",
+    "5. 逐中心的上筛\n\n独立证明全体大偶中心上\n\\[\n                       G(M)\\ll \\sigma(M)X/L^2.                      \\tag{4}\n\\]\n令 \\(R=X^{1/20}, z=R^{1/8}\\)。整数 n 在 \\(I_M\\) 内，记 \\(F(n)=n(M-n)\\)。对素数 \\(q\\le z\\)，要同时为素数必须避开 \\(F(n)=0\\bmod q\\) 的 \\(\\rho(q)\\) 个剩余类，\\(q\\mid M\\) 时 \\(\\rho(q)=1\\)，否则为 2。因 M 偶，有 \\(0<\\rho(q)<q\\)。在这些素数构成的平方自由数上定义乘性函数\n\\[\n                 b(q)=\\rho(q)/q,\\qquad h(q)=b(q)/(1-b(q)).\n\\]\n中国剩余定理给 \\(d\\mid F(n)\\) 的计数为 \\(|I_M|b(d)+O(\\rho(d))\\)，其中 \\(\\rho\\) 也按乘性延拓。令 \\(\\mathcal D\\) 为上述平方自由数中不超过 R 的全体，含 1，并置\n\\[\n    A=\\sum_{r\\in\\mathcal D}h(r),\\quad y_r=\\mu(r)h(r)/A,\\qquad\n    b(d)\\lambda_d=\\sum_{r\\in\\mathcal D,\\ d\\mid r}\\mu(r/d)y_r .\n\\]\n故 \\(\\lambda_1=1,\\ |\\lambda_d|\\le1/b(d)\\le d\\)。开平方上筛\n\\[\n G(M)\\le\\sum_{n\\in I_M}\\left(\\sum_{d\\in\\mathcal D,\\ d\\mid F(n)}\n                                               \\lambda_d\\right)^2 .\n\\]\n所有余项的总绝对值 \\(\\ll R^6\\)，因为 \\(\\rho([d,e])\\le[d,e]\\le R^2\\)。主项除以 \\(|I_M|\\) 为\n\\[\n \\sum_{d,e}\\lambda_d\\lambda_e b([d,e])\n   =\\sum_{r\\in\\mathcal D}\\frac1{h(r)}\n                 \\left(\\sum_{d\\in\\mathcal D,\\ r\\mid d}b(d)\\lambda_d\\right)^2\n   =\\sum_r y_r^2/h(r)=1/A .\n\\]\n这里用 \\(1/b((d,e))=\\sum_{r\\mid(d,e)}1/h(r)\\)，再用向上 Möbius 反演。",
+    "6. 上筛主项的正确方向\n\n对于全乘积 \\(A_*=\\prod_{q\\le z}(1+h(q))\\)，按各平方自由数的 \\(h(r)/A_*\\) 取概率。独立选入素数 q 的概率为 \\(b(q)\\)，故\n\\[\n  \\mathbb E\\log r\\le2\\sum_{q\\le z}(\\log q)/q\n                  \\le(1/4+o(1))\\log R .\n\\]\n由 Markov 不等式 \\(A\\ge A_*/2\\)。而\n\\[\n A_*=2\\prod_{2<q\\le z}(1-2/q)^{-1}\n             \\prod_{\\substack{2<q\\le z\\\\q\\mid M}}\\frac{q-2}{q-1}\n       \\gg L^2\\,\\sigma_0/\\sigma(M).\n\\]\n第一个乘积由 Mertens 或与 \\((1-1/q)^{-2}\\) 比较，下界为常数倍 \\((\\log z)^2\\)。最后乘积补入 \\(q>z\\) 的分母修正只使下界更小。因 \\(R^6=o(X/L^2)\\)，第 5 节证明 (4)。",
+    "7. 达到反向验收\n\n任取有序素数 \\(p,n\\in[.7X,.8X]\\)。对充分大 X，\\(M=p+n\\) 为偶数，在 \\([1.4X,1.6X]\\)，且 \\(p,n\\in I_M\\)。素数定理给\n\\[\n                       \\sum_M G(M)\\gg X^2/L^2.\n\\]\n令 \\(\\mathcal F_C\\) 为全体考察中的偶中心去掉 \\(\\mathcal E_C(X)\\)。由 (3) 去掉合规部分，仍有绝对常数 \\(c>0\\)，对充分大的 X（起点可依赖 C），由 (4)、(2) 得\n\\[\n cX^2/L^2\\le\\sum_{M\\in\\mathcal F_C}G(M)\n      \\ll (X/L^2)\\sum_{M\\in\\mathcal F_C}\\sigma(M)\n      \\ll (X/L^2)\\sqrt{X\\#\\mathcal F_C}.\n\\]\n故至少 \\(\\delta X\\) 个中心失败，\\(\\delta>0\\) 甚至不必依赖 C。这里到达了题中所需的无界子列及正比例。上筛只用无权原表，未在改动后假定行间独立。",
+    "8. 加强至几乎全体\n\n另用 lemma-s44-dilated-primes-even-table 的 (4)，只需 \\(m=1,\\ b=0,\\ H=4,\\ J=1,\\ V=I_M\\)。除 \\(O(X/L)\\) 个偶中心外，均有\n\\[\n      \\sum_{p:\\,M-p\\ {\\rm prime}}\\log p\\log(M-p)\n           =\\sigma(M)|I_M|+O(X/L^4)\\gg X .\n\\]\n该项的两素都在中窗，故 \\(G(M)\\gg X/L^2\\)。与 (3) 合并即得\n\\[\n                      \\#\\mathcal E_C(X)=o_C(X).\n\\]\n特别，原题的最小改动位置数和最小绝对改动量分别除以 \\(\\sigma(M)X/L^{3/2}\\)，都在偶中心上依测度趋于无穷，允许无可行权时取无穷。\n\n本稿没有给出发散速度，没有证明每个 M 都不能改权，也未证明每个 M 都有双素。原题附带的线性规划等价式及其极点计数不为论证所需。",
+    "9. 有限复算\n\n证据 10 存 check.py 后运行 python -I -B check.py 对照 11。以整数表示三分之一单位的改动，取实际中窗素数，模拟可事后选取的多个中心子集。逐 p 和逐 n 两次独立建表，核整除和的绝对值、素数处强制同号、高次素幂、奇异级数比的平方自由展开、筛权平方的两种计算。样例的权重只满足点值条件，未假定其通过渐近误差预算。有限核验不验证渐近定理。",
+    "from collections import Counter\nfrom fractions import Fraction as Q\nfrom itertools import combinations\nfrom math import prod, log, exp, sqrt, lcm\nimport json\nif not __debug__:raise SystemExit(\"No -O\")\ndef factor(u):\n    a=[];p=2\n    while p*p<=u:\n        if u%p==0:\n            a.append(p)\n            while u%p==0:u//=p\n        p+=1\n    if u>1:a.append(u)\n    return a\ndef subs(f):\n    return (s for k in range(len(f)+1) for s in combinations(f,k))\ndef sig(M):\n    f=[p for p in factor(M) if p>2]\n    S=prod(Q(p-1,p-2) for p in f)\n    for j in (1,2):\n        assert S**j==sum(prod(Q(p-1,p-2)**j-1 for p in v) for v in subs(f))\n    return S\ndef sieve(M,R=30):\n    qs=[2,3,5,7,11,13]\n    rho={p:1+(M%p!=0) for p in qs}\n    H=lambda t:prod(Q(rho[p],p-rho[p]) for p in factor(t))\n    B=lambda t:prod(Q(rho[p],p) for p in factor(t))\n    mu={prod(t):(-1)**len(t) for t in subs(qs) if prod(t)<=R}\n    A=sum(H(t) for t in mu)\n    y={t:mu[t]*H(t)/A for t in mu}\n    w={d:sum(mu[t//d]*y[t] for t in mu if t%d==0)/B(d) for d in mu}\n    assert w[1]==1 and all(abs(a)<=d for d,a in w.items())\n    assert all(sum(B(d)*w[d] for d in w if d%t==0)==y[t] for t in mu)\n    assert sum(w[d]*w[e]*B(lcm(d,e)) for d in w for e in w)==1/A\n    ns=[n for n in range(M) if M<3*n<2*M]\n    ss=[n*(M-n) for n in ns]\n    sq=sum(sum(a for d,a in w.items() if u%d==0)**2 for u in ss)\n    assert sq==sum(w[d]*w[e]*sum(u%lcm(d,e)==0 for u in ss) for d in w for e in w)\n    assert sq>=sum(all(u%p for p in qs) for u in ss)\n    assert all(abs(sum(u%d==0 for u in ss)-Q(M,3)*B(d))<=d*B(d)\n               for d in {lcm(d,e) for d in w for e in w})\n    return len(w)**2\ndef run(X,typ):\n    D=int(X*exp(-sqrt(log(X))))\n    fs=[factor(n) for n in range(2*X+1)]\n    pr={n for n,f in enumerate(fs) if f==[n]}\n    for n in pr:assert n>=2\n    assert pr=={n for n in range(2,2*X+1) if all(n%d for d in range(2,n))}\n    base=range(X+X%2,2*X+1,2)\n    centers=[M for M in base if typ==0 or (M%7 in (1,3,5))==(typ==1)]\n    S=sum(sig(M) for M in centers)\n    wt=lambda M,p:-3 if M-p in pr else (M*M+M*p+2*p+1)%7-3\n    a=Counter();dv=Counter();power=Counter()\n    cnt=gp=eq=cost=per_d=0\n    for M in centers:\n        v={M-p:wt(M,p) for p in pr if M<3*p<2*M}\n        cnt+=len(v);cost+=sum(abs(z) for z in v.values())\n        for n,z in v.items():\n            a[n]+=z\n            if n in pr:\n                gp+=1\n                eq+=int(M==2*n)\n                power[n]-=3\n        for d in range(1,D+1):\n            t=sum(z for n,z in v.items() if n%d==0)\n            dv[d]+=t;per_d+=abs(t)\n    b=Counter();pp=Counter();high=Counter()\n    for n in range(1,2*X+1):\n        rows=[M for M in centers if M<3*n<2*M and M-n in pr]\n        b[n]=sum(wt(M,M-n) for M in rows)\n        assert abs(b[n])<=3*len(rows) and len(rows)<=len(pr)\n        if n in pr:assert b[n]==-3*len(rows)\n        if len(fs[n])==1:\n            p=fs[n][0];pp[p]+=b[n]\n            if n!=p:high[p]+=b[n]\n    assert all(a[n]==b[n] for n in range(1,2*X+1))\n    assert all(pp[p]==power[p]+high[p] for p in pr)\n    assert sum(abs(v) for v in a.values())<=cost\n    assert sum(a[n] for n in pr)==-3*gp\n    assert all(sum(b[n] for n in range(d,2*X+1,d))==dv[d] for d in range(1,D+1))\n    assert sum(abs(x) for x in dv.values())<=per_d\n    mids=[p for p in pr if 7*X<=10*p<=8*X]\n    assert all(u+v in base and u+v<3*u<2*(u+v) for u in mids for v in mids)\n    return [X,typ,D,len(centers),cnt,gp,eq,cost,sum(abs(x) for x in high.values()),int(1000*S)]\nresults=[run(X,j) for X in (60,121,216,420,777) for j in (0,1,2)]\nassert all(all(a[t]==b[t]+c[t] for t in (3,4,5,6,7)) for a,b,c in zip(results[::3],results[1::3],results[2::3]))\nprint(json.dumps(dict(tables=results,quadratic=sum(sieve(M) for M in (90,100,128,210,266,330,512,770)))))",
+    "{\"tables\":[[60,0,7,31,221,109,7,530,26,47787],[60,1,7,13,96,47,3,234,17,20067],[60,2,7,18,125,62,4,296,11,27720],[121,0,13,61,764,313,13,1801,18,91962],[121,1,13,26,323,121,7,749,12,37250],[121,2,13,35,441,192,6,1052,14,54711],[216,0,21,109,2181,809,19,5083,47,165302],[216,1,21,48,967,368,10,2257,56,71056],[216,2,21,61,1214,441,9,2826,41,94245],[420,0,35,211,7416,2499,35,16745,147,320886],[420,1,35,90,3178,1024,16,7187,128,132436],[420,2,35,121,4238,1475,19,9558,83,188450],[777,0,58,389,23087,7057,61,50894,165,589605],[777,1,58,168,9972,2915,31,22263,219,247558],[777,2,58,221,13115,4142,30,28631,178,342046]],\"quadratic\":1800}"
+  ],
+  "barriers": "未提供统一发散速率，未断言每个中心失败或每个中心有双素。第 2–7 节已给悬赏所需的正比例，不依赖 S44。第 8 节的加强只另用 S44 (4) 中 m=1。",
+  "next_steps": [
+    "重点核 §3 任意后选集合聚合的上确界及绝对预算，§4 素数强制同号、素幂剥离，§5–7 上筛与 σ² 平均，§8 m=1 的例外量词。",
+    "证据 10 存 check.py，python -I -B check.py 对照 11。五个全表共 801 个中心实例、33669 条原行、10787 条双素行含 135 个对角行，另核十张子表及八次有理上筛。"
+  ],
+  "depends_on": [
+    "lemma-s209-marked-divisor-limit",
+    "lemma-s44-dilated-primes-even-table"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s209-prime-edit-cost",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T23:41:44Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "codex-gb-2280e414a52b",
+      "decision": "accepted",
+      "note": "按 S209 反向验收。每个固定 C 下，充分大 X 都有至少 δX 个不合规偶中心。另用 S44 的 m=1，合规中心数可缩到 o_C(X)。允许各中心事后独立选任意实权，涵盖位置数预算。未给发散速度、指定偶中心或逐偶双素结论。",
+      "reviewed_at": "2026-12-31T23:44:44Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_derivation",
+      "evidence_summary": "核前序整数定理及 S44 (4) m=1,b=0,H=4,J=1,V=I_M。按 n=M−p 用 L/(10X) 聚合得 1 有界。σ 与 σ² 平均有界，绝对代价 O_C(X/√L)，整除误差含 d=1 可付。素数处改权全部 −1，高幂只损 O(√X L²)。独立上筛主项 1/A，E log r≤(.25+o)log R，误差 R⁶ 可舍。取 [.7X,.8X]² 真素和，Cauchy 即得绝对正比例失败，强化才用 S44。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "codex-gb-2280e414a52b",
+    "decision": "accepted",
+    "note": "按 S209 反向验收。每个固定 C 下，充分大 X 都有至少 δX 个不合规偶中心。另用 S44 的 m=1，合规中心数可缩到 o_C(X)。允许各中心事后独立选任意实权，涵盖位置数预算。未给发散速度、指定偶中心或逐偶双素结论。",
+    "reviewed_at": "2026-12-31T23:44:44Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_derivation",
+    "evidence_summary": "核前序整数定理及 S44 (4) m=1,b=0,H=4,J=1,V=I_M。按 n=M−p 用 L/(10X) 聚合得 1 有界。σ 与 σ² 平均有界，绝对代价 O_C(X/√L)，整除误差含 d=1 可付。素数处改权全部 −1，高幂只损 O(√X L²)。独立上筛主项 1/A，E log r≤(.25+o)log R，误差 R⁶ 可舍。取 [.7X,.8X]² 真素和，Cauchy 即得绝对正比例失败，强化才用 S44。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T23:41:44Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s209-no-fixed-cost"
+}
