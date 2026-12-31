@@ -65,9 +65,34 @@ class TargetReplayTests(unittest.TestCase):
     def test_live_audit_lists_legacy_proofs(self):
         with contextlib.redirect_stderr(io.StringIO()) as warnings:
             audit.audit(KB)
-        self.assertIn("WARNING: 8 legacy proofs", warnings.getvalue())
-        for key in audit.LEGACY_PROOFS:
-            self.assertIn(key, warnings.getvalue())
+        missing = {}
+        for path in audit.published_files(KB):
+            if path.suffix != ".json":
+                continue
+            doc = json.loads(path.read_bytes())
+            if doc["trust_state"] == "verified" and not doc.get("target_statement"):
+                self.assertIn(path, audit.seed_paths(KB))
+                source, = doc["artifact_paths"]
+                missing[doc["id"]] = audit.digest((KB.parent.parent / source).read_bytes())
+        self.assertEqual(len(missing), 8)
+        self.assertEqual(missing, audit.LEGACY_PROOFS)
+        self.assertEqual(warnings.getvalue(), "WARNING: 8 legacy proofs without target_statement "
+                         "require manual review: " + ", ".join(sorted(missing)) + "\n")
+
+    def test_rehashed_seed_edit_cannot_inherit_the_target_exception(self):
+        root = shutil.copytree(KB, self.root / "kb/v3")
+        key = "lemma-parseval-four"
+        path = root / "lemmas" / (key + ".json")
+        doc = json.loads(path.read_bytes())
+        name, = doc["artifact_paths"]
+        source = self.root / name
+        source.write_bytes(source.read_bytes() + b"\n-- revised\n")
+        # Even a consistent card and receipt cannot extend the pinned exception.
+        sha = audit.digest(source.read_bytes())
+        doc["artifact_hashes"][name] = doc["lean_verification"]["source_sha256"] = sha
+        path.write_text(json.dumps(doc), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, f"missing target_statement at {key}"):
+            audit.audit(root, seed_only=True)
 
 
 class HostPublicationTests(unittest.TestCase):
