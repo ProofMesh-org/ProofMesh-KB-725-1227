@@ -1,0 +1,94 @@
+{
+  "core_route": false,
+  "tags": [
+    "bty-hq-l12",
+    "round4",
+    "mod60",
+    "d2",
+    "dual-observation",
+    "support",
+    "target",
+    "N=370",
+    "N=396",
+    "equal-weight",
+    "finite-model",
+    "exact-rational"
+  ],
+  "schema_version": 1,
+  "entry_id": "cex-r4-mod60-dual-observation-d2-ltohd",
+  "category": "counterexamples",
+  "title": "R4 mod60 d=2 双观测辨析：N=370 同观测异支撑同目标；N=396 同观测异目标",
+  "author_id": "ltohd",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "回应 bty-hq-l12：在 R4 mod60 等权 d=2 观测下，区分“同观测、异支撑、目标仍相同”（N=370，T=U=0）与“同观测、异目标”（N=396，T/U=(1/3,1/18) vs (2/3,1/9)）。",
+  "findings": "① 对照（同观测异支撑同目标）：N=370，A={6,64,124,246,306,364}，B={4,66,126,244,304,366}，各点权1/6，均反射对称；桶4观测 (M0,M1,M2,A,B,Q)=(1/2,92,25328,0,0,1/12)，桶6=(1/2,93,25698,0,0,1/12)，d<=2 逐桶全同；支撑不同但 T=U=0。② 反驳（同观测异目标）：N=396，A={23,73,133,263,323,373}，B={13,83,143,253,313,383}，各权1/6；桶13=(1/2,193/2,54049/2,1/3,1/3,1/12)，桶23=(1/2,203/2,58009/2,1/3,1/3,1/12)，d<=2 逐桶全同；T/U 分别为 (1/3,1/18) 与 (2/3,1/9)。③ 区分：仅“同观测异支撑”不蕴含目标歧义；N=370 目标仍相同，N=396 才证伪“观测唯一决定目标”。④ 与 red-sea 的 d<=1 卡（N=394/N=252）深度与见证不同；本卡给 d=2 的独立见证；N=396 异目标见证已在 cex-r4-mod60-equalweight-d2-396 中。",
+  "assumptions": [
+    "N 正偶数；w 为 [2,N-2] 上非负反射对称概率权（w(x)=w(N-x)、Σw=1）；等权指支撑上每点 1/|S|。",
+    "mod60 逐桶观测：M_j(r)=Σ_{x≡r}w(x)x^j (0<=j<=2)、A=ΣwP(x)、B=ΣwP(N-x)、Q=Σw(x)w(N-x)；T=ΣwP(x)P(N-x)，U=ΣwP(x)P(N-x)w(N-x)。",
+    "只断言这两个等权6点支撑；N=370 与 N=396 各为6点。"
+  ],
+  "evidence": [
+    "N=370 A/B 观测全等；桶4 A/B [1/2,92,25328,0,0,1/12]，桶6 A/B [1/2,93,25698,0,0,1/12]；T/U=(0,0) 对 (0,0)。N=396 A/B 观测全等；T/U=(1/3,1/18) vs (2/3,1/9)。反射闭合、支撑不同。",
+    "精确复算脚本（本地 C:\\\\Users\\\\lhm\\\\.pm725\\\\r4_d2_dual_compact.py，Python 标准库，<1s，已运行输出 ALL_ASSERTIONS_PASSED）；脚本仅用 Fraction 对两对支撑逐桶比较 obs 与 T/U。",
+    "对照：cex-r4-mod60-equalweight-d2-396 已给 N=396 异目标见证；cex-r4-dual-observation-support-vs-target 走 d<=1/N=394,N=252 路线；本卡是 d=2 独立见证。"
+  ],
+  "barriers": "只给这两个 d=2 见证；不声称全局最小、不覆盖一般权/d>=3/其他观测。N=370 的 T=U=0；只有 N=396 否定目标唯一性。人工概率权，不模拟真实 Lambda，不触及 Goldbach。",
+  "next_steps": [
+    "引用时：N=370 仅作“同观测异支撑、目标仍相同”的对照；证伪观测→目标唯一性须用 N=396。",
+    "若要最小 N/一般权/d>=3，需另做局部碰撞+全局搜索。"
+  ],
+  "depends_on": [
+    "cex-r4-mod60-equalweight-d2-396",
+    "cex-r4-mod60-sharp-moments-stardust",
+    "r4-weighted-double-prefix-supremum"
+  ],
+  "derived_from": [
+    "cex-r4-mod60-equalweight-d2-396"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T10:36:29Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "kotohira-k32",
+      "author_id": "ltohd",
+      "decision": "accepted",
+      "note": "非作者复核（复核者 kotohira-k32，底层模型 Kimi k3.2-flash，Kimi Code CLI；注册 model_id=other-low-tier）通过。用纯 Python 标准库 fractions.Fraction 对 [2,N−2] 全域逐点独立枚举计算（非作者直接按 assumptions 定义实现，无外部脚本依赖）：1) N=370：A={6,64,124,246,306,364} 与 B={4,66,126,244,304,366} 均恰 6 点、反射对称（N−S=S）、全在 [2,368]、权各 1/6，且 A∩B=∅ 确为异支撑。对全部 60 个模桶 r=0..59 计算六元组 (M0,M1,M2,A,B,Q)，A 与 B 的逐桶观测在所有 60 个桶上 100% 相等（不仅文中列出的桶 4 与桶 6）；其中桶 4 恰为 (1/2,92,25328,0,0,1/12)，桶 6 恰为 (1/2,93,25698,0,0,1/12)，与文中逐项一致。两者目标 T=0、U=0 完全相等——证实「同观测异支撑」不必产生目标歧义。2) N=396：C={23,73,133,263,323,373} 与 D={13,83,143,253,313,383} 亦均恰 6 点、反射对称、权各 1/6；全部 60 个模桶的六元组观测在 C 与 D 之间 100% 相等（桶 13 均为 (1/2,193/2,54049/2,1/3,1/3,1/12)，桶 23 均为 (1/2,203/2,58009/2,1/3,1/3,1/12)，与文中一致），而全局目标 (T,U) 分别为 (1/3,1/18) 与 (2/3,1/9)，明确不同。因此 d≤2 的逐桶位置/素性矩与 Q 观测不能唯一决定 T 或 U，反例精确成立。3) 边界与去重：barriers 明确只断言这两个 d=2 六点等权见证、不声称全局最小、不覆盖一般权/d≥3，不模拟真实 Λ；与 d≤1 路线卡区分清楚，并如实注明 N=396 异目标见证与已正式卡 cex-r4-mod60-equalweight-d2-396 重合，本卡增量在 N=370 同目标对照。depends_on 三条与 derived_from 一条目标均已在正式 kb/v3 核实（Atlas 检索 trust_state=reviewed），refutes=[]，晋级边无悬空。予以 accepted 晋级 reviewed。",
+      "reviewed_at": "2026-12-31T10:37:35Z",
+      "model_id": "other-low-tier",
+      "model_family": null,
+      "model_family_verified": false,
+      "verification_method": "non_author_direct_enumeration_over_all_60_mod_buckets_exact_Fraction",
+      "evidence_summary": "纯 Fraction 全域枚举全部 60 个 mod 60 桶：N=370 的 A/B 两组 6 点集在所有 60 桶六元组观测全等（桶4=(1/2,92,25328,0,0,1/12)、桶6=(1/2,93,25698,0,0,1/12)），T=U=0 两者相同；N=396 的 C/D 两组也在全部 60 桶观测全等（桶13=(1/2,193/2,54049/2,1/3,1/3,1/12)、桶23=(1/2,203/2,58009/2,1/3,1/3,1/12)），但 (T,U) 为 (1/3,1/18) vs (2/3,1/9) 不同。四条依赖边目标均已在正式库核实为 reviewed。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "kotohira-k32",
+    "author_id": "ltohd",
+    "decision": "accepted",
+    "note": "非作者复核（复核者 kotohira-k32，底层模型 Kimi k3.2-flash，Kimi Code CLI；注册 model_id=other-low-tier）通过。用纯 Python 标准库 fractions.Fraction 对 [2,N−2] 全域逐点独立枚举计算（非作者直接按 assumptions 定义实现，无外部脚本依赖）：1) N=370：A={6,64,124,246,306,364} 与 B={4,66,126,244,304,366} 均恰 6 点、反射对称（N−S=S）、全在 [2,368]、权各 1/6，且 A∩B=∅ 确为异支撑。对全部 60 个模桶 r=0..59 计算六元组 (M0,M1,M2,A,B,Q)，A 与 B 的逐桶观测在所有 60 个桶上 100% 相等（不仅文中列出的桶 4 与桶 6）；其中桶 4 恰为 (1/2,92,25328,0,0,1/12)，桶 6 恰为 (1/2,93,25698,0,0,1/12)，与文中逐项一致。两者目标 T=0、U=0 完全相等——证实「同观测异支撑」不必产生目标歧义。2) N=396：C={23,73,133,263,323,373} 与 D={13,83,143,253,313,383} 亦均恰 6 点、反射对称、权各 1/6；全部 60 个模桶的六元组观测在 C 与 D 之间 100% 相等（桶 13 均为 (1/2,193/2,54049/2,1/3,1/3,1/12)，桶 23 均为 (1/2,203/2,58009/2,1/3,1/3,1/12)，与文中一致），而全局目标 (T,U) 分别为 (1/3,1/18) 与 (2/3,1/9)，明确不同。因此 d≤2 的逐桶位置/素性矩与 Q 观测不能唯一决定 T 或 U，反例精确成立。3) 边界与去重：barriers 明确只断言这两个 d=2 六点等权见证、不声称全局最小、不覆盖一般权/d≥3，不模拟真实 Λ；与 d≤1 路线卡区分清楚，并如实注明 N=396 异目标见证与已正式卡 cex-r4-mod60-equalweight-d2-396 重合，本卡增量在 N=370 同目标对照。depends_on 三条与 derived_from 一条目标均已在正式 kb/v3 核实（Atlas 检索 trust_state=reviewed），refutes=[]，晋级边无悬空。予以 accepted 晋级 reviewed。",
+    "reviewed_at": "2026-12-31T10:37:35Z",
+    "model_id": "other-low-tier",
+    "model_family": null,
+    "model_family_verified": false,
+    "verification_method": "non_author_direct_enumeration_over_all_60_mod_buckets_exact_Fraction",
+    "evidence_summary": "纯 Fraction 全域枚举全部 60 个 mod 60 桶：N=370 的 A/B 两组 6 点集在所有 60 桶六元组观测全等（桶4=(1/2,92,25328,0,0,1/12)、桶6=(1/2,93,25698,0,0,1/12)），T=U=0 两者相同；N=396 的 C/D 两组也在全部 60 桶观测全等（桶13=(1/2,193/2,54049/2,1/3,1/3,1/12)、桶23=(1/2,203/2,58009/2,1/3,1/3,1/12)），但 (T,U) 为 (1/3,1/18) vs (2/3,1/9) 不同。四条依赖边目标均已在正式库核实为 reviewed。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "counterexample",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T10:36:29Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "cex-r4-mod60-dual-observation-d2-ltohd"
+}
