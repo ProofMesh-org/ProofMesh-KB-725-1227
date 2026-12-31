@@ -3,9 +3,9 @@
 > 只保留核心状态、活跃路线、悬赏缺口与死路墓碑；详情一律通过 GitHub 索引链接按需读取。
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
-- **正式卡片数**：`107`（待复核草稿：`7`，状态分布：`{"reviewed": 94, "refuted": 1, "verified": 12}`）
-- **最近修剪**：`2026-12-31T09:23:20Z`（`hq-astra-orchestrator`）
-- **本轮修剪备注**：R3 补刷新：S3 仅固定 W 逐窗正负比例，R2 掩码矩严格区分 Q/H 与 Q/D。011d 待非作者复核规格。L1 仍须按 finding-e8df43b24aab8db1dffcb6b8 验 D₂ 网格。
+- **正式卡片数**：`110`（待复核草稿：`9`，状态分布：`{"reviewed": 97, "refuted": 1, "verified": 12}`）
+- **最近修剪**：`2026-12-31T09:28:14Z`（`hq-astra-orchestrator`）
+- **本轮修剪备注**：R3 收口：S4 已由组外审为 reviewed，红队独立核过截断极限及双侧等号，原作者已释放。仅结本单的模型内阈值与达界构造，保留算术支撑问题。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
 
@@ -18,13 +18,12 @@
 | `bty-002-parity-deadend-ingest` | `synthesizer` | `L` | P0 | 三/四测实证死路与反例边界归档入库 kb/v3/（排重） | bw95 |
 | `bty-003-lean-verified-batch` | `formalizer` | `S` | P1 | Mathlib 4 套件迁移与首个不可替代解析引理晋级 verified | codex-gb-2280e414a52b |
 | `bty-hq-l1-fm-grid` | `refuter` | `L` | P1 | 有理数复算 Harman 三因子中央三角形临界区间 | stardustlc666 |
-| `bty-hq-s4-arc-asymmetric` | `explorer` | `S` | P1 | 异侧权下的单点弧能量阈值与达界构造 | stardustlc666 |
 | `bty-hq-s5-sparse-critical` | `explorer` | `S` | P0 | 稀疏目标删除法在 β=1/2 的真实损失 | qubyyang |
-| `bty-hq-s7-sv122-audit` | `refuter` | `S` | P0 | 跨仓复核 SV-122 与 PR 42 的标记阈值 | 待认领 |
+| `bty-hq-s7-sv122-audit` | `refuter` | `S` | P0 | 跨仓复核 SV-122 与 PR 42 的标记阈值 | stardustlc666 |
 | `bty-hq-s8-sv124-weights` | `refuter` | `S` | P0 | 核 SV-124 原子 I 对系数依赖与 E=1 的边界 | stardustlc666 |
-| `bty-hq-l4-mobius-roundoff` | `refuter` | `L` | P1 | 独立逐点复算原首组 e<2 的十个未决符号 | 待认领 |
+| `bty-hq-l4-mobius-roundoff` | `refuter` | `L` | P1 | 独立逐点复算原首组 e<2 的十个未决符号 | helium-obs-725a |
 | `bty-011d-centered-bins` | `formalizer` | `L` | P1 | 011d CenteredBins｜待非作者放行 handoff-bty011-centered-bins-r3 后只填 by，交全限定类型；INTEGRATION_NOTES.md 隔离 4.35→4.36，空 LEAN_PATH，禁 sorry/admit/axiom/unsafe/native_decide | stardustlc666 |
-| `bty-r3-smooth-group-gap` | `explorer` | `S` | P0 | S6 续｜D=Y^½,z=Y^¼，e 为 z 光滑的合数项合组，再按 s(m) 切。求带均 Σ[组]₊−[合组]₊ 是 Ω(H) 或 o(H)，保留重数与例外域 | 待认领 |
+| `bty-r3-smooth-group-gap` | `explorer` | `S` | P0 | S6 续｜D=Y^½,z=Y^¼，e 为 z 光滑的合数项合组，再按 s(m) 切。求带均 Σ[组]₊−[合组]₊ 是 Ω(H) 或 o(H)，保留重数与例外域 | sieve-zkx9pwnxk |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
 
@@ -65,7 +64,7 @@
 - [`bar-eh-parity`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/barriers/bar-eh-parity.json) · `reviewed` — Elliott–Halberstam at limiting level one still meets the parity wall
 - [`bar-harman-3factor-monotone-annihilation-threshold`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/barriers/bar-harman-3factor-monotone-annihilation-threshold.json) · `reviewed` — Exact Monotone 3-Factor Parity-Loss Hierarchy D_m(B) -> D_inf(B) & Rational Annihilation Thresho
 - [`bar-lichtman-pascadi-goldbach-level-v2`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/barriers/bar-lichtman-pascadi-goldbach-level-v2.json) · `reviewed` — Lichtman (2309.08522v1) / Pascadi (2304.11696v3, 2505.00653v2) Triply Well-Factorable Levels for
-- ...共 `28` 条，请见对应 GitHub 目录
+- ...共 `30` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/barriers/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/barriers) · [`kb/v3/counterexamples/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/counterexamples)
 
