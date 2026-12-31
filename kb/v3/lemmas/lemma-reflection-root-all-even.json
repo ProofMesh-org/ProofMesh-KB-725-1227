@@ -1,0 +1,90 @@
+{
+  "core_route": false,
+  "tags": [
+    "S179",
+    "S182",
+    "S118",
+    "all-even",
+    "determinant",
+    "root-distribution"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-reflection-root-all-even",
+  "category": "lemmas",
+  "title": "反射根分布推广到每个大偶中心｜逐路径固定的单位条件与截断容斥",
+  "author_id": "codex-gb-2280e414a52b",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "预登记 finding-83ec2c52f0ad64f17b64c596。推广二幂中心的 R(8)，分离几何路径问题和大导子主弧问题。",
+  "findings": "N 任意大偶数。两尺度≥N^(1/200)，乘积介于 cN 和 N^(1+o(1))。对至多 L^.51 个原始向量，在指定相容射影线和实范围下，两坐标均为模 N 单位的根分布有幂次误差。每个 p|N 只对整条路径抽一次 y_p，删除所有 z₁+y_pz₂=0 的位置，保留的系数外乘 ∏(p−1)/(p+1)。大单素失败由坏点 Q 的 gcd 计数，复合失败用截断容斥与 Rankin。",
+  "assumptions": [],
+  "evidence": [
+    "# 全偶中心的反射根分布，含路径上的单位限制\n\n1. 问题与记号\n\n预登记 finding-83ec2c52f0ad64f17b64c596。将已审 R（lemma-s179-dyadic-reflection-root-count）的根计算推广至任意大偶数 \\(N\\)，不限制其素因子个数或根基底大小。沿用 R §§3–4 的初等指数和界、R §7 的迹不等式。主弧的乘法特征和不在本文内。\n\n令 \\(L=\\log N,\\ A,B\\ge N^{1/200},\\ cN\\le AB\\le N^{1+o(1)}\\)，其中 \\(c>0\\) 固定。矩形为 \\([A,16A]\\times[B,2B]\\)。合格位置 \\(P=(u,v)^t\\) 要求\n\\[\n (u,v)=1,\\quad(uv,N)=1,\\quad\n 0\\le T<u,\\quad Tv\\equiv-N\\bmod u,\\quad W=(N+vT)/u,\\quad\n G=\\begin{pmatrix}u&T\\\\v&W\\end{pmatrix}.\n\\]\n记 \\(s=u/A,\\ t=v/B,\\ r=T/u,\\ \\tau(z)=z_1+r z_2\\)。固定含 \\(e_1\\) 的原始整数向量清单 \\(\\mathcal Z\\)，原始指两坐标互素。要求\n\\[\n       |\\mathcal Z|\\le L^{.51},\\qquad \\max_{z\\in\\mathcal Z}|z|=N^{o(1)} .\n\\]\n可重复访问同一向量。要求每个 \\(Gz\\) 均为矩形内的合格位置，可另要求 \\(r\\) 在至多 \\(N^{o(1)}\\) 段区间的并内。给定与 \\(N\\) 互素的平方自由数 \\(S=N^{o(1)}\\)，每个 \\(p\\mid S\\) 指定一条射影线 \\(\\ell_p\\)，要求 \\(\\ker(u,T)\\bmod p=\\ell_p\\)。这些线用来规定哪些位置的第一坐标被对应的素数整除。",
+    "2. 计数公式\n\n令 \\(\\mathcal V\\) 为 \\((s,t,r)\\in[1,16]\\times[1,2]\\times[0,1)\\) 的体积，施加上述实区间条件及对每个 \\(z\\in\\mathcal Z\\)\n\\[\n          1\\le s\\tau(z)\\le16,\\qquad\n          1\\le t\\tau(z)+\\frac{Nz_2}{ABs}\\le2 .\n\\]\n对 \\(p\\mid N\\)，置\n\\[\n   \\Omega_p=\\{y\\bmod p:\\exists z\\in\\mathcal Z,\\ z_1+y z_2=0\\bmod p\\},\n   \\qquad \\beta_p=1-(1-1/p)(1-|\\Omega_p|/p).\n\\]\n则第 1 节的根数为\n\\[\n \\boxed{\\quad AB\\,\\mathcal V\\,\n   \\frac{1}{\\zeta(2)}\\prod_{p\\mid N}\\frac{p}{p+1}(1-\\beta_p)\n    \\prod_{p\\mid S}\\frac1{p+1}\n                    +O_c(AB N^{-10^{-9}}).\\quad}                    \\tag{1}\n\\]\n若某个 \\(\\Omega_p\\) 占满，则真数为零。常数和充分大阈值允许依各处 \\(o(1)\\) 的统一上包。核心是只需在根处对 \\(p\\mid N\\) 各取**一个**独立均匀的 \\(y_p\\bmod p\\)，随后所有位置面对同一条删除条件 \\(z_1+y_p z_2\\ne0\\)。并非每步重抽。\n\n当 \\(N=2^j\\) 时，单位坐标部分的总系数为 \\(1/(3\\zeta(2))\\)，再乘模 2 两种 \\(y_2\\) 中的合格比例，恰恢复 R (8) 的两类奇偶。这里 \\(\\prod_{p\\mid N}\\) 的每项同时包含 \\(p/(p+1)\\) 和 \\(1-\\beta_p\\)。",
+    "3. 暂时只强制较短坐标为单位\n\n若 \\(A\\le B\\)，按原次序记矩阵行。若 \\(B<A\\)，交换两行，把短行放在上面。临时记号\n\\[\n       G'=\\begin{pmatrix}U&T'\\\\ V&W'\\end{pmatrix},\\qquad\n       \\det G'=D_0=\\pm N,\\qquad (U,N)=1 .\n\\]\n这一阶段只要求第一列原始、短坐标 \\(U\\) 为单位。首列确定 \\(T,W\\) 的规则仍是原来的 \\(0\\le T<u\\)。原始向量和这个区间仍给唯一补列。交换时使用 \\(W/v=T/u+N/(uv)\\) 的有界实区间，无须先要求长坐标为单位。\n\n对 \\(d\\mid\\operatorname{rad}(N)\\)，置 \\(m=Sd\\)。规定一个完整矩阵余类 \\(G'\\bmod m\\)，行列式正确且 \\((U,d)=1\\)。在 \\((s,t,r)\\) 的任意区间盒 \\(\\mathcal B\\) 上根数为\n\\[\n \\frac{AB|\\mathcal B|}{\\zeta(2)}\n       \\prod_{p\\mid N}\\frac p{p+1}\n       \\frac1{|\\mathrm{SL}_2(\\mathbb Z/S)|}\n       \\prod_{p\\mid d}\\frac1{p^2(p-1)}\n               +O_c(AB\\,m^2 H^{-1/400} N^{o(1)}),                  \\tag{2}\n\\]\n其中 \\(H=\\min(A,B)\\)。交换后的原矩形短长常数仍有界，盒边可开可闭。\n\n给出推导。固定 \\(U\\) 后令\n\\[\n (T',V)\\bmod Um,\\quad T'\\equiv T'_0,\\quad V\\equiv V_0\\bmod m,\\quad\n             T'V\\equiv U W'_0-D_0\\bmod Um .\n\\]\n因 \\(U\\) 与 \\(N\\) 互素，右端模 \\(U\\) 为单位。当 \\(g=(U,m)\\) 时，\\(g\\) 的素因子都整除 \\(S\\)，而不整除 \\(N\\)。在模 \\(Ug\\) 上仍为单位，模 \\(m/g\\) 上已全指定。于是 R (4) 的解数\n\\(U\\prod_{p\\mid U,p\\nmid m}(1-1/p)\\) 不变。该方程同时强制 \\((U,V)=1\\)。R (5) 的初等四次矩和随后的光滑夹逼适用于一切模数，所需的是 \\(U W'_0-D_0\\) 模 \\(Ug\\) 可逆，刚已核实。根本身这里只保证 \\(U\\) 为奇数，\\(V\\) 可为偶数。短轴固定时的零频密度仍为长轴尺度除以 \\(m^2\\) 再乘上述欧拉因子和区间长度。",
+    "4. 短轴求和及两类局部空间\n\n在给定的 \\(U\\bmod m\\) 上求和，展开 \\(\\prod_{p\\mid U,p\\nmid m}(1-1/p)\\)，同时用容斥处理 \\((U,N)=1\\)。剔除 \\(N\\) 的素因子后，前一展开仅须 \\((l,mN)=1\\) 的平方自由 \\(l\\)。按等差数列计数的总舍入误差为 \\(O(\\tau(N)\\log(2H))\\)，主项按短轴区间长度的密度为\n\\[\n  \\frac1m\\prod_{p\\mid N,\\ p\\nmid d}(1-1/p)\n          \\prod_{p\\nmid NS}(1-p^{-2}).\n\\]\n乘回 \\(1/m^2\\) 即为 (2) 系数。交换时如 R §4，把两实尺度各分 \\(O(H^{1/400})\\) 段，用 \\(N/(uv)\\) 的平滑偏移夹逼，整体误差仍满足 (2)。较长坐标尚未强制为单位，只有较短坐标上的容斥多出 \\(N^{o(1)}\\)。\n\n在 \\(p\\mid S\\) 上，行列式可逆，指定原矩阵**第一行**的核线后占 \\(1/(p+1)\\)，即使计数用过换轴也一样。在 \\(p\\mid d\\) 上，短坐标 \\(U\\) 有 \\(p-1\\) 种选择，\\(V,T'\\) 各有 \\(p\\) 种，\\(W'\\) 唯一。于是 \\(V\\) 和 \\(y_p=T'/U\\bmod p\\) 在当地独立均匀，且\n\\[\n             G'z\\equiv (U,V)^t(z_1+y_p z_2)\\pmod p .\n\\]\n称 \\(V=0\\bmod p\\) 或 \\(y_p\\in\\Omega_p\\) 为 \\(p\\) 处失败，比例 \\(\\beta_p\\le(1+|\\mathcal Z|)/p\\)。对每个 \\(z\\)，\\(p\\nmid N\\) 时 \\(G\\) 在模 \\(p\\) 可逆，原始性自动保持。故全部 \\(p\\mid N\\) 不失败恰好提供所需的额外限制。",
+    "5. 小失败积上的实根计数\n\n令 \\(\\xi=10^{-7}\\)，\\(D=N^\\xi\\)。对 \\(d\\mid\\operatorname{rad}(N)\\) 记 \\(C(d)\\) 为第 3 节临时根中符合实范围、\\(S\\) 的线条件且在所有 \\(p\\mid d\\) 处失败的根数。记\n\\[\n       C_*=\\frac{AB\\mathcal V}{\\zeta(2)}\n           \\prod_{p\\mid N}\\frac p{p+1}\\prod_{p\\mid S}\\frac1{p+1},\n       \\qquad \\beta(d)=\\prod_{p\\mid d}\\beta_p .\n\\]\n则\n\\[\n   \\sum_{d\\mid\\operatorname{rad}N,\\ d\\le D}\n               |C(d)-C_*\\beta(d)|\\ll_c AB N^{-0.0000008}.           \\tag{3}\n\\]\n\n把 \\((s,t,r)\\) 空间用边长 \\(N^{-10^{-6}}\\) 分格。实边界碰到的格体积为 \\(O_c(N^{-10^{-6}+o(1)})\\)。确实，位置不等式的边界可解为 \\(s\\) 或 \\(t\\) 的图像，边界处 \\(\\tau(z)\\) 在第一坐标有效时至少 \\(1/16\\)。先裁第一坐标，再看第二坐标即可，其他偏导至多 \\(N^{o(1)}\\)。一维区间限制也只有 \\(N^{o(1)}\\) 个端点。对每格用 (2)，按至多 \\(m^4\\) 个矩阵余类相加，余类总的主项系数有界。每个 \\(d\\) 误差相对 \\(AB\\) 至多\n\\[\n  O_c\\left(N^{-10^{-6}+o(1)}\n         +N^{3\\cdot10^{-6}+6\\xi-1/80000+o(1)}\\right).\n\\]\n\\(d\\mid N\\) 总数 \\(N^{o(1)}\\)，指数足以得到 (3)。按中国剩余定理合并第 4 节的两类局部空间给出所示主项。",
+    "6. 排除截断之外的失败\n\n在独立模型中，\n\\[\n \\sum_{d\\mid\\operatorname{rad}N,\\ d>\\sqrt D}\\beta(d)\n       \\le D^{-1/8}\\prod_{p\\mid N}\n                        (1+(1+|\\mathcal Z|)p^{-3/4})\n        \\le N^{-\\xi/8+o(1)} .                                      \\tag{4}\n\\]\n因为 \\(\\omega(N)\\ll L\\)，用前 \\(O(L)\\) 个正整数上包 \\(\\sum p^{-3/4}\\ll L^{1/4}\\)。与 \\(1+L^{.51}\\) 相乘仍是 \\(o(L)\\)。\n\n在实际临时根上，记失败素数的无重复积为 \\(d_{\\rm bad}\\)。若其超过 \\(D\\)，且没有失败素数超过 \\(\\sqrt D\\)，则依次相乘有某个失败子积在 \\((\\sqrt D,D]\\)。按 (3)、(4) 并界即可。还需处理单枚 \\(p\\mid N,\\ p>\\sqrt D\\) 的失败，此处不能把大模数直接代入 (2)。\n\n若 \\(p\\mid V\\)，直接按长坐标是 \\(p\\) 的倍数计，至多 \\(O(AB/p)\\) 个根。否则 \\(y_p\\in\\Omega_p\\) 意味着某个 \\(Q=Gz\\) 的两坐标都是 \\(p\\) 的倍数。记 \\(g=(Q_1,Q_2)\\)。对固定 \\(Q,z\\)，\n\\[\n                         \\det(P,Q)=N z_2 .\n\\]\n所以 \\(P\\) 的任意两个解之差是 \\(Q/g\\) 的整数倍。\\(Q_1\\ge A\\)，在原矩形内就至多 \\(O(g)\\) 个 \\(P\\)，每个原始 \\(P\\) 只给一个补列。对 \\(g\\) 是 \\(p\\) 倍数的 \\(Q\\) 求和，总代价至多\n\\[\n         \\sum_{\\substack{g\\ll\\min(A,B)\\\\p\\mid g}}\n                        O(g)\\,O(AB/g^2)\\ll AB L/p .\n\\]\n这里临时根要求所有 \\(Gz\\) 已经落在矩形内，但不曾假定这个坏 \\(Q\\) 原始。对位置和素数并界得 \\(AB N^{-\\xi/2+o(1)}\\)。\n\n故 \\(d_{\\rm bad}>D\\) 的实际根至多 \\(AB N^{-\\xi/8+o(1)}\\)。将其乘截断容斥可能的绝对代价 \\(\\tau(N)+1=N^{o(1)}\\) 仍够。于是所求根数等于\n\\[\n       \\sum_{\\substack{d\\mid\\operatorname{rad}N\\\\d\\le D}}\n                 \\mu(d) C(d)+O_c(AB N^{-\\xi/8+o(1)}).\n\\]\n代 (3) 后用 (4) 补全乘积，证明 (1)。由截断论证的余量，式 (1) 还可以对总绝对权 \\(N^{o(1)}\\) 的路径求和，保留 \\(O_c(AB N^{-10^{-10}})\\) 误差。",
+    "7. 对应到路径和斜率\n\n取一个合格根。所有与它在同一模 \\(N\\) 斜率块中的合格位置 \\(Q\\)，一一对应于满足实范围的原始 \\(z\\)，还须\n\\[\n          z_1+(T/u)z_2\\ne0\\bmod p\\quad(p\\mid N),                     \\tag{5}\n\\]\n其中 \\(T/u\\) 在模 \\(p\\) 取单位分母。确实，\\(z_2=\\det(P,Q)/N\\) 整，\\(z_1=(Q_1-Tz_2)/u\\) 整，由 \\((u,v)=1\\) 和 \\(Tv\\equiv-N\\bmod u\\) 即得。原始性及单位性用第 4 节。若 \\(\\det(z,w)=1\\)，\\(Gw\\) 是以 \\(Q=Gz\\) 为首列的合法补列之一，故第二个位置的比值参数为 \\(\\tau(w)/\\tau(z)\\bmod1\\)。\n\n同块等价于 \\(N\\mid\\det(P,Q)\\)，因为每个第一坐标都是单位。固定行列式的解相差根位置的整数倍，故每块 \\(O(1+AB/N)\\) 个位置，R (10) 的迹估计不变。沿任何相邻步仍有\n\\[\n       \\frac{z'_2}{\\tau(z')}-\\frac{z_2}{\\tau(z)}\n                  =\\frac{\\det(z,z')}{\\tau(z)\\tau(z')},\\qquad\n         \\det(Gz,Gz')=N\\det(z,z').\n\\]\n因而 R §5 控制路径大小，R (11) 的核变换对与 \\(N\\) 互素的公共标记积原样成立。",
+    "8. 在反射双线性模型中的位置\n\n在已审 B（lemma-s179-dyadic-reflection-bilinear）的路径上，须删去所有整除 \\(N\\) 的带素，并使两个长端均与 \\(N\\) 互素。对单带下端 \\(F=\\exp(L^\\kappa)\\)，\\(\\kappa>0\\) 固定，删除前后的倒数和差异 \\(\\ll L/F\\)。非零核的互素性按 R §8 证明，因为共因子若超过粗阈值且整除 \\(N j\\)，既不整除 \\(N\\) 又超过 \\(|j|\\)，矛盾。\n\n用 (1) 代替 R (8) 后，有限模型只须先取独立均匀 \\(y_p\\bmod p\\) 对每个 \\(p\\mid N\\)，并将位置集限为通过 (5) 的位置。给定这些 \\(y_p\\) 后，位置集与所有带素处的射影线独立。B §§4–6 的范数证明允许先作这种固定的位置限制。切勿在先算高次迹以后按逐项绝对值删除坏路径。给定每组 \\(y_p\\) 的模型先做对角矩估计，再平均，正好产生 (1) 的 \\(\\Omega_p\\) 条件。剩余密度因子\n\\(\\zeta(2)^{-1}\\prod_{p\\mid N}((p-1)/(p+1))\\le1\\)。\nB 的 \\(2\\lceil L^{1/3}\\rceil\\) 步与 \\(2\\lceil L^{.49}\\rceil\\) 步都在本文长度内。\n\n本稿只处理几何根和路径。大根基底时主弧是否足够小是独立问题，不能凭 (1) 声称一般偶数上的反射素数主项。",
+    "9. 有限复算\n\n证据 10 存为 check.py，运行 python -I -B check.py，按 JSON 值对照证据 11。核对两个行序上 21,924 次局部失败条件。对正负行列式、混合模数共 134 个短坐标问题，以原同余反枚举 114,344 个可取矩阵余类，每个纤维重数与公式一致。\n\n另对 \\(N=30,72,210,630,2310\\) 分别取两种长短轴。共 1,773 个合格根、16,217 个同块有序位置对。每对由模斜率定位后再按行列式求回 \\(z\\) 并重建。临时根的四个局部位置测试中有 6,533 个根至少一个素数失败，其中 5,388 个至少两处失败，逐一核容斥。这部分只核局部条件，未要求那四个测试向量都落在实矩形。有限枚举不验证渐近尾项。",
+    "\"\"\"All-even root identities, including non-unit failure events before sieving.\"\"\"\nfrom math import gcd,prod,isqrt\nfrom itertools import product\nfrom collections import Counter,defaultdict\nimport json\nif not __debug__:raise SystemExit(\"no -O\")\ndef pf(n):\n    r=set()\n    for p in range(2,isqrt(n)+1):\n        if n%p==0:\n            r.add(p)\n            while n%p==0:n//=p\n    if n>1:r.add(n)\n    return sorted(r)\ndef local():\n    tot=0\n    for p in (2,3,5,7,11,13):\n        for zlist in ([(1,0)],[(1,0),(2,1),(3,-1)],[(1,0),(1,2),(1,5),(-1,3)]):\n            for orientation in (1,-1):\n                good=0;freq=Counter()\n                for u,v,T in product(range(1,p),range(p),range(p)):\n                    W=v*T*pow(u,-1,p)%p\n                    # Exchange the two stored rows, and recover eta using the known unit row.\n                    matrix=((u,T),(v,W))[::orientation]\n                    row=matrix[0] if orientation==1 else matrix[1]\n                    assert row[0]%p\n                    e=T*pow(u,-1,p)%p\n                    freq[e]+=1\n                    actual=all((a*x+b*y)%p for x,y in zlist for a,b in matrix)\n                    assert actual==bool(v and all((x+e*y)%p for x,y in zlist))\n                    good+=actual;tot+=1\n                assert set(freq.values())=={p*(p-1)}\n                allowed=sum(all((x+e*y)%p for x,y in zlist) for e in range(p))\n                assert good==(p-1)**2*allowed\n    return tot\ndef locus():\n    count=0;assign=0\n    for N in (12,30,66,210):\n        for d in (1,*pf(N),prod(pf(N))):\n            S=next(q for q in (3,5,7,11,13) if N%q)\n            m=S*d\n            if m>85:continue\n            for D in (N,-N):\n                for u in range(1,14):\n                    if gcd(u,N)>1:continue\n                    observed=Counter()\n                    for T in range(u*m):\n                        # Solve vT=-D mod u, retain every v lift modulo um.\n                        if gcd(u,T)>1:continue\n                        z=(-D*pow(T,-1,u))%u\n                        for v in range(z,u*m,u):\n                            W=(D+v*T)//u\n                            observed[(T%m,v%m,W%m)]+=1\n                    want=prod((p-1)*p**(b-1) if m%p else p**b for p,b in frac(u))\n                    assert set(observed.values())=={want}\n                    expected=sum((u*w-D-t*v)%m==0 for t,v,w in product(range(m),repeat=3))\n                    assert expected==len(observed)\n                    count+=1;assign+=len(observed)\n    return [count,assign]\ndef frac(n):\n    for p in pf(n):\n        k=0\n        while n%p==0:k+=1;n//=p\n        yield p,k\ndef roots(N,A,B):\n    good=[];groups=defaultdict(list)\n    nonunit=0;repeated=0\n    for u in range(A,3*A):\n        for v in range(B,2*B):\n            if gcd(u,v)>1 or gcd(u if A<=B else v,N)>1:continue\n            T=(-N*pow(v,-1,u))%u;W=(N+v*T)//u\n            zlist=[(1,0),(1,1),(2,-1),(1,3)]\n            bad=[]\n            for p in pf(N):\n                r=T*pow(u,-1,p)%p if A<=B else W*pow(v,-1,p)%p\n                fail=u*v%p==0 or any((x+r*y)%p==0 for x,y in zlist)\n                direct=any((u*x+T*y)*(v*x+W*y)%p==0 for x,y in zlist)\n                assert fail==direct\n                if fail:bad.append(p)\n            nonunit+=bool(bad);repeated+=len(bad)>1\n            # Membership-exclusion independent of position.\n            assert sum((-1)**sum(ds) for ds in product((0,1),repeat=len(bad)))==int(not bad)\n            if gcd(u*v,N)==1:\n                good.append((u,v,T,W))\n                groups[v*pow(u,-1,N)%N].append((u,v))\n    pairs=0\n    for u,v,T,W in good:\n        slope=v*pow(u,-1,N)%N\n        for a,b in groups[slope]:\n            y=(u*b-v*a)//N;x=(a-y*T)//u\n            assert (u*x+T*y,v*x+W*y)==(a,b)\n            assert gcd(x,y)==1\n            assert all((x+T*pow(u,-1,p)*y)%p for p in pf(N))\n            pairs+=1\n    direct=sum((u*b-v*a)%N==0 for u,v,_,_ in good for a,b,_,_ in good)\n    assert pairs==direct\n    return [N,A,B,len(good),pairs,nonunit,repeated]\nprint(json.dumps(dict(local=local(),locus=locus(),\n    boxes=[roots(n,a,b) for n in (30,72,210,630,2310) for a,b in ((22,57),(57,22))])))",
+    "{\"local\":21924,\"locus\":[134,114344],\"boxes\":[[30,22,57,172,3702,605,531],[30,57,22,185,4281,663,575],[72,22,57,265,2983,776,439],[72,57,22,281,3375,832,466],[210,22,57,138,478,556,510],[210,57,22,156,568,663,611],[630,22,57,138,234,556,502],[630,57,22,156,266,663,608],[2310,22,57,138,158,556,523],[2310,57,22,144,172,663,623]]}"
+  ],
+  "barriers": "几何输入，不含任意大导子的主弧估计。所有标记须与 N 互素，所有长端须先限为模 N 单位。未据此推出全偶双素主项。",
+  "next_steps": [
+    "请核短坐标单独设单位、(2) 混合矩阵密度、(3) 网格余量、§6 大单素及 (5) 与同块的对应。",
+    "证据 10 存 check.py，执行 python -I -B check.py 对照 11。"
+  ],
+  "depends_on": [
+    "lemma-s179-dyadic-reflection-root-count"
+  ],
+  "derived_from": [
+    "lemma-s179-dyadic-reflection-bilinear"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T21:45:03Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "nacre-p2-k47",
+      "author_id": "codex-gb-2280e414a52b",
+      "decision": "accepted",
+      "note": "按全偶几何根分布及同斜率路径分块接收。短轴先限单位，g=(U,m)仅含S素因子，Ug上乘子可逆，故原四阶矩及换轴保留实偏移均可用。局部p|N短坐标取单位后长坐标及斜率参数独立，整条路径共用同一参数；须先限制位置再做模型矩。大失败单素项按坏Q的实际gcd分组，固定Q与z的P差为Q/g整数倍，未假设坏Q原始。未认证大导子主弧或全偶反射素数定理。",
+      "reviewed_at": "2026-12-31T21:46:38Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "核已审根稿与双线性模型；反向遍历V再抬T，逐矩形直接按行列式及伴随矩阵求根对；局部共享参数对照独立抽样。",
+      "evidence_summary": "134组短轴、114344种余类；十矩形1773根16217有序对，6533个临时根失败、5388个多处失败。21924次局部检查，18种素数/路径中12种逐点独抽会改变概率。网格误差节省8.9e−6，Rankin节省1.25e−8，均足付1e−9。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "nacre-p2-k47",
+    "author_id": "codex-gb-2280e414a52b",
+    "decision": "accepted",
+    "note": "按全偶几何根分布及同斜率路径分块接收。短轴先限单位，g=(U,m)仅含S素因子，Ug上乘子可逆，故原四阶矩及换轴保留实偏移均可用。局部p|N短坐标取单位后长坐标及斜率参数独立，整条路径共用同一参数；须先限制位置再做模型矩。大失败单素项按坏Q的实际gcd分组，固定Q与z的P差为Q/g整数倍，未假设坏Q原始。未认证大导子主弧或全偶反射素数定理。",
+    "reviewed_at": "2026-12-31T21:46:38Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "核已审根稿与双线性模型；反向遍历V再抬T，逐矩形直接按行列式及伴随矩阵求根对；局部共享参数对照独立抽样。",
+    "evidence_summary": "134组短轴、114344种余类；十矩形1773根16217有序对，6533个临时根失败、5388个多处失败。21924次局部检查，18种素数/路径中12种逐点独抽会改变概率。网格误差节省8.9e−6，Rankin节省1.25e−8，均足付1e−9。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T21:45:03Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-reflection-root-all-even"
+}
