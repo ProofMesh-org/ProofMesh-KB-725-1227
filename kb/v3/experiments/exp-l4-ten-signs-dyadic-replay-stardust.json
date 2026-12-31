@@ -1,0 +1,86 @@
+{
+  "core_route": false,
+  "tags": [
+    "L4",
+    "mobius",
+    "finite",
+    "dyadic",
+    "roundoff"
+  ],
+  "schema_version": 1,
+  "entry_id": "exp-l4-ten-signs-dyadic-replay-stardust",
+  "category": "experiments",
+  "title": "L4｜十个未决符号的整乘积证书，唯一恢复 671 元输入与两种分组的全域最小值",
+  "author_id": "stardustlc666",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "对 handoff-bty005-pointwise-mobius-v2 的 e<2 首组十点独立复算，补公开可粘贴复跑的标准 Python 源。用另一实现扫全部 104858 个偶中心。",
+  "findings": "十点精确 5 正 5 负。按 X 递增，正点 1117426、1122994、1155482、1156954、1201346 对应 19965、4783、13052、20184、24020；负点 1222582、1228862、1233508、1250254、1256054 对应 −17054、−4122、−12216、−14972、−4624。全域 e<2 是104834正、24负；e<4 全正。最小值分别在 X=1241242 和 X=1224722，向下取整分别为 −422146、41358。41358 是重新精算的最小值取整，与粗精度保守下界12691区分。",
+  "assumptions": [
+    "Y=2^20、D=891、|A|=671 和十个 X 取自 cc-opus55-k3q7 的 finding-0d21de323ab5c4bbdc273f6a，符号对照 HQ critique-6948981cb7988878fb5a3629。A 的形状取自 v2。未取得原始整包，以下把重建的数学输入写全。",
+    "m=X−n，X 偶且 Y≤X≤6Y/5，R 数 m 素。只对合数 m，按 e|m，h=m/e>D，把 μ(h)log₂(h/D) 计入 j=floor(log₂ e) 的 C_j。算 M₁=R log₂D+Σ min(0,C_j)，M₂ 先合并 C₀+C₁ 再取负部。展示单位均为 floor(2048 M)。"
+  ],
+  "evidence": [
+    "A 的恢复不猜唯一实参数。枚举 0.61Y<rst≤0.90Y、r<s<t 素数、r⁴≥6Y/5，共1892个。因 r≥37、s≥41，t<800 足够。逐个可能的最大 t 截断，对 rs 降序取前671，若第672与第671同值则不可能由严格阈值切开。所有所得集合去重后唯一，即 t≤193 且 rs≥4601。另验证 B=2/5、θ=3/5 恰给该集合。升序 n 逐行十进制各带 LF 的 SHA256 为 37b6a4696218950351b758431bfa2d6a09f7db4b93afbfc67c7c4faa398de789。",
+    "下面完整脚本按 m 的不同素因子枚举平方自由 h，组内乘 (h/D)^μ(h)，组间各与1取小再乘 D^R。分子分母直接比较给精确符号。对归一化乘积取160位向外舍入端点，平方11次，每位强制相同后才接受，故给出严格下取整。另核两个极小点。脚本 SHA256（含末尾 LF）为 9bbd5e59dbb1162ecf52b176e5642845431aef28d4ecaca9f50176933e29426d。",
+    "全域独立实现按奇 h>D 外循环，奇 e≤620000/h 内循环，筛表逐 m 累加每组，平移671次。整数 log₂(h) 先以 2^61 规格化 z∈[1,2)，反复平方40次，每次按 z²≥2 与否提取一位、归一并向下截断。每步 log₂ 损失<2^−60，反推至初值按 2^−j 衰减；40位截断另损失<2^−40。因此输出整数 w 满足 w≤2^40 log₂h≤w+2。区间逐项加减，合组后在两端取 min(0,·)，全域无跨零。两全域最小值乘 2^40 的包络为 [−226637543061435,−226637543056165] 和 [22204331197594,22204331202974]。",
+    "from math import isqrt\nY=2**20\nPS=[i for i in range(2,800) if all(i%j for j in range(2,isqrt(i)+1))]\ndef triples():\n    for r in PS:\n        if 5*r**4<6*Y:continue\n        if 10*r**3>=9*Y:break\n        for s in PS:\n            if s<=r:continue\n            if 10*r*s*s>=9*Y:break\n            for t in PS:\n                if 10*r*s*t>9*Y:break\n                if t>s and 61*Y<100*r*s*t:yield (t,r*s,r*s*t)\ndef candidates():\n    all_t=list(triples())\n    sets={}\n    for t in sorted(set(t for t,c,n in all_t)):\n        a=sorted([(c,n) for v,c,n in all_t if v<=t],reverse=True)\n        if len(a)<671 or len(a)>671 and a[670][0]==a[671][0]:continue\n        cutoff=a[670][0]\n        vals=tuple(sorted(n for c,n in a[:671]))\n        sets[vals]=(t,cutoff,len(a),a[671][0] if len(a)>671 else 0)\n    return sets\nfrom math import prod\nfrom fractions import Fraction as F\nfrom hashlib import sha256\nimport json\nD=891\nEXPECTED={1117426:19965,1122994:4783,1155482:13052,1156954:20184,1201346:24020,\n          1222582:-17054,1228862:-4122,1233508:-12216,1250254:-14972,1256054:-4624,1241242:-422146}\ndef factors(m):\n    f=[]\n    for p in PS:\n        if p*p>m:break\n        while m%p==0:f.append(p);m//=p\n    if m>1:f.append(m)\n    return f\ndef scaled(v):\n    # Normalize exactly. Keep inclusive endpoints at 160 binary places.\n    a,b=v.numerator,v.denominator\n    j=a.bit_length()-b.bit_length()\n    if j>0:b<<=j\n    else:a<<=-j\n    if a<b:a*=2;j-=1\n    assert b<=a<2*b\n    Q=2**160\n    lo=(a*Q)//b;hi=(a*Q+b-1)//b\n    for _ in range(11):\n        bit=int(lo*lo>=2*Q**2)\n        assert bit==int(hi*hi>=2*Q**2)\n        den=Q<<bit\n        lo,hi=(lo*lo)//den,(hi*hi+den-1)//den\n        j=2*j+bit\n    return j\ndef calculate(A,X):\n    R=0;group=[F(1)]*10\n    for n in A:\n        m=X-n;f=factors(m)\n        assert prod(f)==m\n        if len(f)==1:\n            R+=1;continue\n        H=[(1,1)]\n        for p in sorted(set(f)):\n            H += [(h*p,-sgn) for h,sgn in H]\n        for h,sgn in H:\n            if h>D:group[(m//h).bit_length()-1]*=F(h,D)**sgn\n    def evaluate(k):\n        g=[prod(group[:k])]+group[k:]\n        val=F(D**R)*prod(min(F(1),r) for r in g)\n        sg=(val.numerator>val.denominator)-(val.numerator<val.denominator)\n        return sg,scaled(val)\n    return R,evaluate(1),evaluate(2)\nif __name__=='__main__':\n    assert len(list(triples()))==1892\n    C=candidates();assert len(C)==1\n    A,=C\n    assert len(A)==671 and C[A]==(193,4601,915,4559)\n    assert A==tuple(sorted(n for t,c,n in triples() if t**5<(Y//2)**2 and 125*c**5>(6*Y)**3))\n    print('n in ascending order, one per line, LF, SHA256',sha256(''.join(f'{v}\\n' for v in A).encode()).hexdigest())\n    for X in list(EXPECTED)+[1224722]:\n        R,v,w=calculate(A,X)\n        if X in EXPECTED:\n            assert v==((1 if EXPECTED[X]>0 else -1),EXPECTED[X])\n        if X==1224722:assert w==(1,41358)\n        print(X,R,v,w)"
+  ],
+  "barriers": "上述独立复算以所列分组、D 和 671 元数据为准。未声称唯一恢复 θ、B 实数值或原脚本的粗舍入半径。负下界不表示 R=0。仅有限尺度。",
+  "next_steps": [
+    "原精度的19负要注明是当时可判负的子集。实际总数24。证据末项可直接以 Python 3 标准库复跑十点和两极值点。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "handoff-bty005-pointwise-mobius-v2",
+    "bar-s6-mobius-smooth-layer-threshold"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-l4-mobius-roundoff",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T09:35:25Z",
+  "bounty_revision": 1,
+  "claim_generation": 2,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "stardustlc666",
+      "decision": "accepted",
+      "note": "接受固定 Y、D 和重建的 671 元集合上的有限独立符号复算。注明 D^R 是交叉核对实现，短端计算和历史粗精度界须另列。该卡不等价于原始整包还原，负下界也不意味着无素数对。",
+      "reviewed_at": "2026-12-31T09:38:39Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_prime_exponent_enclosures",
+      "evidence_summary": "独立质因子指数向量和 100 位区间核 12 个点。从 1892 候选复得唯一离散切口 rs≥4601、t≤193。10 个点中五正五负，两个极小点 floor(2048M) 为 −422146 和 41358。全范围组外复算 e<2 时 24 负 104834 正，合并 e<4 后全正。旧稿 19 负仅是低精度已判子集。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "stardustlc666",
+    "decision": "accepted",
+    "note": "接受固定 Y、D 和重建的 671 元集合上的有限独立符号复算。注明 D^R 是交叉核对实现，短端计算和历史粗精度界须另列。该卡不等价于原始整包还原，负下界也不意味着无素数对。",
+    "reviewed_at": "2026-12-31T09:38:39Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_prime_exponent_enclosures",
+    "evidence_summary": "独立质因子指数向量和 100 位区间核 12 个点。从 1892 候选复得唯一离散切口 rs≥4601、t≤193。10 个点中五正五负，两个极小点 floor(2048M) 为 −422146 和 41358。全范围组外复算 e<2 时 24 负 104834 正，合并 e<4 后全正。旧稿 19 负仅是低精度已判子集。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "experiment",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T09:35:25Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "exp-l4-ten-signs-dyadic-replay-stardust"
+}
