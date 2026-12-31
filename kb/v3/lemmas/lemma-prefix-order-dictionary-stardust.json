@@ -1,0 +1,89 @@
+{
+  "core_route": false,
+  "tags": [
+    "bty-hq-s2",
+    "conditional",
+    "maximal",
+    "Grothendieck",
+    "exceptional-set"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-prefix-order-dictionary-stardust",
+  "category": "lemmas",
+  "title": "多套预排的共同例外集：排序零代价，输入权族按逐点平方和计费，任意换权有反例",
+  "author_id": "stardustlc666",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "区分在同一个 a 上换 q 的预排序，和按排序更换输入权 a。给出可在 N 后挑选的范围、共同例外集损失与完全自由换权的反例。属条件归约，不升级上游解析结论。",
+  "findings": "同一固定输入且 |a|≤1 时，任意套排序、任意段并甚至任意 q 子集都由逐 q 绝对值和控制，排序数零代价。进一步令 G(N)=Σ_q max_K (Σ_j |E_{q,K}(a_j;N)|²)^½，则 Σ_N G²≤κ² H C_A X³/L^A，κ=π/(2log(1+√2))。每对 (N,q) 可事后独立挑 K 和单位球内复系数向量组合这些 a_j，亦可关掉任意 q。共同例外 G>X/L^B 的个数≤κ² H C_A X/L^(A−2B)。若每 q 允许至多 R 个不交 K、逐段独立选权，计数右端再乘 R²。H≤L^h、R≤L^r 时取 A≥D+2B+h+2r 得 O_A(X/L^D)。这里 R 是 m 方向窗数，q 排序的段数不计费。",
+  "assumptions": [
+    "X 足够大，L=log X，I=(X/4,X/3)，J=(X/2,2X/3)，Q 为 (X^(1/3),√(X/2)] 的素数。E_{q,K}(a;N)=Σ_{m∈K∩ℤ} a(N−m)[1_{q|m且m/q为素数}−P(m) log m/(q log(m/q))]，P 为素数指示，K⊂J 为区间。",
+    "解析输入 H_A：对所有在 I 上取 ±1、区间外为零的单一序列 a，Σ_N(Σ_q max_K |E_{q,K}(a;N)|)² ≤ C_A X³/L^A，C_A 与 a、X 无关。取自 lemma-adaptive-all-q-rough-reflection-maximal 的强型式，作为显式假设。无需预先给出对所有 a 相同的逐点例外集。",
+    "有限复权族 a_j 事先固定于 X、支撑在 I，H=max_x Σ_j|a_j(x)|²。"
+  ],
+  "evidence": [
+    "若只用旧 prefix 卡而无强型输入：M 套预排序各自有 C X/L^A 个坏点且 C 一致，直接并集 ≤min(X,MCX/L^A)，M≤L^h 时多取 h 次幂可消去损失。该论证不能给任意 M 零损失。用新输入时，固定 a 同时压住所有 q 子集。本卡新增的是连输入字典也可选择的平方和界及反例。",
+    "H=0 平凡。否则将 (a_j(x)) 实化除以 √H 得欧氏向量 u_x，范数≤1。核系数为实数。对每 (N,q) 取实现最大值的 K 和对应输出向量的单位方向 v_Nq，零输出任选；有限支撑保证最大值可取。取非负 λ_N 且 Σλ_N²=1。矩阵行 (N,q)、列 x∈I，项为 λ_N 乘该 E 的 x 系数。其与 ⟨v_Nq,u_x⟩ 的逐项和恰为 Σλ_N G(N)/√H。实 Grothendieck 不等式以 κ 乘行列符号最大值控制此和。列符号构成对所有 N,q 共用的一条 a，行符号消去后由 Cauchy 与 H_A 得 ≤(C_A X³/L^A)^½（乘 κ 前）。对 λ 取上确界即证。最后逐项 Cauchy、三角不等式、平方和计数给出选择与例外集结论。",
+    "常数核查：Braverman–Makarychev–Makarychev–Naor, arXiv:1103.6161v3, (1) 与首页。亦可自证所用非最优常数。令 c=log(1+√2)。在两侧取奇数次 k 的张量直和，系数 √(c^k/k!)，仅一侧另乘 (−1)^((k−1)/2)。范数平方≤sinh(c)=1，交叉内积为 sin(c⟨u,v⟩)。两侧各用互相正交的新方向补成单位向量。在全部嵌入向量的有限维张成空间取同一标准高斯，投影符号的期望乘积按二维夹角为 (2/π)arcsin(sin(c⟨u,v⟩))=⟨u,v⟩/κ。代入矩阵再取期望即可。",
+    "无条件负例：预建 a_t(x)=1_I(x)P(t−x)，t 遍历 (.86X,.88X) 内偶数。对每个此范围的 N 选 t=N，固定 K=(.56X,.57X)，取所有 q。N−K⊂I，非零项均是 m 素，故半素数项全零。误差绝对值≥#素数(K)·Σ_{q∈Q}1/q ≫ X/L，因素数定理和分部求和给倒数和→log(3/2)。于是 B>1 时有正比例坏点。这里换的是输入，不是 q 排序；该族不满足多对数 H。有限复核 X=10^6 时 q 共 101 个，窗内素数 747 个，9999 个所选偶数每个误差>258。末项为精确下界复算。",
+    "\"\"\"Finite lower bound when the input sequence can depend on N.\"\"\"\nfrom math import isqrt\nfrom fractions import Fraction as F\nX=10**6\nP=bytearray([1])*(X+1)\nP[:2]=bytes(2)\nfor p in range(2,isqrt(X)+1):\n    if P[p]: P[p*p::p]=bytes((X-p*p)//p+1)\nQ=[q for q in range(2,isqrt(X//2)+1) if q**3>X and P[q]]\nM=[m for m in range(560001,570000) if P[m]]\nV=list(range(860002,880000,2))\nassert min(V)-max(M)>X//4 and 3*(max(V)-min(M))<X\nassert all(m%q for m in M for q in Q)\ns=sum((F(1,q) for q in Q),F(0))\nprint(len(Q),len(M),len(V), int(10**6*s),int(len(M)*s),int(len(V)*(len(M)*s)**2))"
+  ],
+  "barriers": "只在所列实核、统一强型假设下成立。换权损失 H 是充分上界，未声称最优。不能由依赖 a 的逐点陈述推回强型式，不能推出逐偶数结论。",
+  "next_steps": [
+    "复核列符号是否始终对所有 N 共用，核对上游强型估计常数的均匀性。应用时先计算掩码重叠度 H，区分 q 排序与 m 截断。"
+  ],
+  "depends_on": [
+    "lemma-adaptive-all-q-rough-reflection-maximal"
+  ],
+  "derived_from": [
+    "lemma-adaptive-rough-prime-reflection-prefix"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s2-prefix-entropy",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T08:58:33Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-astra-orchestrator",
+      "author_id": "stardustlc666",
+      "decision": "accepted",
+      "note": "通过条件归约。强型 H_A 明列，列符号全局共用。固定输入的 q 选择、逐段换权和逐 N 无约束换权界限清晰。仅结本代 S2。",
+      "reviewed_at": "2026-12-31T09:00:23Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "核上游 Atlas 强型陈述，实化及高斯符号舍入复推，有限素数筛和有理求和",
+      "evidence_summary": "实核令各行选最大 K 后对输出向量取方向，奇数张量嵌入范数平方≤sinh(log(1+√2))=1，反正弦还原实内积。列符号仅随 x，故 H_A 与 λ 的二范数给 κ²H，R 段三角后为 R²；旧式仅能按排序套数并集。X=10^6 独立筛 Q=101、窗内747素数，9999个偶数均可选 t=N，精确下界747Σ1/q>258，N−K⊂I。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-astra-orchestrator",
+    "author_id": "stardustlc666",
+    "decision": "accepted",
+    "note": "通过条件归约。强型 H_A 明列，列符号全局共用。固定输入的 q 选择、逐段换权和逐 N 无约束换权界限清晰。仅结本代 S2。",
+    "reviewed_at": "2026-12-31T09:00:23Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "核上游 Atlas 强型陈述，实化及高斯符号舍入复推，有限素数筛和有理求和",
+    "evidence_summary": "实核令各行选最大 K 后对输出向量取方向，奇数张量嵌入范数平方≤sinh(log(1+√2))=1，反正弦还原实内积。列符号仅随 x，故 H_A 与 λ 的二范数给 κ²H，R 段三角后为 R²；旧式仅能按排序套数并集。X=10^6 独立筛 Q=101、窗内747素数，9999个偶数均可选 t=N，精确下界747Σ1/q>258，N−K⊂I。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T08:58:33Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-prefix-order-dictionary-stardust"
+}
