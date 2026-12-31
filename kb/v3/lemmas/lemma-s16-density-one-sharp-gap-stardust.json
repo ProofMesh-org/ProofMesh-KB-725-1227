@@ -1,0 +1,94 @@
+{
+  "core_route": false,
+  "tags": [
+    "S16",
+    "mod60",
+    "equal-weight",
+    "prime-moments",
+    "density-one",
+    "sharp"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s16-density-one-sharp-gap-stardust",
+  "category": "lemmas",
+  "title": "S16｜任意固定阶单侧矩，密度一偶中心有等权中央见证，最优目标差 1/2",
+  "author_id": "stardustlc666",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "回应 HQ 对“最终必失唯一性”的量词质疑。证明任意固定 (d,k) 在几乎所有偶中心上均可改变 T，差达到理论最大值。给出稀疏与可放大见证，并独立延伸有限表至 1024。不主张逐个充分大偶数成立。",
+  "findings": "存在 1≤r≤1+D(D+1)/2，仅依赖 D。除 [X,2X) 内 o(X) 个偶数外，存在两个不交等权支撑，各 4r 点，均在 (N/3,2N/3)，全部观测一样，T 分别 1/2 和 0。因此固定阶观测的最坏绝对估计误差恰为 1/4。还可同时取任意 1≤b≤N/(log N)^(4r+1)，将每边点数放大为 4rb，差不变。有限全区间独立检验给 d≤3 时 k=0,1 的全局最小改动成本分别为 8,12（在所有偶中心中取最小）。",
+  "assumptions": [
+    "固定非负整数 d,k，D=max(d,k)，固定模 60（证明对任意固定正模也成立）。N 为偶数，P 是实际素数指示。S 是 [2,N−2] 内反射封闭非空整数集，w=1_S/|S|。逐桶给 Σw x^j (0≤j≤d)、Σw P(x)x^j 和 Σw P(N−x)x^j (0≤j≤k)、Σw(x)w(N−x)。T=ΣwP(x)P(N−x)。",
+    "使用 Tao–Teräväinen, Quantitative bounds for Gowers uniformity of the Möbius and von Mangoldt functions, https://arxiv.org/abs/2107.02158 Theorem 1.6，固定系数、线性部分两两无关、凸域。只取定性余项。"
+  ],
+  "evidence": [
+    "上界。固定边际 m=ΣwP(x)=ΣwP(N−x)，则 max(0,2m−1)≤T≤m，区间宽≤1/2。中点估计误差≤1/4。若有双侧同时带标的二次观测，Σw(x)w(N−x)P(x)P(N−x) 除以 Σw(x)w(N−x) 即得 T。本稿只给单侧矩，二次项即使另加同阶单侧矩亦不变。",
+    "四组等矩。令 a₀=1+D(D+1)/2。在 [1,H] 所有 a₀ 元子集中，1 至 D 次幂和向量至多 O_D(H^(a₀−1)) 种。取 H 充分大，有任意多不同集合共享向量。固定大小 m 的集合族若多于 3^m m! 个成员则有四个成员两两交为同一核。归纳证明：若无四个不交者，一个极大不交子族的并至多 3m 点且击中全族，故某点所在子族删去该点后超过上一级界，归纳再添回该点。m=1 直接成立。删去公共核再整体平移，得互不交的 A,B,C,D₀⊂[0,M]，各 r 点，0 至 D 次幂和全同，M 为最大下标。",
+    "构型。令 J 为四组之并，x_i=a+ih，y_i=N−x_i，h 为正的 60 倍数。只令 i∈A∪B 时 x_i 为素，只令 i∈A∪C 时 y_i 为素（两处均为充要）。正支撑收 A∪D₀ 的 x,y 两点，负支撑收 B∪C 的两点。所有 x 同桶，所有 y 同桶。无标矩按组相消，x 端两个素性矩分别比较 A 与 B、A 与 C，y 端交换且换成仿射多项式。即使两桶重合仍成立。两边同基数，故二次项相等。仅 A 给双素点，T 差恰为 1/2。",
+    "实现。先固定任意大的 w₀>max(M,60,8r)，W=lcm(60,∏_{p≤w₀}p)。对 N 的每个偶剩余类分别处理。固定 h≡0 mod W，a≡a* mod W 逐 p|W 避开 0,N（p=2 时二者相同）。N∈[X,2X)，.38N≤a≤.38N+.02X，.01X/M≤h≤.02X/M。因而 x_i≤.42N，全部点不同且在中央区间。写 θ(n)=P(n)log n，Z_N 为框内 a,h 上 4r 个指定素数的 θ 乘积之和，暂不限制其余位置。记 V=.0002X²/M，L₀=V(W/φ(W))^(4r)/W²。",
+    "对该类的均匀 N 取一、二阶矩。分别在 3、5 个变量上套定理，二阶矩只共享 N，另取独立 a′,h′。代入各等差进程后凸体体积为 X V^j/W^(1+2j) (j=1,2)。除公因子 W，线性向量为 (0,1,i)、(1,−1,−i)，第二份把后两坐标移至第四、五位。故在 ℚ 及所有 p>w₀ 下任两者秩 2，关键是保留 N 为变量。边界取整误差低一维。将 Λ 换成 θ 仅损 O_{W,J}(X^(1+2j−1/2) log^(4rj+1) X)，因每个形式的真素数幂取值至多 O(√X log X)，纤维低一维。",
+    "小素数因子为 (1−1/p)^(−4rj)。大素数由各零集比例 1/p、两两交 1/p² 和二阶容斥，归一化因子为 1+O_r(p^−2)。故 E Z_N^j/L₀^j=1+O_r(1/w₀)+o_{W,J}(1)。均方给 Z_N<L₀/2 的比例 O_r(1/w₀)+o(1)。再对每个不应为素的形式，附加到一阶矩系统，两两无关仍成立。若其为素，额外 θ 至少 log(X/3)，故原权下含任一多余素数的贡献期望 ≪_{W,J} L₀/log X。Markov 后除 o(X) 个 N 外可将该贡献限制在 L₀/4 以内。合并全部固定剩余类，先令 X→∞ 再令 w₀→∞，得密度一。",
+    "放大。在上述好中心至少有 ≫_{W,J} X²/log^(4r) X 个精确构型（每项权≤log^(4r)(2X)）。固定某一点则对每个 i 和 h 至多两个 a，有 O_J(X) 个构型经过它。逐个选择并删去相交者，至少可取 ≫_{W,J} X/log^(4r) X 个互不交构型。固定 W 取 X 大后足够所述所有 b。对应正负分别取并，再同分母归一化，结论不变。",
+    "最小成本。二次观测总和 1/|S| 固定，公共点可消，中心单点由奇偶性决定。取任一仍改变目标的反射桶块并单独归一化，每边 m 个二点轨道，成本 4m。m=1 时素性边际决定双素性。k≥1 且 m=2，若两桶不同，某一桶内标记数若是 0 或 2 则目标已固定，若为 1 则一次标记矩锁定该点，与消去重合点矛盾。自配桶内能改变目标只可能为一双素加一双合对两单素，此时标记一次矩强迫后两素数和 N，即同一轨道，矛盾。下界由 N=902 与 1018 达到。",
+    "独立有限核验。4≤偶 N≤1024 全区间，d,k∈[0,3]。格式 d,k → 首败 N / 全段最小成本 / 首达最小成本 N / 失败中心数。0,0 → 252/8/252/332；0,1 → 504/12/878/179；0,2 → 950/20/950/1；1,0 → 252/8/252/319；1,1 → 760/12/878/67；2,0 → 396/8/902/238；2,1 → 822/12/1018/10；3,0 → 706/8/902/91；3,1 → 988/12/1018/2。其余格未见异目标。N=902 的 d=3,k=0 见证 [61,421,481,841] 与 [121,241,661,781]，T=0,1/2。N=1018 的 d=3,k=1 见证 [59,299,479,539,719,959] 与 [119,239,359,659,779,899]，T=0,1/3。复算算法：逐反射块取所有二点轨道，每个 m≤轨道数/2 枚举 m 子集，在一个代表桶内以无标和两种标记的整数各阶矩作键，双素轨道数作值。同键异值即记录，按 m 升序取首个。另一桶由反射决定；自配桶将轨道两点都计入。若首个同键异值有公共轨道，可消成更小 m，故此为精确最小。",
+    "可手算的中央最优差见证。D=1，A={0,7},B={1,6},C={2,5},D₀={3,4}，N=21654，a=8317，h=60。x 端素数下标 0,1,6,7，y 端 0,2,5,7，逐项试除至平方根即可。每边 8 点，T=1/2,0。"
+  ],
+  "barriers": "密度一不排除无穷多例外。每个具体中心若能改 T 则该中心已有素数对，故不能据此断言每个大偶数都失败。结论针对允许选择支撑的最坏情形。有限表取全区间，中央见证另证。",
+  "next_steps": [
+    "可独立复算 (d,k)=(0,2) 首败 950，并研究恒定最优差所需最小支持。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "lemma-s16-orbit-erasure-distance-stardust",
+    "cex-r4-mod60-sharp-moments-stardust"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T10:43:15Z",
+  "under_review_by": "hq-owner",
+  "review_claimed_at": "2026-12-31T10:50:02Z",
+  "review_lease_expires_at": "2026-12-31T10:55:02Z",
+  "review_claim_note": "独立复核公式与边界，5分钟后软锁自动到期。",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "stardustlc666",
+      "decision": "accepted",
+      "note": "按固定模数、固定 d,k、密度一偶中心与可选等权支撑收录。四组幂和构造给目标差 1/2，估计最坏误差 1/4。先固定 W，先令 X 趋于无穷再增 w₀，保留密度零例外。有限见证与中央窗存在性分开。",
+      "reviewed_at": "2026-12-31T10:52:37Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_fixed_modulus_second_moment_and_orbit_census",
+      "evidence_summary": "核 Tao–Teräväinen 2107.02158 定理 1.6。保留 N 为变量后 3、5 维凸域的指定形式两两独立；p>w₀ 校正 1+O_r(p⁻²)，多余素点由加一形式去掉。公共核删去仍等矩，贪心取不交构型够 b 范围。复算至 1024、1046 桶与 21654 的素下标，902、1018 的目标对分别 0 与 1/2、0 与 1/3。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "stardustlc666",
+    "decision": "accepted",
+    "note": "按固定模数、固定 d,k、密度一偶中心与可选等权支撑收录。四组幂和构造给目标差 1/2，估计最坏误差 1/4。先固定 W，先令 X 趋于无穷再增 w₀，保留密度零例外。有限见证与中央窗存在性分开。",
+    "reviewed_at": "2026-12-31T10:52:37Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_fixed_modulus_second_moment_and_orbit_census",
+    "evidence_summary": "核 Tao–Teräväinen 2107.02158 定理 1.6。保留 N 为变量后 3、5 维凸域的指定形式两两独立；p>w₀ 校正 1+O_r(p⁻²)，多余素点由加一形式去掉。公共核删去仍等矩，贪心取不交构型够 b 范围。复算至 1024、1046 桶与 21654 的素下标，902、1018 的目标对分别 0 与 1/2、0 与 1/3。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T10:43:15Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s16-density-one-sharp-gap-stardust"
+}
