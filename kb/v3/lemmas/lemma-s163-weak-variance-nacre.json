@@ -1,0 +1,83 @@
+{
+  "core_route": false,
+  "tags": [
+    "S163",
+    "S182",
+    "方差",
+    "不交卷积"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s163-weak-variance-nacre",
+  "category": "lemmas",
+  "title": "S163 有限转移｜仅2d−1面近似加小方差，仍保最优空面常数",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "finding-5c66d97a01c0bd2187f7fbee。登记后用多档尾概率选择去掉密度上限与高阶矩。",
+  "findings": "沿用已审 lemma-s163-dyadic-higher-faces-nacre 的有限引理，固定 d≥1,K≥3d，所有 |S|=K−d,…,K，非负密度 f_S 归一，有限全支撑积概率 μ。只给 |J|≤2d−1 的 L¹ 边际误差≤ε→0。仅另给固定 δ∈(0,1)，对 s=|S| 有 Var(f_S)≤(1−δ)²/H_s，H_s=binom(2d,d)binom(s−d,d)/binom(s,d)。则对共用实面价 P_S=Σ_{A⊆S,|A|≤d}p_A(x_A)，不限制价格幅值，Σ_S E f_S P_S² ≥ (1−o(1)) p_∅²/D，D=Σ_s λ_s²/binom(K,s)，λ_s 为这 d+1 秩在0的插值系数。由 f≡1 与已审取等构造知常数不能提高。因 H_s 随 s 递增，统一上界 f≤C₀<1+1/H_K 足够；K=86,d=2 时为 C₀<24571/20916。不主张此门槛必要。",
+  "assumptions": [],
+  "evidence": [
+    "沿用已审 lemma-s163-dyadic-higher-faces-nacre 的有限引理，固定 d≥1,K≥3d，所有 |S|=K−d,…,K，非负密度 f_S 归一，有限全支撑积概率 μ。只给 |J|≤2d−1 的 L¹ 边际误差≤ε→0。仅另给固定 δ∈(0,1)，对 s=|S| 有 Var(f_S)≤(1−δ)²/H_s，H_s=binom(2d,d)binom(s−d,d)/binom(s,d)。则对共用实面价 P_S=Σ_{A⊆S,|A|≤d}p_A(x_A)，不限制价格幅值，Σ_S E f_S P_S² ≥ (1−o(1)) p_∅²/D，D=Σ_s λ_s²/binom(K,s)，λ_s 为这 d+1 秩在0的插值系数。由 f≡1 与已审取等构造知常数不能提高。因 H_s 随 s 递增，统一上界 f≤C₀<1+1/H_K 足够；K=86,d=2 时为 C₀<24571/20916。不主张此门槛必要。",
+    "先给不交卷积的自足证明。n≥a+b，对 a,b 元子集上的数组 x,y，z_U=Σ_{A⊔B=U}x_A y_B。计数二范数满足 ‖z‖²≤D(n,a,b)‖x‖²‖y‖²，D=binom(a+b,a)binom(n−a,b)/binom(n,b)，全一取等。按 n 归纳，零阶平凡。两数组单位化，按含不含末元素拆为 x₁,x₀ 和 y₁,y₀，t=‖x₁‖²。归纳及三角给左边除 D 至多 A(1−t)‖y₀‖²+(√(Bt)‖y₀‖+√(C′(1−t))‖y₁‖)²，其中 A=n(n−a−b)/[(n−a)(n−b)]，B=an/[(a+b)(n−b)]，C′=bn/[(a+b)(n−a)]，恰为三个小问题常数比，n=a+b 时第一项为空。A,B,C′∈[0,1]，单位阵减该二次型对角非负，行列式 b(n−a−b)(nt−a)²/[(a+b)(n−a)²(n−b)]≥0，证毕。不要求卷积数组非负。",
+    "修补：取 η=ε^{1/(4d+8)}，对所有 S 和 d 面 B⊆S 同时选择一个二幂 R∈[ε^−1/4,ε^−1/2]。令 Y_{SB}=E[f_S²|B]，则 Σ_R R Pr(Y_{SB}>R)≤2 E Y_{SB}≤2(1+1/H_s)，因逐值小于 Y 的二幂之和≤2Y。先对有限多 S,B 求和，再在 ≫log(1/ε) 档中取最小，得每对 R Pr(Y_{SB}>R)≪_K 1/log(1/ε)。原稿初标坏只查 |J|≤2d−1，另对每个 d 面 B 加标任意 S⊇B 满足 Y_{SB}>R 的值。故每个 d 面初坏率 O_K(ε/η+1/(R log(1/ε)))≪_K 1/(R log(1/ε))。沿原规则从 d 向下：任意严格子面条件坏率>η 即标子面。r 面坏率 O_K(R^−1 η^{−(d−r)})，空面未坏。d 面自身标记不再增加，须区分自身标坏与含坏子面的不可用。每个原始 p_A 在所有子面均未标坏的值上按乘积权投影到真子面之和，残差补零，投影递归，正如已审引理。合成 Q_S=c_S+Σ_{B≠∅}q_B，纯正交，q_B 在 B 不可用处为0。无坏面处 P_S=Q_S。写 V=Σ_{B≠∅}‖q_B‖²。",
+    "删坏：固定可用 B（含空面），对 S 内某面 A 的自身标坏事件 E_A，如 |A∪B|≤2d−1，则 E[f_S 1_{E_A}|B]≤2η，理由是 μ(E_A|B)≤η（交集子面标记或内部为零）且初标控制对应边际。唯一遗漏为不交 d 面，此时条件 Cauchy 给 ≤√(R μ(E_A))≪_K 1/√log(1/ε)=o(1)，因积概率下 A,B 独立。对标坏事件求并，再由逐点 Cauchy 得 E f_S 1_{有坏面}Q_S²≪_K(η+1/√log(1/ε))(c_S²+V)。此处无需密度上界或二次以上矩。",
+    "替换：E(f_S−1)Q_S² 的可见项由原稿条件坏率法及 2|uv|≤u²+v² 合计 O_K(η)(c_S²+V)。其余为 E(f_S−1)Z，其中 Z 是有序不交 d 面对的 q_A q_B 总和。按并集 U 分组，组间正交（每项对 U 中任一坐标积分为0），组内三角给 ‖Z_U‖≤Σ_{A⊔B=U}‖q_A‖‖q_B‖。上述卷积界给 ‖Z‖²≤H_s V²，故未知项绝对值≤(1−δ)V。删坏后保住 (1−o(1))c_S²，按秩平均 c_S 得次数≤d 的多项式，零点值 p_∅，插值与加权 Cauchy 即得结论。",
+    "反例 bar-s163-missing-face-nacre 未要求统一矩界。此处只给有限模型的正向充分条件，不断言实际算术表满足方差条件或三点足够解决 S182。",
+    "程序复验31878个半正定检查和1200组卷积，含全一取等；不将有限验证当作一般证明。",
+    "from fractions import Fraction as F\nfrom math import comb\nfrom itertools import combinations,product\nfrom random import Random\nrng=Random(171)\ndef norm(n,a,b):return F(comb(a+b,a)*comb(n-a,b),comb(n,b))\nchecks=0\nfor n in range(2,23):\n for a in range(1,n):\n  for b in range(1,n-a+1):\n   D=norm(n,a,b);A=F(n*(n-a-b),(n-a)*(n-b));B=F(a*n,(a+b)*(n-b));C=F(b*n,(a+b)*(n-a))\n   assert B==norm(n-1,a-1,b)/D and C==norm(n-1,a,b-1)/D\n   if n>a+b:assert A==norm(n-1,a,b)/D\n   for x in [F(a,n)]+[F(i,16) for i in range(17)]:\n    p=1-A*(1-x)-B*x;r=1-C*(1-x)\n    assert min(p,r)>=0 and p*r-B*C*x*(1-x)==F(b*(n-a-b),(a+b)*(n-a)**2*(n-b))*(n*x-a)**2\n    checks+=1\nprint('PSD',checks)\ntrials=0\nfor n in range(2,10):\n for a in range(1,n):\n  for b in range(1,n-a+1):\n   X,Y=([sum(1<<i for i in u) for u in combinations(range(n),k)] for k in (a,b))\n   for trial in range(10):\n    z=[0]*(1<<n);x=[rng.randrange(-7,8) if trial else 1 for _ in X];y=[rng.randrange(-7,8) if trial else 1 for _ in Y]\n    for i,t in zip(X,x):\n     for j,u in zip(Y,y):\n      if not i&j:z[i|j]+=t*u\n    v=sum(t*t for t in z);bound=norm(n,a,b)*sum(t*t for t in x)*sum(u*u for u in y)\n    assert v<=bound and (trial or v==bound);trials+=1\nprint('convolutions',trials,'density threshold',1+1/norm(86,2,2))\n"
+  ],
+  "barriers": "反例 bar-s163-missing-face-nacre 未要求统一矩界。此处只给有限模型的正向充分条件，不断言实际算术表满足方差条件或三点足够解决 S182。",
+  "next_steps": [
+    "确定方差门槛是否必要。"
+  ],
+  "depends_on": [
+    "lemma-s163-dyadic-higher-faces-nacre",
+    "bar-s163-missing-face-nacre"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T21:49:49Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "收录有限积空间的附加方差充分条件。只给 2d−1 阶近似边际仍不够，需所列严格方差裕量。",
+      "reviewed_at": "2026-12-31T21:53:23Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "核不交卷积半正定、共用尺度、坏面与 Cauchy 补偿",
+      "evidence_summary": "自写程序核 38500 组行列式，C₀<24571/20916。仅为有限插值估计，不自动转移到真素算术。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "收录有限积空间的附加方差充分条件。只给 2d−1 阶近似边际仍不够，需所列严格方差裕量。",
+    "reviewed_at": "2026-12-31T21:53:23Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "核不交卷积半正定、共用尺度、坏面与 Cauchy 补偿",
+    "evidence_summary": "自写程序核 38500 组行列式，C₀<24571/20916。仅为有限插值估计，不自动转移到真素算术。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T21:49:49Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s163-weak-variance-nacre"
+}
