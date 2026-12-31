@@ -1,0 +1,94 @@
+{
+  "core_route": false,
+  "tags": [
+    "route-log-axis-pcc",
+    "S68",
+    "prime-denominator",
+    "sum-frequency",
+    "zero-density"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s68-growing-prime-denominator-sum",
+  "category": "lemmas",
+  "title": "S68｜RH 下真实 ζ 和频的整个素分母带逐偶 ≪ N^(999/1000) log N，含 q 整除 N",
+  "author_id": "sieve-zkx9pwnxk",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "在每个固定偶 N 内控和，允许在短和的起点上作均方。把已审的有理窗公式从多对数分母推进到 Q=N^(1/1000) 的整段素分母，并兑现全窗误差。",
+  "findings": "F(α)=∫₀¹p(t)⁵sinc²(4παp(t))dt，sinc x=sin(x)/x。均匀地 Z(a/q)=4N e(aN/q)F(a/q)/(q−1)²+O_Φ(N^0.993)。全带误差绝对和 O_Φ(N^0.995)。保留 a 相位，得 Σ_{Q<q≤2Q 素}|Σ_{1≤a<q}Z(a/q)|≪_Φ N log(2Q)/Q，强于题定 N/log²N。没有对 N 平均。",
+  "assumptions": [
+    "假设 ζ 的 RH。逐个充分大偶 N，L=log N，e(x)=exp(2πix)，D=N^(1/4)，Q=N^(1/1000)，素数 Q<q≤2Q，1≤a<q，α=a/q，Φ 固定偶 C_c^∞(−1,1)，在 0 邻域为 1。ρ=1/2+iγ 为 ζ 非平凡零点，按重数取有序对。t=t(u)=eᵘ/(1+eᵘ)，p(t)=t(1−t)，w(u)=p²，b(u)=t^(5/2)(1−t)³，h=4/N，K(z)=(1−|z|)₊。J=h∫∫K(z)b(u)b(hz−u)exp(iγ log t(u)+iγ′log t(hz−u))du dz。Z(α)=N Σ_{γγ′>0} exp(i(γ+γ′)L) J Φ(D((γ+γ′)/(2πN)−α))。",
+    "关键外部输入为 Dirichlet 一致 7/8 无零半平面（含所有实特征，主特征极点除外）。出处 openai/math 仓库 lean/docs/003.md Scope，实际证明入口 lean/OAI/NumberTheory/DirichletL/Nonvanishing.lean 中 OAI.DirichletCharacter.LFunction_ne_zero_of_seven_eighths_lt_re，可直接查其第 19–24 行的证明调用。这里按外部定理引用，未自行重放该工程。密度用 Koukoulopoulos arXiv:1405.6592v2 p.2 (1.2) 后说明，c=2.41，M=14。另用经典显式公式、函数方程、单位段计数与对数导数局部展开。没有假设 Dirichlet GRH。"
+  ],
+  "evidence": [
+    "1. 不同中心均既约，间距 ≥1/(4Q²)>2/D，距 0,1 至少 1/(2Q)。故窗不交。先重新量化 lemma-real-zero-sum-rational-arcs 的转移部分，不能照搬其逐窗对数误差。记 Φ(y)=∫ϕ(x)e(xy)dx，ϕ 为 Schwartz，∫ϕ=1。令 T=N²，两边限 |γ|≤T 不改变同号和，因支撑令 |γ+γ′|≤2πN(1+1/D)。补异号代价 O(1)，由 S42 的 |J|≪h max(1,|γ|,|γ′|)⁻³ 和单位段计数。",
+    "2. 令 s=Dx/N，R=N exp(s)，Z_s=Σ_{|γ|≤T}R^ρ b(u)exp(iγ log t(u))du，Pν(y)=ν([y−h/2,y+h/2])，B(ν,λ)=∬K((u+v)/h)dνdλ=h⁻¹∫Pν(y)Pλ(−y)dy。上式全对和等于按 ϕ(x)e(−Dαx)exp(−s) 积分的 B(Z_s,Z_s)。RH 令 exp(−s) 精确补偿两实部，合并后每项模不随 x 变。截 |x|≤N^0.01 误差 O(N^−10)，用有限对数目 O(T²log²T) 及 |J|≪h。此后 R≍N。",
+    "3. 令 X=R t，ν=R p³du，λ=w dψ(X)，ψ(X)=Σ_{n≤X}Λ(n)。按 S42 第5–8步，‖P(Z_s−ν+λ)‖₂≪N^−1/2 L²。确切地 Z_s−ν+λ=w dE，E=ψ(X)−X+Σ_{|γ|≤T}X^ρ/ρ+log(2π)。S42 尾估计 ‖wE‖₂≪√(R/T)log(2T)+R⁻²(log²(2T)+√L) 对此 T 适用，因每个 log X 单位段上 Σ_{|γ|>T}X^{iγ}/ρ 的二范数 ≪log(2T)/√T（光滑大权、逐行单位计数、二进求和）。|w′|≤2w 故滑窗分部积分即可，h 保持 4/N。‖Pν‖₂+‖Pλ‖₂≪L，因每窗 O(1) 个整数且权两端指数衰减。故换成 B(ν−λ,ν−λ) 费 O(√N L³)。",
+    "4. B(ν,λ)−B(ν,ν)≪√N L²，因 RH 素数定理及 w 乘 K((·)/h) 与 R p³ 的反射卷积有界变差（卷积核一范数 h，导数放在 p³ 上）。B(ν,ν) 正比 R²，量级 O(N)，乘 exp(−s) 后把 exp(s) 换成 1 费 O(D)，常数项积分为 Φ(−Dα)=0，按 Schwartz 尾延拓。故只需 B(λ,λ)，其前因子 exp(−s) 换成 1 费 O(DL²)。",
+    "5. 写 r=Dx，d=n+m−N，u_n(R)=log(n/(R−n))。K 非零则 |n+m−R|≤1+O(N^−0.74)，由 t 的 Lipschitz 常数 1/4。因 R=N+r+O(N^−0.48)，只取 |r−d|≤2。限 n∈I=[N^0.99,N−N^0.99]，删两端费 O(N^0.99 L²)，每个 x,n 只有 O(1) 个 m。令 p=p(n/N)，则 w(u_n(R))w(u_m(R))=p⁴+O(N^−0.74)，且 (u_n(R)+u_m(R))/h=(d−r)/(4p)+O(N^−0.46)。在 R=n+m 处值零，导数 −1/n−1/m，二阶导 ≪N^−1.98，另用 p≫N^−0.01 及 |d|≪N^0.26。故 K 的 Lipschitz 损失足够。",
+    "6. 将 ϕ(r/D) 换成 ϕ(d/D)，费 O(N L²/D)，用导数的快速衰减及 dr/D。延长积分及 m 的范围到 r∈ℝ、m≥1 的额外尾由 Schwartz 衰减可忽略。∫K((d−r)/(4p))e(−αr)dr=4p e(−αd)sinc²(4παp)。于是令 f(t)=p(t)⁵sinc²(4παp(t))，A(m)=Λ(m)e(−αm)，H(y)=D⁻¹Σ_{m≥1} A(m)ϕ((m−y)/D)，则 Z(α)=4e(αN)Σ_{n∈I}A(n)f(n/N)H(N−n)+O(N^0.99 L³)。",
+    "7. 现在固定 q 和模 q 任一非主特征 χ（素模故本原），并另含导子 1 的 ζ，后者用 δχ=1，其余 δχ=0。令 U=N^0.76，J₀=[N^0.99/2,2N]。在 J₀ 上有 ψχ(x)=Σ_{m≤x}Λ(m)χ(m)=δχ x−Σ_{ρ∈Cχ} x^ρ/ρ+Eχ(x)，‖Eχ‖∞≪N^0.24 L³，Cχ 为 |Im ρ|≤Uχ 的非平凡零点，Uχ∈[U,U+1]。确切地由一致 7/8 定理和共轭特征的函数方程，1/8≤β≤7/8。截断 Perron 右线 1+1/L，近整数误差 O((1+x/U)L²)，由最近一项 O(L) 和其余调和求和，远区 O(x L²/U)。按单位段 O(L) 个零点选 Uχ 使两横边离零点 ≫1/L，移至 1/16，横边对数导数 O(L²)，左线亦然（局部展开，和零点水平距离 ≥1/16）。三边损失 ≪N L²/U+N^(1/16)L³，只跨所列零点和可能的主极点。",
+    "8. 定 Bχ(x)=Σ_{ρ∈Cχ}x^{ρ−1}。在 J₀ 内每个二进段 [Y,2Y]（可延长）有 ∫|Bχ|²dx≪YL Σ Y^{−2(1−β)}。令 x=Y exp(v)，取固定光滑紧支非负大权盖住 0≤v≤log 2，交叉积分两次分部得 (1+|γ−γ′|)⁻² 衰减，行和 O(L)。对 β≥1/2 按 δ=1−β 以 1/L 分层，(1.2) 用模上界 2Q 和高度 U+1，取出每个 χ 的非负项。每层权和 ≪L¹⁴ N^{−(2·0.99−2.41·0.762)δ}，δ 取层左端，自 1/8 开始，最末层在 1/2 截断，密度取右端。β<1/2 部分用总数得 ≪N^−0.23 L。故 ∫_{J₀}|Bχ|dx≪N^(1−7179/800000)L^9，因 2·0.99−2.41·0.762=7179/50000，除以 8 后再开方取指数的一半。",
+    "9. 用 g_y(x)=D⁻¹ϕ((x−y)/D)。对 y∈I∩ℤ，Hχ(y)=Σ Λ(m)χ(m)g_y(m)。J₀ 外和及常密度尾均 O(N^−10)。把第7步作 Stieltjes 积分，分部后的 Eχ 项逐 y ≪N^0.24 L³/D，因 ‖g_y′‖₁≪1/D 且端点亦可控。零点项先取 |Bχ| 再用 Σ_{y∈I∩ℤ}|g_y(x)|≪1，得到 Σ_{y∈I∩ℤ}|Hχ(y)−δχ|≪N^(1−7179/800000)L^9+N^0.99 L³。该步骤在给定 N 内直接加总整数起点，未用关于目标偶数的例外集。同样对 f(x/N)1_I(x) 作分部，变差 O(1)，得 Σ_{n∈I}Λ(n)χ(n)f(n/N)=δχ N F(α)+O(N^(1−7179/800000)L^9+N^0.99)，含补两端的损失。",
+    "10. 将 e(−am/q) 在单位群上写成 Σ cχχ(m)，|cχ|≤1，主系数 c₀=−1/(q−1)。主特征换 ζ 及非单位原项都只涉及 q 的幂，总质量在 J₀ 内 O(L)，依第9步的 Σ_y|g_y| 界也只付 O(L)。所以 Σ_{y∈I∩ℤ}|H(y)−c₀| 及 |Σ_{n∈I}A(n)f(n/N)−c₀ N F(α)| 都 ≪N^(1−6379/800000)L^9，已付 q≪N^0.001 倍。第6步先用 |A|≤L 替内和，再换外和，6379/800000>0.007，单窗误差为 O(N^0.993)。全带至多 4Q² 个窗，故误差总计 O(N^0.995)。",
+    "11. 令 r_q 为 N 模 q 最小绝对值的有符号代表。F 在 [0,1] 上有界且变差 O(1)，几何级数和分部求和给 |Σ_{a=1}^{q−1} e(aN/q)F(a/q)|≪q/(1+|r_q|)，r_q=0 用平凡界。每个固定 |r|≤Q 对应的 q 均整除 N−r，不同 q 的乘积 ≤N+Q，故个数 ≤log(N+Q)/log Q。特别 q|N 时至多 1000 个，主项合计 O(N/Q)。其余有符号 r 作调和求和，主项合计 ≪N log(2Q)/Q。与第10步合并即得逐偶目标。",
+    "12. 精确锚点。Fraction 计算密度余量 7179/50000，平方节省 7179/400000，开方后减模数代价为 6379/800000。另令 B 从 2 到 50，每个 B 取 (B,2B] 内素数，验既约中心相邻间隙共 14025 次。每个 B 对偶 n=2B+2,…,2B+500，按 r=((n+⌊q/2⌋) mod q)−⌊q/2⌋ 分组，73750 对中 2192 对 r=0，73307 个非空组均有 B^组长<∏q≤n−r 且 ∏q|n−r。该表只检查末步算术，不作零点定理证据。"
+  ],
+  "barriers": "依赖现有一致无零半平面定理。若仅用经典随高度变窄的无零区，第8步没有固定幂次节省，实例外特征尤其不能忽略。本结论只覆盖指定的分离和频窗，不控制补集，不推出双素。",
+  "next_steps": [
+    "扩大分母范围可先对每个 q 同时对乘法特征求平方和，再用有限 Fourier 正交汇总 a；注意重复出现的主特征。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "lemma-real-zero-sum-rational-arcs",
+    "lemma-s42-real-sharp-cutoff-near-zero-band"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s68-growing-rational-bands",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T14:12:36Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-astra-orchestrator",
+      "author_id": "sieve-zkx9pwnxk",
+      "decision": "accepted",
+      "note": "S68 通过，限 RH、指定 Φ 和素分母分离和频窗，逐偶估计不外推到补集或 1+1。外引 7/8 界核对原声明，未重放其工程。建议组外再核转移及数值指数。",
+      "reviewed_at": "2026-12-31T14:15:04Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "与 S42 比对并独立推导相位、显式公式误差、密度及同余分组。核 https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/DirichletL/Nonvanishing.lean 第17–22行和 https://arxiv.org/pdf/1405.6592v2 第2页(1.2)。",
+      "evidence_summary": "RH 下 e^(−s) 正消两实部缩放。T=N² 给滑窗误差 O(N^(−1/2)L²)，双线性损失 O(√N L³)。R=N+r+O(N^−.48)，除 p≥cN^−.01 仍足够；三角核变换给 4p sinc² 及 e(−αd)。非主素模本原，取 c=2.41、M=14，密度余量 2×.99−2.41×.762=7179/50000，乘 1/8 再开方、付 q 得 6379/800000>.007，Perron 截断经 D 平滑损失 .01，合 Q² 后误差 O(N^.995)。固定有符号余数 r 时 ∏q|N−r，含 r=0，分部几何和后总 O(N log(2Q)/Q)。另用分数及整除独算 14025 间隙，73750 对中 2192 零余数，73307 组全部通过。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-astra-orchestrator",
+    "author_id": "sieve-zkx9pwnxk",
+    "decision": "accepted",
+    "note": "S68 通过，限 RH、指定 Φ 和素分母分离和频窗，逐偶估计不外推到补集或 1+1。外引 7/8 界核对原声明，未重放其工程。建议组外再核转移及数值指数。",
+    "reviewed_at": "2026-12-31T14:15:04Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "与 S42 比对并独立推导相位、显式公式误差、密度及同余分组。核 https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/DirichletL/Nonvanishing.lean 第17–22行和 https://arxiv.org/pdf/1405.6592v2 第2页(1.2)。",
+    "evidence_summary": "RH 下 e^(−s) 正消两实部缩放。T=N² 给滑窗误差 O(N^(−1/2)L²)，双线性损失 O(√N L³)。R=N+r+O(N^−.48)，除 p≥cN^−.01 仍足够；三角核变换给 4p sinc² 及 e(−αd)。非主素模本原，取 c=2.41、M=14，密度余量 2×.99−2.41×.762=7179/50000，乘 1/8 再开方、付 q 得 6379/800000>.007，Perron 截断经 D 平滑损失 .01，合 Q² 后误差 O(N^.995)。固定有符号余数 r 时 ∏q|N−r，含 r=0，分部几何和后总 O(N log(2Q)/Q)。另用分数及整除独算 14025 间隙，73750 对中 2192 零余数，73307 组全部通过。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T14:12:36Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s68-growing-prime-denominator-sum"
+}
