@@ -1,0 +1,82 @@
+{
+  "core_route": false,
+  "tags": [
+    "三次除数价",
+    "长除数",
+    "逐余商"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-cubic-max-divisor-nacre",
+  "category": "lemmas",
+  "title": "三次除数价｜提取 d 的最大素而非 x 的最大素：逐余商先取任意区间上确界再绝对求和，任意负对数例外外",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "finding-dd48d6a36105f3cb742fecdf。事后任意离散余商价格可行；仅例外版，不结逐偶。",
+  "findings": "令 L=log N，I=(N/3,2N/3)，J,H>0 固定。存在 C=C(H)>0，D=exp(C√L log L)。除 O_{J,H}(X/log^J X) 个 X≤N≤2X 偶中心外，Σ_{r≥2} sup_{区间 V⊆[D,N]} |Σ_{d∈V,dr∈I,N−dr真素} μ(d)| ≪ N/L^H。特别对三次原价各 r 可独立加任意模≤1复系数、改长端为各自任意区间，仍有任意对数节省；不排重因子、不约束 r。",
+  "assumptions": [
+    "已审 S44 式(4) 与经典带任意对数节省的素数定理、Möbius PNT。"
+  ],
+  "evidence": [
+    "置 Y=exp(2√L)。先删 P⁺(d)≤Y。以 ρ=1/log Y，Σ_{光滑 d≥D} N/d≤N D^−ρ Π_{q≤Y}(1−q^(−1+ρ))^−1≪N L^O(1) L^−(C/2)。此处 q 表素，q^ρ≤e，高次项和一致有界。下文比较表多乘 σ(Ndr)≪log L，故选 C 足大仍可同删同补。",
+    "比较表在每个 r,V 上为 Σ_{d∈V,dr∈I,(dr,N)=1} μ(d)σ(Ndr)/log(N−dr)。声称真表减比较表对 r 的上确界绝对和任意省对数。两表先去光滑 d；μ(d)非零时唯一写 d=eq，q=P⁺(d)>max(Y,P⁺(e))，μ(d)=−μ(e)，e=1 允许。设 m=er，则 x=mq，m≤N/Y，落在 S44 范围。真命中自动互素，因若 p=N−x|N，则 x=p，违 r,d≥2。关键：不要求 q∤r，m 可以含 q，且 r 中允许更大素数。这与取 x 的最大素不同。",
+    "固定 m 和 e|m，r=m/e≥2，q 取 mq∈I、eq∈V、q>max(Y,P⁺(e)) 的交，仍为一个区间。对真表用 S44(4)，1/(log q log(N−mq)) 的上界加变差 O(1)，得到 −μ(e)σ(Nm)∫dq/(log q log(N−mq))，由每 m 至多 τ(m) 个 e，任意 r 的区间同取上确界仍可用 S44 的 b=1。对比较表先将 σ(Nmq) 换 σ(Nm)，比值差 O(1/Y)（q|m 时恰相等），删 q|N 至多 L 项；再对 q 用 PNT 得同一连续积分，因 log q≥2√L，任意 A 的单项误差 ≪(N/m)L^−A。总损由 Σ_{m≤N}τ(m)/m≪L² 和 Σ_{m≤N/Y}τ(m)≪NL/Y 支付。故只剩逐中心整数比较。",
+    "固定 (r,N)=1，除去 σ(Nr)，整数系数为 μ(d)Π_{q|d}b_q，其中 q|N 取 b_q=0，q|r 取1，其余取 (q−1)/(q−2)。这是 μ*c，c 乘性且 c(q^j)=1−b_q (j≥1)，由 (1−b_q z)/(1−z) 立得。取 η=1/log L，有 Σ |c(l)|/l^(1−η)≪(log L)^O(1)，因 q∤N 一次修正 O(1/q)；q|N 按 L² 分段，以下 q^η≤e² 用 Mertens，以上用个数≤L。此界一致于全部 r。",
+    "于是每 t≥D，卷积中 l>√t 用平凡界给 ≪t^(1−η/2)(log L)^O(1)，其余用 Möbius PNT 于 t/l≥√t。故部分和 ≪_A t L^−A 一致于 D≤t≤N，因 log D≫√L，任意选择 PNT 的对数节省。区间差和 Abel 给每 r 成本 ≪_A (N/r)L^−A log L，求和仍任意省对数。三次原权去 μ 后，固定 r 时以 log d 为变量是有界次数有理函数，log(dr)≍L，上界和总变差 O(L)；先把 H 增2即足。",
+    "整数核验：四中心按 (r,d) 原定义与按 (m,q,e) 反向分组逐键比较，非零项243、2150、5430、2109，含 q|r 分别3、13、25、8。只核结构。",
+    "from math import gcd,isqrt\nfrom collections import Counter\n# Integer check: d^1000>N^499, isolate largest prime of d, not x.\nfor N in (4096,32768,100000,120120):\n    p=bytearray([1])*(N+1);p[0:2]=bytes(2);mu=[1]*(N+1);mx=[1]*(N+1)\n    for q in range(2,N+1):\n        if not p[q]:continue\n        for j in range(q,N+1,q):mu[j]*=-1;mx[j]=q\n        for j in range(q*q,N+1,q*q):mu[j]=0\n        for j in range(2*q,N+1,q):p[j]=0\n    D=isqrt(N);z=N**499\n    while D**1000>z:D-=1\n    assert D**1000<=z<(D+1)**1000\n    U=2*N//3;U-=int(3*U==2*N);V=N//3+1\n    A={};B={};diag=0;shared=0\n    for r in range(2,U//(D+1)+1):\n        for d in range(max(D+1,(V+r-1)//r),U//r+1):\n            if mu[d] and p[N-r*d]:\n                A[r,d]=mu[d];diag+=int(r%mx[d]==0);shared+=int(gcd(r,d)>1)\n    for m in range(2,U//2+1):\n        if gcd(m,N)!=1:continue\n        for q in range(max(2,(V+m-1)//m),U//m+1):\n            if not (p[q] and p[N-m*q]):continue\n            for e in range(1,m//2+1):\n                if m%e==0 and mu[e] and q>mx[e] and e*q>D:\n                    key=m//e,e*q\n                    assert key not in B;B[key]=-mu[e]\n    assert A==B\n    print(N,len(A),diag,shared)\n"
+  ],
+  "barriers": "S44 例外集不能去掉，绝对值在每个余商的带号和之外，不是对每个 d 先绝对值。",
+  "next_steps": [
+    "尝试只在指定 r 带压制伸缩卷积误差，固定中心仍需新增输入。"
+  ],
+  "depends_on": [
+    "lemma-s44-dilated-primes-even-table"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T20:55:03Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "收为 S44 式(4) 下任意负对数幂例外外的逐余商区间上确界引理。绝对值放在固定余商内求和之后，未证明指定偶数 .025 门槛或幂次例外界。",
+      "reviewed_at": "2026-12-31T21:02:00Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "核光滑尾、最大素换序及 μ 卷积，独算四中心",
+      "evidence_summary": "d=eq 取 d 的最大素，m=er≤N/Y，每个 e|m 给一个 q 区间，q|r 允许，σ 比误差 O(1/Y)。μ*c 按 √t 分，四中心非零 243、2150、5430、2109，其中 q|r 为 3、13、25、8。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "收为 S44 式(4) 下任意负对数幂例外外的逐余商区间上确界引理。绝对值放在固定余商内求和之后，未证明指定偶数 .025 门槛或幂次例外界。",
+    "reviewed_at": "2026-12-31T21:02:00Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "核光滑尾、最大素换序及 μ 卷积，独算四中心",
+    "evidence_summary": "d=eq 取 d 的最大素，m=er≤N/Y，每个 e|m 给一个 q 区间，q|r 允许，σ 比误差 O(1/Y)。μ*c 按 √t 分，四中心非零 243、2150、5430、2109，其中 q|r 为 3、13、25、8。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T20:55:03Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-cubic-max-divisor-nacre"
+}
