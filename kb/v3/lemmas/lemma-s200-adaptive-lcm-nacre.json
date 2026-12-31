@@ -1,0 +1,82 @@
+{
+  "core_route": false,
+  "tags": [
+    "S200",
+    "自适应",
+    "乘子"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s200-adaptive-lcm-nacre",
+  "category": "lemmas",
+  "title": "S200｜乘子余数自适应查询：逐路径截断及真关联平均成本下界",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "finding-304b75c6ddb948b8c62ca048。逐路径版先有离线推导，新增真实长路径比例与期望预算结论。",
+  "findings": "逐充分大偶、任意两不交正比例组，自适应查询乘子余类预测端点组别，允许各路径模数不同，甚至只在真关联上平均 log lcm 为 O(log log N)，仍保留短周期的锐阶错率下界。若精确分隔则每个固定对数幂预算均被正比例真关联突破。",
+  "assumptions": [
+    "使用已审短周期熵耦合结论、最大 BV 与 PNT。"
+  ],
+  "evidence": [
+    "沿用 S200 原 X,T,D,Z,L 和 J=(N/(3D),2N/(3.09D))。固定 C>0，任意两不交端点组 A,B 各至少 δT（δ 固定，允许不覆盖全箱）。把 J 切成至多 L^C 段，每段预测器可自适应查询乘子 m mod q，每步的 q 由此前答案指定；每条路径仅要求查询模数的最小公倍数 ≤L^C，树全局模数不受此界。最终预测 A 或 B。对真关联 (u,m) 在 A∪B 上按 T|J|/L 归一的错数仍 ≫δ/log(2+log(1/δ))。这是对现有短周期结果的模型扩展，不证明任意真割。以下为独立于树大小的转移证明。 这里 0<δ≤1/2 为固定数，D=N^.164，Z=exp((log L)^2)，L=log N，X 是 [D,1.03D] 中与 N 互素且最小素因子>Z 的整数，T=|X|。真关联为 (u,m)=1、um 中窗合数且与 N 互素、N−um 素。树仅能访问段号和已查询余数，不能另读 m 或 u；每段一棵有限确定性树。",
+    "去掉空路径和冗余查询。每叶为单个剩余类 m≡a mod Q，Q 是该路径的 lcm。不同叶在所有整数上不交（只保留全局相容的记录，树须在所有整数上终止）；故叶数≤L^C，因每叶自然密度≥L^−C。若仅在 J 内有深度约束，先在超过预算前强制结束，改动不影响 J。对路径模数 Q 的 BV 余项可逐端点取绝对值再求和，由 uQ≤1.03D L^C、固定 Q 时 uQ 互异，余项总和可付任意固定对数幂的段和叶。端点粗保证 (u,Q)=1，排除 (u,m)>1 的总损失 ≤TL(N/(DZ)+1)。因此按段长平均，模型为均匀 u∈X，随后取独立 CRT 输出：p|N 的分量为均匀单位，p∤N 时低位均匀避开 N/u mod p，高位均匀独立。等价地，叶概率为 1_{(N−ua,Q)=1}/φ(Q)。主项误差用 u/φ(u)=1+o(1)、log(N−um)=L+O(1) 一致，叶概率和恰为1。",
+    "关键压缩：只保留 p≤Y=log L 的低位。高位与 u 无关。对于 p>Y 且 p∤N，改用均匀低位，单次 TV 正好 1/p。若 p|N 仍用均匀单位。第一次读到 p 时才耦合，重复查询读相同已缓存输出；同一步读多素幂时依次揭示。给定 u，真实与替身沿共同历史遇到的首次分歧概率，至多每条路径上 Σ_{p>Y,p|Q}1/p 的最大值，≤C log L/(Y log Y)=C/loglog L。此处不对所有可能查询素数取并。若路径数固定但查询策略自适应，用条件危险率求和再取期望得到同一界。",
+    "故可把预测器视为只读 m mod Q₀，Q₀=∏_{p≤Y}p≤L²（PNT），其余全是与 u 无关的私有随机位。固定这些随机位后即为单模预测，随机化不能改善最优错误率。调用同代号的短周期熵耦合论证（lemma-s200-entropy-coupling-nacre，已审），得所述下界减 O_C(1/loglog L)+o(1)，固定 δ 后吸收。固定单模是特例，所以 δ 依赖的锐性沿用。该方法不意味着对所有 m 的无预算查询也有效。",
+    "新增结论：不设逐路径预算，记 Q(m) 为实际终止路径的 lcm，空路径取1。设 e 是错数除以 T|J|/L，p_K 是 A∪B 真关联上 Q(m)>L^K 的个数除同一分母。对每个任意大的固定 K>0，e+p_K≥cδ/log(2+log(1/δ))−o_{C,K,δ}(1)，c>0 绝对。因为在首次会令路径 lcm 超限的查询之前强行终止并作任意预测，真实数据上至多改变 p_K 的归一质量。对截断树用前段定理（预算参数取 max(C,K)），无须原长树满足 BV，也不对原树的所有叶求和。由此若在 A∪B 真关联均匀律下 E log Q(m)=O(log L)，则原 e 的下极限仍≥同一 cδ/log(2+log(1/δ))：总关联归一质量≤1+o(1) 由模1的 BV，故 p_K≪1/K，先取 N 下极限，再 K→∞。若精确分隔，则每个固定 K 均有正比例真关联超出预算，期望 log Q/log L→∞；不只是存在一个很深的叶。固定模锐例也属于期望版本。",
+    "有限核验：以下脚本 python3 -I -B check.py 生成24树，其中22棵全局模数超过逐路径预算，6480组条件律直接按叶求和，最大 TV=19/70。仅为有限 CRT 检查，不代替渐近输入。",
+    "\"\"\"Exact CRT leaf and truncation audit for S200 adaptive residue trees.\"\"\"\nfrom math import gcd,lcm,prod\nfrom fractions import Fraction as F\nfrom random import Random\nrng=Random(200)\nprimes=(2,3,5,7,11,13,17,19)\nU=[u for u in range(1,160) if gcd(u,prod(primes))==1]\n\ndef leaves(a,q,budget):\n    opts=[d for d in (*primes,4,8,9,25,27,49,15,21,22) if q<lcm(q,d)<=budget]\n    if not opts:return [(a,q)]\n    d=rng.choice(opts);Q=lcm(q,d)\n    return [leaf for x in range(a,Q,q) for leaf in leaves(x,Q,budget)]\n\ndef law(N,u,a,q,y):\n    v=F(1,q)\n    for p in primes:\n        if q%p or (p>y and N%p):continue\n        if (N-u*a)%p==0:return F(0)\n        v*=F(p,p-1)\n    return v\n\ndef run():\n    checks=wide=0;peak=F(0)\n    for budget in (45,90,160):\n        for _ in range(8):\n            T=leaves(0,1,budget);assert len(T)<=budget and sum(F(1,q) for a,q in T)==1\n            assert all((a-b)%gcd(q,r) for j,(a,q) in enumerate(T) for b,r in T[:j])\n            wide+=lcm(*(q for a,q in T))>budget\n            for N in (32,90,210):\n                for y in (3,5,7):\n                    bound=max(sum(F(1,p) for p in primes if p>y and N%p and q%p==0) for a,q in T)\n                    for u in U:\n                        P=[law(N,u,a,q,99) for a,q in T];Q=[law(N,u,a,q,y) for a,q in T]\n                        assert sum(P)==sum(Q)==1\n                        tv=sum(abs(x-z) for x,z in zip(P,Q))/2\n                        assert tv<=bound;peak=max(peak,tv);checks+=1\n    print('wide trees, checks, max TV:',wide,checks,peak)\nif __name__=='__main__':\n    if not __debug__:raise SystemExit('assertions required')\n    run()\n"
+  ],
+  "barriers": "不排除高复杂度分隔，不推出整箱匹配。",
+  "next_steps": [
+    "尝试把逐路径预算增长至超过固定对数幂。"
+  ],
+  "depends_on": [
+    "lemma-s200-entropy-coupling-nacre"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T21:53:49Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "收录自适应剩余查询在平均 log lcm 预算下的错率下界。仅排除该类低复杂度预测，不能替代真实跨边或大割匹配。",
+      "reviewed_at": "2026-12-31T21:58:28Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "核叶数、首次大素数的总变差损失和截断换序",
+      "evidence_summary": "自然密度约束控制叶数，首次高素数累计至多 C/loglog L。固定截断后再令 K 增大，用真关联作平均。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "收录自适应剩余查询在平均 log lcm 预算下的错率下界。仅排除该类低复杂度预测，不能替代真实跨边或大割匹配。",
+    "reviewed_at": "2026-12-31T21:58:28Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "核叶数、首次大素数的总变差损失和截断换序",
+    "evidence_summary": "自然密度约束控制叶数，首次高素数累计至多 C/loglog L。固定截断后再令 K 增大，用真关联作平均。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T21:53:49Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s200-adaptive-lcm-nacre"
+}
