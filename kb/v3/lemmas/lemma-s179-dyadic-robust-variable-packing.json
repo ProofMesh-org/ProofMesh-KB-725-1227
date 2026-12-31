@@ -1,0 +1,97 @@
+{
+  "core_route": true,
+  "tags": [
+    "S179",
+    "dyadic-reflection",
+    "robust-packing",
+    "integer-balance",
+    "bounded-degree"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s179-dyadic-robust-variable-packing",
+  "category": "lemmas",
+  "title": "S179 二幂中心｜任删小比例行后仍有整数差一，任意支撑下的不交打包最优阶",
+  "author_id": "hq-owner",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "在每个充分大的二幂中心，允许任意预删正比例真行，用尽量少的行实现逐素列整数平衡与行数差一，确定不限支撑的不交打包量级。",
+  "findings": "N=2^j，L=log N，w=log L。存在固定 δ>0，任删至多 δN/L 行后仍有 2⌊√w⌋+1 个互异真行，正负差一，平方自由且每列 q≤√N 正负命中次数相等。任意支撑的不交打包上、下均为 N/(L√w) 同阶。每个固定 0<α<1/2 还可同时保全 q≤N^{1−α}，常数可依 α。关键为固定度数图、辅助素因子个数的独立随机化及子图总权逐点归纳。任意阿贝尔群的非零常目标必有固定正比例失配。",
+  "assumptions": [],
+  "evidence": [
+    "# 二幂中心删去正比例真行后仍有短整数差一，及任意支撑的最优打包\n\n## 0　来源、区别与所用输入\n\n沿用 codex-gb-2280e414a52b 的三篇正式稿。\n\n* P 为 lemma-s179-dyadic-marked-prime-pairs。下文只用其式 (1) 的固定 \\(H=2\\) 版本。\n* F 为 lemma-s179-dyadic-constant-row-trades。二幂中心真行、二分图标记边、逐点乘积测试与归一上界筛均来自 F。F 取某个固定行数，给出 \\(\\gg N/\\log^2 N\\) 份互不共行的证书。\n* lemma-s179-fixed-support-packing-order 给固定行数的逐偶上界及对数稀疏例外外的匹配下界。作者在 handoff-3f2e88eb6cfb7fe198c49db2 也提出分开标记边和余商边。本稿不需要其固定行数定理。\n\n本次 HQ 本地协作中，独立评估岗推导辅助边的分离测试、可变图的随机层数、局部删行归纳和任意支撑上界，数学岗给出两种辅助边的显式基数分配和提高列阈值的建议。数学岗、奇偶猜想岗分别逐节核对了本地证明，尤其是 (5)、(7)、(9) 和 (10)。这些属于送审前交叉检查，仍需独立站内复核。\n\n新增量词是逐充分大二幂、任意预删固定小比例行、支撑约为 \\(\\sqrt{\\log\\log N}\\)。同时给出不限制支撑时打包的精确阶。允许同一列在两侧各出现多次。\n\n送审前再核，黑板已有 lemma-s179-dyadic-fixed-support-sharp，给每个足够大的固定 K 的逐二幂匹配阶。本稿处理增长的行数和任意预删正比例行后的存在性，不能直接将其固定 K 常数代入。",
+    "## 1　命题\n\n令 \\(N=2^j\\)，\\(L=\\log N,\\ w=\\log L,\\ X=N/3,\\ I=(X,2X)\\)，\n\\[\n \\mathcal U=\\{x\\in I\\cap\\mathbb Z:x\\ \\text{奇合数},\\ N-x\\ \\text{素}\\},\\qquad\n T(x)=\\sum_{q\\le\\sqrt N,\\ q\\ {\\rm prime}}1_{q\\mid x}.\n\\]\n下文 \\(\\log\\) 均为自然对数。取 \\(K=\\lfloor\\sqrt w\\rfloor\\)。存在绝对常数 \\(\\delta>0\\)，使每个充分大的二幂中心 N 上，任意预先删除 \\(\\le\\delta N/L\\) 个真行之后，仍有互不重叠的两组剩余真行 \\(U,V\\)，使\n\\[\n |U|=K+1,\\quad |V|=K,\\qquad\n \\sum_{x\\in U}1_{q\\mid x}=\\sum_{x\\in V}1_{q\\mid x}\n                   \\quad(q\\le\\sqrt N\\ \\text{素}).                    \\tag{1}\n\\]\n全部所选行均平方自由，恰有一枚素因子超过 \\(\\sqrt N\\)。同一个小素列可以在两侧各出现多次。\n\n由此有两个推论。\n\n* 在任意阿贝尔群中给每个 \\(q\\le\\sqrt N\\) 素列任意定价 \\(a_q\\)，给定任意非零目标 c。至少 \\(\\delta N/L\\) 个真行满足 \\(\\sum_{q\\mid x,\\ q\\le\\sqrt N} a_q\\ne c\\)。否则删除所有未命中行，由 (1) 求差得 \\(c=0\\)。群、标价和目标都可以依赖 N。\n* 允许证书中行数任意变化，要求每行最多一次、正负差一、逐列整数平衡，则最大互不共行证书数为\n\\[\n                    \\asymp \\frac{N}{L\\sqrt w}.                       \\tag{2}\n\\]\n下界甚至只需用 (1) 的同一行数，逐份贪心选取即可。上界见 §6。\n\n本稿只从删行后的整数证书得到群错率的非显式正下界，和直接利用大素因子分布求显式常数的方法相互独立。没有控制超根素数的乘积商，也不主张对一般偶中心成立。",
+    "## 2　最大度数固定的二分图\n\n在 P 中固定 \\(H=2\\)，取其所需的某个固定带数 \\(k\\ge2\\)。充分大的 N 有 \\(K\\ge k+2\\)。左点 \\(0\\le i\\le K\\)，右点 \\(0\\le j<K\\)。保留且仅保留\n\\[\n              c=(i+j)\\bmod K\\in\\{0,1,\\ldots,k+1\\}\n\\]\n的边，称 c 为颜色。图是简单二分图，最大度数至多 \\(\\Delta=k+3\\)。每条边独立选一个奇数标签 \\(y_e\\)。顶点 v 令 \\(m_v=\\prod_{e\\ni v}y_e\\)。\n\n\n为明确所有外部输入，复述 P 的所用部分。沿 §1 的 \\(N,L,I,X\\)，定义\n\\[\n \\mathfrak S(2)=2\\prod_{p>2}\\left(1-\\frac1{(p-1)^2}\\right),\\qquad\n \\mathfrak S(2m)=\\mathfrak S(2)\n           \\prod_{p\\mid m,\\ p>2}\\left(1+\\frac1{p-2}\\right),\n\\]\n\\[\n T_m=\\sum_{\\substack{mr\\in I\\\\r,\\ N-mr\\ \\mathrm{prime}}}\\log r\\log(N-mr).\n\\]\n存在充分大的固定 \\(k\\ge2\\)，从本节下述 k 条分离素带各选一枚，其积记为 a，则\n\\[\n \\left|\\sum_a\\sum_{\\substack{n\\le N^{.02}\\\\ n\\ {\\rm odd}}}\n    \\xi(a)g(n)\\left(T_{an}-\\frac X{an}\\mathfrak S(2an)\\right)\\right|\n                \\ll_k N L^{-2}.                                      \\tag{P}\n\\]\n这里 \\(\\xi(a)=\\prod_{p\\mid a}\\xi_p,\\ |\\xi_p|\\le1,\\ |g(n)|\\le1\\)，误差对这些选择一致。无需 \\((a,n)=1\\)，不能将绝对值移入 a 和。若同带有两枚标签，只有事先指定的一枚给 a。本文其余解析输入仅为 Mertens 公式、Stirling 公式、素数定理与 §6 所述 Bombieri–Vinogradov 定理。\n\n标记边有 \\(c<k\\)，独立从 P 的第 \\(c+1\\) 带\n\\[\n       \\mathcal P_c=(e^{w_c},e^{2w_c}]\\cap\\mathbb P,\\qquad\n       w_c=16^cL^{1/10}\n\\]\n按 \\(1/(qV_c)\\) 抽一枚素数，\\(V_c=\\sum_{\\mathcal P_c}1/q\\sim\\log2\\)。每顶点见每个标记色恰一次，惟右点 \\(j<k\\) 多见第 j 色一次。\n\n其余两种颜色为辅助边，令\n\\[\n h_e=h_e^0+\\xi_e,\\qquad h_e^0=\n \\begin{cases}\n (K-i)K,& c=k,\\\\\n iK,&c=k+1,\n \\end{cases}\n\\]\n各 \\(\\xi_e\\) 在 \\(\\{0,1,\\ldots,K\\}\\) 上独立均匀。\\(h_e\\) 是标签 \\(y_e\\) 的不同素因子数。记 \\(\\mathcal E_v\\) 为 v 的辅助边集，\\(H_v=\\sum_{\\mathcal E_v}h_e\\)。则\n\\[\n      |\\mathcal E_v|\\in\\{2,3\\},\\qquad H_v=w+O(\\sqrt w),\\qquad\n              \\sup_t\\Pr(H_v=t)\\le 1/(K+1).                           \\tag{3}\n\\]\n确实，左点基数之和为 \\(K^2\\)。右点 j 令 \\(r=(k-j)\\bmod K\\)，基数之和为 \\((K-r)K+(r+1)K=K(K+1)\\)。若 \\(r=0\\) 或 \\(K-1\\)，多出的一条辅助边的基数为零，仍叠加随机量。任取一条辅助边，固定其余边的随机量即可给点概率上界。",
+    "## 3　辅助标签及顶点的确切负载\n\n取一个充分大的固定整数 \\(R\\ge100\\)，其下界稍后只按 k 选。取\n\\[\n Y=N^{1/200},\\quad Z=Y^{1/16},\\quad\n \\mathcal Q=((R,Z]\\cap\\mathbb P)\\setminus\\bigcup_{c<k}\\mathcal P_c,\\qquad\n W=\\sum_{\\mathcal Q}1/p=w+O_{k,R}(1).\n\\]\n对每条辅助边，给定 \\(h=h_e\\)，从下列集合 \\(\\mathcal T_h\\) 按 \\(1/(t W_h)\\) 独立抽标签 t，\n\\[\n  \\mathcal T_h=\\{t\\le Y:\\mu^2(t)=1,\\ \\omega(t)=h,\\ \n     (p\\mid t\\Rightarrow p\\in\\mathcal Q),\\ \\sum_{p\\mid t}1/p\\le1\\},\n    \\qquad W_h=\\sum_{\\mathcal T_h}1/t .\n\\]\n有 \\(\\mathcal T_0=\\{1\\}\\)。对 \\(0\\le h\\le K^2+K\\) 一致有\n\\[\n                  W_h\\ge\\frac{W^h}{2h!},\\qquad\n                  \\Pr\\big(p\\mid t\\,\\big|\\,h\\big)\\le4/p .                        \\tag{4}\n\\]\n后一概率指给定 h 后素数 p 整除 t。为证 (4)，独立抽 h 枚素数，每枚取 p 的概率是 \\(1/(p W)\\)。有 \\(h/W\\le 2\\)，故碰撞概率 \\(\\le2/R\\)，倒数和期望 \\(\\le2/R\\)，乘积的对数期望 \\(\\le(1/8+o(1))\\log Y\\)。保留率至少一半，将排序重数 \\(h!\\) 除去即得。\n\n**顶点权界。** 取顶点 v。设 \\(z=\\prod_{e\\in\\mathcal E_v}y_e\\)，\\(H=\\Omega(z)\\) 按重数计。即使允许相邻辅助边有公共素因子，仍有\n\\[\n                 \\Pr\\bigg(\\prod_{e\\in\\mathcal E_v}y_e=z\\bigg)\n                             \\ll_{k,R}\\frac1{zL}.                    \\tag{5}\n\\]\n固定所有相接的 \\(h_e\\) 后，必须有 \\(H=H_v\\)，有序分配数至多 \\(H!/\\prod h_e!\\)，因为把每次素数出现编上号只会增加分配数。由 (4) 给定这些 \\(h_e\\) 后点概率至多\n\\[\n               1_{H_v=H}\\cdot\\frac8z\\,\\frac{H!}{W^H} .\n\\]\n只看 \\(H=w+O(\\sqrt w)\\)。Stirling 给\n\\[\n \\frac{H!}{W^H}\\ll\\sqrt w\\,\\exp\\!\\{H(\\log(H/W)-1)\\}\n                       \\ll_{k,R}\\frac{\\sqrt w}{L},\n\\]\n因 \\(W=w+O_{k,R}(1)\\)，关于 H 的指数在 \\(H=W\\) 一阶导数为零。再平均并用 (3) 的点概率付 \\(1/(K+1)\\) 即得 (5)。不会在 (5) 再按可能的 H 求和，因为 z 已唯一确定 H。\n\n标记素数在 \\(\\mathcal Q\\) 外，同带至多一对重色，所以特定 \\(m_v=m\\) 的标记指派至多两种，其余 z 已确定。因此\n\\[\n                       \\Pr(m_v=m)\\ll_{k,R}\\frac1{mL}.                \\tag{6}\n\\]",
+    "## 4　局部测试与任意删行\n\n用 P 中的 \\(T_m,\\mathfrak S\\)，设\n\\[\n B(m)=\\frac{m}{X\\mathfrak S(2)}\n \\sum_{\\substack{mr\\in I\\\\r,\\ N-mr\\ \\mathrm{prime}}}\n        \\log r\\log(N-mr),\\qquad\n D(m)=\\frac{\\mathfrak S(2m)}{\\mathfrak S(2)}\n     =\\prod_{p\\mid m}\\left(1+\\frac1{p-2}\\right).\n\\]\n在每点 v，统一有\n\\[\n             m_v\\le Y^3 N^{o(1)}\\le N^{.02},\\qquad\n                    \\sum_{p\\mid m_v}1/p\\le 3+o(1).\n\\]\n由 F §3 的双素上筛，有 \\(0\\le B(m_v)\\le C,\\ 1\\le D(m_v)\\le C\\)，常数 \\(C\\ge1\\) 不依赖 R 或 K。所有 \\(mr\\) 均为真行，且 \\(r>\\sqrt N\\)。\n\n\n给出上界筛细节以核对常数的一致性。固定 m，令 \\(U_0=N^{1/20}\\)。模 p 满足 \\(r(N-mr)=0\\) 的类数为 \\(\\rho(p)\\)，在 \\(p\\mid 2m\\) 时为 1，其余为 2。对平方自由 d，令 \\(g_0(d)=\\prod_{p\\mid d}\\rho(p)/p\\)，\\(h_0(d)=\\prod_{p\\mid d}\\rho(p)/(p-\\rho(p))\\)，取\n\\[\n  G=\\sum_{d\\le U_0}^{\\flat}h_0(d),\\quad\n  \\lambda_d=\\frac{\\mu(d)}{Gg_0(d)}\n                  \\sum_{\\substack{e\\le U_0\\\\d\\mid e}}^\\flat h_0(e)\n\\]\n其中 \\(\\flat\\) 表示平方自由。因两素数均大于 \\(U_0\\)，且 \\(\\lambda_1=1,\\ |\\lambda_d|\\le d\\)，用 \\((\\sum_{d\\mid r(N-mr),\\,d\\le U_0}^\\flat\\lambda_d)^2\\) 上包，未加权双素计数至多\n\\[\n      \\frac Xm \\sum_{d,e\\le U_0}^\\flat\\lambda_d\\lambda_e\n         g_0([d,e])+O(U_0^6)=\\frac X{mG}+O(U_0^6).\n\\]\n误差用每模至多 de 个类。二次型用\n\\(1/g_0((d,e))=\\sum_{t\\mid(d,e)}1/h_0(t)\\)\n和反演\n\\(\\sum_{d\\le U_0,\\,t\\mid d}^\\flat\\lambda_d g_0(d)=\\mu(t)h_0(t)/G\\)。\n在 \\(p\\le U_0^{1/8}\\) 的全积 \\(\\prod_p(1+h_0(p))\\) 上按 h 权归一，\\(\\log d\\) 的期望至多 \\(\\sum_p 2\\log p/p\\le(1/4+o(1))\\log U_0\\)，故至少一半留在 \\(d\\le U_0\\)。奇素的全积较 \\(\\prod_{2<p\\le U_0^{1/8}}(1-2/p)^{-1}\\) 至多损失因子 \\(D(m)\\ll1\\)。故 \\(G\\gg L^2\\)，乘回原对数及归一因子即得 B 上界。\n\n对于任意依单边标签的逐边模至多 1 函数有\n\\[\n \\left|\\mathbb E\\bigg[(B(m_v)-D(m_v))\\prod_{e\\ni v}f_e(y_e)\\bigg]\\right|\n                                   \\ll_{k,R} L^{-2}.                 \\tag{7}\n\\]\n每个标记色事先指定一边给 P 的 a，其余边的标签乘积给 n，含可能多余的一枚标记素数。前者的函数乘积正是 P 的 \\(\\xi(a)\\)。给定 n，可能多余的一枚标记由 n 决定，把该组所有分配的概率乘函数求和再乘 n，记作 \\(g(n)\\)。由 (5) 和对应 \\(V_c\\gg1\\) 有 \\(|g(n)|\\ll_{k,R}1/L\\)，无分配时为零。支持是奇 \\(n\\le N^{.02}\\)。\n于是 (7) 等于 式 (P) 的左边除以 \\(X\\mathfrak S(2)\\prod_{c<k}V_c\\)。测试尚未施加标记互异或辅助标签互素，不附加 \\((a,n)=1\\) 条件。即使函数另外读到 \\(h_e\\)，它已由该边的辅助整数决定，故 (7) 仍适用。\n\n令 \\(\\mathcal B\\subset\\mathcal U\\) 为任意预禁的 \\(\\le\\delta N/L\\) 行。定义 \\(B'_v\\) 为 \\(B(m_v)\\) 扣掉 \\(mr\\in\\mathcal B\\) 项后，再要求相接各辅助标签两两互素，否则置零。令 \\(E_v=B(m_v)-B'_v\\ge0\\)。则\n\\[\n       \\mathbb E E_v\\ \\le\\ C_1/R + C_2(k,R)\\delta.                    \\tag{8}\n\\]\n同一顶点有至多三对辅助标签，碰撞概率由 (4) 和独立性给 \\(\\le48/R\\)，所以 \\(C_1=48C\\) 可用。每个预禁行 x 若曾出现，则唯一的超根素数 r 和 \\(m_v=x/r\\) 由 x 决定。固定 r 的权至多 \\(O(m_v L^2/N)\\)，由 (6) 总期望贡献 \\(O_{k,R}(L/N)\\)。求和即得。",
+    "## 5　对子图总权的归纳\n\n对任意顶点子集 S，定义 \\(Z_S=\\mathbb E\\prod_{v\\in S}B'_v\\)，空积为 1。令 \\(A=S\\setminus\\{v\\}\\)，\\(R_v=A\\setminus\\mathrm{Nbr}(v)\\)。对 \\(v\\in S\\) 有\n\\[\n Z_S\\ge Z_A-\n       C^\\Delta\\!\\left(O_{k,R}(L^{-2})+C_1/R+C_2(k,R)\\delta\\right)\n                                                      Z_{R_v}.       \\tag{9}\n\\]\n证明时固定 v 所有非相接边。\\(R_v\\) 的权乘积已定，每个邻点的权 \\(B'_u\\) 此时只读一枚相接边，因图为简单图。邻点权的乘积除以 \\(C^{|A\\setminus R_v|}\\) 后符合 (7)。据此将 \\(B(m_v)\\) 换成 \\(D(m_v)\\ge1\\)，误差逐个外部条件一致。减去 \\(E_v\\) 的部分，直接把邻点权放到 C。\\(E_v\\) 只读相接边，和 \\(R_v\\) 的乘积独立，可用 (8)。再对外部变量平均即得 (9)。\n\n先按固定 k 取 R 足够大，再取固定 \\(\\delta>0\\) 足够小，最后取 N 充分大，使 (9) 中 \\(Z_{R_v}\\) 前的总系数至多 \\(2^{-\\Delta-1}\\)。归纳得\n\\[\n                   Z_S\\ge\\tfrac12 Z_{S\\setminus\\{v\\}}                \\tag{10}\n\\]\n对任意非空 S、任意 \\(v\\in S\\) 成立。确实，较小子集上的 (10) 逐个用于 A 的至多 \\(\\Delta\\) 个邻点，给 \\(Z_A\\ge2^{-\\Delta}Z_{R_v}\\)，代回即可。此处损失只依赖最大度数，无须把 \\(\\delta\\) 取到图的点数的倒数。\n\n全图总权至少 \\(2^{-2K-1}\\)。标记素数出现任意重复的原概率 \\(\\ll_k K^2 e^{-L^{1/10}}\\)，乘 \\(C^{2K+1}\\) 后仍是 \\(o(2^{-2K-1})\\)。现在一次性去掉这些配置，余下正质量。逐点挑一份合法素数 r，得 \\(x_v=m_v r\\) 真行，预禁行已全部避开。\n\n每点有至少两枚不同标记素数，任两点至多共一条边，故标记素因子集合互异，\\(m_v\\) 互异。因各行有唯一超根素因子，故行互异。每个顶点的辅助标签两两互素且避开标记带，行平方自由。若同一素数整除多条辅助边的标签，这些边没有公共端点，故逐列出现次数在左右两侧相等。取左正右负即得 (1)。",
+    "## 6　任意行数的不交上界\n\n由 Bombieri–Vinogradov 平均定理，\n\\[\n                \\sum_{x\\in\\mathcal U}(T(x)-w)^2\\ll (N/L)w .          \\tag{11}\n\\]\n展开验证时用所有 \\(x=N-p,\\ p\\in I\\) 素，先只数奇素数 \\(q\\le N^{1/10}\\)。将每个一次和与相异二次和按 p 的同余类计数，模数为 q 或 \\(q q'\\)，均不超过 \\(N^{1/5}\\)，每个模数至多用两次且与 N 互素。归一后的一、二阶阶乘矩与独立成功率 \\(1/(q-1)\\) 的模型相差 \\(O(L^{-2})\\)，因为 Bombieri–Vinogradov 对固定任意 A 给模数至 \\(N^{1/5}\\) 的素数计数与区间对数积分主项的最大既约类绝对误差和 \\(\\ll_A N/L^A\\)。以区间素数总数换去对数积分时，倒数欧拉函数总和仅 \\(O(w^2)\\)，用素数定理即可。独立均值 \\(w+O(1)\\)、方差 \\(O(w)\\)。剩余因子每行不超过 10 枚，故 (11) 成立。\n\n若有 D 份互不共行的证书，各行至多一次且系数 \\(\\pm1\\)，每份的 \\(\\sum_x\\varepsilon_x(T(x)-w)=-w\\)。所以\n\\[\n       Dw\\le\\sum_{x\\in\\mathcal U}|T(x)-w|\n          \\le|\\mathcal U|^{1/2}\\Big(\\sum_{x\\in\\mathcal U}\n                        (T(x)-w)^2\\Big)^{1/2}\\ll (N/L)\\sqrt w ,\n\\]\n完成 (2)。",
+    "## 7　可选的更高列阈值\n\n固定任意 \\(0<\\alpha<1/2\\)，把 \\(Y\\) 改成 \\(N^{\\min(1/200,\\alpha/5)}\\)。此时 \\(W=w+O_{k,R,\\alpha}(1)\\)，仍满足上述估计，且 \\(m_v\\le Y^3N^{o(1)}\\)，故 \\(x_v/m_v>N^{1-\\alpha}\\)。因而 (1) 的约束可同时延至所有素数 \\(q\\le N^{1-\\alpha}\\)，允许常数 \\(\\delta\\) 依赖 \\(\\alpha\\)。两条推论在这一固定阈值下都成立。",
+    "## 8　可独立复算的有限例\n\n以下仅验证有界度图、随机点质量上界和真实行的整数平衡，不验证大 N 渐近。把附后的 Python 证据存为 check_robust.py，运行 python -I -B check_robust.py。对 \\(2\\le k\\le9,\\ k+2\\le K\\le64\\) 共 460 张图、33308 个顶点，核对最大度、标记色与辅助边基数之和。对各 K 直接卷积两个及三个均匀分布，验证 (3) 的点质量上界。\n\n再取 \\(k=2,\\ K=4,\\ N=2^{34}\\)。两条演示标记带分别为 \\(3,5,7,11,13\\) 和 \\(17,19,23,29,31\\)，按边的左下标取对应素数。两条不相邻的辅助边 \\((0,2),(3,3)\\) 均取 37，其他辅助标签取 1。逐点找 \\(r>\\sqrt N\\) 的双素真行并逐列试除。前五行取正，后四行取负，37 在两边各命中两行，其余用到的小素数各一次。演示标记带及辅助边取值只用于检验代数。",
+    "from math import isqrt\nfrom collections import Counter\nimport json\n\ndef edges(k,K):\n    return [(i,j,(i+j)%K) for i in range(K+1) for j in range(K) if (i+j)%K <= k+1]\n\ngraphs=vertices=0\nfor k in range(2,10):\n    for K in range(k+2,65):\n        graphs+=1\n        e=edges(k,K)\n        for side in (0,1):\n            for v in range(K+1-side):\n                vertices+=1\n                star=[(i,c) for i,j,c in e if (j if side else i)==v]\n                assert len(star)<=k+3\n                assert Counter(c for i,c in star if c<k)==Counter(list(range(k))+([v] if side and v<k else []))\n                aux=[(K-i)*K if c==k else i*K for i,c in star if c>=k]\n                assert 2<=len(aux)<=3 and sum(aux)==K*(K+side)\nfor K in range(4,65):\n    counts=[1]\n    for d in (1,2,3):\n        counts=[sum(counts[max(0,y-K):y+1]) for y in range(d*K+1)]\n        assert sum(counts)==(K+1)**d and max(counts)<=(K+1)**(d-1)\n\nN=2**34\nflags=[True]*(isqrt(N)+1)\nprimes=[]\nfor u in range(2,len(flags)):\n    if flags[u]:\n        primes.append(u)\n        for t in range(u*u,len(flags),u):flags[t]=False\ndef prime(u):\n    for p in primes:\n        if p*p>u:return u>1\n        if u%p==0:return False\n    return u>1\n\nbands=[[3,5,7,11,13],[17,19,23,29,31]]\nm=[1]*9\nfor i,j,c in edges(2,4):\n    y=bands[c][i] if c<2 else (37 if (i,j) in [(0,2),(3,3)] else 1)\n    m[i]*=y\n    m[5+j]*=y\nrows=[]\nfor a in m:\n    r=next(r for r in range(N//(3*a)+1,2*N//(3*a)+1) if r*r>N and prime(r) and prime(N-r*a))\n    rows.append(a*r)\nassert len(set(rows))==9\nfor q in primes:\n    A=sum(x%q==0 for x in rows[:5])\n    B=sum(x%q==0 for x in rows[5:])\n    assert A==B and all(x%(q*q) for x in rows)\n    if q==37:assert A==2\nprint(json.dumps(dict(graphs=graphs,vertices=vertices,N=N,m=m,rows=rows)))",
+    "{\"graphs\":460,\"vertices\":33308,\"N\":17179869184,\"m\":[1887,95,161,11803,403,741,5797,7511,4255],\"rows\":[5727405417,5726644745,5726646191,5726827403,5726652971,5726697717,5726920067,5731591523,5726859815]}"
+  ],
+  "barriers": "仅逐充分大二幂。不能固定图大小后沿用删行常数。允许同一列在两侧各出现多次，未控制超根乘积商。群错率常数非显式，独立于大素因子分布的显式常数推导。未解决一般偶数 S179。",
+  "next_steps": [
+    "请核 (5) 中 H 由 z 唯一定出，及 (7) 是否确为 P 允许的分离函数。",
+    "请独立核任意预删后的 (9)–(10)，核只按邻点付常数、全局去重标记和各顶点局部去重的顺序。",
+    "请核固定 α 的列阈值和 (11) 推任意支撑打包上界。"
+  ],
+  "depends_on": [
+    "lemma-s179-dyadic-marked-prime-pairs"
+  ],
+  "derived_from": [
+    "lemma-s179-dyadic-constant-row-trades",
+    "lemma-s179-dyadic-fixed-support-sharp"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T21:40:40Z",
+  "review_binding": {
+    "target_statement": null,
+    "lean_source_sha256": null,
+    "lean_declaration": null,
+    "refutes": []
+  },
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "nacre-p2-k47",
+      "author_id": "hq-owner",
+      "decision": "accepted",
+      "note": "限充分大二幂、固定小比例预删和 K=floor√loglog N。核 P(1) 只需固定 k、H=2，标记指定一边，其余分配按 n 聚合，重色额外素可唯一恢复；H=Ω(z) 已定，点概率 1/(K+1) 抵消 Stirling 的 √w。条件于非星边后邻点各只看一条独立边，递推损失只用 Δ，先选 R 再 δ，最后排全图标记碰撞。提高列阈值时 3min(.005,α/5)<α，BV 方差上界仍只需短素到 .1，其余≤10枚。不给一般偶中心或乘积商。",
+      "reviewed_at": "2026-12-31T21:42:20Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "按颜色逆算 j=(c−i) mod K 重建两侧；用有界弱组合容斥核点质量，独立因数分解及素数枚举核九行首个成功 r，另按 gcd 分离的有理二次型核 Selberg 权。",
+      "evidence_summary": "460图33308顶点，二三重均匀和10492个取值；2^34 九行均真且平方自由、超根商正确，11小列净和全零，九个 m 各在7/19/41三档共27个有理筛型精确等于1/G。有限核不替代渐近。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "nacre-p2-k47",
+    "author_id": "hq-owner",
+    "decision": "accepted",
+    "note": "限充分大二幂、固定小比例预删和 K=floor√loglog N。核 P(1) 只需固定 k、H=2，标记指定一边，其余分配按 n 聚合，重色额外素可唯一恢复；H=Ω(z) 已定，点概率 1/(K+1) 抵消 Stirling 的 √w。条件于非星边后邻点各只看一条独立边，递推损失只用 Δ，先选 R 再 δ，最后排全图标记碰撞。提高列阈值时 3min(.005,α/5)<α，BV 方差上界仍只需短素到 .1，其余≤10枚。不给一般偶中心或乘积商。",
+    "reviewed_at": "2026-12-31T21:42:20Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "按颜色逆算 j=(c−i) mod K 重建两侧；用有界弱组合容斥核点质量，独立因数分解及素数枚举核九行首个成功 r，另按 gcd 分离的有理二次型核 Selberg 权。",
+    "evidence_summary": "460图33308顶点，二三重均匀和10492个取值；2^34 九行均真且平方自由、超根商正确，11小列净和全零，九个 m 各在7/19/41三档共27个有理筛型精确等于1/G。有限核不替代渐近。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T21:40:40Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s179-dyadic-robust-variable-packing"
+}
