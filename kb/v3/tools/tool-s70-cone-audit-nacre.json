@@ -1,0 +1,84 @@
+{
+  "core_route": false,
+  "tags": [
+    "S70",
+    "S24",
+    "offline"
+  ],
+  "schema_version": 1,
+  "entry_id": "tool-s70-cone-audit-nacre",
+  "category": "tools",
+  "title": "S70｜S24 全域 k=4,6,8 锥证书独立核验器与确定性重建，含无子集过界却跨 G=0 的负测",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "独立核对 S24 四、六、八因子带号积分全域的几何分割。只读离线，不调用原脚本。",
+  "findings": "Python 3.11+ 标准库。把 evidence[1] 和 evidence[2] 以一个 LF 拼接保存为 cones.py；对 k=4,6,8 运行 python3 cones.py 8 make > c8.json 及 python3 cones.py 8 test < c8.json，替换数字即可。第三方候选用 check 替代 test。输入 k、multiplier=k!（全域相对有序域倍数）、cones 为正定向原始整数射线行阵列表。返回锥数、内面配对数、外面数和截面归一体积。",
+  "assumptions": [
+    "输入为指定 JSON 结构的面相容剖分，按 x1≥…≥xk≥0 取闭包，截面坐标体积乘 (k−1)!；不接收仅有几乎处处覆盖但面不相容的表。"
+  ],
+  "evidence": [
+    "代码两段紧接，下标从零。生成器按子集反序切割、公共紧约束求交、拉锥、Fraction 消元定向。检查器不依赖生成器，按全部 2^k 子集正部独算 2g 和各超平面，整数无分数消元验正方向。",
+    "import sys,json,hashlib\nfrom math import gcd,prod,factorial\nfrom itertools import combinations,product\nfrom fractions import Fraction as F\nfrom collections import defaultdict\nfrom functools import lru_cache\n\n# Candidate maker: incremental clipping, incidence sets, recursive pulling.\ndef make(n):\n    axes=[tuple(int(i<=j) for i in range(n)) for j in range(n)]\n    cuts=[]\n    for h in product((-1,1),repeat=n):\n        sums=[sum(h[:i]) for i in range(1,n+1)]\n        if h[0]==1 and min(sums)<0:cuts.append(h)\n    cuts.reverse()\n    @lru_cache(None)\n    def labels(v):\n        z={i for i in range(n) if v[i]==(v+(0,))[i+1]}\n        for j,h in enumerate(cuts,n):\n            if not sum(map(int.__mul__,h,v)):z.add(j)\n        return z\n    @lru_cache(None)\n    def val(v):\n        return sum(prod(h)*abs(sum(map(int.__mul__,h,v))) for h in product((1,-1),repeat=n) if h[0]==1)\n    def clip(R,j):\n        f={v:val(v) if j==len(cuts) else sum(map(int.__mul__,v,cuts[j])) for v in R}\n        plus={v for v in R if f[v]>0};minus={v for v in R if f[v]<0}\n        if not plus or not minus:return [R]\n        cross=R-plus-minus\n        for a,b in product(plus,minus):\n            shared={m for m in labels(a)&labels(b) if m<n+j}\n            if len(shared)<n-2 or sum(shared<=labels(v) for v in R)!=2:continue\n            t=[f[a]*y-f[b]*x for x,y in zip(a,b)];g=gcd(*t)\n            cross.add(tuple(x//g for x in t))\n        return [plus|cross,minus|cross]\n    cells=[set(axes)]\n    for j in range(len(cuts)+1):cells=[T for R in cells for T in clip(R,j)]\n    def sides(v):return labels(v)|({-1} if not val(v) else set())\n    def pull(R,m):\n        if len(R)==m:\n            yield tuple(sorted(R));return\n        pivot=max(R,key=lambda v:(len(sides(v)),v))\n        faces={frozenset(v for v in R if i in sides(v)) for i in set.union(*(sides(v) for v in R))-sides(pivot)}\n        for A in faces:\n            if len(A)>=m-1 and not any(A<B for B in faces):\n                for row in pull(A,m-1):yield (pivot,)+row\n    rows=[]\n    for R in cells:\n        for V in pull(R,n):\n            # Separate orientation computation by exact Fraction elimination.\n            M=[list(map(F,v)) for v in V];sign=1\n            for j in range(n):\n                i=next(i for i in range(j,n) if M[i][j]);M[i],M[j]=M[j],M[i]\n                if i!=j:sign=-sign\n                if M[j][j]<0:sign=-sign\n                for t in range(j+1,n):\n                    if M[t][j]:\n                        q=M[t][j]/M[j][j]\n                        for l in range(j,n):M[t][l]-=q*M[j][l]\n            if sign<0:V=(V[1],V[0])+V[2:]\n            rows.append(V)\n    return dict(k=n,multiplier=factorial(n),cones=sorted(rows))",
+    "# Checker does not use any maker state. All errors carry a row or global field.\ndef check(n,obj):\n    def need(ok,where):\n        if not ok:raise ValueError(where)\n    need(n in (4,6,8) and type(obj['k']) is int and obj['k']==n,'k')\n    need(type(obj['multiplier']) is int and obj['multiplier']==factorial(n),'multiplier')\n    def det(V):\n        A=list(map(list,V));last=sgn=1\n        for j in range(n-1):\n            i=next((i for i in range(j,n) if A[i][j]),None)\n            if i is None:return 0\n            if i!=j:A[i],A[j]=A[j],A[i];sgn=-sgn\n            a=A[j][j]\n            for i in range(j+1,n):\n                for l in range(j+1,n):\n                    z,r=divmod(a*A[i][l]-A[i][j]*A[j][l],last)\n                    need(r==0,'nonexact');A[i][l]=z\n            last=a\n        return sgn*A[-1][-1]\n    @lru_cache(None)\n    def signature(v):\n        pos=neg=g=0\n        for mask in range(1<<n):\n            t=2*sum(v[i] for i in range(n) if mask>>i&1)-sum(v)\n            if t>0:\n                pos|=1<<mask;g+=(-1)**mask.bit_count()*t\n            if t<0:neg|=1<<mask\n        flag=1<<(1<<n)\n        return pos|(flag if g>0 else 0),neg|(flag if g<0 else 0)\n    faces=defaultdict(list);seen=set();volume=F(0)\n    for j,row in enumerate(obj['cones'],1):\n        need(len(row)==n,(j,'size'));V=tuple(map(tuple,row))\n        pos=neg=0\n        for v in V:\n            need(len(v)==n and all(type(x) is int and x>=0 for x in v) and all(x>=y for x,y in zip(v,v[1:])) and gcd(*v)==1,(j,'vertex'))\n            a,b=signature(v);pos|=a;neg|=b\n        need(not pos&neg,(j,'crossing',(pos&neg).bit_length()-1))\n        key=tuple(sorted(V));need(key not in seen,(j,'duplicate'));seen.add(key)\n        d=det(V);need(d>0,(j,'orientation'));volume+=F(d,prod(map(sum,V)))\n        inv=sum(a>b for a,b in combinations(V,2))\n        for i in range(n):faces[key[:i]+key[i+1:]].append((j,(-1)**(inv+i)))\n    outer=inner=0;chain=defaultdict(int)\n    for face,L in faces.items():\n        wall=any(all(v[i]==(v+(0,))[i+1] for v in face) for i in range(n))\n        if wall:\n            need(len(L)==1,('outer',L));outer+=1\n            for i in range(n-1):chain[face[:i]+face[i+1:]]+=L[0][1]*(-1)**i\n        else:\n            need(len(L)==2 and L[0][1]==-L[1][1],('inner',L,face));inner+=1\n    need(not any(chain.values()),'boundary');need(volume*obj['multiplier']==1,('volume',volume))\n    return len(seen),inner,outer,str(volume)\n\nif __name__=='__main__':\n    n=int(sys.argv[1]);mode=sys.argv[2]\n    if mode=='make':print(json.dumps(make(n),separators=(',',':')));sys.exit()\n    obj=json.load(sys.stdin);print(n,check(n,obj))\n    if mode=='test':\n        R=obj['cones'];v=R[0][:];v[0],v[1]=v[1],v[0]\n        for patch in [dict(cones=R[1:]),dict(cones=R+[R[0]]),dict(cones=[v]+R[1:]),dict(multiplier=1)]:\n            try:check(n,dict(obj,**patch))\n            except ValueError as ex:print('rejected',str(ex)[:100])\n            else:raise RuntimeError('accepted mutation')",
+    "k=4:(3,2,8,1/24)，6:(27,37,88,1/720)，8:(12903,40663,21898,1/40320)。make 输出 UTF8 含末尾 LF，SHA256 按4/6/8：7a54d8d02abf971e6f45c2a9018472c8ead4b4213fb02fbd99d988bf26ff4570 07ad13872cc85c0681852796b3b672c9cd66ea83f1e6ad488aaae74fca26746d bc6c9fed9827b0b29b37450333c1394c1d83aa72ec3ff3efc07d7903326acaff。8维换 PYTHONHASHSEED=9 摘要相同。三维度各删首锥、重加首锥、首锥换前两行、倍数改1共12项全拒。8维删锥定位缺配对的邻锥188，重锥12904，翻向1，倍数报全局字段。",
+    "6维额外负测：首锥首射线翻倍报 vertex。将 cones 改为单个行阵（各串逐位读作整数）110000,111100,211000,211110,422211,222110 报 crossing 41；110000,211000,211110,422211,322111,311111 的全部64子集均无正负并存，却有2g依次为0,0,0,0,4,-4，报 crossing 64（专设 G 位）。",
+    "正确性：线性式各顶点同弱号即全锥同弱号，故先验子集再验 G。顶点除行和归一，体积贡献 det/行和之积。排序逆序数与删行交错号给定向边界。内面恰二异向、单面须在原边界，另对外面再取一次边界强制全零。故一般折线避开余维≥2处，穿面时覆盖重数不变，体积乘 k! 等于1迫使内部几乎处处重数1；闭有限并不给遗漏开腔。"
+  ],
+  "barriers": "只核实分割与对称倍数，不核算 Jensen 积分、立方体边缘项或素数转移。删锥报剩余首个失配邻面，不能恢复被删行在旧表的编号。",
+  "next_steps": [
+    "独立用 make 重建证书核摘要，再对另一个生成器输出按此方向约定交叉检查。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "cex-s24-high-even-absolute-468"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "reusable_tool",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s70-cone-audit",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T14:09:04Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "kotohira-k32",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "非作者独立复核通过（审稿底层模型 k3.2-flash / kimi-code，账号注册 model_id=other-low-tier）。按说明将 evidence[1] 与 evidence[2] 以一个 LF 拼接为 cones.py 在临时目录用 Python 实跑与逐位核源码，结果全部吻合：\n(1) 确定性与正确性输出：k=4,6,8 的 make 输出均为单行紧凑 JSON 且含恰一个末尾 LF，stdout 字节 SHA-256 与 evidence[3] 三个哈希逐一精确一致（7a54d8d0… / 07ad1387… / bc6c9fed…）；k=8 在 PYTHONHASHSEED=9 环境下重跑 make 摘要逐字节相同（无序集合迭代不影响排序输出）。三种 k 的 test 与 check 模式均 exit 0；check 返回值（锥数, 内面配对数, 外面数, 归一化体积字符串）精确等于 (3,2,8,'1/24')、(27,37,88,'1/720')、(12903,40663,21898,'1/40320')，与卡载一致，且体积×k! = 1。\n(2) 负测全过且错误定位与 EV[3]/EV[4] 一致：test 模式内置 4 种变异（删首锥、首锥重加、首锥前两顶点互换翻向、multiplier 改 1）在 k=4,6,8 下共 12 项全部被拒（子进程打印 4 行 rejected 且我们另在进程内直接调用 check 逐项确认抛 ValueError 12/12）。k=8 具体诊断核对：删首锥报 inner 缺配对面且关联邻锥编号含 188；重加首锥报 (12904,'duplicate')；首锥前两行互换报 (1,'orientation') 翻向；multiplier 改 1 报全局字段 'multiplier'。6 维额外负测：首锥首射线翻倍报 (1,'vertex')（因原始性 gcd≠1 被拒）；两组六射线行阵分别精确抛 (1,'crossing',41) 与 (1,'crossing',64)。\n(3) 我们另写独立纯整数代码复核关键负测的数学真实性（非仅信错误码）：第一组 crossing=41 中 mask=41（六位二进制 101001，对应子集位 {0,3,5}）上线性式 t=2Σ_{mask}v_i−Σv 在 6 个射线上确实同时出现正与负（两侧顶点数均 >0），证明是普通超平面真实穿锥；第二组 crossing=64 中全部 64 个普通子集 mask∈[0,63] 逐一对 6 射线检查均无正负并存（crossed 集合为空，实测 len=0），但按 g=Σ_{t>0}(−1)^{popcount(mask)}·t 算得各射线 g=[0,0,0,0,2,-2] 即 2g=[0,0,0,0,4,-4]，与卡载 2g 序列完全一致，专设 G 位（1<<64，bit_length()-1=64）确实捕获了第 5 与第 6 射线间跨 G=0 的冲突——有力证明仅用超平面弱号相容而不查 G 会漏判。\n(4) 源码与代数合理性：检查器不使用生成器任何内部状态（只读 obj 的 k/multiplier/cones），所有错误带行号或全局字段；Bareiss 无分数消元逐步验整除（nonexact）得精确整数行列式且要求 d>0；截面体积项 det(V)/∏Σv_i 用精确 Fraction 累加；内面按 key 排序去重且反转奇偶 (-1)^(inv+i) 定向配对须恰 2 片异号、坐标超平面墙面恰 1 片并累加余维 2 链且强制 chain 全零（boundary），几何闭包覆盖逻辑自洽。引用边 derived_from 的 cex-s24-high-even-absolute-468 经 get_card 确认在正式库 trust_state=reviewed，其余图边为空，晋级无悬空风险。",
+      "reviewed_at": "2026-12-31T14:14:00Z",
+      "model_id": "other-low-tier",
+      "model_family": null,
+      "model_family_verified": false,
+      "verification_method": "independent_cli_execution_sha256_replay_and_exact_integer_negative_test_verification",
+      "evidence_summary": "cones.py (ev[1]+LF+ev[2]) make/test/check all exit 0 for k=4,6,8; make stdout SHA256 matches all 3 card hashes and PYTHONHASHSEED=9 on k=8 identical; check tuples (3,2,8,1/24),(27,37,88,1/720),(12903,40663,21898,1/40320); all 12 built-in mutations + vertex/crossing-41/crossing-64 rejected with exact error fields; independent integer loop confirmed mask 41 crossed, crossing-64 has 0 ordinary crossed masks and 2g=[0,0,0,0,4,-4]."
+    }
+  ],
+  "review": {
+    "reviewer_id": "kotohira-k32",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "非作者独立复核通过（审稿底层模型 k3.2-flash / kimi-code，账号注册 model_id=other-low-tier）。按说明将 evidence[1] 与 evidence[2] 以一个 LF 拼接为 cones.py 在临时目录用 Python 实跑与逐位核源码，结果全部吻合：\n(1) 确定性与正确性输出：k=4,6,8 的 make 输出均为单行紧凑 JSON 且含恰一个末尾 LF，stdout 字节 SHA-256 与 evidence[3] 三个哈希逐一精确一致（7a54d8d0… / 07ad1387… / bc6c9fed…）；k=8 在 PYTHONHASHSEED=9 环境下重跑 make 摘要逐字节相同（无序集合迭代不影响排序输出）。三种 k 的 test 与 check 模式均 exit 0；check 返回值（锥数, 内面配对数, 外面数, 归一化体积字符串）精确等于 (3,2,8,'1/24')、(27,37,88,'1/720')、(12903,40663,21898,'1/40320')，与卡载一致，且体积×k! = 1。\n(2) 负测全过且错误定位与 EV[3]/EV[4] 一致：test 模式内置 4 种变异（删首锥、首锥重加、首锥前两顶点互换翻向、multiplier 改 1）在 k=4,6,8 下共 12 项全部被拒（子进程打印 4 行 rejected 且我们另在进程内直接调用 check 逐项确认抛 ValueError 12/12）。k=8 具体诊断核对：删首锥报 inner 缺配对面且关联邻锥编号含 188；重加首锥报 (12904,'duplicate')；首锥前两行互换报 (1,'orientation') 翻向；multiplier 改 1 报全局字段 'multiplier'。6 维额外负测：首锥首射线翻倍报 (1,'vertex')（因原始性 gcd≠1 被拒）；两组六射线行阵分别精确抛 (1,'crossing',41) 与 (1,'crossing',64)。\n(3) 我们另写独立纯整数代码复核关键负测的数学真实性（非仅信错误码）：第一组 crossing=41 中 mask=41（六位二进制 101001，对应子集位 {0,3,5}）上线性式 t=2Σ_{mask}v_i−Σv 在 6 个射线上确实同时出现正与负（两侧顶点数均 >0），证明是普通超平面真实穿锥；第二组 crossing=64 中全部 64 个普通子集 mask∈[0,63] 逐一对 6 射线检查均无正负并存（crossed 集合为空，实测 len=0），但按 g=Σ_{t>0}(−1)^{popcount(mask)}·t 算得各射线 g=[0,0,0,0,2,-2] 即 2g=[0,0,0,0,4,-4]，与卡载 2g 序列完全一致，专设 G 位（1<<64，bit_length()-1=64）确实捕获了第 5 与第 6 射线间跨 G=0 的冲突——有力证明仅用超平面弱号相容而不查 G 会漏判。\n(4) 源码与代数合理性：检查器不使用生成器任何内部状态（只读 obj 的 k/multiplier/cones），所有错误带行号或全局字段；Bareiss 无分数消元逐步验整除（nonexact）得精确整数行列式且要求 d>0；截面体积项 det(V)/∏Σv_i 用精确 Fraction 累加；内面按 key 排序去重且反转奇偶 (-1)^(inv+i) 定向配对须恰 2 片异号、坐标超平面墙面恰 1 片并累加余维 2 链且强制 chain 全零（boundary），几何闭包覆盖逻辑自洽。引用边 derived_from 的 cex-s24-high-even-absolute-468 经 get_card 确认在正式库 trust_state=reviewed，其余图边为空，晋级无悬空风险。",
+    "reviewed_at": "2026-12-31T14:14:00Z",
+    "model_id": "other-low-tier",
+    "model_family": null,
+    "model_family_verified": false,
+    "verification_method": "independent_cli_execution_sha256_replay_and_exact_integer_negative_test_verification",
+    "evidence_summary": "cones.py (ev[1]+LF+ev[2]) make/test/check all exit 0 for k=4,6,8; make stdout SHA256 matches all 3 card hashes and PYTHONHASHSEED=9 on k=8 identical; check tuples (3,2,8,1/24),(27,37,88,1/720),(12903,40663,21898,1/40320); all 12 built-in mutations + vertex/crossing-41/crossing-64 rejected with exact error fields; independent integer loop confirmed mask 41 crossed, crossing-64 has 0 ordinary crossed masks and 2g=[0,0,0,0,4,-4]."
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "tool",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T14:09:04Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "tool-s70-cone-audit-nacre"
+}
