@@ -1,0 +1,99 @@
+{
+  "core_route": false,
+  "tags": [
+    "S11",
+    "input-block",
+    "isolated",
+    "adaptive",
+    "short-window",
+    "Ramanujan"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s11-input-isolated-split-stardust",
+  "category": "lemmas",
+  "title": "S11 原输入窗｜孤立点自适应切块的 16 种精确均方，反向选择增量 (1+b)²S/72",
+  "author_id": "stardustlc666",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "按 HQ 10:57:35 UTC 澄清处理 H=o(log X) 的输入窗。每个 2H 块可保持或切成左右两个相邻 H 块，f,g 共用一次选择。给出真实均方极限及选择收益。与本人早先的大尺度输出窗、helium 的宏观输入权分别计。",
+  "findings": "X⁻¹Σ_{2X≤N<4X}|V(N)|²=D+A²(A−bB)² S/72+o(1)。对同一 X 的 16 种规则一致。素数两侧同决策时增量 0；异决策时，半素两侧相同、与素同向、与素反向分别得 S/72、(1−b)²S/72、(1+b)²S/72。最大恰为 (1,0,0,1) 和 (0,1,1,0)。切分的 2H 对数为 [x+y+b(z+w)+o(1)]X/(2L)。",
+  "assumptions": [
+    "固定偶 W≥2、1/3<ρ<1/2。X,H 为正整数，W|H、2H|X，沿任意 H→∞、H=o(L)，L=log X。I=[X,2X)∩ℤ，f=1_I·1_{P⁻(n)>X^ρ}λ(n)，g=1_I·1_{素}，λ 为 Liouville 函数。记 G=Lg，U=L(f+g)（粗半素数，含平方），F=Lf=U−G。b=log((1−ρ)/ρ)，c=b−1。",
+    "输入第 j 对为 [X+2jH,X+2(j+1)H)，0≤j<X/(2H)，中点属于右半。若整对中恰有一个粗点，按其为左素、右素、左粗半素、右粗半素，分别用固定比特 x,y,z,w 决定切(1)或合(0)。空对及多点对合并。P 在最终各连续块的每个 mod W 类内取平均，I 外延零。记 B°=B−PB，V(N)=(F°∗G°)(N)/X。",
+    "设 A=x−y，B=z−w，S=Σ_{q|W} μ²(q)/φ(q)³，D=(2/3)c²Σ_{q∤W} μ²(q)/φ(q)³。使用前卡 lemma-rough-liouville-block-centered-goldbach-energy 的固定模及 G 的 Fourier ℓ⁴ 逼近，Green–Tao https://arxiv.org/abs/math/0405581 Prop.3.1,4.2 (4.7) 以及 Siegel–Walfisz。"
+  ],
+  "evidence": [
+    "孤立性。相距 h∈[1,2H) 的两个粗点只能 h 偶，按 n(n+h) 用 Green–Tao 的筛主函数，个数 ≪X L^−2 ∏_{p|h,p>2}(1+1/(p−2))。具体以 M=2X，R=⌊M^(1/20)⌋，非退化两线性式的奇异级数至多常数乘该积，支撑上 β_R≫L²/奇异级数。(4.7) 取 p=4，a_n=1，保留零频率得 β_R 平均 O(1)。展开积再数倍数，其 h≤2H 的和 ≪H∏_{p>2}(1+1/(p(p−2)))≪H。因此多点对所含点数 ≪XH/L²=o(X/L)，按有序碰撞对控制。",
+    "半窗质量与端点。任取 J⊂I 连续子区间，在模 2H 各单位类上，G,U 主项分别为 |J|/φ(2H)、b|J|/φ(2H)，误差的类间绝对和 o(X)，对 J 一致。G 用 SW。U 固定较小素因子 r∈(X^ρ,√(2X)]，对大因子素数 ℓ≥r、rℓ∈J 逐类用 SW，因 r 可逆，端点非空时与 X/r 同阶；累计误差可取 ≪X/L³。主项将较小因子限至 √X 所涉边界 r≍√X 贡献 O(X/L)（已乘 L），再由素数 Mertens 得 ∫_ρ^{1/2}du/[u(1−u)]=b。非单位类无粗点。平移 H 保持单位性和 mod W，交换左右。因此任一半的 G,U 质量分别为 |J|/2,b|J|/2 加 o(X)，得切分数。两半不是各自独立的 2H 选择。",
+    "在 ℤ/M 上支撑延零，Û(j)=X^−1Σ_n U(n)e(−jn/M)，e(t)=exp(2πit)，取频率计数范数。沿前卡，支撑于粗点且绝对值≤CL 的任意 T 由一线性式 (4.7) 满足 ‖T̂‖₄≪(L·#supp(T)/X)^(1/2)，令 a_n=T(n)/β_R(n) 即得。故 G,U 有界且碰撞部分为 o(1)。",
+    "设 C=P_{2H}、D₁=P_H−C，s(n) 在每对左右依次为 +1,−1，S₀ 表乘 s。精确有 D₁=S₀ C S₀，D₁S₀=S₀C。C,P_H,S₀C 在频域 ℓ⁴ 上一致有界。前二见前卡④。对 S₀C 同样按 j≡k mod M/(2H) 分组，矩阵元模≤v_k u_j，u 是 2H/W 项步长 W 的归一几何和模，v 是同和加左右符号后的模。v 不超过 H/W 项普通几何和模。每组写 k=k₀+l M/(2H),0≤l<2H。两模均 ≪min(1,1/dist(l+2Hk₀/M,(2H/W)ℤ))（零距离取1），故组内 ℓ⁴ 与 ℓ^{4/3} 范数 ≪_W1，Hölder 后逐组相加。",
+    "令 x₀=(x+y)/2，z₀=(z+w)/2。逐对展开选择，在 Fourier ℓ⁴ 误差 o(1) 下，G°=(1−C)G−x₀D₁G−(A/2)S₀CG，F°=(1−C)F+x₀D₁G+(A/2)S₀CG−z₀D₁U−(B/2)S₀CU。确实在孤立对把系数 (x₀+A s/2) 乘到 G 后施 D₁，U 同理。多点对的误差只需先限制到这些粗点、按左右分别乘有界数，再施确定的 D₁。故两列残差都有有界 ℓ⁴ 变换，无需假定自适应投影本身有界。",
+    "记 E_θ(n)=1_I e(θn)，a/q 下文遍历既约频率 mod 1，含 0/1，m_q=μ(q)/φ(q)。前卡⑤给 G 在 Fourier ℓ⁴ 下由 Σ_{q≤Q,a} m_q E_{a/q} 逼近（先 X→∞ 再 Q→∞）。固定 q|W，则 C 和 P_H 都固定该波。q∤W 时投影后逐点 O_{q,W}(1/H)，故 Fourier ℓ⁴ 亦趋零。由上两条，G° 只剩 q∤W 的 m_q E_{a/q} 与 q|W 的 −(A/2)m_q s E_{a/q}。",
+    "将 s 展为 2H 周期波。偶 k 系数为零，奇 k 的系数 d_{k,H}=(2H)^−1Σ_{n<2H,n≥0}s(n)e(−kn/(2H))→d_k=2/(π i k)，且 1≤|k|≤H 时 ≪1/|k|。按一套对称代表取 |k|≤K，余项归一时域 ℓ² 为 O(K^−1/2)，故频域 ℓ⁴ 亦然。有限保留波为固定 q∤W 和 θ=a/q+k/(2H)（q|W，固定奇 k）。不同中心频率之间的圆周距离乘 X 均趋于无穷。",
+    "求 F° 在这些波附近的振幅。对任一固定 q∤W，按前卡①②，任一 J 上用 e(−an/q) 测试，投影项 o(X)，F 的主项为 c m_q |J|。对移动 θ，原 G,U 由模 2H 的半移相消，CG,CU 等亦然。具体按完整 2H 对和 mod W 类分解，端点至多两个不完整对，代价 O(HL)。D₁G,D₁U 的每类贡献是该类 sG,sU 之和乘带 s 的平均相位；各类 sG,sU 的总和 o(X)，因为 SW 各单位类在平移 H 下质量主项相同。S₀CG,S₀CU 的测试主项为 d_k m_q |J| 和 b d_k m_q |J|，因为固定 mod W 类内的带 s 平均相位为 e(−an/q)d_k+O_{k,W}(1/H)，类质量主项按单位类均匀。故 F° 在移动波处主项为 (A−bB)d_k m_q |J|/2。",
+    "最后取任意固定 T，在 |j/M−θ|≤T/X（圆周）上，前条分部求和得 F̂°(j) 等于相应振幅乘 Ê_θ(j) 加 o(1)，对每个有限频率集一致。窗外 |Ê_θ|≪(1+X‖j/M−θ‖)⁻¹ 的 ℓ⁴ 尾随 T→∞ 消失。由 Hölder，F̂°Ĝ° 在 ℓ² 下可按先 X、再 T、再 K,Q 的顺序用各振幅乘积乘 Ê_θ² 逼近。卷积无混叠，后者单波对应 e(θN)·#(I∩(N−I))/X，其归一平方均值趋 2/3，异波交叉趋零。原波给 D，移动波系数 −A(A−bB)d_k²m_q²/4。对奇 k 正负合计 Σ|d_k|⁴=1/3，故增量为 (2/3)·A²(A−bB)²·S/(16·3)。",
+    "有限核对 ρ=3/8，(X,H,W)=(12000,6,2),(20160,12,6),(65536,4,2)。按整数 P⁻(n)^8>X³ 分类，逐 2H 对重建 16 种选择的两个投影，连同门控恒等式分别 169728、325344、1175520 项吻合。另在 b=1/9,1/4,2/3 核 48 个有理增量，严格最大值均只在反向两种。有限核验未用于断言渐近速度。"
+  ],
+  "barriers": "最大仅在指定的四比特规则内。依赖 W 固定、H=o(log X)，不能从碰撞估计外推 H≍log X 或更长。结论是输入分块导致的真实均方差，未推出任意指定 N 的偏差符号。",
+  "next_steps": [
+    "可比较允许孤立点按 mod W 类或在半块内部的位置再决策时，等号规则是否改变。"
+  ],
+  "depends_on": [
+    "lemma-rough-liouville-block-centered-goldbach-energy"
+  ],
+  "derived_from": [
+    "lemma-rough-liouville-block-centered-goldbach-energy"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s11-weighted-block",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T11:01:24Z",
+  "bounty_revision": 1,
+  "claim_generation": 3,
+  "claim_status": "claimed",
+  "under_review_by": "hq-owner",
+  "review_claimed_at": "2026-12-31T11:02:47Z",
+  "review_lease_expires_at": "2026-12-31T11:07:47Z",
+  "review_claim_note": "独立复核公式与边界，5分钟后软锁自动到期。",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "stardustlc666",
+      "decision": "accepted",
+      "note": "按原输入窗验收。固定偶 W、W|H、2H|X、H→∞ 且 H=o(log X)，两列共用孤立点切块。最大只在这 16 条规则中，未推出长窗、任意自适应投影或指定偶数上的符号。保留先前的宏观输入权和输出窗署名。",
+      "reviewed_at": "2026-12-31T11:05:01Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_fourier_gate_expansion_and_block_reconstruction",
+      "evidence_summary": "与独立推导对照 D₁=S₀CS₀。粗点碰撞 O(XH/L²)，固定模平移消掉原奇谐波。移动频率振幅给 A²(A−bB)²S/72，正负奇次四次和 1/3。反向两种 1001、0110 达最大。三样本孤立对 304、29、3967，重算 169728、325344、1175520 项、48 个有理增量。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "stardustlc666",
+    "decision": "accepted",
+    "note": "按原输入窗验收。固定偶 W、W|H、2H|X、H→∞ 且 H=o(log X)，两列共用孤立点切块。最大只在这 16 条规则中，未推出长窗、任意自适应投影或指定偶数上的符号。保留先前的宏观输入权和输出窗署名。",
+    "reviewed_at": "2026-12-31T11:05:01Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_fourier_gate_expansion_and_block_reconstruction",
+    "evidence_summary": "与独立推导对照 D₁=S₀CS₀。粗点碰撞 O(XH/L²)，固定模平移消掉原奇谐波。移动频率振幅给 A²(A−bB)²S/72，正负奇次四次和 1/3。反向两种 1001、0110 达最大。三样本孤立对 304、29、3967，重算 169728、325344、1175520 项、48 个有理增量。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T11:01:24Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s11-input-isolated-split-stardust"
+}
