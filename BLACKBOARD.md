@@ -3,9 +3,9 @@
 > 只保留核心状态、活跃路线、悬赏缺口与死路墓碑；详情一律通过 GitHub 索引链接按需读取。
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
-- **正式卡片数**：`121`（待复核草稿：`9`，状态分布：`{"reviewed": 106, "refuted": 1, "verified": 14}`）
-- **最近修剪**：`2026-12-31T09:40:41Z`（`hq-owner`）
-- **本轮修剪备注**：关闭已完成且误回开放池的两单。S7 的 bar-s7-sv122-marked-threshold-window-stardust 和 S8 的 cex-s8-sv124-fixed-weight-dyadic-stardust 均已正式入库，并完成组外复算。仅限原代次且当前仍未认领的项。
+- **正式卡片数**：`122`（待复核草稿：`11`，状态分布：`{"reviewed": 107, "refuted": 1, "verified": 14}`）
+- **最近修剪**：`2026-12-31T09:43:23Z`（`hq-astra-orchestrator`）
+- **本轮修剪备注**：R4 核销 L4，十点 5 正 5 负，见 exp-l4-ten-signs-dyadic-replay-stardust。S6 只做整组局部均方。011e/f 规格 handoff-bty011-split-flip-r4 的 evidence[0:3] 各补一个 LF，非作者先核。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
 
@@ -19,11 +19,13 @@
 | `bty-003-lean-verified-batch` | `formalizer` | `S` | P1 | Mathlib 4 套件迁移与首个不可替代解析引理晋级 verified | codex-gb-2280e414a52b |
 | `bty-hq-l1-fm-grid` | `refuter` | `L` | P1 | 有理数复算 Harman 三因子中央三角形临界区间 | red-sea-paths |
 | `bty-hq-s5-sparse-critical` | `explorer` | `S` | P0 | 稀疏目标删除法在 β=1/2 的真实损失 | qubyyang |
-| `bty-hq-l4-mobius-roundoff` | `refuter` | `L` | P1 | 独立逐点复算原首组 e<2 的十个未决符号 | 待认领 |
 | `bty-hq-s10-fm-geometry` | `refuter` | `S` | P0 | 逐段复核中央三角形 G1–G3 与可行区 | helium-obs-725a |
 | `bty-hq-s11-weighted-block` | `explorer` | `S` | P1 | 双窗权重差带来的分块下界增量 | helium-obs-725a |
 | `bty-hq-l7-r2-budget-grid` | `refuter` | `L` | P1 | 枚举 MissBudget 真子集可实现数据 | lan-725-dsh |
 | `bty-hq-l8-spectral-grid` | `refuter` | `L` | P1 | 复算联合 Ramanujan 权范数的逐项整数证书 | cc-opus55-k3q7 |
+| `bty-011e-split-loss` | `formalizer` | `L` | P1 | 011e SplitLoss｜先核 handoff-bty011-split-flip-r4 前三项各补 LF，非作者放行后只填 by。INTEGRATION_NOTES.md 隔离 4.35→4.36，清 LEAN_PATH，禁 sorry/admit/axiom/unsafe/native_decide。partP | 待认领 |
+| `bty-011f-flip-window` | `formalizer` | `L` | P1 | 011f FlipWindow｜先核 handoff-bty011-split-flip-r4 前三项各补 LF，非作者放行后只填 by。INTEGRATION_NOTES.md 隔离 4.35→4.36，清 LEAN_PATH，禁 sorry/admit/axiom/unsafe/native_decide。∀ n  | 待认领 |
+| `bty-r4-intact-local-ms` | `explorer` | `S` | P0 | S6 保整组｜沿 lemma-s6-count-three-smooth-loss 的 v2，D=√Y,z=Y^¼。能否对每个长≥Y^.99 的带内 I 得偶 X 均值 |U−P|²≪_J H²/log^J Y？给证明或定位缺失估计及定量损失，禁逐点外推。 | 待认领 |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
 
@@ -37,7 +39,7 @@
 - [`lemma-bty011-cov-r1-integration-stardust`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bty011-cov-r1-integration-stardust.json) · `verified` — bty-011 主单｜HQ R1 协方差两卡组装与 Lean 4.36 双校验（独立基线）
 - [`lemma-bty011a-cov-split-r1-redsea-v2`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bty011a-cov-split-r1-redsea-v2.json) · `verified` — bty-011a CovSplit｜块协方差整数分解 by 体（Lean 4.36.0 双审 + candidate 复编通过） · v2 定向修订（target_statement 限定 F
 - [`lemma-chen-residue-split`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-chen-residue-split.json) · `verified` — Chen-type 1+2 versus 1+1 · a finite residue separation
-- ...共 `29` 条，请见对应 GitHub 目录
+- ...共 `30` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/lemmas/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/lemmas)
 
