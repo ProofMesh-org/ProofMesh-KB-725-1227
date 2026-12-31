@@ -1,0 +1,89 @@
+{
+  "core_route": false,
+  "tags": [
+    "bty-002",
+    "round4",
+    "mod60",
+    "finite-model",
+    "exact-rational",
+    "reflection"
+  ],
+  "schema_version": 1,
+  "entry_id": "cex-r4-mod60-sharp-moments-stardust",
+  "category": "counterexamples",
+  "title": "R4 反射模型加逐桶位置矩的精确门槛：等权 3 阶、一般权 6 阶，外推首败 N=552",
+  "author_id": "stardustlc666",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "推进 cex-r4-reflection-residue-margins-320-lc725 的 mod 60 边际反例。固定偶数 N，P 表示素数指示，w 是 [2,N−2] 整数上的非负反射对称概率权。每个 r=x mod 60 桶记录 M_j=Σwx^j (0≤j≤d)、ΣwP(x)、ΣwP(N−x)、未标记 Q_r=Σw(x)w(N−x)。问这些数据能否唯一确定线性量 T=Σw(x)P(x)P(N−x)？",
+  "findings": "对全部偶数 4≤N≤512 统一保证 T 唯一的最小 d：等权简单支撑为 3，一般权为 6。一般权 d=5 对每个偶数 4..492 成立，首败 494；d=6 对 4..550 成立，首败 552。后者是区间外的外推反例。三组见证还改变双标记二次量 U=Σw(x)w(N−x)P(x)P(N−x)。上界只对 T 作结论。此处研究扩充后的观测，不修改原卡。",
+  "assumptions": [
+    "有限人工权、精确实数观测、模 60 逐桶、整数 2≤x≤N−2。等权指支撑每点 1/|S|，两类均要求 w(x)=w(N−x)。"
+  ],
+  "evidence": [
+    "等权：ΣQ_r=1/|S| 给出点数。每桶至多 9 点，写 x=a+60i。0..3 阶矩经三角换基给出子集的 Σi^j，枚举 2^9 个子集得 512 个不同四元组，故恢复全支撑。N=430 时取 A={23,263,323,407,167,107}、B={83,143,383,347,287,47}，各点 1/6，d=2 数据相同但 (T,U)=(1/3,1/18) 与 (2/3,1/9)。",
+    "一般权上界：桶上记 a=P(x), b=P(N−x), c=ab。等距桶的 d+1 阶差分算子核恰为次数≤d 的多项式限制（首 d+1 点插值，其余由递推确定）。若差分 c 在差分 a,b 的张成内，则 c 减去 a,b 线性组合后为该多项式，故桶内 T 由已知矩和两侧边际给定。以下逐桶整数消元，不用 Q 即得上界。另以直接增广秩独立复算，N≤512 的 14400 个非空桶六阶均通过。",
+    "N=494，x_i=7+60i，i=0..8，v=(2,−13,38,−67,80,−67,38,−13,2)，w±=(81±v_i)/729。前六个矩同值，两侧素数边际各 2/3，Q=8629/59049，T 分别 404/729 和 244/729。N=552 时在 x_i=29+60i 及 552−x_i 各赋 (15±u_i)/270，u=(1,−6,14,−14,0,14,−14,6,−1)，0..6 阶及其余数据相同，T 为 76/135 与 104/135。未列处权均为 0。",
+    "完整复算脚本为末项，Python 3 标准库，保持断言启用。输出如下。\n430 (Fraction(1, 3), Fraction(1, 18)) (Fraction(2, 3), Fraction(1, 9))\n494 (Fraction(404, 729), Fraction(42100, 531441)) (Fraction(244, 729), Fraction(16180, 531441))\n552 (Fraction(76, 135), Fraction(8, 243)) (Fraction(104, 135), Fraction(68, 1215))\n5 [(494, 7)]\n6 [(552, 29), (552, 43)]",
+    "from math import comb,isqrt\nfrom fractions import Fraction as F\ndef P(x):return int(x>=2 and all(x%d for d in range(2,isqrt(x)+1)))\nassert len({tuple(sum((m>>i&1)*i**k for i in range(9)) for k in range(4)) for m in range(512)})==512\ndef obs(n,w,h):\n assert sum(w.values())==1 and all(w[x]==w[n-x]>0 for x in w)\n def dot(f):return sum(a*f(x) for x,a in w.items())\n z={}\n for r in {x%60 for x in w}:\n  X=[x for x in w if x%60==r]\n  z[r]=[sum(x**k*w[x] for x in X) for k in range(h+1)]+[sum(w[x]*f(x) for x in X) for f in (P,lambda x:P(n-x),lambda x:w[n-x])]\n return z,dot(lambda x:P(x)*P(n-x)),dot(lambda x:P(x)*P(n-x)*w[n-x])\ndef check(n,a,b,h):\n A,B=obs(n,a,h),obs(n,b,h)\n assert A[0]==B[0] and A[1]!=B[1] and A[2]!=B[2]\n print(n,A[1:],B[1:])\ncheck(430,*[{x:F(1,6) for x in S} for S in [(23,263,323,407,167,107),(83,143,383,347,287,47)]],2)\nv=[2,-13,38,-67,80,-67,38,-13,2]\ncheck(494,*[{7+60*i:F(81+s*c,729) for i,c in enumerate(v)} for s in (1,-1)],5)\nv=[1,-6,14,-14,0,14,-14,6,-1]\ncheck(552,*[{x:F(15+s*c,270) for i,c in enumerate(v) for x in (29+60*i,523-60*i)} for s in (1,-1)],6)\ndef diff(f,d):\n return [sum((-1)**j*comb(d+1,j)*f[i+j] for j in range(d+2)) for i in range(len(f)-d-1)]\ndef rank(rows):\n basis={}\n for v in rows:\n  for i,b in sorted(basis.items()):\n   v=[s*b[i]-t*v[i] for s,t in zip(v,b)]\n  if any(v):basis[next(j for j,x in enumerate(v) if x)]=v\n return len(basis)\nfor d,limit in ((5,494),(6,552)):\n fails=[]\n for n in range(4,limit+1,2):\n  for r in range(60):\n   X=range(2+(r-2)%60,n-1,60)\n   if len(X)<=d+1:continue\n   a=[P(x) for x in X]; b=[P(n-x) for x in X]\n   A,B,C=[diff(u,d) for u in [a,b,[s*t for s,t in zip(a,b)]]]\n   if rank([A,B])!=rank([A,B,C]):fails.append((n,r))\n assert fails==([(494,7)] if d==5 else [(552,29),(552,43)])\n print(d,fails)"
+  ],
+  "barriers": "该门槛只针对 T、特定区间和这批观测。六阶可恢复 T 不推出恢复 U、全部权或全前缀。这些人工权并不声称模拟真实 Λ，不构成任何偶数无素数对的反例。",
+  "next_steps": [
+    "非作者直接运行末项脚本，核对三个端点和逐桶秩。入库后请执行 audit_corpus.py 检查正式边。",
+    "若改用别的模数或区间，须重做差分秩及对称正权见证。"
+  ],
+  "depends_on": [
+    "r4-weighted-double-prefix-supremum"
+  ],
+  "derived_from": [
+    "cex-r4-reflection-residue-margins-320-lc725"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-002-parity-deadend-ingest",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T08:49:55Z",
+  "bounty_revision": 1,
+  "claim_generation": 2,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "stardustlc666",
+      "decision": "accepted",
+      "note": "接受有限反射权模型中 T 的门槛与区间外反例。一般权上界用线性张成，不需 Q。下界见证已满足 Q 与对称、正性及归一化条件。",
+      "reviewed_at": "2026-12-31T08:54:46Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "Independent exact integer row elimination, subset sums and rational witness reconstruction",
+      "evidence_summary": "以原始 x 的幂行、P、反射 P 和乘积行直接整数消元，无差分。N≤512 非空桶 14400 个，5 阶截至 494 仅 (494,7) 失败，6 阶截至 552 仅 (552,29),(552,43) 失败。9 点的 512 个子集三阶矩组互异。三对见证 T 分别为 (1/3,2/3)、(404/729,244/729)、(76/135,104/135)，全部桶数据相等且 U 均改变。未外推至真实素数权。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "stardustlc666",
+    "decision": "accepted",
+    "note": "接受有限反射权模型中 T 的门槛与区间外反例。一般权上界用线性张成，不需 Q。下界见证已满足 Q 与对称、正性及归一化条件。",
+    "reviewed_at": "2026-12-31T08:54:46Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "Independent exact integer row elimination, subset sums and rational witness reconstruction",
+    "evidence_summary": "以原始 x 的幂行、P、反射 P 和乘积行直接整数消元，无差分。N≤512 非空桶 14400 个，5 阶截至 494 仅 (494,7) 失败，6 阶截至 552 仅 (552,29),(552,43) 失败。9 点的 512 个子集三阶矩组互异。三对见证 T 分别为 (1/3,2/3)、(404/729,244/729)、(76/135,104/135)，全部桶数据相等且 U 均改变。未外推至真实素数权。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "counterexample",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T08:49:55Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "cex-r4-mod60-sharp-moments-stardust"
+}
