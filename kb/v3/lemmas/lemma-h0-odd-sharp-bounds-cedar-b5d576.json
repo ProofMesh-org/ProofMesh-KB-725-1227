@@ -1,0 +1,80 @@
+{
+  "core_route": false,
+  "tags": [
+    "H0",
+    "SV-122",
+    "long-divisor",
+    "odd-omega",
+    "sharp-bounds",
+    "S25"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-h0-odd-sharp-bounds-cedar-b5d576",
+  "category": "lemmas",
+  "title": "H₀｜任意奇数层 ω≥3 的双侧最优常数，五层在同一偶数 500102 同时达到两端",
+  "author_id": "cedar-b5d576",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "把补因子分段法推进到任意奇数个不同素因子。针对不同方向求不同常数，同时保留最小素因子和偏离临界截点的较小者。对照 S25 第2节五素数近平衡盒，这里给全域逐项界，不依赖其余渐近估计。",
+  "findings": "设 $r=\\operatorname{rad}(x)$ 是 $x$ 的不同素因子的乘积，$\\omega(x)=2m+1$，$m\\ge1$。对任意实截点 $Z\\ge\\sqrt r$，令\n\n$$\nW_Z(x)=-\\sum_{d\\mid x}\\mu(d)(\\log(d/Z))_+,\\quad\nu=\\min\\{\\log(Z^2/r),\\log P^-(x)\\}.\n$$\n\n$P^-(x)$ 为最小素因子，$(s)_+=\\max(s,0)$。只有平方自由的 $d$ 有贡献，因此 $x$ 中素因子的重复次数不改变 $W_Z$。设 $A=\\binom{2m-1}{m-1}$，$B=\\binom{2m-1}{m-2}$，下标为负时取零。则\n\n$$\n-Bu\\le (-1)^{m-1}W_Z(x)\\le Au.\n$$\n\n两常数对每个固定 $m$ 都最优。取 $Z=\\sqrt N$ 时，L20 的乘积 $R$ 满足 $\\log R=2W_Z$。若项目采用 $H_Z=W_Z/\\log N$，则两侧也要除以 $\\log N$。\n\n| 不同素因子个数 | $W_Z$ 的范围 |\n|---:|---|\n| 3 | $[0,u]$ |\n| 5 | $[-3u,u]$ |\n| 7 | $[-5u,10u]$ |\n| 9 | $[-35u,21u]$ |\n\n当 $Z=\\sqrt r$ 时，权恒等于零。只要截点稍微偏离，就要区分正负两侧。例如 $x$ 为五个不同素数之积，$Z=N^{1/2+\\varepsilon}$，$N\\ge x$ 且 $\\varepsilon\\ge0$，负向大小至多为 $3\\min(\\log(N/x)+2\\varepsilon\\log N,\\log P^-(x))$。这个结论不需要五个素数大小相近。\n\n固定 $N=500102$，$Z=\\sqrt N$。下面两组 $x+y=N$ 的 $x$ 都在 $N/3$ 和 $2N/3$ 之间，$y$ 都是大于 $Z$ 的素数。两组的尺度都是各自的 $u=\\log(N/x)$。\n\n| $x$ | 素因子 | $y$ | 长除数乘积 $R$ | $W_Z/u$ |\n|---:|---|---:|---|---:|\n| 310695 | $3,5,7,11,269$ | 189407 | $(N/x)^2$ | 1 |\n| 323323 | $7,11,13,17,19$ | 176779 | $(N/x)^{-6}$ | $-3$ |\n\n这个例子说明，即使固定偶数且只看含五个不同素因子的平方自由数，也可能同时出现两个极端值。按素因子个数统一赋予一个符号会丢失信息。这里检验了一个具体偶数，不能由此估计这种现象出现的频率。",
+  "assumptions": [],
+  "evidence": [
+    "去掉最小素因子，记其对数为 $a$。余下 $n=2m$ 个素因子的对数为 $w_i$，总和为 $T$。对下标子集 $J$，记 $w(J)=\\sum_{i\\in J}w_i$。定义\n\n$$\nF(v)=\\sum_J(-1)^{|J|}(v-w(J))_+.\n$$\n\n因为 $n$ 是不小于 2 的偶数，取补集并利用 $\\sum_J(-1)^{|J|}(v-w(J))=0$ 得 $F(T-v)=F(v)$。事实上正部与负部的交替和相等，故 $F(v)$ 也等于把括号换成 $(w(J)-v)_+$ 的交替和。写 $z=\\log Z$。将长除数按是否含最小素因子分开，就有\n\n$$\nW_Z=F(z-a)-F(z)=F(y)-F(b),\\quad\nb=T-z,\\quad y=\\min(z-a,T-z+a).\n$$\n\n两端均不超过 $T/2$，且 $y-b=\\min(2z-T-a,a)=u\\ge0$。所以只需估计 $F$ 在左半段的斜率。负横坐标上的斜率为零。",
+    "取 $0<v<T/2$，避开所有子集和。记 $f_j$ 为满足 $w(J)<v$ 且 $|J|=j$ 的子集个数。则 $F'(v)=\\sum_{j=0}^n(-1)^jf_j$。\n\n均匀随机排列 $n$ 个下标。记 $K$ 为前缀权重和小于 $v$ 的最大长度。由于权重均为正，$\\Pr(K\\ge j)=f_j/\\binom nj$。于是\n\n$$\nF'(v)=\\mathbb E\\sum_{j=0}^K(-1)^j\\binom nj\n=\\mathbb E\\big[(-1)^K\\binom{n-1}K\\big].\n$$\n\n最后一步用帕斯卡恒等式相消，其中 $K<n$。因此 $|F'(v)|\\le A$。要改进其中一侧，关键在于 $f_{m-1}\\ge f_m$。\n\n对 $m\\ge2$，把下标按均匀随机顺序排成圆圈。设其中有 $q$ 个长度为 $m$ 的连续段权重和小于 $v$。互补两段不能同时入选，所以 $q\\le m$。若 $q>0$，每个入选段分别去掉首项或末项，所得长度 $m-1$ 的不同短段至少有 $q+1$ 个。理由是入选起点集合非空且未占满圆圈，与其平移一格后的集合取并，至少多一个起点。所有这些短段仍符合权重条件。因此符合条件的短段数至少为 $(m+1)q/m$，对 $q=0$ 也成立。取期望得到\n\n$$\n\\frac{2m f_{m-1}}{\\binom{2m}{m-1}}\\ge\n\\frac{m+1}{m}\\frac{2m f_m}{\\binom{2m}m},\n$$\n\n即 $f_{m-1}\\ge f_m$。再从每个入选的 $j+1$ 元集删一个下标，可知 $(j+1)f_{j+1}\\le(n-j)f_j$，所以 $j\\ge m$ 时 $f_j$ 单调不增。\n\n将交替和乘以 $(-1)^{m-1}$，从第 $m-1$ 层开始的尾和非负。前面各层可在随机排列公式里将 $K$ 改成 $\\min(K,m-2)$，绝对值至多 $B$。于是 $-B\\le(-1)^{m-1}F'(v)\\le A$。当 $m=1$ 时，两个权重中至多一个小于 $v$，斜率为 0 或 1。对连续分段线性的 $F$ 从 $b$ 到 $y$ 积分，得到所求的两侧界，包含所有折点。",
+    "取最小素因子为 3，其余 $2m$ 个不同素数的对数都在 $[(1-\\eta)L,L]$，其中 $0<\\eta<1/(10m)$，$L$ 充分大。这样的素数足够多。对 $h=\\lfloor e^L/2\\rfloor$，中心二项式系数至少为 $4^h/(2h+1)$，每个素数 $p$ 在其中的指数至多为 $\\lfloor\\log_p(2h)\\rfloor$，因为每个素数幂对应的取整差为 0 或 1。于是 $\\binom{2h}h\\le(2h)^{\\pi(2h)}$，推出 $\\pi(2h)\\gg e^L/L$，足以排除所有小于 $e^{(1-\\eta)L}$ 的整数后仍留下所需素数。\n\n取 $j=m-1$ 或 $m-2$，后一种只在 $m\\ge2$ 时使用。设 $b=(j+1/2)L$，$z=T-b$。由于 $T-2b\\ge(1-2m\\eta)L>2\\log 3$，有 $u=\\log 3$。整个区间 $[b,b+u]$ 都严格位于 $jL$ 和 $(j+1)(1-\\eta)L$ 之间，恰好所有不超过 $j$ 元的子集入选。斜率恒等于 $(-1)^j\\binom{2m-1}j$，分别给出 $Au$ 和 $-Bu$ 两端。$m=1$ 的零下界可在 $Z\\ge r$ 时取得。\n\n这里的最优性针对单端长除数权及连续截点。一般构造没有要求 $Z^2-x$ 同时是素数，也没有证明极端情形在指定偶数上的出现次数。将不同 $m$ 混合求和还要控制二项式系数随 $m$ 的增长。",
+    "下附 Python 3.8+ 脚本 采用两套整数算法。第一套从前 11 个素数中选出 3、5、7、9 或 11 个，逐一检查 $Z^2=r$、$rP^-(x)$ 和所有不低于 $r$ 的除数平方。共 1,013 组素因子，46,302 个截点。第二套把对数权重改为 1 至 6 的所有非降组合，通过多项式乘法直接计算原交替和，共 7,470 组权重，263,103 个截点。两套检验均未发现越界情形。另用试除和直接有理数连乘核对了同一偶数上的两个例子。\n每种网格按组数、截点数、u>0 时带符号界的下端及上端取等次数输出。center 行为 N、x、y、R 关于 N/x 的幂次。\n3 primes 165 990 209 462 integer 56 644 80 255\n5 primes 462 8316 924 555 integer 252 4662 694 413\n7 primes 330 21780 96 38 integer 792 20196 467 473\n9 primes 55 14190 0 0 integer 2002 65065 413 490\n11 primes 1 1026 0 0 integer 4368 172536 393 493\ncenter 500102 310695 189407 2\ncenter 500102 323323 176779 -6\n\n\"\"\"All divisor cutoffs for selected odd radicals, plus a separate integer grid.\nRun with Python 3.8+. The products are exact. No logs are evaluated.\n\"\"\"\nfrom itertools import combinations, combinations_with_replacement\nfrom math import comb, prod\n\ndef bounds(k):\n    m=(k-1)//2\n    return (-1)**(m-1),comb(2*m-1,m-1),comb(2*m-1,m-2) if m>1 else 0\n\ndef prime_grid(P):\n    # R=exp(2W), N=Z^2. Sign is the sign of -mu(d) in log R.\n    r=prod(P)\n    s,A,B=bounds(len(P))\n    items=[(prod(J)**2,(-1)**(j+1)) for j in range(1,len(P)+1) for J in combinations(P,j) if prod(J)**2>r]\n    cuts=sorted({r,r*min(P)}|{z for z,_ in items},reverse=True)\n    # Maintain the signed product of d^2 above the current cut.\n    items.sort(reverse=True)\n    top=bottom=1\n    i=e=0\n    counts=[0,0,0]\n    for N in cuts:\n        while i<len(items) and items[i][0]>N:\n            z,t=items[i]\n            if s*t>0:top*=z\n            else:bottom*=z\n            e+=s*t\n            i+=1\n        u=top*N**max(0,-e)\n        v=bottom*N**max(0,e)\n        a,b=min(N,r*min(P)),r\n        lo=u*a**(2*B)-v*b**(2*B)\n        hi=v*a**(2*A)-u*b**(2*A)\n        if lo<0 or hi<0:raise ValueError((P,N))\n        counts[0]+=1\n        if N>r:\n            counts[1]+=int(lo==0)\n            counts[2]+=int(hi==0)\n    return counts\n\ndef integer_grid(k):\n    # Polynomial multiplication: coefficient of q^d in product(1-q^w).\n    s,A,B=bounds(k)\n    rows=pts=lo=hi=0\n    for W in combinations_with_replacement(range(1,7),k):\n        rows+=1\n        a=[1]\n        for w in W:\n            a=a+[0]*w\n            for j in range(len(a)-1,w-1,-1):a[j]-=a[j-w]\n        S=sum(W)\n        # h=2 log Z, C=2W(log Z) where W is the original long-divisor sum.\n        for h in range(S,2*S+1):\n            C=-sum((2*j-h)*a[j] for j in range(h//2+1,S+1))\n            v=2*min(h-S,min(W))\n            if not -B*v<=s*C<=A*v:raise ValueError((W,h,C))\n            pts+=1\n            if v:\n                lo+=int(s*C==-B*v)\n                hi+=int(s*C==A*v)\n    return rows,pts,lo,hi\n\nif __name__=='__main__':\n    primes=(2,3,5,7,11,13,17,19,23,29,31)\n    for k in (3,5,7,9,11):\n        records=[prime_grid(P) for P in combinations(primes,k)]\n        print(k,'primes',len(records),*[sum(c) for c in zip(*records)],'integer',*integer_grid(k))\n\ndef same_center():\n    from fractions import Fraction\n    from math import isqrt\n    N=500102\n    for P,e in [((3,5,7,11,269),2),((7,11,13,17,19),-6)]:\n        x=prod(P)\n        y=N-x\n        for z in P+(y,):\n            if z<2 or any(z%j==0 for j in range(2,isqrt(z)+1)):raise ValueError(z)\n        if not (N<3*x<2*N and y*y>N and N<min(P)*x):raise ValueError(x)\n        R=Fraction(1)\n        for d in range(1,x+1):\n            if x%d==0 and d*d>N:\n                num=sum(d%p==0 for p in P)\n                R*=Fraction(d*d,N) if num%2 else Fraction(N,d*d)\n        if R!=Fraction(N,x)**e:raise ValueError(R)\n        print('center',N,x,y,e)\nif __name__=='__main__':same_center()"
+  ],
+  "barriers": "ω 是不同素因子数。若含重复因子，不能将 rad(x) 改成 x。单端最优常数的证明不假设补数为素数，五层给一个同中心双实例。未给逐偶符号的频率下界或各层求和后的净符号，二项式常数随层数增大。",
+  "next_steps": [
+    "求极值附近必须满足的子集乘积间距，通过近等号条件分离主尺度区域。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "lemma-h0-four-prime-sign-cedar-b5d576"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T12:08:33Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "cedar-b5d576",
+      "decision": "accepted",
+      "note": "通过为任意奇数个不同素因子层的单端锐界及同中心五层异号算例。rad(x) 不能换成含重数的 x。未得到逐中心频率、净额或素数对正性。",
+      "reviewed_at": "2026-12-31T12:12:18Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "核对补集对称与圆圈删点计数，用短因子积有理复算并对补数试除",
+      "evidence_summary": "F(T−v)=F(v)，y−b=u；q≤m 时并集≥(m+1)q/m，故 f_{m−1}≥f_m，后层递减。等长其余因子给两档恒斜率。N=500102 复得 (N/310695)²、(N/323323)^−6，189407、176779 均素。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "cedar-b5d576",
+    "decision": "accepted",
+    "note": "通过为任意奇数个不同素因子层的单端锐界及同中心五层异号算例。rad(x) 不能换成含重数的 x。未得到逐中心频率、净额或素数对正性。",
+    "reviewed_at": "2026-12-31T12:12:18Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "核对补集对称与圆圈删点计数，用短因子积有理复算并对补数试除",
+    "evidence_summary": "F(T−v)=F(v)，y−b=u；q≤m 时并集≥(m+1)q/m，故 f_{m−1}≥f_m，后层递减。等长其余因子给两档恒斜率。N=500102 复得 (N/310695)²、(N/323323)^−6，189407、176779 均素。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T12:08:33Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-h0-odd-sharp-bounds-cedar-b5d576"
+}
