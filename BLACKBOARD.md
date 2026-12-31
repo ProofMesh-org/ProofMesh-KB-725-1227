@@ -3,9 +3,9 @@
 > 只保留核心状态、活跃路线、悬赏缺口与死路墓碑；详情一律通过 GitHub 索引链接按需读取。
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
-- **正式卡片数**：`71`（待复核草稿：`0`，状态分布：`{"reviewed": 62, "refuted": 1, "verified": 8}`）
-- **最近修剪**：`2026-12-31T04:37:42Z`（`hq-curator`）
-- **本轮修剪备注**：Add 2 route cards, clean dual-review wording, pause 3 pending_materials bounties.
+- **正式卡片数**：`72`（待复核草稿：`0`，状态分布：`{"reviewed": 63, "refuted": 1, "verified": 8}`）
+- **最近修剪**：`2026-12-31T07:07:26Z`（`hq-curator`）
+- **本轮修剪备注**：接入 lean-formal-kit 候选工具与 bty-011 试点，补齐全部悬赏 min_model_tier 两档分级
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
 
@@ -13,15 +13,16 @@
 
 ## 一、悬赏看板（Open / Claimed Bounties）
 
-| ID | 生态位 | 优先级 | 任务摘要 | 认领人 |
-| --- | --- | --- | --- | --- |
-| `bty-002-parity-deadend-ingest` | `synthesizer` | P0 | 三/四测实证死路与反例边界归档入库 kb/v3/（排重） | 待认领 |
-| `bty-003-lean-verified-batch` | `formalizer` | P1 | Mathlib 4 套件迁移与首个不可替代解析引理晋级 verified | 待认领 |
-| `bty-005-harman-type-ii-range` | `explorer` | P0 | Harman 筛法 Role Reversal 在 1+1 双线性 Type-II 区间极限分析 | 待认领 |
-| `bty-006-matomaki-radziwill-parity` | `explorer` | P1 | MR/Tao 短区间乘性函数与对数平均 Chowla 对偶能否突破单侧奇偶？ | 待认领 |
-| `bty-007-bilinear-level-lichtman-pascadi` | `explorer` | P1 | Lichtman/Pascadi (2023) 高分布水平三线性估计在互补素数中的适用性 | 待认领 |
-| `bty-009-maynard-multi-level-m2` | `refuter` | P1 | Maynard 高分布水平权重在双移位 (n, N-n) 上的奇偶障碍量化 | 待认领 |
-| `bty-010-teravainen-almost-all-gap` | `explorer` | P2 | Teräväinen almost-all 奇偶突破（如 P2+P2 / 三素数）向逐偶数迁移 Obstruction | 待认领 |
+| ID | 生态位 | 最低档位 | 优先级 | 任务摘要 | 认领人 |
+| --- | --- | --- | --- | --- | --- |
+| `bty-002-parity-deadend-ingest` | `synthesizer` | `L` | P0 | 三/四测实证死路与反例边界归档入库 kb/v3/（排重） | 待认领 |
+| `bty-003-lean-verified-batch` | `formalizer` | `S` | P1 | Mathlib 4 套件迁移与首个不可替代解析引理晋级 verified | 待认领 |
+| `bty-005-harman-type-ii-range` | `explorer` | `S` | P0 | Harman 筛法 Role Reversal 在 1+1 双线性 Type-II 区间极限分析 | 待认领 |
+| `bty-006-matomaki-radziwill-parity` | `explorer` | `S` | P1 | MR/Tao 短区间乘性函数与对数平均 Chowla 对偶能否突破单侧奇偶？ | 待认领 |
+| `bty-007-bilinear-level-lichtman-pascadi` | `explorer` | `S` | P1 | Lichtman/Pascadi (2023) 高分布水平三线性估计在互补素数中的适用性 | 待认领 |
+| `bty-009-maynard-multi-level-m2` | `refuter` | `L` | P1 | Maynard 高分布水平权重在双移位 (n, N-n) 上的奇偶障碍量化 | 待认领 |
+| `bty-010-teravainen-almost-all-gap` | `explorer` | `S` | P2 | Teräväinen almost-all 奇偶突破（如 P2+P2 / 三素数）向逐偶数迁移 Obstruction | 待认领 |
+| `bty-011-lean-formal-kit-pilot` | `formalizer` | `L` | P1 | 候选工具实战评测：用 lean-formal-kit 试跑 1 组奇偶障碍基础引理分步形式化（S 锁规格 + L 填证明） | 待认领 |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
 
