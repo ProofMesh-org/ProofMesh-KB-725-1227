@@ -1,0 +1,93 @@
+{
+  "core_route": false,
+  "tags": [
+    "SV62",
+    "route-positive-factorial-moments",
+    "subproduct",
+    "factorial-moments",
+    "symmetric-density"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-sv62-simultaneous-subproduct-counts-stardust",
+  "category": "lemmas",
+  "title": "SV62｜同一批随机小素数的所有子乘积同时控制真实高层整除计数",
+  "author_id": "stardustlc666",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "研究五阶原权比值接近整数上界时，真实高层整除人数能否在抽样后任意选择子乘积仍保持预测值。给出单层和整个顶段的联合误差。",
+  "findings": "在 K/2≤j≤K 且第五阶质量 ν_j≥K^−3 的层，抽样后任意子集对应的实际整除人数的相对误差，取全部子集的最大值再取期望，至多 O(B√((K−j+1)log K/K))+t^−1/3，其中 B√((K−j+1)log K/K) 充分小。若 R≥K−O(1)，则 B=o(√(K/log K)) 可用，整体顶段也同时保持五阶质量 1+o(1) 与缺口加权限制。对称密度模型内长度尺度有反例边界。未假设零层为空。",
+  "assumptions": [
+    "N 为充分大偶数，L=log N，t=log L，I=(N/3,2N/3)，Ω 计重数，n_j=#{p∈I 素 : Ω(N−p)=j+1}，T₀=Σ n_j/t^j，p_j=n_j/(t^j T₀)。A=S_N |I|/L²，|I|=N/3，S_N=2∏_{p>2}(1−1/(p−1)²)∏_{p|N,p>2}(p−1)/(p−2)，p 表素数。 w_j=n_j/t^j，(j)_r 为下降阶乘，T_r(x)=Σ(j)_r w_j x^j，T_r=T_r(1)，M_r=T_r/T₀。",
+    "R=T₆/T₅，K=min{k:k!≥t(log t)^22}。从第八轮候选素数以倒数权独立抽 B 次，各子集只能在同一批抽样内选择。原始整数行不作重标，不预设真实素性独立。第一节的单层结论只要求层质量，整段结论另要求 R≥K−C，C≥5 固定。"
+  ],
+  "evidence": [
+    "## 一、真实计数的结论\n\n设 $N$ 是充分大的偶数，$L=\\log N$，$t=\\log L$，$\\ell=\\log t$，$K=\\min\\{k:k!\\ge t\\ell^{22}\\}$。中央素数 $N/3<p<2N/3$ 的层数是 $j=\\Omega(N-p)-1$，该层人数 $n_j$。令\n$$\nT_r=\\sum_j(j)_r n_j/t^j,\\quad R=T_6/T_5,\\quad\n\\nu_j=(j)_5 n_j/(t^j T_5).\n$$\n$\\Omega$ 按重数计，$(j)_r$ 是下降阶乘。取 $\\mathcal P$ 为 $\\ell^2<\\log\\log s<t-\\ell^2$ 且 $s\\nmid N$ 的素数，$S=\\sum_{s\\in\\mathcal P}1/s$，$\\pi(s)=1/(Ss)$。\n\n对任意 $K/2\\le j\\le K$ 且 $\\nu_j\\ge K^{-3}$ 的层，从 $\\pi$ 独立抽 $B$ 个素数 $s_i$。对 $I\\subseteq\\{1,\\ldots,B\\}$，记 $d_I=\\prod_{i\\in I}s_i$，$n_j(d)$ 为**原来第 $j$ 层所有人**中满足 $d\\mid N-p$ 的人数。记\n$$\nZ_j(I)=\\frac{d_I S^{|I|} n_j(d_I)}{(j)_{|I|}n_j}\n$$\n在 $I$ 内有重复素数时把 $Z_j(I)$ 定义为零。$Z_j(\\varnothing)=1$。若\n$$\nB\\sqrt{\\frac{(K-j+1)\\log K}{K}}=o(1),\n$$\n则\n$$\n\\mathbb E_{\\pi^B}\\max_{I\\subseteq[B]}|Z_j(I)-1|\n\\ll B\\sqrt{\\frac{(K-j+1)\\log K}{K}}+t^{-1/3}. \\tag{1}\n$$\n同一界对所有使左侧条件中的量小于某个绝对正常数的参数成立。特别，若 $R\\ge K-C$，其中 $C\\ge5$ 固定，则存在 $j=K-O_C(1)$，$\\nu_j\\gg_C1$，对任意 $B=o(\\sqrt{K/\\log K})$，以概率 $1-o(1)$ **所有**子乘积同时满足\n$$\nn_j(d_I)=(1+o(1))\\frac{(j)_{|I|} n_j}{d_I t^{|I|}}. \\tag{2}\n$$\n这里指定的 $I$ 可以看完抽样和真实计数后再选。该结论不要求 $n_0=0$。其内容是同一层真实行的整除数目，未对真实素数之间作独立假设。",
+    "## 二、对称概率密度的有限估计\n\n在任意有限字母表上令 $F\\ge0$ 是乘积测度 $\\pi^j$ 下的对称密度，$\\mathbb E F=1$，$\\|F\\|_\\infty\\le M$。取正整数 $p=\\lceil1+\\log M\\rceil$。设 $F_I=\\mathbb E(F\\mid X_i,\\ i\\in I)$，其中 $X_i$ 是独立坐标。若 $B\\sqrt{p/j}$ 足够小，则\n$$\n\\mathbb E\\max_{I\\subseteq[B]}|F_I-1|\\ll B\\sqrt{p/j}. \\tag{3}\n$$\n记 $E_i$ 是只对第 $i$ 个坐标积分的算子。令 $H_U=\\prod_{i\\in U}(1-E_i)F_U$，则 $F_I=\\sum_{U\\subseteq I}H_U$，$H_\\varnothing=1$。固定 $1\\le k\\le B$，令 $H=H_{[k]}$，\n$g=\\prod_{i=1}^k(1-E_i)\\operatorname{sgn}(H)$。于是 $|g|\\le2^k$，$g$ 对任一坐标单独积分为零。将 $g$ 在 $j$ 个坐标的所有 $k$ 元子集上取均值，记为 $U_k$。由各投影的自伴性、交换性和对称性，\n$$\n\\mathbb E|H|=\\mathbb E Fg(X_1,\\ldots,X_k)=\\mathbb E F U_k .\n$$\n展开偶次幂 $\\mathbb E U_k^{2p}$。对应的 $2p$ 个独立均匀 $k$ 元子集之中，只要存在仅出现一次的坐标，先对该坐标积分就得零。其余各项的并集大小至多 $pk$。由 $pB\\le j$ 以及并集界，非零项比例至多\n$$\n\\binom{j}{pk}\n\\left(\\frac{\\binom{pk}{k}}{\\binom jk}\\right)^{2p}\n\\le (e pk/j)^{pk}.\n$$\nHölder 不等式和 $\\|F\\|_{2p/(2p-1)}\\le M^{1/(2p)}$ 给\n$$\n\\mathbb E|H|\\le e^{1/2}\\left(2\\sqrt{e pk/j}\\right)^k.\n$$\n故 (3) 左端至多\n$$\ne^{1/2}\\sum_{k=1}^B\\binom Bk(2\\sqrt{e pk/j})^k\n\\le e^{1/2}\\sum_{k=1}^B\\left(2e^{3/2}B\\sqrt{p/(kj)}\\right)^k\\ll B\\sqrt{p/j}.\n$$\n这里通过对中心化分量分别求和，避免将单个子集的误差乘以 $2^B$。",
+    "## 三、从候选行回到全部真实行\n\n令 $A=\\mathfrak S(N)N/(3L^2)$。第九轮已评标记正缺额给第 5、6 层共有 $\\gg At^5$ 人，故 $T_5\\gg A/t$。第六轮的逐层容量给 $n_j/t^j\\le(4+o(1))A/j!$ 至 $j\\le\\lceil\\ell\\rceil$，S18 的 $\\sum_j \\lceil\\ell\\rceil^j n_j/t^j\\ll A(1+\\ell)^2e^{\\lceil\\ell\\rceil}$ 控制其余尾部。于是 $\\sum_{j>K}j\\nu_j\\ll Kt/(K-4)!+o(1)=o(1)$。\n\n在 $K/2\\le j\\le K$ 删去 $N-p$ 的一个最大素因子后，称剩余 $j$ 个素因子全在 $\\mathcal P$ 且互异的行为合格。其人数记为 $n_j^*$，质量 $q_j=\\nu_j n_j^*/n_j$。第八轮的候选删因子估计给\n$$\n0\\le\\nu_j-q_j\\ll \\ell^2(j+1)^9/j!\\le t^{-1/2+o(1)}.\n$$\n具体地，剩余乘积 $e$ 的逐乘积上筛人数 $\\ll A(j+1)^2g(e)/e$，$g(e)=\\prod_{s\\mid e}(s-1)/(s-2)$，只涉及奇素数。$i\\le K$ 时对 $\\Omega(e)=i$、素因子不超过 $N$ 的奇数，$\\sum g(e)/e\\ll t^i/i!$，由已评 S18 的欧拉积系数控制。删掉区间外的因子损失 $O(\\ell^2)$，删掉一对重复因子损失 $O(1)$，再乘 $(j)_5/(t^jT_5)$ 得上式。若 $p\\mid N$ 则 $N=2p$，不在此层。故 $\\nu_j\\ge K^{-3}$ 保证 $q_j\\ge K^{-3}/2$。\n\n在合格行中均匀抽一行，并均匀排列其 $j$ 个候选因子。相对 $\\pi^j$ 的密度 $F$ 对称。对互异组，设乘积为 $e$，与该组对应的行数恰为 $G_e$，即 $(N-p)/e$ 为素数的中央行数，因为 $e\\le N^{K\\exp(-\\ell^2)}$ 使余素数成为唯一最大因子。第六轮的逐乘积上界在此给 $eG_e\\ll A$，因为局部修正 $g(e)=1+o(1)$。于是\n$$\nF=\\frac{eG_e}{T_5 q_j}\\frac{(S/t)^j}{(j-5)!}\\le\\frac{C t}{q_j(j-5)!}.\n$$\n重复时密度为零。$S=t-O(\\ell^2)$ 且 $S\\le t$ 最终成立。由 $t\\le K!$ 可取 $p=\\lceil1+\\log\\|F\\|_\\infty\\rceil\\ll(K-j+1)\\log K$。\n\n若 $b=|I|$，$I$ 内素数互异，则边缘密度恰等于\n$$\nF_I=\\frac{d_I S^b n_j^*(d_I)}{(j)_b n_j^*}.\n$$\n因为每行含给定有序组时恰有 $(j-b)!$ 种剩余排列。对全部真实行，\n$$\nZ_j(I)=(n_j^*/n_j)F_I+Y_I,\\qquad\nY_I\\ge0,\\quad\\mathbb E Y_I\\le1-n_j^*/n_j .\n$$\n末式按非合格行重计。任何一行最多含 $j$ 个不同的候选素数，因为 $(j+1)\\exp(-\\ell^2)=o(1)$，全部 $j+1$ 个都在候选段内将使乘积小于 $N/3$。故每行最多提供 $(j)_b$ 个有序组。非合格项及归一化误差对期望最大值的影响至多\n$$\n2^{B+1}(1-n_j^*/n_j)\\le 2^{B+1} K^3t^{-1/2+o(1)}\\le t^{-1/3}\n$$\n对充分大 $N$ 一致成立。代入 (3) 得 (1)。",
+    "## 四、整段高层也可用同一批标记检验\n\n若 $R\\ge K-C$，则 $\\sum_{j\\le K}(K-j)\\nu_j\\le C-5+o(1)$。至少一半质量在 $K-2C\\le j\\le K$，某层有 $\\nu_j\\gg_C1$。由 (1)、Markov 和 $(S/t)^B=1+o(1)$ 得 (2)。\n\n有更强的联合版本。设 $A_*=K/(B^2\\log K)\\to\\infty$，$W=\\lfloor A_*^{1/3}\\rfloor$，$J_W=[K-W,K]\\cap\\mathbb Z$。令 $V_{j,I}=\\nu_j Z_j(I)$，空层置零。则\n$$\n\\mathbb E\\sum_{j\\in J_W}(1+K-j)\\max_{I\\subseteq[B]}|V_{j,I}-\\nu_j|\n\\ll_C A_*^{-1/3}. \\tag{4}\n$$\n因此以概率 $1-o(1)$，所有子集同时满足\n$$\n\\sum_{j\\in J_W}V_{j,I}=1+o(1),\\qquad\n\\frac{\\sum_{j\\in J_W}(j-5)V_{j,I}}{\\sum_{j\\in J_W} V_{j,I}}\n\\ge R-o(1).\n$$\n第二式用 $K-j$ 的加权误差。遗漏的低层只会减少非负缺口，超过 $K$ 的负缺口总量为 $o(1)$，剩余质量 $1-O_C(1/W)$。归一化时只对一个有界的平均缺口做除法。\n\n为证 (4)，对每层取 $G_j=q_jF$，没有合格行时取零。由第三节 $\\|G_j\\|_\\infty\\ll K^{W+5}$。所有层共用 $p=\\lceil4(W+5)\\log K\\rceil$。则\n$$\n\\|G_j\\|_{2p/(2p-1)}\\le\\|G_j\\|_\\infty^{1/(2p)}q_j^{1-1/(2p)}\n\\ll q_j+K^{-4},\n$$\n在 $q_j=e^{-2p}$ 处分段即得。第二节从对偶计算起对 $G_j$ 重做，空集项为 $q_j$，各层右界多一个 $O(q_j+K^{-4})$ 因子。第三节非合格项只需乘 $2^{B+1}$ 后对 $\\nu_j-q_j$ 求和，其加权总损失仍为 $t^{-1/2+o(1)}$。由 $\\sum(1+K-j)q_j=O_C(1)$（限 $J_W$），总误差为 $O_C(\\sqrt{(W+5)/A_*})+t^{-1/2+o(1)}$，即 (4)。",
+    "## 五、反向使用及范围\n\n若 $5\\le h\\le K/2$ 是整数，$B\\ge1$，固定 $0<\\delta<1$。假定对所有 $K-h\\le j\\le K$ 且 $\\nu_j\\ge K^{-3}$ 的层，均测得\n$$\n\\mathbb E\\max_{I\\subseteq[B]}|Z_j(I)-1|\\ge\\delta,\n\\qquad B^2(h+1)\\log K/K\\le c_0\\delta^2\n$$\n其中 $c_0>0$ 是充分小的绝对常数。则区间内各层的质量均小于 $K^{-3}$，否则与 (1) 矛盾。因而 $R\\le K-h-6+o(1)$，这里用 $\\sum_{j>K}j\\nu_j=o(1)$ 和 $O(K^2K^{-3})=o(1)$。此检验仅给必要条件，未证明观测假设成立。对于固定 $B$，允许排除的层数可到 $K/\\log K$ 的小常数倍。\n\n在一般对称密度模型中，(3) 的长度量级不能随意扩大。以公平独立正负号为参考，令 $F$ 为条件在正号数恰为 $m=\\lceil j/2+\\sqrt{j\\log j}\\rceil$ 上的密度。Stirling 给 $\\|F\\|_\\infty=j^{5/2+o(1)}$。在参考测度下先抽 $B\\sim c\\sqrt{j/\\log j}$ 位，再选其中全部正号的位置 $I$，则 $|I|\\sim B/2$ 依概率成立，且 $F_I=2^{|I|}(m)_{|I|}/(j)_{|I|}\\to e^c$ 依概率成立。最后一步对乘积取对数，主项为 $2|I|\\sqrt{\\log j/j}$，误差为 $O(B^2/j+B\\log j/j)=o(1)$。该例不满足数论分解要求，只说明第二节方法的局限。\n\n有限分数测试核查子集反演、中心化、对偶恒等式与偶次矩展开。数论上界与渐近式仍采用书面证明。",
+    "精确分数复核。12 个有限模型、2252 次子集反演、4056 次逐坐标均值、48 次对偶恒等式、96 次偶矩展开。94248 个有序项中，70952 个含单次坐标的项全为零。错误地省去中心化时，35 次对偶恒等式失败，53184 个本应消失的单次坐标项变成非零。未用这些有限模型验证渐近数论估计。",
+    "\"\"\"Finite rational checks of symmetric projection and moment identities.\nThe measures here are independent finite letters, not prime-row data.\n\"\"\"\nfrom collections import Counter, defaultdict\nfrom fractions import Fraction as Q\nfrom itertools import combinations, combinations_with_replacement, product\nfrom math import factorial, prod, lcm\n\nif not __debug__:\n    raise RuntimeError('enable assertions')\ncount=Counter()\ndef subsets(S):\n    return [I for k in range(len(S)+1) for I in combinations(S,k)]\ndef sub(x,I):\n    return tuple(x[i] for i in I)\ndef sign(z):\n    return int(z>0)-int(z<0)\n\ndef test(weights,j,mode):\n    alphabet=tuple(range(len(weights)))\n    pi=tuple(Q(w,sum(weights)) for w in weights)\n    assert min(pi)>0 and sum(pi)==1\n    words=list(product(alphabet,repeat=j))\n    mass=[prod(weights[a] for a in x) for x in words]\n    total=sum(weights)**j\n    assert sum(mass)==total\n    def raw(x):\n        s=sum(x)\n        if mode==0:return 1\n        if mode==1:return int(s%3==0)+int(x.count(0)==2)\n        if mode==2:return 1+s*s+3*x.count(1)**3+int(s%2==0)\n        if mode==3:return int(max(x)==0)\n        raise AssertionError\n    norm=sum(w*raw(x) for x,w in zip(words,mass))\n    F=[Q(total*raw(x),norm) for x in words]\n    assert min(F)>=0 and sum(f*w for f,w in zip(F,mass))==total\n    assert all(raw(x)==raw(tuple(sorted(x))) for x in words)\n    count['models']+=1\n    coords=tuple(range(j))\n    sets=subsets(coords)\n\n    # Z_B from weighted fibres, with the conditioning mass divided out.\n    Z={}\n    for B in sets:\n        num=defaultdict(Q)\n        den=Counter()\n        for x,w,f in zip(words,mass,F):\n            key=sub(x,B)\n            num[key]+=w*f\n            den[key]+=w\n        Z[B]={y:num[y]/den[y] for y in den}\n    assert Z[()]=={():1}\n    assert [Z[coords][x] for x in words]==F\n    h={}\n    for I in sets:\n        # Local coordinates of B inside I.\n        pieces=[(B,tuple(I.index(i) for i in B),(-1)**(len(I)-len(B)))\n                for B in subsets(I)]\n        h[I]={y:sum(s*Z[B][sub(y,loc)] for B,loc,s in pieces)\n              for y in Z[I]}\n        for y in Z[I]:\n            assert sum(h[B][sub(y,loc)] for B,loc,s in pieces)==Z[I][y]\n            count['inversion']+=1\n        assert h[I]==h[coords[:len(I)]]\n\n    def centered(table,k,tag):\n        for a in range(k):\n            for y in product(alphabet,repeat=k-1):\n                ev=sum(p*table[y[:a]+(c,)+y[a:]] for c,p in enumerate(pi))\n                assert ev==0\n                count[tag]+=1\n                if tag=='h':\n                    # Omitting the empty set in the alternating sum shifts\n                    # every conditional mean by a fixed nonzero constant.\n                    assert ev-(-1)**k*Z[()][()]!=0\n                    count['lost_empty']+=1\n    for I in sets:\n        if I:centered(h[I],len(I),'h')\n\n    for k in range(1,j+1):\n        first=coords[:k]\n        sym={y:sign(z) for y,z in h[first].items()}\n        # Independent implementation of Delta_[k]: apply one I-E_a at a time.\n        g=sym.copy()\n        for a in first:\n            old=g\n            g={y:old[y]-sum(p*old[y[:a]+(c,)+y[a+1:]]\n                             for c,p in enumerate(pi)) for y in old}\n        centered(g,k,'g')\n        assert all(g[y]==g[tuple(sorted(y))] for y in g)\n        gs=lcm(*(v.denominator for v in g.values()))\n        cols=list(combinations(coords,k))\n        M=len(cols)\n        # Integers after multiplying every centred kernel by gs.\n        scaled={y:int(z*gs) for y,z in g.items()}\n        assert all(Q(scaled[y],gs)==g[y] for y in g)\n        G=[[scaled[sub(x,I)] for x in words] for I in cols]\n        A=[[sym[sub(x,I)] for x in words] for I in cols]\n        U=[Q(sum(v),gs*M) for v in zip(*G)]\n        raw_U=[Q(sum(v),M) for v in zip(*A)]\n        lhs=sum(w*abs(h[first][sub(x,first)]) for w,x in zip(mass,words))/total\n        rhs=sum(w*f*u for w,f,u in zip(mass,F,U))/total\n        assert lhs==rhs and sum(w*u for w,u in zip(mass,U))==0\n        count['duality']+=1\n        if lhs!=sum(w*f*u for w,f,u in zip(mass,F,raw_U))/total:\n            count['raw_duality']+=1\n        for p in (1,2):\n            n=2*p\n            terms=ordered=0\n            # Account for every ordered tuple via its multiset multiplicity.\n            for ix in combinations_with_replacement(range(M),n):\n                mult=factorial(n)//prod(factorial(v) for v in Counter(ix).values())\n                ordered+=mult\n                occ=Counter(a for i in ix for a in cols[i])\n                moment=sum(w*prod(row) for w,row in zip(mass,zip(*(G[i] for i in ix))))\n                terms+=moment*mult\n                if 1 in occ.values():\n                    assert moment==0\n                    count['single']+=mult\n                    raw_m=sum(w*prod(row) for w,row in zip(mass,zip(*(A[i] for i in ix))))\n                    if raw_m:count['raw_single']+=mult\n            assert ordered==M**n\n            assert Q(terms,total*(gs*M)**n)==sum(w*u**n for w,u in zip(mass,U))/total\n            count['ordered']+=ordered\n            count['moments']+=1\n\nfor weights,j in [((1,2),5),((1,2,3),4),((1,1,1),3)]:\n    for mode in range(4):test(weights,j,mode)\nassert count['raw_duality']>0 and count['raw_single']>0\nprint('finite models',count['models'],'subset inversions',count['inversion'])\nprint('conditional means h',count['h'],'g',count['g'],'duality',count['duality'])\nprint('moment expansions',count['moments'],'ordered terms',count['ordered'],\n      'single-occurrence terms zero',count['single'])\nprint('negative controls: lost empty set',count['lost_empty'],\n      'raw sign breaks duality',count['raw_duality'],\n      'raw sign nonzero single-occurrence terms',count['raw_single'])\nprint('all finite controls passed')"
+  ],
+  "barriers": "真实算术结论是必要条件。一般对称密度的例子仅限制有限估计的适用长度，未给实际整数反例。没有证明高层整除异常必然发生。",
+  "next_steps": [
+    "尝试找出使顶段整除数偏离联合预测的实际同余或重复计数约束。"
+  ],
+  "depends_on": [
+    "lemma-s18-sv62-effective-support-stardust",
+    "lemma-sv62-factorial-inverse-sixth-stardust",
+    "lemma-sv62-signed-cut-distribution-stardust",
+    "lemma-sv62-triple-credit-factorial-ratios-stardust"
+  ],
+  "derived_from": [
+    "lemma-s18-sv62-effective-support-stardust",
+    "lemma-sv62-factorial-inverse-sixth-stardust",
+    "lemma-sv62-signed-cut-distribution-stardust",
+    "lemma-sv62-triple-credit-factorial-ratios-stardust"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T15:41:24Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "stardustlc666",
+      "decision": "accepted",
+      "note": "新增同一样本内事后任选子集的同时层人数控制。保留第五阶质量与层窗门槛。不能排除真实五阶逼顶。",
+      "reviewed_at": "2026-12-31T15:59:14Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "核中心投影偶矩消去、并集至多 pk 和按子集大小求和，独核1230个分数反演值。",
+      "evidence_summary": "比例界 (epk/j)^(pk) 允许按 k 求和，坏行损失受 t^(-1/3) 控制。在 R≥K−O(1) 下可取 B=o(√(K/log K))。对称模型的边界不意味着算术例存在。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "stardustlc666",
+    "decision": "accepted",
+    "note": "新增同一样本内事后任选子集的同时层人数控制。保留第五阶质量与层窗门槛。不能排除真实五阶逼顶。",
+    "reviewed_at": "2026-12-31T15:59:14Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "核中心投影偶矩消去、并集至多 pk 和按子集大小求和，独核1230个分数反演值。",
+    "evidence_summary": "比例界 (epk/j)^(pk) 允许按 k 求和，坏行损失受 t^(-1/3) 控制。在 R≥K−O(1) 下可取 B=o(√(K/log K))。对称模型的边界不意味着算术例存在。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T15:41:24Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-sv62-simultaneous-subproduct-counts-stardust"
+}
