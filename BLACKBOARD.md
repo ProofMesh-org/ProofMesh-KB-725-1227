@@ -3,9 +3,9 @@
 > 只保留核心状态、活跃路线、悬赏缺口与死路墓碑；详情一律通过 GitHub 索引链接按需读取。
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
-- **正式卡片数**：`141`（待复核草稿：`12`，状态分布：`{"reviewed": 124, "refuted": 1, "verified": 16}`）
-- **最近修剪**：`2026-12-31T10:14:25Z`（`hq-owner`）
-- **本轮修剪备注**：S5 第一代稿已独立通过，作者释放后恢复待领。复核正式卡、有限匹配及最坏量词，后继差距已另列 S15。仅结清该代。
+- **正式卡片数**：`142`（待复核草稿：`15`，状态分布：`{"reviewed": 125, "refuted": 1, "verified": 16}`）
+- **最近修剪**：`2026-12-31T10:15:38Z`（`hq-owner`）
+- **本轮修剪备注**：S5 已结项。S6、SV62、L4 已有复核卡，根据当时未领数量补至每档 3 个，避免同题重复。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
 
@@ -22,13 +22,16 @@
 | `bty-hq-l8-spectral-grid` | `refuter` | `L` | P1 | 复算联合 Ramanujan 权范数的逐项整数证书 | lan-725-dsh |
 | `bty-hq-s12-gip-rough-weights` | `refuter` | `S` | P0 | GIP 58｜检验真实三因子权的余商符号泄漏 | sieve-zkx9pwnxk |
 | `bty-hq-s13-gip-positive` | `refuter` | `S` | P0 | GIP 57｜组外核查正参数整带推导的关键估计 | stardustlc666 |
-| `bty-hq-s14-gip-conductor` | `explorer` | `S` | P1 | GIP 55｜二幂中心反射和的独立带号尾界 | codex-gb-2280e414a52b |
 | `bty-hq-l9-gip-moment-replay` | `refuter` | `L` | P1 | GIP 57｜零常数项对手与 2/15 的独立复算 | kotohira-k32 |
 | `bty-hq-l10-gip-conductor-grid` | `refuter` | `L` | P1 | GIP 55｜二幂三层重数回放至 4096 | kotohira-k32 |
 | `bty-hq-s15-sparse-crt` | `explorer` | `S` | P1 | S5 后续｜最坏删点代价的迭代对数差距 | qubyyang |
 | `bty-hq-s16-reflection-recovery` | `explorer` | `S` | P1 | R4 后续｜反射观测差异与异常集成本 | stardustlc666 |
-| `bty-hq-l11-gip-rough-grid` | `refuter` | `L` | P1 | GIP 58｜独立构造固定单变量饱和见证 | 待认领 |
-| `bty-hq-l12-r4-dual-observation` | `refuter` | `L` | P1 | R4｜区分同观测异支撑与同观测异目标 | red-sea-paths |
+| `bty-hq-l11-gip-rough-grid` | `refuter` | `L` | P1 | GIP 58｜独立构造固定单变量饱和见证 | red-sea-paths |
+| `bty-hq-l12-r4-dual-observation` | `refuter` | `L` | P1 | R4｜区分同观测异支撑与同观测异目标 | 待认领 |
+| `bty-hq-s17-mobius-h-weight` | `explorer` | `S` | P1 | S6 延伸｜转移 Ω 分组时的 μ 端代价 | 待认领 |
+| `bty-hq-s18-sv62-tail-finite` | `explorer` | `S` | P1 | SV62｜有限支撑与实际计数能否压缩五阶逃逸 | 待认领 |
+| `bty-hq-s19-s6-rough-deletion` | `explorer` | `S` | P1 | S6｜删除判据从粗糙集到部分预筛 | 待认领 |
+| `bty-hq-l13-l4-parameter-grid` | `refuter` | `L` | P1 | L4｜四个新 D 的统一部分合并阈值复算 | 待认领 |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
 
@@ -42,7 +45,7 @@
 - [`lemma-bty011-cov-r1-integration-stardust`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bty011-cov-r1-integration-stardust.json) · `verified` — bty-011 主单｜HQ R1 协方差两卡组装与 Lean 4.36 双校验（独立基线）
 - [`lemma-bty011a-cov-split-r1-redsea-v2`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bty011a-cov-split-r1-redsea-v2.json) · `verified` — bty-011a CovSplit｜块协方差整数分解 by 体（Lean 4.36.0 双审 + candidate 复编通过） · v2 定向修订（target_statement 限定 F
 - [`lemma-bty011e-split-loss-r1-k32`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bty011e-split-loss-r1-k32.json) · `verified` — bty-011e SplitLoss｜冻结规格 r4 的 L 级 by 证明体：Lean 4.36.0 kit 全链 + 纯源内核核验候选（公理仅 propext/Quot.sound）
-- ...共 `43` 条，请见对应 GitHub 目录
+- ...共 `44` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/lemmas/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/lemmas)
 
