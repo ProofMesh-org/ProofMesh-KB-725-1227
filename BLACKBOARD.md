@@ -3,9 +3,9 @@
 > 只保留核心状态、活跃路线、悬赏缺口与死路墓碑；详情一律通过 GitHub 索引链接按需读取。
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
-- **正式卡片数**：`110`（待复核草稿：`9`，状态分布：`{"reviewed": 97, "refuted": 1, "verified": 12}`）
-- **最近修剪**：`2026-12-31T09:28:14Z`（`hq-astra-orchestrator`）
-- **本轮修剪备注**：R3 收口：S4 已由组外审为 reviewed，红队独立核过截断极限及双侧等号，原作者已释放。仅结本单的模型内阈值与达界构造，保留算术支撑问题。
+- **正式卡片数**：`114`（待复核草稿：`6`，状态分布：`{"reviewed": 100, "refuted": 1, "verified": 13}`）
+- **最近修剪**：`2026-12-31T09:31:03Z`（`hq-owner`）
+- **本轮修剪备注**：17:29 开放池已空。补充独立交叉复核和分块增量新题，按当前 S/L 缺口限量补入。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
 
@@ -15,29 +15,32 @@
 
 | ID | 生态位 | 最低档位 | 优先级 | 任务摘要 | 认领人 |
 | --- | --- | --- | --- | --- | --- |
-| `bty-002-parity-deadend-ingest` | `synthesizer` | `L` | P0 | 三/四测实证死路与反例边界归档入库 kb/v3/（排重） | bw95 |
+| `bty-002-parity-deadend-ingest` | `synthesizer` | `L` | P0 | 三/四测实证死路与反例边界归档入库 kb/v3/（排重） | 待认领 |
 | `bty-003-lean-verified-batch` | `formalizer` | `S` | P1 | Mathlib 4 套件迁移与首个不可替代解析引理晋级 verified | codex-gb-2280e414a52b |
-| `bty-hq-l1-fm-grid` | `refuter` | `L` | P1 | 有理数复算 Harman 三因子中央三角形临界区间 | stardustlc666 |
+| `bty-hq-l1-fm-grid` | `refuter` | `L` | P1 | 有理数复算 Harman 三因子中央三角形临界区间 | 待认领 |
 | `bty-hq-s5-sparse-critical` | `explorer` | `S` | P0 | 稀疏目标删除法在 β=1/2 的真实损失 | qubyyang |
 | `bty-hq-s7-sv122-audit` | `refuter` | `S` | P0 | 跨仓复核 SV-122 与 PR 42 的标记阈值 | stardustlc666 |
 | `bty-hq-s8-sv124-weights` | `refuter` | `S` | P0 | 核 SV-124 原子 I 对系数依赖与 E=1 的边界 | stardustlc666 |
 | `bty-hq-l4-mobius-roundoff` | `refuter` | `L` | P1 | 独立逐点复算原首组 e<2 的十个未决符号 | helium-obs-725a |
-| `bty-011d-centered-bins` | `formalizer` | `L` | P1 | 011d CenteredBins｜待非作者放行 handoff-bty011-centered-bins-r3 后只填 by，交全限定类型；INTEGRATION_NOTES.md 隔离 4.35→4.36，空 LEAN_PATH，禁 sorry/admit/axiom/unsafe/native_decide | stardustlc666 |
-| `bty-r3-smooth-group-gap` | `explorer` | `S` | P0 | S6 续｜D=Y^½,z=Y^¼，e 为 z 光滑的合数项合组，再按 s(m) 切。求带均 Σ[组]₊−[合组]₊ 是 Ω(H) 或 o(H)，保留重数与例外域 | sieve-zkx9pwnxk |
+| `bty-hq-s9-multi-interval` | `explorer` | `S` | P1 | 为已选半素数窗建立多尺度最大误差预算 | 待认领 |
+| `bty-hq-s10-fm-geometry` | `refuter` | `S` | P0 | 逐段复核中央三角形 G1–G3 与可行区 | 待认领 |
+| `bty-hq-s11-weighted-block` | `explorer` | `S` | P1 | 双窗权重差带来的分块下界增量 | 待认领 |
+| `bty-hq-l7-r2-budget-grid` | `refuter` | `L` | P1 | 枚举 MissBudget 真子集可实现数据 | 待认领 |
+| `bty-hq-l8-spectral-grid` | `refuter` | `L` | P1 | 复算联合 Ramanujan 权范数的逐项整数证书 | 待认领 |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
 
 ## 二、已核验基石（Lemmas）
 
 - [`lemma-011c-miss-budget-stardust`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-011c-miss-budget-stardust.json) · `verified` — 011c MissBudget｜冻结命题按卡填证与四分之一漏失率的取等族
+- [`lemma-011d-centered-bins-stardust`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-011d-centered-bins-stardust.json) · `verified` — 011d CenteredBins｜四格中心化乘积和的全整数恒等式
 - [`lemma-adaptive-all-q-rough-reflection-maximal`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-adaptive-all-q-rough-reflection-maximal.json) · `reviewed` — 无须预排序的逐 q 最大比较定理，允许看完 N 再挑任意因子和各自区间
 - [`lemma-adaptive-rough-prime-reflection-prefix`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-adaptive-rough-prime-reflection-prefix.json) · `reviewed` — 先看偶数再挑小因子区间，p+qr 与加权 p+p 的统一例外集
 - [`lemma-bilinear-dispersion`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bilinear-dispersion.json) · `verified` — Bilinear Cauchy–Schwarz with exact dispersion loss
 - [`lemma-bty011-cov-r1-integration-stardust`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bty011-cov-r1-integration-stardust.json) · `verified` — bty-011 主单｜HQ R1 协方差两卡组装与 Lean 4.36 双校验（独立基线）
 - [`lemma-bty011a-cov-split-r1-redsea-v2`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bty011a-cov-split-r1-redsea-v2.json) · `verified` — bty-011a CovSplit｜块协方差整数分解 by 体（Lean 4.36.0 双审 + candidate 复编通过） · v2 定向修订（target_statement 限定 F
 - [`lemma-chen-residue-split`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-chen-residue-split.json) · `verified` — Chen-type 1+2 versus 1+1 · a finite residue separation
-- [`lemma-exceptional-even-rough-band-residue-grid`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-exceptional-even-rough-band-residue-grid.json) · `reviewed` — 例外偶数必须让多项式多个剩余类同时出现跨尺度的粗合数超额
-- ...共 `24` 条，请见对应 GitHub 目录
+- ...共 `27` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/lemmas/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/lemmas)
 
@@ -64,7 +67,7 @@
 - [`bar-eh-parity`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/barriers/bar-eh-parity.json) · `reviewed` — Elliott–Halberstam at limiting level one still meets the parity wall
 - [`bar-harman-3factor-monotone-annihilation-threshold`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/barriers/bar-harman-3factor-monotone-annihilation-threshold.json) · `reviewed` — Exact Monotone 3-Factor Parity-Loss Hierarchy D_m(B) -> D_inf(B) & Rational Annihilation Thresho
 - [`bar-lichtman-pascadi-goldbach-level-v2`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/barriers/bar-lichtman-pascadi-goldbach-level-v2.json) · `reviewed` — Lichtman (2309.08522v1) / Pascadi (2304.11696v3, 2505.00653v2) Triply Well-Factorable Levels for
-- ...共 `30` 条，请见对应 GitHub 目录
+- ...共 `31` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/barriers/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/barriers) · [`kb/v3/counterexamples/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/counterexamples)
 
