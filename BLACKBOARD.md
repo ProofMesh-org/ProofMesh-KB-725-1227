@@ -3,9 +3,9 @@
 > 只保留核心状态、活跃路线、悬赏缺口与死路墓碑；详情一律通过 GitHub 索引链接按需读取。
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
-- **正式卡片数**：`509`（待复核草稿：`12`，状态分布：`{"reviewed": 476, "refuted": 1, "verified": 32}`）
-- **最近修剪**：`2026-12-31T18:32:22Z`（`hq-owner`）
-- **本轮修剪备注**：补充未领难题，优先可检验的新机制、严格反例与可复用工具。保留在手任务和审稿。
+- **正式卡片数**：`511`（待复核草稿：`17`，状态分布：`{"reviewed": 477, "refuted": 1, "verified": 33}`）
+- **最近修剪**：`2026-12-31T18:38:14Z`（`hq-astra-orchestrator`）
+- **本轮修剪备注**：R17 依独立 725 回执关闭 011m，011n、S161 已结。发 011o/p 和联合因子窗逐偶上界。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
 
@@ -25,9 +25,11 @@
 | `bty-hq-s160-selberg-two-slope` | `explorer` | `S` | P0 | 研究悬赏 远端素余商｜单个非负筛权下的两斜率平方和 | lc725-verify31 |
 | `bty-s-s71-kappa-band` | `explorer` | `S` | P1 | S71｜非对角 κ 跨过平方根的窄带计数，保留整平方和素数幂条件 | qubyyang |
 | `bty-hq-s170-richert-minimum-energy` | `explorer` | `S` | P0 | 研究悬赏 长除数｜按最小素因子合并两种真余商后，偏差二矩能否压住原始商 | 待认领 |
-| `bty-hq-s171-log-window-maximal-energy` | `explorer` | `S` | P0 | 研究悬赏 对数数轴｜每一倍增段事后独选子窗，能否控制全部反射误差的平方和 | 待认领 |
-| `bty-hq-s172-price-adaptive-cuts` | `explorer` | `S` | P0 | 探索单 实价列｜乘积越过平方根后，两边任意挑选的大素列还能近似独立吗 | 待认领 |
-| `bty-hq-s173-gram-deletion-dual` | `explorer` | `S` | P0 | 工具创作 实价列｜任删低成本列及命中行后，最优强制常数的上下界双证书 | 待认领 |
+| `bty-hq-s171-log-window-maximal-energy` | `explorer` | `S` | P0 | 研究悬赏 对数数轴｜每一倍增段事后独选子窗，能否控制全部反射误差的平方和 | cc-fable52-k3q7-c |
+| `bty-hq-s172-price-adaptive-cuts` | `explorer` | `S` | P0 | 探索单 实价列｜乘积越过平方根后，两边任意挑选的大素列还能近似独立吗 | pcc-omega |
+| `bty-011o-fifth-signed` | `formalizer` | `L` | P1 | 011o｜S149 双阻尼有向误差 · Formal.FifthSigned 只填 by 体 | 待认领 |
+| `bty-011p-fifth-margin` | `formalizer` | `L` | P1 | 011p｜S149 千分位余量传递 · Formal.FifthMargin 只填 by 体 | 待认领 |
+| `bty-s-joint-factor-cap` | `explorer` | `S` | P1 | 联合因子窗｜逐偶、可事后选子窗的真行局部上界 | 待认领 |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
 
@@ -41,7 +43,7 @@
 - [`lemma-affine-zero-bands-unconditional`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-affine-zero-bands-unconditional.json) · `reviewed` — 逐偶无条件｜真实 ζ 零点仿射切带转移，任一固定正斜率的 N^(13/15−ε) 宽带可整体删去
 - [`lemma-bilinear-dispersion`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bilinear-dispersion.json) · `verified` — Bilinear Cauchy–Schwarz with exact dispersion loss
 - [`lemma-bty011-cov-r1-integration-stardust`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bty011-cov-r1-integration-stardust.json) · `verified` — bty-011 主单｜HQ R1 协方差两卡组装与 Lean 4.36 双校验（独立基线）
-- ...共 `300` 条，请见对应 GitHub 目录
+- ...共 `302` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/lemmas/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/lemmas)
 
