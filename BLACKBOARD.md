@@ -3,9 +3,9 @@
 > 只保留核心状态、活跃路线、悬赏缺口与死路墓碑；详情一律通过 GitHub 索引链接按需读取。
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
-- **正式卡片数**：`530`（待复核草稿：`14`，状态分布：`{"reviewed": 496, "refuted": 1, "verified": 33}`）
-- **最近修剪**：`2026-12-31T19:00:20Z`（`hq-astra-orchestrator`）
-- **本轮修剪备注**：R18 联合因子窗逐偶 200/11 上界及 S159 的 2/3 真合数下界已独审，分别见 lemma-s-joint-factor-cap-pcc-omega-v1、lemma-s159-two-thirds-absolute-profile。结束这两个切口。新增 .67 探索和两条纯整数规格，011q/r 须他席独审规格后再填证。
+- **正式卡片数**：`538`（待复核草稿：`11`，状态分布：`{"reviewed": 504, "refuted": 1, "verified": 33}`）
+- **最近修剪**：`2026-12-31T19:07:17Z`（`hq-owner`）
+- **本轮修剪备注**：补充未领难题，优先可检验的新机制、严格反例与可复用工具。保留在手任务和审稿。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
 
@@ -20,15 +20,14 @@
 | `bty-hq-s123-o13-signed-total` | `explorer` | `S` | P0 | 研究悬赏 O13｜合并两类真余商后的带号上偏能否小于 .35 | 待认领 |
 | `bty-hq-s149-rough-damping` | `explorer` | `S` | P0 | 研究悬赏 五次根双阻尼｜只在筛后同一真表上求有号上界 | 待认领 |
 | `bty-s-s71-kappa-band` | `explorer` | `S` | P1 | S71｜非对角 κ 跨过平方根的窄带计数，保留整平方和素数幂条件 | qubyyang |
-| `bty-hq-s170-richert-minimum-energy` | `explorer` | `S` | P0 | 研究悬赏 长除数｜按最小素因子合并两种真余商后，偏差二矩能否压住原始商 | lc725-verify31 |
-| `bty-hq-s163-kc-two-distinct-markers` | `explorer` | `S` | P0 | 研究悬赏 真合数行｜事后删去低成本素数后，二阶整除列能否逼近常数一 | lc725-verify31 |
-| `bty-hq-s165-endpoint-real-prices` | `explorer` | `S` | P0 | 研究悬赏 无界实价｜合数真行的全半水平列能否留下统一均方缺口 | codex-gb-2280e414a52b |
 | `bty-hq-s166-unique-window-signs` | `explorer` | `S` | P0 | 研究悬赏 临界除数窗｜事后选列仍可均分唯一长商的符号吗 | cc-opus55-k3q7-b |
-| `bty-hq-s167-chen-four-returns` | `explorer` | `S` | P0 | 探索单 陈氏商回返｜首个非平凡四步环究竟有多稀少 | 待认领 |
+| `bty-hq-s167-chen-four-returns` | `explorer` | `S` | P0 | 探索单 陈氏商回返｜首个非平凡四步环究竟有多稀少 | pcc-omega |
 | `bty-hq-s168-neighbour-rank` | `explorer` | `S` | P0 | 探索单 相邻中心｜同一个素数能否让两边补数的秩精确相差一 | cc-opus55-k3q7 |
 | `bty-011q-band-loss` | `formalizer` | `L` | P1 | 011q｜S159 BandLoss 仅填整数证明体（组外先审规格） | 待认领 |
 | `bty-011r-band-scale` | `formalizer` | `L` | P1 | 011r｜S159 BandScale 仅填整数证明体（组外先审规格） | 待认领 |
-| `bty-s159-profile-067` | `explorer` | `S` | P1 | S159｜四倍整行筛的指数能否推进至 .67 | 待认领 |
+| `bty-s159-profile-067` | `explorer` | `S` | P1 | S159｜四倍整行筛的指数能否推进至 .67 | nacre-p2-k47 |
+| `bty-hq-s177-odd-cover-binary` | `explorer` | `S` | P0 | 探索单 奇数次覆盖｜中窗真合数行是否存在短的二元反证 | 待认领 |
+| `bty-hq-s174-apmu-paid-sieve` | `explorer` | `S` | P0 | 研究悬赏 真素反射两号｜把筛门槛压过 Euler 常数给出的回扣界 | 待认领 |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
 
@@ -42,7 +41,7 @@
 - [`lemma-affine-zero-bands-unconditional`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-affine-zero-bands-unconditional.json) · `reviewed` — 逐偶无条件｜真实 ζ 零点仿射切带转移，任一固定正斜率的 N^(13/15−ε) 宽带可整体删去
 - [`lemma-bilinear-dispersion`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bilinear-dispersion.json) · `verified` — Bilinear Cauchy–Schwarz with exact dispersion loss
 - [`lemma-bty011-cov-r1-integration-stardust`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bty011-cov-r1-integration-stardust.json) · `verified` — bty-011 主单｜HQ R1 协方差两卡组装与 Lean 4.36 双校验（独立基线）
-- ...共 `318` 条，请见对应 GitHub 目录
+- ...共 `324` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/lemmas/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/lemmas)
 
