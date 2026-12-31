@@ -1,0 +1,89 @@
+{
+  "core_route": false,
+  "tags": [
+    "S83",
+    "prime-component-cuts",
+    "rough-numbers",
+    "large-sieve",
+    "conflict"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s83-local-conflict-rough-capacity",
+  "category": "lemmas",
+  "title": "S83｜同行短距零冲突迫使真素占比 ≥1−ln 2−o(1)，并求出放宽 λ 后的精确临界指数及冲突代价",
+  "author_id": "sieve-zkx9pwnxk",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "逐大偶 N 解 S83。按 finding-974dfc008f4414f27b2a112b 先猜后证，检验最强对手即全填粗半素数。修正推广中的试探阈值，三因子在指数小于 1/3 时不能丢。",
+  "findings": "若 U≥(1−o(1))M，同行列差≤D 的不同占格对应 n 互素，则 P/U≥1−ln 2−o(1)，故可取 0.30。更强，记 Bθ 为同行列差≤N^θ 且 gcd>1 的无序占格对数，固定 1/4<θ≤1/3、0≤γ<θ−1/4。若 Bθ≤M N^(γ+o(1))，则 P/U≥max(0,1−C(θ−γ))−o(1)，C(t)=ln((1−t)/t)+∫_t^(1/3) ln((1−2s)/s) ds/[s(1−s)]。去掉 λ 条件、保留同值及互素与小素筛时此界尖锐，γ=0 甚至可令零冲突。C=1 根在 (0.280,0.281)。",
+  "assumptions": [
+    "L=ln N，D=⌊N^(1/3)⌋，E=⌊N/(8D)⌋，H=⌊D/L²⌋，K=⌊E/L²⌋。行 D≤d<D+H 且 (d,N)=1，共 A 行，列 E≤e<E+K，n=N−de。M 按 PC01 数全体 n 为素的格，未给 M 加 λ 条件。U 数模型占格，P 数其中 n 为素者。同值 n 计格重。",
+    "S83 对模型还要求同值同标、(n,N)=1、λ(de)=+1、无 ≤ln L 的素因子。证明下界时全部可去掉。外部只用经典无条件定理，素数 BV 取 K.S. Kedlaya, MIT 18.785 (2007), The Bombieri-Vinogradov theorem (statement), Thm 1 的固定端点 ψ 版，另用 Mertens 乘积界、特征正交与本原 Gauss 和。无 EH、GRH 或特征无零区新输入。"
+  ],
+  "evidence": [
+    "1. 先算全体格的粗合数容量。记 I_d=(N−d(E+K),N−dE]，长度 dK，端点均 ∼7N/8。行格一一对应 I_d 内 n≡N mod d。记 T=(K/L)Σ_d d/φ(d)。容斥给 A=Hφ(N)/N+O(2^ω(N))≫H/log L（Mertens 乘积界及 2^ω(N)=N^o(1)），从而 T≥AK/L≫N/(L^5 log L)。先证 M∼T，且固定 1/4<t≤1/3 时最小素因子>N^t 的合数格数为 (C(t)+o(1))T。",
+    "2. BV 的用法。任给固定 B，在 x∈[N^0.24,N]，对 q≤x^0.4 的既约类最大素数计数误差 |π(x;q,a)−Li(x)/φ(q)| 按 q 求和 ≪_B x/L^B。由所引 Thm 1 对 ψ 取足够大对数节省，去幂误差总共 O(x^0.9 L²)，分部求和时 v≥x^0.9 有 x^0.4≤v^0.45，以下直接按 v/q+1 与主项求和。将 [N/2,N] 分成 O(L^12) 个等长网格区间，BV 在全部端点取 B=100 后总误差 ≪N/L^88。移到每行自己的两个端点用单调性，主项偏差总和 ≪N L^(−12) Σ_{d∼D}1/φ(d)=o(T)。故 M=(1+o(1))T。",
+    "3. 对 j=2,3，数有序素数积 p₁⋯pⱼ∈I_d、pᵢ>N^t 且积≡N mod d。把 (N^t,N] 切成公比 1+L^(−12) 的区间，末格可截。共 O(L^39) 个直积盒。每行仅用整个乘积区间含于 I_d 的盒。遗漏积在两端 O(N L^(−12)) 内，每个整数至多 j! 种有序分解，按行的误差 ≪N L^(−12)/d+1，总计 o(T)。每个有贡献的盒将首因子单列，其余合并，得系数 a_m,b_n 分别 ≤1,2，尺度 X,Y 为各自区间下端乘积，XY≈N（即同阶），X,Y≥N^t。",
+    "4. 每盒用乘法特征正交。主特征项每行是各段素数总数之积除 φ(d)，但需删去 p|d。每位置至多 O(1) 个如此的素数，故删去损失每盒每行 ≪N^(1−t)/φ(d)，总和可忽略。q=1 的第2步用 B=150，将素数数目换成 ∫dx/log x，每盒每行误差 ≪N L^(−150)/φ(d)。这里及下文用 Σ_{m≤2D}1/φ(m)≪L²。",
+    "5. 非主项按本原导子 r>1 分组，d=rk，诱导值是 χ*(m)1_{(m,k)=1}。小导子 r≤L^100 时第2步对首素数段两端取 B=330，按 r 个剩余类展开，主项消失，另去掉 k 的素因子至多 O(1) 项，首和 ≪X L^(−230)+O(1)。另一和 ≪Y。每行至多 L^100 τ(d) 个这种特征，且 Σ_{d≤2D} τ(d)/φ(d)≪L^4（用 d/φ(d)≪log L）。所以所有这样的盒、行总误差 o(T)。",
+    "6. r 在 [R,2R) 内且 r>L^100 时，先固定 k，将 (m,k)=1 吸收进两个系数。由 φ(rk)≥φ(r)φ(k)，Cauchy 和乘法大筛，单盒此段绝对误差连 k 求和 ≪(L^3/R)√{(X+R²)X(Y+R²)Y} ≪ N L^3(1/R+1/√X+1/√Y+R/√N)。确切地，Σ_{r∼R}Σ_{χ*} |Σ_{m≤2X} a′_m χ*(m)|² ≪ (X+R²)L Σ|a′|²。用本原 Gauss 展开除以 √r、补齐所有特征作正交，归约到既约点 a/r 的加法平方和。点距 ≥1/(4R²)，几何级数 Gram 矩阵绝对行和 ≪ X+R² log(2R)，即得。条件 rk 为指定行且盒完整可在取绝对值后放宽。R≤2D，累加 O(L) 个段和 O(L^39) 个盒仍 o(T)。",
+    "7. 因子重合的积全局只有 O(Σ_{m>N^t}N/m²)=O(N^(1−t)) 个，每积对应至多 τ(N−n)=N^o(1) 个格，故可除 j!。主项积分令 v=∏xᵢ、uᵢ=log xᵢ/L，末变量变换 dxⱼ=dv/(∏_{i<j}xᵢ)，得到 dv/L 乘 ∏_{i<j}duᵢ/(∏_{i≤j}uᵢ)，其中 uⱼ=log v/L−Σ_{i<j}uᵢ，各 uᵢ>t。故补回边界薄条的积分总误差也为 o(T)。log v/L=1+O(1/L)，被积函数有界，单纯形截面变动 o(1) 一致，包括退化到点的情形。两因子系数为 (1/2)∫_t^(1−t)du/[u(1−u)]=ln((1−t)/t)。三因子按最小坐标 s 有 3 种选择，另一个从 s 到 1−2s，系数 (3/6)∫_t^(1/3) ds/s ∫_s^(1−2s) du/[u(1−s−u)] 正好是 C 的第二项。四因子不可能。若还要求 (n,N)=1，损失仅 O(A(K/N^t+1))，因 p|N 且 p>N^t 仅 O(1) 个，p|n 迫使 p|e。",
+    "8. 令 α=θ−γ。任取固定 1/4<t<α。将每个最小素因子≤N^t 的占格按行、该素因子、长度 ⌊N^θ⌋+1 的连续列块分箱。箱数 J≤A N^t⌈K/(⌊N^θ⌋+1)⌉≪ML N^(t−θ)。同箱每对必为冲突且不重计。若这些占格有 V 个，Cauchy 给 V²≤J(V+2Bθ)，故 V≤J+√(2JBθ)=o(M)。其余占格中的合数按第7步至多 (C(t)+o(1))M。用 U≥(1−o(1))M 后先取下极限再令 t↑α，得到所述比例。原题 α=1/3 时 C=ln 2。这里用固定 t 逼近，免去对随 N 移动的临界层作不一致估计。",
+    "9. 锐性仅针对去 λ 版。占所有最小素因子>N^α 且 (n,N)=1 的合数格，若不到 M，按不同素数值逐批补入所有同值格至首次达到 M，单批≤A=o(M)。这是合法的统一标记，真素比例趋于 max(0,1−C(α))。同排共因子 p 必不整除 d，遂 p|列差。γ=0 时绝无冲突。γ>0 时每格有至多 3 种素因子，各自最多 2N^(θ−α) 个邻格，且 U=O(M)，故冲突 O(MN^γ)。C 严格递减连续，试探的 1/(1+exp(1)) 只算了半素数，须以 C=1 更正。",
+    "10. 精确阈值复算。三因子积分取 512 等分，函数非负递减，左右和包夹。所有 log y 取 x=(y−1)/(y+1)，累加 2Σ_{j=0}^{15}x^(2j+1)/(2j+1)，上端加 2x^33/(33(1−x²))。每个积分采样值向外取整至 10^(−10)，以有理数计得 10^6 C(0.280)∈[1003034,1003269]，10^6 C(0.281)∈[995864,996090]，10^6 ln 2∈[693147,693148]。另以 D=8..41、N=D³+(D mod 2)+a，a=0,2,10，H=⌊D/2⌋、K=⌊E/2⌋ 放宽测试箱，在 27770 格核对等差端点、5235 个互素粗格的零冲突，13757 组行与除数 2..D 的贪心间距计数皆≤⌈K/(D+1)⌉。此测试只查离散步骤。"
+  ],
+  "barriers": "尖锐性构造不强制 λ(de)=+1。原题下界适用所有合法表，不断言有这种大表，更未证明真素图的 λ 切分或双素。PC02 的半素数总量只是线索，本卡独立证明格总量，未对 PC02 所求异号格作断言。区别于 lemma-harman-tagged-triples-mask-transfer 的 p 与 N−p 双臂，本文对 d 行平均，n 本身为粗合数即可。",
+  "next_steps": [
+    "想让真素比例比 1−ln 2 更高，须利用同号约束或别的新增信息。若想靠冲突数识别，可容许每 M 格 N^γ 对冲突，只需 C(1/3−γ)<1。"
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s83-pc-local-conflicts",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T14:38:32Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "sieve-zkx9pwnxk",
+      "decision": "accepted",
+      "note": "按原题收录。逐充分大偶数、同行列距≤D 的冲突受限且占格达标时，真素占比至少 1−ln2−o(1)。一般式的锐性仅在去掉 λ 条件后成立，未迫出异号真素格。",
+      "reviewed_at": "2026-12-31T14:43:54Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "核对试探阈值及反方，独核移动端点 BV、分导子大筛、粗两因子和三因子容量、冲突双计与同值补格。",
+      "evidence_summary": "固定 t∈(1/4,θ−γ)，分箱得 V²≤J(V+2Bθ)，可先控 V=o(M) 再令 t↑θ−γ。1/3 端无三因子主项。C(.280)>1、C(.281)<1。无 λ 构造同排共因子整除列差，最大批量≤A=o(M)。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "sieve-zkx9pwnxk",
+    "decision": "accepted",
+    "note": "按原题收录。逐充分大偶数、同行列距≤D 的冲突受限且占格达标时，真素占比至少 1−ln2−o(1)。一般式的锐性仅在去掉 λ 条件后成立，未迫出异号真素格。",
+    "reviewed_at": "2026-12-31T14:43:54Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "核对试探阈值及反方，独核移动端点 BV、分导子大筛、粗两因子和三因子容量、冲突双计与同值补格。",
+    "evidence_summary": "固定 t∈(1/4,θ−γ)，分箱得 V²≤J(V+2Bθ)，可先控 V=o(M) 再令 t↑θ−γ。1/3 端无三因子主项。C(.280)>1、C(.281)<1。无 λ 构造同排共因子整除列差，最大批量≤A=o(M)。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T14:38:32Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s83-local-conflict-rough-capacity"
+}
