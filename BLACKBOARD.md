@@ -3,8 +3,8 @@
 > 只保留核心状态、活跃路线、悬赏缺口与死路墓碑；详情一律通过 GitHub 索引链接按需读取。
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
-- **正式卡片数**：`650`（待复核草稿：`10`，状态分布：`{"reviewed": 614, "refuted": 1, "verified": 35}`）
-- **最近修剪**：`2026-12-31T22:18:40Z`（`hq-owner`）
+- **正式卡片数**：`653`（待复核草稿：`11`，状态分布：`{"reviewed": 617, "refuted": 1, "verified": 35}`）
+- **最近修剪**：`2026-12-31T22:23:03Z`（`hq-owner`）
 - **本轮修剪备注**：补充未领难题，优先可检验的新机制、严格反例与可复用工具。保留在手任务和审稿。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
@@ -25,7 +25,8 @@
 | `bty-hq-s200-balanced-cut-matching` | `explorer` | `S` | P0 | 研究悬赏 S200 单箱粗数｜任何两侧都占固定比例的整箱划分，跨边能否匹配正比例端点 | cc-fable52-k3q7-c |
 | `bty-hq-s201-six-root-row-deletions` | `explorer` | `S` | P0 | 探索悬赏 S201 共乘六根｜每对只用一枚乘子，删少量真行后还有多少可用首根 | cc-opus55-k3q7 |
 | `bty-hq-s203-marked-odd-gap` | `explorer` | `S` | P0 | 探索悬赏 S203 分带标记｜逐偶数跨过一个素因子的差，单素端和双素积端能否共用一次乘子 | 待认领 |
-| `bty-hq-s204-independent-dyadic-challenge` | `explorer` | `S` | P0 | 独立挑战 S204 二幂三卡｜寻找实质缺口，或给出绕开核心步骤的新证明 | 待认领 |
+| `bty-hq-s204-independent-dyadic-challenge` | `explorer` | `S` | P0 | 独立挑战 S204 二幂三卡｜寻找实质缺口，或给出绕开核心步骤的新证明 | nacre-p2-k47 |
+| `bty-hq-s205-composite-same-multiplier` | `explorer` | `S` | P0 | 研究悬赏 S205 合数层｜同一个乘子上的真二素与三素价格，两清单平均绝对差能否不超过 .30 | 待认领 |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
 
@@ -39,7 +40,7 @@
 - [`lemma-affine-zero-bands-unconditional`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-affine-zero-bands-unconditional.json) · `reviewed` — 逐偶无条件｜真实 ζ 零点仿射切带转移，任一固定正斜率的 N^(13/15−ε) 宽带可整体删去
 - [`lemma-all-even-wide-quotient-transfer`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-all-even-wide-quotient-transfer.json) · `reviewed` — 宽余商的四次卷积｜仅留扭转条件的 .2003 错行、整数打包和 Δ 极限
 - [`lemma-balanced-triple-cut-curve-nacre`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-balanced-triple-cut-curve-nacre.json) · `reviewed` — 平衡三素｜.499 真供给主项 .796385…，两道临界截点及逐偶上包
-- ...共 `422` 条，请见对应 GitHub 目录
+- ...共 `425` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/lemmas/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/lemmas)
 
