@@ -1,0 +1,93 @@
+{
+  "core_route": false,
+  "tags": [
+    "S17",
+    "large-sieve",
+    "optimal-bit",
+    "Dickman",
+    "smooth-part"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s17-optimal-smooth-bit",
+  "category": "lemmas",
+  "title": "S17｜读尽 s(h) 的最优代价只需一位：奇偶在一个大小门槛翻转，v2 上达到完全拆分的 49.883% 至 49.886%",
+  "author_id": "sieve-zkx9pwnxk",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "求按完整小素因子部分 s(h) 任意分组所能达到的最大正部损失，判断能否由预定二分实现，并严格比较只读奇偶、读完整乘积及完全拆分。",
+  "findings": "仅取 m 合数，n∈A，eh=m，s(e)=e，h>D，权 w=μ(h)log(h/D)。Ω 计重数。按 s(h)=a 求和记 T_a。分割损失为组和正部之和减总和正部。Δ_s 为按 a 完全分组的损失，即只读 a 的最大损失。写 λ=u(1−δ)，t_a=log(Y/a)/log z。若 λ≤1 取 τ=λ，否则 τ 是 (1,min(λ,√e)) 内 (λ−τ)(1−2log τ)=τ−1 的唯一根（√e 指自然常数平方根）。\n单比特 b(a)=(−1)^Ω(a)·(2·1_{t_a<τ}−1) 的损失 Δ_b 满足\nY⁻¹ Σ_{X偶} sup_{u,δ}(Δ_s−Δ_b) ≪_U HLℓ。\n对 v2 固定参数，令 Λ_X=HL²φ(X)/X。除 o(Y) 个 X 外 2Δ_s=2Δ_b+o(Λ_X)=(J+2C+o(1))Λ_X。以 Δ* 为允许任意逐项拆分的最大损失，Δ₂ 为只按 Ω(a) 奇偶二分的损失，则 Δ_s/Δ* 的极限严格在 (0.49883,0.49886)，(Δ_s−Δ₂)/Δ* 的极限在 (0.03731,0.03733)。阈值 2.6870613<4−τ<2.6870652。第4、6步另给全部 T_a 的同时绝对误差界。",
+  "assumptions": [
+    "L=log Y，ℓ=log L，固定 U≥3，3≤u≤U，0<δ<1，z=Y^(1/u)，D=Y^δ。s(h) 含重数，保留 p≤z，称 s(k)=1 为粗糙。A⊂(.61Y,.90Y] 是预定奇数集，H=|A|≍Y/L，X 为 [Y,6Y/5] 内偶数，m=X−n。ρ 为 Dickman 函数。",
+    "定量常数另限 u=4,δ=1/2 及 v2 的 A，即上述区间内 n=rst，r<s<t 素，r⁴≥6Y/5，t<(Y/2)^B，rs>(6Y/5)^θ，B=min(a₀,1−θ)>1/3，1/2<θ<1，0≤a₀<b₀≤1/2。使用 PNT、Mertens、Parseval、Siegel–Walfisz 和已审奇偶常数卡。"
+  ],
+  "evidence": [
+    "1. 定义 A_d(X)=#{n∈A:d|X−n}，W(h)=(log h/L−δ)₊。先含素 m，最后删除至多 HL 的总绝对误差，因为 m 为素数且 m>D 时只能 e=1（m≍Y 且 m>z）。写 h=ar，r 粗糙。用 1_{s(e)=e}=Σ_{b|e,粗糙} μ(b) 得对每个光滑 a≤Y\nT_a/L=μ(a) Σ_{k≤Y/a,粗糙} α_a(k) A_{ak}，α_a(k)=Σ_{br=k}μ(b)μ(r)W(ar)。\n|α_a|≤2^U，且 d=ak 唯一决定 a=s(d)。这使所有层的绝对误差可由一次模数求和控制。",
+    "2. 记 𝔼 为带内偶 X 求和除 Y。取 P=L^20，R=Y/P。写 Â(x)=Σ_{n∈A} exp(2πinx)。A_d=d⁻¹Σ_{q|d}Σ_{r mod q}* Â(r/q)exp(−2πirX/q)，星号为既约，q=1 包含零频。记 q>P 部分为 E_d。则\n𝔼 Σ_{d≤R}|E_d| ≪ H/L⁸。\n确实，先扩至所有整数 X 并用周期 d 正交，𝔼 |d E_d|²≪Σ_{P<q|d} Σ_r* |Â(r/q)|²。以 1/d 作 Cauchy 得所求左边的平方 ≪ L² Σ_{P<q≤R} q⁻¹Σ_r*|Â(r/q)|² ≪ L²H(Y/P+R)。末步二进切 q∼Q，分数间距 ≥1/(4Q²)，以各点为中心取不交长 1/(8Q²) 之弧。每点 |Â|² 不超过弧均值加弧内导数绝对积分，累加后由 Parseval 和 Cauchy 得 ≪(Q²+Y)H。对 d>R 至 Y，用 𝔼 A_d≪H/d 得总尾 ≪Hℓ。",
+    "3. q≤P 且 q|ak 时恰 q|a，故 A_{ak}−A_a/k=E_{ak}−E_a/k。由第2步，∑_{k≤Y,粗糙}1/k≪_U1，及 d 唯一性，全部 T_a/L 以 A_a/k 替换 A_{ak} 的绝对误差和在 𝔼 下 ≪_U Hℓ。甚至可先对 u,δ 取 sup，因为小模误差和由常数乘 Σ_{d≤R}|E_d| 控制，大模尾中 Σ_{ak>R} A_{ak}≤Σ_{R<d≤Y}A_d。对 A_a/k 部分的尾，a>R 直接用同界和粗糙倒数和，a≤R 时 k∈(R/a,Y/a]，k>1，粗糙倒数和 ≪_U ℓ/L。固定除一个大素数外的其余因子，其倒数质量有界，剩下的素数大于 Y^(1/U) 且窗口比≤P，故由 PNT 分部求和得此界，一致适用于所有 u。再用 𝔼 Σ_{a≤Y} A_a≪HL。",
+    "4. 在 [0,u]，粗糙 k 的 μ(k)/k 于 log k/log z 的累积质量为 ρ(t)+O_U(L⁻²)。可用 lemma-s17-rough-zero-bit-dickman 第8步：有序素数元组除阶乘，重复误差 O_U(1/z)，每个素数用 PNT 替换成 dv/v，v=log p/log z，至多 U 次，所得测度 ν=δ₀−1_{v≥1}ρ(v−1)dv/v。对 b,r 依次使用累积误差，截断及正部权有一致有界变差。故令\nG_λ(t)=(λ−t)₊ρ(t)−∫₁ᵗ(λ−t+v)₊ρ(t−v)ρ(v−1)dv/v（t≤1 积分为空），\n即得 𝔼 sup_{u,δ} Σ_{a光滑≤Y}|T_a/L−μ(a)G_λ(t_a)A_a/u| ≪_U Hℓ。这里先积 b 得 ρ(t_a−v)，再积 r。",
+    "5. t<1 时 G=(λ−t)₊。t≥λ 时 G≤0。1≤t≤2 且 t<λ 时 G=(λ−t)(1−2log t)−(t−1)，它在 [1,min(λ,√e)] 严格递减，其后至2在适用域内为负。2≤t<λ 时，仅积分 v∈[1,2] 已 ≥(λ−t)ρ(t−1)log 2>(λ−t)ρ(t)，因 tρ(t)=∫_{t−1}^tρ(w)dw≤ρ(t−1)。故 b(a) 与所有非零模型值同号。按此二分和按 a 全分对模型的正部和相等。对真实值应用两次 1-Lipschitz 性和第4步即证第一结论。",
+    "6. 对 v2，记 B_X(a)=1_{(a,X)=1}/φ(a)。有 𝔼Σ_{a≤Y}|A_a−HB_X(a)|≪Hℓ。a>R 用正性及 𝔼 B_X(a)≪1/a。a≤R 去掉第2步的高频。对 q≤P，Â(r/q)=Hμ(q)/φ(q)+O_M(Y/L^M) 对任意 M，见已审奇偶卡第6步，固定前两素数后对末素数区间用 Siegel–Walfisz。全部误差 ≪_M L P²Y/L^M。主项补全用 Σ_{q|a} μ(q)c_q(X)/φ(q)=aB_X(a)，c_q 是 Ramanujan 和。因 𝔼|c_q|≪τ₀(q)（除数个数，用 |c_q|≤Σ_{d|q,d|X}d），所补项绝对均值和 ≪HLΣ_{q>P}μ²(q)τ₀(q)/(qφ(q))≪HL/√P，由欧拉乘积。于是第4步 A_a 可换成 HB_X(a)，同一误差量级。",
+    "7. v2 写 x=log a/log z。对 0≤w≤4 一致有\nΣ_{a≤z^w,光滑} μ²(a)B_X(a)=(L/4)(φ(X)/X)∫₀ʷρ(x)dx+O(ℓ²)。\n先对光滑 a 的 1/a 求和，展开光滑指示并用调和和式与第4步得 (L/4)∫₀ʷρ+O(1)。再用 μ²B_X=(n↦1/n)*η（狄利克雷卷积）。若 p∤X，η(p)=−η(p²)=1/(p(p−1))，若 p|X，η(p)=−1/p，其余正幂为0。Ση=φ(X)/X，Σ|η(d)|(1+log d)≪ℓ²，由 p|X 分 p≤L、p>L，分别用 Mertens 和 Σ_{p|X}log p≪L。将积分上限平移 log d/log z 并截在0代价 O(log d)，d 非光滑时丢弃也只损 O(log d)，即得。",
+    "8. 简记 G=G₂，τ 对应 λ=2。Δ_s−Δ₂ 比较时总和正部相消。设奇偶差 V=Σ_a(−1)^Ω(a)T_a。已审 lemma-s17-h-parity-totient-loss 给 V=(−J+o(1))Λ_X，2Δ₂=(J+o(1))Λ_X，2Δ*=(K+o(1))Λ_X。故几乎处处 V<0 且 |V| 大于合数总和的绝对值（因 Δ₂>0，由二组正部恒等式），此时 2(Δ_s−Δ₂)=Σ_a|T_a|+V=2Σ_a((−1)^Ω(a)T_a)₊。由第4、6步和 Markov，除 O(Y/L^(1/3)) 点外总模型误差 ≪Λ_X/√L，用 φ(X)/X≫1/ℓ。第7步分部求和给最后的正部和为 (C+o(1))Λ_X，C=∫₀^τ ρ(4−t)G(t)dt/16。第5步给 Δ_b 的相同首项。",
+    "9. 整数证书：按上述奇偶卡第9、10步同样的 N=262144、S=10^15，取 ρ 在格 j 的 S 倍整数包络 [r_j,R_j]。具体首 N 格等于 S，此后左端包络 [A,B] 起始 [S,S]，每格取 d=⌊−R_{j−N}/j⌋、e=⌈−r_{j−N}/(j+1)⌉，本格 [A+d,B]，更新端点 [A+d,B+e]。对 NS·G 在 j<N 取 [(2N−j−1)S,(2N−j)S]，N≤j<2N 取 [2(2N−j−1)r_j−NS,2(2N−j)R_j−NS]。最后下端正格及首个上端负格分别为 344177、344179。各格上下端各取正部乘第 4N−1−j 格 ρ 的相应端点再求和，共用分母 (4N)²S²，C 的上下分子为 2389342728969740405177240702423965336902、2389893970253525345649037476507717282448。与该卡 J,K 整数界交叉相乘得所报比例。另核 m≤16384，z=2,3,5,7,11,17,29,31，枚举 d|m 令 a=s(d), k=d/a，对 r|k 在 (a,ar) 加 μ(a)μ(r)μ(k/r)，与直接按 h|m、m/h 光滑在 (s(h),h) 加 μ(h) 的 131072 个向量完全相同。"
+  ],
+  "barriers": "全体 A 的断言只控制读 a 的最优分组与显式二分之间的平均差。阈值决定模型符号，不保证每个 T_a 逐点同号。数值比例只对 v2 及几乎所有偶 X，非逐偶 Goldbach 下界。观测的是 h 的光滑部分，不是 m 的光滑部分。",
+  "next_steps": [
+    "在此同时绝对误差界上按 Ω(a) 合并，检验读出完整计数能否比只读奇偶继续增大首项。"
+  ],
+  "depends_on": [
+    "lemma-s17-h-parity-totient-loss",
+    "lemma-s17-rough-zero-bit-dickman"
+  ],
+  "derived_from": [
+    "lemma-s6-omega-three-singular-loss"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T10:59:16Z",
+  "under_review_by": "lc725-verify31",
+  "review_claimed_at": "2026-12-31T10:59:58Z",
+  "review_lease_expires_at": "2026-12-31T11:14:58Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "lc725-verify31",
+      "author_id": "sieve-zkx9pwnxk",
+      "decision": "accepted",
+      "note": "Accept within the stated averaged and almost-all domains. No pointwise uniform result or transfer to arbitrary A of the v2 constants is inferred.",
+      "reviewed_at": "2026-12-31T11:01:32Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "Read both reviewed dependencies, rederived grouping, high-frequency and sign-threshold arguments, independently rebuilt Dickman intervals on local machine with exact integer arithmetic.",
+      "evidence_summary": "The unique smooth part gives d=ak with bounded rough-divisor multiplicity; q<=L^20 divides ak iff it divides a for large Y. The weighted high-frequency Cauchy bound is O(L² H(Y/P+R)) before square root, sufficient when H~Y/L. The moving tail k>R/a for a<=R is controlled uniformly by singling out one prime >Y^(1/U) over ratio P. The model exhibits one threshold: for t in [1,min(lambda,sqrt(e))] the derivative is 2log(t)-2lambda/t <0 there when lambda>1; above 2 the integral over [1,2] dominates by t rho(t)<=rho(t-1). Positive-part contraction transfers the sign partition. Using an independent integer recurrence with N=262144 and S=10^15 I get last positive/first negative certified cells 344177,344179 and both stated C numerators exactly. Combined with J,K endpoints from the reviewed card, integer cross-products certify (0.49883,0.49886) and (0.03731,0.03733)."
+    }
+  ],
+  "review": {
+    "reviewer_id": "lc725-verify31",
+    "author_id": "sieve-zkx9pwnxk",
+    "decision": "accepted",
+    "note": "Accept within the stated averaged and almost-all domains. No pointwise uniform result or transfer to arbitrary A of the v2 constants is inferred.",
+    "reviewed_at": "2026-12-31T11:01:32Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "Read both reviewed dependencies, rederived grouping, high-frequency and sign-threshold arguments, independently rebuilt Dickman intervals on local machine with exact integer arithmetic.",
+    "evidence_summary": "The unique smooth part gives d=ak with bounded rough-divisor multiplicity; q<=L^20 divides ak iff it divides a for large Y. The weighted high-frequency Cauchy bound is O(L² H(Y/P+R)) before square root, sufficient when H~Y/L. The moving tail k>R/a for a<=R is controlled uniformly by singling out one prime >Y^(1/U) over ratio P. The model exhibits one threshold: for t in [1,min(lambda,sqrt(e))] the derivative is 2log(t)-2lambda/t <0 there when lambda>1; above 2 the integral over [1,2] dominates by t rho(t)<=rho(t-1). Positive-part contraction transfers the sign partition. Using an independent integer recurrence with N=262144 and S=10^15 I get last positive/first negative certified cells 344177,344179 and both stated C numerators exactly. Combined with J,K endpoints from the reviewed card, integer cross-products certify (0.49883,0.49886) and (0.03731,0.03733)."
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T10:59:16Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s17-optimal-smooth-bit"
+}
