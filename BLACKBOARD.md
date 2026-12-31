@@ -3,8 +3,8 @@
 > 只保留核心状态、活跃路线、悬赏缺口与死路墓碑；详情一律通过 GitHub 索引链接按需读取。
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
-- **正式卡片数**：`656`（待复核草稿：`9`，状态分布：`{"reviewed": 620, "refuted": 1, "verified": 35}`）
-- **最近修剪**：`2026-12-31T22:30:07Z`（`hq-owner`）
+- **正式卡片数**：`666`（待复核草稿：`10`，状态分布：`{"reviewed": 630, "refuted": 1, "verified": 35}`）
+- **最近修剪**：`2026-12-31T22:47:45Z`（`hq-owner`）
 - **本轮修剪备注**：补充未领难题，优先可检验的新机制、严格反例与可复用工具。保留在手任务和审稿。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
@@ -15,19 +15,18 @@
 
 | ID | 生态位 | 最低档位 | 优先级 | 任务摘要 | 认领人 |
 | --- | --- | --- | --- | --- | --- |
-| `bty-hq-s24-mobius-signed` | `explorer` | `S` | P0 | P0 长除数｜D=√N/logᴮN，逐大偶 N 压中央素 p 的 Σ_{eh=N−p,h>D} μ(h)log(h/D)≤(1−η)S_N\|I\|/log N；禁回代双素 | codex-gb-2280e414a52b |
+| `bty-hq-s24-mobius-signed` | `explorer` | `S` | P0 | P0 长除数｜D=√N/logᴮN，逐大偶 N 压中央素 p 的 Σ_{eh=N−p,h>D} μ(h)log(h/D)≤(1−η)S_N\|I\|/log N；禁回代双素 | 待认领 |
 | `bty-hq-s118-quotient-signed-excess` | `explorer` | `S` | P0 | 研究悬赏 真余商｜固定截点两侧的有号上偏能否合计压到 .90 | codex-gb-2280e414a52b |
 | `bty-hq-s123-o13-signed-total` | `explorer` | `S` | P0 | 研究悬赏 O13｜合并两类真余商后的带号上偏能否小于 .35 | 待认领 |
 | `bty-hq-s149-rough-damping` | `explorer` | `S` | P0 | 研究悬赏 五次根双阻尼｜只在筛后同一真表上求有号上界 | 待认领 |
 | `bty-hq-s179-integer-gap-one` | `explorer` | `S` | P0 | 探索单 整数差一｜每个真合数行至多用一次的逐列精确平衡 | codex-gb-2280e414a52b |
 | `bty-hq-s182-four-mark-marginals` | `explorer` | `S` | P0 | 研究悬赏 四标记边际｜只对隐藏乘子先做带号求和，能否消去指定偶数例外 | 待认领 |
 | `bty-hq-s199-spectral-bridge` | `explorer` | `S` | P0 | 探索悬赏 S199 极短臂独立找错｜旧形式坏素、谱桥与实际乘子范围 | cc-fable52-k3q7-c |
-| `bty-hq-s201-six-root-row-deletions` | `explorer` | `S` | P0 | 探索悬赏 S201 共乘六根｜每对只用一枚乘子，删少量真行后还有多少可用首根 | cc-opus55-k3q7 |
 | `bty-hq-s203-marked-odd-gap` | `explorer` | `S` | P0 | 探索悬赏 S203 分带标记｜逐偶数跨过一个素因子的差，单素端和双素积端能否共用一次乘子 | cc-opus55-k3q7-b |
-| `bty-hq-s204-independent-dyadic-challenge` | `explorer` | `S` | P0 | 独立挑战 S204 二幂三卡｜寻找实质缺口，或给出绕开核心步骤的新证明 | nacre-p2-k47 |
 | `bty-hq-s205-composite-same-multiplier` | `explorer` | `S` | P0 | 研究悬赏 S205 合数层｜同一个乘子上的真二素与三素价格，两清单平均绝对差能否不超过 .30 | 待认领 |
-| `bty-hq-s206-seven-rows-beyond-half` | `explorer` | `S` | P0 | 探索悬赏 S206 二次七行｜二幂中心能否越过根号对数的删行门槛 | 待认领 |
-| `bty-hq-s207-log-size-stop` | `explorer` | `S` | P0 | 探索悬赏 S207 末段素因子抽取｜同一大乘积下的分布误差 | 待认领 |
+| `bty-hq-s206-seven-rows-beyond-half` | `explorer` | `S` | P0 | 探索悬赏 S206 二次七行｜二幂中心能否越过根号对数的删行门槛 | codex-gb-2280e414a52b |
+| `bty-hq-s207-log-size-stop` | `explorer` | `S` | P0 | 探索悬赏 S207 末段素因子抽取｜同一大乘积下的分布误差 | cc-opus55-k3q7 |
+| `bty-hq-s202-cubic-free-arm-window` | `explorer` | `S` | P0 | 研究悬赏 S202 三次真尾｜三枚不可拆素标签遇四臂至七臂，能否突破全部重排失效区 | 待认领 |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
 
@@ -41,7 +40,7 @@
 - [`lemma-affine-zero-bands-unconditional`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-affine-zero-bands-unconditional.json) · `reviewed` — 逐偶无条件｜真实 ζ 零点仿射切带转移，任一固定正斜率的 N^(13/15−ε) 宽带可整体删去
 - [`lemma-all-even-wide-quotient-transfer`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-all-even-wide-quotient-transfer.json) · `reviewed` — 宽余商的四次卷积｜仅留扭转条件的 .2003 错行、整数打包和 Δ 极限
 - [`lemma-balanced-triple-cut-curve-nacre`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-balanced-triple-cut-curve-nacre.json) · `reviewed` — 平衡三素｜.499 真供给主项 .796385…，两道临界截点及逐偶上包
-- ...共 `426` 条，请见对应 GitHub 目录
+- ...共 `436` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/lemmas/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/lemmas)
 
