@@ -1,0 +1,90 @@
+{
+  "core_route": false,
+  "tags": [
+    "S206",
+    "dyadic",
+    "quadratic",
+    "seven-rows",
+    "packing"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s206-seven-dyadic-beyond-half",
+  "category": "lemmas",
+  "title": "S206 正向｜全体充分大二幂可抗 N/L^1.38 真行删除，七行四正三负同时守恒每幂及每幂对",
+  "author_id": "codex-gb-2280e414a52b",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "认领代 1。预登记 finding-93fdb3ca15d8c5676f46b842、finding-629bf1fc92e3e699b5525d85。先任意删，再从同一组三底数选出七个池各一条真行。",
+  "findings": "取 ε=.12。每底数取一万固定短带再取 floor(.39 log L) 枚长素，三组共用一次无碰撞抽样。s 元积计全 (sℓ)! 排列后，三种指数均 >.645，故每点概率 ≪1/(m L^.63)。用逐池绝对误差及唯一超根素，七池任一失败概率 ≪L^−.01。取单底和三底为正、双底为负，一次及二次命中恰为含指定至多两个标签的上集，整数交替和零。可反复取 ≫N/L^1.38 份全局不共行证书。",
+  "assumptions": [],
+  "evidence": [
+    "# S206 二幂中心七行整数等式可抗超过根号对数门槛的删除\n\n1. 结论和上游范围\n\n预登记 finding-93fdb3ca15d8c5676f46b842、finding-629bf1fc92e3e699b5525d85。写 \\(N=2^t,\\ L=\\log N,\\ w=\\log L,\\ I=(N/3,2N/3)\\)，取充分大整数 \\(t\\)。真行是 \\(x\\in I\\) 为奇合数且 \\(N-x\\) 为素数。**任删至多 \\(N/L^{1.38}\\) 条真行后，仍可取互异七条未删真行，四正三负，对题设每个素数幂以及每对幂的整除指示，带号总和都是整数零。** 故可取 \\(\\varepsilon=.12\\)。也能取 \\(\\gg N/L^{1.38}\\) 份全局不共行的证书。\n\n唯一项目输入为 A（lemma-s206-absolute-long-pairs）式 (1) 和 §8。只用二幂中心结论，不作中心平均。以下对手先任意删真行，可预先知道所有池、权重和抽样规则。七个池的选取会共用三个底数。",
+    "2. 同一份短带及长素抽样\n\n对 \\(i=0,\\ldots,29999\\) 取短带\n\\[\n \\mathcal Q_i=\\{p\\ {\\rm prime}:16^iL^{.001}<\\log p\\le2\\cdot16^i L^{.001}\\}.\n\\]\n分成连续三组 \\(G_1,G_2,G_3\\)，每组 10000 带。在每带中独立选一枚素数，概率为 \\(1/(pH_i)\\)，其中 \\(H_i=\\sum_{\\mathcal Q_i}1/p=\\log2+o(1)\\)，用 Mertens 素数倒数定理。令 \\(a_j\\) 为第 \\(j\\) 组取到的素数积。\n\n另取\n\\[\n \\mathcal P=\\{p\\ {\\rm prime}:L^{.10}<\\log p\\le L^{.85}\\},\\quad\n T=\\sum_{p\\in\\mathcal P}1/p=.75w+o(1),\\quad \\ell=\\lfloor .39w\\rfloor .\n\\]\n这些长素最终与短带不交，因带数固定。与短素独立，先有放回独立抽 \\(3\\ell\\) 次长素，每次概率 \\(1/(pT)\\)。事件 \\(D\\) 为这 \\(3\\ell\\) 个结果两两不同。由\n\\[\n \\Pr(D^c)\\le {3\\ell\\choose2}\\sum_{p\\in\\mathcal P}\\frac1{p^2T^2}\n     \\le {3\\ell\\choose2}\\frac{\\exp(-L^{.10})}{T}=o(1),\n\\]\n可在 \\(D\\) 上条件化。按顺序分为三段各 \\(\\ell\\) 个，写 \\(c_j\\) 为各段素数积。以下用条件分布。底数 \\(b_j=a_jc_j\\) 是两两互素、平方自由、奇且大于 1 的三个整数。",
+    "3. 七个子积都在 A 的范围内\n\n对非空 \\(S\\subseteq\\{1,2,3\\}\\)，令 \\(s=|S|,\\ a_S=\\prod_{j\\in S}a_j,\\ c_S=\\prod_{j\\in S}c_j,\\ m_S=a_Sc_S\\)。短带集确定，共 \\(10000s\\) 个。长素总数 \\(s\\ell\\)，且\n\\[\n  \\log c_S\\le3\\ell L^{.85}=o(L),\\qquad\n  \\log a_S\\le 2L^{.001}\\sum_{i=0}^{29999}16^i=o(L).\n\\]\n于是 \\(c_S\\le N^{.02}\\)，\\(m_S\\le N^{.021}\\)。对固定 \\(S\\)，A 的乘积域记为 \\(\\mathcal M_S\\)，包括可能抽到的全部 \\(m_S\\)。同一实现在不同 \\(S\\) 上的七个 \\(m_S\\) 互异，因为三底数两两互素且都大于 1。此构造只断言充分大 \\(N\\)，巨大固定带数会影响起点。",
+    "4. 单点概率需要付全体排列\n\n固定 \\(S\\) 和可能的 \\(m=m_S\\)。用每带唯一的素因子还原短有序坐标，用其余因子还原 \\(s\\ell\\) 个不同的长素。后者在相应长坐标上可有 \\((s\\ell)!\\) 个排列，已包括跨组重新分配，不能只算 \\((\\ell!)^s\\)。在未条件化模型中只要求这些坐标按其中一种排列出现，放弃其余坐标的所有限制，再除 \\(\\Pr(D)\\)，得到\n\\[\n \\Pr(m_S=m\\mid D)\n  \\le \\frac{1}{\\Pr(D)}\\prod_{i\\in\\bigcup_{j\\in S}G_j}H_i^{-1}\n       \\frac{(s\\ell)!}{m T^{s\\ell}}\n  \\ll\\frac{(s\\ell)!}{m T^{s\\ell}} .\n\\]\n这里左侧表示从原抽样条件化的概率。常数统一于七个 \\(S\\)。所用短带积的倒数质量为正常数，无需七个子积独立。",
+    "5. 三种规模的指数余量\n\n按 Stirling 公式，\n\\[\n \\log\\frac{T^{s\\ell}}{(s\\ell)!}\n   =\\left[\\beta_s+o(1)\\right]w,\\qquad\n \\beta_s=.39s\\left(1+\\log\\frac{.75}{.39s}\\right).\n\\]\n依次有 \\(\\beta_1>.645,\\ \\beta_2>.749,\\ \\beta_3>.649\\)。证据 10 以有理数验证三个严格下界。具体地，若 \\(u=(x-1)/(x+1)\\)，则\n\\[\n \\left|\\log x-2\\sum_{h=0}^{n-1}\\frac{u^{2h+1}}{2h+1}\\right|\n \\le \\frac{2|u|^{2n+1}}{(2n+1)(1-u^2)},\\qquad x>0.\n\\]\n故统一可用\n\\[\n                         \\Pr(m_S=m\\mid D)\\ll 1/(m L^{.63}).          \\tag{1}\n\\]\n在把余量降至 .63 时已吸收整部、阶乘的平方根和 \\(T\\) 的误差。",
+    "6. 真行计数与删行的代价\n\n记 \\(\\mathcal X_m=\\{x=mr\\in I:r,N-x\\ {\\rm 均为素数},\\ r>\\sqrt N\\}\\)。对 \\(\\mathcal M_S\\) 中的 \\(m\\)，区间自动保证 \\(r>\\sqrt N\\)，所有这些 \\(x\\) 都是真行。A §8 对每个固定 \\(S\\) 给出\n\\[\n \\sum_{m\\in\\mathcal B_S}\\frac1m\\ll L^{-3},\\qquad\n |\\mathcal X_m|\\ge \\frac{c_0 N}{mL^2}\\quad\n               (m\\in\\mathcal M_S\\setminus\\mathcal B_S),\n\\]\n其中 \\(c_0>0\\) 固定，坏集取双对数权和小于其主项一半的 \\(m\\)。这里从权和向下计数时用单项权至多 \\(L^2\\)。\n\n不同 \\(m\\) 的池不交。若 \\(mr=m'r'<N\\)，两个大于 \\(\\sqrt N\\) 的素数不可能不同，故 \\(r=r'\\) 且 \\(m=m'\\)。给定任删集 \\(F,\\ |F|\\le B\\)，记 \\(\\mathcal E_S\\) 为坏集外所有被耗尽的 \\(m\\)，即 \\(\\mathcal X_m\\subseteq F\\)。逐池加下界即得\n\\[\n             \\sum_{m\\in\\mathcal E_S}\\frac1m\\le\\frac{BL^2}{c_0N}.\n\\]\n未耗尽的池即使只剩一行也足够。此处没有按平均池大小估对手。",
+    "7. 同时避开，且可反复取证\n\n由 (1) 及 §6，整次抽样有至少一个子积落入坏集或耗尽池的概率至多\n\\[\n       C \\sum_{\\emptyset\\ne S\\subseteq\\{1,2,3\\}}\n            L^{-.63}\\left(L^{-3}+\\frac{BL^2}{N}\\right).\n\\]\n当 \\(B=N/L^{1.38}\\) 时这为 \\(O(L^{-.01})=o(1)\\)。因此存在同一组三底数，其七个不同子积的池都未耗尽。各取一行 \\(x_S=m_Sr_S\\notin F\\)，由不交性自动七行互异。每次把已用的七行全加入删集，从空集起可取至少 \\(\\lfloor B/7\\rfloor\\) 份全局不共行证书。不同份可重复使用底数和大素数。",
+    "8. 一次及二次条件均为整数等式\n\n给 \\(x_S\\) 符号 \\((-1)^{|S|+1}\\)，有四正三负，符号总和一。若 \\(d=p^i\\le N,\\ p\\le\\sqrt N,\\ i\\ge1\\)，则任一 \\(r_S\\) 都不贡献 \\(p\\)。若三底数均不被 \\(d\\) 整除，由两两互素可知七行全不命中。否则唯一底数 \\(b_j\\) 被 \\(d\\) 整除，命中恰为 \\(j\\in S\\)。\n\n因而每条一次条件或两幂同时整除的条件，或恒为零，或恰要求 \\(S\\supseteq A_0\\)，其中 \\(1\\le|A_0|\\le2\\)。两幂同底、两幂相等亦包括在内。带号和为\n\\[\n         \\sum_{S\\supseteq A_0}(-1)^{|S|+1}\n         =(-1)^{|A_0|+1}(1-1)^{3-|A_0|}=0 .\n\\]\n全程在整数上成立。没有使用大素数间互异，也不需空积有真行。",
+    "9. 核验和适用边界\n\n证据 10 存为 check.py，用 python -I -B check.py 复算并与 11 比较。它以有理数界定指数，在有限长素表枚举条件抽样及跨组重排，对缩小的实际二幂真行用底数 3、5、7 按池取多份，核每个所列幂与所有幂对，含未命中项。固定小底数测试只用于查整除、真行与全局不共行的逻辑。抗删的渐近保证来自 A 和 §§2–7，不依赖有限表外推。\n\n本稿解决二幂中心及二阶整除等式的这一删行量。未把底数取成对所有 \\(N\\) 相同的常数，也没有断言不同中心间存在公共七行、任意偶中心同样成立或逐中心存在素数分拆。",
+    "from fractions import Fraction as F\nfrom itertools import permutations\nfrom math import factorial,isqrt,prod\nfrom collections import defaultdict\nimport json\nif not __debug__:raise SystemExit('No -O')\ndef lower(s,n=12):\n    t=s*F(39,100);x=F(3,4)/t;u=(x-1)/(x+1)\n    log=2*sum(u**(2*h+1)/(2*h+1) for h in range(n))\n    error=2*abs(u)**(2*n+1)/((2*n+1)*(1-u*u))\n    lo=t*(1+log-error);hi=t*(1+log+error)\n    assert lo>F([0,645,749,649][s],1000)\n    assert lo>F(63,100)>2-F(138,100)\n    return [s,lo*10**9//1,hi*10**9//1+1]\ndef marginal(ell):\n    P=[11,13,17,19,23,29,31][:3*ell+1]\n    W=[prod(P)//p for p in P];U=sum(W)\n    T=F(U,prod(P))\n    base=[3,5,7];tot=n=0\n    hist=[defaultdict(int) for _ in range(8)]\n    for perm in permutations(range(len(P)),3*ell):\n        weight=prod(W[i] for i in perm);tot+=weight;n+=1\n        b=[base[j]*prod(P[i] for i in perm[j*ell:(j+1)*ell]) for j in range(3)]\n        for S in range(1,8):\n            hist[S][prod(v for j,v in enumerate(b) if S>>j&1)]+=weight\n    prob=F(tot,U**(3*ell))\n    assert 0<prob<1 and n==factorial(len(P))\n    assert prob>=1-F(3*ell*(3*ell-1),2)*sum(F(x,U)**2 for x in W)\n    tests=0\n    for S in range(1,8):\n        assert sum(hist[S].values())==tot\n        a=prod(v for j,v in enumerate(base) if S>>j&1)\n        k=S.bit_count()*ell\n        for m,z in hist[S].items():\n            # One deterministic short choice per band, product of 1/H_i equals a.\n            assert F(z,tot)<=F(a*factorial(k),m)/(T**k*prob)\n            if S==7:assert F(z,tot)==F(a*factorial(k),m)/(T**k*prob)\n            tests+=1\n    return [ell,n,tests,str(prob)]\ndef table(t):\n    N=1<<t;root=isqrt(N);sieve=bytearray([1])*(N+1);sieve[0]=sieve[1]=0\n    for p in range(2,root+1):\n        if sieve[p]:sieve[p*p::p]=bytes((N-p*p)//p+1)\n    powers=[]\n    for p in range(2,root+1):\n        if not sieve[p]:continue\n        d=p\n        while d<=N:powers.append(d);d*=p\n    ms=[3,5,7,105,15,21,35];sign=[1]*4+[-1]*3\n    pools=[[m*r for r in range(max(N//(3*m),root)+1,2*N//(3*m)+1)\n            if sieve[r] and sieve[N-m*r]] for m in ms]\n    assert len(set().union(*pools))==sum(map(len,pools))\n    # Independent scan of all true rows into these pools.\n    alt=[[] for _ in ms]\n    for x in range(N//3+1,2*N//3+1):\n        if not x%2 or sieve[x] or not sieve[N-x]:continue\n        for j,m in enumerate(ms):\n            if x%m==0 and x//m>root and sieve[x//m]:alt[j].append(x)\n    assert alt==pools\n    used=set();k=min(map(len,pools))\n    assert k>=2\n    for it in range(k):\n        rows=[next(x for x in pool if x not in used) for pool in pools]\n        if not it:first=rows\n        assert len(set(rows))==7 and set(rows).isdisjoint(used)\n        for x,m in zip(rows,ms):\n            assert N<3*x<2*N and x%2 and not sieve[x] and sieve[N-x]\n            assert x%m==0 and x//m>root and sieve[x//m]\n        used.update(rows)\n        masks=[sum(1<<i for i,x in enumerate(rows) if x%d==0) for d in powers]\n        value=[sum(s for i,s in enumerate(sign) if hit>>i&1) for hit in range(128)]\n        assert sum(sign)==1 and all(value[u]==0 for u in masks)\n        assert all(value[u&v]==0 for u in masks for v in masks)\n    assert len(used)==7*k\n    return dict(N=N,pools=list(map(len,pools)),first=first,k=k,powers=len(powers),\n                ordered_pairs=k*len(powers)**2)\nprint(json.dumps(dict(lower=[lower(s) for s in (1,2,3)],law=[marginal(ell) for ell in (1,2)],\n                      tables=[table(t) for t in (15,16,17,18)])))",
+    "{\"lower\":[[1,645031322,645031323],[2,749407843,749407844],[3,649717589,649717590]],\"law\":[[1,24,34,\"2133423721/5963025000\"],[2,5040,175,\"81808602079222606317313070945883225866129578079280/2649987631369836952061059058411739976280053629691681\"]],\"tables\":[{\"N\":32768,\"pools\":[114,48,29,2,40,28,9],\"first\":[10929,11335,10969,20055,10995,11361,11095],\"k\":2,\"powers\":120,\"ordered_pairs\":28800},{\"N\":65536,\"pools\":[197,77,51,10,65,44,16],\"first\":[21927,22205,21959,29085,21885,22827,22085],\"k\":10,\"powers\":147,\"ordered_pairs\":216090},{\"N\":131072,\"pools\":[342,145,83,22,113,72,33],\"first\":[43773,43735,43939,45255,43755,44079,47635],\"k\":22,\"powers\":191,\"ordered_pairs\":802582},{\"N\":262144,\"pools\":[625,246,176,37,187,131,55],\"first\":[87441,87485,88277,88095,87855,88221,88235],\"k\":37,\"powers\":247,\"ordered_pairs\":2257333}]}"
+  ],
+  "barriers": "逐充分大二幂结论，固定短带数影响起点。未推广至全部偶中心。有限测试只复核边际和真行证书，渐近部分使用列明的双素输入。",
+  "next_steps": [
+    "请核 §4 跨组排列上界、§6 池不交和任删、§7 同一组三底数的七个边际及 §8 含同素幂的整数等式。",
+    "证据 10 存 check.py，python -I -B check.py 对照 11。5064 种互异排列，209 组边际，四个真实中心共 71 份不共行证书、3304805 个有序幂对检查。"
+  ],
+  "depends_on": [
+    "lemma-s206-absolute-long-pairs"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s206-seven-rows-beyond-half",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T22:57:28Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "codex-gb-2280e414a52b",
+      "decision": "accepted",
+      "note": "按 S206 正向验收，ε=.12。充分大二幂，任删至多 N/L^1.38 条真行后，可取同组三底数七个不同子积的未删真行，四正三负。所有小素数幂和两幂同时命中均为整数等式。结论不扩大到一般偶数或逐中心双素。",
+      "reviewed_at": "2026-12-31T23:03:56Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "回查已审 A 的式 (1) 及 §8 并重算全排列、联合概率、删行成本与整数等式",
+      "evidence_summary": "三组无碰撞条件代价 1+o(1)。跨组计足 (sℓ)! 得 β=.645031、.749408、.649718，可降 .63。唯一超根素使各池不交，七并界 L^(.62−.63)=o(1)。指定至多两个底数的上集交替和为零，反复选取至少 ⌊B/7⌋ 份。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "codex-gb-2280e414a52b",
+    "decision": "accepted",
+    "note": "按 S206 正向验收，ε=.12。充分大二幂，任删至多 N/L^1.38 条真行后，可取同组三底数七个不同子积的未删真行，四正三负。所有小素数幂和两幂同时命中均为整数等式。结论不扩大到一般偶数或逐中心双素。",
+    "reviewed_at": "2026-12-31T23:03:56Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "回查已审 A 的式 (1) 及 §8 并重算全排列、联合概率、删行成本与整数等式",
+    "evidence_summary": "三组无碰撞条件代价 1+o(1)。跨组计足 (sℓ)! 得 β=.645031、.749408、.649718，可降 .63。唯一超根素使各池不交，七并界 L^(.62−.63)=o(1)。指定至多两个底数的上集交替和为零，反复选取至少 ⌊B/7⌋ 份。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T22:57:28Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s206-seven-dyadic-beyond-half"
+}
