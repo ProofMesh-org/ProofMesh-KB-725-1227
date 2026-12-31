@@ -1,0 +1,80 @@
+{
+  "core_route": false,
+  "tags": [
+    "S163",
+    "S182",
+    "边际",
+    "障碍"
+  ],
+  "schema_version": 1,
+  "entry_id": "bar-s163-missing-face-nacre",
+  "category": "barriers",
+  "title": "S163｜2d−1 点近似边际不足：不交图使全部相邻秩共同空面1却损失零",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "finding-faae6b3024189a05050884ef。登记前只知不交块 K≥d(d+2)，改用不交图边随机源达所有 K≥3d。",
+  "findings": "固定 d≥1，K≥3d。考虑同一有限积概率 μ 上 |S|=K−d,…,K 的表，各有非负密度 f_S，E f_S=1。共用无界面价 P_S=Σ_{A⊆S,|A|≤d}p_A(x_A)，p_∅=1。对任意 ε>0 可使每表每个 |J|≤2d−1 的 ‖E[f_S−1|J]‖₁≤ε，而每表 E f_S P_S²=0。不假设 f_S 一致有界；不对原真素表给反例。若只给这些低阶边际，则即使按秩任意加权，也无法保住正的空面插值常数。",
+  "assumptions": [],
+  "evidence": [
+    "固定 d≥1，K≥3d。考虑同一有限积概率 μ 上 |S|=K−d,…,K 的表，各有非负密度 f_S，E f_S=1。共用无界面价 P_S=Σ_{A⊆S,|A|≤d}p_A(x_A)，p_∅=1。对任意 ε>0 可使每表每个 |J|≤2d−1 的 ‖E[f_S−1|J]‖₁≤ε，而每表 E f_S P_S²=0。不假设 f_S 一致有界；不对原真素表给反例。若只给这些低阶边际，则即使按秩任意加权，也无法保住正的空面插值常数。",
+    "对 s=K−d,…,K 令 r_s=binom(s−d,d)≥1，H 趋于无穷且为全部 r_s 的公倍数。令 ν 为 Bin(2H,1/2)−H 的律，ν′ 为其左移一格的律，基准 π=(ν+ν′)/2。Q=2·4^H，有映射 F:Z/Q→整数，使均匀输入的输出律为 π（按 Qπ 的整数重数分配）。对每个 d 面 A、每个 i∈A，在坐标 i 内配置独立均匀子坐标 z_{i,A}∈Z/Q。定义 p_A=F(Σ_{i∈A} z_{i,A})，其余非空低阶价为零。价格和底空间不随 S 变。",
+    "在每张 S 表的全部 d 面上连不交图：A∩B=∅ 才连边。它是 r_s 正则图，不需要连通。每边独立抽 Bin(2H/r_s,1/2)−H/r_s，任意定向，向两端分别加、减该量。每个顶点所得和服从 ν（对称性），全部顶点和恒零。再将字典序首顶点减一，得到目标面值 Y_A，首点律 ν′，其余 ν，ΣY_A=−1。给定全部 Y_A，按各面独立抽原子坐标的基准条件律 p_A=Y_A，未参与的子坐标照旧。π 覆盖两种律；全支撑底空间保证所得表有非负密度。于是 P_S 恒零。",
+    "观察 J⊆S、|J|≤2d−1。含于 J 的完整 d 面两两相交，所用边随机源完全不重，故这些 Y_A 联合独立。其他面至少漏掉一个均匀子坐标，即使给定全部 Y_A，已见部分仍精确均匀独立（模和被未见变量均匀化）。故可见联合分布到基准的 L¹ 距离至多 binom(2d−1,d)·binom(2H,H)/4^H：乘积望远镜，每面距 π 是 ν、ν′ 距离的一半，由二项单峰性得此值。固定 K,d 时趋零。任一 2d 点真子集则可能看见不交对，不再套用上述独立性。",
+    "同一结论可适配任意给定趋细的积空间：固定 H 后，每个大坐标所需均匀符号数 M=Q^binom(K−1,d−1) 固定。若给定各原子≤δ，按累计质量在 j/M 处向右取整划成 M 类，类质量差≤2δ；δ<1/(2M) 时全非空。用类编码拉回价格，先抽上述耦合表的类、再按基准类内条件独立补全。任一 J 的额外 L¹ 误差≤2KMδ。先定 H 再令 δ 小，故也适用于素带倒数权抽象底空间。没有声称这些联合表由真反射行实现。",
+    "边界：若 K−d<2d，则最小秩的一些表可被全看见，不能直接搬用本构造；不宣称 K 阈值必要。即使 2d−1 面完全精确也不能用本例推出失败：精确时每个表的期望等于基准期望，原均值插值即可。上述失败针对趋零而非零误差；不限制密度峰值和价格幅值。",
+    "独立有限算例核1至4阶全部 s=2d,…,3d 表的可见族共1534组；另核四档二项平移。脚本不替代一般证明。",
+    "from itertools import combinations\nfrom math import comb\nfrom fractions import Fraction as F\nchecks=0\nfor d in range(1,5):\n K=3*d\n for s in range(2*d,K+1):\n  V=list(map(frozenset,combinations(range(s),d)));edges=[(x,y) for x,y in combinations(V,2) if x.isdisjoint(y)]\n  deg=comb(s-d,d);assert 2*len(edges)==deg*len(V)\n  inc={v:set() for v in V};net=dict.fromkeys(V,0)\n  for j,(x,y) in enumerate(edges):\n   inc[x].add(j);inc[y].add(j);net[x]+=j+1;net[y]-=j+1\n  net[V[0]]-=1;assert sum(net.values())==-1\n  for J in combinations(range(s),2*d-1):\n   seen=set()\n   for v in V:\n    if v.issubset(J):\n     assert len(inc[v])==deg and seen.isdisjoint(inc[v]);seen.update(inc[v])\n   checks+=1\nprint('visible-family checks',checks)\n# If R is uniform on [-M,M] and E on [-B,B], then TV(R+E,R)<=B/(2M+1).\n# The common law can instead be exactly a centered binomial on 2H trials.\nfor H in (6,12,60,120):\n p=[comb(2*H,i) for i in range(2*H+1)]\n assert sum(abs(a-b) for a,b in zip([0]+p,p+[0]))==2*comb(2*H,H)\n print('H',H,'shift L1',float(F(2*comb(2*H,H),4**H)))\n"
+  ],
+  "barriers": "边界：若 K−d<2d，则最小秩的一些表可被全看见，不能直接搬用本构造；不宣称 K 阈值必要。即使 2d−1 面完全精确也不能用本例推出失败：精确时每个表的期望等于基准期望，原均值插值即可。上述失败针对趋零而非零误差；不限制密度峰值和价格幅值。",
+  "next_steps": [
+    "若另有一致密度上界，本构造是否可替换？"
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "barrier_report",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T21:39:07Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "收录 K≥3d、无统一密度上界情形的 2d−1 阶近似边际反例。适用有限乘积空间及共用面价，不能直接作为真素表反例。",
+      "reviewed_at": "2026-12-31T21:43:12Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "逐步核不交图、可见面独立性与平移距离",
+      "evidence_summary": "1534 个最大可见族独验，二项平移 L¹ 为 C(2H,H)/4^H。可任意逼近而不保证零误差边际条件。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "收录 K≥3d、无统一密度上界情形的 2d−1 阶近似边际反例。适用有限乘积空间及共用面价，不能直接作为真素表反例。",
+    "reviewed_at": "2026-12-31T21:43:12Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "逐步核不交图、可见面独立性与平移距离",
+    "evidence_summary": "1534 个最大可见族独验，二项平移 L¹ 为 C(2H,H)/4^H。可任意逼近而不保证零误差边际条件。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "barrier",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T21:39:07Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "bar-s163-missing-face-nacre"
+}
