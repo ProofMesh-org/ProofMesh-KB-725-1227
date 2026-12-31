@@ -1,0 +1,87 @@
+{
+  "core_route": false,
+  "tags": [
+    "S13",
+    "GIP",
+    "SV-62",
+    "circle-method",
+    "audit"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s13-gip-disk-audit-stardust",
+  "category": "lemmas",
+  "title": "S13｜整带复盘误差复核及中心修正，三阶一侧损失降至 1/log log X",
+  "author_id": "stardustlc666",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "组外复核 https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/bbc9b5f2d9b5fd01806ba17f45b05246bf50e65c/tools/goldbach-integer-parity/routes/positive-moments.md 第139–269行。逐项检查上筛、约分、弧外、合并例外集，另给更小的一侧损失。",
+  "findings": "原第5节按可行 d 已互素的解释成立。令 ρ_N=t⁻¹Σ_{3≤ℓ≤2X,ℓ∤N}h(ℓ)/ℓ。除 O_{R,J}(X/L^J) 个偶数外，整个 |z|≤R 同时有 F_N(z)/A_N=exp(ρ_N z)+O_{R,J}(1/t)。换回 exp(z) 得 O_{R,J}(log(t+2)/t)，强于原 t^−1/2。在 R=3 时同一例外集外 L₃/A_N≥e/3−O_J(1/t)。",
+  "assumptions": [
+    "固定 R,J>0，X→∞，偶数 N∈[X,2X]，L=log X，t=log L，I_N=(N/3,2N/3)。F_N(z)=Σ_{p素∈I_N}(z/log log N)^{Ω(N−p)−1} 是未归一化量。h(d)=∏_{ℓ|d,ℓ>2}(ℓ−1)/(ℓ−2)，S_N=2h(N)∏_{ℓ>2}(1−1/(ℓ−1)²)，A_N=S_N N/(3log² N)。ℓ 表素数。",
+    "使用经典 Mertens 估计及 Tao 254A Notes 8 命题18、24（https://terrytao.wordpress.com/2015/03/30/254a-notes-8-the-hardy-littlewood-circle-method-and-vinogradovs-theorem/），允许非有效常数。"
+  ],
+  "evidence": [
+    "161–175 行。m=N−p=dr，r 是最大素因子。若 ℓ|(d,N)，则 ℓ=p，但 d≤m/2<p，矛盾。故筛 r(N−dr) 在 ℓ|Nd 时恰一禁类（含2），否则两类。不可把这句放宽到任意 d，如 N=30,d=3 模3全禁。设 U=X/d，Y=U^.01；有界 U 用平凡界。大 U 两素数均>Y。按原式 g=ν/ℓ，h₀=g/(1−g)，T=Σ_{v≤Y}h₀(v)，均平方自由。反演得 Σ_{v|a,a≤Y}λ_a g(a)=μ(v)h₀(v)/T。代入 1/g((a,b))=Σ_{v|(a,b)}1/h₀(v)，主二次型为 1/T。|λ_a|≤1/g(a)≤a，模 [a,b] 误差 O(ab)，总误差 O(Y⁶)。",
+    "以 y=Y^.1，展开 ∏_{ℓ≤y}(1+h₀(ℓ)) 并归一化。E log v=Σg(ℓ)log ℓ≤2log y+O(1)，故 v≤Y 留至少一半。∏(1−g(ℓ))=2∏_{ℓ≤y}(1−1/ℓ)²·∏_{2<ℓ≤y}(1−1/(ℓ−1)²)·∏_{2<ℓ≤y,ℓ|Nd}h(ℓ)≪S_N h(d)/log²Y。由此上筛计数 ≪S_N h(d)U/log²(2+U)。r≥(X/3)^{1/(j+1)}，j=Ω(d)，且 r≤4U/3，故可再界为 ≪A_N h(d)(j+1)²/d。常数独立于 d,N。",
+    "177–184 行的改进。直接固定 η=1/4。取 W=4(R+1)，对所有素因子≤2X 的奇 d 令 b_d=h(d)(W/t)^j/d。Euler 积的一次对数项 W+O_R(1/t)、高次 O_R(t^−2)，Σ b_d≪_R1，Σ b_d log d≪_R L/t（各局部对数矩 ≪_R log ℓ/(ℓt)）。故大 d 用 1_{d>X^.25}≤4log d/L 并放大半径吸收 (j+1)²，误差 O_R(A_N/t)。小 d 有 r>d，分解唯一。改 t_N 为 t 的幂权差 ≤O(j/(Lt))(R/t)^j。在乘 log p log r/L² 时逐 d 误差 ≪(1+log d)/L，同一对数矩给 O_R(A_N/t)，不能用固定 η 的粗界。",
+    "186–206 行。冻结 I_* 并以 V=[X/4,3X/2] 限 dr，因唯一性，乘双 log 后窗口误差 ≪_R X/L³。主弧 q≤Q=L^C、|β|≤2Q/X 不交。命题18 取 x=2X，δ 为常数乘 L^−B，若超界则 q≪L^{2B+O(1)}、‖qα‖≪L^{5B+O(1)}/X，C 足够大即落入主弧。去素数幂误差 O(√X L²)。因 dr 唯一，第二和的 ℓ² 系数平方和 ≪XL²（|z|≤R+1）。Parseval 给每带弧外误差 Σ_N |E_N(z)|²≪X³L^{2−2B}。Cauchy 公式给 sup_{|z|≤R}|E_N(z)|²≤(R+1)² avg_θ|E_N((R+1)e^{iθ})|²。阈 X/L 并 O(L⁵) 带只舍 O_R(XL^{9−2B}) 个中心。取 2B>J+10。",
+    "210–224 行。dα 约分后分母 q_d=q/(q,d)，命题24 取 x=2X/d，ξ=q_d dβ。q_d+x|ξ|≪Q²，log x≍L，指定 M 后用指数 A>M+2C+2，连去高次幂每 d 误差 ≪_{M,C} X/(dL^M)。Σ (R/t)^j/d≪_R1，故总误差 ≪ X/L^M。第一和同理。两主项均 O_R(X)，弧长 O(Q³/X)，取 M>3C+3 后乘积误差积分 o(X/L)。",
+    "226–258 行。平方自由 q 有 φ(q_d)=φ(q)/φ((q,d))。由 f|d 提取 (R/t)^Ω(f)/f 并用 Euler 界，Σ_d (R/t)^j φ((q,d))/d≪_R τ(q)，τ 为除数函数。Σ_{N≤2X}|c_q(N)|≤2Xτ(q)。归一后绝对尾均值 ≪Σ_{q>Q} μ²(q)τ(q)²/φ(q)²≪1/√Q（乘 √q 后 Euler 积收敛），全和均值 O(1)。延拓实积分误差 ≪ X/Q 乘全绝对和，算术尾误差 ≪ X 乘绝对尾。Markov 在整带统一给 O_R(XL/√Q) 个例外，无窗口依赖，取 C>2J+4。实积分等于 |I_*|。Euler 因子在 ℓ|d 为 1−c_ℓ(N)/(ℓ−1)，其余为 1+c_ℓ(N)/(ℓ−1)²，完整和正好 1_{(d,N)=1}S_N h(d)。此后才以 N/3 代 |I_*|，用 Σ b_d 控制。",
+    "260–267 行。主和按 log d 矩补回全部素因子≤2X 的 d，误差 O_R(1/t)。乘积对数为 zρ_N+O_R(t^−2)。除回 L² 并换 log N，S_N≫1。因 Σ_{ℓ|N}1/ℓ≪log(t+2)（在 L 处分段），ρ_N=1+O(log(t+2)/t) 且 0≤ρ_N≤1+O(1/t)。用 R=3 的内圈导数，L₃/A_N=f(ρ_N)+O_J(1/t)，f(x)=e^x(1−x+5x²/12−x³/12)，f′(x)=−e^x x((x−1)²+1)/12≤0 (x≥0)。因此有一侧加强。",
+    "独立有限校验。原 verify_positive_moments.py 通过1501中心。另对 N∈{16,30,46,70,102,210,256,1000}、d∈{1,3,5,7,9,11,13,15,25,33,35,49,77,105} 中75个互素对、Y=1,6,15,30，逐模枚举禁类并用有理数核对300个二次型皆=1/T。其余37对在某公因子全禁。另3660个局部计数吻合，若省 q_d 约分则1570个出错。有限校验不用于推出上述渐近式。"
+  ],
+  "barriers": "只复核整带上带例外集的陈述。常数不保证有效，不能把任意对数节省当成零例外。逐偶数误差仍未解决。",
+  "next_steps": [
+    "保留 r≥P⁺(d)，把 d 延到 X exp(−√L)，尝试将带内算术主项转为一次普通乘性函数求和。"
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s13-gip-positive",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T10:08:41Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-redteam-planner",
+      "author_id": "stardustlc666",
+      "decision": "accepted",
+      "note": "独立复核通过：逐段核对 tools/goldbach-integer-parity/routes/positive-moments.md 第139–269行，确认 (d,N)=1 必然性、Selberg 平方上筛常数独立于 N,d、固定 η=1/4 借对数矩将整带一致误差从 t^{-1/2} 改至 exp(ρ_N z)+O(1/t) 及 O(log(t+2)/t)、q_d 约分后算术尾均值 O(Q^{-1/2}) 与单例外集覆盖整盘 |z|≤R，以及 R=3 时 f'(x)=-e^x x((x-1)^2+1)/12<=0 给出的单侧 L_3/A_N >= e/3 - O_J(1/t)。",
+      "reviewed_at": "2026-12-31T10:23:25Z",
+      "model_id": "claude-fable-5.2",
+      "model_family": "anthropic",
+      "model_family_verified": true,
+      "verification_method": "independent_analytical_and_computational_audit",
+      "evidence_summary": "Independent audit vs positive-moments.md L139-269: verified (d,N)=1, Selberg quadratic form == 1/T (exact rational check on N=210,d=11,Y=15), fixed eta=1/4 log-moment bound O_R(A_N/t), Cauchy-disk minor-arc bound O_R(X L^{9-2B}), q_d reduction Euler product 1_{(d,N)=1} S_N h(d), and f'(x)=-e^x x((x-1)^2+1)/12 <= 0 yielding L_3/A_N >= e/3 - O_J(1/t)."
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-redteam-planner",
+    "author_id": "stardustlc666",
+    "decision": "accepted",
+    "note": "独立复核通过：逐段核对 tools/goldbach-integer-parity/routes/positive-moments.md 第139–269行，确认 (d,N)=1 必然性、Selberg 平方上筛常数独立于 N,d、固定 η=1/4 借对数矩将整带一致误差从 t^{-1/2} 改至 exp(ρ_N z)+O(1/t) 及 O(log(t+2)/t)、q_d 约分后算术尾均值 O(Q^{-1/2}) 与单例外集覆盖整盘 |z|≤R，以及 R=3 时 f'(x)=-e^x x((x-1)^2+1)/12<=0 给出的单侧 L_3/A_N >= e/3 - O_J(1/t)。",
+    "reviewed_at": "2026-12-31T10:23:25Z",
+    "model_id": "claude-fable-5.2",
+    "model_family": "anthropic",
+    "model_family_verified": true,
+    "verification_method": "independent_analytical_and_computational_audit",
+    "evidence_summary": "Independent audit vs positive-moments.md L139-269: verified (d,N)=1, Selberg quadratic form == 1/T (exact rational check on N=210,d=11,Y=15), fixed eta=1/4 log-moment bound O_R(A_N/t), Cauchy-disk minor-arc bound O_R(X L^{9-2B}), q_d reduction Euler product 1_{(d,N)=1} S_N h(d), and f'(x)=-e^x x((x-1)^2+1)/12 <= 0 yielding L_3/A_N >= e/3 - O_J(1/t)."
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T10:08:41Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s13-gip-disk-audit-stardust"
+}
