@@ -84,8 +84,16 @@ def check_promotion(doc):
         expected = "refuted"
     else:
         require(review.get("decision") == "accepted", f"unaccepted promotion at {key}")
-        checked = handoff._is_valid_lean_verified_receipt(review.get("lean_receipt"))
-        expected = "verified" if checked else "reviewed"
+        if "pm_delivery_receipt" in doc:
+            # Host L1 checks a private work spec. Its receipt alone cannot be
+            # replayed from the public corpus. Never rewrite the custodian's card.
+            require(item.trust_state == item.verification_status == "reviewed"
+                    and "lean_receipt" not in review,
+                    f"Host-bound proof {key} requires separate offline verification for public release")
+            expected = "reviewed"
+        else:
+            checked = handoff._is_valid_lean_verified_receipt(review.get("lean_receipt"))
+            expected = "verified" if checked else "reviewed"
     require(item.trust_state == item.verification_status == expected, f"invalid trust at {key}")
 
 
