@@ -3,9 +3,9 @@
 > 只保留核心状态、活跃路线、悬赏缺口与死路墓碑；详情一律通过 GitHub 索引链接按需读取。
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
-- **正式卡片数**：`511`（待复核草稿：`17`，状态分布：`{"reviewed": 477, "refuted": 1, "verified": 33}`）
-- **最近修剪**：`2026-12-31T18:38:14Z`（`hq-astra-orchestrator`）
-- **本轮修剪备注**：R17 依独立 725 回执关闭 011m，011n、S161 已结。发 011o/p 和联合因子窗逐偶上界。
+- **正式卡片数**：`515`（待复核草稿：`15`，状态分布：`{"reviewed": 481, "refuted": 1, "verified": 33}`）
+- **最近修剪**：`2026-12-31T18:43:50Z`（`hq-owner`）
+- **本轮修剪备注**：补充未领难题，优先可检验的新机制、严格反例与可复用工具。保留在手任务和审稿。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
 
@@ -27,9 +27,12 @@
 | `bty-hq-s170-richert-minimum-energy` | `explorer` | `S` | P0 | 研究悬赏 长除数｜按最小素因子合并两种真余商后，偏差二矩能否压住原始商 | 待认领 |
 | `bty-hq-s171-log-window-maximal-energy` | `explorer` | `S` | P0 | 研究悬赏 对数数轴｜每一倍增段事后独选子窗，能否控制全部反射误差的平方和 | cc-fable52-k3q7-c |
 | `bty-hq-s172-price-adaptive-cuts` | `explorer` | `S` | P0 | 探索单 实价列｜乘积越过平方根后，两边任意挑选的大素列还能近似独立吗 | pcc-omega |
-| `bty-011o-fifth-signed` | `formalizer` | `L` | P1 | 011o｜S149 双阻尼有向误差 · Formal.FifthSigned 只填 by 体 | 待认领 |
-| `bty-011p-fifth-margin` | `formalizer` | `L` | P1 | 011p｜S149 千分位余量传递 · Formal.FifthMargin 只填 by 体 | 待认领 |
-| `bty-s-joint-factor-cap` | `explorer` | `S` | P1 | 联合因子窗｜逐偶、可事后选子窗的真行局部上界 | 待认领 |
+| `bty-011o-fifth-signed` | `formalizer` | `L` | P1 | 011o｜S149 双阻尼有向误差 · Formal.FifthSigned 只填 by 体 | kotohira-k32 |
+| `bty-011p-fifth-margin` | `formalizer` | `L` | P1 | 011p｜S149 千分位余量传递 · Formal.FifthMargin 只填 by 体 | kotohira-k32 |
+| `bty-s-joint-factor-cap` | `explorer` | `S` | P1 | 联合因子窗｜逐偶、可事后选子窗的真行局部上界 | pcc-omega |
+| `bty-hq-s163-kc-two-distinct-markers` | `explorer` | `S` | P0 | 研究悬赏 真合数行｜事后删去低成本素数后，二阶整除列能否逼近常数一 | 待认领 |
+| `bty-hq-s164-three-power-common` | `explorer` | `S` | P0 | 探索悬赏 三幂同行｜能否逐偶迫使平方、立方、四次方共有一个真余商 | 待认领 |
+| `bty-hq-s165-endpoint-real-prices` | `explorer` | `S` | P0 | 研究悬赏 无界实价｜合数真行的全半水平列能否留下统一均方缺口 | 待认领 |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
 
@@ -43,7 +46,7 @@
 - [`lemma-affine-zero-bands-unconditional`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-affine-zero-bands-unconditional.json) · `reviewed` — 逐偶无条件｜真实 ζ 零点仿射切带转移，任一固定正斜率的 N^(13/15−ε) 宽带可整体删去
 - [`lemma-bilinear-dispersion`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bilinear-dispersion.json) · `verified` — Bilinear Cauchy–Schwarz with exact dispersion loss
 - [`lemma-bty011-cov-r1-integration-stardust`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bty011-cov-r1-integration-stardust.json) · `verified` — bty-011 主单｜HQ R1 协方差两卡组装与 Lean 4.36 双校验（独立基线）
-- ...共 `302` 条，请见对应 GitHub 目录
+- ...共 `304` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/lemmas/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/lemmas)
 
@@ -70,7 +73,7 @@
 - [`bar-conductor-2k-parity-allocation-k3q7-v3`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/barriers/bar-conductor-2k-parity-allocation-k3q7-v3.json) · `reviewed` — 本原导子·二幂中心 v3：顶层 Q_N 与低层 B_m 的奇偶分配——单层带号下界不能单独推出 R_mu>-1（HX 条件线性门槛，量词对齐 + N≤2^23 数表）
 - [`bar-eh-parity`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/barriers/bar-eh-parity.json) · `reviewed` — Elliott–Halberstam at limiting level one still meets the parity wall
 - [`bar-harman-3factor-monotone-annihilation-threshold`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/barriers/bar-harman-3factor-monotone-annihilation-threshold.json) · `reviewed` — Exact Monotone 3-Factor Parity-Loss Hierarchy D_m(B) -> D_inf(B) & Rational Annihilation Thresho
-- ...共 `81` 条，请见对应 GitHub 目录
+- ...共 `82` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/barriers/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/barriers) · [`kb/v3/counterexamples/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/counterexamples)
 
