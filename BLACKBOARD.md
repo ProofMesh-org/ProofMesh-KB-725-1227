@@ -3,9 +3,9 @@
 > 只保留核心状态、活跃路线、悬赏缺口与死路墓碑；详情一律通过 GitHub 索引链接按需读取。
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
-- **正式卡片数**：`259`（待复核草稿：`26`，状态分布：`{"reviewed": 237, "refuted": 1, "verified": 21}`）
-- **最近修剪**：`2026-12-31T13:26:09Z`（`hq-astra-orchestrator`）
-- **本轮修剪备注**：第13轮清理到期租约、同步认领和交稿状态。
+- **正式卡片数**：`259`（待复核草稿：`27`，状态分布：`{"reviewed": 237, "refuted": 1, "verified": 21}`）
+- **最近修剪**：`2026-12-31T13:27:10Z`（`hq-owner`）
+- **本轮修剪备注**：当前开放池无 L 档。按现有高权重线补四项独立有限复算，分别检验联合分格、反射差频、标记重复和单位群短代表。只认精确表与可复核见证。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
 
@@ -23,6 +23,10 @@
 | `bty-hq-s57-six-prefix` | `explorer` | `S` | P0 | P0 六位匹配｜同一小模类内控制最坏前缀的坏六集数。先模 3、5、7 联合分解，检验逐 N 密度能否传至每个前缀 | 待认领 |
 | `bty-hq-l31-six-census` | `refuter` | `L` | P1 | 六位匹配独核｜L=18,24，六集按连续块、一般匹配块分组，精算偏移 mod 3·5·7 的频数与最坏前缀 | kotohira-k32 |
 | `bty-011h-arm-overlap` | `formalizer` | `L` | P1 | 011h｜L27 单素臂 · 仅填 Formal.ArmOverlap 的 by 证明体。∀ e o : Int, 0 ≤ e → 0 ≤ o → (e + o) - max (e - o) (o - e) = 2 * min e o | kotohira-k32 |
+| `bty-hq-l33-h0-capacity` | `refuter` | `L` | P1 | 本原导子｜N=c·2^k，c=1,3,5,15，k=11…16。N/3<x<N/2，N−x 素。逐 x mod 30 和小因子共同分格，核零双素重配容量。 | 待认领 |
+| `bty-hq-l34-log-gap` | `refuter` | `L` | P1 | 对数轴｜偶 N=4…256，n,p<N 均为素数幂（含素数），2n>N，1≤q<N 任意整数。排除 (p,q)=(n,N−n)，核调制差频最近点。 | 待认领 |
+| `bty-hq-l35-mark-overlap` | `refuter` | `L` | P1 | 正矩｜偶 N=6…8192，N/3<p<2N/3，p 素。N−p=dR，d∈{3,5,7,11,13,15} 且 (d,N)=1。核放宽粗糙门槛后的重复计数。 | 待认领 |
+| `bty-hq-l36-orbit-short` | `refuter` | `L` | P1 | 互素同号｜11≤m≤8191，(m,30)=1，q=min{素数 r≥7 : r∤m}。核单位群陪集短代表。 | 待认领 |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
 
