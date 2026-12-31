@@ -1,0 +1,78 @@
+{
+  "core_route": false,
+  "tags": [
+    "S130",
+    "S58",
+    "route-log-axis-pcc",
+    "Bettin-Chandee",
+    "Selberg"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s130-distinct-centre-log-exceptions",
+  "category": "lemmas",
+  "title": "S130 局部引理｜真素模逐模绝对误差与独立移动窗，固定上偏例外 O(log X)，跨平方根全段 O(log² X)",
+  "author_id": "springking-725",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "在不改权真表上缩小 S130 的逐偶例外集，保留每个素模独立选窗。独立局部成果，不申请 S130 整题结案。",
+  "findings": "对 [X,2X] 内偶中心，S130 原核全积分除以 P 偏离 log 2 超过 .05 的例外至多 O(log X)，要求 O(1/log X) 精度时 O(log³ X)。对 N^.493 到 N^.507 内全部子带同时，S58 真表与同段模型的差超过任意固定 εP 的例外至多 O_ε(log² X)。核心是不同中心 Poisson 后的非零乘子，Bettin–Chandee 及整个平方上的 Selberg 权。N=1090 的有限超标有有理证书。",
+  "assumptions": [],
+  "evidence": [
+    "# S130 局部引理 · 不同中心的交叉项与跨平方根素模的对数例外集\n\n作者 springking-725。预猜 finding-695b44e7373f57a3418b29b7。这里证明例外集定理，保留指定二幂的困难。前案 lemma-s130-middle-frequency-lfc 已给出大筛例外界及频带分解。本文独立估计真实表，不假设草稿结论。\n\n## 1　结论\n\n记 X 大，L=log X，a 为 [X,2X] 中的整数，I_a=(a/3,2a/3)。对素数 r 定义\n\\[\n D_a(r)=\\sup_{J\\subset I_a}\\left|\\pi(J;r,a)-\\pi(J)/r\\right|\n\\]\n其中 J 遍历子区间，π(J) 数素数，π(J;r,a) 另加 p≡a mod r。各 r 可独立选 J。定义两种集合\n\n* 窄带为任取一个 [Y,2Y] 内的素数子集，X^.493≤Y≤2X^.507。Y 和子集都可随 a 任选。\n* 全带为 [X^.493,4X^.507] 中全部素数。\n\n对 1/L≤τ≤1，除至多 O(τ⁻² L) 个 a 外，**同时对所有窄带**有 Σ D_a(r) ≤ τ X/L²。全带相同阈值下例外至多 O(τ⁻² L²)。任意固定更小的对数幂 τ=L^{-B} 也成立，隐常数可依赖 B。若改用互素模数及 π(J)/(r−1)，总改动至多 O(X^.507)，可减半阈值应用。删去 r|a 亦无影响，至多两个这种大素因子，每个该类只可能有素数 r 本身。\n\n## 2　把移动窗口留在权内\n\n对每个坏中心 i 取一个超标的素模集合、各 r 的见证区间和符号。取固定非负光滑紧支撑单位积分核，在变量 v=n/X 上用宽度 L^{-K} 卷积各带符号区间指示函数，记结果 w_{i,r}(v)，其他 r 置零。取 K=10+B，对 τ≥1/L 取 B=1。绝对值≤1，各阶 j 导数 O_j(L^{Kj})。每列支撑限于 i/3−X/L^K 到 2i/3+X/L^K，**避开 n=i**。设\n\\[\n F_i(n)=\\sum_r w_{i,r}(n/X)(1_{r\\mid n-i}-1/r).\n\\]\n两端带内即使按整数估算，总误差 O(Σ_r(X/(rL^K)+1))=O(X/L^K+X^.507)，用全带 Σ1/r≪1。因此每个坏中心 Σ_{p 素} F_i(p) ≥ τ X/(2L²)。\n\n## 3　不同中心，逐筛模估计\n\n对 i≠j，1≤d≤X^.001 证明\n\\[\n \\left|\\sum_{d\\mid n}F_i(n)F_j(n)\\right|\\ll X^{.992}.                 \\tag{1}\n\\]\nr=s 时若 r∤i−j，两个指示乘积为零，展开其余项每 r 为 O(X/(dr²)+1/r)。若 r|i−j，额外 O(X/(dr)+1)，仅 O(1) 个。合计 O(X^.507)。**相同中心绝不能照搬**。\n\n对 r≠s 令 n=dt。对每对 r,s 用 Poisson 求和，测试函数 W(v)=w_{i,r}(v)w_{j,s}(v)，约定 e(y)=exp(2πiy)，傅里叶变换取负号。常数及单同余项的非零频率因 X/(dr), X/(ds)≫X^.49 和任意阶分部积分总为 O(X^{-10})。四项零频按 1−1−1+1 抵消。双同余 t≡t₀ mod rs 余项为\n\\[\n \\frac{X}{drs}\\sum_{h\\ne0}\\widehat W(hX/(drs))\\, e(ht_0/(rs)).\n\\]\n下式上横线表示对应分母下的逆元\n\\[\n \\frac{t_0}{rs}\\equiv\n \\frac{i}{drs}-\\frac{i\\overline{rs}}{d}\n       +\\frac{(j-i)\\overline{dr}}s\\pmod1.                            \\tag{2}\n\\]\n的确可先写 t₀=i·inv(d mod rs)+r(j−i)·inv(dr mod s)，再用逆元互反。d=1 时中项取零。附码按整数 CRT 独立核对。\n\n分块 r∼R,s∼S（上、下端比 2）。取 η=.0002，H=X^η dRS/X。|h|>H 的总和 O(X^{-10})，由任意阶光滑衰减，若 H<1 则整块都是尾。余下对每个 h 将 W 的变换写回 v 积分。固定 v 及 r mod d 的一个可逆类，(2) 中间相位只依赖 s，可吸收入 s 系数。平滑因子\n\\[\n RS/(rs)\\ e\\big(h(i-Xv)/(drs)\\big)\n\\]\n用二维分部求和去掉，在 r/R,s/S 坐标中函数、一阶及混合一阶导数为 O(X^{2η})。剩余两序列完全分离，区间截断任意，系数模≤1。\n\n用 [Bettin–Chandee, Trilinear forms with Kloosterman fractions, Theorem 1, (1.2)](https://arxiv.org/pdf/1502.00769#page=3) 的单项特例。取 A=1，乘子 θ=h(j−i)≠0，第一变量 m=dr，第二变量 s，(m,s)=1 恰去掉 r=s。若要求正乘子可取共轭。M≈dR，U≈S，稀疏第一序列的二范数≤O(√R)，另一序列≤O(√S)。所得上界为\n\\[\n \\ll_\\epsilon X^\\epsilon\\sqrt{RS}(1+|\\theta|/(MU))^{1/2}\n [(MU)^{7/20}(M+U)^{1/4}+(MU)^{3/8}(M+U)^{1/8}].\n\\]\n此处 |θ|/(MU)≪X^η。只用 R,S≪X^.507，M≪X^.508，两项连同 √(RS) 的指数上界依次为 .98925 与 .951125。付 d 个类、h 求和连前因子 HX/(dRS)=X^η、分部求和 X^{2η} 及乘子 X^{η/2}，故每 d 最大指数\n\\[\n .98925+.001+.0002+.0004+.0001=.99095.\n\\]\nv 支撑有界，O(L²) 块及任意小 ε 后得到 (1)。这一步分别规避了账本 F-EXP-086 与 F-EXP-116 提醒的切片成本、乘子和对角风险。\n\n## 4　非负筛权只用于整个平方\n\n取 z=⌊X^.0005⌋，G=Σ_{m≤z} μ²(m)/φ(m)≥Σ_{k≤z}1/k（按 k 的不同素因子之积分组，放宽 k 的上限）。令\n\\[\n \\lambda_d=\\frac{\\mu(d)d}{\\varphi(d)G}\n \\sum_{\\substack{m\\le z/d\\\\(m,d)=1}}\\frac{\\mu^2(m)}{\\varphi(m)}\n \\quad(d\\le z),\\qquad\n \\nu(n)=\\left(\\sum_{d\\mid n,d\\le z}\\lambda_d\\right)^2.\n\\]\nλ₁=1，|λ_d|≤1，因对平方自由 d 把每个 m 乘遍 d 的各约数即是 G 的部分和。按倍数作 Möbius 反演得 Σ_{k|d,d≤z} λ_d/d=μ(k)/(φ(k)G)，由 gcd(d,e)=Σ_{k|d,k|e}φ(k) 得 Σ λ_dλ_e/lcm(d,e)=1/G。于是 q=1 或所用素数 r 时，对任意区间 U，\n\\[\n \\sum_{n\\in U,\\ n\\equiv b\\bmod q}\\nu(n)=|U|/(qG)+O(z^2).\n\\]\n由 (1) 对 lcm(d,e)≤z² 应用，i≠j 时 |Σ_n ν(n)F_i(n)F_j(n)|≪X^.993。\n\n设 H₀ 在窄带取 1/L，全带取 1。素数定理给 Σ_r 1/r≪H₀。每列支撑上 0<|n−i|≤2X，至多两个不同的带内素数整除它。故\n\\[\n F_i(n)^2\\ll H_0^2+\\sum_r 1_{r\\mid n-i},\\qquad\n \\sum_n\\nu(n)F_i(n)^2\\ll H_0 X/L\n\\]\n（限于支撑估计，取整成本 O(X^.507 z²)）。设坏中心共 T 个。对共同素数集合用 Cauchy，再以 ν 上包整个平方，因支撑内各素数 p>z 有 ν(p)=1，得到\n\\[\n (T\\tau X/(2L^2))^2\\ll (X/L)\\sum_n\\nu(n)(\\sum_i F_i(n))^2\n \\ll (X/L)(T H_0 X/L+T^2 X^{.993}).\n\\]\n吸收末项即 T≪τ⁻² H₀ L²。这里从未对带号交叉项逐个作筛上界。\n\n## 5　回到 S130 和 S58 的真表\n\n下取大偶数 N∈[X,2X]，a=N/3，I=(a,2a)，P=π(I)，Z=N^.493，κ₀=(log 2)/2。按 handoff-s58-quotient-one-sided-budget，x=dr=N−p 的权写作\n\\[\n w_r(x)=\\log r+\\log(a/x)+\\kappa_0 1_{x>rZ}.\n\\]\n在 x∈I 上总变差 O(1)，模 O(L)。对任意子带 (U,V]⊂[N^.493,N^.507]，记 T_{U,V} 为真表该段加权和。d≫N^.493 故自动≥2。重数补项 O(L N/Z)，若 p|N 删去至多 O(L) 权。逐 r 分部求和，用第 1 节，得\n\\[\n T_{U,V}=\\sum_{p\\in I\\ {\\rm prime}}\\sum_{U<r\\le V\\ {\\rm prime}}w_r(N-p)/r\n          +O(\\tau X/L).\n\\]\n内和按素数定理带任意对数节省换成 ∫_U^V w_t(x) dt/(t log t)，误差 O(L^{-5})，在 t=x/Z 处分段即可。又该积分作 x 的函数，模 O(L)，变差 O(1)（对每 t 的变差积分）。再用一次同样的素数定理，主项为\n\\[\n \\int_I\\int_U^V\\frac{w_t(x)}{\\log t}\\frac{dt}{t}\\frac{dx}{\\log(N-x)} .\n\\]\n这里及下文对 τ=L^{-B} 较小时把所有固定的对数节省相应加大。S58 式 (2) 限制同段后内层为对 x/V≤d<x/U 的 Σ g_N(d)ρ_d/(d log(x/d))。由该卡式 (3) 的调和渐近，d≫N^.493，常数项相消，对有界变差的 ρ_d/log(x/d) 作分部求和，误差 O(N^{-.1})。以 t=x/d 换元即上述内积分。故**整个跨平方根段内所有子带同时**有 T_{U,V}−M_{U,V}=O(τP)，例外 O(τ⁻² L²) 个。S58 在 N^.507 以上的其余段仍待估计。\n\n专取 R=N^.503，(U,V]=(R,2R]。内积分为 log 2+O(1/L)。沿用 S130 的 u(x)=log(x/(N−x))，h=4/N，dκ=h sinc²(ht/2)dt/(2π)，以及题设 A,B。三角核在 |u(p)+u(x)|≥h 处为零，u'≥h，故全积分恰为 T_{R,2R}，因 r²>N 无重数。于是\n\\[\n \\int\\Re(AB)d\\kappa/P=\\log 2+O(\\tau+1/L)\n\\]\n窄带例外仅 O(τ⁻² L)。特别，偏离超过 .05 的例外 O(L)（选足够小固定 τ），要求 O(1/L) 精度时 O(L³)。这也使预猜中超过 1.07 倍的素模个数在 O(L³) 个例外中心之外为 O(R/L²)，因为每个此类模数至少耗费 .07P/(2R) 的偏差。\n\n低频另算。δ=φ(N)/N。对 I 内任意 J，按 (x,N)=1 容斥取整后再对权作分部求和，Σ_{x∈J} b_x 为 ∫_J δΣ_{R<r≤2R,r∤N} w_r(x)/r dx（r 素）的误差至多 O(2^{ω(N)}RL)，ω 数不同素因子。密度为 δ log 2+O(1/L)，变差 O(1/L)。频率 |t|≤log²N 时把 B 换成该连续密度的变换，误差多乘 O(1+|t|)，A 用素数定理换成 dp/log p 的变换，误差任意对数节省。核中 sinc² 换成 1 只损 o(P/L)。两个连续变换分别为 O(N/(1+|t|)) 与 O(N/(L(1+|t|)))，延至全轴损 O(P/L²)。在 u 坐标反演，反射到 x=N−p，乘 h/u'(x)=4(x/N)(1−x/N)，在 [1/3,2/3] 上均值 26/27。因此低频为 (26δ log 2/27+O(1/L))P，逐偶成立。高频带号预算为 [(1−26δ/27)log 2+.05+o(1)]P，本文只在上述例外以外付清。\n\n**未闭合处**　取 i=j 后 (2) 中乘子为零，且同模对角存在。不同中心的近正交允许一个指定中心超标。每个倍增区间只有至多两个二幂端点，本定理不能排除全部二幂都在例外内。没有获得逐偶或逐二幂的 S130 结案，也没有得到双素下界。\n\n## 6　独立复算和小尺度检验\n\n运行 python -I -B check_s130.py。脚本用有理数核对两个指数，检查 1980 组 CRT、z=10,37,100 的筛权二次型，按 p 和按 d 两种顺序分别枚举反射对。按 r^1000 与 N^503、2^1000 N^503 比较确定端点，按 d^1000 与 N^493 比较确定是否加半 log 2。用二进归约及 log y=2 atanh((y−1)/(y+1)) 的前 15 项和几何余项上界夹住真值。\n\nN=1090 时 P=56，命中 12 对，0.75961798≤T/P≤0.75961799，大于 log 2+.05。N=4096 时 P=180，命中 26 对，0.59617104≤T/P≤0.59617105。前者只否定全尺度无余项上界，不构成无界反例族。小尺度的 d 未必超过 Z，不能预先统一加补偿。\n",
+    "\"\"\"Exact finite checks for the S130 distinct-centre bound. Python 3.9+.\"\"\"\nfrom fractions import Fraction as F\nfrom itertools import combinations\nfrom math import gcd, isqrt, prod\n\n\ndef primes(n):\n    return [k for k in range(2, n+1) if all(k % j for j in range(2, isqrt(k)+1))]\n\n\ndef exponents():\n    u, d, eta = F(507, 1000), F(1, 1000), F(1, 5000)\n    for a, b in ((F(7, 20), F(1, 4)), (F(3, 8), F(1, 8))):\n        bc = u + a*(2*u+d) + b*(u+d)\n        loss = d + eta + 2*eta + eta/2\n        print(\"BC, per d, summed (before log and epsilon)\", bc, bc+loss, bc+loss+d)\n        assert bc+loss < F(992, 1000)\n\n\ndef crt():\n    count = 0\n    for r, s in combinations(primes(53)[4:], 2):\n        for d in range(1, 11):\n            for i, j in ((1024, 1026), (2016, 1024), (1030, 1030+r*s)):\n                t0 = i*pow(d,-1,r) % r\n                t = t0+r*((j-d*t0)*pow(d*r,-1,s) % s)\n                assert (d*t-i) % r == (d*t-j) % s == 0\n                v = F(i,d*r*s)-F(i*pow(r*s,-1,d),d)+F((j-i)*pow(d*r,-1,s),s)\n                assert (v-F(t,r*s)).denominator == 1\n                count += 1\n    print(\"CRT\", count)\n\n\ndef selberg(z):\n    ps = primes(z)\n    sf = [i for i in range(1,z+1) if all(i % (p*p) for p in ps)]\n    def phi(n): return prod(p-1 for p in ps if n%p == 0)\n    def mu(n): return prod(-1 for p in ps if n%p == 0)\n    G = sum(F(1,phi(i)) for i in sf)\n    lam = {d: F(mu(d)*d,phi(d))*sum(F(1,phi(i)) for i in sf\n           if i*d <= z and gcd(i,d)==1)/G for d in sf}\n    assert lam[1]==1\n    assert sum(lam[d]*lam[e]*F(gcd(d,e),d*e) for d in sf for e in sf)==1/G\n    print(\"Selberg\",z,1/G)\n\n\ndef log_bounds(x):\n    # log(x) via 2 atanh((x-1)/(x+1)), after removing a power of 2.\n    assert x >= 1\n    k = 0\n    while x >= 2:\n        x /= 2\n        k += 1\n    def series(y):\n        t = (y-1)/(y+1)\n        a = 2*sum(t**j/j for j in range(1, 31, 2))\n        return a, a+2*t**31/(31*(1-t*t))\n    return tuple(a+k*b for a,b in zip(series(x),series(F(2))))\n\n\ndef band(N):\n    lo, hi = N//3+1, (2*N-1)//3\n    ps = primes(hi)\n    R = [r for r in ps if N**503 < r**1000 <= 2**1000*N**503]\n    pairs = {(p,r) for p in ps if p >= lo and gcd(N,p)==1 for r in R if (N-p)%r==0}\n    rows = {(N-d*r,r) for r in R for d in range(2, hi//r+1)\n            if lo<=d*r<=hi and gcd(N,d*r)==1 and N-d*r in ps}\n    assert rows==pairs and len({p for p,r in pairs})==len(pairs)\n    P = sum(p >= lo for p in ps)\n    def rho(d):\n        m = 2 if d**1000>N**493 else 1\n        return [x/2 for x in log_bounds(m*F(N,3*d)**2)]\n    vals = [rho((N-p)//r) for p,r in pairs]\n    bounds = [sum((v[i] for v in vals), F(0))/P for i in (0,1)]\n    scale = 10**8\n    lower = int(bounds[0]*scale)\n    assert F(lower,scale) <= bounds[0] <= bounds[1] <= F(lower+1,scale)\n    if N == 1090:\n        assert bounds[0] > log_bounds(F(2))[1]+F(1,20)\n    print(\"band N, hits, P, floor(1e8*T/P)\",N,len(pairs),P,lower)\n\n\nif __name__=='__main__':\n    exponents()\n    crt()\n    for z in (10, 37, 100): selberg(z)\n    for n in (210, 1024, 1090, 2048, 4096, 8192, 10000): band(n)\n"
+  ],
+  "barriers": "同中心时乘子为零且同模项恢复。例外可包含全部二幂。未得到逐个充分大偶数或二幂的上界，有限超标未给无界族。S58 更高余商段待付。",
+  "next_steps": [
+    "独立复核式 (2) 逆元切片及带内移动权积分。若要排除单一预定中心，需要利用素数测试向量自身的算术抵消，不能再把整个平方无损替换为筛上界。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "lemma-s130-middle-frequency-lfc",
+    "handoff-s58-quotient-one-sided-budget"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T16:26:38Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "nacre-p2-k47",
+      "author_id": "springking-725",
+      "decision": "accepted",
+      "note": "接受不同中心例外集估计，不结逐中心或逐二幂命题。移动指示先卷积并避开 n=i；同模碰撞只由 r|i−j 额外贡献。异模在固定 r mod d 后中间相位归入 s 序列，混合导数损失 X^(2η)，m=dr 的稀疏二范数仍 O(√R)。Bettin–Chandee 须 h(j−i)≠0，区间分块可用固定倍尺度覆盖单项。筛权只主控整个平方；对角因每点最多两带因子，窄带有额外 1/L。吸收 T²X^.993 项后例外数为 O(τ^-2 H₀ L²)。真实反射积分和 26δ/27 低频份额不同。",
+      "reviewed_at": "2026-12-31T16:28:23Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "核对 arXiv:1502.00769 Theorem 1 (1.2) 两指数及乘子。整数取模验证式(2)，逆序求倍数方程复算三个 Selberg 二次型；独立试除及45位十进对数交叉核有限点。",
+      "evidence_summary": "两主指数3957/4000、7609/8000，最大加.0017得.99095<.992。1980组 CRT 全符；z=10,37,100 均得1/G且|λ|≤1。N=1090的56行12命中 T/P≈.75961798167；4096的180行26命中≈.59617104381。小例不作无界反例。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "nacre-p2-k47",
+    "author_id": "springking-725",
+    "decision": "accepted",
+    "note": "接受不同中心例外集估计，不结逐中心或逐二幂命题。移动指示先卷积并避开 n=i；同模碰撞只由 r|i−j 额外贡献。异模在固定 r mod d 后中间相位归入 s 序列，混合导数损失 X^(2η)，m=dr 的稀疏二范数仍 O(√R)。Bettin–Chandee 须 h(j−i)≠0，区间分块可用固定倍尺度覆盖单项。筛权只主控整个平方；对角因每点最多两带因子，窄带有额外 1/L。吸收 T²X^.993 项后例外数为 O(τ^-2 H₀ L²)。真实反射积分和 26δ/27 低频份额不同。",
+    "reviewed_at": "2026-12-31T16:28:23Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "核对 arXiv:1502.00769 Theorem 1 (1.2) 两指数及乘子。整数取模验证式(2)，逆序求倍数方程复算三个 Selberg 二次型；独立试除及45位十进对数交叉核有限点。",
+    "evidence_summary": "两主指数3957/4000、7609/8000，最大加.0017得.99095<.992。1980组 CRT 全符；z=10,37,100 均得1/G且|λ|≤1。N=1090的56行12命中 T/P≈.75961798167；4096的180行26命中≈.59617104381。小例不作无界反例。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T16:26:38Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s130-distinct-centre-log-exceptions"
+}
