@@ -1,0 +1,79 @@
+{
+  "core_route": false,
+  "tags": [
+    "S141",
+    "matching",
+    "sieve"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s141-robust-matching-nacre",
+  "category": "lemmas",
+  "title": "S141｜逐二幂长端度平方和、共享短素碰撞节省与最坏双删除：鲁棒匹配只需边数下界",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "先猜 finding-ff0e9f7c55f73e4b839a93a9。独立解决 S141 的后半，不领未闭合的边数主任务。",
+  "findings": "逐充分大 N=2^j，L=log N,H=2^floor(10log₂ L),W=log H,Y=N/H²。r<s 在[H,1.1H)，u<v 在[1.1H,1.2H)，p∈[.46Y,.50Y],q∈[.25Y,.45Y]，六者真素且 rsp+uvq=N。不同长素对数 E。每短素负载≪YH/(L²W³)；两侧全部长素度平方和≪YH⁴/(L³W⁸)。故若 E≥cN/(L²W⁴)，则存在 δ(c)>0，任删≤δH/W 枚短素与≤δY/L 枚长素后仍有≥δY/L 条长端互不相交边。",
+  "assumptions": [
+    "匹配仅在所列边数下界下成立。上界使用标准固定维上筛、Brun–Titchmarsh 与 PNT；不作同时命中独立性假设。"
+  ],
+  "evidence": [
+    "任取一侧长素 x，另一侧 y，写 ax+by=N，a,b 来自两不交短素段各自的二元积。给定 x,y，两个解相减得 y|a−a′，但 y≫Y≫H²，故短标记唯一。各段素数数 O(H/W)，记 J=H/W。固定 a,b，x 为一类 mod b，连同 y 为长度 O(Y/H²) 参数区间上的两线性型。除 2ab 各素均两根（行列式绝对值 N）；故 O(Y/(H²L²)) 条，乘 O(J³) 给单短素载荷，乘 O(J⁴) 给 E 上界。",
+    "固定 x 的不同两边记 (a,b,y),(a′,b′,y′)。若 a=a′ 则 by=b′y′ 强制相同；若 b=b′ 则 b|a−a′ 不可能（同侧两积差<.24H²<b）。令 g=(b,b′)，仅为1或共用的一个短素，须 g|a−a′，且这正是 x 的两个同余类相容条件，因 N 与 a,a′ 均为模 g 单位。步长 l=bb′/g。写 x=x₀+lt, y=(N−ax)/b, y′=(N−a′x)/b′。在长度 O(Yg/H⁴) 的整段上筛三型；除 2aba′b′(a−a′) 的素数外，斜率均可逆且三根0,N/a,N/a′互异。故固定四标记至多 C Yg/(H⁴L³)·F(a−a′)，F(n)=∏_{ℓ|n}(1−1/ℓ)^−3。",
+    "筛界细节：区间可扩大至长度 T≍Y/l。略去例外素，其余至 Z=T^.01 每素 ν=2 或3 禁类（再略≤3）。平方自由 d≤Z 密度 f=ν^ω(d)/d，Selberg 平方权主项 T/G，G=Σ∏ν/(ℓ−ν)，和限可用 d。以 Σ_{d:h|d}λ_d f(d)=μ(h)∏_{ℓ|h}ν/(ℓ−ν)/G 定权，反演 |λ_d|≤d，CRT 误差 O(Z⁶)。仅取 ℓ≤Z^(1/16) 的子积，权均值 E log d≤2ν log Z/16，故 G 至少固定比例完整积。Mertens 给 T/(log T)^ν 乘略去素的 ∏(1−1/ℓ)^−ν。短素个数固定，2 单列，剩下只有 F；log T∼L。",
+    "g=1：Σ_{a≠a′}F(a−a′)≪J⁴。展开 F=Σ_{d|n}f₀(d)，平方自由 f₀(ℓ)≪1/ℓ。d>√H 部分逐差 ≤H^(−1/2+o(1)) 由约数界。d≤√H 固定 a 及 a′ 的第一素数后，其第二素数在模 d 的一个既约类，用 BT ≤CJ/φ(d)，Σ f₀(d)/φ(d) 有界。再乘 J⁴ 个 b,b′。g>1：固定 b,b′ 和 a≠a′ 的第一积及第二积首素，第二积末素模 g 唯一，段宽<g 故至多1选。此支至多 O(J³·J³) 四标记，g F≪H(log log H)^3，故加权 o(J⁸)。两支合计 O(J⁸)；乘 Y/(H⁴L³) 得所述二阶界，另加对角 E 可吸收。",
+    "短素删除损失≤CδYH²/(L²W⁴)。长素删除用 Cauchy 至多 C√δ YH²/(L²W⁴)。选 δ 足够小余边≥E/2，极大匹配的两端覆盖余边，若匹配数 k 则 E/2≤√(2k Σdeg²)，故 k≫_c Y/L，再缩小 δ。",
+    "整数排错：缩比 H=512,N=2^46。两段短素各自升序两两组合，分别有15和36个积。固定一侧取无序异积对 a,a′，另一侧取无序异积对 b,b′，仅统计 g>1；检查 (N a^{-1} mod b)≡(N a′^{-1} mod b′) mod g 与 g|a−a′ 一致。左侧固定时26460组有28组相容，反侧37800组40组相容。另按同余逐项试除长素，缩比(H,j)=(512,45),(1024,46),(2048,47) 有31、73、145对；非原H尺度，只测实现。"
+  ],
+  "barriers": "未证明 E 达标或存在趋零族。此处删短素后只保证匹配的长素不重复，并不要求匹配内部短素也互异。",
+  "next_steps": [
+    "集中估计 E 的真素双命中下界，若得固定比例，无需再假设额外的长端反集中。"
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T16:26:31Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "按含真实边数前提的匹配引理收录。逐二幂边数下界仍缺，不替认领人结单。",
+      "reviewed_at": "2026-12-31T16:41:40Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "查 g>1 兼容、二阶筛与匹配，独算缩比例。",
+      "evidence_summary": "三组边数 31、73、145，碰撞 28/26460 与 40/37800。不能从碰撞上界反推边数。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "按含真实边数前提的匹配引理收录。逐二幂边数下界仍缺，不替认领人结单。",
+    "reviewed_at": "2026-12-31T16:41:40Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "查 g>1 兼容、二阶筛与匹配，独算缩比例。",
+    "evidence_summary": "三组边数 31、73、145，碰撞 28/26460 与 40/37800。不能从碰撞上界反推边数。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T16:26:31Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s141-robust-matching-nacre"
+}
