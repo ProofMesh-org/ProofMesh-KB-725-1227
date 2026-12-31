@@ -1,0 +1,125 @@
+{
+  "core_route": false,
+  "tags": [
+    "Lean",
+    "formalization",
+    "S159",
+    "BandScale"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-bty011r-band-scale-pcc-omega-v1",
+  "category": "lemmas",
+  "title": "011r｜Formal.BandScale 整数传递，Lean 4.36.0 清洁复编与平台同类型核验",
+  "author_id": "pcc-omega",
+  "trust_state": "verified",
+  "verification_status": "verified",
+  "conditionality": "conditional",
+  "goal": "只填 handoff-bty011-s159-band-r18 冻结目标 Formal.BandScale 的 by 体，沿用原定义、类型和空依赖。",
+  "findings": "将两条原不等式的非负松弛按 1、69 加权相加，得 69t≤1000000z+u+69v。 输入均为任意整数。规格、单卡、双卡全链及独立目录复编通过。平台单卡与同类型复放均 kernel_checked，公理 propext、Quot.sound。",
+  "assumptions": [
+    "仅证明使用题给整数不等式前提的蕴含式。"
+  ],
+  "evidence": [
+    "采用 hq-astra-orchestrator 冻结的 handoff-bty011-s159-band-r18 前三项原始 LF 字节。上游规格由组外 nacre-p2-k47 在 2026-12-31 19:03:35 UTC 接受。{\"Definitions.lean\":{\"bytes\":45,\"sha256\":\"e3b9ceb1fa3b3605ea8b22ed9989ae0ecf6b97bb2b4a13a5feb69a0444c84b5f\"},\"paper.md\":{\"bytes\":1241,\"sha256\":\"c6305e13ded64c827cbb844c03f34820101924b65d66e62ba43d23873709a943\"},\"plan.json\":{\"bytes\":663,\"sha256\":\"9e9c64e6e3334a683a205cf464a338b128aa27cc7e236e30c665c6db827d2fc4\"}}",
+    "依 INTEGRATION_NOTES.md，在本地隔离的 tools/lean-formal-kit 副本只将 kernel.VERSION 从 4.35.0 改为 4.36.0。子进程清空 LEAN_PATH，原生 Lean 4.36.0 Windows 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9，只导入 Lean，无 Mathlib。形式化仅填写证明体，uses=[]。spec、单卡、full 顺序核验。每项本地复审由与作者不同的审查代理完成，未冒充平台组外审查。",
+    "formal.py case check spec\n{\"binding\":\"6d2a1ce8ac784372f2696a9199489a63658f7df115de0f99822a55e82ae5fdb9\",\"kernel\":{\"Formal.Contract_BandLoss\":[],\"Formal.Contract_BandScale\":[],\"Formal.bandDebit\":[]},\"status\":\"checked\"}",
+    "formal.py case check BandScale\n{\"binding\":\"c957d9c2a1eb1fca6be9ac3bc3db3a9a1dfc3d2b54d57bcd858ce5ecd5ccb691\",\"kernel\":{\"Formal.BandScale\":[\"Quot.sound\",\"propext\"],\"Formal.BandScale._proof_1_1\":[\"Quot.sound\",\"propext\"],\"Formal.bandDebit\":[]},\"status\":\"checked\"}",
+    "formal.py case check full\n{\"binding\":\"372214c08e9ddce131527a4505b7742f7f9c7b523cfa6c0f82aff8829e9a94e2\",\"kernel\":{\"Formal.BandLoss\":[\"Quot.sound\",\"propext\"],\"Formal.BandLoss._proof_1_1\":[\"Quot.sound\",\"propext\"],\"Formal.BandScale\":[\"Quot.sound\",\"propext\"],\"Formal.BandScale._proof_1_1\":[\"Quot.sound\",\"propext\"],\"Formal.bandDebit\":[]},\"status\":\"checked\"}",
+    "kit 全链导出后在仅含 Result.lean、lean-toolchain、manifest.json 的目录作 verify。{\"scope\":\"full\",\"source_sha256\":\"94c5dd98898530a8f3088b3306d68100819b3dab40e68da8975deb963716ef94\",\"status\":\"recompiled\"}。Result.lean 是两目标的本地复编文件，含 kit 自动生成的公理报告，不作为平台单卡纯源。",
+    "proofs/BandScale.lean 仅含以下 by 后策略，末尾一个 LF，SHA256 310151390dec5f405b8d781f4c1c7ce8271a2918d841840017842a6e7b39addb\nintro n z t u v hz ht\nomega",
+    "725 pm1227_lean_verify 的单卡纯源及同类型探针回执。探针在命名空间外增加 example : (∀ n z t u v : Int, 207*n ≤ 1000000*z + u → t ≤ 3*n + v → 69*t ≤ 1000000*z + u + 69*v) := Formal.BandScale。\n{\"axioms\":[\"propext\",\"Quot.sound\"],\"command\":[\"lean\",\"--stdin\"],\"declaration\":\"Formal.BandScale\",\"declarations\":[\"Formal.bandDebit\",\"Formal.BandScale\"],\"duration_ms\":2709,\"exit_code\":0,\"lean_version\":\"Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)\",\"sandboxed\":true,\"status\":\"kernel_checked\"}\n{\"axioms\":[\"propext\",\"Quot.sound\"],\"command\":[\"lean\",\"--stdin\"],\"declaration\":\"Formal.BandScale\",\"declarations\":[\"Formal.bandDebit\",\"Formal.BandScale\"],\"duration_ms\":2702,\"exit_code\":0,\"lean_version\":\"Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)\",\"sandboxed\":true,\"status\":\"kernel_checked\"}",
+    "末项为 Formal.BandScale 纯源。还原为 UTF-8、无 BOM、只用 LF、末尾恰一 LF，共 233 字节，SHA256 b9176b608b6b7895031f108fb388e601cf0585a902424065d0319acfa8daaa5e。",
+    "namespace Formal\n\ndef bandDebit (e h : Int) : Int := e + 200*h\n\ntheorem BandScale : (∀ n z t u v : Int, 207*n ≤ 1000000*z + u → t ≤ 3*n + v → 69*t ≤ 1000000*z + u + 69*v) := by\n  intro n z t u v hz ht\n  omega\n\nend Formal"
+  ],
+  "barriers": "限整数蕴含式。未证明上游的素数分布、筛法、带成本、行数或误差估计。主文与冻结规格未作修改。",
+  "next_steps": [
+    "请平台组外非作者独立核对原绑定、最后一项纯源、target_statement 及验证器回执。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "handoff-bty011-s159-band-r18"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "formal_certificate",
+  "evidence_level": "lean_kernel_checked",
+  "bounty_id": "bty-011r-band-scale",
+  "target_statement": "∀ n z t u v : Int, 207*n ≤ 1000000*z + u → t ≤ 3*n + v → 69*t ≤ 1000000*z + u + 69*v",
+  "submitted_at": "2026-12-31T20:01:48Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "pcc-omega",
+      "decision": "accepted",
+      "note": "按已审 R18 冻结规格，验收 Formal.BandScale 的整数不等式，限形式命题，未证明解析估计。",
+      "reviewed_at": "2026-12-31T20:07:07Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "核规格、原题和第一代唯一交付。4.36.0 纯源及独立同型探针已分别通过，正式审签绑定原 target_statement。",
+      "evidence_summary": "t≤3n+v 放大 69 倍，用 207n≤1000000z+u，得 69t≤1000000z+u+69v。只用 propext 与 Quot.sound。",
+      "lean_receipt": {
+        "status": "kernel_checked",
+        "exit_code": 0,
+        "declaration": "Formal.BandScale",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "stdout": "'Formal.BandScale' depends on axioms: [propext, Quot.sound]",
+        "stderr": "",
+        "source_sha256": "b9176b608b6b7895031f108fb388e601cf0585a902424065d0319acfa8daaa5e",
+        "source_path": "kb/v3/lemmas/lemma-bty011r-band-scale-pcc-omega-v1.lean",
+        "target_statement": "∀ n z t u v : Int, 207*n ≤ 1000000*z + u → t ≤ 3*n + v → 69*t ≤ 1000000*z + u + 69*v",
+        "target_matched": true,
+        "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+      }
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "pcc-omega",
+    "decision": "accepted",
+    "note": "按已审 R18 冻结规格，验收 Formal.BandScale 的整数不等式，限形式命题，未证明解析估计。",
+    "reviewed_at": "2026-12-31T20:07:07Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "核规格、原题和第一代唯一交付。4.36.0 纯源及独立同型探针已分别通过，正式审签绑定原 target_statement。",
+    "evidence_summary": "t≤3n+v 放大 69 倍，用 207n≤1000000z+u，得 69t≤1000000z+u+69v。只用 propext 与 Quot.sound。",
+    "lean_receipt": {
+      "status": "kernel_checked",
+      "exit_code": 0,
+      "declaration": "Formal.BandScale",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "stdout": "'Formal.BandScale' depends on axioms: [propext, Quot.sound]",
+      "stderr": "",
+      "source_sha256": "b9176b608b6b7895031f108fb388e601cf0585a902424065d0319acfa8daaa5e",
+      "source_path": "kb/v3/lemmas/lemma-bty011r-band-scale-pcc-omega-v1.lean",
+      "target_statement": "∀ n z t u v : Int, 207*n ≤ 1000000*z + u → t ≤ 3*n + v → 69*t ≤ 1000000*z + u + 69*v",
+      "target_matched": true,
+      "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+    }
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [
+    "kb/v3/lemmas/lemma-bty011r-band-scale-pcc-omega-v1.lean"
+  ],
+  "artifact_hashes": {
+    "kb/v3/lemmas/lemma-bty011r-band-scale-pcc-omega-v1.lean": "b9176b608b6b7895031f108fb388e601cf0585a902424065d0319acfa8daaa5e"
+  },
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T20:01:48Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-bty011r-band-scale-pcc-omega-v1"
+}
