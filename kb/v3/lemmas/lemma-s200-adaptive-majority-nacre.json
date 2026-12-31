@@ -1,0 +1,85 @@
+{
+  "core_route": false,
+  "tags": [
+    "S200",
+    "谱质量",
+    "自适应查询",
+    "多数割"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s200-adaptive-majority-nacre",
+  "category": "lemmas",
+  "title": "S200｜多数割查询的预算分界：逐路径封顶前缀精确支配，平均对数成本下两步截停严格胜过随机非自适应",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "离线推导。区别于 lemma-s200-wiener-sharp-nacre 的任选单模阶界：只提交按路径 lcm 封顶的自适应树精确最优与给定多数割风险首项。",
+  "findings": "L=log N，C>0 任意。二幂中心选 R=A log L，0<D<A，取 [R,2R] 素数按 N/u 半区间多数割，自适应与低谱类的最优错率分别为 1/2−√(D/(A+D))/(πR) 与 1/2−1/(√2πR)，误差均 o(1/R)，按 T|J|/L 归一。在独立 CRT 模型中任意对称标签都由固定最小素数前缀精确最优。 另若路径封顶 L^B (B>A)，按真关联的平均 log lcm≤AH/2，H=log L，两步截停较任意随机非自适应规则最终至少省 .003/R 归一错率。",
+  "assumptions": [
+    "184 按路径封顶；185 另加平均对数预算，仍有较宽的逐路径硬上限。所有指数固定。"
+  ],
+  "evidence": [
+    "S200，L=log N，端点尺度 N^.164，M=N^.836，J=(M/3,2M/3.09)，合法为 (u,m)=1 且 N−um 素。180 单频引理来自已审 real-rotation 第一项；183、184 中 D 是预算指数。180 与 183 摘录仅供自包含，不主张重复成果。",
+    "180 摘录，仅引用逐频转移。L=log N，D=N^.164，Z=exp((log L)²)，X 为 [D,1.03D] 中与 N 互素且无≤Z 素因子的整数，T=|X|。C 为段数与测度总变差的对数幂指数。\n\n## 非负代理和逐频转移\n\n令 H=2C+12，取单频小弧引理给出的充分大 B₀≥H+10，W=L^(B₀+1)<Z。定义 V=Π_{p≤W}(1−1/p)，A_u(m)=1_{(N−um,Π_{p≤W}p)=1}/V，真关联记作 I_u(m)。则一致于实 θ，\n\n    Σ_{u∈X}sup_{I⊂J}|Σ_{m∈I} (I_u(m)−A_u(m)/log(N−um))e(mθ)| ≪ N/L^H。\n\n只在此式之后才把代理的 log(N−um) 换 L，因为预测本身取值 [0,1]。主弧 θ=a/q+β，q≤L^B₀，|β|≤L^B₀/M。固定 u、a₀ mod q，真素主项为 1_{(N−ua₀,q)=1} u/φ(u) 乘 ∫_I dt/log(N−ut) 再除 φ(q)，误差按 u 用极大 BV 任意省对数。u/φ(u)=1+O(L/Z)，去 (m,u)>1 同样可忽略。代理在该类用容斥筛除 p≤W,p∤q 后主项相同（不含 u/φ(u)），因 (u,qΠp)=1。两侧以 Abel 付 1+M|β|，可吸收。\n\n统一说明容斥精度：对至多两个每素禁类，按异素数目截到偶数 K≈(log L)²，奇数 K+1 给下界。模数≤W^(K+1)=N^o(1)，每个组合 CRT 区间误差≤2^(K+1)，合计 N^o(1)。两个截断主项相差≤(Σ_{p≤W}2/p)^(K+1)/(K+1)!，任意省 L 幂。故带相位时先在绝对值内用非负上下权的差控制截断误差，也无需对有号权使用序关系。小弧上真项用单频引理；代理截断后每 d≤W^K 的单类相位和≪min(M/d,1/||dθ||)。按 d∼Y，使用单频引理的几何和估计 G(2Y,M/Y)≪M L^{1−B₀}，即使 Y 很小亦可。二倍箱 O(L) 个，1/V≪log W，Abel 去权即足。主弧容斥在单余类上只需用一次禁类且 p∤q，固定 q 时类数也仅多对数。\n\n",
+    "183：H=log L，固定 A>D>0。短周期真表转移\n\n令 R=AH，取 [R,2R] 中所有素数（必要时去末枚使个数 k 奇），k~R/log R，P 为其积，P=L^{A+o(1)}。给各 p 的非零类任意等分，符号 s_p，端点 u 的标签 b=sgn Σ_p X_p，X_p=s_p(u)。在均匀单位输入下 X_p 为独立公平位，故两组渐近均分。对每段用模 lcm(P,q) 的短周期转移：端点在其单位类上均匀，条件于 u，输出 m 在满足 (N−um,lcm(P,q))=1 的类上均匀。具体地逐 u 逐输出类在模 u·lcm(P,q) 使用极大 BV；固定 q 时 u 到模数单射，乘以输出类数和段数仍只付固定对数幂。粗箱端点均匀由容斥，u/φ(u)=1+O(L/Z)，去掉 (u,m)>1 损失任意省幂。主项以 1/L 代替 1/log(N−um) 在全部段合计 O(1/L)，因每段概率权有界、段长和固定。故归一错率是各段长度加权的模型错率加 O_{C,D}(1/L)，一致于所有上述选择。下述谱例本身是 P 周期，亦可如此转移。\n\n## 任选短模能看到多少\n\n写输出 Y_p(m)=−s_p(N/m mod p) 若 p∤m，否则 0。给定模 p 输出，E[X_p|m]=Y_p/(p−2)，E Y_p²=(p−2)/(p−1)。高次位和其他素数无额外信息。各一次 Walsh 系数 a=2^(1−k) binom(k−1,(k−1)/2) 由其余位平局概率给出，偶次系数零；各单项条件均值仍正交，每坐标 L² 压缩≤1/(R−2)，由 Parseval 三次以上总 L² 范数≤(R−2)^−3。",
+    "补充 184 的代理平均：记 a_{p,u}=1[p∤N−um]/(1−1/p)，π_p(m) 为 a 在 u mod p 单位类的均值。若 p|N，π_p=1[p∤m]/(1−1/p)；否则等于 (1−1/p)^−1 乘 (1−1[m≠0 mod p]/(p−1))，即随机均匀禁一个非零类的归一权。故对 m 固定模 P 再平均 Π_{p≤W,p∤P}π_p，随机化后用 180 容斥即得均值 1 至任意负对数幂。对 u 固定单位类 mod P 筛到 Z 时，每素先禁零再禁 N/m（有定义且非零时），故相对于粗箱密度，乘 a 权恰给 π_p；W<p≤Z 只禁零。容斥上界 Z^(K+1)P=N^o(1)。最终对固定 m 的带号端点平均即 (Π_{p≤W,p∤P}π_p)·E_{u mod P 单位}[b(u)Π_{p|P}a_{p,u}] 加任意省幂误差，括号后期望是带输出密度的后验而非裸后验。",
+    "# S200：多数割上自适应短模与低谱预测的精确差\n\n沿 183，H=log log N。固定 0<D<A，R=AH，k 为 [R,2R] 内素数个数（必要时去最大者使奇），P 为其积。二幂 N。把 s_p(u) 选成 N/u mod p 落在 [1,(p−1)/2] 时 +1，否则 −1。b=sgn Σ s_p(u)，渐近均分。按 T|J|/log N 归一，每段任意确定性余类查询树，每条路径所查模数 lcm≤L^D，允许≤L^D 个区间及独立随机混合。与每段总变差及段数≤L^C 的谱预测比较，C>0 任意。两类的最优错误率分别为\n\n    1/2 − √(D/(A+D))/(πR) + o(1/R),\n    1/2 − 1/(√2 πR) + o(1/R).\n\n特别，自适应查询不改进首阶；取最小若干素数的固定模即达上式。这是指定割而非所有割的极值常数。\n\n## 转移\n\n每条可行叶路径是一个模 lcm 的类。同一树不同非空叶不可能对应同一个 (q,a)；故至多 Σ_{q≤L^D} q 个叶。若限制仅在实际区间上，极短区间可能出现只在区间外有解的路径；此处明确要求完整树对所有整数满足预算。先固定随机种子。沿 183 对各叶用 lcm(P,q) 转移，叶、段数多对数。各叶的局部概率一致来自同一独立 CRT 输出模型，因而分母换常数的总误差仍 O(1/L)。高素幂位及 P 外输出可作独立辅助随机性（高位给定低位后均匀）。\n\n谱类上界用 180 的逐频转移，W 大于 2R。因标签只看 P，代理在对端点求和后为 P 模型后验乘公共权，误差任意省 L 幂：固定 m 及 u mod P 的每个单位类，若 P 上有禁类冲突则为零，否则按 180 的逐 m 双禁类容斥，去掉 P 中素数，区间长度改为 .03N^.164/P；N 为二幂无需另去大素数。相对主项是各剩余素的 π_p(m) 乘粗数密度与 P 类的均匀权；公共零处恒零。按 m mod P 再平均公共权，尾部均值 1+O_B(L^−B)，各次 CRT 的 P 成本只是固定对数幂。故任何谱预测的相关至多全 P 输出的 Bayes 相关加 O(1/L)。\n\n反过来，Y_p=−s_p(N/m) 在非零输出是两个区间上的常值，零时取 0。任意只看 (Y_p) 的 [0,1] 函数，按至多 3^k 个原子展开，单素原子 Fourier 绝对和 O(log p)（几何和逐频求和）。总谱质量≤(O(log R))^k=exp(o(H))，故全 P 后验最优猜测在任意 C>0 的预算内。\n\n## 自适应上界与达到\n\n用 183 的 Walsh 分解。全 P 输出下标签条件均值为 a Σ Z_p + E，Z_p=Y_p/(p−2)，a~√(2/(πk))，‖E‖₂≤(R−2)^−3。任何树下再条件化，余项只缩小，一次部分恰为 a 乘已揭示 Z_p 之和：查询可逐素细化，下一素在观察它前选定，未看者仍中心且独立。Z_p 独立对称，方差 v_p=1/((p−1)(p−2))。\n\n路径上 Σ log p≤DH，故 Σ v_p≤V_D，即从最小素开始取到预算允许的最大前缀的方差和（每项更便宜且更大）。PNT 及分部求和给前缀终点 (A+D+o(1))H，V_D~(k/R²)∫₁^{1+D/A}x^−2 dx=(k/R²)D/(A+D)。全部素数则 V_all~k/(2R²)。\n\n对任意树，把已揭示增量和除以 √V_D，不足 k 步补零。给定路径，若累计条件方差为 v≤1，再附加 k 个独立公平符号乘 √((1−v)/k)。新和的期望绝对值由 Jensen 不减。增量一致 O_{A,D}(k^−1/2)，累计条件方差恰 1，故新和趋标准正态且二矩 1。具体对任意固定 t，逐步看 exp(itS_j+t²v_j/2)，S_j 为部分和，v_j 为累计可预测方差；条件期望乘子为 1+O_t(k^−1/2 Δv_j)，望远镜误差 O_t(k^−1/2)。故期望绝对值趋 √(2/π)，对任意树序列都成立。取固定前缀无需补方差，达到相同极限。全 P 同理。将 a√V 乘 √(2/π) 再除二即得所列风险。\n\n## 有限 CRT 模型中前缀已精确最优\n\n其实无需补方差即可化去自适应性。给定任何已知历史，未观测的输入位仍独立公平。对任意对称标签（不限多数），给定其他已查坐标，新增坐标的后验标签均值是 c+dZ_p，由对称性，换另一未查坐标时 c,d 相同。其最优绝对均值是 |c|+(|d|−(p−2)|c|)_+/(p−1)，故随 p 单调不增。于是固定查询集合中，换入更小的未查素数只会改善。对剩余可查位数归纳：若第一步选 p，归纳假设给每个输出分支相同的剩余最小前缀（剩余预算与输出无关），故此策略价值不超过某固定集合的最优值；该集合大小不超过全局可买的前缀长度。换小再补全即被全局前缀支配。辅助随机性固定即可。此论证只在独立 CRT 模型内精确，真表仍需转移误差。动态规划以四组素数、全部子积预算验证 16220 个精确状态。\n\n范围：只比较上述按路径封顶的查询和谱类，不含仅期望预算的树，不推出原大割匹配。",
+    "from fractions import Fraction as F\nfrom functools import cache\nfrom math import prod\nfrom itertools import combinations\nchecks=0\nfor ps in [(3,5,7),(3,5,7,11,13),(5,7,11,13,17),(11,13,17,19,23)]:\n @cache\n def value(rem,z):\n  law=[F(1)]\n  for t in z+(F(0),)*len(rem):\n   nxt=[F(0)]*(len(law)+1)\n   for i,w in enumerate(law):\n    nxt[i]+=w*(1-t)/2;nxt[i+1]+=w*(1+t)/2\n   law=nxt\n  return abs(2*sum(law[len(law)//2:])-1)\n @cache\n def best(rem,z,budget):\n  global checks\n  opt=value(rem,z);first=opt\n  for p in rem:\n   if p>budget:break\n   r=tuple(q for q in rem if p!=q);x=F(1,p-2)\n   val=sum(prob*best(r,tuple(sorted(z+(a,))),budget//p) for a,prob in [(0,F(1,p-1)),(x,F(p-2,2*(p-1))),(-x,F(p-2,2*(p-1)))])\n   if p==rem[0]:first=val\n   opt=max(opt,val)\n  assert opt==first,(rem,z,budget,opt,first)\n  checks+=1;return opt\n for j in range(len(ps)+1):\n  for s in combinations(ps,j):best(ps,(),prod(s))\n print(ps,best.cache_info())\nprint('exact states',checks)\n",
+    "# S200 多数割：平均对数成本允许截停，严格胜过随机非自适应\n\n沿 184 二幂多数割，H=log log N，R=AH。每次给一个真实关联 (u,m)，按所有关联均匀抽样，只能查询 m；每段按区间免费选树，段数≤L^B。对每条路径仍要求 lcm≤L^B，固定 B>A；但收紧平均预算至 E log lcm≤AH/2，期望包含真实关联及独立种子。比较随机非自适应（段和种子选定后模数不依赖回答）与自适应。只限这个定义，不是 E lcm。\n\n## 任意非自适应规则\n\n给定 q 设 d=min(1,log q/(AH))。模型相关上界一致为 (2/(πR))√(d/(1+d))+o(1/R)。184 的前缀支配把任意选择换成最小前缀。沿任何 d→d₀>0 的序列用前缀 PNT 和独立增量 CLT，d₀=1 包含全列；d→0 用 Walsh 一阶二矩，因所见位数 o(k) 而为 o(1/R)。紧性得一致。真实关联转移沿 184：模型下段概率为长度占比，相关误差 O(1/L)，平均 d 误差亦 O(1/L)，因 d≤1。种子混合不影响。由 √(d/(1+d)) 的凹性得相关至多 2/(πR√3)+o(1/R)，固定预算前缀达到。等价地，将相关除以 a√k/R，其中 a 为多数函数一阶系数，最优值趋 √(2/(3π))。\n\n## 两步规则\n\n先读乘积不超 exp(AH/4) 的最大前缀，累加 U=(R/√k)Σ Z_p，其中 Z_p=E[X_p|m mod p]。若 |U|≤.42/√5 则读完其余位，记新读部分归一和 V，猜 sign V；否则直接猜 sign U。零处随机。整积 P≤L^B。模型下 U,V 独立，分别依分布趋 X/√5 和 √(.3)Y（X,Y 独立标准正态），二矩有界。真实表下继续概率趋 h=Pr(|X|≤.42)<1/3，故平均成本比至多 .25+.75h+o(1)<.5。转移只需模 P，按关联数归一与按 T|J|/L 归一相差 1+O(1/L)。\n\n一阶相关除以 a√k/R 后趋\n\n    √(2/π)[ exp(−.42²/2)/√5 + h√(.3) ]。\n\n因继续分支 sign V 独立于 U 且均值零；高阶由 184 的 L² 余项统一舍去。此值严格超过 √(2/(3π))，故平均对数成本下连随机非自适应也严格次优。以下数值用有理区间核算。结论仅为两步策略的下界，不声称最优截停边界。\n严格界：Machin 公式 16 atan(1/5)−4 atan(1/239) 与交错级数分别夹 π、指数和积分，平方根按整数开方外包。继续率<.325515，极限平均成本比<.495，错率改善乘 R 的下极限>.00331。",
+    "from fractions import Fraction as F\nfrom math import isqrt, factorial\nD=10**14\ndef root(x):\n n=isqrt(x.numerator*D**2//x.denominator)\n return F(n,D),F(n+1,D)\ndef atan(q,n):return sum(F((-1)**j,(2*j+1)*q**(2*j+1)) for j in range(n))\npi0=16*atan(5,14)-4*atan(239,5);pi1=16*atan(5,15)-4*atan(239,6)\nc0=root(2/pi1)[0];c1=root(2/pi0)[1]\nt=F(21,50);z=t*t/2\ndef expint(n,integral):return sum((-z)**j/(factorial(j)*(2*j+1 if integral else 1)) for j in range(n))\nh0=c0*t*expint(10,True);h1=c1*t*expint(11,True)\nstop=c0*(expint(10,False)*root(F(1,5))[0]+h0*root(F(3,10))[0]);base=c1*root(F(1,3))[1]\nassert (1+3*h1)/4<F(495,1000) and (stop-base)*c0/2>F(3,1000)\nprint('continue, cost upper, stop lower, base upper, risk gain coefficient lower',*[float(x) for x in [h0,h1,(1+3*h1)/4,stop,base,(stop-base)*c0/2]])\n"
+  ],
+  "barriers": "未排除任意高谱质量分隔。多数割锐常数只在指定割上，不是所有割的极值。",
+  "next_steps": [
+    "最优平均成本截停边界未定。"
+  ],
+  "depends_on": [
+    "lemma-s200-real-rotation-nacre",
+    "lemma-s200-entropy-coupling-nacre"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T22:20:14Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "收二幂指定多数割的查询预算分界。精确前缀支配只属独立 CRT 模型，真表为渐近转移。平均预算是 log lcm，仍要求每条路径有上限。",
+      "reviewed_at": "2026-12-31T22:31:20Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "核完整树叶数、单坐标后验、方差前缀、两段截停及预算",
+      "evidence_summary": "较小素坐标在相同 c,d 下支配且成本更低。方差积分 D/(A+D) 与全谱 1/2。两步极限成本约 .494136，错率改善系数约 .00331049，未断言最优停界。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "收二幂指定多数割的查询预算分界。精确前缀支配只属独立 CRT 模型，真表为渐近转移。平均预算是 log lcm，仍要求每条路径有上限。",
+    "reviewed_at": "2026-12-31T22:31:20Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "核完整树叶数、单坐标后验、方差前缀、两段截停及预算",
+    "evidence_summary": "较小素坐标在相同 c,d 下支配且成本更低。方差积分 D/(A+D) 与全谱 1/2。两步极限成本约 .494136，错率改善系数约 .00331049，未断言最优停界。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T22:20:14Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s200-adaptive-majority-nacre"
+}
