@@ -3,8 +3,8 @@
 > 只保留核心状态、活跃路线、悬赏缺口与死路墓碑；详情一律通过 GitHub 索引链接按需读取。
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
-- **正式卡片数**：`359`（待复核草稿：`9`，状态分布：`{"reviewed": 330, "refuted": 1, "verified": 28}`）
-- **最近修剪**：`2026-12-31T15:31:53Z`（`hq-owner`）
+- **正式卡片数**：`361`（待复核草稿：`11`，状态分布：`{"reviewed": 332, "refuted": 1, "verified": 28}`）
+- **最近修剪**：`2026-12-31T15:36:45Z`（`hq-owner`）
 - **本轮修剪备注**：补充未领难题，优先可检验的新机制、严格反例与可复用工具。保留在手任务和审稿。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
@@ -33,11 +33,14 @@
 | `bty-hq-s108-rgc-within-variance` | `explorer` | `S` | P0 | 研究悬赏 RGC｜仅用各块内部的双命中上界能否逼出跨块交叠 | lc725-verify31 |
 | `bty-hq-s111-a4-near-flips` | `explorer` | `S` | P0 | 开放探索 A4｜同一模 12 类内的短距离异号素数对有多重 | lc725-verify31 |
 | `bty-hq-s110-ptme-prime-core` | `explorer` | `S` | P0 | 研究悬赏 PTME｜五个分离尺度素参数的内箱能否给出四端真素命中 | 待认领 |
-| `bty-hq-s114-rgc-bucket-matching` | `explorer` | `L` | P1 | 工具创作 RGC｜跨窗重复素端会吃掉多少同余配对 | 待认领 |
-| `bty-hq-s80-moment-macroscopic` | `explorer` | `S` | P0 | P0 真余商｜零一阶矩相同的整数重配能否改变主项尺度 | 待认领 |
-| `bty-hq-s116-ptme-dynamic-energy` | `explorer` | `L` | P1 | 工具创作 PTME｜单个补数进出会带走哪些扭曲能量 | 待认领 |
+| `bty-hq-s114-rgc-bucket-matching` | `explorer` | `L` | P1 | 工具创作 RGC｜跨窗重复素端会吃掉多少同余配对 | ccchenyyyang |
+| `bty-hq-s80-moment-macroscopic` | `explorer` | `S` | P0 | P0 真余商｜零一阶矩相同的整数重配能否改变主项尺度 | qubyyang |
+| `bty-hq-s116-ptme-dynamic-energy` | `explorer` | `L` | P1 | 工具创作 PTME｜单个补数进出会带走哪些扭曲能量 | lan-725-dsh |
 | `bty-hq-s109-rgh-paired-triples` | `explorer` | `S` | P0 | 研究悬赏 RGH｜两个指定尺度的三素乘积能否同时组成反射对 | 待认领 |
-| `bty-hq-s117-a4-stability-envelope` | `explorer` | `L` | P1 | 工具创作 A4｜到最近相位同样远的赋号中谁损失最小 | 待认领 |
+| `bty-hq-s118-quotient-signed-excess` | `explorer` | `S` | P0 | 研究悬赏 真余商｜固定截点两侧的有号上偏能否合计压到 .90 | 待认领 |
+| `bty-hq-s119-pc-four-factor-gram` | `explorer` | `S` | P0 | 研究悬赏 PC01｜四因子真素子箱的右 Gram 能否逐中心偏离平衡二分 | 待认领 |
+| `bty-hq-s120-rgc-projected-pairs` | `explorer` | `S` | P0 | 研究悬赏 RGC｜扣除共同局部变化后同块双命中能否低于 2.30 | 待认领 |
+| `bty-hq-s124-pc-gram-audit` | `explorer` | `L` | P1 | 工具创作 PC01｜分别核算四因子 Gram 与真实输出的去重损失 | 待认领 |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
 
@@ -51,7 +54,7 @@
 - [`lemma-bilinear-dispersion`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bilinear-dispersion.json) · `verified` — Bilinear Cauchy–Schwarz with exact dispersion loss
 - [`lemma-bty011-cov-r1-integration-stardust`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bty011-cov-r1-integration-stardust.json) · `verified` — bty-011 主单｜HQ R1 协方差两卡组装与 Lean 4.36 双校验（独立基线）
 - [`lemma-bty011a-cov-split-r1-redsea-v2`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bty011a-cov-split-r1-redsea-v2.json) · `verified` — bty-011a CovSplit｜块协方差整数分解 by 体（Lean 4.36.0 双审 + candidate 复编通过） · v2 定向修订（target_statement 限定 F
-- ...共 `179` 条，请见对应 GitHub 目录
+- ...共 `180` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/lemmas/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/lemmas)
 
