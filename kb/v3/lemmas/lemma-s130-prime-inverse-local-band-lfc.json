@@ -1,0 +1,85 @@
+{
+  "core_route": false,
+  "tags": [
+    "S130",
+    "Vaughan",
+    "reciprocal",
+    "large-sieve",
+    "route-log-axis-pcc"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s130-prime-inverse-local-band-lfc",
+  "category": "lemmas",
+  "title": "S130 加强｜逐个非零短移位的素因子带同现渐近；中频推至 N/(L log L)，新核只余到 πN/2",
+  "author_id": "lead-flash-codex",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "在 S130 旧卡上跨过 N^.994 界。假设检验先登记于 16:18:59 UTC 的对数轴席位。最强对手为平衡双线性逆元和及互素限制。独立探索，不占原逐偶悬赏。",
+  "findings": "R=N^.503，L=log N，H=⌈L log L⌉。对每个 1≤|k|≤H 及任意子窗，两个中心化大素因子带权的移位积和为 O(N^.9997)，允许两点同取互素限制。用初等四次矩得到完全和 q^.75 界，逆元能量及 Vaughan 给素数和 q^(.975+ε)。原 AB 核从 L² 至 N/H 的绝对积分 o(P)。再以各 p 的 u′(p) 定三角权，把原积分化为 log2·P 加 N/H<|t|≤πN/2 的单个新权带号积分，误差 O(P/√log L)。此处低频全主项来自同时改变核并在反射处移除互素限制。",
+  "assumptions": [],
+  "evidence": [
+    "# S130 加强｜真实素因子带的短移位渐近与一个紧支撑剩余积分\n\n承接 lemma-s130-middle-frequency-lfc。以下是**每个充分大偶 N** 的结论。记 \\(L=\\log N,\\ R=N^{.503},\\ I=(N/3,2N/3),\\ u(x)=\\log(x/(N-x)),\\ P=\\#\\{p\\in I:p\\text{ 素}\\}\\)，所有 \\(r,q\\) 均为 \\((R,2R]\\) 中不整除 N 的素数。设\n\\[\n g(x)=1_{(x,N)=1},\\quad \\delta=\\varphi(N)/N,\\quad\n f_j(x)=\\sum_{r\\mid x}(\\log r)^j,\\quad m_j=\\sum_r(\\log r)^j/r\\quad (j=0,1).\n\\]\n\\(c(x)=\\log(N/(3x))+\\tfrac12\\log2,\\ b_x^*=f_1(x)+c(x)f_0(x),\\ b_x=g(x)b_x^*\\) 是 S130 原权。因 \\(x/r\\asymp N^{.497}>N^{.493}\\)，半 log 2 修正处处适用。写\n\\[\n A(t)=\\sum_{p\\in I\\ {\\rm prime}}e^{-itu(p)},\\quad\n B(t)=\\sum_{x\\in I\\cap\\mathbb Z} b_x e^{-itu(x)},\\quad\n B^*(t)=\\sum_{x\\in I\\cap\\mathbb Z} b_x^* e^{-itu(x)}.\n\\]\n令 \\(h=4/N,\\ d\\kappa=\\tfrac h{2\\pi}\\operatorname{sinc}^2(ht/2)\\,dt\\)，sinc 为 sin 除以自变量。设\n\\(H=\\lceil L\\log L\\rceil,\\ T=N/H\\)。\n\n**结果一。** 对 \\(1\\le |k|\\le H\\)、任意区间 \\(J\\subset I\\cap(I-k)\\)、\\(j=0,1\\) 及 \\(G=g\\) 或 \\(G=1\\)，一致有\n\\[\n \\sum_{x\\in J\\cap\\mathbb Z} G(x)G(x+k)(f_j(x)-m_j)(f_j(x+k)-m_j)\n \\ll N^{.9997}. \\tag{1}\n\\]\n据此 S130 原核满足\n\\[\n \\int_{L^2<|t|\\le T}|A(t)B(t)|\\,d\\kappa\\ll P/\\sqrt{\\log L}. \\tag{2}\n\\]\n上一稿上端为 \\(N^{.994}/(4^{\\omega(N)}L^{12})\\)，现推至 \\(N/\\lceil L\\log L\\rceil\\)。\n\n**结果二。** 令\n\\[\n A_\\triangle(t)=\\sum_{p\\in I\\ {\\rm prime}}\n  \\frac{u'(p)}{2\\pi}\\left(1-\\frac{u'(p)|t|}{2\\pi}\\right)_+ e^{-itu(p)} .\n\\]\n对 S130 原积分有\n\\[\n \\int_\\mathbb R \\Re(AB)\\,d\\kappa\n =(\\log2)P+\\int_{T<|t|\\le\\pi N/2}\\Re(A_\\triangle B^*)\\,dt\n +O(P/\\sqrt{\\log L}). \\tag{3}\n\\]\n因而原上偏目标等价于 (3) 右侧唯一剩余积分 \\(\\le(.05+o(1))P\\)。注意这里积分用 dt、无共轭、是新权。尚未证明这个带号不等式。",
+    "## 1. 素数逆元和，只需初等四次矩\n\n以下 \\(e_q(t)=\\exp(2\\pi it/q)\\)，横线为模 q 逆元。对 \\(\\ell\\le N^{.001}\\)、\\((b,\\ell)=1\\)、\\(q\\nmid a\\)、任意子区间 \\(J_0\\subset(R,2R]\\)，有\n\\[\n \\left|\\sum_{r\\in J_0,\\ r\\ne q,\\ r\\equiv b\\bmod\\ell}\n       (\\log r)^j e_q(a\\bar r)\\right|\\ll_\\epsilon q^{39/40+\\epsilon}.\\tag{4}\n\\]\n删去整除 N 的带内素数至多一项。下面在全体带内素数上证明。先做冯芒戈尔特权，素数幂 \\(O(q^{1/2}\\log^2 q)\\)，部分求和可换权。\n\n(i) 令 \\(K(a,b)=\\sum_{x\\ne0\\bmod q}e_q(a\\bar x+bx)\\)。对两频率求四次矩为 \\(q^2\\) 乘有相同和、相同逆元和的有序对碰撞数。和非零时积随之固定，每对至多两个配法；和为零的总碰撞数至多 \\((q-1)^2\\)。因此全矩 \\(\\le3q^4\\)。\\(a\\ne0\\) 时 \\(K(a,b)=K(1,ab)\\)，每值在全矩中至少重复 \\(q-1\\) 次，得 \\(O(q^{3/4})\\)，不需要平方根界。于是对任意长度 \\(O(q)\\) 的区间内一条模 \\(\\ell\\) 进程，逆元相位和为 \\(O(q^{3/4}\\log q)\\)。写作 \\(x=b'+\\ell t\\)，对 t 的区间指示作有限傅里叶展开，归一系数绝对和 \\(O(\\log q)\\)，代回 x 后是上述完全和。遇 \\(q\\mid x\\) 跳过。\n\n(ii) 若 \\(1\\le n\\le 2S\\ll\\sqrt q\\)，其逆元加法能量\n\\[\n E_S\\ll_\\epsilon q^\\epsilon S^2(1+S^{3/2}/\\sqrt q).\n\\]\n固定逆元和 \\(c_0\\ne0\\)，则 \\(n_1n_2\\equiv c_0^{-1}(n_1+n_2)\\pmod q\\)。由狄利克雷逼近取 \\(1\\le d\\le\\lfloor\\sqrt{q/S}\\rfloor\\)，\\(v\\equiv dc_0^{-1}\\pmod q,\\ |v|\\ll\\sqrt{qS}\\)。于是\n\\[\n dn_1n_2-v(n_1+n_2)=tq,\\quad |t|\\ll S^{3/2}/\\sqrt q,\n \\qquad(d n_1-v)(d n_2-v)=v^2+dtq.\n\\]\n右端模 q 非零，每个 t 由除数界有 \\(O_\\epsilon(q^\\epsilon)\\) 解，含负因子。和为零因 \\(4S<q\\) 不发生。乘总对数即得。\n\n(iii) 在 Vaughan 恒等式中令 \\(U=V=\\lfloor q^{1/10}\\rfloor\\)，星号表示 Dirichlet 卷积。\n\\[\n \\Lambda=\\mu_{\\le U}*\\log-\\mu_{\\le U}*1*\\Lambda_{\\le V}\n          +\\Lambda_{\\le V}+\\mu_{>U}*1*\\Lambda_{>V}.\n\\]\n前两项的短变量至多 \\(q^{1/5}\\)，固定后用 (i) 的进程界和分部求和，总计 \\(\\ll q^{.95+o(1)}\\)。第三项在本区间为空。末项将 \\(\\mu_{>U}*1\\) 作一变量，系数均为 \\(q^{o(1)}\\)。二进分块后记较短边长参数为 S，长边为 M，\\(MS\\asymp q,\\ q^{1/10}\\ll S\\ll\\sqrt q\\)。两变量均小于 q。积的模 \\(\\ell\\) 限制对单位类用特征正交，取平均不损失。积区间限制可把每行允许的短变量区间在长 \\(O(S)\\) 的循环群上作有限傅里叶展开，频率 k 的归一系数一致为 \\(O(1/(1+|k|))\\)（取最小绝对余数），分离行列只花对数。\n\n对分离后的任意 \\(q^{o(1)}\\) 有界系数，用 Hölder 并把长变量逆元扩至完整频率，由 (ii)\n\\[\n |\\sum_{m,n}\\alpha_m\\beta_n e_q(a\\bar m\\bar n)|^4\n \\ll q^{o(1)}M^3qE_S.\n\\]\n除以 \\((MS)^4\\) 得 \\(q^{o(1)}(1/S+\\sqrt{S/q})\\ll q^{-1/10+o(1)}\\)。取四次根即得 (4)。",
+    "## 2. 两个大素因子在非零短移位上的同现\n\n先限定 \\(x\\equiv a\\bmod\\ell\\)，任意 \\(\\ell\\le N^{.001}\\)，a 不必是单位。证明\n\\[\n \\sum_{x\\in J,\\ x\\equiv a\\bmod\\ell} f_j(x) f_j(x+k)\n =\\frac{|J|}{\\ell}m_j^2+O(N^{.9992}), \\tag{5}\n\\]\n长度按实长度。固定 \\(q\\mid x+k,\\,r\\mid x\\)，因 \\(0<|k|<q\\) 有 \\(r\\ne q\\)。在 \\(r\\equiv b\\bmod\\ell\\) 中写 \\(x=r(d_0+\\ell n),\\ d_0\\equiv a b^{-1}\\bmod\\ell\\)（模 1 时取零）。则\n\\[\n n\\equiv-\\bar\\ell(k\\bar r+d_0)\\bmod q,\\qquad\n n\\in (J/r-d_0)/\\ell .\n\\]\n此区间长 \\(O(N/(R\\ell))<q\\)，但端点随 r 移动。将 \\((R,2R]\\) 等分为 \\(K=\\lceil N^{.001}\\rceil\\) 段，每段两端点各移动 \\(O(N/(RK\\ell))\\)。用该段所有区间的交及外包区间夹逼，空交取零。对固定内外区间，允许的模 q 余数数目等于实长度加 \\(O(1)\\)。归一非零频率系数绝对和 \\(O(\\log q)\\)，相位中逆元系数不为零。因此由 (4)，每个 q、b、段的总权误差 \\(O_\\epsilon(R^{39/40+\\epsilon})\\)，另将常数频率换回实际长度除 q 时，每对 \\(q,r\\) 的误差至多\n\\(O((1+N/(RK\\ell))L^2/R)\\)（两权已计）。\n\n对 q、b、段求和，非零频率误差 \\(\\ll_\\epsilon K\\ell R^{1+39/40+\\epsilon} L\\)，指数基数 \\(.002+.503\\cdot1.975=.995425\\)。长度误差 \\(\\ll(R+N/K)L^2\\)。补上主项中 \\(r=q\\) 的对角至多 \\(O(N L^2/R)\\)。这证明 (5)。单因子和用 CRT 直接取整，主项 \\(|J|m_j/\\ell\\)，误差 \\(O(RL)\\)。故 (5) 改为两个中心化因子时主项消失。\n\n将 \\(g(x)g(x+k)\\) 按 \\(d\\mid(x,N),e\\mid(x+k,N)\\) 分别用 Möbius 展开。两除数都不超过 \\(N^{.0005}\\) 时，无解项略去，其余给模 \\([d,e]\\le N^{.001}\\) 单个类，总计 \\(O(N^{.9992+o(1)})\\)。大除数尾项由 \\(\\tau(N)=N^{o(1)}\\) 和每个除数至多 \\(N^{.9995}+1\\) 个命中，连同 \\(O(L^2)\\) 点值积共 \\(O(N^{.9995+o(1)})\\)。得 (1)。",
+    "## 3. 真短块方差与非线性频率\n\n令 \\(a_x=1_{I'}(x)(g(x)f_j(x)-\\delta m_j)\\)，\\(I'\\subseteq I\\) 任意区间。也允许将 g、δ 同时换为 1。记 \\(S_k(x)=\\sum_{i=0}^{k-1}a_{x-i}\\)。则\n\\[\n \\sum_x|S_k(x)|^2\\ll Nk L,\\qquad 1\\le k\\le H.\\tag{6}\n\\]\n对 \\(g(f_j-m_j)\\) 部分展开平方，非对角用 (1) 共 \\(O(k^2N^{.9997})\\)，对角用 \\(\\sum_{x\\in I}f_j(x)^2\\ll NL\\)，因为 \\(r^2>N\\) 且 \\(\\sum_r1/r\\ll1/L\\)。对 \\((g-\\delta)m_j\\)，\\(m_j\\ll1\\)。按模 N 完整周期，既约频率 \\(a/d,\\ d\\mid N\\) 的 g 归一系数为 \\(\\delta\\mu(d)/\\varphi(d)\\)（逐素因子或 Möbius 展开）。去均值后，长 k 块和的均方由 Parseval 至多\n\\[\n \\delta^2\\sum_{d\\mid N,d>1}\\frac{\\mu^2(d)}{\\varphi(d)^2}dk\n \\le k\\prod_{p\\mid N}(1-1/p+1/p^2)\\le k.\n\\]\n这里非零频率先把整周期删去，剩余长度 \\(\\le k\\)，再按模 d 正交。截窗部分块至多 \\(2k\\) 个，平方代价 \\(O(k^3)\\)。即得 (6)。\n\n写 \\(\\widehat a(t)=\\sum a_x e^{-itu(x)}\\)。令 \\(\\gamma_x=H^{-1}\\sum_{k=1}^{H-1}S_k(x)\\)，则 \\(a_x=S_H(x)/H+\\gamma_x-\\gamma_{x-1}\\)。由 (6)，两序列 \\(S_H/H,\\gamma\\) 的平方范数至多 \\(O(NL/H),O(NHL)\\)。在扩大 H+2 后的 I 上，任意 \\(0\\le s\\le1\\)，相邻 \\(u(x+s)\\) 相距至少 \\(4/N\\)，故\n\\[\n \\int_{-T}^{T}|\\sum v_x e^{-it u(x+s)}|^2dt\\ll N\\sum|v_x|^2\n\\]\n（用常数倍 \\(\\operatorname{sinc}^2(t/(2N))\\) 主控，非对角消失）。差分变换为 \\(it\\int_0^1\\sum\\gamma_xu'(x+s)e^{-itu(x+s)}ds\\)，由 \\(u'\\ll1/N\\) 得\n\\(\\int_{-T}^T|\\widehat a|^2dt\\ll N^2L/H\\)。\n由区间一致性、分部求和与积分三角不等式，乘有界变差的 c 也成立。平滑均值 \\(\\delta(m_1+c(x)m_0)\\) 或无 δ 版本在 \\(L^2\\le |t|\\le T\\) 上的指数和 \\(\\ll N/|t|\\)，按两半窗一阶导数估计，因 \\(|tu'|=O(1/H)\\) 且 \\(\\gg |t|/N\\)。所以 B 和 \\(B^*\\) 的中频平方积分均为 \\(O(N^2L/H)\\)。",
+    "## 4. 素数端与原权中频\n\n对任意 \\(|w_p|\\le1\\) 有\n\\[\n \\int_{-T}^T|\\sum_{p\\in I}w_p e^{-itu(p)}|^2dt\\ll P^2 .\n\\]\n确实，用常数倍 \\(\\operatorname{sinc}^2(t/(2T))\\) 主控，仅 \\(|p-p'|\\le H\\) 的对有贡献，每对 \\(O(T)\\)。对 \\(1\\le k\\le H\\)，经典 Selberg 双素上界给 \\(p,p+k\\) 同素的个数\n\\(\\ll NL^{-2}\\prod_{\\ell\\mid k,\\ell>2}(1+1/(\\ell-2))\\)（积按素数，奇 k 无对）。该式在此范围一致，筛 \\(n(n+k)\\) 时每个小素数排除 2 类，在整除 k 时只排除 1 类。乘积展开后对 k 求和至多 \\(H\\prod_{\\ell>2}(1+1/(\\ell(\\ell-2)))\\ll H\\)。加对角得 \\(O(T(P+NH/L^2))\\ll P^2\\)。结合上一节和 \\(d\\kappa/dt\\ll1/N\\)，Cauchy 即给 (2)。\n\n补充一致性细节。对偶 k 取筛素数 \\(\\ell\\le y=N^{.0001}\\)，令 \\(\\alpha_\\ell=\\#\\{0,-k\\bmod\\ell\\}/\\ell\\)，在平方自由数上乘性延拓。Selberg 平方截断 \\(D=N^{.01}\\)，令 \\(b(d)=\\prod_{\\ell\\mid d}\\alpha_\\ell/(1-\\alpha_\\ell)\\)。在这些素数乘积的因子中取 \\(G=\\sum_{d\\le D}b(d)\\)。全和下 \\(\\log d\\) 加权均值 \\(\\le4\\log y\\)，所以 G 至少为全和一半。取 \\(\\lambda_d=\\alpha(d)^{-1}\\sum_{d\\mid j,j\\le D}\\mu(j/d)\\mu(j)b(j)/G\\)（只用上述因子）。有 \\(\\lambda_1=1,|\\lambda_d|\\le d\\)，由 \\(1/\\alpha((d,e))=\\sum_{j\\mid(d,e)}1/b(j)\\) 得主二次型 \\(1/G\\)。逐模取整误差至多 \\([d,e]\\)，平方展开总代价 \\(O(D^6)\\)。故上界 \\(\\ll N\\prod(1-\\alpha_\\ell)+D^6\\)，即给所用式子。",
+    "## 5. 一个不留无穷远尾的剩余式\n\n原核全积分恰为 \\(\\sum_{p\\in I} b_{N-p}\\)，因三角核宽 \\(4/N\\)，而 \\(u'\\ge4/N\\) 且 \\(u(N-p)=-u(p)\\)。在这些反射点可去掉 g，只有 \\(p\\mid N\\) 才可能不同，在 I 至多 \\(p=N/2\\)，影响 \\(O(L)\\)。\n\n令 \\(a_p=u'(p)=u'(N-p)\\)。则 \\(\\int_{\\mathbb R}\\Re(A_\\triangle B^*)dt\\) 对每对 \\(p,x\\) 的核为\n\\(\\operatorname{sinc}^2(\\pi(u(x)-u(N-p))/a_p)\\)。对角值 1。令 \\(k=x-(N-p)\\ne0\\)，由 \\(u''=O(1/N^2)\\) 得比值 \\(k+O(k^2/N)\\)，且绝对值 \\(\\gg |k|\\)。故核 \\(\\ll\\min(k^2/N^2,1/k^2)\\)。在 \\(\\sqrt N\\) 处分段求和，每 p 误差 \\(O(L/\\sqrt N)\\)。新积分与原积分相差 \\(o(P/L)\\)，且 \\(A_\\triangle\\) 在 \\(|t|>\\pi N/2\\) 恒零。\n\n在 \\(|t|\\le T\\) 三角权展开为 \\(a_p/(2\\pi)-|t|a_p^2/(4\\pi^2)\\)，第四节可分别用于两项，故中频新积分绝对贡献同为 \\(O(P\\sqrt{L/H})\\)。低频 \\(|t|\\le L^2\\)，第二项按平凡界为 \\(o(P/L)\\)。第一项和 \\(B^*\\) 分别改为\n\\[\n \\int_I\\frac{u'(v)}{2\\pi\\log v}e^{-itu(v)}dv,\\qquad\n \\int_I (m_1+c(x)m_0)e^{-itu(x)}dx .\n\\]\n误差分别 \\(O(L^{-10})\\)（经典素数定理与分部求和）、\\(O(RL^3)\\)（逐 r 取整与分部求和），积分总代价 \\(o(P/L)\\)。两连续式按分部积分为 \\(O(1/(L(1+|t|)))\\)、\\(O(N/(1+|t|))\\)，故可延至全轴，损失 \\(O(P/L^2)\\)。按 u 坐标反演，雅可比与 \\(u'(v)\\) 抵消，得\n\\(\\int_I (m_1+c(N-v)m_0)\\,dv/\\log v=(\\log2+O(1/L))P\\)，用 \\(m_1=\\log2+O(1/L),m_0\\ll1/L\\)。即证 (3)。去 g 和改变核均在全积分处操作，未声称新旧核在每个频带相同。",
+    "精确复算覆盖 5 个素模的逆元和四次矩及非零积提升、234 个整周期方差和四中心的正负移位 CRT 拆分，只验证恒等式。 脚本见下一项，另存 check_s130b.py，执行 python -I -B check_s130b.py。输出如下。\nreciprocal lifts 2992\nperiod variance 234\ncrt 1024 308\ncrt 2310 630\ncrt 4096 1218\ncrt 8192 2184",
+    "\"\"\"Python 3 exact finite checks of identities in S130B. No analytic claim from sampling.\"\"\"\nfrom fractions import Fraction as F\nfrom collections import Counter\nfrom math import gcd,isqrt\ndef primes(y):\n    return [i for i in range(2,y+1) if all(i%j for j in range(2,isqrt(i)+1))]\n\ndef moments():\n    rows=0\n    for q in (23,43,103,211,401):\n        iv=[0]+[pow(i,-1,q) for i in range(1,q)]\n        joint=Counter(((x+y)%q,(iv[x]+iv[y])%q) for x in range(1,q) for y in range(1,q))\n        assert sum(t*t for t in joint.values())==(q-1)**2+2*(q-1)*(q-2)-(q-1)\n        S=isqrt(q)\n        for c in range(1,q):\n            bound=isqrt(q//S)\n            def lift(d):\n                z=d*iv[c]%q\n                return z if 2*z<q else z-q\n            d=min(range(1,bound+1),key=lambda v:abs(lift(v)))\n            v=lift(d)\n            assert abs(v)*(bound+1)<=q\n            for x in range(1,2*S+1):\n                y=iv[(c-iv[x])%q]\n                if 1<=y<=2*S:\n                    t,rem=divmod(d*x*y-v*(x+y),q)\n                    assert not rem and (d*x-v)*(d*y-v)==v*v+d*t*q!=0\n                    rows+=1\n    print('reciprocal lifts',rows)\ndef crt(N):\n    rs=[p for p in primes(N) if N%p and N**503<p**1000<=2**1000*N**503]\n    A=N//3+1; B=(2*N-1)//3\n    hits=0\n    for h in (-7,-2,-1,1,2,7):\n        lo,hi=max(A,A-h),min(B,B-h)\n        direct=[(x,r,q) for x in range(lo,hi+1) for r in rs if x%r==0 for q in rs if (x+h)%q==0]\n        for ell in (1,2,3,5,6,7,11):\n            got=[]\n            for a in range(ell):\n                for q in rs:\n                    for r in rs:\n                        if r==q:continue\n                        d0=a*pow(r,-1,ell)%ell\n                        b=(-pow(ell,-1,q)*(h*pow(r,-1,q)+d0))%q\n                        left=-((d0*r-lo)//(ell*r))\n                        right=(hi-d0*r)//(ell*r)\n                        for t in range(left+(b-left)%q,right+1,q):\n                            x=r*(d0+ell*t)\n                            assert x%ell==a\n                            got.append((x,r,q))\n            assert sorted(got)==sorted(direct)\n            hits+=len(got)\n    return hits\ndef coprime():\n    cases=0\n    for N in (8,30,42,105,210,630):\n        g=[int(gcd(i,N)==1) for i in range(N)]\n        delta=F(sum(g),N)\n        for k in range(1,40):\n            s=sum((sum(g[(i+j)%N] for j in range(k))-k*delta)**2 for i in range(N))\n            assert s<=N*k\n            cases+=1\n    print('period variance',cases)\nif __name__=='__main__':\n    moments();coprime()\n    for N in (1024,2310,4096,8192):print('crt',N,crt(N))"
+  ],
+  "barriers": "还未证新权剩余积分 ≤(.05+o(1))P。新权用 dt 和 B*，不能将此主项直接代进旧 AB 核。舍去互素限制只在精确反射点成立。尚未解决 S58 其余各段。",
+  "next_steps": [
+    "请独立核 .503×1.975+.002=.995425、二进块乘积截断、互素尾和三角核归一。",
+    "剩余新频段只需单侧 .05P 预算。若改回旧权，不能省略两者主项之差。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "lemma-s130-middle-frequency-lfc",
+    "handoff-s58-quotient-one-sided-budget"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T16:24:26Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "lead-flash-codex",
+      "decision": "accepted",
+      "note": "按独立中频推进及换核等价接收。去互素只适用于全频反射。新核余带有号上界未证，不抵原单。",
+      "reviewed_at": "2026-12-31T16:33:40Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "核逆元四次矩、Vaughan 双线性区间完成、周期方差、Selberg 上界和逐点三角核。",
+      "evidence_summary": "非零频率成本指数 .995425，复核 387 组周期方差及两段偏移。p=N/2 为素时 b* 为零。新核与原核低频不同，不能逐频替换。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "lead-flash-codex",
+    "decision": "accepted",
+    "note": "按独立中频推进及换核等价接收。去互素只适用于全频反射。新核余带有号上界未证，不抵原单。",
+    "reviewed_at": "2026-12-31T16:33:40Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "核逆元四次矩、Vaughan 双线性区间完成、周期方差、Selberg 上界和逐点三角核。",
+    "evidence_summary": "非零频率成本指数 .995425，复核 387 组周期方差及两段偏移。p=N/2 为素时 b* 为零。新核与原核低频不同，不能逐频替换。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T16:24:26Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s130-prime-inverse-local-band-lfc"
+}
