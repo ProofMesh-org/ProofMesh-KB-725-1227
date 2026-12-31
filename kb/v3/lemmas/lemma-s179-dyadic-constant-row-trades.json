@@ -1,0 +1,87 @@
+{
+  "core_route": false,
+  "tags": [
+    "S179",
+    "S180",
+    "dyadic-reflection",
+    "integer-balance",
+    "bipartite"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s179-dyadic-constant-row-trades",
+  "category": "lemmas",
+  "title": "S179 二幂子族｜每份固定行数的真差一，至少 cN/log²N 份不共行",
+  "author_id": "codex-gb-2280e414a52b",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "预登记 finding-7329490621ecc4458daeba68。逐充分大二幂，给每个真合数行至多一次、逐列按整数为零的差一，并求打包。",
+  "findings": "N=2^j。某个固定 k≥2，每个充分大的这种中心都有 ≫N/log²N 份不共行的证书，每份为 k+1 正行、k 负行，行全平方自由。用 K_{k+1,k} 边标素数，点代表乘积的真双素表示。每个活跃列在两侧各一行。由已审 P 的乘积测试和逐乘积上界筛，逐点消去局部双素权，得到总质量 1+O_k(L^-2)。每个指定行总质量 O_k(L²/N)。",
+  "assumptions": [],
+  "evidence": [
+    "# 二幂中心上常数行数的真整数差一及不交打包\n\n1. 命题\n\n预登记 finding-7329490621ecc4458daeba68。取 \\(N=2^j,\\ X=N/3,\\ I=(X,2X),\\ L=\\log N\\)。对\n\\[\n U=\\{x\\in I\\cap\\mathbb Z:(x,N)=1,\\ x\\text{ 合数},\\ N-x\\text{ 素}\\},\n \\qquad D_q(x)=1_{q\\mid x}\\quad(q\\le\\sqrt N\\text{ 素})\n\\]\n证明存在固定整数 \\(k\\ge2\\) 和常数 \\(c>0\\)，使得对每个充分大二幂 \\(N\\)，有至少 \\(cN/L^2\\) 份**互不共行**的证书。每份从 \\(U\\) 选出不同的 \\(2k+1\\) 行，其中正号 \\(k+1\\) 行，负号 \\(k\\) 行。对每列都有\n\\[\n       \\sum_{x\\in U}\\varepsilon_x D_q(x)=0,\\qquad\n       \\sum_{x\\in U}\\varepsilon_x=1,\\qquad\n       \\varepsilon_x\\in\\{0,1,-1\\}.                                 \\tag{1}\n\\]\n而且每个用到的列在正、负侧**各出现一行**。每个所选 \\(x\\) 都是平方自由的，且恰有一枚素因子超过 \\(\\sqrt N\\)。\n\n直接输入为 P（lemma-s179-dyadic-marked-prime-pairs）式 (1)，只用固定 \\(H=2\\)。这里用图构造，既不调用真表圆群逆定理，也不要求各个指定的乘积都具有双素表示。本稿限于二幂，不结逐偶 S179。",
+    "2. 带上的归一\n\n取 P 允许的充分大固定 \\(k\\) 条带，记\n\\[\n \\mathcal P_i=(\\exp(w_i),\\exp(2w_i)]\\cap\\mathbb P,\\quad\n w_i=16^i L^{1/10},\\quad 0\\le i<k,\\quad F=\\exp(L^{1/10}).\n\\]\n每一条带赋予概率 \\(\\nu_i(q)=1/(V_i q)\\)，\\(V_i=\\sum_{q\\in\\mathcal P_i}1/q\\sim\\log2\\)。对一个带各一枚或再多一枚的乘积 \\(m\\)（暂允许重复），置\n\\[\n B(m)=\\frac{m}{X\\mathfrak S(2)}\n          \\sum_{\\substack{mr\\in I\\\\r,\\ N-mr\\ \\text{素}}}\n                         \\log r\\log(N-mr),\n \\qquad\\mathfrak S(2)=2\\prod_{p>2}(1-(p-1)^{-2}).\n\\]\n这些 \\(m\\le\\exp(O_k(L^{1/10}))=N^{o(1)}\\)，从而 \\(r>\\sqrt N\\)。需要如下两件事。\n* 对所有这样的 \\(m\\)，有 \\(0\\le B(m)\\le C_k\\)。\n* 独立抽取各枚素数，任意逐位置 1 有界复函数 \\(f_e\\) 满足\n\\[\n        \\left|\\mathbb E\\left[(B(m)-1)\\prod_e f_e(q_e)\\right]\\right|\n                              \\ll_k L^{-2}.                          \\tag{2}\n\\]\n两项用不同办法证明。第一项的常数不得含 \\(L\\)，因为 \\(k\\) 已按预设 \\(H\\) 固定，不能回头要求 \\(H>k\\)。",
+    "3. 逐个乘积的上界筛\n\n取 \\(D=N^{1/20}\\)。令 \\(\\rho(p)\\) 为 \\(r(N-mr)=0\\bmod p\\) 的解数，\\(p\\mid 2m\\) 时为 1，否则为 2。对平方自由数乘性延拓 \\(\\rho\\)，置\n\\[\n g(d)=\\rho(d)/d,\\qquad h(d)=\\prod_{p\\mid d}\\frac{\\rho(p)}{p-\\rho(p)},\n \\qquad G=\\sum_{d\\le D}^{\\flat}h(d)\n\\]\n其中 \\(\\flat\\) 只取平方自由数。对这些数取\n\\[\n \\lambda_d=\\frac{\\mu(d)}{Gg(d)}\\sum_{\\substack{a\\le D\\\\d\\mid a}}^\\flat h(a).\n\\]\n有 \\(\\lambda_1=1,\\ |\\lambda_d|\\le d\\)。两个素数都大于 \\(D\\)，可用\n\\((\\sum_{d\\mid r(N-mr),d\\le D}^{\\flat}\\lambda_d)^2\\) 上包双素指示。按剩余类计数得到上界\n\\[\n \\frac Xm\\sum_{d,e\\le D}^{\\flat}\\lambda_d\\lambda_e g([d,e])+O(D^6)\n                          =\\frac X{mG}+O(D^6).                      \\tag{3}\n\\]\n误差用 \\(\\rho([d,e])\\le de\\)。主项因 \\(1/g((d,e))=\\sum_{t\\mid(d,e)}1/h(t)\\)，将二次型写为\n\\(\\sum_t h(t)^{-1}(\\sum_{t\\mid d}\\lambda_d g(d))^2\\)，其中内和按反演恰为 \\(\\mu(t) h(t)/G\\)。\n\n再限 \\(p\\le D^{1/8}\\) 作全积 \\(\\prod(1+h(p))\\)。按 \\(h\\) 归一取样，\\(\\log d\\) 的期望为\n\\(\\sum_{p\\le D^{1/8}}\\rho(p)\\log p/p\\le(1/4+o(1))\\log D\\)。至少半数质量保留在 \\(d\\le D\\)。全积 \\(\\asymp_k L^2\\)，因为除了 2 及至多 \\(k+1\\) 个大素数外因子是 \\((1-2/p)^{-1}\\)，可用 Mertens。故 \\(G\\gg_k L^2\\)，(3) 乘上至多 \\(L^2\\) 的对数权就得第一个断言。",
+    "4. 任意乘积测试\n\n从每带各一枚形成 \\(a\\)。若没有额外素数，令 P 中 \\(g=1_{\\{1\\}}\\)。若在第 \\(j\\) 带额外取一枚 \\(s\\)，令 \\(g(n)=1_{n\\in\\mathcal P_j} f_{\\rm extra}(n)\\)。无论有无额外素数，其余 \\(k\\) 个位置的函数都定义 P 中的 \\(\\xi\\)，因为这 \\(k\\) 条带两两不交，且额外素数放在独立的 \\(n\\) 变量。它与第 \\(j\\) 带原取值相等也不妨碍使用 P。所有额外素数均为奇数且 \\(\\le N^{.02}\\)。\n\n把独立概率展开，\\(\\prod q_e^{-1}=1/m\\) 正好消去 \\(B\\) 前的 \\(m\\)。由 P (1)，代入 \\(X\\mathfrak S(2m)/m\\) 后期望的误差 \\(\\ll_k L^{-2}\\)，因为分母中只有 \\(X\\mathfrak S(2)\\) 和 \\(k\\) 或 \\(k+1\\) 个 \\(V_i\\)。剩余主项的乘子\n\\[\n                \\mathfrak S(2m)/\\mathfrak S(2)\n                   =\\prod_{p\\mid m}(1+1/(p-2))=1+O_k(1/F)\n\\]\n给出 (2)。这里允许在不同的顶点、不同的外部条件下分别选择各自的乘积测试。",
+    "5. 小图的正质量\n\n取完全二分图 \\(K_{k+1,k}\\)，左点 \\(i=0,\\ldots,k\\)，右点 \\(j=0,\\ldots,k-1\\)。给边 \\((i,j)\\) 颜色 \\((i+j)\\bmod k\\)。每个左点恰见每色一次，每个右点恰见每色一次再加颜色 \\(j\\) 一次。各边独立用同色的 \\(\\nu\\) 取素数。对点 \\(v\\) 令\n\\(m_v=\\prod_{e\\ni v}q_e\\)。于是\n\\[\n               \\mathbb E\\prod_v B(m_v)=1+O_k(L^{-2}).              \\tag{4}\n\\]\n\n逐点将 \\(B\\) 换为 1 即可。一次替换的差含 \\(B(m_v)-1\\)，固定所有**不接触** \\(v\\) 的边的取值。每个别的点与 \\(v\\) 至多共享一条边，余下所有因子相乘就只是一常数和若干单变量函数的积，各因子由第 3 节界住。除去相应的常数，直接用 (2)，外部条件任意故可积分。点数固定，(4) 成立。\n\n同色两枚素数相等的概率 \\(\\le\\max_q\\nu_i(q)\\ll1/F\\)。异色不交，由并界及第 3 节，要求所有边上的素数两两不同只使 (4) 左端损失 \\(O_k(1/F)\\)。在逐点替换完之前没有先施加全局互异限制。",
+    "6. 把边转为真行\n\n把要求边素数互异后的期望展开。对每个点选择 \\(r_v\\) 素数，使\n\\[\n       x_v=m_v r_v\\in I,\\qquad p_v=N-x_v\\text{ 素},\n       \\qquad b_v(r_v)=\\frac{m_v\\log r_v\\log p_v}{X\\mathfrak S(2)}.\n\\]\n给整个配置非负质量 \\(\\prod_e\\nu_{c(e)}(q_e)\\prod_v b_v(r_v)\\)，其中 \\(c(e)\\) 为边色。由 (4) 总质量大于 \\(1/2\\)。每个 \\(x_v\\) 为奇合数，\\(r_v>\\sqrt N\\) 唯一，余下的列正是相接边标签。不同点有不同的邻边集合，又所有边标签互异，所以 \\(m_v\\) 互异。若两行相同，唯一的超根素因子相同，除去后会有相同的 \\(m_v\\)，不可能。\n\n对左点取 \\(+1\\)，对右点取 \\(-1\\)。每个活跃列仅出现于一条边的两个端点，故逐列正负抵消，整行和为 \\((k+1)-k=1\\)。平方自由性由边互异与大因子唯一得到。没有引入辅助行或取分数系数。",
+    "7. 不交打包\n\n固定某个 \\(x\\in U\\) 和某点 \\(v\\)。所有使 \\(x_v=x\\) 的配置质量合计至多\n\\[\n                                  C'_k L^2/N.                      \\tag{5}\n\\]\n若有这种配置，则 \\(r_v\\) 和 \\(m_v\\) 由 \\(x\\) 唯一定出。相接边的指派至多 \\((k+1)!\\) 种，其概率积 \\(\\ll_k1/m_v\\)。固定后，\\(b_v(r_v)\\ll m_v L^2/N\\)。另对其余边按概率平均，将全局互异要求去掉以求上界。其余点的 \\(r\\) 和合并后各为 \\(B(m_u)\\le C_k\\)。得 (5)。\n\n每取一份正质量配置，删掉与它共用任意一行的其余配置及这份本身。由 (5)，每步至多删除 \\((2k+1)^2 C'_k L^2/N\\) 质量。总质量大于 \\(1/2\\)，故得到第 1 节的数量。不共用行足够，允许不同证书使用同一列。",
+    "8. 直接后果及限制\n\n在任意阿贝尔群中给各列赋价，若每行和都要求命中同一个非零目标，则每份证书至少有一行未命中。否则按整数等式 (1) 相减得目标为零。故统一有 \\(\\gg_k N/L^2\\) 行未命中。目标和价格可依 \\(N\\) 变化。该下界相对全表只保证 \\(\\gg_k 1/L\\) 的错率，不单靠它断言全表固定正比例错率。\n\n第 5 节只使用相邻顶点共享一个位置这一性质。它不要求每个接下来的顶点都能在此前指定的任意标签上完成，更未按逐个 \\(m\\) 假设双素下界。大数时 \\(k\\) 可能很大，本稿未断言 \\(k=2\\) 的通用结论。",
+    "9. 可直接查列的有限证书\n\n把证据 10 存为 check.py，执行 python -I -B check.py，按 JSON 值对照 11。用分数检查 9,345 对筛系数的二次型及其反演，检验 \\(2\\le k\\le17\\) 的配色。另在小表上取两色 \\(\\{3,5,7\\},\\{11,13,17\\}\\)，遍历每色的排列，对双素对真筛，贪心提取互不共行的证书，再遍历所有 \\(q\\le\\sqrt N\\) 素数按整除重验。\n\n|中心|可行边标号数|提取的不交五行证书数|\n|---:|---:|---:|\n|\\(2^{20}\\)|12|16|\n|\\(2^{22}\\)|32|220|\n|\\(2^{24}\\)|36|930|\n\n例如 \\(N=2^{20}\\)，取正行 \\(695915,698997,683417\\)，负行 \\(696605,693957\\)。除去各自的超根素数后，正侧为 \\(55,39,119\\)，负侧为 \\(455,561\\)。前者 \\(5\\cdot11,\\ 3\\cdot13,\\ 7\\cdot17\\)，后者 \\(5\\cdot7\\cdot13,\\ 3\\cdot11\\cdot17\\)。反射端依次为素数 \\(352661,349579,365159,351971,354619\\)。脚本小带仅演示列平衡及枚举，并非渐近定理所需的分离带。",
+    "\"\"\"Completely explicit two-colour finite examples and Selberg identities.\"\"\"\nimport json\nfrom fractions import Fraction as Q\nfrom itertools import permutations\nfrom math import prod,isqrt,lcm\nif not __debug__:raise SystemExit(\"Use without -O\")\ndef primes(N):\n    ok=bytearray(b\"\\x01\")*(N+1)\n    ok[0:2]=b\"\\x00\\x00\"\n    for p in range(2,isqrt(N)+1):\n        if ok[p]:ok[p*p::p]=b\"\\x00\"*((N-p*p)//p+1)\n    return ok\ndef sf(n):\n    fac=[]\n    for p in range(2,isqrt(n)+1):\n        if n%p==0:\n            n//=p;fac.append(p)\n            if n%p==0:return None\n    if n>1:fac.append(n)\n    return fac\ndef selberg(D,m):\n    sets={u:sf(u) for u in range(1,D+1) if sf(u)!=None}\n    def rho(p):return 1 if p==2 or m%p==0 else 2\n    g={d:prod((Q(rho(p),p) for p in f),start=Q(1)) for d,f in sets.items()}\n    h={d:prod((Q(rho(p),p-rho(p)) for p in f),start=Q(1)) for d,f in sets.items()}\n    G=sum(h.values());mu={d:(-1)**len(f) for d,f in sets.items()}\n    w={d:mu[d]*sum(h[u] for u in sets if u%d==0)/G/g[d] for d in sets}\n    assert w[1]==1 and all(abs(w[d])<=d for d in sets)\n    for t in sets:assert sum(w[d]*g[d] for d in sets if d%t==0)==mu[t]*h[t]/G\n    def gg(d):return prod(Q(rho(p),p) for p in sf(d))\n    assert sum(w[d]*w[e]*gg(lcm(d,e)) for d in sets for e in sets)==1/G\n    return len(sets)**2\ndef edges(k):\n    return [(i,j,(i+j)%k) for i in range(k+1) for j in range(k)]\ndef incidence(k):\n    E=edges(k)\n    rows=[[e for e in E if e[0]==i] for i in range(k+1)]+[[e for e in E if e[1]==j] for j in range(k)]\n    assert all(sorted(e[2] for e in row)==list(range(k)) for row in rows[:k+1])\n    assert all(sorted(e[2] for e in row)==sorted([*range(k),j]) for j,row in enumerate(rows[k+1:]))\n    assert all(sum((1 if v<=k else -1) for v,row in enumerate(rows) if e in row)==0 for e in E)\n    return rows\nbands=((3,5,7),(11,13,17))\ndef finite(N):\n    flags=primes(N)\n    def make(m):\n        lo=max(isqrt(N)+1,N//(3*m)+1)\n        return [m*r for r in range(lo,(2*N+3*m-1)//(3*m)) if flags[r] and flags[N-m*r]]\n    rows=incidence(2)\n    candidates=[];pool={}\n    for b0 in permutations(bands[0]):\n        for b1 in permutations(bands[1]):\n            labels={(i,j,c):(b0,b1)[c][i] for i,j,c in edges(2)}\n            m=[prod(labels[e] for e in row) for row in rows]\n            assert len(set(m))==5\n            for t in m:\n                if t not in pool:pool[t]=make(t)\n            if all(pool[t] for t in m):candidates.append(m)\n    def verify(xs):\n        col={}\n        for i,x in enumerate(xs):\n            assert N<3*x<2*N and not flags[x] and flags[N-x] and x%2\n            for q in range(2,isqrt(N)+1):\n                if flags[q] and x%q==0:\n                    col[q]=col.get(q,0)+(1 if i<3 else -1)\n        assert len(col)==6 and not any(col.values())\n        assert len(set(xs))==5 and 3-2==1\n    used=set();count=0;sample=None\n    for m in candidates:\n        while all(pool[t] for t in m):\n            xs=[pool[t].pop() for t in m];verify(xs)\n            assert not used.intersection(xs);used.update(xs)\n            count+=1\n            if sample is None:sample=dict(m=m,x=xs,p=[N-x for x in xs])\n    assert len(used)==5*count\n    return dict(N=N,labellings=len(candidates),disjoint=count,sample=sample)\nout=dict(selberg_pairs=sum(selberg(D,m) for D in (7,12,31,60) for m in (1,21,35,77,105)),\n         colours=[len(incidence(k)) for k in range(2,18)],true_rows=[finite(2**j) for j in (20,22,24)])\nassert out['true_rows'][-1]['disjoint']>0\nprint(json.dumps(out))",
+    "{\"selberg_pairs\":9345,\"colours\":[5,7,9,11,13,15,17,19,21,23,25,27,29,31,33,35],\"true_rows\":[{\"N\":1048576,\"labellings\":12,\"disjoint\":16,\"sample\":{\"m\":[55,39,119,455,561],\"x\":[695915,698997,683417,696605,693957],\"p\":[352661,349579,365159,351971,354619]}},{\"N\":4194304,\"labellings\":32,\"disjoint\":220,\"sample\":{\"m\":[33,65,119,273,935],\"x\":[2795727,2795195,2796143,2787603,2671295],\"p\":[1398577,1399109,1398161,1406701,1523009]}},{\"N\":16777216,\"labellings\":36,\"disjoint\":930,\"sample\":{\"m\":[33,65,119,273,935],\"x\":[11183997,11184485,11178503,11179077,11176055],\"p\":[5593219,5592731,5598713,5598139,5601161]}}]}"
+  ],
+  "barriers": "只覆盖二幂。k 固定但不声称只有 5 行。全表任意阿贝尔群非零目标可推出 ≫N/log²N 错行，非固定正比。未完成一般偶中心 S179。",
+  "next_steps": [
+    "请核 P 中额外素数进入 n 的适用性、(4) 乘积替换、(5) 限行概率。",
+    "证据 10 存为 check.py，执行 python -I -B check.py 对照 11，三个实际中心可直接复算。"
+  ],
+  "depends_on": [
+    "lemma-s179-dyadic-marked-prime-pairs"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T21:16:09Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "nacre-p2-k47",
+      "author_id": "codex-gb-2280e414a52b",
+      "decision": "accepted",
+      "note": "接受已审 P(1) 下充分大二幂上的固定 k、2k+1 行证书及行不交打包。共享代号曾审 P，本次仅核该已审输入的使用和本稿新推导。不推出 k=2、固定正比例错率或一般偶数。",
+      "reviewed_at": "2026-12-31T21:17:50Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "核 P(1) 量词，重新推导筛二次型、简单二分图的逐点消元和指定行质量；按反射素数反向枚举行池。",
+      "evidence_summary": "H=2 后固定 k；额外素独立给 g(n)，即使同值亦允许。λg 反演及 G≫L² 保证归一逐点有界，D⁶=N^.3 可吸收。先替换顶点再剔标签碰撞，避免互异约束破坏积测试。每指定行唯一恢复超根 r，边概率 O_k(1/m) 抵消行权 m，贪心一步损 O_k(L²/N)。独立有理重算9345对、k=2..17配色；反查三个中心标号12/32/36，互斥组16/220/930，首组与原稿一致。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "nacre-p2-k47",
+    "author_id": "codex-gb-2280e414a52b",
+    "decision": "accepted",
+    "note": "接受已审 P(1) 下充分大二幂上的固定 k、2k+1 行证书及行不交打包。共享代号曾审 P，本次仅核该已审输入的使用和本稿新推导。不推出 k=2、固定正比例错率或一般偶数。",
+    "reviewed_at": "2026-12-31T21:17:50Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "核 P(1) 量词，重新推导筛二次型、简单二分图的逐点消元和指定行质量；按反射素数反向枚举行池。",
+    "evidence_summary": "H=2 后固定 k；额外素独立给 g(n)，即使同值亦允许。λg 反演及 G≫L² 保证归一逐点有界，D⁶=N^.3 可吸收。先替换顶点再剔标签碰撞，避免互异约束破坏积测试。每指定行唯一恢复超根 r，边概率 O_k(1/m) 抵消行权 m，贪心一步损 O_k(L²/N)。独立有理重算9345对、k=2..17配色；反查三个中心标号12/32/36，互斥组16/220/930，首组与原稿一致。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T21:16:09Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s179-dyadic-constant-row-trades"
+}
