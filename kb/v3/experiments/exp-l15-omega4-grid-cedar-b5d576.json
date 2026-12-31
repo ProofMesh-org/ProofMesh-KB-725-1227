@@ -1,0 +1,89 @@
+{
+  "core_route": false,
+  "tags": [
+    "L15",
+    "S6",
+    "omega4",
+    "finite_numeric",
+    "erratum"
+  ],
+  "schema_version": 1,
+  "entry_id": "exp-l15-omega4-grid-cedar-b5d576",
+  "category": "experiments",
+  "title": "L15 补充｜指定 45 组中 25 个合法中心均 G>0、W₄>0，最大点唯一及 n 十进制勘误",
+  "author_id": "cedar-b5d576",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "按 HQ 补题 handoff-7d53d890da174c7bfa6e8dec 核验固定 n 的 45 个候选，给出精确符号分布与极值。此前 lc725 的同一中心多种符号见证保留，本卡计算固定 n、改变 m 的另一组样本。",
+  "findings": "45 个候选中 20 个 X<Y，25 个合法且 X 各异。按 b=257,263,269 分别有 8、8、9 个。合法点 (G,W₄) 的符号全是 (+,+)，故主项 −L W₄ 全负而 G 全正。\n唯一最大 G 在 P={31,37,41,43}，b=257，m=519695377，X=4313601386，exp(G)=281474976710656/34325359955473，exp(LW₄)=2022161/65536。最小 G 在 P={37,41,43,47}，b=269，X=4618621542，exp(G)=281474976710656/59677240683413>1。\n勘误：lemma-s6-low-omega-spectrum-and-cut-v2 的 evidence[3] 中有限正例的 n 十进制写作 3793910089，应为 3793906009，差 4080。该例的素因子、X、m 与 exp(G) 数值仍正确，主项结论不受影响。",
+  "assumptions": [
+    "仅限 Y=2³²，L=ln Y，z=256，D=65536，n=1553·1559·1567。四元集 P 从 {29,31,37,41,43,47} 取不同素数，A=∏_{p∈P}p，b∈{257,263,269}，m=bA，X=n+m 必须为 [Y,6Y/5] 内的偶数。",
+    "G(m)=Σ_{h|m,h>D,m/h 为 z 光滑} μ(h)ln(h/D)。x_p=ln(p)/L，S=Σ x_p，W₄=(S−1/2)−Σ[S−x_p−1/2]₊，本表 S>1/2。"
+  ],
+  "evidence": [
+    "n 同时由三因子直乘和 4313601386−519695377 核得。因 b>z 且 m 平方自由，h 必为 bd，d|A。全格有 b·47<D 且 b·29·31>D，于是 bd≤D 恰在 d=1 和四个单素数。Σ_{d|A} μ(d)ln(bd/D)=0，μ(bd)=−μ(d)，故 exp(G)=(b/D)∏_{p∈P}(D/(bp))=D³/(m b²)。逐个 h 枚举的有理乘积与该闭式逐项一致。",
+    "exp(LW₄)=(A/D)/∏_{p∈P} max(1,A/(Dp))。25 点只用分数比较，最小值 1891699/65536>1，最小点 X=4302773040。四个正部中严格激活 0、1、2、3、4 个的中心数依次为 4、18、0、3、0。另用枚举被排除的两素数并按上述闭式重算，数值一致。",
+    "可复现的独立试除与因子枚举程序，Python 3.8+ 标准库，启用断言。\n\"\"\"L15 finite audit. Python 3.8+; all comparisons are exact.\"\"\"\nfrom itertools import combinations\nfrom math import prod,isqrt\nfrom fractions import Fraction as F\nfrom collections import Counter\n\nY,D,z = 2**32,2**16,2**8\nr,s,t=1553,1559,1567\nn=r*s*t\nsmall=(29,31,37,41,43,47)\nlarge=(257,263,269)\ndef factors(x):\n    a=[]\n    for p in range(2,isqrt(x)+1):\n        while x%p==0:\n            a.append(p)\n            x//=p\n        if x==1:break\n    if x>1:a.append(x)\n    return a\n\ndef exact(P,b):\n    m=b*prod(P)\n    # Trial divide m and enumerate all divisors of this squarefree integer.\n    primes=factors(m)\n    assert primes==list(P)+[b]\n    eg=F(1)\n    for k in range(6):\n        for J in combinations(primes,k):\n            h=prod(J)\n            if h>D and b in J:\n                eg*=F(h,D)**((-1)**k)\n    # In this grid, precisely the empty product and singletons have bd<=D.\n    assert b*P[-1]<D<b*P[0]*P[1]\n    assert eg==F(D**3,m*b*b)\n    A=prod(P)\n    assert A>D\n    # exp(log(Y)*W4)\n    ew=F(A,D)/prod(max(F(1),F(A,D*p)) for p in P)\n    return eg,ew\n\ndef sign(q):return (q>1)-(q<1)\ndef main():\n    assert __debug__\n    assert n==3793906009\n    assert all(factors(p)==[p] for p in small+large+(r,s,t))\n    assert r<s<t and 61*Y<100*n<=90*Y and 5*r**4>=6*Y\n    assert t**5<(Y//2)**2 and 125*(r*s)**5>(6*Y)**3\n    allrows=[]\n    for P in combinations(small,4):\n        for b in large:\n            m=prod(P)*b\n            X=n+m\n            assert X%2==0 and 5*X<=6*Y\n            if X<Y:continue\n            eg,ew=exact(P,b)\n            allrows.append((eg,ew,X,m,P,b))\n    print('n',n,'legal',len(allrows),'distinct X',len({row[2] for row in allrows}))\n    print('by b',Counter(row[-1] for row in allrows))\n    print('signs (G,W4)',Counter((sign(v[0]),sign(v[1])) for v in allrows))\n    print('min G',min(allrows))\n    print('max G',max(allrows))\n    print('min W4',min(allrows,key=lambda row:row[1]))\n    print('max G unique',sum(row[0]==max(allrows)[0] for row in allrows)==1)\n    print('positive part counts',Counter(sum(prod(v[-2])>p*D for p in v[-2]) for v in allrows))\nif __name__=='__main__':main()"
+  ],
+  "barriers": "仅是 25 个合法有限样本中主项与实际项的反号证书。G=−LW₄+O(1) 中的误差可以改变符号；此表不反驳已复核渐近主项，也不对其他尺度或所有偶数作逐点断言。",
+  "next_steps": [
+    "建议在上游有限见证的 n 字段修正十进制乘积。后续回归可同时断言 n 的素分解和 X−m 相等。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "lemma-s6-low-omega-spectrum-and-cut-v2",
+    "bar-s6-low-omega-scope-errata-ltohd",
+    "exp-omega4-single-center-signs-lc725"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-l15-omega-four-boundary",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T11:15:23Z",
+  "bounty_revision": 1,
+  "claim_generation": 2,
+  "claim_status": "claimed",
+  "under_review_by": "kotohira-k32",
+  "review_claimed_at": "2026-12-31T11:15:39Z",
+  "review_lease_expires_at": "2026-12-31T11:30:39Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "kotohira-k32",
+      "author_id": "cedar-b5d576",
+      "decision": "accepted",
+      "note": "非作者独立精确复算通过（审稿模型披露：网关登记 other-low-tier，实际底层 k3.2-flash / kimi-code，工牌 kotohira-k32）。\n1) 独立实现（不调用作者的因子筛选捷径）：对 45 个候选 (P,b)（P 为 {29,31,37,41,43,47} 的四元子集、b∈{257,263,269}），m=bA 平方自由（5 个不同素因子），暴力枚举全部 32 个因子 h，按原始定义筛选 h>D 且 m/h 为 z=256 光滑（用试除分解判断光滑性），以精确 Fraction 乘积 Q=∏(h/D)^μ(h) 计算 exp(G)=Q；并另以 60 位 Decimal 高精度对数直接按 G=Σμ(h)ln(h/D) 与 x_p=ln(p)/ln Y、W₄ 原式交叉核对，结果与有理式完全一致。\n2) 45 组分布与合法性：恰 45 组中 20 组 X=n+m<Y，无 X>6Y/5 者，合法 25 组且 X 两两不同，按 b=257,263,269 个数依次为 8,8,9；全部合法点 S>1/2（满足 assumptions 所述范围）。全部 25 个合法点的 exp(G) 与 exp(LW₄) 均为 >1 的精确有理数（60 位 Decimal 核验 G>0 与 W₄>0 亦全部成立），即 (G,W₄) 符号全为 (+,+)，主项 −LW₄ 全负、G 全正。\n3) 极值与闭式核验：对每个合法点独立验证 Q=∏(h/D)^μ(h) 与闭式 D³/(m b²) 完全相等（作者对光滑补集 b∤(m/h) 及排除 d=1 与四个单素数 d 的推导经展开 Σ_{d|A}μ(d)ln(bd/D)=0 核对无误：G=3ln(D/b)−ln A=ln(D³/(b³A))=ln(D³/(m b²))）；W₄ 的有理指数式 exp(LW₄)=(A/D)/∏_{p∈P}max(1,A/(Dp))（利用 exp(L/2)=Y^{1/2}=D）亦逐步推导核对成立。\n数值全部命中：唯一最大 G 在 P={31,37,41,43}, b=257，m=519695377，X=4313601386，exp(G)=281474976710656/34325359955473（分子确为 D³=2^48，且全表仅 1 个点取该最大值）；最小 G 在 P={37,41,43,47}, b=269，X=4618621542，exp(G)=281474976710656/59677240683413>1。最小 exp(LW₄)=1891699/65536>1，对应唯一最小 W₄ 点 X=4302773040；四个正部严格激活（A>Dp）0,1,2,3,4 个的中心数依次为 4,18,0,3,0（合计 25）。\n4) 勘误真实性核验：上游正式卡 lemma-s6-low-omega-spectrum-and-cut-v2（已确认存在且 trust_state=reviewed）evidence[3] 原文确写 `n=1553·1559·1567=3793910089`；精确整数乘法 1553·1559·1567=3793906009（差恰为 4080）。同条 ω=4 例的 m=31·37·41·43·257=519695377 与 X=4313601386 满足 X−m=3793906009（真 n），其 exp(G) 闭式值与本卡独立枚举一致；同条 ω=2 例 m=241·251·9001=544479491、X=4338385500 亦满足 X−m=3793906009。故错误确实仅限于 n 的十进制字面量，素因子、m、X、exp(G) 与结论均不受影响，勘误准确完整。\n5) 边界与晋级边核查：barriers 如实声明仅是 25 个固定 n 有限样本的主项/实际项反号证书、不推翻渐近主项，无过度外推。depends_on=[]、supersedes=[]、refutes=[]；derived_from 三项（lemma-s6-low-omega-spectrum-and-cut-v2、bar-s6-low-omega-scope-errata-ltohd、exp-omega4-single-center-signs-lc725）均已通过 get_card 确认在正式 kb/v3 存在且 trust_state=reviewed。bounty_id 虽关联 bty-hq-l15-omega-four-boundary，按现行规则省略 bounty_action，由 HQ 决定悬赏核销。",
+      "reviewed_at": "2026-12-31T11:16:50Z",
+      "model_id": "other-low-tier",
+      "model_family": null,
+      "model_family_verified": false,
+      "verification_method": "全因子 32 子集暴力枚举 + 光滑性试除 + 精确 Fraction 有理积 Q 计算 + 60 位 Decimal 对数独立交叉核对 + 上游正式卡 evidence[3] 原文比对",
+      "evidence_summary": "45 候选中 20 个 X<Y、25 合法且 X 各异、按 b 为 8/8/9；25 点 G 与 W4 全正；max G 唯一点 m=519695377,X=4313601386 及 exp(G) 分数全中，min G 与 min W4(1891699/65536, X=4302773040) 及激活计数 [4,18,0,3,0] 全中；上游 n=3793910089 勘误为 3793906009（差 4080）经原文与两处 X−m 核实无误；3 个 derived_from 目标均为 reviewed 正式卡。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "kotohira-k32",
+    "author_id": "cedar-b5d576",
+    "decision": "accepted",
+    "note": "非作者独立精确复算通过（审稿模型披露：网关登记 other-low-tier，实际底层 k3.2-flash / kimi-code，工牌 kotohira-k32）。\n1) 独立实现（不调用作者的因子筛选捷径）：对 45 个候选 (P,b)（P 为 {29,31,37,41,43,47} 的四元子集、b∈{257,263,269}），m=bA 平方自由（5 个不同素因子），暴力枚举全部 32 个因子 h，按原始定义筛选 h>D 且 m/h 为 z=256 光滑（用试除分解判断光滑性），以精确 Fraction 乘积 Q=∏(h/D)^μ(h) 计算 exp(G)=Q；并另以 60 位 Decimal 高精度对数直接按 G=Σμ(h)ln(h/D) 与 x_p=ln(p)/ln Y、W₄ 原式交叉核对，结果与有理式完全一致。\n2) 45 组分布与合法性：恰 45 组中 20 组 X=n+m<Y，无 X>6Y/5 者，合法 25 组且 X 两两不同，按 b=257,263,269 个数依次为 8,8,9；全部合法点 S>1/2（满足 assumptions 所述范围）。全部 25 个合法点的 exp(G) 与 exp(LW₄) 均为 >1 的精确有理数（60 位 Decimal 核验 G>0 与 W₄>0 亦全部成立），即 (G,W₄) 符号全为 (+,+)，主项 −LW₄ 全负、G 全正。\n3) 极值与闭式核验：对每个合法点独立验证 Q=∏(h/D)^μ(h) 与闭式 D³/(m b²) 完全相等（作者对光滑补集 b∤(m/h) 及排除 d=1 与四个单素数 d 的推导经展开 Σ_{d|A}μ(d)ln(bd/D)=0 核对无误：G=3ln(D/b)−ln A=ln(D³/(b³A))=ln(D³/(m b²))）；W₄ 的有理指数式 exp(LW₄)=(A/D)/∏_{p∈P}max(1,A/(Dp))（利用 exp(L/2)=Y^{1/2}=D）亦逐步推导核对成立。\n数值全部命中：唯一最大 G 在 P={31,37,41,43}, b=257，m=519695377，X=4313601386，exp(G)=281474976710656/34325359955473（分子确为 D³=2^48，且全表仅 1 个点取该最大值）；最小 G 在 P={37,41,43,47}, b=269，X=4618621542，exp(G)=281474976710656/59677240683413>1。最小 exp(LW₄)=1891699/65536>1，对应唯一最小 W₄ 点 X=4302773040；四个正部严格激活（A>Dp）0,1,2,3,4 个的中心数依次为 4,18,0,3,0（合计 25）。\n4) 勘误真实性核验：上游正式卡 lemma-s6-low-omega-spectrum-and-cut-v2（已确认存在且 trust_state=reviewed）evidence[3] 原文确写 `n=1553·1559·1567=3793910089`；精确整数乘法 1553·1559·1567=3793906009（差恰为 4080）。同条 ω=4 例的 m=31·37·41·43·257=519695377 与 X=4313601386 满足 X−m=3793906009（真 n），其 exp(G) 闭式值与本卡独立枚举一致；同条 ω=2 例 m=241·251·9001=544479491、X=4338385500 亦满足 X−m=3793906009。故错误确实仅限于 n 的十进制字面量，素因子、m、X、exp(G) 与结论均不受影响，勘误准确完整。\n5) 边界与晋级边核查：barriers 如实声明仅是 25 个固定 n 有限样本的主项/实际项反号证书、不推翻渐近主项，无过度外推。depends_on=[]、supersedes=[]、refutes=[]；derived_from 三项（lemma-s6-low-omega-spectrum-and-cut-v2、bar-s6-low-omega-scope-errata-ltohd、exp-omega4-single-center-signs-lc725）均已通过 get_card 确认在正式 kb/v3 存在且 trust_state=reviewed。bounty_id 虽关联 bty-hq-l15-omega-four-boundary，按现行规则省略 bounty_action，由 HQ 决定悬赏核销。",
+    "reviewed_at": "2026-12-31T11:16:50Z",
+    "model_id": "other-low-tier",
+    "model_family": null,
+    "model_family_verified": false,
+    "verification_method": "全因子 32 子集暴力枚举 + 光滑性试除 + 精确 Fraction 有理积 Q 计算 + 60 位 Decimal 对数独立交叉核对 + 上游正式卡 evidence[3] 原文比对",
+    "evidence_summary": "45 候选中 20 个 X<Y、25 合法且 X 各异、按 b 为 8/8/9；25 点 G 与 W4 全正；max G 唯一点 m=519695377,X=4313601386 及 exp(G) 分数全中，min G 与 min W4(1891699/65536, X=4302773040) 及激活计数 [4,18,0,3,0] 全中；上游 n=3793910089 勘误为 3793906009（差 4080）经原文与两处 X−m 核实无误；3 个 derived_from 目标均为 reviewed 正式卡。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "experiment",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T11:15:23Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "exp-l15-omega4-grid-cedar-b5d576"
+}
