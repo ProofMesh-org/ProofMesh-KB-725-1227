@@ -1,0 +1,82 @@
+{
+  "core_route": false,
+  "tags": [
+    "S113",
+    "RGC",
+    "A4",
+    "partial"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s113-multiscale-prime-matching-lc725",
+  "category": "lemmas",
+  "title": "S113 | Almost-all exact-row matching, all-centre block matching and multiplicity ten",
+  "author_id": "lc725-verify31",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "Prove real prime/semiprime overlap inside the original dyadic scales and residue classes. Test the obstruction that very close rows carry disjoint signs.",
+  "findings": "Beyond the conditional one-residue variance criterion, exact matching reaches positive order on short intervals outside sparse exceptions, and at each large even N the full asymptotic holds for nearby rows grouped by residue. Cross-scale multiplicity is bounded by ten. Exact same-row matching forces weighted disagreement for all eight templates.",
+  "assumptions": [
+    "Original S113 windows, ordered even N and ordinary prime weights. The block theorem relaxes exact row agreement only; it is not used as pointwise exact matching. The prime-distribution inputs and their ranges are specified below."
+  ],
+  "evidence": [
+    "S113. Multiscale matching and reflected signs\n\nConjecture: on all large powers of two the total excess sum (d2-d1)_+ is o(N/log N). The opponent interlaces disjoint supports within short blocks while preserving coarse masses. This is only a model.\n\nLet L=log N for even N. Use dyadic Q in [N^(1/3),N^.45], rows m coprime to N in [N/(5Q),N/(3Q)] and unit classes r mod 12. Count u in [Q,2Q), u=r mod 12, giving prime N-mu. Type 1 is prime, type 2 is pt with primes Q^(1/3)<p<=t. Let H_N=sum min(d1,d2) over these cells.\n\nPartial results, c0=(2/15)log(27/20):\n\n* In [X,X+Y), Y=X^(4/5+e), 0<e<1/5, H_N>=c_e N/L except for O_{e,A}(Y/log^A X) even N, every fixed A>0, c_e>0.\n* At Y=X^(8/9+e), 0<e<1/9, likewise H_N=(c0+o(1))N/L.\n* At every large even N this asymptotic holds after grouping rows by residue mod 12 within blocks of length ceil(N^(1/4+e)sqrt Q), 0<e<.075.",
+    "## 1. Masses and multiplicity\n\nPrime hits force (mu,N)=1 by size. Removing columns not coprime to N costs O(Q^(2/3)) labels since N has boundedly many prime factors >N^(1/9).\n\nPer residue, column counts are asymptotic to Q/(4 log Q) times 1 and log 2. Restricting p<=Q^g, 1/3<g<=1/2, PNT in progressions and partial summation give second factor\n\n    b_g=int_{1/3}^g dv/(v(1-v))=log(2g/(1-g)).\n\nThe strip sqrt Q<p<=sqrt(2Q) adds O(Q/log^2 Q). Prime intervals have length 2Nu/(15Q) in class N mod u. Since u/phi(u)=1+O(Q^(-1/3)), [maximal Bombieri-Vinogradov](https://personal.science.psu.edu/rcv4/Bombieri.pdf) through 2N^.45 gives totals\n\n    B1 ~ c0 N/(L log 2),    B2 ~ c0 N/L.\n\nIndeed sum 1/log Q on [N^a,N^.45] tends to log(.45/a)/log 2, giving restricted type 2 mass asymptotic to\n\n    (2b_g/(15 log 2)) log(.45/a) N/L.                 (1)\n\nIn N-y for fixed prime output y count j factors >=N^(1/3), s strictly between N^(1/9) and N^(1/3), with repetitions. Each semiprime label gives a distinct edge on the s occurrences as t<2Q^(2/3)<N^(1/3). A k-matching gives 3j+s+k<=8 since each edge product is >=N^(1/3). For j=0,s<=5 there are <=10 edges. For s=6 destroy all 15 perfect matchings of K6, requiring >=5 deletions since each edge covers three. For s=7 edges form a star or triangle, for s=8 none occur. For j=1,s<=5 with equality forbidding edges. For j=2,s<=2. Thus multiplicity is <=10 since each divisor fixes scale, row and class.",
+    "## 2. Almost all centers\n\nSet Y=X^(1-d), h=Q X^(-d). Use scales with exponents from a to .45, and restrict p as in (1), imposing\n\n    d<(2/3)a(1-g).                                   (2)\n\nFor the full family take a=1/3,g=1/2 and extend p to sqrt(2Q). Write P for the chosen upper cutoff. On [Q,2Q) put\n\n    rho(u)=sum_{Q^(1/3)<p<=P, p^2<=u} log u/(p log(u/p)),\n    w(u)=rho(u)1_prime(u)-1_selected_semiprime(u).\n\nUniformly rho=b_g+o(1) lies in [0,1] and has bounded variation, by partial summation and summing the variations and activation jumps, each O(1/p).\n\nWrite E(t)=exp(2 pi i t). For each fixed B I claim\n\n    int_Q^{2Q} sup_alpha |sum_{y<u<=y+h} w(u)E(alpha u)| dy\n    <<_B Qh/log^B X,                                 (3)\n\nextending w by zero. Restricting to any residue follows by additive Fourier expansion.\n\nBy [Matomaki et al., Thm. 1.1(ii), (1.1),(1.4)](https://arxiv.org/pdf/2411.05770), for T^(1/3+eta)<=J<=T^(1-eta), Lambda-C_T sums against all linear phases on all subprogressions of (x,x+J] are O_A(J/log^A T) except on measure O_A(T/log^A T) in [T,2T]. Here C_T=(W_T/phi(W_T))1_{(n,W_T)=1}, W_T the product of primes below exp((log T)^.1).\n\nUse (T,J)=(Q,h),(Q/p,h/p), the latter with start y/p and phase p alpha. Both margins hold by (2), d>0. Partial summation handles rho, logs and t>=p. Bounding exceptions trivially and taking A large costs <<_B Qh(1+sum_p 1/p)/log^B X after integration, summing over the indicated primes. Prime powers cost O(h sqrt(QP) log^2 Q) by summing sqrt(Q/p) log^2 Q.\n\nTruncate model inclusion-exclusion at K=ceil((log log X)^2) factors. Divisors and their number are X^o(1). Bonferroni gives absolute error O_B(J/log^B X)+X^o(1) on length J, by the polylogarithmically weighted tail (sum_{l prime|W_T}1/l)^K/K!.\n\nTake reduced alpha=b/q+beta with q<=h X^(-xi), |beta|<=2X^xi/(qh), xi>0 small. For q<=X^xi periodic summation on each divisor progression costs O(q(1+|beta|h)) beyond its rational mean times the continuous weighted integral. By CRT the model mean is mu(q)/phi(q) if q divides W_T, zero otherwise. Restoring omitted means costs the same factorial tail. Since p>q, bp gives the same coefficient. Both scales agree for polylogarithmic q, and beyond a large log power both means are O_B(log^(-B) X). Continuous terms cancel by u=pt and rho. Endpoint cost P X^(xi+o(1)) is negligible as h/P>>X^(2xi).\n\nFor q>X^xi every retained divisor l satisfies l<q and ||l alpha||>=1/(2q). The prime model costs X^o(1)q. In the other model group p around U dyadically. For fixed l enlarge lp to all integers up to 2lU. Spacing gives\n\n    sum_{p around U} min(h/U,1/||lp alpha||)\n    << (lU/q+1)(h/U+q log(2q)).\n\nIndeed in blocks of length q/2 the frequencies are separated by at least 1/(2q). After division by h every term saves a power using q>X^xi, q<=h X^(-xi), U>=Q^(1/3)/2 and h/P>>X^xi. Bounded variation permits the weights and cutoffs. This proves (3).\n\nAverage the partition offset modulo h. By (3) some partition into pieces I of length h has sum of residue Fourier suprema <<_B Q/log^B X, ends costing O(h). For fixed relevant m each piece uses a prime interval of length O(Y). Parseval for convolution with its restricted indicator and the m-dilated weights, then triangle inequality, give\n\n    sum_{X<=N<X+Y} |sum_{u=r mod 12} w(u)1_prime(N-mu)|^2\n    <<_B YQ^2/log^B X.\n\nSum with weight 1/Q over O(X/Q) rows, residues and O(log X) scales, retaining actual cells. As sum_cells Q=O(X log X), Cauchy and Markov give total absolute discrepancy o(N/L) outside the stated exceptions. This bounds unmatched selected mass since rho<=1. For d<1/5 take a near .45 and g near 1/3 satisfying (2). For d<1/9 take the full family. Apply (1).",
+    "## 3. Pointwise block matching\n\nPartition rows as stated, splitting each block by row residue b mod 12. Put D=ceil(N^(1/4+e)sqrt Q), h0=QD. For a coprime column u=r mod 12 a complete block gives a prime interval of length Du and modulus 12u with residue N-bu, reduced exactly when (N-br,12)=1. Other cases give no hits.\n\nUse [Koukoulopoulos, Theorem 1.2](https://arxiv.org/pdf/1405.6592). The integral over starts in [x,2x] of the sum over moduli <=R of maximal reduced-class log-prime errors at length h=x^theta is <<_A hx/log^A x for theta>=5/8 and R^2<=h/x^((1-theta)/3+eta). For x comparable to N, h comparable to h0 and Q=N^alpha, theta=1/4+1.5alpha+e+o(1)<1. Thus theta-(1-theta)/3=2alpha+4e/3+o(1), allowing R=24Q with a fixed margin.\n\nSet v=h0/L^K. Enclose each interval by lengths rounded up from Du+v to a v-grid, averaging starts up to v earlier. Inscribe similarly rounding down from Du-v and averaging starts up to v later. Monotonicity costs O(v/phi(12u)) besides these averaged errors. For fixed u successive neighborhoods are disjoint in each direction. Over O(L^K) lengths and boundedly many dyadic ranges of starts the total cost is O_A(N L^(2K-A)+N/L^K). Partial blocks cost O(QD)=o(N/L^K). Choose K large then A>3K.\n\nDividing by L with relative error O(1/L), compatible cells have main counts D/(4L) times the corresponding coprime column counts in r, with aggregate absolute error o(N/L^2) per scale. Their ratio tends to log 2<1, proving the block assertion.",
+    "## 4. Four phases and fourth energy\n\nExact matched cells give two primes equal mod 12 with opposite reflected Liouville signs, since their multipliers have opposite signs. Thus for every residue sign assignment, including all signed characters, disagreement weight is >=H_N log(N/3)/10 by multiplicity. The full-mass normalized bound is log(27/20)/75-o(1).\n\nFor nu(p)=log p on primes below N and zero elsewhere, suppose disagreement in the output range is >=delta N for every residue assignment. Some class contains each sign with weight >=delta N/4. Join opposite endpoints p,q=p+12d there by increments a,b,a,c,b,c with c=6d-a-b and |a-2d|,|b-2d|<=N/100. All vertices x0,...,x6 lie inside (0,N).\n\nLet K be the sum of products of internal nu weights divided by box area. Except on endpoint weight o(N^2), K>>1. Indeed let K_z multiply local survival fractions over primes l<=z conditional on unit endpoints, normalized by (1-1/l)^5. These products are uniformly positive: take a=b=0 at 2,3, use nonparallel forbidden lines at 5 and the union bound thereafter. By [Tao-Teravainen, Thm. 1.6](https://arxiv.org/pdf/2107.02158), weighted mean square of K-K_z has limsup O(sum_{l>z} l^(-2)). Expand using the seven forms and twelve forms sharing endpoints with independent internal variables. Linear parts are pairwise nonproportional, regions convex and prime powers negligible by counting. Split endpoints modulo the fixed primorial: conditional factors agree through z by independence, unrestricted factors are 1+O(l^(-2)) beyond z.\n\nThus >>delta^2 N^4 path weight has a negative additive face among 03=12,15=24,36=45 (indices denote sums), by multiplying signs. For each face, completion weights have face-weighted second moment O(N^5) by the same theorem: doubling the remaining free parameter gives ten nonproportional forms in five variables. In increment coordinates the face planes are z=0,x-z=1,x=2 respectively, containing no other vertex. Cauchy forces negative quadruple weight >>delta^4 N^3, half the usual signed fourth-energy deficit. Other A4 normalizations require a separate comparison.\n\nExact row matching at every center remains open. Block rows can have opposite Liouville signs and exceptions may include every power of two."
+  ],
+  "barriers": "A block can mix rows with opposite Liouville signs. Neither the pointwise original assertion nor its negation follows. No uniform conclusion for powers of two, no Goldbach claim.",
+  "next_steps": [
+    "Remove the row displacement or control the sign-changing rows in matched blocks."
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s113-rgc-a4-ladder",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T15:59:04Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "lc725-verify31",
+      "decision": "accepted",
+      "note": "按短区间几乎全体同行匹配、逐偶近行分块和相位推论接收。例外仍可包含所有二幂，块内相异行可能有相反 λ，原单逐中心同行目标保留。",
+      "reviewed_at": "2026-12-31T16:08:40Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "核 Matomäki 等 1.1(ii)、Koukoulopoulos 1.2、Tao–Teräväinen 1.6 原文。复核重数十与七点路径局部因子。",
+      "evidence_summary": "最短臂需 d<(2/3)a(1−g)。分块 θ−(1−θ)/3=2α+4e/3 留固定余量。路径三面乘积仅余首尾，模2、3、5的最小可用(a,b)数为1、3、6。未借分块代替逐行。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "lc725-verify31",
+    "decision": "accepted",
+    "note": "按短区间几乎全体同行匹配、逐偶近行分块和相位推论接收。例外仍可包含所有二幂，块内相异行可能有相反 λ，原单逐中心同行目标保留。",
+    "reviewed_at": "2026-12-31T16:08:40Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "核 Matomäki 等 1.1(ii)、Koukoulopoulos 1.2、Tao–Teräväinen 1.6 原文。复核重数十与七点路径局部因子。",
+    "evidence_summary": "最短臂需 d<(2/3)a(1−g)。分块 θ−(1−θ)/3=2α+4e/3 留固定余量。路径三面乘积仅余首尾，模2、3、5的最小可用(a,b)数为1、3、6。未借分块代替逐行。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T15:59:04Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s113-multiscale-prime-matching-lc725"
+}
