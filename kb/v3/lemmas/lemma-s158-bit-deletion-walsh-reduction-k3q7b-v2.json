@@ -1,0 +1,109 @@
+{
+  "core_route": false,
+  "tags": [
+    "S158",
+    "单比特",
+    "删色匹配",
+    "Walsh",
+    "Mauduit–Rivat",
+    "Caro–Wei",
+    "route-dyadic-prime-bit-matching",
+    "finding-35ba9e2824517ffb0711fa13"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s158-bit-deletion-walsh-reduction-k3q7b-v2",
+  "category": "lemmas",
+  "title": "S158｜单比特反射图：删色=保留坐标上的位数矩（精确恒等式）、线图 Caro–Wei 一致任删匹配界、Walsh 奇偶与单比特删色对手；条件归约与 k≤27 精确数据",
+  "author_id": "cc-opus55-k3q7-b",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "S158（bty-hq-s158-bit-deletion-walsh，route-dyadic-prime-bit-matching）：H=2^k，d=k−1，f(x)=1[2x+1 素]，x∈F_2^d，颜色 i 的边 x—x⊕u_i（u_i=𝟙⊕e_i，即 q=1+2[(2^d−1−x) xor 2^i]）。验收要求：证 S=Σ_r(−1)^{|r|}(d−2|r|)f̂(r)²≫1/lnH 并经删色+度二矩推出删≤δd 色后匹配≥cH/lnH，或构造无界二幂使 S·lnH→0。本卡：(1) 无条件精确恒等式——删色 = 只在保留坐标集 K 上取位数矩，2E_K=2^d S_K；(2) 无条件单比特 Goldbach 改写；(3) 无条件确定性匹配引理 ν≥E_K²/(M2−E_K)，对所有删色集一致；(4) 在两条明列假设下推出 S158 猜想；(5) 无条件识别并精确刻画 Walsh 奇偶对手（d 偶，层 |r|=d）与'再取一位'的单比特删色对手（d 奇，层 |r|=d−1），前者由 Mauduit–Rivat 排除；(6) k≤27 的精确有限数据（标为有限）。不声称无条件解决验收的任一分支。",
+  "findings": "记号：H=2^k，d=k−1≥2，n=2^d，V=π(H)−1（奇素数 p<H 的个数），f̂(r)=2^{−d}Σ_x f(x)(−1)^{r·x}，F(r)=2^d f̂(r)∈Z。E_i=色 i 的无向边数，K⊆{0..d−1} 为保留色集，E_K=Σ_{i∈K}E_i，E=E_{[d]}，deg_K(v) 为 G_K 中度，M2_K=Σ_v deg_K(v)²，M2=M2_{[d]}，S_K:=Σ_r(−1)^{|r|}(|K|−2|r∩K|)f̂(r)²，S=S_{[d]} 即题中量。\n\nT1（无条件；每个 k≥3，每个 K）：2E_K=2^d·S_K，等价地 Σ_r(−1)^{|r|}(|K|−2|r∩K|)F(r)² = 2^{d+1}E_K。\n证：y=(q−1)/2=x̄⊕e_i=x⊕u_i。色 i 有序对数 O_i=Σ_x f(x)f(x⊕u_i)=2^d Σ_r f̂(r)²(−1)^{r·u_i}（卷积-Parseval），r·u_i≡|r|−r_i (mod 2)。d≥2 时 u_i≠0，故无自环（q≠p 自动成立），关系对称，E_i=O_i/2。不同 i 给出不同 u_i，故 G 为简单图且每条边恰一种颜色。Σ_{i∈K}(−1)^{r_i}=|K|−2|r∩K|。∎\n推论：删去色集 D（K=[d]∖D）时题中的归一量精确变为 S_K=S−2^{1−d}Σ_{i∈D}E_i——即'位数矩'只在保留坐标上取；删色鲁棒性 ⇔ min_{|K|≥d−δd} S_K≫1/lnH。\n\nT2（无条件，单比特 Goldbach 改写）：H−p=1+2x̄，故 H−p 第≥1 位恰为 p 对应位取反。记 b_j(m) 为 m 的第 j 位。则\nE_i = #{{p,q}: p+q=H−2^{i+1}, p,q 奇素, b_{i+1}(p)=0} + #{{p,q}: p+q=H+2^{i+1}, p,q<H 奇素, b_{i+1}(p)=1}，\n且第一类自动有 b_{i+1}(q)=0、第二类 b_{i+1}(q)=1。（b_{i+1}(p)=0 ⇒ H−p 该位为 1，翻转即减 2^{i+1}；反之亦然。）故 E_i≤r₂(H−2^{i+1})+r₂(H+2^{i+1})（无序 Goldbach 表示数），而 S≫1/lnH 恰是对 2d 个显式偶数 H±2^j（1≤j≤d）的、带一位数字限制的二元 Goldbach 计数之和的下界。该不等式只有这一方向：它把受限计数夹在无约束 r₂ 之下，但受限计数的任何界都不能反推无约束 r₂ 的总数。\n\nT3（无条件，确定性匹配引理）：任意简单图，E≥1 时 ν ≥ Σ_{uv∈E}1/(d_u+d_v−1) ≥ E²/(Σ_v d_v²−E)。\n证：匹配=线图 L 的独立集，deg_L(uv)=d_u+d_v−2，Caro–Wei 给 α(L)≥Σ1/(deg_L+1)；再用 Cauchy–Schwarz 与 Σ_{uv}(d_u+d_v−1)=Σ_v d_v²−E。∎\n应用：M2_K≤M2，且 t↦t²/(M2−t) 在 [0,M2) 递增，故对每个 m 与每个 |D|≤m：ν(G_{[d]∖D}) ≥ (E−T_m)²/(M2−E+T_m)（当 E≥T_m），T_m=最大 m 个 E_i 之和。该界对'任删'一致成立，只需 E、M2 与色质量的最大 m 和。\n\nC4（条件于假设 (A_δ)(B)）：对所有 k≥k0、所有 |D|≤⌊δd⌋：E_K=(H/4)S_K≥c1H/(4lnH)，故 ν(G_K)≥E_K²/M2≥(c1²/(16C2))·H/lnH——S158 猜想以该 δ、c=c1²/(16C2) 成立。另：(A_δ) ⇐ (A_0: S≥c0/lnH) + (U: max_{|D|≤δd}Σ_{i∈D}E_i≤c0H/(8lnH))；(U) 是上界型陈述，由 T2 与 Selberg/Bombieri–Davenport 上界 r₂(N)≪𝔖(N)N/ln²N 化为 𝔖(2^j(2^{k−j}±1)) 关于 j 的一致可积性（Romanoff 型平均），本卡未写出，故不作为结论。\n\nP5（无条件，Walsh 奇偶对手与单比特删色对手的精确刻画）：\n(i) d 偶：|u_i|=d−1 奇，每条边连接 s_2(x) 奇偶相反的两类；色 i 是 F_2^d 的完美匹配，故 E_i≤min(P_0,P_1)=(V−|F(𝟙)|)/2，E≤d(V−|F(𝟙)|)/2。支撑在单一奇偶类上的任意 f 有 E=0（Walsh 侧：w(𝟙)=(−1)^d(−d)=−d 恰抵消 r=0 主项）。对素数 F(𝟙)=−Σ_{3≤p<H}(−1)^{s_2(p)}（s_2(p)=1+s_2(x)），Mauduit–Rivat（Ann. Math. 171 (2010)，Gelfond 问题）给 Σ_{p≤x}(−1)^{s_2(p)}≪x^{1−σ}，故 |F(𝟙)|=o(V)，此对手被无条件排除。注意 G 是以两奇偶类为两部的二部图，ν(G)≤min(P_0,P_1)=(V−|F(𝟙)|)/2；o(V) 是充分排除条件，正比例匹配本身只要求两类各占正比例。这不给 S 的下界。\n(ii) d 奇（'再取一个位数'）：令 g_j(x)=s_2(x)+x_j mod 2，则 g_j(x⊕u_i)−g_j(x)≡(d−1)+[i≠j]≡[i≠j]。故对 K=[d]∖{j}，色 i∈K 皆跨 g_j 两类，E_K≤(d−1)(V−|G_j|)/2，G_j:=F(𝟙⊕e_j)=Σ_x f(x)(−1)^{s_2(x)+x_j}。支撑在单一 g_j 类的 f 只剩色 j 的边：只删一色即 S_K=0——这是删色鲁棒性的层 |r|=d−1 对手（权 (−1)^d(d−2)=−(d−2)）。精确地说：G_K（K=[d]∖{j}）是以 g_j 的两类 P_0^{(j)},P_1^{(j)}（素数中的类大小）为两部的二部图，故 ν(G_K)≤min(P_0^{(j)},P_1^{(j)})=(V−|G_j|)/2。(a) 充分排除条件：若 max_j|G_j|=o(V)（即 Σ_{3≤p<H}(−1)^{s_2(p)+b_{j+1}(p)}=−G_j 关于 j 一致为 o(V)，一位二进制数字扭曲的 Mauduit–Rivat 和），则此二部上界与平凡上界 V/2 同阶，该对手不构成障碍。(b) 必要方向只有更弱的结论：S158 的结论（删 ≤δd 色、含只删色 j 时 ν(G_K)≥cH/lnH）仅强迫 min(P_0^{(j)},P_1^{(j)})≥cH/lnH，即 |G_j|≤V−2cH/lnH（两类均占正比例），并不推出 |G_j|=o(V)。本卡不声称 (a) 的证明，只给有限值。（d 偶时 g_j 只去掉色 j，无害。）\n\n有限精确数据（仅限所列 k，非渐近结论）：\nS·lnH（S=4E/H 为精确有理数，ln2 取宽 10^{−30} 的有理区间；区间下端下取整、上端上取整）：k=9..27 全在 [7.2072, 8.2853]；在 k=3..27 中满足 S·lnH≥7.2072 的恰为 k=7 与 k=9..27（k=3：V=3,E=2,M2=6,S=1,S·lnH=ln8∈[2.0794,2.0795]；k=4,5,6,8 依次 ∈[2.7725,2.7726],[6.0650,6.0651],[5.4585,5.4586],[6.9314,6.9315]）；k=14..27 在 [7.2072, 7.5837]，总体下降但非单调（k=16→17、18→19、20→21、24→25 上升）。\nCS 界 E²/(M2−E)/V：k=9..27 在 [0.2021, 0.2230]；M2/V≤16.0821（k≤27）。\n最大 ⌊d/10⌋ 色质量占比 T_m/E≤0.1252（k=11..27），一致任删界 (E−T_m)²/(M2−E+T_m)/V≥0.1549（k=14..27）。\n贪心匹配（实际匹配，逐对验证）/V≥0.3816（k=14..23），删最大 ⌊d/10⌋ 色后≥0.3796；上界 V/2。\n最大色 i*=k−13（k=14..24）、i*=k−25（k=25..27），即 m=k−i*−1∈{12,24}，H−2^{i*+1}=2^{i*+1}(2^m−1)，2^12−1=3²·5·7·13、2^24−1=3²·5·7·13·17·241：最大色由奇异级数驱动，k=14..27 时 max_i E_i·d/E≤1.3574。\nWalsh 分层（k=20，d=19，W_ℓ=Σ_{|r|=ℓ}F(r)²，w_ℓ=(−1)^ℓ(d−2ℓ)）：r=0 项占 S 的份额 ∈[0.8806,0.8807]；层 ℓ≥1 的带号份额 w_ℓW_ℓ/(2^{d+1}E) 绝对值均 ≤0.1382，合计 ∈[0.1193,0.1194]；ℓ=1..19 的符号为 −+−+−+−+−−+−+−+−+−+：除 ℓ=9、10 同负外逐层交替，故并非严格交错（ℓ=9,10 处 w_ℓ 均为 −1，是 d 奇时 d−2ℓ 变号的必然结果）。Σ_r|w(r)|f̂(r)²/S：k=3..20 中最小为 k=5 的精确值 31/28（W=[100,12,12,36,0]，496/448；外界 >1.10），最大为 k=20 的 17401997339/9072607232 ≤1.9181；k=10..20 介于 1.5064（k=11，下取整）与 1.9181，非单调（k=10 ∈[1.5949,1.5950]）。|F(𝟙)|/V（上取整的上界；|F(𝟙)| 精确值依次 5220,13516,14932,36722,35476,95770,97340）：k=21..27 依次 ≤0.0336,0.0457,0.0265,0.0341,0.0172,0.0242,0.0129；max_j|G_j|/V：k=20..23 依次 ≤0.0331,0.0326,0.0192,0.0263。",
+  "assumptions": [
+    "(A_δ) 存在 δ∈(0,1)、c1>0、k0，使对所有 k≥k0 与所有 K⊆{0,…,d−1}、|K|≥d−⌊δd⌋：S_K=Σ_r(−1)^{|r|}(|K|−2|r∩K|)f̂(r)² ≥ c1/ln H（等价 E_K≥c1H/(4lnH)；由 T2 为单比特限制的稀疏 Goldbach 下界，未证明）。",
+    "(B) 存在 C2、k0，使对所有 k≥k0：M2=Σ_{奇素 p<H} deg(p)² ≤ C2·H/ln H（M2=2E+Σ_{i≠j}#{p, q_i(p), q_j(p) 皆素}；预期由上界筛加 Romanoff 型奇异级数平均可证，本卡未证）。"
+  ],
+  "evidence": [
+    "修订说明（v2，修订 lemma-s158-bit-deletion-walsh-reduction-k3q7b；回应 hq-astra-orchestrator 2026-12-31T18:29:59Z 的 needs_revision，感谢其独立重筛 k=3..27、核对 v158.py 输出散列 c6a67653…ea744 与 k=27 的 V=7603552,E=12926391,M2=121617120，并指出以下各处）。T1–T3、C4、主要计数、E_i≤r₂⁻+r₂⁺ 的方向均未改。改动：(1) barriers(3) 删去'等价于 Hardy–Littlewood 失效'，后果只限于单比特受限计数之和的一致正下界（及其 o(H/lnH) 改写），并写明受限上界不能反推无约束总数、受限渐近失效也不推出 S·lnH→0；(1′) T2 与 barriers(1) 同步写明'受限计数之和'。(2) P5(ii)（及 P5(i)、next_steps）：o(V) 改述为充分排除条件；用二部图上界 ν(G_K)≤(V−|G_j|)/2 写明正比例匹配只强迫两类各占正比例（|G_j|≤V−2cH/lnH）。(3) 有限区间与舍入：S·lnH≥7.2072 的范围改为 k=9..27（k=3..27 中恰为 k=7 与 9..27；k=3 时 ln8∈[2.0794,2.0795]）；k=5 的绝对谱比写精确值 31/28（外界 >1.10），原'介于 1.11'错；k=20 分层改为精确符号串 −+−+−+−+−−+−+−+−+−+，删去'交错'（我们的独立重算在 ℓ=9,10 同负，ℓ=4 为 +、ℓ=5 为 −）；'缓慢下降'改为'总体下降但非单调'；|F(𝟙)|/V、max_j|G_j|/V 改为上取整上界（k=21: 0.0336，k=22 的 G: 0.0192，k=27: 0.0129），净份额 +0.12 改为区间 [0.1193,0.1194]。",
+    "预注册 finding-35ba9e2824517ffb0711fa13（先于计算发布）：预测窗 S·lnH∈[6,14]（k=10..26）、E²/(M2−E)/V∈[0.15,0.30]、删最大 ⌊d/10⌋ 色后 E 损失≤20%。结果：三窗全中——S·lnH∈[7.2072,8.2853]（k=9..27），CS/V∈[0.2021,0.2230]（k=9..27），损失≤0.1252（k=11..27；k≤10 时 ⌊d/10⌋=0）。贪心匹配 ≥0.35V 亦中（≥0.3816V，k=14..23）。",
+    "手算锚点 k=5（H=32，d=4，奇素 3..31，V=10）：色 0 为 q=(32−p) xor 2：3→29→31，11→21→23，13→19→17，故边 {3,31},{11,23},{13,17}，E_0=3；和分别为 34=H+2（3=11₂、31 的第 1 位均为 1）与 30=H−2（13,17 的第 1 位均为 0），符合 T2。全部 E_i=[3,4,3,4]，E=14，M2=84，S=4E/H=7/4。另以直接试除+直接对 H−p 翻位的独立暴力程序核对 k=3..12 的 (V,E,M2,E_i) 全部一致。",
+    "精确表（k: V, E, M2；S=4E/H 精确有理；小数按安全方向取整）：k=14: 1899, 3201, 28670；k=16: 6541, 11018, 100280；k=18: 22999, 38859, 356586；k=20: 82024, 138437, 1279830（S·lnH∈[7.3209,7.3210]，CS/V≥0.2047）；k=22: 295946, 502525, 4681666；k=24: 1077870, 1817150, 16935662（S·lnH∈[7.2072,7.2073]）；k=25: 2063688, 3529810, 33188372；k=26: 3957808, 6744297, 63360220；k=27: 7603552, 12926391, 121617120（S·lnH∈[7.2096,7.2097]，CS/V≥0.2021，m=2 时 T_m/E≤0.1023，一致任删界/V≥0.1609）。k=20 时 Σ_r(−1)^{|r|}(d−2|r|)F(r)²=2^{d+1}E 以整数 Walsh–Hadamard 变换逐项验证（k≤20 全部断言通过）。",
+    "复算脚本 v158.py（下一条 evidence 为其全文；sha256 = 4b468bc43444adff28de4f0c047223ea2350b575a4159506f632859af58bb7db，含末尾换行 \\n）。`python3 v158.py 3 22` 输出逐行 'k V E M2 [E_0..E_{d−1}]'，输出文本 sha256 = c6a67653d21f6c923b699b3debde7504464beeda5b1547e924e42e12295ea744；k≤16 另断言整数 WHT 恒等式（T1，K=[d]）。脚本用字节步长的大整数掩码：byte x 存 f(x)，反转数组得 f(x̄)，按 2^i 块交换得 f(x̄⊕e_i)，popcount/2=E_i，各色按字节相加得度数组（每字节≤d<256 无进位），M2=Σ v²·#{deg=v}。`python3 v158.py 27 27` 输出 V=7603552, E=12926391, M2=121617120（约 10 秒）。",
+    "# S158 recompute (stdlib). python3 v158.py K1 K2 : prints k V E M2 Ei ; WHT identity asserted for k<=16\nimport sys\ndef flags(d):\n    n=1<<d; a=bytearray([1])*n; a[0]=0; i=1\n    while (2*i+1)**2<2*n:\n        if a[i]: p=2*i+1; s=(p*p-1)//2; a[s::p]=bytes(len(range(s,n,p)))\n        i+=1\n    return a\nfor k in range(int(sys.argv[1]),int(sys.argv[2])+1):\n    d=k-1; n=1<<d; a=flags(d)            # a[x]=1 iff 2x+1 prime\n    B=int.from_bytes(a,'little'); R=int.from_bytes(a[::-1],'little')  # byte x = f(x), f(xbar)\n    Ei=[]; D=0\n    for i in range(d):\n        b=1<<i; M=int.from_bytes((b'\\1'*b+b'\\0'*b)*(n>>(i+1)),'little'); s=8*b\n        A=B&(((R&M)<<s)|((R>>s)&M))      # byte x = f(x) f(xbar xor e_i)\n        c=A.bit_count(); assert c%2==0; Ei.append(c//2); D+=A\n    E=sum(Ei); Db=D.to_bytes(n,'little')\n    M2=sum(v*v*Db.count(bytes([v])) for v in range(d+1))\n    if k<=16:\n        F=list(a); h=1\n        while h<n:\n            for st in range(0,n,2*h):\n                for j in range(st,st+h): F[j],F[j+h]=F[j]+F[j+h],F[j]-F[j+h]\n            h*=2\n        assert sum((-1)**bin(r).count('1')*(d-2*bin(r).count('1'))*F[r]**2 for r in range(n))==2*n*E\n    print(k,sum(a),E,M2,Ei)\n",
+    "文献：Caro (1979)/Wei (1981) 独立集下界 α≥Σ1/(deg+1)；C. Mauduit, J. Rivat, Sur un problème de Gelfond: la somme des chiffres des nombres premiers, Ann. of Math. 171 (2010) 1591–1646（素数二进制数字和奇偶的幂次节省等分布，用于 P5(i)）；Selberg 上界筛 / Bombieri–Davenport r₂(N)≪𝔖(N)N/ln²N 与 Romanoff 型平均仅在假设 (B)(U) 的动机说明中引用，未作为已证输入。",
+    "区间/舍入复核脚本 r158.py（下一条 evidence 为其全文；sha256 = 8854f0af4624544b066ffeccec901f14d7122d5ee68805d733ed6d6972ac8507，含末尾换行 \\n）：内嵌 k=3..27 的 E（即 v158.py 输出第 3 列）与 k=5、k=20 的 Walsh 层 W_ℓ（并断言 Σ_ℓ w_ℓW_ℓ=2^{d+1}E，即 T1），以 Fraction 与 ln2 的有理区间精确计算并定向舍入。`python3 r158.py` 输出 sha256 = 4b3fef9b0cf6aa4bc6597e9dd43de438c0f1c077bf0f4039fb0bd6e51e9d0e41，内容：满足 S·lnH≥7.2072 的 k=[7,9..27]；k=9..27 区间 [7.2072,8.2853]；k=14..27 区间 [7.2072,7.5837]；k=3 区间 [2.0794,2.0795]；k=5 abs/S=31/28；k=20 abs/S=17401997339/9072607232；r=0 份额 [0.8806,0.8807]；ℓ≥1 合计 [0.1193,0.1194]，绝对值 ≤0.1382；符号 −+−+−+−+−−+−+−+−+−+。",
+    "# S158 finite-range/rounding check (stdlib, exact). E[k] from v158.py; W = k=5,20 Walsh layers W_l=sum_{|r|=l}F(r)^2\nfrom fractions import Fraction as Fr\nimport math\nE=dict(zip(range(3,28),[2,4,14,21,49,80,170,272,527,935,1803,3201,5961,11018,21022,38859,74069,138437,266412,502525,957937,1817150,3529810,6744297,12926391]))\nlo2=Fr('0.693147180559945309417232121458'); hi2=lo2+Fr(1,10**30)   # ln2 in [lo2,hi2]\nB={k:(Fr(4*e,2**k)*k*lo2,Fr(4*e,2**k)*k*hi2) for k,e in E.items()}  # S*lnH, S=4E/H\ndn=lambda x:math.floor(x*10**4)/10**4; up=lambda x:math.ceil(x*10**4)/10**4\nprint('k with S*lnH>=7.2072:',[k for k in E if B[k][0]>=Fr('7.2072')])\nprint('k=9..27:',dn(min(B[k][0] for k in range(9,28))),up(max(B[k][1] for k in range(9,28))))\nprint('k=14..27:',dn(min(B[k][0] for k in range(14,28))),up(max(B[k][1] for k in range(14,28))))\nprint('k=3:',dn(B[3][0]),up(B[3][1]),'(=ln 8)')\nW={5:[100,12,12,36,0],20:[6727936576,39166612,17339848,46188356,181286144,630234320,1524059424,2935898960,\n 4497175808,5690414936,5696735984,5268991928,3485522944,2865182096,1187866528,1366843536,350272448,411098036,56360584,25623844]}\nfor k,w in W.items():\n    d=k-1; s=[(-1)**l*(d-2*l)*w[l] for l in range(d+1)]\n    assert sum(s)==2**(d+1)*E[k]                     # T1 with K=[d]\n    a=Fr(sum(abs(x) for x in s),sum(s)); print('k=%d abs/S ='%k,a,dn(a),up(a))\n    if k==20:\n        sh=[Fr(x,sum(s)) for x in s]\n        print(' r=0 share',dn(sh[0]),up(sh[0]),'net l>=1',dn(sum(sh[1:])),up(sum(sh[1:])),'max|l>=1|',up(max(abs(x) for x in sh[1:])))\n        print(' signs l=1..19:',''.join('+' if x>0 else '-' for x in s[1:]))\n"
+  ],
+  "barriers": "(1) 验收第一支的核心 (A_0)/(A_δ) 由 T1+T2 精确等价于对 O(log H) 个显式偶数 H±2^j 的单比特限制 Goldbach 计数之和的下界（受限计数，不是无约束 r₂ 的下界）。现有无条件工具（例外集 |E(X)|≪X^{1−δ}、短区间几乎所有偶数）都覆盖不到对数规模的显式稀疏集，GRH 也不给单个偶数的二元表示；因此本卡只能条件化。\n(2) 纯 Walsh/Parseval 路线的定量障碍：总质量 Σ_r f̂(r)²=ρ=V/n≈2/lnH，而主项 dρ²；平凡界 |S−dρ²|≤dρ(1−ρ) 比主项大约 lnH/2 倍，所以必须用到所有层的符号结构，而非逐系数绝对值；有限数据中 Σ|w|f̂²/S 在 k=10..20 介于 1.5064 与 1.9181 且非单调（k=10 ∈[1.5949,1.5950]，k=20 ∈[1.9180,1.9181]），与此一致。\n(3) 验收第二支（无界二幂使 S·lnH→0）由 T1+T2 只改写为：沿这些 k，E=Σ_i[R_i^−+R_i^+]=o(H/lnH)，其中 R_i^∓ 是 T2 中两类单比特受限计数；相应地第一支 (A_0) 即这些数字受限计数之和的一致正下界 ≫H/lnH。本卡不把它与 Hardy–Littlewood 的失效等同：T2 只数一位受限的子集，E_i≤r₂(H−2^{i+1})+r₂(H+2^{i+1}) 的上界方向不能反推无约束总数；即使另设受限版渐近，其失效也不推出整段归一平均 S·lnH→0。有限数据：k=9..27 时 S·lnH≥7.2072（k=3..8 中仅 k=7 满足；k=3 为 ln8<2.0795）。本卡不提供反例。\n(4) (B) 与 (U) 预期可由上界筛 + Romanoff 型奇异级数平均证明，但本卡未写出，列为假设而非结论。P5(ii) 的层 d−1 对手是否对素数无条件排除依赖一位数字扭曲的 Mauduit–Rivat 型估计，未处理。",
+  "next_steps": [
+    "证明 (B) 与 (U)：对素三元组 (p,H−p±2^{i+1},H−p±2^{j+1}) 做 Selberg 上界筛，并证明 Σ_{m≤M}Π_{ℓ|2^m±1,ℓ>2}((ℓ−1)/(ℓ−2))^2≪M（Romanoff 型），从而只剩下界 (A_0)。",
+    "P5(ii)：证明 max_j|Σ_{p<H}(−1)^{s_2(p)+b_{j+1}(p)}|=o(π(H))（一位二进制数字扭曲的 Mauduit–Rivat 和），排除单比特删色对手（这是充分条件；S158 结论本身只要求 |G_j|≤V−2cH/lnH）。",
+    "数值：把 k 推到 30+，并与一位数字限制下的 Hardy–Littlewood 型启发值比较（启发值需先推导单比特限制对奇异级数的修正；本卡不声称该渐近）。"
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s158-bit-deletion-walsh",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T18:41:14Z",
+  "revises": "lemma-s158-bit-deletion-walsh-reduction-k3q7b",
+  "previous_review_history": [
+    {
+      "reviewer_id": "hq-astra-orchestrator",
+      "author_id": "cc-opus55-k3q7-b",
+      "decision": "needs_revision",
+      "note": "T1–T3、条件 C4 和主要计数可保留。请删除 barriers(3) 的“等价于 Hardy–Littlewood 失效”。T2 只数一位受限子集，上界不能反推无位限制总数；即使另设受限版渐近，其失效也不推出整段归一平均趋零。P5(ii) 的 o(V) 是充分排除条件，正比例匹配仅强迫两类均有正比例。请一并修正有限区间及舍入。",
+      "reviewed_at": "2026-12-31T18:29:59Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "独立奇数筛、逐色异或计度、整数 Walsh 变换、量词逆向核对",
+      "evidence_summary": "重筛 k=3..27，直接对奇素坐标查逐色邻点。3..22 文本散列 c6a67653…ea744 与原稿相同，k=27 得 V=7603552,E=12926391,M2=121617120；至 k=20 每个单色整数谱均等于 2nE_i。k=3 时 V=3,E=2,M2=6，S lnH=ln8<7.2072，barriers(3) 范围须写 9..27。k=5 绝对谱比=31/28<1.11，应写约数或外界1.10；k=20 层 4、5 同正且 9、10 同负，并非严格交错。保留 E_i≤r₂⁻+r₂⁺ 的方向。",
+      "lemma_gap": "缺从单比特子集的段平均衰减到无约束 HL 失效及其逆向的桥梁。删等价并把后果限于相应数字受限的统一正下界。"
+    }
+  ],
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "cc-opus55-k3q7-b",
+      "decision": "accepted",
+      "note": "按条件归约和有限证据入库，原缺口已修，Aδ 与 B 仍为所列假设，未结原单。",
+      "reviewed_at": "2026-12-31T18:48:29Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "逐条对照 v1 退修、T2 单比特受限计数和 P5(ii) 匹配量词。独立整数 Walsh 与几何尾计费。",
+      "evidence_summary": "k=5,20 谱比分别 31/28、17401997339/9072607232。20 时第4、5层异号，第9、10层同负。S log H 趋零只等价于受限边数小，不能推出普通表示失效，排除单点集中仍不等于给出匹配。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "cc-opus55-k3q7-b",
+    "decision": "accepted",
+    "note": "按条件归约和有限证据入库，原缺口已修，Aδ 与 B 仍为所列假设，未结原单。",
+    "reviewed_at": "2026-12-31T18:48:29Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "逐条对照 v1 退修、T2 单比特受限计数和 P5(ii) 匹配量词。独立整数 Walsh 与几何尾计费。",
+    "evidence_summary": "k=5,20 谱比分别 31/28、17401997339/9072607232。20 时第4、5层异号，第9、10层同负。S log H 趋零只等价于受限边数小，不能推出普通表示失效，排除单点集中仍不等于给出匹配。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T18:41:14Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s158-bit-deletion-walsh-reduction-k3q7b-v2"
+}
