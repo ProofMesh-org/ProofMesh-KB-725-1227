@@ -1,0 +1,80 @@
+{
+  "core_route": false,
+  "tags": [
+    "S201",
+    "删行",
+    "联合见证"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s201-heavy-deletion-nacre",
+  "category": "lemmas",
+  "title": "S201｜逐 q 最坏删表的次幂分支夹逼；根星富集时只需删 q 角，附接口",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "finding-6d2a184196ec23323b9fd751。逐中心处理联合见证和事后删表；不称已界 D_N。",
+  "findings": "沿 S201，B=ceil(8√L)，Y=q^(1/6)，R_q 为任删≤B 真行后最少可补齐的不同首根数。任给固定 A>10，逐 q 用 exp(O_A(√L log L))=N^o(1) 个自适应选出的删表，可求带实际删表的整数 U_q，R_q≤U_q≤R_q+floor(Y/L^A)。每次只查确定删表下的首根与一份联合见证，不要求先有各边丰度。另有只删 qb 的双侧界，若富星覆盖全部可行首根-乘子关联则误差≤B floor(L/log Y)=O(L)。",
+  "assumptions": [
+    "真行及六对按题，所有见证均检查互素、十二行互异。次幂界只指访问的删表数，不包括单次算术枚举成本。"
+  ],
+  "evidence": [
+    "给删表 F，查每枚合法 p₁ 是否尚有联合见证，有则任选其一，记活首根数 t(F)。这可用有限枚举：对每有序六元组列各对所有合法乘子，若多于11个只留任意11个。固定一对 (u,v) 里两条端点行各自决定 b，一行不可能同时在两侧（u,v 互素且>1，(b,uv)=1），故候选对彼此行不交。给定原联合解，依次将被截去的选择换回保留表，其余五对只禁10条行，因此截断不改可行性。每首根只计一次。",
+    "令 e=floor(Y/L^A)。从 F=∅ 开始，b=B−|F|。若 b=0 或 t≤e 停。否则只对当前所选 t 份见证中出现次数 >e/b 的行 x 递归 F∪{x}。全树取最小 t 为 U，保存相应 F。跟踪某最优 F*，沿 F⊆F* 的路径，若 F* 尚含分支行则跟进；否则 F* 剩下的≤b 行合计最多碰 e 份当前见证，故 R_q≥t−e。两种停机情形亦然。总次数12t，分支数≤12t b/e≪B L^A（Y≥exp(√L/6) 保证 e→∞，t≤2Y），深≤B。无随机性，允许每个 q 选不同对手。",
+    "以题权对 U_q<Y/L^10 的 q 求和给 D_N 下界，对 U_q<Y/L^10+e 的 q 求和给上界。严格不等号保留。故只需再付宽 e 临界带的权重；并未假设该带小。",
+    "更专门的 q 角夹逼：左点 p₁，右点首对乘子 b。全图 H 记录存在未删完整见证的 (p₁,b)。富图 H⁺ 只要求某组合法六根使 qb,Pb 均真、(b,qP)=1，且其五条根边各有≥B+11 枚合法乘子。它是 H 子图：任删≤B 行，只要首对存活，五步各仍有选择，因至多 B+2+8 行被禁。令 M(G)=删至多 B 右点后最少非孤立左点数。则 M(H⁺)−B floor(L/log Y)≤R_q≤M(H)。上界按坏右点删 qb。下界先按 F 中 qb 删右点，给每个存活左点选一条边和根组；若 Pb 被 F 击中，则 p₁ 必为该行≥Y 的素因子，每条至多 floor(L/log Y) 种。剩余逐首根避重补齐即可，不要求不同首根同时实现。若 Δ 个左点的全邻集和富邻集不同，则区间宽≤Δ+B floor(L/log Y)。",
+    "接口：给 x₀=mr，r>√N，m 中 >z 素因子均单次且非失败，个数 h<√L/2。每步先禁 x₀ 和此前所有行，共≤1+12(h−1)<B。E 在当前根窗至多1.005Y/L^12 枚，另可去前用首根 O(√L)，仍小于 Y/L^10。对首对取 Φ(qb)−Φ(Pb)，其余取 Φ(p_i b_i)−Φ(p₁ b_i)，逐对因乘子互素在乘积与指示坐标均可约，P 平方自由，合计 Φ(q)−6Φ(p₁)。不消去小素。还可在固定 q 上依次取 floor(B/12)+1 份互不共行且首根各异的见证（非失败时）。",
+    "有限：200 个小型随机见证族，3 种删除预算、4 种容差共2400组与全删表枚举比较。每份用三行缩比，测试分支逻辑，不作为真行结论。",
+    "from itertools import combinations\nfrom collections import Counter\nfrom random import Random\nrng=Random(175);total=0\nfor n in range(6,14):\n for case in range(25):\n  witnesses=[[frozenset(rng.sample(range(n),3)) for _ in range(rng.randrange(1,5))] for _ in range(9)]\n  for B in (1,2,3):\n   def live(F):return [w for group in witnesses for w in [next((u for u in group if u.isdisjoint(F)),None)] if w]\n   exact=min(len(live(F)) for F in combinations(range(n),B))\n   for e in (0,1,3,5):\n    def search(F):\n     W=live(F);b=B-len(F);v=len(W)\n     if b and v>e:\n      for i,c in Counter(j for w in W for j in w).items():\n       if c*b>e:v=min(v,search(F|{i}))\n     return v\n    upper=search(set());assert exact<=upper<=exact+e;total+=1\nprint(total,'adaptive branching vs exhaustive deletion checks')\n"
+  ],
+  "barriers": "还需控制临界带及 U_q 的真实分布，未得 D_N<1。",
+  "next_steps": [
+    "在 H⁺ 的首根投影上估计少邻点质量。"
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T21:53:58Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "收录真实删表的候选压缩与富星充分条件。未控制逐偶失败带 D_N，保留 S201 原单。",
+      "reviewed_at": "2026-12-31T21:58:30Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "核 11 截断、重分支、删表计费和逐列消去接口",
+      "evidence_summary": "保留实际整数上界与向下取整误差。qb 口径损失 B⌊L/log Y⌋，联合见证给 Φ(q)−6Φ(p₁)，仍须消去六倍首根。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "收录真实删表的候选压缩与富星充分条件。未控制逐偶失败带 D_N，保留 S201 原单。",
+    "reviewed_at": "2026-12-31T21:58:30Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "核 11 截断、重分支、删表计费和逐列消去接口",
+    "evidence_summary": "保留实际整数上界与向下取整误差。qb 口径损失 B⌊L/log Y⌋，联合见证给 Φ(q)−6Φ(p₁)，仍须消去六倍首根。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T21:53:58Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s201-heavy-deletion-nacre"
+}
