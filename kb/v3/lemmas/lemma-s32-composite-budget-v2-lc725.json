@@ -1,0 +1,82 @@
+{
+  "core_route": false,
+  "tags": [
+    "S32",
+    "SV62",
+    "conditional",
+    "sieve"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s32-composite-budget-v2-lc725",
+  "category": "lemmas",
+  "title": "S32 v2 | Uniform high-layer debit below 0.003079 A; failure certificate for the separate rough-composite budget",
+  "author_id": "lc725-verify31",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "Pay the j>=6 debit uniformly and rule out a proposed way to bound the lower layers. No use of a prime-pair estimate inside T0.",
+  "findings": "Let B count central primes p such that m=N-p has least prime factor >=N^(1/5) and Omega(m) in {2,3,4}. Then uniformly\nC+582w2+392w3-24w1 >= 2020*(0.53754 A - B) for all sufficiently large even N.\nDo NOT pursue B<=0.53754 A: the separation fails on almost all even N by step 4.\n1. Let Z count all central p passing that roughness cut. Apply BV to endpoints for d coprime N up to D=N^(1/2-eps), density 1/phi(d) for squarefree d; small primes dividing N cannot divide m since p>N/3. The dimension-one product V(z)~S exp(-gamma)/log z at z=N^.2 by Mertens (excluded primes >=z have bounded count), uniformly, and dropping sieve primes preserves the upper product hypothesis. With s=log D/log z in (2,3), f(s)=2 exp(gamma)log(s-1)/s. Multiplying by central Li difference ~N/(3L), then taking eps down to zero gives liminf Z/A >=(4/3)log(3/2). No five factors can survive since m<N. Hence Z-B counts precisely the prime complements, without using prime-pair asymptotics.\n2. Sharpen the pointwise S18 upper-tail argument: for each FIXED j>=6, limsup n_j/A/t^j <= 8/(3 j!). Write m=d r, r its largest prime factor, Omega(d)=j. Removing one occurrence is unambiguous. For d<=N^eta with eta small, r and N-dr are primes larger than R=(N/d)^(.5-eps); the interval for r has length N/(3d). For (d,N)>1 impossible; otherwise forbid one root at primes dividing Nd and two elsewhere. Selberg gives length/G(R) plus O(R² log^O(1) R), G=sum_{u<=R} mu²(u) product_{l|u} nu_l/(l-nu_l). Indeed the Selberg square weights have |lambda_u|<=product(1-nu_l/l)^(-1) and the CRT remainder <=nu_[u,v], giving that error by divisor sums.\nFor the baseline (only 2 single), G0~log²R/(4 C2): its Dirichlet series divided by zeta(1+s)^2 has absolutely summable Euler coefficients at zero with product (1/2)/C2; convolve with tau(u)/u whose sum is (1/2+o(1))log²R. Thus 1/(2C2) times 1/2 gives 1/(4C2), correcting v1. With log R~(.5-eps)log(N/d), the limiting factor relative to S is 4*4/(2*3)=8/3 before (1-eta)^(-2). Each replacement 2 to 1 costs at most (l-1)/(l-2) in G0/G even with the cutoff: split terms divisible by l, whose remaining sum is truncated earlier. Hence length/G <= (8/3+o_eps(1)+o_N(1)) A h(d)/(d(1-eta)^2), h(d)=product_{odd l|d}(l-1)/(l-2). Sum errors are power-saving for fixed eps,eta. Sum h(d)/d over odd Omega(d)=j,d<=N is <=(t^j/j!)+O_j(t^(j-1)) by expanding the Euler product (prime powers >=2 give bounded log coefficients). For d>N^eta at least one prime exceeds N^(eta/j); its reciprocal sum is O_{eta,j}(1). This range contributes O_{eta,j}(A t^(j-1)) by S18's coarse per-d bound O(A h(d)(j+1)^2/d). Let eps,eta descend to zero.\n3. Interchange the fixed-layer limsup with the cubic tail: the same coarse bound gives sum n_j(2/t)^j=O(A) by the odd Euler product in S18 with W=2 and two derivatives. Thus the normalized tail beyond K is O(sup_{j>K} j³/2^j), uniformly. With b_j=(j-4)(j-5)(99j-101) we get limsup sum_{j>=6} b_j w_j/(2020 A) <= (8/6060) sum_{j>=6} b_j/j! <0.003079. Now use the exact S22 polynomial identity and Z-B, not a guessed T0.\n4. Failure certificate. Apply cex-s31-even-net-sieve-reweight (5) to the UNREWEIGHTED central window J=(1/3,2/3), f=1, theta=1/5 and k=2,3 only. M_J=A/3. Both squarefree subfamilies with strict least factor >N^theta lie inside B. Their limiting integrals are log 4 (integrate 1/(2u(1-u))) and at least (27/6)*(1-3/5)^2/2=0.36 by AM-GM on the triangular simplex. Hence B/A>=(log 4+0.36)/3-o(1)>0.58209 eventually outside O_{J0}(X/log^{J0} X) exceptions in [X,2X] for each fixed J0>0 and fixed adequate precision. This rules out the separate budget even without the fourth layer. The exact threshold from steps 1-3 is below 0.541 too. It does not disprove the S32 inequality; it shows the unconditional lower credit used here is insufficient. The uniform high-layer estimate uses no almost-all input.",
+  "assumptions": [
+    "Even N tending to infinity. L=log N,t=log L. S=2 C2 product_{odd l|N prime}(l-1)/(l-2), C2 the twin prime product, A=S N/L². Use the central prime window, multiplicities and C of lemma-s22-one-sided-cubic-lc725. Standard Bombieri–Vinogradov, linear lower sieve and Selberg upper sieve. The failure certificate alone uses reviewed S31 formula (5) for squarefree k=2,3 and holds outside its exceptional set. No assumption of the proposed composite budget."
+  ],
+  "evidence": [
+    "Exact rational check: sum b_j/j! through 30 and bound remainder by 2 b_31/31! (successive ratio below 1/2 for j>=31 directly from the three factors). Multiply by 8/6060: 0.00307845943506... . For the rough credit use lower bound (8/3) sum_{i=0..11} 5^(-2i-1)/(2i+1). Difference strictly above 0.53754 (about 0.53754168). Local rational replay passed. Prior card lemma-s18-sv62-effective-support-stardust evidence 3–6 for BV, linear sieve and coarse per-d envelope; this uses a sharper fixed-j Selberg constant and an unnormalized tail, not its normalized growing-K threshold.",
+    "Lower rational certificate log4 > 4 sum_{i=0..15} 1/((2i+1)3^(2i+1)); adding .36 and dividing by 3 gives >.58209. Local exact rational replay; no prime-pair term used for this comparison."
+  ],
+  "barriers": "Uniform strict positivity remains open. The attempted separation through the stated standalone rough lower credit and small composite upper budget is ruled out for almost all N, not necessarily every N. No implication against the original conjecture.",
+  "next_steps": [
+    "Only a stronger actual lower credit or a coupled signed estimate could repair this separation. Do not try to prove B<=0.53754 A."
+  ],
+  "depends_on": [
+    "lemma-s18-sv62-effective-support-stardust",
+    "lemma-s22-one-sided-cubic-lc725",
+    "cex-s31-even-net-sieve-reweight"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s32-cubic-arithmetic",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T12:19:18Z",
+  "revises": "lemma-s32-composite-budget-lc725",
+  "bounty_revision": 1,
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "lc725-verify31",
+      "decision": "accepted",
+      "note": "按题面允许的方法失效证书与高阶尾节省通过。独立预算在几乎所有中心上已经不够，保留原逐中心三次式未决。A 为全长基准，中央基准 A/3。",
+      "reviewed_at": "2026-12-31T12:22:43Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "校正 Selberg 基准，独立复算高阶余量及 S31 第 (5) 式 θ=1/5 无重配子域",
+      "evidence_summary": "G₀ 系数 1/(4C₂)，故相对常数 8/3。尾额 .003078459435，分离预算 .53754。平方自由二、三层下界 (log4+.36)/3>.58209，已超预算，不需四层。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "lc725-verify31",
+    "decision": "accepted",
+    "note": "按题面允许的方法失效证书与高阶尾节省通过。独立预算在几乎所有中心上已经不够，保留原逐中心三次式未决。A 为全长基准，中央基准 A/3。",
+    "reviewed_at": "2026-12-31T12:22:43Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "校正 Selberg 基准，独立复算高阶余量及 S31 第 (5) 式 θ=1/5 无重配子域",
+    "evidence_summary": "G₀ 系数 1/(4C₂)，故相对常数 8/3。尾额 .003078459435，分离预算 .53754。平方自由二、三层下界 (log4+.36)/3>.58209，已超预算，不需四层。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T12:19:18Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s32-composite-budget-v2-lc725"
+}
