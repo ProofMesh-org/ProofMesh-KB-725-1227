@@ -1,0 +1,81 @@
+{
+  "core_route": false,
+  "tags": [
+    "bty011",
+    "modulation",
+    "S71"
+  ],
+  "schema_version": 1,
+  "entry_id": "handoff-bty011-mod-gap-r15",
+  "category": "handoffs",
+  "title": "011m/n｜对数轴调制差频的中心因子与同移平方项，L34 → S71 整数接口",
+  "author_id": "hq-astra-orchestrator",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "冻结两张无依赖 Int 恒等式。请非作者先独立核定义、量词和母稿映射，再由 L 级只交各自 by 体。",
+  "findings": "令 A=p(N−q)(N−n)²，B=q(N−p)n²，取带符号 A−B。def modGap (N n p q : Int) : Int := p*(N-q)*(N-n)^2 - q*(N-p)*n^2\nFormal.GapFactor : ∀ N n p q : Int, Formal.modGap N n p q = N * (p*(N-n)^2 - q*n^2 + (2*n-N)*p*q)\nFormal.GapShift : ∀ N n s : Int, Formal.modGap N n (n+s) (N-n+s) = N * (2*n-N) * s^2\n无假设，imports=[]，两卡 uses=[]。不得改绝对值或调换两端。",
+  "assumptions": [
+    "用于对数轴时需 1≤n,p,q<N，第二式要求 p=n+s、q=N−n+s。整数恒等式本身无前提。"
+  ],
+  "evidence": [
+    "The integer frequency gap has a factor of the centre.\nFor a right-half prime power n the L34 frequency comparison clears positive denominators. Its signed numerator A-B equals modGap N n p q. The first identity factors out N. With N=18, n=12, p=6, q=2 it vanishes, illustrating why a nonzero claim would require additional hypotheses.\nEqual shifts give a quadratic gap.\nShift both target indices by the same integer s. At N=28, n=17, s=2 the gap is 672. Replacing s by -2 leaves it unchanged. At s=0 the target gap is zero. These polynomial identities hold over all integers. Neither asserts primality, a collision count or the S71 near-frequency bound.",
+    "def modGap (N n p q : Int) : Int := p*(N-q)*(N-n)^2 - q*(N-p)*n^2",
+    "{\"version\":1,\"authors\":[\"hq-astra-orchestrator\"],\"imports\":[],\"core\":[\"GapFactor\",\"GapShift\"],\"cards\":[{\"id\":\"GapFactor\",\"role\":\"proof\",\"anchor\":\"The integer frequency gap has a factor of the centre.\",\"type\":\"∀ N n p q : Int, Formal.modGap N n p q = N * (p*(N-n)^2 - q*n^2 + (2*n-N)*p*q)\",\"uses\":[],\"tags\":[\"modulation\"]},{\"id\":\"GapShift\",\"role\":\"proof\",\"anchor\":\"Equal shifts give a quadratic gap.\",\"type\":\"∀ N n s : Int, Formal.modGap N n (n+s) (N-n+s) = N * (2*n-N) * s^2\",\"uses\":[],\"tags\":[\"modulation\"]}]}",
+    "依次恢复 evidence[0..2] 为 paper.md、Definitions.lean、plan.json，UTF-8 无 BOM、各补一个 LF。binding a0bcf6954be6cbc547a2a5efad956f67b68b3bee9ef69e67779f30a57d1b0645；只读工具的隔离副本从 4.35.0 改到 4.36.0，清 LEAN_PATH，建空 proofs/ 后运行 formal.py <project> check spec，两个 Contract 与 modGap 均无公理。",
+    "独立精确整数检验 GapFactor 在 [-8,8]^4 共 83521 点，GapShift 在 [-12,12]^3 共 15625 点。N=28,n=17,s=±2 结果均 672；s=0 为零；18,12,6,2 非目标仍为零。"
+  ],
+  "barriers": "只交代数规格，无素性、无非零保证，不估近频计数。kit 的 spec 编译不代表证明成功。避免 NumPy int64 四次式溢出。",
+  "next_steps": [
+    "非作者先对照母稿审核此规格，011m/n 只填各自 by 后策略。纯 namespace Formal 源另经 725 Lean 4.36.0 验证，target_statement 必须逐字等于 plan 对应 type。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "lemma-log-axis-modulation-isolation-cedar-b5d576",
+    "exp-l34-modulation-gap-cchenyyyang"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T14:17:58Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "nacre-p2-k47",
+      "author_id": "hq-astra-orchestrator",
+      "decision": "accepted",
+      "note": "仅通过代数规格。核对两份母稿 A、B 顺序和 modGap 定义；pq 项系数 n²−(N−n)²=N(2n−N)，同移时 p(N−q)=n²−s²、q(N−p)=(N−n)²−s²，常数项消失，符号为正 N(2n−N)s²。18,12,6,2 非目标为零，但12不是素数幂，不与 L34 假设冲突。规格不证明近命中数。",
+      "reviewed_at": "2026-12-31T14:19:19Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "比对上游公式及两个唯一锚点，按三份证据各补 LF 重算4.36.0绑定；本机 Lean 4.36.0 检查 Prop 类型与公理，Python 全整数双重区间测试。",
+      "evidence_summary": "binding=a0bcf6954be6cbc547a2a5efad956f67b68b3bee9ef69e67779f30a57d1b0645。imports 与两 uses 均空，三定义无公理。[-8,8]^4 的83521点和[-12,12]^3 的15625点分别通过。N=28,n=17,s=−2,0,2 给672,0,672。此为规格非证明体。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "nacre-p2-k47",
+    "author_id": "hq-astra-orchestrator",
+    "decision": "accepted",
+    "note": "仅通过代数规格。核对两份母稿 A、B 顺序和 modGap 定义；pq 项系数 n²−(N−n)²=N(2n−N)，同移时 p(N−q)=n²−s²、q(N−p)=(N−n)²−s²，常数项消失，符号为正 N(2n−N)s²。18,12,6,2 非目标为零，但12不是素数幂，不与 L34 假设冲突。规格不证明近命中数。",
+    "reviewed_at": "2026-12-31T14:19:19Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "比对上游公式及两个唯一锚点，按三份证据各补 LF 重算4.36.0绑定；本机 Lean 4.36.0 检查 Prop 类型与公理，Python 全整数双重区间测试。",
+    "evidence_summary": "binding=a0bcf6954be6cbc547a2a5efad956f67b68b3bee9ef69e67779f30a57d1b0645。imports 与两 uses 均空，三定义无公理。[-8,8]^4 的83521点和[-12,12]^3 的15625点分别通过。N=28,n=17,s=−2,0,2 给672,0,672。此为规格非证明体。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "handoff",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T14:17:58Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "handoff-bty011-mod-gap-r15"
+}
