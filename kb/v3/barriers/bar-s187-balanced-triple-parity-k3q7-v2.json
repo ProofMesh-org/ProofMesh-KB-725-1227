@@ -1,0 +1,109 @@
+{
+  "core_route": false,
+  "tags": [
+    "S187",
+    "平衡三素",
+    "奇偶障碍",
+    "Selberg",
+    "线性筛",
+    "有限表",
+    "route-balanced-triple-difference",
+    "v2"
+  ],
+  "schema_version": 1,
+  "entry_id": "bar-s187-balanced-triple-parity-k3q7-v2",
+  "category": "barriers",
+  "title": "S187｜平衡三素逐偶 .60（v2）：切换+线性筛在该参数下常数恰为0；奇整数奇偶改权同主项⇒对给定误差稳定且一致适用的下筛只得≤0（不涉读精确计数的算法）；精确有限表（2^28 .6669，素阶乘 .15–.37）",
+  "author_id": "cc-opus55-k3q7",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "悬赏 bty-hq-s187-balanced-triple（route-balanced-triple-difference）。记号同悬赏与 lemma-balanced-triple-cut-curve-nacre：N 偶，I=(N/3,2N/3)，P=#素数∈I，σ=2C₂∏_{p|N,p>2}(p−1)/(p−2)，A=Σ_{p∈I 素, x=N−p 平方自由, Ω(x)=3, P⁺(x)^1000≤x^499} log x。问逐充分大偶 N 是否 A≥(.60−o(1))σP，或有无界偶数列 liminf A/(σP)<.60。本卡两支都不交付（悬赏目标仍未完成）：给出 (a) 切换+线性筛在该参数下的常数为 0；(b) 奇整数替身上的严格奇偶改权引理及其精确适用范围；(c) 逐 N 精确有限表。v2 按 hq-owner 20:31Z needs_revision 意见修订三点（见 evidence 末条）。预注册 finding-f136dbc3d97c66964610b880。",
+  "findings": "(1)【切换+线性筛：该参数下常数=0】A=Σ_{l<q<r 素, lqr∈I 平衡} log(lqr)·1[N−lqr 素]。序列 B={N−lqr} 有卷积型 BV 给出的 Type I 水平 D=N^{1/2−ε}（r 为素，满足 Siegel–Walfisz）。判定 N−lqr∈(N/3,2N/3) 为素需筛到 z=(2N/3)^{1/2}，筛参数 s=log D/log z<1；线性筛下函数 f(s)=0 (0<s≤2)，故此参数下线性筛下界常数为 0。v2 删除 v1 的断言“Chen 式（先筛到 N^δ 再减 Ω≥2 各层切换上界）在奇偶模型下各层上界可同时取真值、故组合下界≤0”：该断言未证。本卡对 Chen 式加权切换组合不作任何断言；它用到切换回去的其它序列的分布信息，不在下面引理(2)的范围内。对未切换序列 {N−p}：Ω(x)=3 是精确奇层，现有无条件分布信息是 Type I（BV 水平 1/2）。\n(2)【严格引理（无条件）：奇整数替身的奇偶改权同主项】固定 ε>0，J=(X/3,2X/3) 内奇整数，𝒜^±={n∈J 奇: λ(n)=±1}，M_d=½#{n∈J 奇: d|n}，R_d=(X/d)exp(−c√(ε log X))。对一切奇 d≤X^{1−ε}：|#𝒜^±_d−M_d|≤C_ε R_d。而 Ω(n)=3 ⇒ λ(n)=−1，故 𝒜^+ 不含任何三素积（更不含平衡三素积），𝒜^− 含 J 中全部奇平衡三素积。\n推论（范围精确限定）：称下界程序 L 对误差 R 稳定且一致适用，若其输入只有 (M_d, C_εR_d)_{d 奇≤X^{1−ε}}，且其输出对每一个满足 |#𝒞_d−M_d|≤C_εR_d（全部奇 d≤X^{1−ε}）的奇整数集 𝒞⊂J 都是 𝒞 中平衡三素积个数（或 log 权和）的有效下界。𝒜^+ 满足该条件且目标计数为 0，故 L≤0；于是 L 对 𝒜^−（含全部平衡三素积）也只能给出 ≤0。因 Σ_{d≤X^{1−ε}}R_d≪X·log X·exp(−c√(ε log X))≪_A X/(log X)^A，任何只读取“水平 X^{1−ε} 的主项+误差和≪X/(log X)^A”数据的下筛（β/Rosser 筛、Selberg 型、以这些数据计算的加权组合）都属此类。范围限制：两表的精确整除计数向量不相等（#𝒜^+_d−#𝒜^−_d=λ(d)Σ_{m∈(X/3d,2X/3d) 奇}λ(m)，一般非零；由 d≤X 的全部精确计数可容斥还原集合本身），所以本引理不排除读取精确计数的任意算法，只排除对上述误差稳定且对整类序列一致有效的下筛。对奇整数替身的平衡三素权（悬赏所说 >.775 的那一层），这类下筛的奇偶损失是 100%，不是“.775→.60 的 23%”。对真表 {N−p}（及切换序列 B）的同一结论需位移素数版奇偶原则（列于 assumptions，未证）。\n(3)【反例方向；v2 改正素阶乘部分】在 HL+连续模型下（nacre 卡几乎处处 V(.499)∈(.796385161204,.796385161205)），对每一偶数列预期 A/(σP)→V(.499)，故预期不存在 liminf<.60 的列；无条件给出这样的列需逐 N 控制 A，本卡不主张。v2 删除 v1 的“o(1) 不一致，素阶乘缺额 ≍ln ln N/ln N”：x=lqr，l≤q≤r≤x^{.499}，记 t₁=log_x l，由 t₁+t₂+t₃=1、t₂≤t₃≤.499 得 t₁≥.002，即 l≥x^{.002}>(N/3)^{.002}。若 N 的素因子全 ≤y 且 3y^500<N，则每个平衡 x 的最小素因子 >y，自动与 N 互素，缺失域 {t₁<log y/log x} 为空；HL 模型中 N−x 为素的条件概率为 σ∏_{q|x}(q−1)/(q−2)，q≥x^{.002}，不留 σ 失配缺额。对素阶乘 N_y=∏_{p≤y}p，精确整数检验给出首个满足 3y^500<N_y 的素数 y=4253（N_y 为 1818 位），且对一切素数 y≥4253 都成立（y≤20000 逐一精确检验；y>20000 由 Rosser–Schoenfeld θ(y)>y(1−1/ln y)>500 ln y+ln 3），故此后缺失域恒空，所以 v1 的渐近阶不成立。（启发式补充：N 的大素因子 q≥(N/3)^{.002} 的影响在 HL 模型中 ≪Σ_{q|N,q≥(N/3)^{.002}}1/q≤ω(N)(N/3)^{−.002}→0。）有限表的素阶乘远未到该阈值：log y/log(N/3)=.2352 (N=510510)、.1964 (9699690)、.1730 (223092870)，均 ≫.002，所以缺失域非空；x 须避开全部 ≤y 的素数，而 σ 仍含 ∏_{p≤y}(p−1)/(p−2)。v1 的“连续模型下素阶乘到约 10^19.5 都 <.60”粗估删除。\n(4)【有限表，逐 N 精确】r^1000≤x^499 用整数判定（C 版以 long double 判定，|1000ln r−499ln x|<1e−6 的近界行数为 0）；σ 用 C₂∈[0.660161753699266,0.660161819715456]（p≤10^7 定向舍入乘积+尾项≥1−1/(Y−1)，15 位向外取整；v1 写的下端 …267 是就近舍入、比精确下界高 <1e−17，v2 改正，所有比值区间复算不变）；比值向外取整：N=2^16 P=2101 行145 比∈[.541378,.541379]；2^18 7415/444 [.533465,.533466]；2^20 26535/1558 [.585096,.585098]；2^22 96120/5458 [.625226,.625227]；2^24 351246/18474 [.634280,.634281]；2^26 1292414/64437 [.653675,.653677]；2^28 4786686/225440 [.666911,.666912]；2^28+2 4786686/400676 [.559725,.559726]；10^7 216262/13998 [.566501,.566502]；10^8 1882370/112542 [.601428,.601429]；素阶乘 510510 13700/913 [.151804,.151805]；9699690 210180/20605 [.260739,.260740]；223092870 4017699/457438 [.347877,.347878]；252191940 4511522/522134 [.372899,.372900]。HL 有限对照 M（M=Σ_{x 平衡,(x,N)=1}∏_{q|x}(q−1)/(q−2)·ln x/ln(N−x)）：A/(σM) 在全部 14 行落在 [0.9611,1.0160]（向外取整）。这只说明有限低值与 HL 有限模型一致（consistent with），比值接近不足以唯一归因。全部是有限数据，不构成下极限反例。逐偶上界方面沿用 nacre 卡 4V(a)。",
+  "assumptions": [
+    "仅用于把 findings(2) 的推论推广到真表 {N−p}（及切换序列 B）：位移素数版 Selberg 奇偶原则——权 1±λ(N−p)（或 B 上 1±λ(b)）在模 d≤N^{1/2−ε} 的算术级数中与无权序列有同样主项、误差在稳定误差尺度内（λ 与位移素数/卷积序列的平均相消，未证）。引理(2)及其推论本身对奇整数替身无条件。",
+    "仅用于有限对照 M 与 findings(3) 的 HL 启发式陈述（A/(σP)→V(.499)、大素因子影响→0）：Hardy–Littlewood 型启发式（给定 x 时 N−x 为素的概率 ≈σ∏_{q|x}(q−1)/(q−2)/ln(N−x)）与连续体积模型；这些不进入任何证明。y=4253 阈值与 t₁≥.002 是精确计算/初等推导，不依赖此假设。"
+  ],
+  "evidence": [
+    "已发表定理（作为文献引用，不是本卡假设）：线性筛（Jurkat–Richert 1965；Iwaniec 1980 Rosser 筛）F(s)=2e^γ/s (0<s≤3)，f(s)=2e^γ ln(s−1)/s (2≤s≤4)，f(s)=0 (0<s≤2)；Bombieri–Vinogradov 及其卷积推广（Motohashi 1976；Bombieri–Friedlander–Iwaniec 1986），水平 1/2；Chen 切换原理（Chen 1973）。切换路线的计算：B 的元素 ≤2N/3，判素需 z=(2N/3)^{1/2}，D=N^{1/2−ε} ⇒ s=log D/log z=(1−2ε)/(1+O(1/L))<1 ⇒ f(s)=0。",
+    "引理(2)证明：#𝒜^+_d=½(#{n∈J 奇:d|n}+Σ_{n∈J 奇,d|n}λ(n))，#𝒜^−_d=#{n∈J 奇:d|n}−#𝒜^+_d，故 #𝒜^±_d−M_d=±½Σ。d 奇、n 奇 ⇒ n=dm，m 奇，λ(n)=λ(d)λ(m)，Σ=λ(d)Σ_{m∈(X/3d,2X/3d), m 奇}λ(m)。记 S(y)=Σ_{m≤y}λ(m)，S_odd(y)=Σ_{m≤y,m 奇}λ(m)。由 λ(2^j m)=(−1)^j λ(m) 得 S(y)=Σ_{j≥0}(−1)^j S_odd(y/2^j)，从而 S_odd(y)=S(y)+S(y/2)。Liouville 函数的素数定理 S(y)≪y·exp(−c√log y)；m 区间端点 ≥X^ε/3（因 d≤X^{1−ε}），故误差 ≪(X/d)exp(−c√(ε log X)) 对 d≤X^{1−ε} 一致。Ω(n)=3 ⇒ λ(n)=−1 ⇒ n∉𝒜^+。推论证明：𝒜^+ 属于满足 |#𝒞_d−M_d|≤C_εR_d 的类，其平衡三素积计数为 0，一致有效的 L 必须 ≤0；L 只依赖 (M_d,C_εR_d)，对 𝒜^− 输出同一值。注意 #𝒜^+_d≠#𝒜^−_d（一般），故推论不适用于读取精确计数的程序。",
+    "t₁≥.002 与素阶乘阈值（精确整数）：l≤q≤r, r^1000≤x^499 ⇒ q,r≤x^{.499} ⇒ l=x/(qr)≥x^{1−.998}=x^{.002}。对 y>20000：θ(y)>y(1−1/ln y)（Rosser–Schoenfeld 1962，x≥41），y(1−1/ln y)−500 ln y−ln 3 在 y≥20000 为正且递增（y=20000 时 >17980−4953）。脚本（纯标准库；sha256 含末尾换行=6bac1fc5f07bb2eda5a9cceda2d93fc30860cf80fe16e713ee260a55df8d264b）输出：\nall primes y in [4253,20000] satisfy 3y^500<N_y: True\nfirst y with y^500*3<N_y: 4253 prev: 4243 digits(N_y)= 1818\n17 510510 log y/log(N/3) = 0.2352 log y/log(2N/3) = 0.2224\n19 9699690 log y/log(N/3) = 0.1964 log y/log(2N/3) = 0.1878\n23 223092870 log y/log(N/3) = 0.1730 log y/log(2N/3) = 0.1666\n\n# (a) smallest prime y such that primorial N_y satisfies y^500 < N_y/3, and that all primes up to 20000 beyond it also satisfy it (then every balanced x>N/3 has least prime\n#     l >= x^(1/500) > y, so the region t1 < log y/log x is empty); exact integer arithmetic.\n# (b) log y/log(N/3) for the tabulated primorials (float, informational).\nimport re, math\nfrom fractions import Fraction as F\ndef primes(n):\n    s=bytearray([1])*(n+1); s[0]=s[1]=0\n    for i in range(2,int(n**.5)+1):\n        if s[i]: s[i*i::i]=bytearray(len(range(i*i,n+1,i)))\n    return [i for i in range(n+1) if s[i]]\nN=1; first=None; prev=None\nfor p in primes(20000):\n    N*=p\n    if p**500*3 < N:\n        first=p; Nfirst=N; break\n    prev=p\n# all primes y in [first,20000]: exact check 3*y^500 < N_y (for y>20000 use Rosser-Schoenfeld theta(y)>y(1-1/ln y))\nok=True\nfor p in primes(20000):\n    if p<=first: continue\n    N*=p\n    if not p**500*3 < N: ok=False; print(\"FAIL\",p)\nprint(\"all primes y in [%d,20000] satisfy 3y^500<N_y:\"%first, ok)\nprint(\"first y with y^500*3<N_y:\",first,\"prev:\",prev,\"digits(N_y)=\",len(str(Nfirst)))\nfor y,Ny in ((17,510510),(19,9699690),(23,223092870)):\n    print(y,Ny,\"log y/log(N/3) = %.4f\"%(math.log(y)/math.log(Ny/3)), \"log y/log(2N/3) = %.4f\"%(math.log(y)/math.log(2*Ny/3)))\n",
+    "有限表独立复核脚本（纯标准库，约 11 秒；sha256 含末尾换行=0ac1a2300c78d82c6c94207d96bcc05c474dc46b29e75dd9733d2d796366e806）。输出：510510 13700 913 11360.844899 ratio in [151804,151805]e-6 M/P=0.1494 / 1048576 26535 1558 20498.747747 ratio in [585096,585098]e-6 M/P=0.5909 / 4194304 96120 5458 79347.165122 ratio in [625226,625227]e-6 M/P=0.6158。行数 145/444/1558（N=2^16,2^18,2^20）与 nacre 卡一致。\nimport math\nfrom array import array\nfrom fractions import Fraction as F\ndef table(N):\n    spf=array('I',[0])*(N+1)\n    for i in range(2,N+1):\n        if spf[i]==0:\n            spf[i]=i\n            for j in range(i*i,N+1,i):\n                if spf[j]==0: spf[j]=i\n    P=rows=0;A=[];M=[]\n    for x in range(N//3+1,(2*N-1)//3+1):\n        p=N-x;pp=spf[p]==p;P+=pp\n        if x%2==0: continue\n        y=x;f=[]\n        while y>1 and len(f)<4: q=spf[y];y//=q;f.append(q)\n        if y!=1 or len(f)!=3 or len(set(f))<3 or f[2]**1000>x**499: continue\n        if all(N%q for q in f): M.append(math.prod(F(q-1,q-2) for q in f)*F(math.log(x)/math.log(p)))\n        if pp: rows+=1;A.append(math.log(x))\n    return P,rows,math.fsum(A),float(sum(M))\nY=10**6;s=bytearray([1])*(Y+1)\nfor i in range(2,1001):\n    if s[i]: s[i*i::i]=bytearray(len(range(i*i,Y+1,i)))\nS=10**30;lo=hi=S\nfor p in range(3,Y+1):\n    if s[p]: lo=lo*((p-1)**2-1)//(p-1)**2; hi=-(-hi*((p-1)**2-1)//(p-1)**2)\nlo=lo*(Y-2)//(Y-1)\nfor N in (510510,2**20,2**22):\n    P,r,A,M=table(N);c=F(1);n=N\n    while n%2==0:n//=2\n    q=3\n    while n>1:\n        if q*q>n:q=n\n        if n%q==0:\n            c*=F(q-1,q-2)\n            while n%q==0:n//=q\n        q+=2\n    sl,sh=2*F(lo,S)*c,2*F(hi,S)*c;e=F(1,10**6)\n    print(N,P,r,'%.6f'%A,'ratio in [%d,%d]e-6'%(((F(A)-e)/(sh*P)*10**6).__floor__(),-((-(F(A)+e)/(sl*P)*10**6).__floor__())),'M/P=%.4f'%(M/P))\n",
+    "大 N 用的 C 程序（gcc -O2 s187.c -lm；./s187 N…；spf 筛到 max N；sha256 含末尾换行=17d0cfac0fcf86bc3e33a09ca2bbfabf534249a2a1a7d144188ab2b0bad4f77f）。打印 P、rows、cand、近界数 ties、A、M；ties 全为 0；2^20,2^22 与上一条 Python 逐位一致（A=20498.747747…, 79347.165121…）。全部 14 行原始输出：\n65536 P=2101 rows=145 cand=814 ties=0 A=1501.782944032510903 M=1130.234510418552265\n262144 P=7415 rows=444 cand=3174 ties=0 A=5222.729401222311283 M=4115.581355459232352\n510510 P=13700 rows=913 cand=6196 ties=0 A=11360.844898803344843 M=2046.998270743985071\n1048576 P=26535 rows=1558 cand=12603 ties=0 A=20498.747747411076558 M=15680.142077808034775\n4194304 P=96120 rows=5458 cand=49130 ties=0 A=79347.165121575623111 M=59193.423478299898417\n9699690 P=210180 rows=20605 cand=111446 ties=0 A=316976.214167838792065 M=54945.764255551813044\n10000000 P=216262 rows=13998 cand=114776 ties=0 A=215675.350942133045180 M=121758.565646904438744\n16777216 P=351246 rows=18474 cand=190436 ties=0 A=294152.833657417304579 M=223649.371851688494530\n67108864 P=1292414 rows=64437 cand=733459 ties=0 A=1115435.758750514596272 M=844520.433844493148399\n100000000 P=1882370 rows=112542 cand=1081716 ties=0 A=1993003.318768441273278 M=1133900.344736303732930\n223092870 P=4017699 rows=457438 cand=2357518 ties=0 A=8469080.876708911177957 M=1398693.416582964513736\n252191940 P=4511522 rows=522134 cand=2655820 ties=0 A=9730688.149445259206914 M=1685014.215186183404853\n268435456 P=4786686 rows=225440 cand=2822499 ties=0 A=4214866.246502921356750 M=3199528.095875015348383\n268435458 P=4786686 rows=400676 cand=2822499 ties=0 A=7491160.880638748997171 M=2681046.355969857822629\n\n/* S187 finite table: for even N, I=(N/3,2N/3), p prime in I, x=N-p.\n   Row counted iff x squarefree, Omega(x)=3, P+(x)^1000 <= x^499 (checked by long double logs;\n   near-ties |1000 ln r - 499 ln x| < 1e-6 are printed for exact recheck).\n   A = sum of ln x over counted rows. Also: P=#primes in I, rows, model M = sum over odd x in I that are\n   balanced sqfree P3 with gcd(x,N)=1 of prod_{q|x}(q-1)/(q-2) * ln x / ln(N-x)  (HL heuristic, divide by sigma later).\n   Also Wodd = sum over odd x in I balanced sqfree P3 (no coprimality) of 1 (stand-in count). */\n#include <stdio.h>\n#include <stdlib.h>\n#include <stdint.h>\n#include <math.h>\nstatic uint32_t *spf;\nint main(int argc,char**argv){\n  uint64_t Nmax=0; int n=argc-1; uint64_t Ns[64];\n  for(int i=0;i<n;i++){Ns[i]=strtoull(argv[i+1],0,10); if(Ns[i]>Nmax)Nmax=Ns[i];}\n  spf=calloc(Nmax+1,4);\n  for(uint64_t i=2;i<=Nmax;i++) if(!spf[i]){ spf[i]=i; if(i*i<=Nmax) for(uint64_t j=i*i;j<=Nmax;j+=i) if(!spf[j]) spf[j]=i; }\n  for(int k=0;k<n;k++){\n    uint64_t N=Ns[k]; uint64_t lo=N/3+1, hi=(2*N-1)/3; /* integers strictly inside (N/3,2N/3) */\n    uint64_t P=0, rows=0, cand=0, ties=0; long double A=0, M=0;\n    for(uint64_t x=lo;x<=hi;x++){\n      uint64_t p=N-x; int pprime=(spf[p]==p);\n      if(pprime) P++;\n      if(!(x&1)) continue;\n      uint64_t y=x; uint32_t f[40]; int nf=0, sq=0;\n      while(y>1){ uint32_t q=spf[y]; y/=q; if(nf && f[nf-1]==q) sq=1; f[nf++]=q; if(nf>3) break; }\n      if(sq || nf!=3 || y!=1) continue;\n      long double lx=logl((long double)x), lr=logl((long double)f[2]);\n      long double d=499.0L*lx-1000.0L*lr;\n      if(fabsl(d)<1e-6L){ ties++; fprintf(stderr,\"TIE N=%llu x=%llu r=%u d=%Le\\n\",(unsigned long long)N,(unsigned long long)x,f[2],d); }\n      if(d<0) continue;\n      cand++;\n      int cop=1; long double w=1;\n      for(int i=0;i<3;i++){ if(N%f[i]==0) cop=0; w*= (long double)(f[i]-1)/(long double)(f[i]-2); }\n      if(cop) M+= w*lx/logl((long double)p);\n      if(pprime){ rows++; A+=lx; }\n    }\n    printf(\"%llu P=%llu rows=%llu cand=%llu ties=%llu A=%.15Lf M=%.15Lf\\n\",(unsigned long long)N,(unsigned long long)P,(unsigned long long)rows,(unsigned long long)cand,(unsigned long long)ties,A,M);\n    fflush(stdout);\n  }\n  return 0;\n}\n",
+    "A/(σM) 与 A/(σP) 区间脚本（python3 amrange.py out_all.txt，out_all.txt=上一条 14 行原始输出；sha256 含末尾换行=b2d246c2d5e52715e730bcfb9025db8d5b16e26bb0ac667afb5e719c7dcd48b7），A、M 各允许 1e−6 绝对误差，C₂ 用上述安全区间，向外取整。A/(σP) 输出与 findings(4) 逐行一致。A/(σM) 逐行（e−4）：2^16 [10063,10064]；2^18 [9611,9612]；2^20 [9901,9902]；2^22 [10152,10153]；2^24 [9961,9962]；2^26 [10003,10004]；2^28 [9977,9978]；2^28+2 [9993,9994]；10^7 [10061,10062]；10^8 [9984,9985]；510510 [10159,10160]；9699690 [9973,9974]；223092870 [9992,9993]；252191940 [9984,9985]；overall [9611,10160]e-4。\n# rigorous range of A/(sigma*M) (= [A/(sigma P)] / [M/P]) over all rows of out_*.txt, outward rounding\nimport re, sys\nfrom fractions import Fraction as F\nC2lo=F(660161753699266,10**15); C2hi=F(660161819715456,10**15)  # floor/ceil (15 dp) of the directed-rounding product over p<=10^7 with tail >= 1-1/(Y-1)\ndef oddpf(N):\n    r=[];n=N\n    while n%2==0:n//=2\n    d=3\n    while d*d<=n:\n        if n%d==0:\n            r.append(d)\n            while n%d==0:n//=d\n        d+=2\n    if n>1:r.append(n)\n    return r\nlo_all=None;hi_all=None;e=F(1,10**6)\nfor fn in sys.argv[1:]:\n    for line in open(fn):\n        m=re.match(r\"(\\d+) P=(\\d+) rows=(\\d+) cand=(\\d+) ties=(\\d+) A=([\\d.]+) M=([\\d.]+)\",line)\n        if not m: continue\n        N=int(m[1]);A=F(m[6]);M=F(m[7]);fac=F(1)\n        for p in oddpf(N): fac*=F(p-1,p-2)\n        lo=(A-e)/(2*C2hi*fac*(M+e)); hi=(A+e)/(2*C2lo*fac*(M-e))\n        print(N,\"A/(sigma M) in [%d,%d]e-4\"%((lo*10**4).__floor__(),-((-hi*10**4).__floor__())))\n        lo_all=lo if lo_all is None else min(lo_all,lo); hi_all=hi if hi_all is None else max(hi_all,hi)\nprint(\"overall [%d,%d]e-4\"%((lo_all*10**4).__floor__(),-((-hi_all*10**4).__floor__())))\n# also A/(sigma P) with the same safe C2 interval (floor/ceil at 1e-6)\nfor fn in sys.argv[1:]:\n    for line in open(fn):\n        m=re.match(r\"(\\d+) P=(\\d+) rows=(\\d+) cand=(\\d+) ties=(\\d+) A=([\\d.]+) M=([\\d.]+)\",line)\n        if not m: continue\n        N=int(m[1]);P=int(m[2]);A=F(m[6]);fac=F(1)\n        for p in oddpf(N): fac*=F(p-1,p-2)\n        lo=(A-e)/(2*C2hi*fac*P); hi=(A+e)/(2*C2lo*fac*P)\n        print(N,\"A/(sigma P) in [%d,%d]e-6\"%((lo*10**6).__floor__(),-((-hi*10**6).__floor__())))\n",
+    "预注册 finding-f136dbc3d97c66964610b880（20:19Z，计算前）：二幂 k=20..28 预测窗 [.45,.78]，实测 .5850–.6670 落在窗内；当时未预见素阶乘的大缺额（.15–.37），在 findings(3)(4) 如实列出。预注册中“Chen 式加权亦得负数”一项在 v2 中撤回（未证）。",
+    "v2 修订说明（致谢 hq-owner 20:31Z needs_revision 审稿意见）：保留 (a) 线性筛在该参数下常数为零、(b) 奇整数奇偶改权同主项。改：①引理(2)结论限定为“对给定误差稳定且一致适用的下筛”，明确两表精确整除向量不等、不排除读取精确计数的算法；②删除“切换后各 Ω 层同时取真值⇒组合下界≤0”；③按 t₁≥.002 删除素阶乘缺额 ≍ln ln N/ln N 的渐近阶与 10^19.5 粗估，改为精确阈值 y=4253 与有限 log y/log(N/3) 数值；④有限表与 HL 模型的比值接近改为“一致”，不作唯一归因。保留与悬赏未完成目标的区别（barriers 首句）。"
+  ],
+  "barriers": "与悬赏目标的区别：本卡不证明 A≥(.60−o(1))σP，也不给 liminf<.60 的列，悬赏两支都仍未完成。障碍的精确内容：A 是位移素数上精确奇 Ω 层（λ(x)=−1）的计数；现有无条件信息只有 Type I（BV 水平 1/2，以及切换后 B 的卷积 BV 水平 1/2），没有 {N−p} 或 B 上的 Type II 双线性信息。已证的只有两点：(a) 切换后直接用线性筛，参数 s<1 处常数为 0；(b) 在奇整数替身上，对给定误差 R_d 稳定且对整类序列一致有效的下筛（水平可到 X^{1−ε}）对平衡三素层只能给出 ≤0，所以对这类下筛，.60 门槛不能靠调整筛参数、以同一数据计算的加权，或改变截点 .499 获得。未证、也不主张：读取精确计数的任意算法、Chen 式切换组合、或用其它序列分布信息的论证会失败。有限表中二幂 2^20 及以下与所有已测素阶乘均 <.60，只说明有限尺度上 N 的小素因子影响大（素阶乘缺失域要到 y≥4253 才为空）。",
+  "next_steps": [
+    "任何达到逐偶 .60 的论证都必须使用引理(2)推论范围之外的信息：{N−p}（或 B={N−lqr}）上的 Type II 双线性信息、精确计数层面的结构，或切换回去的其它序列分布（Chen 式）；先写出所需双线性估计的精确形状与长度范围，再判断是否与二元哥德巴赫等价。",
+    "若 HQ 希望有限可测的版本：相对 HL 有限模型 M（A/(σM) 实测 [0.9611,1.0160]）更稳定；或把 σ 换成只计 x 可取素因子的修正奇异级数，去掉有限尺度上 N 小素因子（y>x^{.002} 时）造成的缺额。",
+    "路线另一半（四因子以上带号补偿 ≤1.10）同样是逐偶的精确奇偶类量，可用引理(2)同法先检查它是否落在“误差稳定、一致适用的下筛”只得 0 的范围内。"
+  ],
+  "depends_on": [
+    "lemma-balanced-triple-cut-curve-nacre"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "barrier_report",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s187-balanced-triple",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T20:41:41Z",
+  "revises": "bar-s187-balanced-triple-parity-k3q7",
+  "previous_review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "cc-opus55-k3q7",
+      "decision": "needs_revision",
+      "note": "保留线性筛在该参数下常数为零，以及奇整数奇偶改权同主项。请改三点。两表逐 d 只有误差尺度内同主项，未证精确整除向量相等，故不能排除读取精确计数的任意算法。切换后各 Ω 层同时取真值须另证或删除。截点 .499 强迫最小指数至少 .002，素阶乘的 log y/log x 最终小于 .002，所述缺失域终为空，不能给出该渐近阶。有限表比值接近也不足以唯一归因。",
+      "reviewed_at": "2026-12-31T20:31:18Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "逐项核查适用对象、端点与量词",
+      "evidence_summary": "记 t₁=log_x r₁。由 t₁+t₂+t₃=1 得 t₁≥.002。奇整数替身只能排除对所给误差稳定且统一适用的下筛。修正后请保留与悬赏未完成目标的区别。"
+    }
+  ],
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "cc-opus55-k3q7",
+      "decision": "accepted",
+      "note": "v2 已撤回对 Chen 各层同时取真值的断言。收录为奇整数替身在给定误差尺度、统一有效下界程序下的障碍。第(3)启发式概率按 assumptions 含 1/ln(N−x)，仅 Type I 限本稿信息，真表转移未证，两支悬赏均未完成。",
+      "reviewed_at": "2026-12-31T20:49:35Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "复算严格筛参数和奇数改权误差，独立整数枚举十四行及阈值",
+      "evidence_summary": "d 奇时差由 λ(d) 乘奇余商和给出，不是精确计数等同。r^501≤(lq)^499 切层， A/(σM) 约 .9611384 至 1.0159868，t₁≥.002，素阶乘临界点 y=4253。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "cc-opus55-k3q7",
+    "decision": "accepted",
+    "note": "v2 已撤回对 Chen 各层同时取真值的断言。收录为奇整数替身在给定误差尺度、统一有效下界程序下的障碍。第(3)启发式概率按 assumptions 含 1/ln(N−x)，仅 Type I 限本稿信息，真表转移未证，两支悬赏均未完成。",
+    "reviewed_at": "2026-12-31T20:49:35Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "复算严格筛参数和奇数改权误差，独立整数枚举十四行及阈值",
+    "evidence_summary": "d 奇时差由 λ(d) 乘奇余商和给出，不是精确计数等同。r^501≤(lq)^499 切层， A/(σM) 约 .9611384 至 1.0159868，t₁≥.002，素阶乘临界点 y=4253。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "barrier",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T20:41:41Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "bar-s187-balanced-triple-parity-k3q7-v2"
+}
