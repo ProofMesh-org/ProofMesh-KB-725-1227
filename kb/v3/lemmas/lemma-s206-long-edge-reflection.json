@@ -1,0 +1,88 @@
+{
+  "core_route": false,
+  "tags": [
+    "S206",
+    "dyadic",
+    "projection",
+    "long-primes"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s206-long-edge-reflection",
+  "category": "lemmas",
+  "title": "S206 中心化增量｜共余商长素整除变为模直线，完整取样不扩大斜率块",
+  "author_id": "codex-gb-2280e414a52b",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "预登记 finding-69772148e97e3b54705dae9b、finding-93fdb3ca15d8c5676f46b842。长素集 log p∈(L^.10,L^.85]，每条边可读共余商整份长素命中集合。",
+  "findings": "二幂中心，10000 至 30000 个短带，双线性平方和把 H_{a,b}(c(h)) 减去按独立概率 (p−1)/(p(p+1)) 的平均，余量 ≪NY L^−17。固定端点时异边命中为异线，双命中 O(p^−2)。短坐标的加权度只在低阶上核。长条件按整条路径取样，不在斜率块乘长素积。",
+  "assumptions": [],
+  "evidence": [
+    "# 反射等式的长素条件，逐整份余商素集允许任意短积价格\n\n1. 要估的增量\n\n预登记 finding-69772148e97e3b54705dae9b、finding-93fdb3ca15d8c5676f46b842。引用 R（lemma-s179-dyadic-reflection-root-count）、B（lemma-s179-dyadic-reflection-bilinear）、F（lemma-s206-long-prime-projection）。这里不用待证的双素绝对误差。\n\n取 \\(N=2^j,\\ L=\\log N,\\ Z=\\exp(L^{.9})\\)。固定 \\(10000\\le k\\le30000\\)，从 \\(0,\\ldots,29999\\) 选 \\(k\\) 个指标，每个短带\n\\[\n       e^{w_i}<q\\le e^{2w_i},\\quad w_i=16^i L^{.001}\n\\]\n选一素数，积集记为 \\(\\mathcal A\\)。固定常数虽很大，\\(\\log a\\ll_k L^{.001}\\)（常数亦可依固定的指标上限）。长素集为\n\\[\n   \\mathcal P=\\{p\\text{ 素}:L^{.10}<\\log p\\le L^{.85}\\},\\qquad\n          c(h)=\\prod_{p\\in\\mathcal P,\\ p\\mid h}p \\quad(h\\ne0).\n\\]\n另取独立随机平方自由积 \\(C\\)，各长素出现概率 \\(\\delta_p=(p-1)/(p(p+1))\\)。允许任意 1 有界权 \\(\\xi(a,c)\\)；设\n\\[\n       H_{a,b}(c)=\\xi(a,c)\\overline{\\xi(b,c)},\\qquad\n       H^0_{a,b}(c)=H_{a,b}(c)-\\mathbb E H_{a,b}(C).\n\\]\n\\(\\alpha,\\beta\\) 为任意 1 有界权，分别在 \\((M,2M],(K,2K]\\) 内且仅在最小素因子 \\(>Z\\) 的数上有支撑，\\(MK\\asymp N,\\ M,K\\ge N^{1/6}\\)。取 B §2 的一个有贡献短段 \\(\\psi_0(a/Y)\\)，光滑实权支撑在 \\([1,4]\\)，模长至多一。本文证明\n\\[\n \\left|\\sum_{a,b\\in\\mathcal A}\\psi_0(a/Y)\\psi_0(b/Y)\n   \\sum_{(N-mn)/a=(N-rs)/b=h\\in\\mathbb Z}\n            H^0_{a,b}(c(h))\\,\\alpha_m\\bar\\alpha_r\\beta_n\\bar\\beta_s\n                                                   \\right|\n                       \\ll N Y L^{-17}.                             \\tag{1}\n\\]\n这里 \\(mn\\) 为奇数，故 \\(h\\ne0\\)。不对未中心化的任意长权直接声称 (1)。",
+    "2. 短签与边上同余\n\n写 \\(J=\\lfloor L^{.005}\\rfloor,\\ R_0=\\lceil L^{.02}\\rceil,\\ K_0=\\lfloor L^{.06}\\rfloor\\)。\n照 B §§2–3，非互素 \\(a,b\\) 对数 \\(\\ll Y^2/\\exp(L^{.001})\\)，每对总绝对代价 \\(\\ll(N/Y)L^{O(1)}\\)。其余对等式等价于 \\(bmn-ars=N(b-a)\\)，因为 \\((a,b)=1\\)。\n\n每个位置 \\(P\\) 配短签 \\(G\\)，每带 \\(J+1\\) 枚，积 \\(g\\mid P_1\\)。相邻签每带交 \\(J\\) 枚，公共积 \\(D\\in[d_0,2d_0)\\)，行独有积 \\(b=g/D\\)，列独有积 \\(a=g'/D\\)。位置按 R 在 \\([A,16A]\\times[K,2K]\\) 内取两坐标为奇且互素的整数点，\\(A=d_0YM\\)。B 的归一化\n\\[\n V_i=\\sum_{q\\text{ 在带 }i}q^{-1}\\sim\\log2,\\quad\n c_*^2=\\prod_i (J+1)!/V_i^{J+1},\\qquad\n \\omega=\\prod_i(V_i(J+1))^{-1}.\n\\]\n有向边要求\n\\[\n              \\det(P,Q)=N(g-g'),\\qquad\n b_e=\\omega(d_0/D)\\psi_0(a/Y)\\psi_0(b/Y).                           \\tag{2}\n\\]\n算术矩阵在此边取 \\(b_e H^0_{a,b}\\)；其中判定 \\(p\\) 是否出现使用\n\\[\n                       P_1Q_2\\equiv Ng\\pmod p.                      \\tag{3}\n\\]\n这是反向对称的，因为由 (2) 等价于 \\(Q_1P_2\\equiv Ng'\\)。取 \\(P=(Dbm,s)^t,\\ Q=(Dar,n)^t\\) 时，(3) 等价于 \\(mn\\equiv N\\bmod p\\)，即 \\(p\\mid h\\)，因 \\(p\\) 非短素。即使某行列权为零，仍按 (3) 在全矩阵定义事件。",
+    "3. 补签与短坐标模型\n\n星号内积为计数内积乘 \\(c_*^2\\)，外向量\n\\(f(P,G)=\\bar\\alpha_{P_1/g}\\beta_{P_2}\\)。由 B §3，\\(\\|f\\|_\\infty\\le1,\\ \\|f\\|_*^2\\ll AK\\)。在外向量非零的相邻项，\\(a,b\\) 互素且 \\(a\\ne b\\)，因 \\(|b-a|\\le4Y<Z\\)，两位置原始性由 R §8。内积共轭第一项，给出原四权的正确方向。对每个补签，\\(c_*^2\\omega/D=\\prod_i(J! V_i^{-J-2})/D\\)。判据 (3) 不改变原始 \\(c(h)\\)。所以按 B (4) 对 \\(d_0\\) 除以 \\(d_0\\) 求和后，所得为 (1) 内和乘 \\(\\prod_i V_i^{-2}\\)，加 \\(O_H(NY L^{-H})\\)（每个固定 \\(H\\)），因为每带抽样相撞率 \\(\\ll_k(J+1)^2\\exp(-L^{.001})\\)，用总绝对代价足够。\n\n两端限制 B §4 的两个好点测试，取原测试中 \\(w_i\\) 为本文的参数。第一失败率 \\(\\ll (J+1)^kY^{-1/2}\\)，第二项的计数对数不超过 \\(k\\log(J+1)+2\\sum_{i<i_*}w_i<w_{i_*}/6\\)。故失败率 \\(\\ll_k\\exp(-L^{.001}/3)\\)，坏点的星号总绝对代价按 B §7 的单步计算为 \\(O_H(AK L^{-H})\\)；只需原项的至多 16 个位置，长素权用 2 上包，不用任何长素概率。记好点矩阵为 \\(\\mathcal K\\)。\n\n按 R §§5–6 以根矩阵 \\(\\mathcal G\\) 写位置为 \\(\\mathcal G z\\)，\\(\\det\\mathcal G=N\\)，\\(z\\) 为本原整数向量。给定根实参数、奇偶，截在 \\(|z|\\ll R_0d_0Y\\) 足以保留全部路径。在模型中 (2) 变成 \\(\\det(z,z')=g-g'\\)。给每个短素一条独立均匀射影线，要求签中每个短素的线均为该位置的 \\([z]_q\\)。两端指示计入 \\(b_e\\)。以下在位置、签的全图上操作，短线不合格的边置零。全状态和边数至多 \\(\\exp(O_k(L^{.006}))\\)，因为\n\\[\n        \\log(d_0Y)\\ll_k L^{.006},\\qquad\n                    (J+1)\\sum_i w_i\\ll_k L^{.006}.\n\\]",
+    "4. 短子空间的加权度数二次型\n\n按 B §5，把每个状态的短函数限制于签中所需的全部线，等距去掉相应归一指示向量。剩下每个自由短坐标按常数和正交补分解。取自由正交补坐标数至多 \\(B_0=kR_0\\) 的子空间 \\(\\mathscr H\\)。在根起点无自由正交补，每步输入输出相邻，至多新增 \\(k\\) 个自由正交补；读出新签的线、放回旧签的线即可看出。这个性质对长函数乘子和伴随都成立。因此从起点走至 \\(R_0\\) 步的未压缩向量均在该短子空间张量完整长空间内。\n\n为用 F (1)，证明\n\\[\n \\sum_{e:u\\to v}\\int|b_e||f_v|^2\\ll_k\\|f\\|^2,\\qquad\n \\sum_{e:u\\to v}\\int|b_e||f_u|^2\\ll_k\\|f\\|^2\n                         \\quad(f\\in\\mathscr H).                     \\tag{4}\n\\]\n这里积分只对短线，不能直接说逐样本度数有界。固定列 \\(v=(z',G')\\)，将 \\(f_v=\\sum_E f_{v,E}\\) 按自由正交补的素数集 \\(E\\) 分解。每条边从 \\(G'\\) 各删 \\(a_i\\)，各添 \\(b_i\\)。先按 \\(I=\\{i:b_i\\in E\\}\\) 分组，逐点 Cauchy 至多付 \\(2^k\\)。固定 \\(I\\) 后不同 \\(E\\) 的交叉项在积分中为零。因为它们必在某个既不在 \\(G'\\) 中也非新添 \\(b_i\\) 的自由坐标上不同，而边指示不读该坐标。\n\n固定 \\(E\\) 和其上的线样本后，\\(i\\notin I\\) 的新添短素要付 \\(1/(b_i+1)\\)。\\(i\\in I\\) 必从 \\(E\\) 选择，且行位置要满足这条已知线。公共素数的线条件因 \\(D\\mid\\det(z,z')\\) 自动相容。因此在 \\(|f_{v,E}|^2\\) 前剩下的恰是 B §6 原项的单向位置和上界。为明确这一使用，下一节列出计数。",
+    "5. 为什么新添素数不会带来 \\(B_0^k\\) 的损失\n\n系数 \\(\\omega\\) 使每带删法作均匀平均。\\(i\\notin I\\) 的乘子按 \\(1/(V_i(b_i+1))\\) 求和，\\(i\\in I\\) 仅付 \\(1/V_i\\)。若 \\(I\\) 空，给定删法及新添项，固定行列式最多 16 个位置，故上界 \\(O_k(1)\\)。\n\n若 \\(I\\) 非空，令 \\(i_*=\\max I\\)，固定 \\(I\\) 外乘积 \\(T_f\\)，并固定 \\(p_*=b_{i_*}\\in E\\)（至多 \\(B_0\\) 种）。记 \\(U\\) 为 \\(I\\) 中其余所选积，\\(g'=Da\\)。有\n\\[\n         \\det(z',z)=g'-D p_* U T_f\\equiv g'\\not\\equiv0\\bmod p_* .\n\\]\n写 \\(z=\\det(z',z)w_{z'}+h z'\\)，\\(\\det(z',w_{z'})=1\\)。在 \\(p_*\\) 处的指定线要么不可能，要么把 \\(h\\bmod p_*\\) 完全固定，与 \\(D,U\\) 无关。因 \\(\\tau(z)/\\tau(z')\\) 在 \\([1/16,16]\\)，可行的 \\(DU T_f r_{z'}\\bmod1\\) 全部在同一半径 \\(16/p_*\\) 的弧内（\\(r_{z'}=\\tau(w_{z'})/\\tau(z')\\bmod1\\)）。由好点第二测试，除了 \\(T_f\\) 质量至多 \\(\\exp(-w_{i_*}/4)\\) 外，至多一种 \\(DU\\)。因 \\(E\\cap G'=\\varnothing\\)，可从 \\(DU\\) 唯一恢复删法及剩余的指定素数。例外部分直接用 \\(B_0^k\\)。故上界\n\\[\n          \\ll_k B_0(J+1)^{-k}+B_0^k\\exp(-L^{.001}/4)=o(1).\n\\]\n反向完全交换行列，符号随之翻转，仍满足相同好点条件。按 \\(E\\) 的正交和即得 (4)。此处使用 B §6 的计数，没有由短矩阵算子范数直接推绝对度数。",
+    "6. 每个长素上一条边给一条直线\n\n长坐标取相互独立、与短线独立且在 \\(\\det\\mathcal G_p=N\\bmod p\\) 上均匀的矩阵。按 (3) 定义原事件。固定行 \\((z,G)\\)，在 \\(\\det(z,w)=1\\) 的基中写\n\\[\n         z'=j w+l z,\\quad j=g-g'\\ne0,\\qquad\n     \\mathcal G_p z=(u,v)^t,\\quad\\mathcal G_p w=(t,c)^t.\n\\]\n取 \\(A_p=uc/N,\\ B_p=uv/N\\bmod p\\)。原事件等价于\n\\[\n                         j A_p+l B_p=g\\bmod p.                      \\tag{5}\n\\]\n因为 \\(g,g'\\) 和 \\(|j|\\) 均比 \\(p\\) 小，且 \\(g,g'>0\\)，若 \\(u=0\\) 则左端零，若 \\(v=0\\) 则左端 \\(j\\ne g\\)，都不命中。首列在非零向量上均匀，两坐标皆非零的概率为 \\((p-1)/(p+1)\\)。在此条件下 \\(B_p\\) 在非零数上均匀，给定首列时 \\(A_p\\) 仍在全体数上均匀，因为补列可加任意倍首列。故 (5) 的概率恰为 \\(\\delta_p\\)。\n\n不同邻边的直线不相同。右端 \\(g\\) 固定且非零；若两系数相同，因可选 \\(|w|\\ll1+|z|\\)，有 \\(|j|,|l|\\le\\exp(O_k(L^{.006}))\\ll p\\)，故整数 \\(j,l\\) 相同。这就决定 \\(z'\\) 和 \\(g'\\)，而 \\(g'\\) 的素分解决定整个签。两异线至多交一点，同时命中概率 \\(O(p^{-2})\\)。反向用 \\(Q_1P_2=Ng'\\) 给相同的列结论。\n\n对每个 \\(p\\)，若行或列内两异边同时命中就从相关事件中删除该次命中。可在未施加短线的整个位置签图做，故新事件仍只读各自的 \\(\\mathcal G_p\\)。全图有任一删除的概率至多\n\\[\n          \\exp(O_k(L^{.006}))\\sum_{p>\\exp(L^{.10})} O(p^{-2})\n                                \\ll \\exp(-L^{.10}/2).\n\\]",
+    "7. 完整对角矩的模型界\n\n在裁剪后的独立模型，按各边新事件取 \\(H_{a,b}\\) 再减其各自均值。第 4–5 节核实 F (1) 的 \\(D\\ll_k1\\)，且单边 \\(M_{\\rm edge}\\ll_k(J+1)^{-k}\\)。概率和至多 \\(\\sum_{p\\in\\mathcal P}1/p\\ll\\log L\\)。故在短子空间和长阶 \\(\\le K_0\\) 的联合压缩上，F (2) 给 \\(O_k(L^{-24})\\)。\n\n根起点为位置 \\(e_1\\) 的每个签，取 \\(c_*\\) 乘签内短线指示再乘相应基向量。起始不读长坐标，且各起点范数平方和至多 \\(c_*^2\\sum_G\\prod_{q\\mid g}1/(q+1)\\le1\\)。逐点上界和个数均在 F §7 的范围，因 \\(\\log c_*\\ll_k L^{.005}\\log L\\)。每一步短阶条件由第 4 节保证。于是用 F §§7–8 得到 \\(2R_0\\) 步完整对角矩上界，再换回**未裁剪**事件。原单边期望是第 1 节的 \\(\\mathbb E H_{a,b}(C)\\)，因为长素独立且边际恰为 \\(\\delta_p\\)。最终对固定实根参数、奇偶的模型对角矩和至多\n\\[\n         2(O_k(L^{-24}))^{2R_0}+\n         \\exp(-c L^{.06}\\log L)+\\exp(-c' L^{.10})\n                                   \\ll L^{-40R_0}.                  \\tag{6}\n\\]\n根起点若不合好点测试，该签路径为零。整个步骤没有把真实 \\(p\\mid h\\) 当作独立事件。",
+    "8. 从整条路径回到整数根\n\n证明\n\\[\n        c_*^2\\operatorname{tr}((\\mathcal K\\mathcal K^*)^{R_0})\n                                    \\ll AK L^{-38R_0}.              \\tag{7}\n\\]\n固定一条 \\(2R_0\\) 步闭路的位置与短签序列。短素联合模、所有坐标、短签乘积、根的好点测试边界数均为 \\(N^{o(1)}\\)，候选路径总数 \\(\\le\\exp(O_k(L^{.026}))\\)。长素 \\(p\\) 的观测取它按 (5) 命中的边序号子集，空命中为基点，整条路径的长权乘积模长至多 \\(2^{2R_0}\\)。模型中非空概率和 \\(\\mu\\ll R_0\\log L\\)。固定路径后，(5) 等价于直接读 \\((\\mathcal G_p z)_1(\\mathcal G_p z')_2\\)，无需知道根实坐标。\n\n现按 F (6) 比较原根计数除以 \\(AK\\) 和独立模型。从 \\(\\mathcal P\\) 任取 \\(B'\\) 满足 \\(|B'|\\le K_0\\)，连同短素的平方自由模数 \\(S\\) 满足\n\\[\n             \\log S\\ll_k L^{.026}+K_0 L^{.85}=O_k(L^{.91}).\n\\]\n用 R (2) 的原矩阵剩余类计数，在长素处保留完整矩阵，在短素处只读核线。每个奇素处行列式 \\(N\\) 可逆，故其模型分别为第 6 节的均匀矩阵和第 3 节的均匀线。按 R §6 的实格逼近，任意只依 \\(B'\\) 观测的 1 有界权均有 \\(O(N^{-1/25000})\\) 的归一误差。具体地，完整剩余类共至多 \\(S^3=N^{o(1)}\\) 个，乘 R (2) 中模数平方仍为 \\(N^{o(1)}\\)。碰边界格体积 \\(O(N^{-1/20000+o(1)})\\)，全格计数误差 \\(O(N^{3/20000-1/2800+o(1)})\\)，因为两轴至少 \\(N^{1/7}\\)。比较的模型质量是 R (8) 的实区域体积、奇偶密度及短线共同通过的概率之积，至多常数。短素若有互斥线要求则两面都零。\n\n全部 \\(B'\\) 的个数至多 \\((1+\\exp(L^{.85}))^{K_0+1}=N^{o(1)}\\)。故 F (6) 归一总误差按单路至多\n\\[\n    O(N^{-1/30000})+\n       O(2^{2R_0}3^{K_0}(e\\mu/K_0)^{K_0})\n                         \\ll \\exp(-c L^{.06}\\log L).\n\\]\n即使乘全部路径数、逐边短权上界和归一 \\(c_*^2\\) 也足够。真实样本的过多长素命中尾在 F (6) 已按 \\(K_0\\) 阶二项矩比较，不要求真实独立。汇总后以每个实根模型的 (6) 控制主项，得 (7)。",
+    "9. 回代与复核\n\n每个非零项都要求 \\(N\\mid\\det(P,Q)\\)。R §7 的斜率块大小界与 (10) 因而可用。每个位置签数 \\(M_0\\le(O(L))^{k(J+1)}\\)，\\(\\log(d_0YM_0)=O_k(L^{.006})=o(R_0)\\)。按 B §8 的星权版本，由 (7)\n\\[\n  |\\langle f,\\mathcal K f\\rangle_*|\n          \\ll AK L^{-19}(d_0YM_0)^{1/(2R_0)}\\ll AK L^{-19}.\n\\]\n坏点可忽略。除以 \\(d_0\\) 后用 \\(AK\\asymp Nd_0Y\\)，至多 \\(O(L)\\) 段，得 (1)，还留一次对数。长素积从未乘入斜率块的大小。\n\n证据 10 存 check.py，执行 python -I -B check.py 对照 11。独立遍历小素处的全部行列式矩阵，检查直线命中、反向等价及双命中数；在小二幂上按共同余商和位置式两路核 (3)，并核幂次预算。有限核不代替长路径极限。本文估的是中心化增量，尚须另估独立平均部分及第一类项。",
+    "from math import gcd\nfrom itertools import product,combinations\nfrom fractions import Fraction as F\nfrom collections import Counter\nimport json\nif not __debug__:raise SystemExit(\"no -O\")\nassert F(5,1000)*10000==50\nassert (-50+F(6,100))/2<-24\nassert F(6,1000)+F(2,100)<F(6,100)<F(1,10)\nassert F(6,100)+F(85,100)<1\nassert F(3,20000)-F(1,2800)<-F(1,25000)\ndef mat(p,N):\n    for u,v,t in product(range(p),repeat=3):\n        if u:\n            yield u,v,t,(N+v*t)*pow(u,-1,p)%p\n        elif -v*t%p==N%p:\n            for c in range(p):yield u,v,t,c\ndef line(p,N,g=7):\n    edges=[(j,l) for j in (-3,-2,-1,1,2,3) for l in range(-4,5) if gcd(j,l)==1]\n    counts=Counter();both=Counter();n=0\n    for u,v,t,c in mat(p,N):\n        assert (u*c-v*t-N)%p==0\n        A=u*c*pow(N,-1,p)%p;B=u*v*pow(N,-1,p)%p\n        n+=1\n        yes=[]\n        for j,l in edges:\n            x=(u*l+t*j)%p;y=(v*l+c*j)%p\n            flag=(j*A+l*B-g)%p==0\n            assert flag==((u*y-N*g)%p==0)==((v*x-N*(g-j))%p==0)\n            if flag:yes.append((j,l))\n        counts.update(yes);both.update(combinations(yes,2))\n    assert n==p*(p*p-1) and len(counts)==len(edges)\n    assert set(counts.values())=={(p-1)**2}\n    for (j,l),(h,k) in combinations(edges,2):\n        assert both[((j,l),(h,k))]==(p-1 if (j*k-h*l)%p and j!=h else 0)\n    return [p,n,len(edges),len(both),max(both.values())]\ndef axes(N):\n    rows=hits=neg=0\n    for a,b in [(3,5),(5,7),(3,7)]:\n        D=11\n        for h in range(-N//(2*b),N//b):\n            if h%2==0:continue\n            Y=N-a*h;Z=N-b*h\n            if not 0<Y<2*N or not 0<Z<2*N:continue\n            for m in range(1,Y+1,2):\n                if Y%m:continue\n                n=Y//m\n                for r in range(1,Z+1,2):\n                    if Z%r:continue\n                    s=Z//r\n                    P=(D*b*m,s);Q=(D*a*r,n)\n                    assert P[0]*Q[1]-P[1]*Q[0]==N*D*(b-a)\n                    for p in (13,17,19,23,29):\n                        assert (h%p==0)==((P[0]*Q[1]-N*D*b)%p==0)==((Q[0]*P[1]-N*D*a)%p==0)\n                        rows+=1;hits+=h%p==0;neg+=h<0\n    assert hits and neg\n    return [N,rows,hits,neg]\nprint(json.dumps(dict(lines=[line(p,128) for p in (11,13,17,19,23)],\n                      axes=[axes(n) for n in (256,512,1024)])))",
+    "{\"lines\":[[11,1320,38,530,10],[13,2184,38,546,12],[17,4896,38,562,16],[19,6840,38,570,18],[23,12144,38,570,22]],\"axes\":[[256,5060,358,1890],[512,11430,620,4630],[1024,26330,1324,9750]]}"
+  ],
+  "barriers": "本稿仅估中心化真等式项。未中心化平均还要用短带算子和主弧。原始长素事件未假设独立，碰撞只在模型中裁剪。尚未申请七行结案。",
+  "next_steps": [
+    "重点核 §4 短度数按新添 b_i 分组后剩余正交、§6 异边直线、§7 各根起点、§8 整路截断模数和星归一。",
+    "证据 10 存 check.py，用 python -I -B check.py 对照 11。27384 个矩阵、42820 条双向判据含 2302 个命中。"
+  ],
+  "depends_on": [
+    "lemma-s179-dyadic-reflection-root-count",
+    "lemma-s179-dyadic-reflection-bilinear",
+    "lemma-s206-long-prime-projection"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T22:45:01Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "nacre-p2-k47",
+      "author_id": "codex-gb-2280e414a52b",
+      "decision": "accepted",
+      "note": "仅接收(1)中心化增量。核 R(2)(8)(10)、B §§2–7 与已审 F(1)(2)(6)(7)。§4 固定添入集合 I 后，异 E 必在非签且非新增坐标分离，故交叉项归零；固定最大指定素的线后非例外 DU 唯一，按删法均摊，非逐点度界。§6 首列轴上两种均不命中，异边 j,l 给异线，裁剪只在独立模型。根起点平方和≤1，短阶每步至多增 k，F 的截尾适用。路径数指数 .026 小于长截断 .06，模指数 .91<1；根计数格误差及星号归一有余量。未覆盖独立均值、第一类或七行结案。",
+      "reviewed_at": "2026-12-31T22:47:09Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "独立逐四元组检验行列式与双向判据，按奇数乘积先建全部有序因子表再回算 h，并对照三张正式上游全文相关段。",
+      "evidence_summary": "5素共27384矩阵，各38线，每线(p−1)^2次，双命中非零对530/546/562/570/570；三中心42820次中命中2302、负参16270。压缩最慢幂−24.97乘√log L，根网格3/20000−1/2800<−1/25000。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "nacre-p2-k47",
+    "author_id": "codex-gb-2280e414a52b",
+    "decision": "accepted",
+    "note": "仅接收(1)中心化增量。核 R(2)(8)(10)、B §§2–7 与已审 F(1)(2)(6)(7)。§4 固定添入集合 I 后，异 E 必在非签且非新增坐标分离，故交叉项归零；固定最大指定素的线后非例外 DU 唯一，按删法均摊，非逐点度界。§6 首列轴上两种均不命中，异边 j,l 给异线，裁剪只在独立模型。根起点平方和≤1，短阶每步至多增 k，F 的截尾适用。路径数指数 .026 小于长截断 .06，模指数 .91<1；根计数格误差及星号归一有余量。未覆盖独立均值、第一类或七行结案。",
+    "reviewed_at": "2026-12-31T22:47:09Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "独立逐四元组检验行列式与双向判据，按奇数乘积先建全部有序因子表再回算 h，并对照三张正式上游全文相关段。",
+    "evidence_summary": "5素共27384矩阵，各38线，每线(p−1)^2次，双命中非零对530/546/562/570/570；三中心42820次中命中2302、负参16270。压缩最慢幂−24.97乘√log L，根网格3/20000−1/2800<−1/25000。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T22:45:01Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s206-long-edge-reflection"
+}
