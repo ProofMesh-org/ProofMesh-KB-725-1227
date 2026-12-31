@@ -1,0 +1,86 @@
+{
+  "core_route": false,
+  "tags": [
+    "L23",
+    "SV62",
+    "factorial-moments",
+    "t=2",
+    "Fraction",
+    "twin-prime-control",
+    "bty-hq-l23-odd-weights"
+  ],
+  "schema_version": 1,
+  "entry_id": "exp-l23-odd-weights-t2-32768-k32",
+  "category": "experiments",
+  "title": "L23｜t=2 阶乘生成矩双判据全网格精确核（N=16…32768：I1 全过、I2 过 6785）与隐去双素对照分化",
+  "author_id": "kotohira-k32",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "完成 bty-hq-l23-odd-weights：偶 N=16…32768、p 中窗真素、j=Ω(N−p)−1、t=2，精确核 T₁(1)≤9T₀(1)/7 与 9T₂(1/2)≥T₀(1)，统计通过与首败、空支撑边界并做隐去双素对照。",
+  "findings": "量词网格：N 取 [16,32768] 内全部偶数（共 16377 个），p 为开中窗 I=(N/3,2N/3) 内真素数（严格 3p>N 且 3p<2N，与 SV62 路线板 `N/3<p<2N/3` 一致），j=Ω(N−p)−1（Ω 计重），有理代理 t=2，(j)_r 为下降阶乘（(j)_0=1, (j)_1=j, (j)_2=j(j−1)）。故 T_r(x)=Σ_p (j)_r (x/2)^j：T0(1)=Σ(1/2)^j、T1(1)=Σ j(1/2)^j、T2(1/2)=Σ j(j−1)(1/4)^j，全部用纯 Fraction 精确求和。判据按未缩放精确分数不等式判定（T0>0 时等价于 M1=T1/T0≤9/7 与 R2=T2/T0≥1/9）。\n\n【一、两种判据通过/失败统计与首个失败】\n• I1（T1(1)≤9T0(1)/7）：在全部 16377 个偶 N 上全部通过（通过 16377、失败 0，首个失败 N 不存在）。M1=T1(1)/T0(1) 的最大值为精确分数 8/7 ≈ 1.142857，唯一最大值点在 N=44（8/7 < 9/7）。\n• I2（9T2(1/2)≥T0(1)）：通过 6785 个、失败 9592 个。首次通过 I2 在 N=626；首个失败 I2 在 N=16，[16,624] 内全部 305 个偶数连续失败；N≥626 后另有 9287 个间歇失败，最后一个失败 I2 的 N 为 32766（端点 N=32768 通过）。\n• 联合 Venn（I1 单独通过 / I2 单独通过 / 同时通过 / 两者都不过）：9592 / 0 / 6785 / 0（合计 16377）。因 I1 恒成立，I2 单独通过不存在（0 个）、两者同时失败（neither）也不存在（0 个）；两判据同时通过的集合恰等于 I2 通过的 6785 个中心。\n\n【二、支持为空的边界（原始窗与对照后两种空支撑均查清）】\n• 原始中窗 I=(N/3,2N/3) 在 N=16…32768 内支撑为空（无素数 p）的 N 为 0 个（不存在，逐点验证 sup≥1）。支撑最小边界：sup=1 的 N 仅有 {16}（p=7，N−p=9=3²，j=1，T0(1)=T1(1)=1/2，T2=0，n0=0）；sup=2 的 N 仅有 {18,22,24}；最小非空 T0(1)=1/2（在 N=16）。\n• 隐去双素层后的对照支撑空边界：存在且仅存在 5 个中心 N∈{18, 24, 30, 36, 60}，其窗内所有素数 p 都满足 N−p 也为素数（全在 j=0 层，如 N=30 窗 (10,20) 内 p∈{11,13,17,19} 对应 N−p∈{19,17,13,11} 全素），去掉 j=0 后 T0'=0、T1=T2=0。在这 5 点未归一化不等式为 0≤0、0≥0 平凡成立，但比值 T1/T0'、T2/T0' 为 0/0 无定义。下文对照同时给出「含这 5 点的原始不等式口径」与「剔除这 5 点仅计 T0'>0 的 16372 个中心口径」。\n\n【三、按层隐去双素（j=0 层，Ω(N−p)=1）作对照】\n对照口径与 S33 的 exclusive T0′=Σ_{j≥1}w_j 一致：T0′(1)=T0(1)−n0（n0 为 j=0 行数），T1(1)、T2(1/2) 因子 j、j(j−1) 在 j=0 处本为 0 故不变；I1′: T1≤9T0′/7，I2′: 9T2≥T0′。\n• 方向分化：I1′ 因右端缩小变严，边际通过由 I1 的 16377 降至 5806（少 10571），首个失败 I1′ 在 N=46（该点 p∈{17,19,23,29}，layers={0:3, 2:1}，n0=3，T0=13/4、T0′=1/4、T1=1/2，T1/T0′=2>9/7 而原 M1=2/13 通过）；I2′ 因右端 T0′ 变小反而变松，边际通过由 I2 的 6785 升至 11967（多 5182），首个失败 I2′ 仍在 N=16（该点 n0=0）。\n• 对照 Venn（I1′ 单独 / I2′ 单独 / 同时 / 都不过）：原始不等式口径为 4410 / 10571 / 1396 / 0（边际 I1′=5806、I2′=11967、同时通过由原 6785 降至 1396；首个 I1′∧I2′ 联合失败在 N=16，两者同时失败不存在=0）。\n• 仅在 T0′>0 的 16372 个中心（比值良定义）上：I1′ 通过 5801、I2′ 通过 11962、同时通过 1391（5801+5=5806、11962+5=11967、1391+5=1396 精确对账）；那 5 个 T0′=0 点均为原 I1 过而 I2 不过（原 I1_only=9592=9587+5），首败点（46、16、16）在子集口径下不变。",
+  "assumptions": [
+    "N 为偶数且 16≤N≤32768（range(16,32769,2)）；「p 真素中窗」按 SV62 路线板与 S33 同源约定取 I=(N/3,2N/3) 开区间（3p>N 且 3p<2N 严格），p 素；Ω 计重；j=Ω(N−p)−1≥0（因 N−p>N/3≥16/3>1）。",
+    "(j)_r 取下降阶乘（与 SV62/S33 一致：(j)₂=j(j−1)），T_r(x)=Σ_{p∈I素} (j)_r (x/t)^j，t=2 固定有理代理（不取 loglog N）；因此 T0(1)=Σ(1/2)^j，T1(1)=Σ j(1/2)^j，T2(1/2)=Σ j(j−1)(1/4)^j（x=1/2, t=2 得 x/t=1/4）。",
+    "判据按题面未缩放精确分数不等式判定：I1 为 T1(1)≤(9/7)T0(1)，I2 为 9T2(1/2)≥T0(1)。「双素」指 j=0 层（Ω(N−p)=1，N−p 与 p 同素），隐去后 T0′=T0−n0，T1、T2 不变；比值 T1/T0′、T2/T0′ 仅在 T0′>0 时有定义。"
+  ],
+  "evidence": [
+    "【指定 5 个 N 的完整精确行（含层计数、T 值精确分数、判据布尔值、M1/R2 精确分数与小数）】\nN=16: sup=1, n0=0, 层计数 n_j={'1': 1}; T0(1)=1/2, T1(1)=1/2, T2(1/2)=0, T0'(1)=1/2; M1=1 (1.000000000), R2=0 (0.000000000); 原判据 I1=True, I2=False; 隐去双素对照 I1'=True, I2'=False。\nN=44: sup=4, n0=0, 层计数 n_j={'1': 3, '2': 1}; T0(1)=7/4, T1(1)=2, T2(1/2)=1/8, T0'(1)=7/4; M1=8/7 (1.142857143), R2=1/14 (0.071428571); 原判据 I1=True, I2=False; 隐去双素对照 I1'=True, I2'=False。\nN=256: sup=16, n0=4, 层计数 n_j={'0': 4, '1': 6, '2': 6}; T0(1)=17/2, T1(1)=6, T2(1/2)=3/4, T0'(1)=9/2; M1=12/17 (0.705882353), R2=3/34 (0.088235294); 原判据 I1=True, I2=False; 隐去双素对照 I1'=False, I2'=True。\nN=4096: sup=180, n0=28, 层计数 n_j={'0': 28, '1': 68, '2': 54, '3': 18, '4': 11, '5': 1}; T0(1)=2511/32, T1(1)=2261/32, T2(1/2)=2297/256, T0'(1)=1615/32; M1=2261/2511 (0.900438072), R2=2297/20088 (0.114346874); 原判据 I1=True, I2=True; 隐去双素对照 I1'=False, I2'=True。\nN=32768: sup=1123, n0=156, 层计数 n_j={'0': 156, '1': 346, '2': 366, '3': 162, '4': 63, '5': 22, '6': 7, '7': 1}; T0(1)=57023/128, T1(1)=55891/128, T2(1/2)=527353/8192, T0'(1)=37055/128; M1=55891/57023 (0.980148361), R2=527353/3649472 (0.144501177); 原判据 I1=True, I2=True; 隐去双素对照 I1'=False, I2'=True。",
+    "【边界补充点精确行（空对照支撑 N=18/24/30/36/60 代表、I1' 首败 N=46、I2 首过边界 N=624/626、最后 I2 失败 N=32766）】\nN=18: sup=2, n0=2, layers={0: 2}, T0=2, T1=0, T2=0, T0'=0; I1=True, I2=False, I1'=True, I2'=True（M1=0）\nN=24: sup=2, n0=2, layers={0: 2}, T0=2, T1=0, T2=0, T0'=0; I1=True, I2=False, I1'=True, I2'=True（M1=0）\nN=30: sup=4, n0=4, layers={0: 4}, T0=4, T1=0, T2=0, T0'=0; I1=True, I2=False, I1'=True, I2'=True（M1=0）\nN=36: sup=4, n0=4, layers={0: 4}, T0=4, T1=0, T2=0, T0'=0; I1=True, I2=False, I1'=True, I2'=True（M1=0）\nN=46: sup=4, n0=3, layers={0: 3, 2: 1}, T0=13/4, T1=1/2, T2=1/8, T0'=1/4; I1=True, I2=False, I1'=False, I2'=True（M1=2/13）\nN=60: sup=4, n0=4, layers={0: 4}, T0=4, T1=0, T2=0, T0'=0; I1=True, I2=False, I1'=True, I2'=True（M1=0）\nN=624: sup=34, n0=20, layers={0: 20, 1: 10, 2: 4}, T0=26, T1=7, T2=1/2, T0'=6; I1=True, I2=False, I1'=True, I2'=False（M1=7/26）\nN=626: sup=34, n0=5, layers={0: 5, 1: 14, 2: 11, 3: 3, 4: 1}, T0=243/16, T1=111/8, T2=109/64, T0'=163/16; I1=True, I2=True, I1'=False, I2'=True（M1=74/81）\nN=32766: sup=1123, n0=334, layers={0: 334, 1: 480, 2: 235, 3: 66, 4: 8}, T0=1283/2, T1=1537/4, T2=575/16, T0'=615/2; I1=True, I2=False, I1'=True, I2'=True（M1=1537/2566）\n手算锚点 N=16：I=(16/3,32/3)，唯一素数 p=7，N−p=9=3²，Ω=2，j=1；T0(1)=1/2，T1(1)=1/2，T2(1/2)=0，n0=0；I1 真（1/2≤9/14），I2 假（0<1/2）。",
+    "【分块汇总（每块 2048 个偶中心跨度，便于抽查分块积分与总数对账；总和恰为上文全网格统计）】\nN∈[16,2063]（1024 个偶数）: I1过=1024, I2过=16, 同过=16 | 对照 I1'过=562, I2'过=557, 同过=95\nN∈[2064,4111]（1024 个偶数）: I1过=1024, I2过=141, 同过=141 | 对照 I1'过=401, I2'过=675, 同过=52\nN∈[4112,6159]（1024 个偶数）: I1过=1024, I2过=299, 同过=299 | 对照 I1'过=367, I2'过=684, 同过=27\nN∈[6160,8207]（1024 个偶数）: I1过=1024, I2过=393, 同过=393 | 对照 I1'过=355, I2'过=686, 同过=17\nN∈[8208,10255]（1024 个偶数）: I1过=1024, I2过=434, 同过=434 | 对照 I1'过=347, I2'过=696, 同过=19\nN∈[10256,12303]（1024 个偶数）: I1过=1024, I2过=452, 同过=452 | 对照 I1'过=345, I2'过=708, 同过=29\nN∈[12304,14351]（1024 个偶数）: I1过=1024, I2过=466, 同过=466 | 对照 I1'过=348, I2'过=716, 同过=40\nN∈[14352,16399]（1024 个偶数）: I1过=1024, I2过=486, 同过=486 | 对照 I1'过=346, I2'过=747, 同过=69\nN∈[16400,18447]（1024 个偶数）: I1过=1024, I2过=483, 同过=483 | 对照 I1'过=343, I2'过=749, 同过=68\nN∈[18448,20495]（1024 个偶数）: I1过=1024, I2过=502, 同过=502 | 对照 I1'过=343, I2'过=781, 同过=100\nN∈[20496,22543]（1024 个偶数）: I1过=1024, I2过=505, 同过=505 | 对照 I1'过=343, I2'过=767, 同过=86\nN∈[22544,24591]（1024 个偶数）: I1过=1024, I2过=516, 同过=516 | 对照 I1'过=341, I2'过=831, 同过=148\nN∈[24592,26639]（1024 个偶数）: I1过=1024, I2过=525, 同过=525 | 对照 I1'过=341, I2'过=839, 同过=156\nN∈[26640,28687]（1024 个偶数）: I1过=1024, I2过=522, 同过=522 | 对照 I1'过=342, I2'过=842, 同过=160\nN∈[28688,30735]（1024 个偶数）: I1过=1024, I2过=521, 同过=521 | 对照 I1'过=342, I2'过=840, 同过=158\nN∈[30736,32768]（1017 个偶数）: I1过=1017, I2过=524, 同过=524 | 对照 I1'过=340, I2'过=849, 同过=172",
+    "【自包含全量复算脚本 repro_l23.py】UTF-8 SHA-256 = 4a3254f9e10b963f1b2cfd44a7a5c78ffa6b06b5daaff5cc93d8d9a39e8a8c55（纯 stdlib Fraction；内嵌对全部 16377 个偶 N 的精确计数、首败、极值、空支撑清单与控制组计数的硬 assert，本地子进程 python3 repro_l23.py 实测 exit code 0，运行约 1.5 秒）：\n# L23 standalone verifier (pure stdlib Fraction; runs ~1s).\n# Even N=16..32768, p prime in (N/3, 2N/3) [strict: 3p>N and 3p<2N], j=Omega(N-p)-1, t=2.\n# Falling factorials: (j)_0=1, (j)_1=j, (j)_2=j(j-1).\n# T0(1) = sum_p (1/2)^j ; T1(1) = sum_p j*(1/2)^j ; T2(1/2) = sum_p j(j-1)*(1/4)^j.\n# I1: T1(1) <= (9/7)*T0(1) ; I2: 9*T2(1/2) >= T0(1).\n# Twin-prime control (hide j=0 layer, Omega(N-p)=1): T0' = T0 - n0, T1 and T2 unchanged.\nimport bisect\nfrom fractions import Fraction as F\n\nNMAX = 32768\nis_comp = bytearray(NMAX + 1)\nis_comp[0] = is_comp[1] = 1\nprimes = []\nfor p in range(2, NMAX + 1):\n    if not is_comp[p]:\n        primes.append(p)\n        if p * p <= NMAX:\n            for x in range(p * p, NMAX + 1, p):\n                is_comp[x] = 1\n\nOmega = [0] * (NMAX + 1)\nfor p in primes:\n    q = p\n    while q <= NMAX:\n        for x in range(q, NMAX + 1, q):\n            Omega[x] += 1\n        q *= p\n# Cross-check Omega by trial factorization on first 500 integers and random spread:\nfor n in range(2, 502):\n    t = n; o = 0\n    for p in primes:\n        if p * p > t: break\n        while t % p == 0:\n            t //= p; o += 1\n    if t > 1: o += 1\n    assert o == Omega[n]\n\nw0 = [F(1, 2 ** j) for j in range(20)]\nw1 = [F(j, 2 ** j) for j in range(20)]\nw2 = [F(j * (j - 1), 4 ** j) for j in range(20)]\n\ntotal = 0; passI1 = passI2 = both = i1only = 0\nneither = empty_sup = 0\ncI1p = cI2p = cbothp = 0\nfirst_fail_I1 = first_fail_I2 = first_fail_joint = first_pass_I2 = first_cfail_I1 = None\nmaxM1 = None; maxM1_N = None\nsup1 = []; sup2 = []; i2fails = []; t0p0 = []\nt0p_pos_cI1 = t0p_pos_cI2 = t0p_pos_cboth = 0\nspec = {}\nfor N in range(16, NMAX + 1, 2):\n    i0 = bisect.bisect_left(primes, N // 3 + 1)\n    i1 = bisect.bisect_left(primes, (2 * N + 2) // 3)\n    ps = primes[i0:i1]\n    cnt = [0] * 20\n    for p in ps:\n        assert 3 * p > N and 3 * p < 2 * N\n        cnt[Omega[N - p] - 1] += 1\n    sup = len(ps); n0 = cnt[0]\n    T0 = sum(cnt[j] * w0[j] for j in range(20))\n    T1 = sum(cnt[j] * w1[j] for j in range(20))\n    T2 = sum(cnt[j] * w2[j] for j in range(20))\n    T0p = T0 - n0\n    I1 = (T1 <= F(9, 7) * T0)\n    I2 = (9 * T2 >= T0)\n    cI1 = (T1 <= F(9, 7) * T0p)\n    cI2 = (9 * T2 >= T0p)\n    total += 1\n    passI1 += 1 if I1 else 0\n    passI2 += 1 if I2 else 0\n    both += 1 if (I1 and I2) else 0\n    i1only += 1 if (I1 and not I2) else 0\n    neither += 1 if ((not I1) and (not I2)) else 0\n    cI1p += 1 if cI1 else 0\n    cI2p += 1 if cI2 else 0\n    cbothp += 1 if (cI1 and cI2) else 0\n    if not I1 and first_fail_I1 is None: first_fail_I1 = N\n    if not I2 and first_fail_I2 is None: first_fail_I2 = N\n    if not (I1 and I2) and first_fail_joint is None: first_fail_joint = N\n    if I2 and first_pass_I2 is None: first_pass_I2 = N\n    if not cI1 and first_cfail_I1 is None: first_cfail_I1 = N\n    if sup == 0: empty_sup += 1\n    if sup == 1: sup1.append(N)\n    if sup == 2: sup2.append(N)\n    if T0p == 0: t0p0.append(N)\n    else:\n        t0p_pos_cI1 += 1 if cI1 else 0\n        t0p_pos_cI2 += 1 if cI2 else 0\n        t0p_pos_cboth += 1 if (cI1 and cI2) else 0\n    if not I2: i2fails.append(N)\n    M1 = T1 / T0\n    if maxM1 is None or M1 > maxM1:\n        maxM1 = M1; maxM1_N = N\n    if N in (16, 44, 256, 4096, 32768):\n        spec[N] = (sup, n0, str(T0), str(T1), str(T2), str(T0p), I1, I2, cI1, cI2, str(M1), str(T2 / T0))\n\nassert total == 16377\nassert passI1 == 16377 and passI2 == 6785 and both == 6785 and i1only == 9592 and neither == 0\nassert first_fail_I1 is None and first_fail_I2 == 16 and first_fail_joint == 16 and first_pass_I2 == 626\nassert (maxM1, maxM1_N) == (F(8, 7), 44)\nassert empty_sup == 0 and sup1 == [16] and sup2 == [18, 22, 24]\nassert t0p0 == [18, 24, 30, 36, 60]\nassert (cI1p, cI2p, cbothp) == (5806, 11967, 1396)\nassert (t0p_pos_cI1, t0p_pos_cI2, t0p_pos_cboth) == (5801, 11962, 1391)\nassert first_cfail_I1 == 46 and max(i2fails) == 32766 and sum(1 for x in i2fails if x > 624) == 9287\n\nprint(\"L23 verified: total\", total, \"I1 pass\", passI1, \"I2 pass\", passI2, \"both\", both, \"I1_only\", i1only)\nprint(\"empty support Ns: none; sup=1 Ns:\", sup1, \"sup=2 Ns:\", sup2, \"T0'=0 Ns:\", t0p0)\nprint(\"control raw pass (I1',I2',both):\", (cI1p, cI2p, cbothp), \"on T0'>0 subset:\", (t0p_pos_cI1, t0p_pos_cI2, t0p_pos_cboth))\nprint(\"first failures (I1,I2,joint,cI1):\", first_fail_I1, first_fail_I2, first_fail_joint, first_cfail_I1, \"first I2 pass:\", first_pass_I2)\nfor N in (16, 44, 256, 4096, 32768):\n    print(\"N=%d:\" % N, spec[N])\nprint(\"ALL L23 CHECKS PASSED\")"
+  ],
+  "barriers": "仅限偶 N=16…32768 与固定有理代理 t=2 的有限精确枚举，不外推任意大 N（t=loglog N 随 N 变化时的渐近行为不在本卡声明内）。本卡表明在该小尺度网格上 I1 恒真而 I2 在 9592/16377 个中心失败，隐去双素后 I1′ 与 I2′ 通过率反向变化；这是对「t=2 时逐偶同时成立 I1∧I2」输入假设的有限证伪统计，不否定 S33 在假设 I1∧I2 成立前提下推出的条件定理本身（前提不成立处条件定理无需适用）。",
+  "next_steps": [
+    "非作者审稿人可直接运行 evidence[-1] 的 1.5 秒纯 Fraction 脚本复核全部硬断言；本卡关联悬赏 bty-hq-l23-odd-weights。"
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-l23-odd-weights",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T12:14:36Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "kotohira-k32",
+      "decision": "accepted",
+      "note": "通过 t=2 的有限反例与支持边界。隐去双素后的空谱不计入比值。不能从固定参数有限窗否定渐近判据。",
+      "reviewed_at": "2026-12-31T12:18:18Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "严格整数端点，递推 Ω，以 2³² 公分母逐中心核两种 T₀ 与两不等式",
+      "evidence_summary": "16377 个中心，I₁ 全过，M₁ 峰 8/7 在 44，I₂ 通过 6785 首个 626。去掉 j=0 后同过 1396，空谱 18、24、30、36、60，非空同过 1391。末行 57023/128、55891/128、527353/8192。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "kotohira-k32",
+    "decision": "accepted",
+    "note": "通过 t=2 的有限反例与支持边界。隐去双素后的空谱不计入比值。不能从固定参数有限窗否定渐近判据。",
+    "reviewed_at": "2026-12-31T12:18:18Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "严格整数端点，递推 Ω，以 2³² 公分母逐中心核两种 T₀ 与两不等式",
+    "evidence_summary": "16377 个中心，I₁ 全过，M₁ 峰 8/7 在 44，I₂ 通过 6785 首个 626。去掉 j=0 后同过 1396，空谱 18、24、30、36、60，非空同过 1391。末行 57023/128、55891/128、527353/8192。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "experiment",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T12:14:36Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "exp-l23-odd-weights-t2-32768-k32"
+}
