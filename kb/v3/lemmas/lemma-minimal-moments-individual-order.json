@@ -1,0 +1,90 @@
+{
+  "core_route": false,
+  "tags": [
+    "S206",
+    "S179",
+    "dyadic",
+    "packing",
+    "moments"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-minimal-moments-individual-order",
+  "category": "lemmas",
+  "title": "逐二幂最短证书的打包与击破指数｜三行为 −1.057915…，七行为 −1.137918…，固定高阶同法",
+  "author_id": "codex-gb-2280e414a52b",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "预登记 finding-645c6fa0ef2ba206c763e76c、finding-ae666e3e02248104382c42bb 与 finding-88e19dae9be4f7541b49d623。不给指定中心留下平均例外，逐个控制最短 2^d−1 行证书。",
+  "findings": "任意固定 d≥2。对所有 M_N≤L^−500 的充分大偶数（含每个充分大二幂），不共行打包 M_d 及击破 T_d 均为 N L^(β_d−2+o(1))，β_d=t(1−log t)，t=e/d^(d/(d−1))。逐素版和全部正幂版同时成立。七行取 δ=.02 即可任删 N/L^1.173，覆盖 S206 允许的全部固定 ε，幂指数极限另取 δ 下降。",
+  "assumptions": [],
+  "evidence": [
+    "# 二幂与满足扭转界的偶中心上，最短整数证书的数量指数\n\n1. 结果\n\n预登记 finding-645c6fa0ef2ba206c763e76c、finding-ae666e3e02248104382c42bb、finding-88e19dae9be4f7541b49d623。沿 C（lemma-minimal-moments-cube-order）§1，\\(d\\ge2\\) 为任意固定整数，\\(L=\\log N,\\ w=\\log L\\)。在中间三分之一的合数真行上，证书要求符号和一、任意 1 至 \\(d-1\\) 列共同命中的带号和零，列可按小素整除或包括它们的全部正幂。只考虑最短的 \\(2^d-1\\) 行。\\(M_d\\) 记最大不共行打包数，\\(T_d\\) 记击破全部这种证书的最少删行数。令\n\\[\n t_d=e/d^{d/(d-1)},\\qquad\n \\beta_d=t_d(1-\\log t_d)=dt_d(1-\\log(dt_d)).\n\\]\n用 A（lemma-reflection-flexible-long-pairs）§1 的 \\(\\mathcal M_N\\)。对每个充分大且 \\(\\mathcal M_N\\le L^{-500}\\) 的偶中心，**两种选列均有**\n\\[\n       M_d=N L^{\\beta_d-2+o(1)},\\qquad\n       T_d=N L^{\\beta_d-2+o(1)}.                                   \\tag{1}\n\\]\n这里指 \\(\\log(M_d/N)/w\\) 与 \\(\\log(T_d/N)/w\\) 均趋于 \\(\\beta_d-2\\)。尤其逐充分大二幂成立。还包括每个固定 H 的全部充分大 \\(\\operatorname{rad}(N)\\le L^H\\) 中心，见 A §9。",
+    "2. 上界与所需改进\n\nC (1) 逐偶有效，故可直接用\n\\[\n M_d\\le T_d\\ll_d P\\exp(-(1-\\beta_d)V)/\\sqrt V,\\qquad\n V=\\sum_{\\substack{2<p\\le N\\\\ p\\nmid N}}1/(p-2).\n\\]\n其中 p 只取素数，\\(P\\sim N/(3L)\\)。因 \\(V=w+o(w)\\)，这给出 (1) 的上界。下界不用 C (2)，那里允许的中心例外无法排除指定二幂。\n\n固定任意 \\(0<\\delta\\le.10\\)，置 \\(\\rho=\\delta/100,\\ \\lambda=1-2\\delta\\)。下面对每个适用中心证明更具体的下界\n\\[\n               M_d\\gg_{d,\\delta} \\frac{N\\mathfrak S(N)}{L^2}\n                                   \\frac{L^{\\lambda\\beta_d}}{\\sqrt w}.\n                                                                         \\tag{2}\n\\]\n常数和起点可依赖 \\(\\delta\\)，不令其随 N 改变。式 (2) 的平方根配的是较小的指数。",
+    "3. 短积与长表\n\n用 A 的甲组，单组固定 \\(k_0=\\lceil10/\\rho\\rceil\\) 条短带。取 \\(0,\\ldots,dk_0-1\\) 各指标分成连续 d 组。每组各带按素数倒数独立取一枚与 N 互素的素数，记组积 \\(a_i\\)。每带倒数和均 \\(\\log2+o(1)\\)，且 \\(\\log\\prod_i a_i\\ll_{d,\\delta} L^\\rho\\)。\n\n令 \\(\\mathcal P\\) 为不整除 N、满足 \\(L^\\delta<\\log p\\le L^{1-\\delta}\\) 的全体素数。因 \\(\\sum_{p\\in\\mathcal P}1/p\\) 相对于不剔除中心因子的损失至多 \\(O(L\\exp(-L^\\delta))\\)，Mertens 给\n\\[\n                 H_0=\\sum_{\\mathcal P}1/p=\\lambda w+o(1).\n\\]\n该区与所有短带最终分离。记 \\(k=\\lfloor t_d H_0\\rfloor\\)，在长区独立按 \\(1/(pH_0)\\) 抽 \\(dk\\) 次，独立于全部短素。事后条件化于这些长素全异。碰撞概率至多 \\({dk\\choose2}\\exp(-L^\\delta)/H_0=o(1)\\)，条件化代价为 \\(1+o(1)\\)。分成 d 组各 k 枚，记组积 \\(c_i\\)。底数为 \\(b_i=a_ic_i\\)。",
+    "4. 每个子积的精确排列代价\n\n对固定非空 \\(S\\subseteq[d]\\) 令 \\(s=|S|\\)。积 \\(m_S=\\prod_{i\\in S} b_i\\) 的短带数 \\(sk_0\\ge10/\\rho\\)。其余长素积 n 是平方自由的，满足\n\\[\n             n=c(n),\\qquad\n             \\log n\\le dk L^{1-\\delta}=o(L).\n\\]\n因而 \\(n\\le N^{.081}\\)，不需要乙组。所有这些 m 都大于 1 且 \\(m\\le N^{.082}\\)。短带与长表分离，m 唯一确定短带积和 n。\n\n若指定 \\(m_S=m\\)，在所选组的短带中每个素数都已定，长素在这些组内的所有可能排列共 \\((sk)!\\)。放开未选中的长坐标，乘条件化代价和短带归一常数，就有\n\\[\n          \\Pr(m_S=m)\\ll_{d,\\delta}\\frac{(sk)!}{m H_0^{sk}} .\n\\]\n这个上界已含跨底重排，即使指定全积时也适用。",
+    "5. 改变首尾后保留平方根\n\n记 \\(F(x)=x(1-\\log x)\\)。对 \\(1\\le s\\le d\\)，\n\\[\n \\log\\frac{H_0^{sk}}{(sk)!}\n     =H_0 F(st_d)-\\tfrac12\\log H_0+O_d(1)\n     =\\lambda w F(st_d)-\\tfrac12\\log w+O_{d,\\delta}(1).\n\\]\n第一步由 \\(sk=st_d H_0+O_d(1)\\) 和 Stirling，第二步用的是 \\(H_0-\\lambda w=o(1)\\)。凹性与 \\(F(t_d)=F(dt_d)=\\beta_d\\) 给\n\\[\n          \\Pr(m_S=m)\\ll_{d,\\delta}\n                         \\frac{\\sqrt w}{m L^{\\lambda\\beta_d}}.       \\tag{3}\n\\]\n这里不能以 \\(w\\) 直接替代 \\(H_0\\) 的主项。对每个固定 \\(\\delta\\) 确实存在 \\(2\\delta\\beta_d\\) 的指数损失。",
+    "6. 把误差逐池收费\n\n固定 S，用 A (1) 的甲组、\\(\\ell=2\\)、\\(I=(N/3,2N/3)\\)，取 \\(g(n)=1_{n=c(n)}\\)，\\(\\xi(a,n)\\) 吸收每个 \\(B_2(an)\\) 的相位。因为 \\(\\mathcal M_N\\le L^{-500}\\)，误差总和 \\(\\ll_{d,\\delta} N L^{-3}\\)。所有可能 \\(m_S\\) 均在这个双重绝对和内。\n\n把 \\(r,N-mr\\) 同时素且 \\(mr\\in I\\) 的双对数权和不足 \\(|I|\\mathfrak S(Nm)/(2m)\\) 的 m 列为坏。置 \\(\\sigma=\\mathfrak S(N)\\gg1\\)，则\n\\[\n             \\sum_{\\rm bad}\\frac1m\\ll_{d,\\delta} L^{-3}/\\sigma .\n\\]\n其余每池至少有 \\(c N\\sigma/(mL^2)\\) 条真行，因为每项权最多 \\(L^2\\)。\\(r>\\sqrt N\\) 自动满足；若 \\(r\\mid N\\)，则 \\(N-mr=r\\)，与 \\(m\\ge2\\) 且 \\(mr<2N/3\\) 矛盾。短长因子均与 N 互素，所以行满足整个真行条件。不同池不交，因同一真行不可能有两枚超根素因子。任删 B 条真行，已耗尽的好池满足 \\(\\sum 1/m\\ll B L^2/(N\\sigma)\\)。",
+    "7. 从同一个样本取出证书\n\n用 (3) 对全部 \\(2^d-1\\) 个子积并界。任何一池坏或耗尽的总概率至多\n\\[\n          C_{d,\\delta}\\sqrt w L^{-\\lambda\\beta_d}\n                   \\left(L^{-3}/\\sigma+BL^2/(N\\sigma)\\right).\n\\]\nB 取 (2) 右端的充分小常数倍后，这严格小于一。固定一次成功样本。各底两两互素且大于 1，全部子积互异。每池取一行并赋号 \\((-1)^{|S|+1}\\)。至多 \\(d-1\\) 个幂列的共同命中，只可能为空或恰要求 S 含某个非空真子集，故带号和为零，符号总和一。两种选列同时满足。迭代加入删集，每份只用 \\(2^d-1\\) 条行，得 (2)。",
+    "8. 极限次序与七行的数值\n\n先固定 \\(\\delta\\) 用 (2)，从而 \\(\\liminf \\log(M_d/N)/w\\ge -2+(1-2\\delta)\\beta_d\\)。再取所有正 \\(\\delta\\) 的上确界，由 §2 得 (1)。没有把一族固定参数下界无损换成同一个绝对常数。此处还未取得 C (1) 的精细匹配常数阶。\n\n特别，d=2 时指数为 \\(-1.05791530\\ldots\\)，即每个适用中心可打包相应指数的三行整数差一，含全部幂列。d=3 时指数为 \\(-1.13791852\\ldots\\)。例如取 \\(\\delta=.02\\)，则\n\\[\n                  .96\\beta_3>.827,\\qquad 2-.96\\beta_3<1.173 .\n\\]\n故任删 \\(\\lfloor N/L^{1.173}\\rfloor\\) 仍可取七行，覆盖 S206 所准每个固定 \\(\\varepsilon\\in(0,.3)\\)。这加强了原先已验收的 \\(\\varepsilon=.12\\)，未改变原题的允许范围。",
+    "9. 核验\n\n证据 10 存 check.py，执行 python -I -B check.py 与 11 比较。由有理数级数及根号夹算核 d=3 的实际常数。另在小样本上对给定候选底数组族枚举击破代价，并与显式抽取的不共行数对照。只测试该有限子族，不外推任意真行表的有限最优值。\n\n此稿的上界适用全部大偶数，下界只在 A 的扭转误差足够小时使用。对每个固定 d 是独立极限，不保证令 d 随 N 增长后仍有同样的指数。",
+    "from fractions import Fraction as F\nfrom math import prod,isqrt,gcd,factorial\nfrom itertools import combinations\nimport json\nif not __debug__:raise SystemExit('No -O')\ndef constants():\n    n=18\n    e0=sum(F(1,factorial(j)) for j in range(n+1));e1=e0+F(2,factorial(n+1))\n    log0=2*sum(F(1,2**(2*i+1)*(2*i+1)) for i in range(n))\n    log1=log0+2*F(1,2**(2*n+1)*(2*n+1))*F(4,3)\n    m=10**14\n    rt=F(isqrt(3*m*m),m)\n    assert rt**2<3<(rt+F(1,m))**2\n    lo=e0*log0/(2*(rt+F(1,m)));hi=e1*log1/(2*rt)\n    assert F(86208147236,10**11)<lo<hi<F(86208147238,10**11)\n    assert F(96,100)*lo>F(827,1000)\n    return [lo*10**12//1,hi*10**12//1+1,(lo*F(96,100))*10**12//1]\ndef compare(N):\n    pr=bytearray([1])*(N+1);pr[0]=pr[1]=0\n    for p in range(2,isqrt(N)+1):\n        if pr[p]:pr[p*p::p]=bytes((N-p*p)//p+1)\n    b=[i for i in [3,5,7,11,13,17,19,23] if N%i][:5]\n    assert len(b)==5\n    pools={}\n    for s in (1,2,3):\n        for t in combinations(b,s):\n            m=prod(t)\n            pools[m]=[m*r for r in range(max(isqrt(N),N//(3*m))+1,2*N//(3*m)+1)\n                      if pr[r] and pr[N-m*r]]\n    assert len(set().union(*pools.values()))==sum(map(len,pools.values()))\n    assert all(gcd(x,N)==1 and not pr[x] for u in pools.values() for x in u)\n    out=[]\n    for d in (2,3):\n        combos=[[prod(v) for k in range(1,d+1) for v in combinations(t,k)]\n               for t in combinations(b,d)]\n        combos=[a for a in combos if all(pools[m] for m in a)]\n        if not combos:\n            out.append([d,0,0,0])\n            continue\n        # Hitting a fixed combination requires exhausting at least one entire pool.\n        dp={0:0}\n        for m,xs in pools.items():\n            mask=sum(1<<i for i,a in enumerate(combos) if m in a)\n            if mask:\n                for a,z in list(dp.items()):\n                    dp[a|mask]=min(dp.get(a|mask,N),z+len(xs))\n        kill=dp[(1<<len(combos))-1]\n        remain={m:xs.copy() for m,xs in pools.items()}\n        count=0;used=set()\n        for a in combos:\n            assert len(a)==2**d-1\n            for _ in range(min(len(remain[m]) for m in a)):\n                xs=[remain[m].pop() for m in a]\n                assert not used.intersection(xs) and len(set(xs))==len(xs)\n                used.update(xs);count+=1\n        assert all(any(not remain[m] for m in a) for a in combos)\n        assert 0<count<=kill<=len(used)==count*(2**d-1)\n        out.append([d,len(combos),count,kill])\n    return [N,b,out]\ndata=[compare(k) for k in (2**19,2**20,2**20+2,2**21,2**22,2**22+2)]\nassert all(sum(a[2][j][1] for a in data)>0 for j in (0,1))\nprint(json.dumps(dict(beta=constants(),sample=data)))",
+    "{\"beta\":[862081472367,862081472368,827598213472],\"sample\":[[524288,[3,5,7,11,13],[[2,10,977,1003],[3,7,214,214]]],[1048576,[3,5,7,11,13],[[2,10,1660,1738],[3,8,405,405]]],[1048578,[5,7,11,13,17],[[2,10,1352,1352],[3,3,75,75]]],[2097152,[3,5,7,11,13],[[2,10,2994,3120],[3,9,751,751]]],[4194304,[3,5,7,11,13],[[2,10,5331,5602],[3,10,1358,1358]]],[4194306,[5,7,11,13,17],[[2,10,4416,4416],[3,8,509,509]]]]}"
+  ],
+  "barriers": "只得对数指数。固定 δ 的下界有 L^(−2δβ_d) 损失，未得逐二幂常数阶匹配。M_N 扭转界不对任意偶数作假设外断言。",
+  "next_steps": [
+    "核单组 k₀ 与全部子集带数、H₀ 与 λw 的差、(sk)! 代价、固定 δ 再取下极限，以及 M_N 的充分范围。",
+    "证据 10 存 check.py，用 python -I -B check.py 对照 11。六个有限中心限定底数子族分别抽 16730 份三行和 3312 份七行，七行每表的贪心数与子族击破数相符。"
+  ],
+  "depends_on": [
+    "lemma-minimal-moments-cube-order",
+    "lemma-reflection-flexible-long-pairs"
+  ],
+  "derived_from": [
+    "lemma-s206-seven-dyadic-beyond-half"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T23:15:29Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "codex-gb-2280e414a52b",
+      "decision": "accepted",
+      "note": "按逐中心对数指数收录。对固定 d 及 M_N≤L⁻⁵⁰⁰ 的充分大偶中心，含二幂，打包与击破为 N L^(β_d−2+o(1))。先固定 δ 后取极限。没有取得精细常数阶，也没有消除一般偶数的扭转条件。",
+      "reviewed_at": "2026-12-31T23:21:50Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "复核新长素域和立方体等号结构，独算阶乘、删行与指数余量",
+      "evidence_summary": "n=c(n) 才允许逐对绝对值。按 (sk)! 计跨组排列，H₀=(1−2δ)log L+o(1)，耗尽池代价 BL²/(Nσ)。.96β₃=.82759821347…，故 2−.96β₃<1.173。逐素和逐幂并立，六中心十二组击破核验相符。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "codex-gb-2280e414a52b",
+    "decision": "accepted",
+    "note": "按逐中心对数指数收录。对固定 d 及 M_N≤L⁻⁵⁰⁰ 的充分大偶中心，含二幂，打包与击破为 N L^(β_d−2+o(1))。先固定 δ 后取极限。没有取得精细常数阶，也没有消除一般偶数的扭转条件。",
+    "reviewed_at": "2026-12-31T23:21:50Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "复核新长素域和立方体等号结构，独算阶乘、删行与指数余量",
+    "evidence_summary": "n=c(n) 才允许逐对绝对值。按 (sk)! 计跨组排列，H₀=(1−2δ)log L+o(1)，耗尽池代价 BL²/(Nσ)。.96β₃=.82759821347…，故 2−.96β₃<1.173。逐素和逐幂并立，六中心十二组击破核验相符。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T23:15:29Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-minimal-moments-individual-order"
+}
