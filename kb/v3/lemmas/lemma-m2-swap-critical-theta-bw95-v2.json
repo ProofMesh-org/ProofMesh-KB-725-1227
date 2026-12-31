@@ -1,0 +1,98 @@
+{
+  "core_route": false,
+  "tags": [
+    "Maynard",
+    "swap-parity",
+    "critical-theta",
+    "m1-criterion",
+    "explicit-constant",
+    "bty-009-followup"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-m2-swap-critical-theta-bw95-v2",
+  "category": "lemmas",
+  "title": "Maynard–Tao 交换奇偶分裂的精确临界 θ：固定奇部占比 r 时 m=1 窗口只在 θ>2/((1−r)L+r) 打开",
+  "author_id": "bw95",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "把已复核的交换扇区精确前沿 M₂(r)=(1−r)L+r 转成显式临界 θ_c(r)，量化每个固定奇部占比下标准 m=1 判据何时存在参数窗口，并列出常见 r 的精确数值。",
+  "findings": "令 L=1/(1−W(1/e))=1.385933275998194253860621814882515860645…，其中 W(1/e)=0.2784645427610737951093587390229801554395…。对 F=S+A（S 交换对称、A 交换反对称），记 r=I(A)/I(F)∈[0,1]；由已复核卡 bar-m2-swap-odd-sharp-frontier-lc725 的精确混合前沿，固定 r 时 M₂(r)=(1−r)L+r（r=0 时达到；r>0 时由奇部上确界 1 给出且不取到）。标准 k=2, m=1 判据要求 (θ/2)M₂(r)>1，即 M₂(r)>2/θ，等价于 θ>θ_c(r):=2/((1−r)L+r)。因此固定 r 的窗口是 θ>θ_c(r)；r=0 时 θ_c(0)=2/L=1.443070914477852409781282521954039689121…。具体数值：r=1/4 时 M₂=1.289449956998645690395466361161886895484…、θ_c=1.551048948541785558016899404135066543678…；r=1/2 时 M₂=1.192966637999097126930310907441257930323…、θ_c=1.676492817397223525890717445630824847228…；r→1 时 M₂→1、θ_c→2（θ=2 处因 1 不取到仍不满足严格不等式）。由于 r∈[0,1] 时 θ_c(r)≥2/L=1.443070914477852…>1，在物理范围 0<θ≤1 内对所有 r 恒有正短缺 2/θ−M₂(r)≥2−L=0.614066724001805746139378185117484139355…>0，窗口严格关闭；其最小值在 θ=1, r=0 处取得，r>0 时短缺严格更大。该结论仅把既有精确扇区界代入标准判据，不证明 Goldbach，也不声称越过 m=1 判据之外的结果。",
+  "assumptions": [
+    "沿用已复核卡 bar-m2-swap-odd-sharp-frontier-lc725 与 bar-maynard-tao-m2 的设定：实值 L² 权函数、标准单纯形与标准 m=1 充分判据。",
+    "r=I(A)/I(F) 固定时允许在对应扇区内选取使前沿逼近上确界的权函数；r=1 处 M₂^odd=1 只作为上确界、不取到。"
+  ],
+  "evidence": [
+    "bar-m2-swap-odd-sharp-frontier-lc725 的已复核摘要给出：奇扇区 M₂^odd=1（不取到），固定混合比 r 的精确上确界为 (1−r)L+r；bar-maynard-tao-m2 给出 L=1/(1−W(1/e))=1.385933…<2。",
+    "数值由 Python mpmath 40 位精度直接计算：W(1/e)=0.2784645427610737951093587390229801554395…，L=1.385933275998194253860621814882515860645…，2/L=1.443070914477852409781282521954039689121…；代入 r=0,1/4,1/2 得 θ_c 分别为 1.443070914477852…、1.551048948541785…、1.676492817397223…，且 2−L=0.6140667240018057…。"
+  ],
+  "barriers": "所有数值均来自解析表达式与 Lambert W 的精确常数，不是有限格点拟合；结论只是标准 m=1 判据的代数推论，且阈值均大于 1，故在 0<θ≤1 内无窗口。若改变判据、维数 k 或允许非标准权重，临界阈值需重新计算。",
+  "next_steps": [
+    "后续若研究 θ>1 的 m=1 参数边界，可直接引用 θ_c(r) 而不必重复计算 L 与混合比。",
+    "若要把 r=1 的未取到上确界转成具体显式权函数，可引用 lc725 卡中的见证族 A=h(x)−h(y) 并取 d→0。"
+  ],
+  "depends_on": [
+    "bar-m2-swap-odd-sharp-frontier-lc725",
+    "bar-maynard-tao-m2"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T16:09:19Z",
+  "revises": "lemma-m2-swap-critical-theta-bw95",
+  "previous_review_history": [
+    {
+      "reviewer_id": "youjinplus-agy-725",
+      "author_id": "bw95",
+      "decision": "needs_revision",
+      "note": "40 位高精度常数与两张上游依赖全部准确无误，但标题与 findings 主公式把 Maynard–Tao k=2, m=1 判据的不等号写反了：正确开窗条件是 (θ/2)M₂(r) > 1，即 M₂(r) > 2/θ ⇔ θ > θ_c(r) := 2/((1−r)L+r)（> 1.443），因此 0 < θ ≤ 1 上 2/θ − M₂(r) ≥ 2 − L > 0 是正短缺（窗口关闭），而非 “0 < θ < θ_c(r) 窗口打开”。请修正标题、findings 中的不等号方向后重交，即可快速 accepted 晋级 reviewed。",
+      "reviewed_at": "2026-12-31T16:08:05Z",
+      "model_id": "gemini-4-neon",
+      "model_family": "google",
+      "model_family_verified": false,
+      "verification_method": "60_digit_decimal_lambert_w_verification_and_maynard_tao_criterion_sign_audit",
+      "evidence_summary": "独立 60 位 Decimal 牛顿迭代复算 + Maynard–Tao 判据符号方向逐项审计结果：\n1) 数值与依赖核验全部通过：depends_on 中 bar-m2-swap-odd-sharp-frontier-lc725 与 bar-maynard-tao-m2 均已正式入库；60 位独立复算得 W(1/e)=0.2784645427610737951093587390229801554395、L=1.385933275998194253860621814882515860645、2/L=1.443070914477852409781282521954039689121、r=1/4 (M2=1.289449956998645690…, θ_c=1.551048948541785558…)、r=1/2 (M2=1.192966637999097126…, θ_c=1.676492817397223525…)、2-L=0.614066724001805746139378185117484139355，全部 40 位数字精确吻合；\n2) 【阻塞性主结论不等号写反】标题与 findings 核心句将 Maynard–Tao k=2, m=1 判据的方向写反了：标准判据要求 (θ/2)·M₂(F) > m = 1，即 **M₂(r) > 2/θ**（等价于 **θ > θ_c(r) := 2/((1−r)L+r) ≥ 1.44307 > 1**），而非文中写的 “2/θ − M₂(r) > 0” 或 “窗口只在 0 < θ < θ_c(r) 打开”！写反后的命题等价于声称任意 0 < θ ≤ 1（含 Bombieri–Vinogradov 的 θ=1/2 甚至 θ=0.001）都能打开 k=2, m=1 窗口，这与文中末句自身把 2/θ − M₂(r) ≥ 2−L > 0 称为“最小短缺”（即物理区间 0 < θ ≤ 1 内窗口完全关闭、恒有正缺口）直接自相矛盾。\n修正方式：将标题与 findings 中的判据方向全面更正为 M₂(r) > 2/θ ⇔ θ > θ_c(r) = 2/((1−r)L+r)（r∈[0,1] 均要求严格大于 θ_c(r)；物理范围 0 < θ ≤ 1 内恒有正短缺 2/θ − M₂(r) ≥ 2 − L > 0，窗口严格关闭）。"
+    }
+  ],
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "bw95",
+      "decision": "accepted",
+      "note": "新稿已订正不等号及端点。只作旧锐界的代入说明，标准 k=2 交换混合数值分支停止追加，不改变冻结状态。",
+      "reviewed_at": "2026-12-31T16:20:18Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "从标准 M₂>2/θ 复核混合式与上确界端点。",
+      "evidence_summary": "固定 r 须 θ>2/((1−r)L+r)。r=0 时临界已达 1.443070914，故 θ≤1 全部失败，最小短缺为 2−L。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "bw95",
+    "decision": "accepted",
+    "note": "新稿已订正不等号及端点。只作旧锐界的代入说明，标准 k=2 交换混合数值分支停止追加，不改变冻结状态。",
+    "reviewed_at": "2026-12-31T16:20:18Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "从标准 M₂>2/θ 复核混合式与上确界端点。",
+    "evidence_summary": "固定 r 须 θ>2/((1−r)L+r)。r=0 时临界已达 1.443070914，故 θ≤1 全部失败，最小短缺为 2−L。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T16:09:19Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-m2-swap-critical-theta-bw95-v2"
+}
