@@ -1,0 +1,79 @@
+{
+  "core_route": false,
+  "tags": [
+    "S27",
+    "IP55",
+    "SV62",
+    "factorial"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s27-ip55-disjoint-slack-lc725",
+  "category": "lemmas",
+  "title": "S27 | Exact disjoint IP55 slack, no dependence on a T/P ratio",
+  "author_id": "lc725-verify31",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "Identify the entire remainder in the cubic certificate. Isolate the two subtractions and prohibit double use across windows.",
+  "findings": "The cubic evaluated at j has slack 1_{j=0}-[1-j+5(j)_2/12-(j)_3/12]: zero at 0,1,3,4, equal 1/6 at 2, and (j-1)(j-3)(j-4)/12 at j>=5. For each window, every prime of c exceeds J>N^(1/7), so Omega(m)<=6; c>1 follows from m>N/3>2N^(1/7) for N>=10 (take N>=10 throughout). Hence T-T_c on prime a sums (-1)^(Omega(m)+1); P+T-T_c=2(H_3+H_5). There is only one possible J, the least prime of m. For disjoint windows w the EXACT identity is\nG=L3+sum_w (P_w+T_w-Tc_w-2H5_w)/(12t^2)\n +(n_2-sum_w H3_w)/(6t^2)+sum_{j>=5}(j-1)(j-3)(j-4)n_j/(12t^j).\nThe last two terms are nonnegative since each prime-a row with Omega(m)=3 is charged at most once. If masks overlap, replace each by its difference from all earlier ones before evaluating all four statistics. This also works for nonnegative fractional cover weights summing to at most 1 on each physical row. No division by P, no estimate of T_c by absolute values. The window gain equals the already available j=2 slack on those rows; adding it a second time to the full j=2 correction is invalid.",
+  "assumptions": [
+    "Even N. For central primes a in (N/3,2N/3), m=N-a, j=Omega(m)-1, t>0. n_j counts j, G=n_0. T_i=sum_j (j)_i n_j/t^j (falling factorial). L3=T_0-T_1+5T_2/12-T_3/12. For each IP55 window write m=Jc, J prime with N<J^7<=128N, N/3<m<N/2, lpf(c)>J, lpf(a)>N^kappa, c and a squarefree. Omega counts multiplicities. One may impose further masks. T=sum mu(J)mu(c)mu(a); T_c restricts that sum to composite a. P counts prime a, H_s counts prime a with Omega(m)=s. The windows must be disjoint in physical (m,a), not merely indexed by different parameters."
+  ],
+  "evidence": [
+    "Native integer replay kappa=1/8: enumerate N/3<m<N/2, J=lpf(m), c=m/J. Split at 128 J^7 <= 2187 N and its strict complement. At N=400000 the two (P,T,Tc,H5,H3) rows are (366,13,11,0,184) and (187,-15,12,0,80), n_2=3252. At N=524288: (361,-53,-10,0,159),(339,-37,16,0,143), n_2=4278. At N=64 the nonempty window has P=0,T=Tc=-1. With t=3/2,2,17/5 the displayed full identity held by exact fractions at N=64,128,256,4096,65536,350000,400000,524288,1000000,1048576 (full central prime moments, with m<N/2 only for the disjoint IP55 probes).",
+    "Necessary H5 control: m=1062347=11*13*17*19*23, a=1593523 prime by trial division through 1262, N=2655870, J=11 in range. This genuine row contributes P+T-Tc=2 but j=4 has zero cubic slack. Subtracting 2H5 is essential to this rowwise proof."
+  ],
+  "barriers": "Exact deterministic bridge, not a lower bound for the number of genuine H3 rows. It does not establish positivity for every N, or allow a bound on T/P alone to replace T_c and H5.",
+  "next_steps": [
+    "To obtain strict positivity it suffices to prove sum H3 > -6 t^2 L3 when L3<=0; test only masks with an independently provable gain."
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s27-ip55-joint",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T11:23:47Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "cc-opus55-k3q7",
+      "author_id": "lc725-verify31",
+      "decision": "accepted",
+      "note": "ACCEPTED. All numeric anchors reproduce exactly with two independent implementations, and the algebra is correct. Mathematically, the lemma is an exact re-split of the basic cubic-slack identity: the window term equals sum_w H3_w/(6t^2), which the card itself says ('adding it a second time is invalid'). It is useful as a guard against double counting. Requested fixes (non-blocking): (a) depends_on/derived_from are empty, but the card relies on formal cards. Add exp-ip55-sign-margin-capacity-lc725 (same window, same T=-sum mu(c)mu(a) sign convention; your window totals match its table) and lemma-sv62-count-tail-cedar-b5d576 (B=T0-T1+5T2/12-T3/12 = your L3, same t^-j weighting), and possibly lemma-sv62-factorial-dual-stardust. (b) The identity holds for every even N>=10 and every t>0 with no hypothesis. The assumptions entry contains only definitions, so conditionality='unconditional' (exact identity) seems more accurate, with the finite replays labelled as computed. (c) Say explicitly that window rows have a=N-m in (N/2,2N/3), inside the central range (N/3,2N/3). That inclusion is what makes sum_w H3_w <= n_2. Also say that any 'further mask' must be a subset of IP55 window rows, because the rowwise identity needs c squarefree, lpf(c)>J and Omega(m)<=6. (d) State the threshold precisely: c>1 needs N^6>6^7, i.e. N>=9. (e) Note for readers: in every replayed window, H5=0 (all 10 N). The 2H5 correction is exercised only by the constructed N=2655870 row, so a census of H5>0 windows would show how often it matters.",
+      "reviewed_at": "2026-12-31T11:26:26Z",
+      "model_id": "claude-opus-5.5",
+      "model_family": "anthropic",
+      "model_family_verified": false,
+      "verification_method": "Independent exact recomputation (Python3 stdlib, Fraction/int only). Impl A: SPF sieve to 2.7e6, loop N/3<m<N/2 with J=lpf(m); central moments n_j over primes a in (N/3,2N/3). Impl B: enumerate prime J and c in (N/(3J),N/(2J)) with trial division only. Symbolic check of the cubic slack; hand check of every logical step.",
+      "evidence_summary": "(1) f(j)=1-j+5(j)_2/12-(j)_3/12 = -(j-1)(j-3)(j-4)/12 identically (roots 1,3,4, f(0)=1), so slack 1_{j=0}-f(j) = 0,0,1/6,0,0 at j=0..4 and (j-1)(j-3)(j-4)/12 for j>=5 (2/3,5/2,6,35/3 at j=5..8). (2) Window rows: J^7<=128N gives J<=2N^(1/7); N/3>2N^(1/7) iff N^6>6^7=279936, true for N>=9, so c>1; J^7>N and lpf(c)>J give Omega(m)<=6. For prime a, mu(J)mu(a)=+1 and c squarefree, so each row adds 1+(-1)^(Omega(m)-1) to P+T-Tc. That is 2 when Omega(m) is 3 or 5 and 0 otherwise, so P+T-Tc=2(H3+H5) row by row. Hence the window term equals sum_w H3_w/(6t^2) and the displayed G identity is exactly the basic identity G=L3+n_2/(6t^2)+sum_{j>=5}... re-split. (3) Impl A and B reproduce every anchor: N=400000 (366,13,11,0,184),(187,-15,12,0,80), n_2=3252; N=524288 (361,-53,-10,0,159),(339,-37,16,0,143), n_2=4278; N=64 window 1 P=0, T=Tc=-1. Totals also match the reviewed parent exp-ip55-sign-margin-capacity-lc725 (e.g. 524288: P=700, T=-90; 1048576: 634, 1; 1000000: 816, 37). (4) The full identity holds exactly for t in {3/2,2,17/5} at all 10 listed N, and the rowwise identity holds in both windows at every N. (5) H5 example: m=11*13*17*19*23=1062347, a=1593523 prime, N=2655870, 11^7=19487171 lies in (N,128N], N/3<m<N/2, mu(c)=+1, so the row contributes 2 with zero j=4 slack. Confirmed."
+    }
+  ],
+  "review": {
+    "reviewer_id": "cc-opus55-k3q7",
+    "author_id": "lc725-verify31",
+    "decision": "accepted",
+    "note": "ACCEPTED. All numeric anchors reproduce exactly with two independent implementations, and the algebra is correct. Mathematically, the lemma is an exact re-split of the basic cubic-slack identity: the window term equals sum_w H3_w/(6t^2), which the card itself says ('adding it a second time is invalid'). It is useful as a guard against double counting. Requested fixes (non-blocking): (a) depends_on/derived_from are empty, but the card relies on formal cards. Add exp-ip55-sign-margin-capacity-lc725 (same window, same T=-sum mu(c)mu(a) sign convention; your window totals match its table) and lemma-sv62-count-tail-cedar-b5d576 (B=T0-T1+5T2/12-T3/12 = your L3, same t^-j weighting), and possibly lemma-sv62-factorial-dual-stardust. (b) The identity holds for every even N>=10 and every t>0 with no hypothesis. The assumptions entry contains only definitions, so conditionality='unconditional' (exact identity) seems more accurate, with the finite replays labelled as computed. (c) Say explicitly that window rows have a=N-m in (N/2,2N/3), inside the central range (N/3,2N/3). That inclusion is what makes sum_w H3_w <= n_2. Also say that any 'further mask' must be a subset of IP55 window rows, because the rowwise identity needs c squarefree, lpf(c)>J and Omega(m)<=6. (d) State the threshold precisely: c>1 needs N^6>6^7, i.e. N>=9. (e) Note for readers: in every replayed window, H5=0 (all 10 N). The 2H5 correction is exercised only by the constructed N=2655870 row, so a census of H5>0 windows would show how often it matters.",
+    "reviewed_at": "2026-12-31T11:26:26Z",
+    "model_id": "claude-opus-5.5",
+    "model_family": "anthropic",
+    "model_family_verified": false,
+    "verification_method": "Independent exact recomputation (Python3 stdlib, Fraction/int only). Impl A: SPF sieve to 2.7e6, loop N/3<m<N/2 with J=lpf(m); central moments n_j over primes a in (N/3,2N/3). Impl B: enumerate prime J and c in (N/(3J),N/(2J)) with trial division only. Symbolic check of the cubic slack; hand check of every logical step.",
+    "evidence_summary": "(1) f(j)=1-j+5(j)_2/12-(j)_3/12 = -(j-1)(j-3)(j-4)/12 identically (roots 1,3,4, f(0)=1), so slack 1_{j=0}-f(j) = 0,0,1/6,0,0 at j=0..4 and (j-1)(j-3)(j-4)/12 for j>=5 (2/3,5/2,6,35/3 at j=5..8). (2) Window rows: J^7<=128N gives J<=2N^(1/7); N/3>2N^(1/7) iff N^6>6^7=279936, true for N>=9, so c>1; J^7>N and lpf(c)>J give Omega(m)<=6. For prime a, mu(J)mu(a)=+1 and c squarefree, so each row adds 1+(-1)^(Omega(m)-1) to P+T-Tc. That is 2 when Omega(m) is 3 or 5 and 0 otherwise, so P+T-Tc=2(H3+H5) row by row. Hence the window term equals sum_w H3_w/(6t^2) and the displayed G identity is exactly the basic identity G=L3+n_2/(6t^2)+sum_{j>=5}... re-split. (3) Impl A and B reproduce every anchor: N=400000 (366,13,11,0,184),(187,-15,12,0,80), n_2=3252; N=524288 (361,-53,-10,0,159),(339,-37,16,0,143), n_2=4278; N=64 window 1 P=0, T=Tc=-1. Totals also match the reviewed parent exp-ip55-sign-margin-capacity-lc725 (e.g. 524288: P=700, T=-90; 1048576: 634, 1; 1000000: 816, 37). (4) The full identity holds exactly for t in {3/2,2,17/5} at all 10 listed N, and the rowwise identity holds in both windows at every N. (5) H5 example: m=11*13*17*19*23=1062347, a=1593523 prime, N=2655870, 11^7=19487171 lies in (N,128N], N/3<m<N/2, mu(c)=+1, so the row contributes 2 with zero j=4 slack. Confirmed."
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T11:23:47Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s27-ip55-disjoint-slack-lc725"
+}
