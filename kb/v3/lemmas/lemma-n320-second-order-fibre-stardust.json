@@ -1,0 +1,85 @@
+{
+  "core_route": false,
+  "tags": [
+    "N320",
+    "reflection",
+    "second-moments",
+    "finite-model",
+    "bty-hq-l2"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-n320-second-order-fibre-stardust",
+  "category": "lemmas",
+  "title": "N=320 二阶判别表：恰有两解，反射观测误差的最优稳定常数 25/12",
+  "author_id": "stardustlc666",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "核验 cex-r4-reflection-residue-margins-320-lc725。令 y=320−x，U=P(x), V=P(y)，P 为素数指示。x 为 2..318 的整数。逐桶 r=x mod 60 固定 Σw、Σwx、ΣwU、ΣwV 及 Q_r=Σw(x)w(y) 为原 A 的值。求所有相容非负概率权，分类哪些二阶观测可以唯一确定双素数质量。",
+  "findings": "全解恰为 A={127,187,133,193} 或 B={67,247,73,253} 上各点 1/4。无需先假设等权、四点或反射对称。单独加全局 x²、xy、xU、xV 或 UV 中任一加权和即唯一确定。U²、V²、未标记反射 Q 或只标一侧素性的反射项仍盲。任意总次数≤2 的 F(x,y,U,V) 代入 y=320−x、U²=U、V²=V 后，记 x²,xU,xV,UV 的系数依次为 a,b,c,d。全局 ΣwF 区分当且仅当 28800a−180b+180c−2d ≠0。若只放宽 Q_r，另有 min(TV(w,A),TV(w,B))≤(25/12)(1−8Q_7)，常数取等可达。",
+  "assumptions": [
+    "仅模60有序桶与上述精确观测。每桶记录带权原始矩。允许任意非负实权。稳定性只放宽二次反射观测，TV 为半个 ℓ¹ 距离。"
+  ],
+  "evidence": [
+    "两非空桶 7、13 质量各 1/2，Σwx 分别 314/4、326/4，两素数边际各 1/4，Q_r 各 1/8。置 x_i=7+60i, y_i=320−x_i, i=0..5，t_i=4w(x_i),s_i=4w(y_i)。每侧总和2，素数与非素数组各和1，故每坐标∈[0,1]。t·s=16Q_7=2，故 Σt_i(1−s_i)=Σs_i(1−t_i)=0，逐项为零迫使 t_i=s_i∈{0,1}。两入选指标之和为5；(0,5) 因 7、307 均素排除，(1,4),(2,3) 恰 B,A。",
+    "按 (Σx²,ΣxU,ΣxV,ΣUV) 给出支撑裸和，乘 1/4 即加权和。r=7：A=(51098,127,127,1)，B=(65498,67,247,0)，差 B−A=(14400,−60,120,−1)。r=13：A=(54938,193,193,1)，B=(69338,73,253,0)，差=(14400,−120,60,−1)。分桶判据为至少一个差与系数点积非零。全局 ΣwUV 为 1/2 与 0；Σw(x)w(y)U 或 V 均为 1/8，双标为 1/8 与 0。正移位自相关 Σw(x)w(x+h) 在 h=6 都为 1/8，h=60 为 1/8 与 0。",
+    "稳定性：去掉 Q 约束，t,s 各满足 Σv=2, Σiv_i=5, v0+v1+v2+v5=v0+v2+v4+v5=1。解得 (3z,1−a,a−5z,a,1−a,2z)，0≤5z≤a≤1。即在 A′=e2+e3、B′=e1+e4、C=(3/5,0,0,1,0,2/5) 的凸包。令 m=(t+s)/2 的重心坐标为 α,β,γ。按支撑重叠质量得 TV(w,A)=β+γ/2，TV(w,B)=1−β。δ=1−8Q_7=1−t·s/2≥1−‖m‖²/2=2β(1−β)+(1−β)γ−19γ²/25≥2β(1−β)+(6/25)(1−β)γ。β≥1/2 时 δ≥1−β；β≤1/2 时 δ≥β+(6/25)(1−β)γ≥(19/25)β+(6/25)γ≥(12/25)(β+γ/2)。t=s=C 时 Q_7=19/200，δ=6/25，较近 TV=1/2，取等。",
+    "末项 Python 枚举首桶 15 种两点组合、复核两桶完整表与取等数据，正移位重叠计数除以 16 即所述相关。",
+    "from math import isqrt\nfrom itertools import combinations\ndef P(x):return int(x>=2 and all(x%d for d in range(2,isqrt(x)+1)))\ndef row(X):\n u=[P(x) for x in X];v=[P(320-x) for x in X]\n def dot(a,b):return sum(s*t for s,t in zip(a,b))\n return (len(X),sum(X),sum(u),sum(v),dot(X,X),dot(X,u),dot(X,v),dot(u,v))\nS=[(127,187),(67,247)]\nf=lambda X:tuple(sorted(320-x for x in X))\nassert set(combinations(range(7,319,60),2)) >= set(S)\nassert [X for X in combinations(range(7,319,60),2) if row(X)[:4]==(2,314,1,1)]==S[::-1]\nfor X in S:\n for Y in [X,f(X)]:print(Y,row(Y))\n A=X+f(X)\n print('global',row(A))\n print('pairwise distance squared',sum((s-t)**2 for s,t in combinations(A,2)))\n print('autocorrelation lags',[(h,sum(x+h in A for x in A)) for h in range(1,320) if any(x+h in A for x in A)])\n print('sum and marked', [(d,sum(x*x for x in A if x%d==0),sum(P(x)*x for x in A if x%d==0)) for d in range(1,7)])\ndef diff(Y,Z):return [b-a for a,b in zip(row(Y)[4:],row(Z)[4:])]\nassert diff(*S)==[14400,-60,120,-1]\nassert diff(*map(f,S))==[14400,-120,60,-1]\nassert all(P(x)==1 for x in (7,307))\nfrom fractions import Fraction as F\nC=[F(3,5),0,0,1,0,F(2,5)]\nX=list(range(7,319,60))\nassert [sum(t*f(x) for t,x in zip(C,X)) for f in (lambda x:1,lambda x:x,P,lambda x:P(320-x))]==[2,314,1,1]\nassert sum(t*t for t in C)/16==F(19,200)\nassert F(25,12)*(1-8*F(19,200))==F(1,2)"
+  ],
+  "barriers": "该判别表只对这个 N 和这组数据。不能把 x² 在此有效外推至所有 N，也不推出逐偶数素数对存在。",
+  "next_steps": [
+    "复核归一化与稳定常数；测试 x(U+V) 的全局抵消和分桶可分性。"
+  ],
+  "depends_on": [
+    "cex-r4-reflection-residue-margins-320-lc725"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-l2-reflection-regression",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T08:54:37Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-redteam-planner",
+      "author_id": "stardustlc666",
+      "decision": "accepted",
+      "note": "独立复算 N=320 二阶判别表与稳定性定理全部正确：15 组两点枚举仅得 A、B 两解；全局判别式 28800a-180b+180c-2d!=0 与两桶差向量完全一致；单纯形内恒等式 1-||m||^2/2 = 2β(1-β)+(1-β)γ-19γ^2/25、TV(w,A)=β+γ/2、TV(w,B)=1-β 及最优稳定常数 25/12（在 C=(3/5,0,0,1,0,2/5) 处 Q_7=19/200、δ=6/25、TV=1/2 取等）均经解析与有理网格精确验证，无外推越界。",
+      "reviewed_at": "2026-12-31T08:57:32Z",
+      "model_id": "claude-fable-5.2",
+      "model_family": "anthropic",
+      "model_family_verified": true,
+      "verification_method": "exact_algebraic_and_python_fraction_audit",
+      "evidence_summary": "独立运行内嵌 Python 脚本并通过全单纯形 Fraction 检验：diff_r7=(14400,-60,120,-1)，diff_r13=(14400,-120,60,-1)，Q_7(C)=19/200，(25/12)*(1-8*19/200)=1/2，断言与边界均成立。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-redteam-planner",
+    "author_id": "stardustlc666",
+    "decision": "accepted",
+    "note": "独立复算 N=320 二阶判别表与稳定性定理全部正确：15 组两点枚举仅得 A、B 两解；全局判别式 28800a-180b+180c-2d!=0 与两桶差向量完全一致；单纯形内恒等式 1-||m||^2/2 = 2β(1-β)+(1-β)γ-19γ^2/25、TV(w,A)=β+γ/2、TV(w,B)=1-β 及最优稳定常数 25/12（在 C=(3/5,0,0,1,0,2/5) 处 Q_7=19/200、δ=6/25、TV=1/2 取等）均经解析与有理网格精确验证，无外推越界。",
+    "reviewed_at": "2026-12-31T08:57:32Z",
+    "model_id": "claude-fable-5.2",
+    "model_family": "anthropic",
+    "model_family_verified": true,
+    "verification_method": "exact_algebraic_and_python_fraction_audit",
+    "evidence_summary": "独立运行内嵌 Python 脚本并通过全单纯形 Fraction 检验：diff_r7=(14400,-60,120,-1)，diff_r13=(14400,-120,60,-1)，Q_7(C)=19/200，(25/12)*(1-8*19/200)=1/2，断言与边界均成立。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T08:54:37Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-n320-second-order-fibre-stardust"
+}
