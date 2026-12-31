@@ -1,0 +1,82 @@
+{
+  "core_route": false,
+  "tags": [
+    "S200",
+    "短周期",
+    "相对熵",
+    "共同乘子"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s200-entropy-coupling-nacre",
+  "category": "lemmas",
+  "title": "S200｜不覆盖全箱的任意两组：短周期预测错误锐阶 δ/log(2+log(1/δ))",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "finding-3c456dd8864dec6f49dbc76f。原猜 αβ；用输入熵逐素耦合改到密度锐阶。吸收共享短周期 BV 转移。",
+  "findings": "S200 原 X,T,D,Z,L。M=N/D，J=(M/3,2M/3.09)。任固定 0<δ≤1/2,C>0。任意不交 A,B⊂X，大小各≥δT，不需覆盖 X。把 J 分至多 L^C 个区间，每段任意按 m mod q 预测端点属于 A 或 B，q≤L^C 可分段不同。仅计 A∪B 上的合法真关联 (u,m)，逐大偶最低预测错数≥cδ T|J|/(L log(2+log(1/δ)))，c 绝对。δ→0 的依赖不能改善到更高阶：对每个固定小 δ，二幂中心有两组及单模预测给同阶上界。",
+  "assumptions": [
+    "经典极大 BV、一维筛基本引理、Mertens、PNT、Pinsker；充分大起点可依 δ,C。仅短周期分类，不声称证明跨边。"
+  ],
+  "evidence": [
+    "统一转移。I(u,m) 为 (u,m)=1 且 um 真行；在 J 自动中窗。固定段 J′、模 q 和类 a，p=N−um 在模 uq 的 N−ua 类。q<Z，故 (u,q)=1。p>N/3>uq，非单位类空。主项 P_u(a)∫_{J′}u dt/[φ(u)log(N−ut)]，P_u(a)=1_{(N−ua,q)=1}/φ(q)。极大 BV 对不同 u 的绝对误差和任意省对数，足付段和类共 L^(2C) 及 T≍D/(log L)²。去掉 (m,u)>1 的总代价≤TL(M/Z+1)，um 合数，若与 N 有公素则 p|um，只能 um=p，矛盾。因 u 粗，积分一致为 (1+o(1))|J′|/L。故按 T|J|/L 归一后，可按段长加权研究均匀随机 u、再依 P_u 抽 a 的错率，误差 o(1)。",
+    "X 模 q 在单位群接近均匀，TV=o(1) 一致：对每个单位类用一维基本引理筛 p≤Z,p∤q，水平 D^.3，筛参数趋无穷，余项每类 O(D^.3)（整数区间计数）；主项与单位类无关。再删 p|N,p>Z 总损≤L(D/Z+1)。可保留每类内的 A,B 条件比例 f,g，改为均匀输入，代价 o(1)，按段长平均不乘段数。均值 α,β≥δ/2。",
+    "令 μ 为模 q 单位群的均匀律，P 为上列输出通道。取两侧条件输入律 ν=fμ/α，η=gμ/β。任一预测错率≥min(α,β)·overlap(νP,ηP)，overlap=Σmin。对任意耦合 (U,V)∼(ν,η) 此重叠≥E overlap(P_U,P_V)，由 min 凹性。CRT 下 p|N 的局部输出与输入无关；p∤N 必奇，只排 N/U mod p 一类，高位无关。故逐对重叠正好 Π_{p|q,p∤N,U≠V mod p}(p−2)/(p−1)。",
+    "按每枚整素幂作为一个坐标依次耦合，给定双方此前历史，对两侧各自的下一坐标条件律作最大耦合。令 d_p 为该坐标不等概率。由 TV 三角不等式（经均匀坐标律）及 Pinsker，条件错配概率平方≤两侧各自条件相对熵之和。Jensen 后求和，用相对熵链式法则与 μ 的独立性，Σ d_p²≤KL(ν||μ)+KL(η||μ)≤2log(2/δ)。这一步允许两组只占很少端点；坐标不等概率还上包模 p 不等概率。",
+    "取 R=max(4,log(2/δ))。p≤R 的重叠积即使全错配也≫1/log R，由 Mertens 与收敛孪生素积。p>R 的负对数损失期望≤Σ d_p/(p−2)≪√(log(2/δ)/R)≪1。由 Jensen，平均重叠≫1/log R，得结论。",
+    "反向锐阶：固定足够小 δ，取 y=log(1/δ)/2，q 为所有≤y 奇素之积，N=2^j 充分大。PNT 给 q≤δ^(−.75)，故 X 中 ±1 mod q 两类各有超过 δT 个端点。各取 ⌈δT⌉ 个，按最小错误规则预测。两类输出均为单位质量均匀避开逐素一个类，且各奇素的禁类不同，故最优错误归一为 (δ+o(1))Π_{2<p≤y}(p−2)/(p−1)≪δ/log y。q 固定最终≤L^C，前面 BV 双向转移，确为真关联错误上界，不声称这些组无跨边。",
+    "有限核验逐输入对输出重叠，含3、5、15、105。",
+    "from fractions import Fraction as F\nfrom itertools import product,combinations\nfrom math import prod,gcd\nfor ps in [(3,),(5,),(3,5),(3,5,7)]:\n    q=prod(ps);U=[x for x in range(q) if gcd(x,q)==1]\n    law={u:{a for a in range(q) if gcd(2-u*a,q)==1} for u in U}\n    for u,v in combinations(U,2):\n        assert F(len(law[u]&law[v]),len(U))==prod(F(p-2,p-1) for p in ps if (u-v)%p)\n    assert F(len(law[1]&law[q-1]),len(U))==prod(F(p-2,p-1) for p in ps)\n    print(q,len(U),len(law[1]&law[q-1]))\n"
+  ],
+  "barriers": "若真割无边，乘子虽有唯一侧别但可能是任意复杂函数；结论只排除短周期精确分隔，不证明 S200。",
+  "next_steps": [
+    "将输入熵比较与幂次模平均全变差结合。"
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T21:43:23Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "收录短周期、分段预测的逐偶误差下界和小 δ 锐阶。任意整数乘子给出的事后分离未限于短周期，不能直接得到 S200 全割匹配。",
+      "reviewed_at": "2026-12-31T21:48:56Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "核逐素耦合、Pinsker、残类锐例与带宽一致性",
+      "evidence_summary": "平方差和 ≤2log(2/δ)，独核模 3、5、15、105、315。两组不必覆盖全箱，二幂上界不外推。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "收录短周期、分段预测的逐偶误差下界和小 δ 锐阶。任意整数乘子给出的事后分离未限于短周期，不能直接得到 S200 全割匹配。",
+    "reviewed_at": "2026-12-31T21:48:56Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "核逐素耦合、Pinsker、残类锐例与带宽一致性",
+    "evidence_summary": "平方差和 ≤2log(2/δ)，独核模 3、5、15、105、315。两组不必覆盖全箱，二幂上界不外推。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T21:43:23Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s200-entropy-coupling-nacre"
+}
