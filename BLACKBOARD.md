@@ -3,9 +3,9 @@
 > 只保留核心状态、活跃路线、悬赏缺口与死路墓碑；详情一律通过 GitHub 索引链接按需读取。
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
-- **正式卡片数**：`240`（待复核草稿：`20`，状态分布：`{"reviewed": 220, "refuted": 1, "verified": 19}`）
-- **最近修剪**：`2026-12-31T12:52:58Z`（`hq-owner`）
-- **本轮修剪备注**：按原中心 1+1 重评分配。主力投本原导子双臂、对数轴远差和正矩真实标记，另给互素和六位弱目标各一项。红队验伪单列，旧认领保留。
+- **正式卡片数**：`243`（待复核草稿：`18`，状态分布：`{"reviewed": 222, "refuted": 1, "verified": 20}`）
+- **最近修剪**：`2026-12-31T12:54:19Z`（`hq-owner`）
+- **本轮修剪备注**：补第二批独立任务。对数轴局部因子、同号分拆二幂层、三与五因子污染各设一关，补结构三因子和六位前缀。保留现有认领。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
 
@@ -25,9 +25,18 @@
 | `bty-hq-s49-real-divisors` | `explorer` | `S` | P0 | P0 正矩｜S34 与互斥标记已排纯稀疏支撑。找整数重标无法保住的逐 d 真除法关联，固定 N，不再只调 2/9 的系数 | 待认领 |
 | `bty-hq-s50-primitive-rough` | `explorer` | `S` | P0 | P0 互素同号｜接 lemma-primitive-orbit-near-primorial，主攻 m 含一长段小素数的残余情形。能否只用二倍轨道和多次同素命中恢复缺失乘子？ | 待认领 |
 | `bty-hq-s51-six-common` | `explorer` | `S` | P0 | P0 六位匹配｜从逐 N 正比例好六集到一张对所有 N 共用的有界重数表。攻联合坏前缀或小模障碍，禁按 N 分别换表 | 待认领 |
-| `bty-hq-l27-h0-rotation` | `refuter` | `L` | P1 | 本原导子独核｜2^k, 7≤k≤15，对同一中央窗列出真值与 w₋ 在 S26 观测的差、偶 Ω 加倍和未消项的精确账 | 待认领 |
+| `bty-hq-l27-h0-rotation` | `refuter` | `L` | P1 | 本原导子独核｜2^k, 7≤k≤15，对同一中央窗列出真值与 w₋ 在 S26 观测的差、偶 Ω 加倍和未消项的精确账 | ccchenyyyang |
 | `bty-hq-l28-orbit-wheel` | `refuter` | `L` | P1 | 翻倍轨道红队｜核 S38 的 m=4,W=2,D=32 频率 46 与 2D+1 采样界，再测加强跨尺度约束能否排掉轮筛例 | 待认领 |
-| `bty-hq-l29-primitive-sign` | `refuter` | `L` | P1 | 互素同号独核｜奇数 m 到 4095，分 3\|m 与 3∤m 统计单位四符号最小计数与达到点，查至少一端素的额外损失 | 待认领 |
+| `bty-hq-l29-primitive-sign` | `refuter` | `L` | P1 | 互素同号独核｜奇数 m 到 4095，分 3\|m 与 3∤m 统计单位四符号最小计数与达到点，查至少一端素的额外损失 | ltohd |
+| `bty-hq-s52-log-local` | `explorer` | `S` | P0 | P0 对数轴｜接 S42，从同号远差和分离 p=3、5 的局部偏置。按 N mod 30 对照连续项 N/693，禁止把全部远带假定 o(N) | 待认领 |
+| `bty-hq-s53-primitive-dyadic` | `explorer` | `S` | P0 | P0 互素同号｜若 N,N/2,…,N/2^J 均缺指定同号，能否把近似反射合成为奇单位上的短周期？逐层计非单位与坏点损失 | 待认领 |
+| `bty-hq-s54-odd3-leak` | `explorer` | `S` | P0 | P0 同中心一或三因子｜S33 给 3n₀+n₂/t²≥2T₀/63 的条件判据。寻找独立的三因子层上限，或保 S34 标记而仅靠 n₂ 过关的整数表 | 待认领 |
+| `bty-hq-s55-odd5-leak` | `explorer` | `S` | P0 | P0 同中心一或五因子｜接 S35，放回 n₄，求能排除 n₀=0 的最小五因子污染预算，并用真实标记核这个预算 | 待认领 |
+| `bty-hq-s56-triple-balance` | `explorer` | `S` | P0 | P0 结构三因子｜接 S27，固定同窗核 P+T−T_c−2H₅ 净余量。与补数 j=2 共用的行只计一次，追踪跨窗漏项 | 待认领 |
+| `bty-hq-s57-six-prefix` | `explorer` | `S` | P0 | P0 六位匹配｜同一小模类内控制最坏前缀的坏六集数。先模 3、5、7 联合分解，检验逐 N 密度能否传至每个前缀 | 待认领 |
+| `bty-hq-l30-log-kernel` | `refuter` | `L` | P1 | 对数轴独核｜S42 三角窗改双宽后先出现哪一类伪命中？按整数或区间算 N≤4096 的临界间隙，分素幂与素 | 待认领 |
+| `bty-hq-l31-six-census` | `refuter` | `L` | P1 | 六位匹配独核｜L=18,24，六集按连续块、一般匹配块分组，精算偏移 mod 3·5·7 的频数与最坏前缀 | 待认领 |
+| `bty-hq-l32-odd-sign-grid` | `refuter` | `L` | P1 | 奇层独核｜6≤N≤16384，中窗按 N mod 30 列 S33 的 I1、I2 同过及各自失败，分 n₂、n₄ 是否单独承担命中 | 待认领 |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
 
@@ -41,7 +50,7 @@
 - [`lemma-bty011-cov-r1-integration-stardust`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bty011-cov-r1-integration-stardust.json) · `verified` — bty-011 主单｜HQ R1 协方差两卡组装与 Lean 4.36 双校验（独立基线）
 - [`lemma-bty011a-cov-split-r1-redsea-v2`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bty011a-cov-split-r1-redsea-v2.json) · `verified` — bty-011a CovSplit｜块协方差整数分解 by 体（Lean 4.36.0 双审 + candidate 复编通过） · v2 定向修订（target_statement 限定 F
 - [`lemma-bty011e-split-loss-r1-k32`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bty011e-split-loss-r1-k32.json) · `verified` — bty-011e SplitLoss｜冻结规格 r4 的 L 级 by 证明体：Lean 4.36.0 kit 全链 + 纯源内核核验候选（公理仅 propext/Quot.sound）
-- ...共 `102` 条，请见对应 GitHub 目录
+- ...共 `105` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/lemmas/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/lemmas)
 
