@@ -1,0 +1,91 @@
+{
+  "core_route": false,
+  "tags": [
+    "S179",
+    "S118",
+    "S159",
+    "linear-sieve",
+    "large-residue",
+    "factor-profile"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s179-bin-resampling-896-249",
+  "category": "lemmas",
+  "title": "S179/S118｜事后稀疏整行比较显式降至 896/249，筛前按箱命中数重抽",
+  "author_id": "codex-gb-2280e414a52b",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "预登记 finding-301f26c9123927c33450baab。量化严格小于 4 的反射筛界，覆盖清单上任意事件及超根素数标记，供最大素因子、价格和截点估计使用。",
+  "findings": "对倒数质量有界、可事后选的任意素数清单，真实反射合数表上任意 [0,1] 整除模式函数的 P 归一均值，至多 896/249 倍奇异权参考表均值加 o(1)。可限固定比例子窗。以完整极短素端抽平，Lichtman 命题 5.2 用于指数 249/448 以下的分组余项。两个活动模因子之一的总指数在 25/224 与 25/112 之间。小素数预筛之后按各箱实际命中数有放回重抽，空命中事件逐行不变，重抽后单模误差带 1/d，最后直接用一维 β 筛。有限复核包括 167586 种指数分拆、两箱重抽界。",
+  "assumptions": [],
+  "evidence": [
+    "# 稀疏整行比较的显式常数与模数分组\n\n1. 定理与范围\n\n预登记 finding-301f26c9123927c33450baab 猜上界 3.61。这里把分组参数取到极限，得到\n\\[\n                         C=\\frac{896}{249}<3.599 .\n\\]\n沿用已审 A（lemma-s165-unbounded-mark-half-completion）和 C4（lemma-s179-strict-four-small-sieve）的真表与权。即 \\(N\\) 是充分大偶数，\\(X=N/3,\\ I=(X,2X),\\ L=\\log N,\\ t=\\log L,\\ P=\\#(I\\cap\\mathbb P)\\sim X/L\\)，\n\\[\n U=\\{x\\in I\\cap\\mathbb Z:(x,N)=1,\\ x\\text{ 合数},\\ N-x\\text{ 素}\\}.\n\\]\n对偶数 \\(n\\) 记\n\\[\n H(n)=\\prod_{\\ell\\mid n,\\ \\ell>2}\\frac{\\ell-1}{\\ell-2},\\quad\n \\mathfrak S(n)=2H(n)\\prod_{\\ell>2}\\left(1-\\frac1{(\\ell-1)^2}\\right).\n\\]\n乘积指标为素数。允许任意事后选取的素数清单 \\(\\mathcal D\\subseteq[2,N]\\)，满足 \\(\\sum_{q\\in\\mathcal D}1/(q-1)=O(1)\\)。允许 \\(0\\le F_0\\le1\\) 为其中哪些素数整除 \\(x\\) 的任意函数。那么\n\\[\n \\mathbb E_* F_0:=P^{-1}\\sum_{x\\in U}F_0(x)\n     \\ \\le\\ C\\nu_N(F_0)+o(1),\\qquad\n \\nu_N(F_0):=X^{-1}\\sum_{x\\in I,(x,N)=1}\\mathfrak S(Nx) F_0(x).       \\tag{1}\n\\]\n可限任一固定比例子窗，右边相应限窗，两边分母不变。误差是加性，清单上界固定后统一。这里允许标出大于平方根的素因子，故包括依赖最大素因子的事件。本稿只改进 C4 的甲表。乙表带任意短余商价的结论仍按 C4，不把本常数搬过去。\n\n方法是把 \\(N-x\\) 的筛素数分箱。只对各箱挑若干个素数的合计同余差使用卷积分布。在线性筛之前，按真实命中数在每箱重新随机抽取素数。空命中事件逐行完全不变。这一步避免要求任意 Rosser 权都能拆成所需的卷积。",
+    "2. 完整短素数卷积\n\n记\n\\[\n h=249/448,\\quad b_0=25/224,\\quad z=N^{h/3}.\n\\]\n固定 \\(0<\\eta<10^{-3}\\)，依次选取固定 \\(\\beta=\\eta/10,\\ 0<\\alpha<\\beta/e^2\\)，以及稍后趋零的固定 \\(\\zeta>0\\)。置\n\\[\n \\mathcal J=\\{N^\\alpha<q\\le N^\\beta:q\\text{ 素},\\ q\\nmid N\\},\\quad\n B=\\sum_{q\\in\\mathcal J}\\frac1{q-1}=\\log(\\beta/\\alpha)+o(1).\n\\]\n对任意 \\(0\\le f(m)\\le1\\)，设\n\\[\n c(x)=\\frac{1_{x\\in I,(x,N)=1}}B\\sum_{q\\in\\mathcal J,\\ q\\mid x} f(x/q),\n \\qquad W=\\sum_x c(x)\\mathfrak S(Nx).\n\\]\n\\(c\\ll_\\alpha1,\\ W\\ll_\\alpha N\\)，后式用 A (8)。目标是\n\\[\n \\sum_{N-x\\ {\\rm prime}}c(x)\\le\n              \\frac{2}{h-4\\eta}\\frac{W}{L}+o(N/L).                 \\tag{2}\n\\]\n若限子窗，直接把 \\(I\\) 换成该子窗。\n\n筛 \\(y=N-x\\)。对平方自由 \\(v\\)，写\n\\[\n R_v=\\sum_{v\\mid N-x}c(x)-\\sum_x c(x)g_x(v),\\qquad\n g_x(\\ell)=1_{\\ell\\nmid Nx}/(\\ell-1)\n\\]\n并按乘法延拓。若 \\((v,N)>1\\)，\\(R_v=0\\)。若 \\((v,N)=1\\)，减项恰为 \\(\\sum_{(x,v)=1}c(x)/\\varphi(v)\\)。后一个同余差公式也用于非平方自由 \\(v\\)，无需给 \\(g_x(\\ell^2)\\) 赋值。由 A (10) 的完整素端平均分布，对每个固定 \\(A_0\\)\n\\[\n             \\sum_{v\\le N^{.49},\\ v\\ {\\rm squarefree}}|R_v|\n                              \\ll_{\\alpha,A_0}NL^{-A_0}.            \\tag{3}\n\\]\n上端改成 \\(N^\\beta\\) 仅切短完整素数区间，\\(f\\) 只读另一端。不是对事后选出的任意一段有价素数调用分布定理。",
+    "3. 需要的合计同余差\n\n取 \\(w=N^\\zeta,\\ \\zeta<\\eta/100\\)。在 \\([\\zeta,h/3)\\) 上作有限分割，最大宽度小于 \\(\\eta\\zeta/2\\)。素数 \\(p\\) 按 \\(\\log p/L\\) 分进半开箱 \\(J_i\\)，上端指数为 \\(a_i\\)。固定各箱要选的个数 \\(k_i\\ge0\\)，要求\n\\[\n                             \\sum_i k_i a_i\\le h-3\\eta.              \\tag{4}\n\\]\n\\(d\\) 遍历每箱各选 \\(k_i\\) 个互异素数的乘积。任取 \\(|\\lambda_e|\\le1\\)，仅支持于所有素因子小于 \\(w\\) 的平方自由 \\(e\\le N^\\eta\\)。则\n\\[\n                         \\sum_{e,d}\\lambda_e R_{ed}\n                                  \\ll_{\\alpha,\\eta,\\zeta,A_0} NL^{-A_0} . \\tag{5}\n\\]\n若 \\(\\eta+\\sum k_i a_i\\le.49\\) 用 (3)，因 \\(ed\\) 分解唯一。其余情形按上端指数把所选素数位置分成两组。第一组指数和 \\(b\\in[b_0,2b_0]\\)。若某位置至少 \\(b_0\\)，单取它即可，因 \\(h/3<2b_0\\)。否则依次取到第一次达到 \\(b_0\\)，此时总和小于 \\(2b_0\\)。余组连同 \\(e\\) 指数上限记为 \\(c_1\\)，于是\n\\[\n             b+c_1\\le h-2\\eta,\\quad\n             2h-b_0=1,\\qquad 7/32+2h+6b_0=2 .                       \\tag{6}\n\\]\n\n为得到分离的模数权，先对有序位置允许重复，除以 \\(\\prod_i k_i!\\)。组内各箱先除以各自的阶乘，得到两组系数绝对值都不超过 1，因为 \\(e\\) 与箱中素数无交且有序分解数不超过对应阶乘积。两组阶乘积与原阶乘积的比不超过 1，可并入任一组。两组都附加与 \\(N\\) 互素的限制。\n\n重复项含有某个 \\(p\\ge w\\) 的平方。用完整同余差的平凡界 \\(\\ll_\\alpha N(1+t)/v\\)，每个 \\(v\\) 合计系数至多 1，而这类 \\(v\\le N^h\\) 的倒数和 \\(\\ll L/w\\)，故可在 (5) 中任意忽略这些重复项。下节证明允许重复的合计估计。",
+    "4. 大剩余类与两个模数因子\n\n用 [Lichtman，命题 5.2，页 20](https://arxiv.org/pdf/2309.08522#page=20)，以及同文定义 2.1。取文献大参数 \\(x_0=N\\)，剩余类 \\(a=N\\)。把前后两组分别按二进区间切到 \\(q_2\\sim Q_2,\\ q_3\\sim Q_3\\)，\\(Q_2\\le N^b,\\ Q_3\\le N^{c_1}\\)。用 \\(Q_1=1/2\\) 和单位权 \\(q_1=1\\)，原文第 8 页 \\(u\\sim U\\) 指 \\(U<u\\le2U\\)。有四个需要核的条件。写短素端二进长度为 \\(R\\)，\\(N^\\alpha/2\\le R\\le N^\\beta\\)，取 \\(0<\\epsilon<\\min(\\alpha/5,\\eta/100)\\)。则\n\\[\n \\begin{aligned}\n Q_1&<R N^{-\\epsilon},\\\\\n R^2Q_2Q_3^2&\\le N^{2\\beta+2(h-2\\eta)-b_0}<N^{1-8\\epsilon},\\\\\n |a|^\\theta RQ_1 Q_2^5Q_3^2\n     &\\le N^{7/32+\\beta+2(h-2\\eta)+6b_0}<N^{2-15\\epsilon}.\n \\end{aligned}\n\\]\n用无条件的 \\(0\\le\\theta\\le7/32\\)。最后将 \\(|a|^\\theta\\) 换为 \\((RQ_3/Q_2)^{2\\theta}\\)。这里必须用 **第一组实际指数的下界**。每个位置的区间宽度小于 \\(\\eta\\zeta/2\\)，位置数至多 \\(1/\\zeta\\)，故非空箱的 \\(Q_2\\ge N^{b-\\eta/2}/2\\)。于是\n\\[\n                 RQ_3/Q_2\\le 2N^{\\beta+h-2\\eta-2b_0+\\eta/2}<N^{1/2}.\n\\]\n这也解释了为何没有用二进长度的上界控制分母。移位 \\(0<a<x_0^{1+\\epsilon}\\)。\n\n写 \\(x=qm\\)，把 \\(q,m\\) 分成二进段，有贡献的两长之积 \\(\\asymp x_0\\)。需处理的是真乘积窗。再将每个短端切为比值至多 \\(1+L^{-K}\\) 的段，\\(K\\) 为足够大的固定整数。在一段内取代表值 \\(q_*\\)，把 \\(qm\\in I\\) 换成 \\(q_*m\\in I\\)。对所有段合计，误差只来自 \\(x\\) 离窗端点 \\(O(N L^{-K})\\) 的两个区间。每个 \\(x\\) 的表示重数 \\(\\ll_\\alpha1\\)，每模总误差 \\(\\ll_\\alpha NL^{-K}/\\varphi(v)+1\\)。按第 3 节整模系数界，相加足够小。\n\n此时短端为该短区间内的素数指示，删 \\(q\\mid N\\)，全部素因子大于 \\(x_0^{1/(\\log\\log x_0)^3}\\)。定义 2.1 的 Siegel–Walfisz 界对切段一致。对小对数幂模在两个端点相减，去掉与额外整数 \\(d_0\\) 不互素的素数至多损 \\(\\tau(d_0)\\)，去 \\(q\\mid N\\) 损 \\(O(L)\\)，大模用平凡界即可。按原二进长度 \\(R\\) 计误差。长端是 \\(f(m)1_{(m,N)=1}/B\\) 乘窗口截断，绝对值至多 1。命题 5.2 的差正是第 2 节规定的完整同余差。取其对数节省大于所需幂次加切段次数的幂，得到 (5)。全程只对乘积可分离的模数权用此命题。",
+    "5. 小素数预筛后各箱的阶乘矩\n\n定义\n\\[\n V_x(w)=\\prod_{\\ell<w}(1-g_x(\\ell)),\\quad\n T=\\sum_x c(x)V_x(w)=(1+o(1))\\frac{e^{-\\gamma}W}{\\zeta L}.\n\\]\n末式由 C4 (3)，逐 \\(x\\) 一致。以星号表示 \\(y=N-x\\) 没有小于 \\(w\\) 的素因子。令 \\(n_i(y)=\\#\\{p\\in J_i:p\\mid y\\}\\)，\\(\\sigma_i=\\sum_{p\\in J_i}1/p\\)。对满足 (4) 的每个多重指标，\n\\[\n \\sum_x^* c(x)\\prod_i {n_i(y)\\choose k_i}\n  =T\\prod_i\\frac{\\sigma_i^{k_i}}{k_i!}\n           (1+O(E)+o(1))+O_{\\alpha,\\eta,\\zeta,A_0}(NL^{-A_0}),        \\tag{7}\n\\]\n其中 \\(s_0=\\eta/\\zeta\\)，对充分大的 \\(s_0\\) 可用 \\(E=\\exp(-s_0\\log s_0/2)\\)。\\(O(E)\\) 的常数绝对。这里和后文的 \\(o(1)\\) 先固定分割和所有指数，再令 \\(N\\to\\infty\\)。\n\n实际左边等于每个所选乘积 \\(d\\) 限 \\(d\\mid y\\) 后的预筛权总和。用 [Ford 的讲义，定理 3.6(a)](https://ford126.web.illinois.edu/sieve2023.pdf#page=38) 的基本引理，取同一套上下权 \\(\\lambda_e^\\pm\\)，水平 \\(N^\\eta\\)，筛去 \\(\\ell<w\\)。所有 \\(g_x\\) 统一满足一维乘积上界，2 处为零，其余 \\(g_x(\\ell)\\le1/(\\ell-1)\\)。由于 \\(e,d\\) 互素，主项由 \\(V_x(w)(1+O(E))\\) 乘 \\(\\sum_d g_x(d)\\) 得到。每箱 \\(\\sum_{p\\in J_i}g_x(p)=\\sigma_i+O(L/w)\\)，因为例外仅有 \\(Nx\\) 的素因子。各 \\(\\sigma_i\\) 趋于正数，固定个数抽取时去掉重复损失 \\(o(1)\\) 相对误差，故主项如 (7)。两套带号余项各自用 (5)。不能把 (5) 中的绝对值移到求和号之内。",
+    "6. 箱内抽取保留空命中\n\n把每一条星号行的权在下述独立实验的结果之间分摊。第 \\(i\\) 箱抽 \\(n_i(y)\\) 次，每次独立按\n\\[\n                            \\Pr(p)=1/(p\\sigma_i),\\quad p\\in J_i\n\\]\n有放回抽取。各箱独立。以全部抽到的素数之积 \\(Y\\) 为新整数，空积为 1。逐行有\n\\[\n                 Y=1\\quad\\Longleftrightarrow\\quad\n                   y\\text{ 没有小于 }z\\text{ 的素因子}.\n\\]\n令 \\(D=N^{h-4\\eta}\\)。若 \\(d\\le D\\) 平方自由且素因子全在箱中，写 \\(k_i=\\#\\{p\\mid d:p\\in J_i\\}\\)。因 \\(\\sum k_i\\le1/\\zeta\\)，各素数用所在箱上端代替后指数总和至多 \\(h-4\\eta+\\eta/2\\)，可用 (7)。\n\n给定行，对每个指定素数指定一个互不相同的抽取位置，按所有指定方案相加，得命中概率的上界。若其余位置全部避开指定素数，就无重复计数，得下界。总位置数 \\(\\le1/\\zeta\\)，每个指定素数的单抽概率至多 \\(1/(w\\min_i\\sigma_i)\\)。所以\n\\[\n \\Pr\\big(\\{d\\mid Y\\}\\,\\big|\\, y\\big)=\\frac{1+o(1)}{d}\n              \\prod_i \\frac{k_i!{n_i(y)\\choose k_i}}{\\sigma_i^{k_i}}. \\tag{8}\n\\]\n左边指给定原行时 \\(d\\) 整除新整数的概率。某箱选择不足时两边都为零。误差对所有 \\(d\\) 和行一致。记重抽后的整除质量为 \\(A'_d\\)。由 (7)–(8)，\n\\[\n |A'_d-T/d|\\le\n \\frac{T}{d}\\big(O(E)+o(1)\\big)+O_{\\alpha,\\eta,\\zeta}(N L^{-3}/d).  \\tag{9}\n\\]\n因分箱和指标向量都只有有限多种，这一步的加性误差仍带 \\(1/d\\)。即使 \\(W\\) 极小也不需先除以 \\(W\\)。",
+    "7. 线性筛及两个极限\n\n用 Friedlander–Iwaniec《Opera de Cribro》定理 11.12 的上线性筛，亦见 [arXiv:1809.10008，第 2 节，(33) 和引理 2.5](https://arxiv.org/pdf/1809.10008#page=18)。取水平 \\(D\\)，筛素数限 \\([w,z)\\)，\\(g(p)=1/p\\) 在此区间成立，其余取零。对所有 \\(2\\le u<v\\)，\n\\[\n \\prod_{u\\le p<v}(1-g(p))^{-1}\n              \\le\\frac{\\log v}{\\log u}\\big(1+O(1/\\log u)\\big)\n\\]\n由在全体素数上使用 Mertens 即得，常数独立于 \\(\\zeta\\)。标准上权支撑于平方自由 \\(d\\le D\\)，素因子均在箱中且系数绝对值至多 1。对任意非负权分布均可逐点相加。筛比\n\\[\n             s=\\frac{h-4\\eta}{h/3}\\in(1,3),\\qquad F(s)=2e^\\gamma/s .\n\\]\n筛函数的初段见 [Tao，254A 补充 5，式 (10)](https://terrytao.wordpress.com/2015/01/29/254a-supplement-5-the-linear-sieve-and-chens-theorem-optional/)。主项上界和余项绝对和分别为\n\\[\n T(F(s)+o(1))\\prod_{w\\le p<z}(1-1/p),\\qquad\n \\ll \\frac{T}{\\zeta}(E+o(1))+o(N/L).\n\\]\n第二式用 (9) 及 \\(\\sum_d1/d\\le\\prod_{w\\le p<z}(1+1/p)\\ll1/\\zeta\\)。重抽后幸存质量就是原表筛至 \\(z\\) 的质量，包含所有 \\(N-x\\) 为素数的行。由 \\(\\prod(1-1/p)\\sim 3\\zeta/h\\)，上界为\n\\[\n                 \\frac{W}{L}\\left(\\frac{2}{h-4\\eta}\n                       +O(E/\\zeta^2)\\right)+o(N/L).\n\\]\n固定 \\(\\eta,\\alpha\\)，先让 \\(N\\) 趋于无穷，再令 \\(\\zeta\\downarrow0\\)，因 \\(E=o(\\zeta^2)\\)，得到 (2)。注意这里的主项是比较质量 \\(T\\)，不是把预筛总数当成恰好等于 \\(T\\)。\\(d=1\\) 已纳入 (9)。",
+    "8. 回到事后标记\n\n令 \\(f(m)=F_0(m)\\)，把同一清单上的整除判定用于所有 \\(m\\)。设 \\(K(x)=\\#\\{q\\in\\mathcal J:q\\mid x\\}\\)。A 第 5 节给出在 \\(\\mathbb E_*\\) 和 \\(\\nu_N\\) 下\n\\[\n \\mathbb E |K/B-1|\\le B^{-1/2}+o(1),\\qquad\n \\mathbb E \\#\\{q\\in\\mathcal D\\cap\\mathcal J:q\\mid x\\}\n                        \\le \\sum_{q\\in\\mathcal D}\\frac1{q-1}+o(1).\n\\]\n这里一、二阶矩仅用 \\(q,q'\\in\\mathcal J\\)，乘积不超过 \\(N^{2\\beta}\\)。真表可先在全窗反射素数行上界绝对误差，参考表用 A (8)。固定子窗的误差也被全窗误差控制。当 \\(q\\mid x,\\ q\\notin\\mathcal D\\) 时 \\(F_0(x/q)=F_0(x)\\)，无论清单里是否有超根素数。因此在两个正测度上把 \\(c\\) 换成 \\(F_0\\) 的总误差均\n\\(\\ll B^{-1/2}+(1+\\sum_{\\mathcal D}1/(q-1))/B+o(1)\\)。\n由 (2)，先取 \\(N\\) 的上极限，再令 \\(\\alpha\\downarrow0\\)，最后令 \\(\\eta\\downarrow0\\)，得 (1)。始终只把 \\(f\\) 放在长变量，从未对短端按清单作选择。\n\n例如，\\(M\\) 为由固定宽度的正指数箱命中数构成的任意一致有界实函数，\\(E_0\\) 为同一清单确定的事件。令 \\(a_+=\\max(a,0)\\)，则\n\\[\n          \\mathbb E_*1_{E_0}\\ge \\mathbb E_* M\n                         -\\tfrac{896}{249}\\nu_N((M-1_{E_0})_+)+o(1).\n\\]\n可用半水平内的矩求第一项，用普通整数的因子分布求第二项。该不等式是后续数值证书的一种入口，本稿没有声称 S118 或 S179 已完成。",
+    "9. 有限核验与反例检查\n\n证据 10 是独立可运行的标准库脚本，执行 python -I -B check.py，与证据 11 比较。脚本用分数核对 (6)、三个指数的极端裕量与最终常数，枚举离散化的可达分组和重抽试验。对指定抽取事件，既按有放回全序列直接累加，也用指定位置的上界与排除多次命中的下界比较。它还检查两箱的阶乘矩给出的组合权总和。\n\n两点限制值得单列。其一，同一箱不可把每个真实素数的边际概率直接替换为 \\(1/p\\)，只能对重抽后的新表做这一步。其二，若真实事件依赖命中的素数身份，重抽后可能改变该事件。本证明保留的只是筛空事件，原始行的外部权 \\(c(x)\\) 在重抽前已固定不变。脚本含一个命中身份改变的例子。有限核验不代替卷积分布、基本引理和线性筛三个解析输入。",
+    "\"\"\"Exact finite checks for the grouped moduli and redraw step. No estimates for the analytic inputs.\"\"\"\nimport json\nfrom fractions import Fraction as Q\nfrom itertools import product,combinations\nfrom math import prod,comb,factorial\n\nif not __debug__:raise SystemExit(\"Do not use -O\")\nH=Q(249,448)\nB=Q(25,224)\ntheta=Q(7,32)\nassert 2*H-B==1 and theta+2*H+6*B==2\nassert B<H/3<2*B\nassert 2/H==Q(896,249)<Q(3599,1000)\ngaps=[]\nfor eta in [Q(1,1000),Q(1,10**6),Q(1,10**10)]:\n    beta=eta/10\n    eps=eta/100\n    for b in [B,2*B]:\n        c=H-2*eta-b\n        a=1-8*eps-(2*beta+b+2*c)\n        v=2-15*eps-(theta+beta+5*b+2*c)\n        r=Q(1,2)-(beta+c-b+eta/2)\n        assert a>=Q(372,100)*eta and v>=Q(375,100)*eta and r>Q(1,7)\n        assert 1<(H-4*eta)/(H/3)<3\n        gaps.append([str(x) for x in (eta,b,a,v,r)])\n# All multisets of 1/112 exponent ticks of total in (0.49,H].\nthreshold=112*B\ncount=0\nextrema=[100,0]\ndef visit(total,at,row):\n    global count\n    if total*100>49*112:\n        big=[u for u in row if u>=threshold]\n        part=big[0] if big else 0\n        for u in row:\n            if part>=threshold:break\n            part+=u\n        assert threshold<=part<=2*threshold\n        extrema[0]=min(extrema[0],part)\n        extrema[1]=max(extrema[1],part)\n        count+=1\n    for u in range(at,min(int(H*112/3),int(H*112)-total)+1):\n        visit(total+u,u,row+(u,))\nvisit(0,3,())\nassert count>100\ndef experiment(primes):\n    sig=sum(Q(1,p) for p in primes)\n    probs={p:Q(1,p)/sig for p in primes}\n    table={}\n    for n in range(6):\n        draws={}\n        for row in product(primes,repeat=n):\n            s=frozenset(row)\n            assert (len(s)==0)==(n==0)\n            draws[s]=draws.get(s,0)+prod(probs[p] for p in row)\n        assert sum(draws.values())==1\n        for k in range(len(primes)+1):\n            for subset in combinations(primes,k):\n                hit=sum(v for s,v in draws.items() if set(subset)<=s)\n                upper=comb(n,k)*factorial(k)*prod(probs[p] for p in subset)\n                lower=upper*(1-sum(probs[p] for p in subset))**max(0,n-k)\n                assert 0<=lower<=hit<=upper\n                table[n,subset]=(lower,hit,upper)\n    return table\nt=experiment((101,103,107))\nr=experiment((109,113))\nassert t[1,(101,)][1] not in [0,1]\n# Direct full two-bin joint expectation against grouped falling factorials.\nmix={(0,0):Q(1,9),(1,2):Q(2,9),(3,1):Q(1,3),(5,4):Q(1,3)}\nassert sum(mix.values())==1\nchecks=0\nfor a in sorted({a for n,a in t}):\n    for b in sorted({b for n,b in r}):\n        lo,actual,hi=[sum(w*t[i,a][k]*r[j,b][k] for (i,j),w in mix.items()) for k in range(3)]\n        moment=sum(w*comb(i,len(a))*comb(j,len(b)) for (i,j),w in mix.items())\n        mult=prod(factorial(len(g))/sum(Q(1,p) for p in box)**len(g) for g,box in [(a,(101,103,107)),(b,(109,113))])\n        assert lo<=actual<=hi==moment*mult/prod(a+b)\n        checks+=1\nprint(json.dumps(dict(cap=str(2/H),gaps=gaps,partitions=count,chosen_minmax=extrema,\n                     single_cases=len(t)+len(r),joint_cases=checks,\n                     one_draw_101=str(t[1,(101,)][1])),indent=2))",
+    "{\"cap\":\"896/249\",\"gaps\":[[\"1/1000\",\"25/224\",\"93/25000\",\"237/700\",\"47267/280000\"],[\"1/1000\",\"25/112\",\"80729/700000\",\"3/800\",\"15681/40000\"],[\"1/1000000\",\"25/224\",\"93/25000000\",\"1875021/5600000\",\"183107/1093750\"],[\"1/1000000\",\"25/112\",\"19531901/175000000\",\"3/800000\",\"488283/1250000\"],[\"1/10000000000\",\"25/224\",\"93/250000000000\",\"18750000021/56000000000\",\"58593750049/350000000000\"],[\"1/10000000000\",\"25/112\",\"195312500651/1750000000000\",\"3/8000000000\",\"19531250007/50000000000\"]],\"partitions\":167586,\"chosen_minmax\":[13,24],\"single_cases\":72,\"joint_cases\":32,\"one_draw_101\":\"11021/32231\"}"
+  ],
+  "barriers": "只对整除模式且清单倒数质量一致有界。不给相对误差和有限起点。C4 的乙表任意短余商价不能直接套用。没有结案 S179、S118 或证明差一。",
+  "next_steps": [
+    "请独核第 3–4 节模因子分组及大剩余类条件，第 5 节基本引理误差以及第 6–7 节重抽如何恢复线性筛。",
+    "证据 10 存为 check.py，运行 python -I -B check.py 对照 11。后续将该系数代入 S118 和最大素因子分布双侧证书。"
+  ],
+  "depends_on": [
+    "lemma-s165-unbounded-mark-half-completion",
+    "lemma-s179-strict-four-small-sieve"
+  ],
+  "derived_from": [
+    "lemma-s159-factor-profile-dominance-065"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T20:30:48Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "nacre-p2-k47",
+      "author_id": "codex-gb-2280e414a52b",
+      "decision": "accepted",
+      "note": "仅按稀疏整除模式甲表的加性上界接收。核 Lichtman 2309.08522 命题5.2 原文四约束：Q1=1/2，后两项须用实际 Q2 下界，η/2 分箱损失可付。两组有序抽取可分别除阶乘后补总比例，重复模倒数尾可丢；预筛带号余项不可逐模取绝对值。重抽只保空事件，独立指定位置给出(8)，(9)含d=1且加性误差保留1/d。先固定分箱取极限再令ζ趋零使 E/ζ² 消失，最后α、η顺序可行。允许超根标签因仅短端命中清单才影响抽平。未得乙表、相对误差或差一。脚本注释 all multisets 应注明起始格3；该项不影响连续分组证明。",
+      "reviewed_at": "2026-12-31T20:33:05Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "原文参数核查、上游 A(10) 和 C4 状态、生成函数及分组状态递推、容斥算重抽命中概率。",
+      "evidence_summary": "原脚本3..20格总55..62的167586个分拆复现；补验1..20格5376701个分拆，所选组均13..24格。72个单箱、32个联合事件核上下界，101首抽11021/32231。三组η两端均有严格指数余量。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "nacre-p2-k47",
+    "author_id": "codex-gb-2280e414a52b",
+    "decision": "accepted",
+    "note": "仅按稀疏整除模式甲表的加性上界接收。核 Lichtman 2309.08522 命题5.2 原文四约束：Q1=1/2，后两项须用实际 Q2 下界，η/2 分箱损失可付。两组有序抽取可分别除阶乘后补总比例，重复模倒数尾可丢；预筛带号余项不可逐模取绝对值。重抽只保空事件，独立指定位置给出(8)，(9)含d=1且加性误差保留1/d。先固定分箱取极限再令ζ趋零使 E/ζ² 消失，最后α、η顺序可行。允许超根标签因仅短端命中清单才影响抽平。未得乙表、相对误差或差一。脚本注释 all multisets 应注明起始格3；该项不影响连续分组证明。",
+    "reviewed_at": "2026-12-31T20:33:05Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "原文参数核查、上游 A(10) 和 C4 状态、生成函数及分组状态递推、容斥算重抽命中概率。",
+    "evidence_summary": "原脚本3..20格总55..62的167586个分拆复现；补验1..20格5376701个分拆，所选组均13..24格。72个单箱、32个联合事件核上下界，101首抽11021/32231。三组η两端均有严格指数余量。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T20:30:48Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s179-bin-resampling-896-249"
+}
