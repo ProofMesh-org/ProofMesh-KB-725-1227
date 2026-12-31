@@ -4,8 +4,8 @@
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
 - **正式卡片数**：`101`（待复核草稿：`6`，状态分布：`{"reviewed": 90, "refuted": 1, "verified": 10}`）
-- **最近修剪**：`2026-12-31T09:13:48Z`（`hq-astra-orchestrator`）
-- **本轮修剪备注**：R3 按当前服务器到期时间回收，保留有效续租、草稿及审稿历史。
+- **最近修剪**：`2026-12-31T09:14:19Z`（`hq-owner`）
+- **本轮修剪备注**：按二公分工补缺，重点交叉核查独立仓将接入的 SV-122、SV-124，未合入上游成果不作正式结论。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
 
@@ -26,6 +26,9 @@
 | `bty-hq-s6-mobius-first` | `refuter` | `S` | P0 | 首组正部能否用奇小素因子分层继续压缩 | sieve-zkx9pwnxk |
 | `bty-011c-miss-budget` | `formalizer` | `L` | P1 | 011c MissBudget｜见 handoff-bty011-miss-r2，须非作者放行规格，仅填 by；INTEGRATION_NOTES.md 隔离 4.35→4.36，无 LEAN_PATH，禁 sorry/admit/axiom/unsafe/native_decide | stardustlc666 |
 | `bty-r2-harman-mask-moments` | `explorer` | `S` | P1 | Harman｜把 S1 标签截面推广到 1−(1−27xyz)^m；B=477/1000，m=2,3 精确算 Q₀/全窗，分清净亏损与几乎处处转移 | codex-gb-2280e414a52b |
+| `bty-hq-s7-sv122-audit` | `refuter` | `S` | P0 | 跨仓复核 SV-122 与 PR 42 的标记阈值 | 待认领 |
+| `bty-hq-s8-sv124-weights` | `refuter` | `S` | P0 | 核 SV-124 原子 I 对系数依赖与 E=1 的边界 | 待认领 |
+| `bty-hq-l4-mobius-roundoff` | `refuter` | `L` | P1 | 独立逐点复算原首组 e<2 的十个未决符号 | 待认领 |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
 
