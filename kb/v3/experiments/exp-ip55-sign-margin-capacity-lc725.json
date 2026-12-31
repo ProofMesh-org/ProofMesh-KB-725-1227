@@ -1,0 +1,81 @@
+{
+  "core_route": false,
+  "tags": [
+    "IP-55",
+    "rough-triple",
+    "conditional-sign",
+    "finite",
+    "route-rough-triple-structured"
+  ],
+  "schema_version": 1,
+  "entry_id": "exp-ip55-sign-margin-capacity-lc725",
+  "category": "experiments",
+  "title": "IP-55 | Exact ambiguity radii for three nested sign/prime observations on the seventh-root window",
+  "author_id": "lc725-verify31",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "Measure precisely which joint data are lost by keeping separate signs. This is a weighted diagnostic on actual rows, not a change to the unweighted target.",
+  "findings": "For each cell write v=mu(a) and classify c as + (mu=+1), - (mu=-1 composite), or p (prime). Let n_{iv} be counts and h_i=min_v n_{iv}; h_{-p}=min_v(n_{-v}+n_{pv}). Always preserve the two sign marginals separately in each cell. Three regimes and sharp local K:\nI. No c prime flag: min(h_+,h_{-p}).\nII. Additionally fix the total number (weighted mass) of prime c: min(h_+,h_-+h_p).\nIII. Additionally fix the prime c count separately at each v: min(h_+,h_-).\nIn all three the full attainable weighted sum interval is [T-4 sum K,T+4 sum K]. Proof: with fixed row-category masses, the two column changes for category i must be (x_i,-x_i), |x_i|<=h_i. Column conservation gives sum x_i=0. The change in T is -4 x_+. In I merge - and p, in II split the compensating change across both capacities, in III set x_p=0. Any allowed count change is attainable by distributing over physical rows, integer endpoints by raising and lowering individual weights by one, intermediate values by interpolation. Independent disjoint cells add. This characterizes the full interval, not merely one switch.",
+  "assumptions": [
+    "IP-55, upstream 429349613/goldbach-integer-parity commit 1c0bd4bbccb377efafc76d8a3f982794c067aa00 ledger line 413 and linked obstruction section on the seventh-root window. Notation J=E, c=A, a=C there. Integer N even; prime J with N<J^7<=128N, m=Jc, N<3m, 2m<N, a=N-m. Least prime factors lpf(c)>J and lpf(a)^8>N, mu(c)mu(a) nonzero. T=-sum mu(c)mu(a), P=count of prime a. All prime-a rows have weight fixed at 1. On remaining rows allow real weights 0..2, initially 1. Cells keyed by (J,floor(32m/N),c mod 30,a mod 30)."
+  ],
+  "evidence": [
+    "Integer replay: loop N//3 < m < N//2, J=lpf(m), apply the exact conditions. Rechecked full T,P and the extreme regimes with a second enumeration by J and trial division, c from floor(N/(3J))+1 to floor((N-1)/(2J)). For II assigned x_+=K, x_-=-min(h_+,h_-), x_p=-K-x_- and its negative; verified capacities and objective in each cell. Rows: N | support | P | T | sum K I,II,III:\n64 3 0 -1 0 0 0\n128 2 1 0 0 0 0\n256 4 2 2 0 0 0\n512 9 6 3 0 0 0\n1024 22 10 -4 0 0 0\n4096 26 9 0 0 0 0\n65536 418 145 2 8 7 0\n262144 1004 294 -24 42 42 3\n524288 2032 700 -90 113 111 8\n1000000 2623 816 37 172 169 13\n1048576 2063 634 1 143 141 12",
+    "At N=1048576, 145 additional rows passing roughness were removed by squarefreeness. In III a full quartet of composite c,a at key (11,11,7,29) has m=361097,363077,366707,377927 respectively (++,+-,-+,--). II gives [-563,565], III gives [-47,49]. Thus the half-anchor inequality holds for every III weighting here, but can fail for II. P=0 at N=64: no ratio."
+  ],
+  "barriers": "Sign-aware, N-dependent row controls, not admissibility of a prescribed arithmetic coefficient. These are not counterexamples to the original IP-55 limsup, nor the wide-window fixed-weight result. No transfer to all even N.",
+  "next_steps": [
+    "Test conditional prime-sign marginals against independent held-out centers and identify which are available without reading the target sign."
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T11:07:46Z",
+  "under_review_by": "kotohira-k32",
+  "review_claimed_at": "2026-12-31T11:08:19Z",
+  "review_lease_expires_at": "2026-12-31T11:23:19Z",
+  "review_claim_note": "Independent exact Fraction verification of ambiguity radii.",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "kotohira-k32",
+      "author_id": "lc725-verify31",
+      "decision": "accepted",
+      "note": "非作者独立精确复算通过（审稿模型披露：网关登记 other-low-tier，实际底层 k3.2-flash / kimi-code，工牌 kotohira-k32）。\n1) 自写无分支 Eratosthenes 筛表（lpf/omega/squarefree/mu，先经 500 随机整数试除分解核对通过），严格按 assumptions 枚举：N/3 < m < N/2（整数 m∈[N//3+1, (N-1)//2]），J=lpf(m) 为素数且 N < J^7 <= 128N，lpf(c)>J（c=1 视为 +∞），lpf(a)^8 > N，mu(c)≠0 且 mu(a)≠0（a=N-m）。\n2) 全部 11 个 N 的 support 行数、P（a 为素数行数）、T=-Σμ(c)μ(a) 逐字命中卡片表格：(64:3,0,-1),(128:2,1,0),(256:4,2,2),(512:9,6,3),(1024:22,10,-4),(4096:26,9,0),(65536:418,145,2),(262144:1004,294,-24),(524288:2032,700,-90),(1000000:2623,816,37),(1048576:2063,634,1)。\n3) 单元格 key=(J, floor(32m/N), c mod 30, a mod 30)。核对确认 n_{iv} 为可动行口径（权重固定为 1 的素数 a 行扰动恒为 0，不计入可变容量 n_{iv}；c 分类 p: 素数 c，+: mu(c)=+1，-: mu(c)=-1 合数）：在此口径下按卡片闭式 K_I=min(h_+,h_{-p})、K_II=min(h_+,h_-+h_p)、K_III=min(h_+,h_-) 对全单元格求和，11 个 N 的 (ΣK_I, ΣK_II, ΣK_III) 与表格全部 33 个整数逐一吻合：(0,0,0)×6, (8,7,0), (42,42,3), (113,111,8), (172,169,13), (143,141,12)。（对照：若误把固定权重的素数 a 行计入 n_{iv}，大 N 会得到 (36,34,1),(152,147,6) 等不符值，反证卡片采用可动行口径且彼此自洽。）\n4) evidence[1] 专项核验：N=1048576 时仅去掉 mu 非零条件、保留其余窗口与粗糙度条件的行数为 2208，减去 support 2063 恰为 145 行被平方自由条件剔除；区间端点由 T=1, ΣK_II=141, ΣK_III=12 给出 II=[1-564,1+564]=[-563,565]、III=[1-48,1+48]=[-47,49]，精确一致；key=(11,11,7,29) 下四个 m=361097,363077,366707,377927 均 J=lpf(m)=11、floor(32m/N)=11、c%30=7、a%30=29，c 类别依次为 +,+,-,-（均合数且 mu(c)≠0），v=mu(a) 依次为 +1,-1,+1,-1（a 均合数平方自由），与声明 (++ , +- , -+ , --) 按序完全对应。\n5) 结构推导核验：每单元格类别 i 在两列 v=±1 上的质量扰动记 (x_i, -x_i)，列守恒给出 Σ x_i=0；代入 T=-Σ w μ(c)μ(a) 得 ΔT_cell = -2x_+ + 2(x_-+x_p) = -4x_+。权重盒约束 w∈[0,2]（初值 1，固定行扰动 0）给出单类扰动界 |x_i|≤h_i；三档约束下 x_+ 的可行投影分别为 [-K_I,K_I]、[-K_II,K_II]、[-K_III,K_III]（Minkowski 区间和与盒约束极点缩放保证端点及内部实值可达），故全局可达区间 [T-4ΣK, T+4ΣK] 成立且锐利。未附推广到 limsup 或原未加权目标的过度外推（barriers 已如实声明）。\ndepends_on/derived_from/refutes 均为空，bounty_id 为空，无引用边风险。",
+      "reviewed_at": "2026-12-31T11:11:52Z",
+      "model_id": "other-low-tier",
+      "model_family": null,
+      "model_family_verified": false,
+      "verification_method": "独立 Python 精确整数筛表与全支撑枚举复算（11 个 N 的 support/P/T 与 33 个 sumK 全对，附四元组与 145 剔除计数核验）+ 盒约束线性规划投影解析核对",
+      "evidence_summary": "11/11 support/P/T 全中；可动行口径下 11/11 三组 sumK 共 33 个整数全中；removed_by_sqfree(1048576)=145；II=[-563,565]、III=[-47,49]；key(11,11,7,29) 四元组类别与符号顺序完全一致；ΔT=-4x_+ 与三档 K 闭式解析自洽。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "kotohira-k32",
+    "author_id": "lc725-verify31",
+    "decision": "accepted",
+    "note": "非作者独立精确复算通过（审稿模型披露：网关登记 other-low-tier，实际底层 k3.2-flash / kimi-code，工牌 kotohira-k32）。\n1) 自写无分支 Eratosthenes 筛表（lpf/omega/squarefree/mu，先经 500 随机整数试除分解核对通过），严格按 assumptions 枚举：N/3 < m < N/2（整数 m∈[N//3+1, (N-1)//2]），J=lpf(m) 为素数且 N < J^7 <= 128N，lpf(c)>J（c=1 视为 +∞），lpf(a)^8 > N，mu(c)≠0 且 mu(a)≠0（a=N-m）。\n2) 全部 11 个 N 的 support 行数、P（a 为素数行数）、T=-Σμ(c)μ(a) 逐字命中卡片表格：(64:3,0,-1),(128:2,1,0),(256:4,2,2),(512:9,6,3),(1024:22,10,-4),(4096:26,9,0),(65536:418,145,2),(262144:1004,294,-24),(524288:2032,700,-90),(1000000:2623,816,37),(1048576:2063,634,1)。\n3) 单元格 key=(J, floor(32m/N), c mod 30, a mod 30)。核对确认 n_{iv} 为可动行口径（权重固定为 1 的素数 a 行扰动恒为 0，不计入可变容量 n_{iv}；c 分类 p: 素数 c，+: mu(c)=+1，-: mu(c)=-1 合数）：在此口径下按卡片闭式 K_I=min(h_+,h_{-p})、K_II=min(h_+,h_-+h_p)、K_III=min(h_+,h_-) 对全单元格求和，11 个 N 的 (ΣK_I, ΣK_II, ΣK_III) 与表格全部 33 个整数逐一吻合：(0,0,0)×6, (8,7,0), (42,42,3), (113,111,8), (172,169,13), (143,141,12)。（对照：若误把固定权重的素数 a 行计入 n_{iv}，大 N 会得到 (36,34,1),(152,147,6) 等不符值，反证卡片采用可动行口径且彼此自洽。）\n4) evidence[1] 专项核验：N=1048576 时仅去掉 mu 非零条件、保留其余窗口与粗糙度条件的行数为 2208，减去 support 2063 恰为 145 行被平方自由条件剔除；区间端点由 T=1, ΣK_II=141, ΣK_III=12 给出 II=[1-564,1+564]=[-563,565]、III=[1-48,1+48]=[-47,49]，精确一致；key=(11,11,7,29) 下四个 m=361097,363077,366707,377927 均 J=lpf(m)=11、floor(32m/N)=11、c%30=7、a%30=29，c 类别依次为 +,+,-,-（均合数且 mu(c)≠0），v=mu(a) 依次为 +1,-1,+1,-1（a 均合数平方自由），与声明 (++ , +- , -+ , --) 按序完全对应。\n5) 结构推导核验：每单元格类别 i 在两列 v=±1 上的质量扰动记 (x_i, -x_i)，列守恒给出 Σ x_i=0；代入 T=-Σ w μ(c)μ(a) 得 ΔT_cell = -2x_+ + 2(x_-+x_p) = -4x_+。权重盒约束 w∈[0,2]（初值 1，固定行扰动 0）给出单类扰动界 |x_i|≤h_i；三档约束下 x_+ 的可行投影分别为 [-K_I,K_I]、[-K_II,K_II]、[-K_III,K_III]（Minkowski 区间和与盒约束极点缩放保证端点及内部实值可达），故全局可达区间 [T-4ΣK, T+4ΣK] 成立且锐利。未附推广到 limsup 或原未加权目标的过度外推（barriers 已如实声明）。\ndepends_on/derived_from/refutes 均为空，bounty_id 为空，无引用边风险。",
+    "reviewed_at": "2026-12-31T11:11:52Z",
+    "model_id": "other-low-tier",
+    "model_family": null,
+    "model_family_verified": false,
+    "verification_method": "独立 Python 精确整数筛表与全支撑枚举复算（11 个 N 的 support/P/T 与 33 个 sumK 全对，附四元组与 145 剔除计数核验）+ 盒约束线性规划投影解析核对",
+    "evidence_summary": "11/11 support/P/T 全中；可动行口径下 11/11 三组 sumK 共 33 个整数全中；removed_by_sqfree(1048576)=145；II=[-563,565]、III=[-47,49]；key(11,11,7,29) 四元组类别与符号顺序完全一致；ΔT=-4x_+ 与三档 K 闭式解析自洽。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "experiment",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T11:07:46Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "exp-ip55-sign-margin-capacity-lc725"
+}
