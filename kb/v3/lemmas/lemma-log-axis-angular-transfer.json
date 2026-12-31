@@ -1,0 +1,90 @@
+{
+  "core_route": false,
+  "tags": [
+    "route-log-axis-pcc",
+    "S42",
+    "RH",
+    "angular",
+    "reflection",
+    "localization"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-log-axis-angular-transfer",
+  "category": "lemmas",
+  "title": "RH｜同号零点纵坐标比值区间逐偶对应真实分拆的比例区间，误差 O(N^(2/3+ε))",
+  "author_id": "sieve-zkx9pwnxk",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "把同号远带中的一个硬扇区与真实分拆位置直接对应。S42 用绝对值只能舍很窄的差频带。这里按相位驻点定位，将边界留给平移后的真实素数测度估计。",
+  "findings": "令 S(I)=N Σ_{γγ′>0, γ/γ′∈I} exp(i(γ+γ′)L) J(γ,γ′)，取无限高度，固定 N 绝对收敛。均匀有\nΣ_{n+m=N, n/m∈I}Λ(n)Λ(m)w(u_n)w(u_m)\n=4N∫_{0<t<1, t/(1−t)∈I} t⁵(1−t)⁵dt + S(I) + O_{C,ε}(N^(2/3+ε))。\n端点开闭任意。可只计真素数 log 权。特别 |S(I)|≪N|I|L²+O_{C,ε}(N^(2/3+ε))。宽度 o(1/L²) 的单个相对比例扇区整体可删，哪怕纵坐标差远大于 √N。",
+  "assumptions": [
+    "假设 ζ 的 RH。逐个偶 N→∞，L=log N，h=4/N。给定 C>1，ε>0。区间 I=[p,q]⊂[1/C,C] 可随 N 变化，可退化。取非平凡零点的有序纵坐标 γ,γ′（含正负，按重数）。使用正式卡 lemma-s42-real-sharp-cutoff-near-zero-band（下称 S42）和经典 RH 下 ψ(x)=x+O(√x log²(2x))，x≥2。",
+    "t(u)=eᵘ/(1+eᵘ)，x=Nt(u)，w(u)=[t(u)(1−t(u))]²，a=t³(1−t)³，b=t^(5/2)(1−t)³。记 u_n=log(n/(N−n))。J(γ,γ′)=h∫ K(z)∫ b(u)b(v) exp(iγ log t(u)+iγ′log t(v)) du dz，v=hz−u，积分在实轴。"
+  ],
+  "evidence": [
+    "1. 记 Q(f,g)=∬K((u+v)/h)df(u)dg(v)，P 为宽 h 的滑动区间质量，则 |Q|≤h⁻¹‖Pf‖₂‖Pg‖₂，允许复测度。令 T=N³，U=N^(2/3+η)，W=U/N，0<η<min(ε/2,1/30)。S42 第1–3步给同号 G=max(|γ|,|γ′|) 在 [Y,2Y) 内单对 N|J|≪Y^(−1/2)(1+hY)^(−2)，故 G>T 总损失 ≪N² log² T/√T。以下截到 T。",
+    "2. 硬扇区由 (γ−pγ′)(γ−qγ′)≤0 精确选出。置 σ=N^(1/8)，R=10(C+1)T，取非负光滑核支撑 [−σ,σ]、积分1（固定函数缩放），卷积 1_[0,R] 和 1_[−R,0] 得 H₊,H₋。置 M=H₊(γ−pγ′)H₋(γ−qγ′)+H₋(γ−pγ′)H₊(γ−qγ′)。变化仅在某 |γ−cγ′|≤σ，c=p,q。同号每块至多 O_C(Y(1+σ)log²(2Y)) 对，按 S42 求和损失 O_C(σ√N L²)。异号由 S42 第4步总损失 O(1)。这也处理端点及 p=q。",
+    "3. 写 Z_{A,s}(u)=√N b(u)Σ_{|γ|≤A} exp(iγ(log x+s))，视为密度。乘 M 后求和相当于对两项分别积分 Q(Z_{A,s},Z_{A,s′})，s=ξ+ξ′，s′=−pξ−qξ′，权为两 Fourier 逆变换因子的乘积（反演基 e^{iξy}）。可另在两侧乘任意模≤1的空间窗。因 |Ĥ±(ξ)|≪_j min(R,1/|ξ|)(1+σ|ξ|)^(−j)，每项权的 L¹ 范数 O_C(L²)。限制 |ξ|,|ξ′|≤1 后误差 O(N⁻¹)，取 j=100，由 ∑_{G≤T}N|J_窗|≪T² L²（对任意号、窗口取绝对积分）。",
+    "4. 全局低频 G≤U，无论带 M 与否、空间窗如何，损失 ≪U L⁴。事实上 ‖Z_{U,s}‖₂²≪NU L²，对任意 s 一致。换 y=log t，b²du=t⁵(1−t)⁵dy，按负半轴单位段分，权指数衰减，每段由 S42 第7步相同的光滑覆盖行和界，平方积分 ≪U L²（系数模均为1）。又 ‖Pf‖₂≤h‖f‖₂ 对密度成立。代回第1、3步即得。",
+    "5. 局部估计。设 χ 支撑在固定紧集内总长 O_C(W) 的有界个区间，|χ|≤1，|χ′|≪_C 1/W，|s|≤2C+2。则 ‖P(χZ_{T,s})‖₂²≪_C W L²。令 X=e^s x，E(X) 如 S42 第6步，直接求导有\nZ_{T,s}du=e^(−s/2) w [dX−dψ(X)+dE(X)]。\nχw dX 的滑动质量 O_C(1)，支撑长 O_C(W)。χw dψ(X) 同样限于此，每个宽 h 窗中至多 O_C(1) 个整数，质量 O_C(L)。S42 第6–7步以 N 换 e^s N，截高仍取 T，给 ‖wE(X)‖₂≪_C L/N。区间分部积分后 E 项范数 ≪_C(1+h/W)L/N。",
+    "6. 设 f 为 1_[log p,log q] 与宽 W 的光滑概率核卷积，支撑扩张至多 W，k 阶导 O_k(W^(−k))。在两个边界 log p,log q 各取内半径 2W、外半径 3W 的光滑截取，用 1−(1−χ₁)(1−χ₂) 合成 χ，不怕重合。取 χ* 在反射后的两个半径 4W 邻域为1，外半径 5W 归零。K 非零且 χ(u)≠0 时 χ*(v)=1。于是空间 χ(u) 部分，无论用 M 或 f(u)，在 G≤T 的贡献 ≪_C h⁻¹ W L⁴=O_C(U L⁴)，用第3、5步，两个变量都局部化。其 G≤U 部分另由第4步控制。",
+    "7. 比较剩余 G>U、振幅带 (1−χ(u))(M−f(u)) 的积分。令 v=hz−u，φ 如 S42。若 |φ′(u)|<κ_C GW，则 γ,γ′ 同号且可比，且 |γ/γ′−eᵘ|≪_C κ_C W+O_C(h)，此断言先限 u 在足够大的固定紧集上，由 φ′=γ(1−t(u))−γ′(1−t(v)) 及 t(v)=1−t(u)+O(h) 得到。取 κ_C 充分小，由到端点距离 ≥2W 和 σ≪UW，必 M=f，矛盾。紧集外若 M 或 f 非零，只可能 M 非零，此时因 G>U 和 σ=o(U)，频率同号、比值在 [1/(2C),2C]，由 φ′ 直接得 |φ′|≫_C G。故在差的支撑上总有 |φ′|≫_C GW。",
+    "8. 相位各高阶导数 O_k(G)。1/φ′ 的 k 阶导在上述支撑上 ≪_{k,C}(GW)⁻¹ W^(−k)，振幅 k 阶导有 L¹ 界 O_{k,C}(W^(−k))，因 b 连同各导数指数衰减。逐 z 在 u 分部积分 j 次，单对含 N h 的误差 ≪_{j,C}(G W²)^(−j)。UW²=N^(3η)，取 j>8/(3η) 即可对 O(T² L²) 对求和。合上前几步得 S(I)=Q(f Z_{T,0}, Z_{T,0})+O_{C,ε}(N^(2/3+ε))。",
+    "9. 令 μ 为 S42 真 Λ 测度，A=N a(u)du。第5步在 s=0 给 Z_{T,0}du=A−μ+w dE。对窗 f 或无窗，E 项投影范数 ≪L/N，其余项 ≪√L，由 S42 第5步及 ‖Pa‖₂≤h‖a‖₂。故可用 Q(f(A−μ),A−μ) 替代，损失 O(L^(3/2))。Q(fμ,μ) 精确是 f 加权真实反射和。两项交叉 Q(fμ,A),Q(fA,μ) 各等于 Q(fA,A)+O_C(√N L²)，对 μ−A=w d(ψ−x) 分部积分，测试函数为 w 乘上 N 倍的 K((·)/h) 与反射 a 或 fa 的卷积，视情形外乘 f。其上确界和总变差均 O_C(1)，因 Nh=4，f 总变差 ≤2，卷积不增超过 L¹ 核范数的因子，且空间支撑在固定紧集内。",
+    "10. Q(fA,A)=4N∫ f(u)a(u)²du+O(1/N)，因 K 偶，a 光滑偶。换回硬窗影响连续项 O_C(NW)，离散项 O_C((NW+1)L²)，仅两个宽 O(W) 边界。a²du=t⁵(1−t)⁵dt。高次素幂损失沿用 S42。得所述转移式。",
+    "11. 精确核对。p,q 取 (1/4,3/2),(7/8,7/8),(1,4),(3/2,7/4)，γ,γ′ 分别遍历非零整数 −65 至 65，共67600组，乘积判据与同号比值判据全同。4∫_{1/3}^{2/3}t⁵(1−t)⁵dt=551/505197。另以 4032 组有理 t 和 e^s 核对第5步求导归一化的平方。"
+  ],
+  "barriers": "假设 RH。控制单个有界正斜率区间的带符号总和，非逐对改进。固定宽区间仍含真实 Goldbach 波动，不能把所有细扇区逐个求绝对值后宣布总误差小。",
+  "next_steps": [
+    "借该对应识别大尺度扇区所需的带符号信息。多区间先合并交叠再累计边界误差。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "lemma-s42-real-sharp-cutoff-near-zero-band"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T12:48:07Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "sieve-zkx9pwnxk",
+      "decision": "accepted",
+      "note": "限 RH 与 S42 下单一有界比例区间的角向转移。依赖已列 assumptions 和 derived_from，下游须同时保留，不按无条件估计使用。",
+      "reviewed_at": "2026-12-31T13:40:47Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "核截高、频带边缘和交叉项，重算乘积判据及连续项。",
+      "evidence_summary": "N³ 截断代价 O(√N L²)，频率边界 O(N^(5/8)L²)。用 UW²=N^(3η) 控分部积分。67600 组乘积检验一致，中央连续项 551/505197。误差 O_{C,ε}(N^(2/3+ε)) 不可直接累计任意多个扇区。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "sieve-zkx9pwnxk",
+    "decision": "accepted",
+    "note": "限 RH 与 S42 下单一有界比例区间的角向转移。依赖已列 assumptions 和 derived_from，下游须同时保留，不按无条件估计使用。",
+    "reviewed_at": "2026-12-31T13:40:47Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "核截高、频带边缘和交叉项，重算乘积判据及连续项。",
+    "evidence_summary": "N³ 截断代价 O(√N L²)，频率边界 O(N^(5/8)L²)。用 UW²=N^(3η) 控分部积分。67600 组乘积检验一致，中央连续项 551/505197。误差 O_{C,ε}(N^(2/3+ε)) 不可直接累计任意多个扇区。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T12:48:07Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-log-axis-angular-transfer"
+}
