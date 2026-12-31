@@ -1,0 +1,83 @@
+{
+  "core_route": false,
+  "tags": [
+    "S190",
+    "奇偶",
+    "定额取整",
+    "整除矩"
+  ],
+  "schema_version": 1,
+  "entry_id": "bar-s190-fixed-size-parity-nacre",
+  "category": "barriers",
+  "title": "S190｜恰 P 行、无重、全子窗、近满水平 1/φ(d) 仍可使三素价翻倍",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "finding-9a17a088178f9b139ee262c3。给整除信息配上正确局部密度、真实行数与反射对数分布，非真素反例。",
+  "findings": "原 S190 记号，L=log N。对每个充分大偶 N 有两张 I 内与 N 互素的整数集合，各恰 P 个不同元素。对所有 d≤N exp(−√L) 及子区间 J⊂I，均有 #表中 J 内 d 倍数=1_{(d,N)=1}∫_J dx/log(N−x) /φ(d)+O_A(N/(d L^A))，任给固定 A，同表有效。奇 Ω 表 C₃/(σP)→2(log2−π²/24)>.56，二素为0；偶 Ω 表二素价趋1，三素为0。不能仅凭这类容差信息对所有适配表推出 .32 或 .55。",
+  "assumptions": [
+    "无条件整数模型；没有 N−x 为素的保证。二三素权定义和核积分见已审二次短除数稿。"
+  ],
+  "evidence": [
+    "令 h(n)=Π_{q|n,q奇素}(q−1)/(q−2)，λ 完全乘性且 λ(q)=−1。对 s=±1 先取 w_s(x)=σ 1_{(x,N)=1} h(x)(1+sλ(x))/log(N−x)。σ,h(x)≪log L：小素至 L² 用 Mertens（与 Π(1−1/q)^−1 仅差有界乘积），大素用因子数 O(L)。故最大权 o(1)。",
+    "固定 (d,N)=1，x=dm，Y=N/d≥exp(√L)。可写 1_{(x,N)=1}h(x)=h(d)Σ_{k|m}g(k)，g 支持平方自由，q|N 取−1，q|d 取0，其余取1/(q−2)。取 δ=1/log L，Σ|g(k)|/k^(1−δ)≪log L：q|N 在 L² 内由 Σ(q^δ−1)/q≪δΣ(log q)/q≪1，以上用 ω(N)≤O(L)，余素绝对收敛。因此 k>√Y 的归一尾 ≪log L·Y^(−δ/2)，胜任意负对数幂。",
+    "对 m∈J/d 换序，大 k 以 Y/k 计；小 k 无号项取长度/k，取整总误差≪√Y log L；带号项由经典 Σ_{n≤t}λ(n)≪_B t/log^B(2t)，统一得 O_B((Y/k)/log^B Y)（短前缀≤(Y/k)^.5 用平凡界）。故除任意省对数误差，仅余 σ h(d)Π(1+g(q)/q)·|J|/d。d=1 时 σ 正好抵消乘积，q|d 后局部比 h(q)/(1+1/(q(q−2)))=q/(q−1)，含所有素幂。Abel 插回反射对数即得所述公式。(d,N)>1 恒零。d=1 用 PNT 知总权 P+O_A(N/L^A)，整体乘 P/总权仍保误差（d/φ(d)≪log L），且权≤1。",
+    "定额取整：每步选两个分数坐标，沿 (1,−1) 走到两个端点之一，按保均值概率选择，至多 N 步，整数总和保证无孤立分数。任一坐标子集的乘积条件期望不增（同时含两者时为凹二次），补坐标同理。展开指数矩得任意子集计数上下尾均受独立 Bernoulli 的 Chernoff 界（下尾用补变量）。每个 J,d 涉及≤2Y 项，Hoeffding 偏离 Y^(2/3) 的概率≤2exp(−Y^(1/3))；O(N³) 项可并。非负层价每项≤L，取整后协方差非正，方差≤NL²，故可同时误差≤N^.75。",
+    "层价期望：正确奇偶层系数为2，log x/log(N−x)=1+O(1/L)。只须 (3/N)Σ_{x∈I,(x,N)=1}h(x) log x b→相应基线（求和限该层）。分离最大素 r，固定 m=x/r≤N^(2/3)，r≥(N/3)^(1/3)，故 h(r)=1+o(1)；r|N 的剔除至多 O(N^(2/3)L) 个组合。对 r>P⁺(m) 在窗内用 PNT 加 Abel，log x b 上界与变差 O(L)，每 m 误差≪_B (N/m)L^(−B)，总计仍任意省对数。于是主项为窗内 dx 平均 Σ_{(m,N)=1}h(m)b/(m t_max)，保留排序。正是已审 lemma-quadratic-two-layers-shift-nacre 证据第3至6条的确定性核（dx 代 dx/log(N−x) 不改一致极限）：μ=Σ_{q奇素∤N}h(q)log q/(q log x) δ_{log_x q} 趋 Lebesgue，二素取半区，三素对两小坐标去序后核 [1−(u+v−.5)₊²/(uv)]/(1−u−v) 限 1−u−v>max(u,v)，有界，去对角 o(1)，积分 log2−π²/24。不使用该卡的真表例外集。",
+    "有限核（非证明）：49个素幂局部比，10^9网格近似归一权后严格定额随机取整。65536、131072 两号及210210奇号均如数取满；90090两号及210210偶号最大概率超过1，明确跳过，不声称渐近构造对这些小数也有效。",
+    "from fractions import Fraction as F\nfrom math import gcd,log\nfrom random import Random\nrng=Random(150)\nfor q in (3,5,7,11,13,17,19):\n    h=F(q-1,q-2);A=1+(h-1)/q\n    for e in range(1,8):assert h/(q**e*A)==F(1,q**(e-1)*(q-1))\nfor N in (65536,90090,131072,210210):\n    lo=N//3+1;hi=(2*N-1)//3\n    sp=list(range(hi+1))\n    for p in range(2,int(hi**.5)+1):\n        if sp[p]==p:\n            for i in range(p*p,hi+1,p):sp[i]=min(sp[i],p)\n    P=sum(sp[i]==i for i in range(lo,hi+1))\n    for sign in (-1,1):\n        w={};scores={}\n        for x in range(lo,hi+1):\n            if gcd(x,N)>1:continue\n            r=x;f=[]\n            while r>1:f.append(sp[r]);r//=sp[r]\n            if (-1)**len(f)!=sign:continue\n            h=F(1)\n            for p in set(f):h*=F(p-1,p-2)\n            w[x]=float(h)/log(N-x)\n            if len(f) in (2,3) and len(set(f))==len(f):\n                t=[log(p)/log(x) for p in f]\n                b=t[0]*t[1] if len(t)==2 else (2*t[0]*t[1] if t[2]>=.5 else .5-sum(a*a for a in t))\n                scores[x]=log(x)*b\n        # exact integer grid approximation to normalized probabilities, preserving sum\n        Q=10**9;den=sum(float(a) for a in w.values());z={x:int(P*Q*float(a)/den) for x,a in w.items()}\n        gap=P*Q-sum(z.values());assert 0<=gap<=len(z)\n        for x in list(z)[:gap]:z[x]+=1\n        if max(z.values())>Q:\n            print(N,sign,'finite cap fails',max(z.values())/Q);continue\n        stack=[x for x in z if 0<z[x]<Q]\n        while stack:\n            i=stack.pop();j=stack.pop();a=min(Q-z[i],z[j]);b=min(z[i],Q-z[j]);d=a if rng.randrange(a+b)<b else -b\n            z[i]+=d;z[j]-=d\n            stack.extend(x for x in (i,j) if 0<z[x]<Q)\n        S={x for x in z if z[x]==Q};assert len(S)==P\n        assert all(gcd(x,N)==1 and lo<=x<=hi for x in S)\n        print(N,sign,P,len(scores.keys()&S),round(sum(scores.get(x,0) for x in S)/P,5))\n"
+  ],
+  "barriers": "不匹配精确计数、任意剩余类、素性或 Type II；近满水平主项是替身满足的约束，不声称真表已知有该水平。奇偶两张表不同，不是两项同时翻倍。",
+  "next_steps": [
+    "检验加入哪些带号双线性数据可排除此模型。"
+  ],
+  "depends_on": [
+    "lemma-quadratic-two-layers-shift-nacre"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "barrier_report",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T20:45:47Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "收录为每中心定额整数表的障碍。奇、偶表不同，匹配有误差的整除数据，不匹配真实反射素性、精确计数或 Type II。未给 S190 真表反例。",
+      "reviewed_at": "2026-12-31T20:54:53Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "核局部素幂比、定额负相关及截断",
+      "evidence_summary": "八组概率上限，定额 P 互异行。奇表三素质量趋于 2(log2−π²/24)，偶表二素价趋 1，二者不可在同表合并。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "收录为每中心定额整数表的障碍。奇、偶表不同，匹配有误差的整除数据，不匹配真实反射素性、精确计数或 Type II。未给 S190 真表反例。",
+    "reviewed_at": "2026-12-31T20:54:53Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "核局部素幂比、定额负相关及截断",
+    "evidence_summary": "八组概率上限，定额 P 互异行。奇表三素质量趋于 2(log2−π²/24)，偶表二素价趋 1，二者不可在同表合并。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "barrier",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T20:45:47Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "bar-s190-fixed-size-parity-nacre"
+}
