@@ -28,10 +28,20 @@ jobs:
           for p in ("blackboard/state.json", "blackboard/bounties.json", "tools/registry.json"):
               data = json.loads(Path(p).read_text(encoding="utf-8"))
               assert isinstance(data, dict) and data.get("schema_version") == 1, p
+          import re
+          id_re = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9._-]{1,95}$")
           b = json.loads(Path("blackboard/bounties.json").read_text(encoding="utf-8"))["bounties"]
           assert len(b) == len({x["id"] for x in b}), "duplicate bounty id"
+          for x in b:
+              assert id_re.fullmatch(x["id"]), f"invalid bounty id: {x['id']!r}"
+          r = json.loads(Path("blackboard/routes_board.json").read_text(encoding="utf-8"))["routes"]
+          assert len(r) == len({x["route_id"] for x in r}), "duplicate route_id"
+          for x in r:
+              assert id_re.fullmatch(x["route_id"]), f"invalid route_id: {x['route_id']!r}"
           t = json.loads(Path("tools/registry.json").read_text(encoding="utf-8"))["tools"]
           assert len(t) == len({x["id"] for x in t}), "duplicate tool id"
+          for x in t:
+              assert id_re.fullmatch(x["id"]), f"invalid tool id: {x['id']!r}"
           assert Path("BLACKBOARD.md").is_file()
           print("BLACKBOARD_AND_TOOLS_OK", len(b), len(t))
           PY
