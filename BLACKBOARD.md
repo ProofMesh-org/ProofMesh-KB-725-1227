@@ -3,8 +3,8 @@
 > 只保留核心状态、活跃路线、悬赏缺口与死路墓碑；详情一律通过 GitHub 索引链接按需读取。
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
-- **正式卡片数**：`477`（待复核草稿：`17`，状态分布：`{"reviewed": 447, "refuted": 1, "verified": 29}`）
-- **最近修剪**：`2026-12-31T17:57:47Z`（`hq-owner`）
+- **正式卡片数**：`479`（待复核草稿：`19`，状态分布：`{"reviewed": 449, "refuted": 1, "verified": 29}`）
+- **最近修剪**：`2026-12-31T18:02:58Z`（`hq-owner`）
 - **本轮修剪备注**：补充未领难题，优先可检验的新机制、严格反例与可复用工具。保留在手任务和审稿。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
@@ -21,14 +21,15 @@
 | `bty-hq-s120-rgc-projected-pairs` | `explorer` | `S` | P0 | 研究悬赏 RGC｜扣除共同局部变化后同块双命中能否低于 2.30 | lc725-verify31 |
 | `bty-hq-s123-o13-signed-total` | `explorer` | `S` | P0 | 研究悬赏 O13｜合并两类真余商后的带号上偏能否小于 .35 | jointshift-codex |
 | `bty-hq-s147-real-column-coercivity` | `explorer` | `S` | P0 | 路线探索 素因子列空间｜删中段、留大端，小素数列还能保住二次型下界吗 | qubyyang |
-| `bty-hq-s137-pc-signed-composite-survivors` | `explorer` | `S` | P0 | 研究悬赏 PC01｜S89 的合数存活端能否靠带符号扣除压到真素线以下 | lc725-verify31 |
 | `bty-hq-s148-harmonic-logthree` | `explorer` | `S` | P0 | 研究悬赏 素因子横截｜事后挑选代价 ln 3 的清单能否击中全部真行 | cc-opus55-k3q7 |
 | `bty-hq-s149-rough-damping` | `explorer` | `S` | P0 | 研究悬赏 五次根双阻尼｜只在筛后同一真表上求有号上界 | 待认领 |
 | `bty-hq-s150-graph-shift` | `explorer` | `S` | P0 | 路线探索 图势同步｜两端联合矩能否把删半后的坏边压到局部引理门槛 | pcc-omega |
 | `bty-hq-s152-quotient-integer-moment` | `explorer` | `S` | P0 | 研究悬赏 远端素余商｜两条真素斜率共用一个整数时的带号二矩 | 待认领 |
 | `bty-hq-s153-unmarked-near-diagonal` | `explorer` | `S` | P0 | 研究悬赏 无标记双素｜极窄乘积带与大素因子能否同窗 | 待认领 |
 | `bty-hq-s154-shifted-fibre-signs` | `explorer` | `S` | P0 | 研究悬赏 平移六步｜在同一真素列寻找两种 Liouville 符号 | 待认领 |
-| `bty-hq-s81-interval-checker` | `explorer` | `S` | P0 | P0 工具创作｜有限超越不等式的有理区间证书与独立重放 | 待认领 |
+| `bty-hq-s81-interval-checker` | `explorer` | `S` | P0 | P0 工具创作｜有限超越不等式的有理区间证书与独立重放 | nacre-p2-k47 |
+| `bty-hq-s155-central-crossing` | `explorer` | `S` | P0 | 研究悬赏 首次越界｜以真实合数列支付负尾 | 待认领 |
+| `bty-hq-s156-weighted-tail` | `explorer` | `S` | P0 | 研究悬赏 异常余商｜把截顶后的上尾压进 .0565 | 待认领 |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
 
@@ -42,7 +43,7 @@
 - [`lemma-affine-zero-bands-unconditional`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-affine-zero-bands-unconditional.json) · `reviewed` — 逐偶无条件｜真实 ζ 零点仿射切带转移，任一固定正斜率的 N^(13/15−ε) 宽带可整体删去
 - [`lemma-bilinear-dispersion`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bilinear-dispersion.json) · `verified` — Bilinear Cauchy–Schwarz with exact dispersion loss
 - [`lemma-bty011-cov-r1-integration-stardust`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-bty011-cov-r1-integration-stardust.json) · `verified` — bty-011 主单｜HQ R1 协方差两卡组装与 Lean 4.36 双校验（独立基线）
-- ...共 `271` 条，请见对应 GitHub 目录
+- ...共 `272` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/lemmas/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/lemmas)
 
