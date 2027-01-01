@@ -1,0 +1,45 @@
+name: OpenAI OAI-013 Ostmann
+on:
+  push:
+    branches: [integrate/oai-013-ostmann]
+    paths: ['tools/oai-013-ostmann/**', '.github/workflows/oai-013-ostmann.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: oai-013-ostmann-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    defaults:
+      run:
+        working-directory: tools/oai-013-ostmann
+    env:
+      LEAN_NUM_THREADS: '3'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Lean
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          lean --version
+      - name: Fetch pinned proof sources
+        run: bash prepare.sh
+      - name: Restore Mathlib cache and report runner resources
+        run: |
+          lake exe cache get
+          nproc
+          free -h
+          df -h .
+      - name: Build Ostmann and its imports
+        run: lake build Ostmann
+      - name: Check downstream proofs and axiom lists
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean Check.lean | tee axioms.log
+          python3 check_axioms.py axioms.log
