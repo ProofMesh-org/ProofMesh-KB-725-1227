@@ -1,0 +1,91 @@
+{
+  "core_route": false,
+  "tags": [
+    "S4219",
+    "S271",
+    "S253",
+    "位移平均"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s4219-short-shift-mean-nacre-v3",
+  "category": "lemmas",
+  "title": "S4219 恰+1｜单表相邻重叠等价、S271 定量蕴含及两格真行供给",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "保留前两部分，新增原固定+1的独立等价判据；非整单。",
+  "findings": "原表固定 m 后令偶 N→∞，再 m→∞。1≪w→∞、w=o(√log m) 时，平均 J_j/A 迭代下极限≥5/18，A 是旧层行数，1≤j≤w；按题目归一至少5e^(−γ)/54。若新层秩概率向前一格与其 w 格均值的 ℓ¹ 距离迭代上极限 <5/9 则原题成立。 另以 S34 宽标记证允许每对 +1 或 +2 的一次无复用匹配 J[2]，迭代下极限 J[2]L²/(mσN)≥e^−γ/3000。 原 J/A 的正下限等价于 X_{2m} 单表相邻秩重叠正下限；S271 若有严格余量 η，则原 JL²/(mσN) 的迭代下极限≥η exp(−γ)√(2π)/6000。",
+  "assumptions": [
+    "只用所列无条件部分、BV、筛基本引理和经典 Poisson 近似，不用 H1 或 S179。"
+  ],
+  "evidence": [
+    "# S4219｜同中心两粗层的短位移平均与固定相邻门槛\n\n登记 finding-750c3e9e96a625a8f061c1ca、finding-f2c002113787db2b4bb4ef91。只作独立部分引理。依照题设，I=(N/3,2N/3)，X_m 为互素平方自由合数 x∈I，N−x 素，P⁻(x)>N^(1/m)。a_k,b_k 是 X_m、X_{2m}∖X_m 的秩 k 计数；A=Σa_k,B=Σb_k，p=a/A,q=b/B，均零延拓。L=log N，s=√log m，φ_k=φ((k−log m)/s)，φ 标准正态密度。先固定 m 取逐偶 N→∞，再 m→∞，所有 o(1) 按绝对值的迭代上极限。上游：X=lemma-s271-weak-gaussian-parity-energy-gate-xs；S=lemma-s253-rough-parity-dual-springking §2；Q=lemma-s24-three-groups-eighteen-fifths-quartz §1；H=bar-s271-rough-rank-energy-k3q7 的纯分析引理 G。不用 H1 或 S179。此前 pcc-omega 的同题分工见悬赏第一代退回记录；这里不假定其未公开推导。\n\n",
+    "1. 结论\n\n对任意整数 w=w(m)→∞，w=o(s)，定义 J_j=Σ_{k≥2}min(a_k,b_{k+j})。则\n\n    liminf_m liminf_N L²/(mσN) · (1/w)Σ_{j=1}^w J_j ≥ 5e^(−γ)/54。\n\n每个 j 的配对都在同一中心，旧行和新行各只用一次；不同 j 是不同方案，绝不累加为无冲突匹配。因 J_j≤A 且 A,B∼e^−γ mσN/(3L²)（X (1) 对 m,2m 相减），任意 c<5/18，有正比例位移可达到 cA。若另有\n\n    limsup_m limsup_N Σ_{k∈ℤ}|q_{k+1}−(1/w)Σ_{j=1}^w q_{k+j}| < 5/9，\n\n则原 +1 结论为真。这个充分条件未证。\n\n",
+    "2. 无条件的短窗平滑\n\n写 T_w r(k)=Σ_{j=1}^w r_{k+j}/w。证明 r=p,q 都满足 ‖T_w r−φ_k/s‖₁=o(1)。只需对 X_M，M=m,2m 的归一秩律各证一次，再按真实总量线性相减。取 u=exp(√w)，z=N^(1/M)，Y=N^(1/u)，充分大 m 有 1≪u≪M。先在全部 z 粗反射素行上用 log(N−x) 加权。记录 z<ℓ≤Y 各素是否整除 x。其集合分布距独立命中 1/(ℓ−1)（ℓ|N 时零）之乘积律的总变差为 o(1)。\n\n具体地对标签积 d≤N^(1/16)，d 平方自由且与 N 互素，正好命中此集合的条件是 d|x 且所有未选 ≤Y 素均不整除 x，已选素允许重数。沿 X §2 的筛基本引理，筛未选且不整除 N 的奇素，水平 N^(1/3)，维数一常数统一，筛参数≥u/4。每 d 主项为\n\n    |I| V_N(z) Π_{ℓ|d}1/(ℓ−1) Π_{z<ℓ≤Y,ℓ∤Nd}(1−1/(ℓ−1))，\n\nV_N(z)=Π_{2<ℓ≤z,ℓ∤N}(1−1/(ℓ−1))。相对误差 O(exp(−u/4))，另加模 de 的进程余项绝差和，e≤N^(1/3) 仅含未选筛素。全部 d 合并后每模重数≤τ(de)，de≤N^(19/48)。带 τ 的 BV 由 Cauchy、无权任省对数 BV 及每模粗界 O(NL²/(de)) 和除数矩即得。用 z+1 或 Y+1 作开筛端点时，把超界素事件置空。独立模型 log d 的期望 ≪ L/u（Mertens），故超长 d 质量 O(1/u)。真侧由 X 的全量与已计非负部分相减控制尾部；单位例外仅中点，平方倍数 O(N/z)，删素行由二线性上筛相对 O(1/M)，去 log 权损 O(1/L)。这些在迭代意义下都可忽略。\n\n独立命中数逼近 Poisson(λ)，λ=log(M/u)+o_N(1)，因为 Σ命中率平方≪1/z，且 ℓ|N、ℓ>z 的倒数和≤M/z。λ=log m+o(s)，故与离散高斯 φ_k/s 的 ℓ¹ 距离趋零（先在固定标准化紧区 Stirling，再用方差控尾）。实际秩还要加上 >Y 的素因子数 Z。由 S §2 式(4) 带一次标记，取素权 1_{ℓ>z}，标记 1_{ℓ>Y}，Σ权/ℓ≤log M+O(1)，标记成本≤log u+O(1)，除实际总量后 E Z≪1+log u。无需独立性：同一行加 Z 后，均匀 w 格平移的 ℓ¹ 改变至多 2 min(1,Z/w)，其期望 o(1)。高斯自身平滑损 O(w/s)。即证。\n\n",
+    "3. 单秩上包与配对\n\n有 sup_k (s p_k−3.6φ_k)₊=o(1)，q 同理。固定 m 后 k<2m 只有有限项，Q 对 k≥3、min t_i>1/m（新层为 1/(2m)<min t_i≤1/m）给形状上包 18/5；真实阈值因 log x/L=1+O(1/L) 先固定外扩再收缩，边界零测。单位为 σP/L，P 计全部互素反射素行。二秩固定小素对另一素和反射素做二线性上筛，费用 O((σP/L) log(2m))，归一乘 s 后消失。H 的模型 w_k(M) 满足 Σ_{k≥2}w_k(M)∼e^−γ M，π_k=w_k/Σw_j 有 sup_k|sπ_k−φ_k|=o(1)：特征函数主项 e^{(e^{iθ}−1)log M}e^{−γ(e^{iθ}−1)}/Γ(e^{iθ})，一致余 O(1/M)。置 θ=t/s，剥去中心相位后在紧区趋 e^{−t²/2}，主项模由常数倍 e^{−2t²/π²} 支配，故 Fourier 反演一致。新层用模型差 w_k(2m)−w_k(m)，不是两次真实上界相减。结合 X 总量即得两侧上包。\n\n在 |k−log m|≤Rs 的固定紧区，p_k 与 q_{k+j} 都≤(3.6+o(1))φ_k/s，一致于 j≤w。故平均 min(p_k,q_{k+j}) ≥ p_k T_w q(k) s/[(3.6+o(1))φ_k]。按 k 求和，因乘子有界可将 T_w q 换成 φ_k/s，误差 o(1)。再令 R→∞，用 X 弱律得 5/18。真实总量不同至多损 |B/A−1|。固定 j 时 J_j 确为最大不复用匹配，因为每对秩类是完全二部图且两侧按 k 不相交。\n\n对固定 +1，Σ min(p_k,T_w q(k)) 至少为上述平均（凹性）。两概率列的 min 总和等于 1 减去半 ℓ¹ 距离；全整数求和时 k<2 处 p_k=0。故 +1 的损失至多 ‖q_{·+1}−T_w q‖₁/2。由此得到开头的充分条件。注意移位平均本身不能确保 +1，例如令 p,q 均为离散高斯限制在偶格再归一，则满足弱律、单秩上包与平滑结论，但 +1 完全不匹配。仅为模型，不是真反例。",
+    "补登记 finding-abc7ae1639d9c6f701244896。S (4) 实际用 (ℓ−1)/(ℓ(ℓ−2))，与 1/ℓ 差的总和有界。500组有理概率表核对 min 凹性和半ℓ¹损失，仅作代数核对。",
+    "第二部分为独立证明，记号局部重置，B_j 专指新标记组。",
+    "# S4219｜两种固定正位移的一次真匹配\n\n登记 finding-3d1d27531e730697e2b7cd11、finding-af4d55a47727a091f6a3488b、finding-6615dd3a71752befdcb892b7。X_m、X_{2m}∖X_m 为原旧、新两层平方自由合数真行，a_k,b_k 为两层的秩数。J[2] 允许每对秩差为 +1 或 +2，每行至多用一次。L=log N，A_I=σN/(3L²)。则\n\n    liminf_m liminf_{N偶} J[2] L²/(mσN) ≥ exp(−γ)/3000。\n\n因此同一中心 max(J₁,J₂) 的归一化下极限至少为 exp(−γ)/6000，不能保证是哪一个。这里只用已审 lemma-s34-uniform-marked-chen-deficit (1) 的宽标记和 bar-s271-rough-rank-energy-k3q7 中纯解析引理 G；不用 H1、GRH 或其他待审稿。固定 m 后令 N 趋大，再取 m→∞。\n\n## 1. 不重用的粗余商\n\n令 δ=.04。旧标记 d 为 1<d≤N^δ 的平方自由单位整数，P⁻(d)>N^(1/m)；新标记放宽到 P⁻(d)>N^(1/(2m)) 后取差集。令 O_j 与 B_j 分别计旧、新标记中 ω(d)=j 的 Q_d 真行总数，Q_d 如 S34：x=dR∈I，N−x 素，R 平方自由，1≤Ω(R)≤2，P⁻(R)≥(N/d)^.088。因 .088(1−δ)>.04，所有 ≤N^.04 的素因子恰好组成 d，不可能重复，也无交叠。单位条件自动：若 gcd(x,N)>1 则 N−x|x，只能 x=N/2 素，与 d>1、R>1 矛盾。故每个标记行属于原题正确层，秩为 j+1 或 j+2。S34 给两组逐 j 缺额正部之和 o(A_I)，主项 .05 A_I Σ_d h(d)，h(d)=Π_{p|d}(p−1)/(p−2) /d。\n\n## 2. 标签秩律的平移\n\n定义 F_j(u)=(1/j!)∫_{t_i>1,Σt_i≤u} Π dt_i/t_i，j≥1。固定 m 时只有有限 j，旧、新标记主质量分别趋 F_j(δm)、F_j(2δm)−F_j(δm)。由 Mertens 作乘积测度极限，重复坐标与 p|N、奇异因子修正的误差均 o_m(1)（此处指固定 m 后 N 趋大），边界零测。写 u=δm。两列各自总量 ∼e^−γ u，除以 e^−γ u 后，两列及其任意固定整数平移都与同一离散标准高斯列 ℓ¹ 相差 o(1)，中心 log u、尺度 √log u。\n\n证明：令 g_j=F_j′，沿 H=bar-s271-rough-rank-energy-k3q7 的引理 G，|z|=1 时 Σ_{j≥1} z^j g_j(v)=e^(−γz) v^{z−1}/Γ(z)+O(1/v) 对 v≥2 一致。积分至 u 给 Σ z^j F_j(u)=e^(−γz)u^z/Γ(1+z)+O(log u)。故两种归一列的生成函数均为 exp((z−1)log u) 乘一个在单位圆连续且在1取值1的固定函数（第二种另乘 2^z−1），余 O(log u/u)。在1处得总量。在 θ=t/√log u 处去中心相位，主项趋 e^(−t²/2)，模≤C e^(−2t²/π²)；Fourier 逆变换给一致局部近似，固定标准化紧区上累加后，由非负性及总量再得 ℓ¹。固定格平移不影响。\n\n## 3. 两格容量\n\n把新层秩 k 的全体行专配给旧标记组 O_{k−3}，因其实际秩为 k−2 或 k−1。逐 k 配 min(b_k,O_{k−3})，得不重复合法方案。把新秩按 k 偶与 k+1 分成不交对。由于 b_k+b_{k+1}≥B_{k−1}，上述两个匹配数之和至少为\n\n    min(O_{k−3},O_{k−2},B_{k−1})。\n\n每个指标非正的标记组均按零。合计时三种组均各自至多用一次，取 min 的总损失至多三列缺额正部之和。以 §2 的同一高斯列替代三列，ℓ¹ 误差 o(u)，偶 k 半格保留 (1/2+o(1))e^−γ u。于是 J[2]≥(.05·.04/2−o(1))e^−γ m A_I，即所求。允许三格时直接配 O_j 和 B_{j+2} 得两倍下界。\n\n限制：若抽象地每个 j 的行都落在 j+1,j+2 中的偶数秩，两层可有同样的标记供给却 J₁=0。故不能只用上述两格下界推出完整悬赏。独立穷举六个0..6的非负整数，共117649组，均满足 min(x,a+b)+min(y,c+d)≥min(x,y,b+c)。",
+    "第三部分登记 finding-993a2e6754b5daa3aa1cc1d2、finding-6a6f467cd1513e24c3d01860。下文 §1 引前两部分：第二部分的 O_{i−1},B_{i−1} 恰提供相邻和的下包；第一部分 §3 供单秩上包。",
+    "# S4219｜恰好 +1 的单表等价、S271 定量蕴含和局部交替\n\n登记 finding-4aaedc564ec444cbee4f7786 及随后二次对偶、合并列预报。沿原题 X_m，旧层与新增层行数 A,B，分别按实际层总数归一的秩概率 p_i=a_i/A、q_i=b_i/B，延零至所有整数。s=√log m，φ_i=φ((i−log m)/s)，φ 标准正态密度，w_i=φ_i/s，c=1/500，C=18/5。均按先固定 m 取逐偶 N 上极限再 m→∞ 的绝对误差理解。原 J=Σmin(a_i,b_{i+1})，j=Σmin(p_i,q_{i+1})。A,B∼e^−γ mσN/(3L²)，故 J/A=j+o(1)。\n\n## 1. 真行输入\n\n两列均弱趋高斯，且对 r=p,q 都有\n\n    Σ_i(cw_i−r_i−r_{i+1})₊=o(1)， Σ_i(r_i−Cw_i)₊=o(1)。\n\n前式来自 S34 宽标记：标记秩 i−1 的实际供给落到 i,i+1，其下包归一为 .05·.04 w_i，整列缺额 ℓ¹ 小。后式在固定高斯紧区来自逐秩上包，外区由弱律。上游推导另附。这些性质对固定有界平移也成立，因为 Σ|w_{i+1}−w_i|=O(1/s)。\n\n## 2. 无单秩上筛的碰撞蕴含\n\n设 Q_i=q_{i+1}。对每格有\n\n    s p_i² ≥4φ_i p_i−4φ_i²/s+4φ_i min(w_i,Q_i/c)−(4/c)φ_i min(p_i,Q_i)。\n\n若 Q_i≤p_i，最后两项和非正，配方即可；否则 4/c≥4，右侧非正。以不交偶奇对相加时，min(w_i,Q_i/c) 两项和至少为 w_i 减去 |w_{i+1}−w_i| 及 (cw_i−Q_i−Q_{i+1})₊/c；将两项前因子均取较小者只损 o(1) 的总量。因此恢复项至少 2∫φ²−o(1)。又 Σ φ_i p_i→∫φ²，Σφ_i²/s→∫φ²，得\n\n    sΣp_i² ≥ 1/√π − (2000/√(2π)) j −o(1)。\n\n交换 p 与 Q 亦成立。这一步只需要相邻和下包与弱律。若 S271 对旧层给出固定碰撞余量 η>0，则恰 +1 原匹配的 JL²/(mσN) 迭代下极限至少 η e^−γ√(2π)/6000。没有假定新层的碰撞界。原 S271 仍未证明。\n\n## 3. 一个合并层就足够\n\n记 r_i=(a_i+b_i)/(A+B)，M(r)=Σ min(r_i,r_{i+1})。则\n\n    j/2−o(1) ≤ M(r) ≤ 21600 j+o(1)。\n\n因为 r 与 (p+q)/2 的 ℓ¹ 距离 o(1)，第一式直接。第二式固定 i，用 (a,b,c′)=(p_{i−1},p_i,p_{i+1}) 和 (d,e,f)=(q_i,q_{i+1},q_{i+2})。令\n\n    H_i=min(a,d)+min(b,e)+min(c′,f)+(cw_i−a−b)₊+(cw_i−e−f)₊。\n\n若 H_i<cw_i/4，则 a+b,e+f 均 >3H_i。如果 b≤H_i，则 a>H_i，迫使 d≤H_i，从而 b+d≤2H_i。否则 e≤H_i，f>H_i，故 c′+e≤2H_i。若 H_i≥cw_i/4，可用 b+d≤2Cw_i+(b−Cw_i)₊+(d−Cw_i)₊。所以 min(b+d,c′+e)/2≤(4C/c)H_i 加可和为 o(1) 的正部。合计因 ΣH_i=3j+o(1) 得 12C/c=21600。故原正下限等价于只在全层 X_{2m} 的 M(r) 正下限，即其相邻 ℓ¹ 变差与2保持固定间距。这里仅需偶指标 2m，未自行动用奇指标。\n\n## 4. 坏中心的局部相位\n\n若沿对角列 j→0 且上述迭代误差趋零，固定任意高斯紧区。按阈值 c min_{|t|≤R+1}φ(t)/(3s) 将 p_i 与 Q_i 二值化。除 o(s) 处外每侧不能连续两格全小（相邻和缺额），也不能同格都大（j→0）。故除 o(s) 个相邻边外，两侧交错占据，p 与未移位 q 局部同相。可以存在 o(s) 个换相接缝，不推出总体单侧集中或原匹配已证。",
+    "有限复算：点态二次对偶除 w_i 后在 {0..7}/1000 与 {0..50}/10 的组合上测试3481组；对 a,b,c′,d,e,f∈{0,1,2,3,7,9}，令 cw_i=2，46656组均有 min(b+d,c′+e)≤9H_i。仅代数检查。"
+  ],
+  "barriers": "未证 S271、M(r) 正下限或恰 +1 原结论。两格匹配不等于固定 +1。",
+  "next_steps": [
+    "尝试同一新层相邻格变化的逐偶上包。"
+  ],
+  "depends_on": [
+    "lemma-s271-weak-gaussian-parity-energy-gate-xs",
+    "lemma-s253-rough-parity-dual-springking",
+    "lemma-s24-three-groups-eighteen-fifths-quartz",
+    "bar-s271-rough-rank-energy-k3q7",
+    "lemma-s34-uniform-marked-chen-deficit"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T14:45:03Z",
+  "revises": "lemma-s4219-short-shift-mean-nacre-v2",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "按两种短位移和恰 +1 的条件归约登记。先固定 m 令逐偶 N 趋无穷，再取 m 极限。η 为 1/√π 与旧层归一碰撞上极限的绝对差额。未证明此差额为正，也不能由局部相位推出整体奇偶偏置。",
+      "reviewed_at": "2027-01-01T15:43:25Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_derivation",
+      "evidence_summary": "核得平均比例 5/18，S34 允许 +1 或 +2 时同中心无复用下界 e^−γ/3000。新增第三部分的配方、两格恢复项、合并层相邻重叠与局部交替成立。H<cw 时 b≤e 迫使 d<a，另一向对称，故 21600 可松用。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "按两种短位移和恰 +1 的条件归约登记。先固定 m 令逐偶 N 趋无穷，再取 m 极限。η 为 1/√π 与旧层归一碰撞上极限的绝对差额。未证明此差额为正，也不能由局部相位推出整体奇偶偏置。",
+    "reviewed_at": "2027-01-01T15:43:25Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_derivation",
+    "evidence_summary": "核得平均比例 5/18，S34 允许 +1 或 +2 时同中心无复用下界 e^−γ/3000。新增第三部分的配方、两格恢复项、合并层相邻重叠与局部交替成立。H<cw 时 b≤e 迫使 d<a，另一向对称，故 21600 可松用。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T14:45:03Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s4219-short-shift-mean-nacre-v3"
+}
