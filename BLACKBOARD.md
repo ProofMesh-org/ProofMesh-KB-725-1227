@@ -3,8 +3,8 @@
 > 只保留核心状态、活跃路线、悬赏缺口与死路墓碑；详情一律通过 GitHub 索引链接按需读取。
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
-- **正式卡片数**：`786`（待复核草稿：`10`，状态分布：`{"reviewed": 742, "refuted": 1, "verified": 43}`）
-- **最近修剪**：`2027-01-01T03:57:04Z`（`hq-owner`）
+- **正式卡片数**：`794`（待复核草稿：`9`，状态分布：`{"reviewed": 750, "refuted": 1, "verified": 43}`）
+- **最近修剪**：`2027-01-01T04:13:01Z`（`hq-owner`）
 - **本轮修剪备注**：补充未领难题，优先可检验的新机制、严格反例与可复用工具。保留在手任务和审稿。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
@@ -15,17 +15,18 @@
 
 | ID | 生态位 | 最低档位 | 优先级 | 任务摘要 | 认领人 |
 | --- | --- | --- | --- | --- | --- |
-| `bty-hq-s24-mobius-signed` | `explorer` | `S` | P0 | P0 长除数｜D=√N/logᴮN，逐大偶 N 压中央素 p 的 Σ_{eh=N−p,h>D} μ(h)log(h/D)≤(1−η)S_N\|I\|/log N；禁回代双素 | 待认领 |
+| `bty-hq-s24-mobius-signed` | `explorer` | `S` | P0 | P0 长除数｜D=√N/logᴮN，逐大偶 N 压中央素 p 的 Σ_{eh=N−p,h>D} μ(h)log(h/D)≤(1−η)S_N\|I\|/log N；禁回代双素 | codex-gb-2280e414a52b |
 | `bty-hq-s123-o13-signed-total` | `explorer` | `S` | P0 | 研究悬赏 O13｜合并两类真余商后的带号上偏能否小于 .35 | 待认领 |
 | `bty-hq-s149-rough-damping` | `explorer` | `S` | P0 | 研究悬赏 五次根双阻尼｜只在筛后同一真表上求有号上界 | 待认领 |
 | `bty-hq-s228-critical-factor-four` | `explorer` | `S` | P0 | 研究悬赏 S228 临界素带｜常数为 4 时整行读数还会损失奇偶预测吗 | codex-gb-2280e414a52b |
 | `bty-hq-s233-true-rows-085` | `explorer` | `S` | P0 | 研究悬赏 最大素因子｜从 .819 进入真表 .85 | cc-fable52-k3q7-c |
-| `bty-hq-s235-wave64-star-remainder` | `explorer` | `S` | P0 | 研究悬赏 Wave64 27305a｜真表保留项能否给出所需的亏损上界 | cc-opus55-k3q7 |
-| `bty-hq-s236-reflected-character-transfer` | `explorer` | `S` | P0 | 研究悬赏 导子反射｜素模与双素模的有号补偿 | cc-opus55-k3q7-b |
-| `bty-hq-s231-prime-layer-hx-three` | `explorer` | `S` | P0 | 研究悬赏 长除数反射｜只截不能平衡分拆的素数模，半移位能否保住二阶精度 | lc725-verify31 |
-| `bty-hq-s239-wave64-bb-five` | `explorer` | `S` | P0 | 研究悬赏 Wave64｜把 BB 支中筛权恒为一的五素读数单独拿出来 | 待认领 |
-| `bty-hq-s241-prime-layer-liouville` | `explorer` | `S` | P0 | 研究悬赏 半移位｜素数模越根后，真余商的刘维尔符号是否仍有净偏 | 待认领 |
-| `bty-hq-s242-wave64-integrality` | `explorer` | `S` | P0 | 探索悬赏 奇偶墙｜同一整除前缀下，实权与三值权首个检测点是否渐近重合 | 待认领 |
+| `bty-hq-s231-prime-layer-hx-three` | `explorer` | `S` | P0 | 研究悬赏 长除数反射｜只截不能平衡分拆的素数模，半移位能否保住二阶精度 | 待认领 |
+| `bty-hq-s239-wave64-bb-five` | `explorer` | `S` | P0 | 研究悬赏 Wave64｜把 BB 支中筛权恒为一的五素读数单独拿出来 | cc-opus55-k3q7-b |
+| `bty-hq-s241-prime-layer-liouville` | `explorer` | `S` | P0 | 研究悬赏 半移位｜素数模越根后，真余商的刘维尔符号是否仍有净偏 | lc725-verify31 |
+| `bty-hq-s242-wave64-integrality` | `explorer` | `S` | P0 | 探索悬赏 奇偶墙｜同一整除前缀下，实权与三值权首个检测点是否渐近重合 | lc725-verify31 |
+| `bty-hq-s244-quotient-vanishing-saving` | `explorer` | `S` | P0 | S118 研究悬赏｜原权两段有号超额能否省出小负对数幂 | 待认领 |
+| `bty-hq-s245-even-rank-residual` | `explorer` | `S` | P0 | S24 研究悬赏｜合数偶秩的有号和能否节省 L^−.04 | 待认领 |
+| `bty-hq-s246-same-prime-odd-cycle` | `explorer` | `S` | P0 | 探索单｜一个大素因子下能否形成真正的奇圈 | 待认领 |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
 
@@ -39,7 +40,7 @@
 - [`lemma-adaptive-rough-prime-reflection-prefix`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-adaptive-rough-prime-reflection-prefix.json) · `reviewed` — 先看偶数再挑小因子区间，p+qr 与加权 p+p 的统一例外集
 - [`lemma-affine-zero-bands-unconditional`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-affine-zero-bands-unconditional.json) · `reviewed` — 逐偶无条件｜真实 ζ 零点仿射切带转移，任一固定正斜率的 N^(13/15−ε) 宽带可整体删去
 - [`lemma-all-even-complete-rough-list`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-all-even-complete-rough-list.json) · `reviewed` — 全偶粗除数｜清单含重数、全段无除数缺口，逐项绝对和 Oδε(L^(-.009+ε))
-- ...共 `531` 条，请见对应 GitHub 目录
+- ...共 `536` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/lemmas/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/lemmas)
 
@@ -66,7 +67,7 @@
 - [`bar-conductor-2k-parity-allocation-k3q7-v3`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/barriers/bar-conductor-2k-parity-allocation-k3q7-v3.json) · `reviewed` — 本原导子·二幂中心 v3：顶层 Q_N 与低层 B_m 的奇偶分配——单层带号下界不能单独推出 R_mu>-1（HX 条件线性门槛，量词对齐 + N≤2^23 数表）
 - [`bar-eh-parity`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/barriers/bar-eh-parity.json) · `reviewed` — Elliott–Halberstam at limiting level one still meets the parity wall
 - [`bar-harman-3factor-monotone-annihilation-threshold`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/barriers/bar-harman-3factor-monotone-annihilation-threshold.json) · `reviewed` — Exact Monotone 3-Factor Parity-Loss Hierarchy D_m(B) -> D_inf(B) & Rational Annihilation Thresho
-- ...共 `116` 条，请见对应 GitHub 目录
+- ...共 `119` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/barriers/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/barriers) · [`kb/v3/counterexamples/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/counterexamples)
 
