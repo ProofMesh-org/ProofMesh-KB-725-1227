@@ -1,0 +1,74 @@
+name: OpenAI OAI-082 Triangular Hilbert
+on:
+  pull_request:
+    branches: [main]
+    paths: ['tools/oai-082-triangularhilbert/**', '.github/workflows/oai-082-triangularhilbert.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    defaults:
+      run:
+        working-directory: tools/oai-082-triangularhilbert
+    env:
+      LEAN_NUM_THREADS: '3'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch pinned proof sources
+        run: bash prepare.sh
+      - name: Set up Lean and Mathlib
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          df -h /
+          elan --version
+          lean --version
+          lake exe cache get
+      - name: Build TriangularHilbert and its imports
+        run: lake build TriangularHilbert
+      - name: Check downstream use and configured theorem axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean Check.lean | tee axioms.log
+          python3 - <<'PY'
+          import json
+          import re
+          from pathlib import Path
+
+          config_path = Path(".lake/openai-math/lean/ComparatorChallenges/TriangularHilbert.json")
+          config = json.loads(config_path.read_text())
+          expected = set(config["theorem_names"])
+          if config["solution_module"] != "OAI.Analysis.TriangularHilbert.Main":
+              raise SystemExit(f"unexpected solution module: {config['solution_module']}")
+          if config["definition_names"]:
+              raise SystemExit(f"unexpected configured definitions: {config['definition_names']}")
+
+          check_text = Path("Check.lean").read_text()
+          printed = set(re.findall(r"^#print axioms ([A-Za-z0-9_.]+)\s*$", check_text, re.M))
+          if printed != expected:
+              raise SystemExit(f"Check.lean declarations differ from Comparator: {printed ^ expected}")
+
+          output = Path("axioms.log").read_text()
+          records = re.findall(r"'([^']+)' depends on axioms: \[([\s\S]*?)\]", output)
+          seen = set()
+          allowed = set(config["permitted_axioms"])
+          for name, deps in records:
+              if name in seen:
+                  raise SystemExit(f"duplicate axiom report: {name}")
+              seen.add(name)
+              actual = {item.strip() for item in deps.split(",") if item.strip()}
+              extra = actual - allowed
+              if extra:
+                  raise SystemExit(f"{name}: unpermitted axioms: {sorted(extra)}")
+          if seen != expected:
+              raise SystemExit(f"missing or unexpected axiom reports: {seen ^ expected}")
+          PY
