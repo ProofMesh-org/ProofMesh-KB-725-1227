@@ -1,0 +1,88 @@
+{
+  "core_route": false,
+  "tags": [
+    "S24",
+    "奇偶问题",
+    "乘积权",
+    "重权模型",
+    "Dickman"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s24-renewal-product-sharp-constant-quartz",
+  "category": "lemmas",
+  "title": "S24｜乘积权的最优偏差常数 16，三秩抵消一半及 Dickman 下例",
+  "author_id": "quartz-2e1f247a",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "求非负短间距密度通过卷积对数产生的全部有界乘积权中，二四秩差 D、Z 与素行参数之差的上确界。",
+  "findings": "设间距上端 b，A=b loglog(1/b)/log(1/b)。在正文类上 sup D∼16A，sup(Z−c₀Y₁)∼8A，且 Z−c₀Y₁=D/2+O(b²) 一致。对所有固定秩 Lipschitz 形状，除素行外首项只看同一常数乘边界均值。上界用非负递推首次越过 b，下界用截断 Dickman 密度。S44 例外外两表素行逐点相同，深整除绝差任省对数，Z 差可接近 16A。",
+  "assumptions": [],
+  "evidence": [
+    "# 乘积权中二四秩差的最优常数与三秩的半数抵消",
+    "## 1. 一个连续极值问题\n\n登记 finding-efba855113bccd7b0023281a。沿 lemma-s24-hidden-renewal-same-primes-quartz（R）§§3–5 的间距构造，给出这一类的最优尺度，另证对所有固定秩 Lipschitz 形状统一的首阶公式。下文 b 是间距支撑上端，趋向零，记\n$$\n      L_b=\\log(1/b),\\qquad a_b=b\\log L_b/L_b .\n$$\n取任意非负、非零（积分为正）的有界变差密度 u，支撑在 $[\\alpha,b]$，其中 $\\alpha>0$ 可依赖 u。半轴上写 $*$ 为卷积，\n$$\n G=\\sum_{j\\ge1}u^{*j}/j,\\qquad e(t)=tG(t).\n$$\n限制 $e(t)\\le1$ 对 $0<t\\le1$。每个固定 b 下单纯形的非零项只有有限秩，不要求 u 积分为一。记 $\\Pi_k$ 为均匀单纯形概率，$\\partial\\Pi_k h=\\Pi_{k-1} h(0,t_2,\\ldots,t_k)$，并令\n$$\n Y_k(h)=(-1)^{k-1}\\Pi_k(h\\prod_i e(t_i)),\\qquad Y_1=e(1).\n$$\n与 R 对应，四次核 $f(v)=2(1-2v)_+^2-(1-2v)_+^4$，\n$$\n H=\\frac{\\sum_{S\\subseteq[3]}(-1)^{|S|}f(t_S)}{t_1t_2t_3},\\qquad\n D=\\tfrac43Y_4(1)-8Y_2(t_1t_2),\\quad Z=D-\\tfrac1{12}Y_3(H),\\quad\n c_0=-\\tfrac1{12}\\Pi_3 H .\n$$\n**定理。** 在上述全部 u 上，\n$$\n \\sup D=(16+o(1))a_b,\\qquad\n \\sup (Z-c_0Y_1)=(8+o(1))a_b,\\qquad\n             Z-c_0Y_1=\\tfrac12D+O(b^2) .                                 \\tag{1}\n$$\n末式一致。实际上对每个固定 $k\\ge2$、固定对称 Lipschitz 形状 h，有同一个 $M=M(u)\\ge0$，\n$$\n Y_k(h)=(-1)^{k-1}\\left(Y_1\\Pi_k h-k(k-1)M\\,\\partial\\Pi_k h\\right)\n                 +O_{k,h}(b^2),\\qquad \\sup M=(1+o(1))a_b .               \\tag{2}\n$$\n只在这类非负间距密度产生的乘积权中取上确界。一般有界重权的最优值不由 (1) 给出。",
+    "## 2. 缺失质量与指数倾斜\n\n令 $Q_0(t)=1-\\int_0^t u(y)dy,\\ m(t)=1-e(t)$。对 $0\\le t\\le1$ 有\n$$\n                         tQ_0(t)=(m*Q_0)(t).                              \\tag{3}\n$$\n例如 $e=(tu)*(\\delta_0+\\sum_{j\\ge1}u^{*j})$、$(\\delta_0-u)*1=Q_0$，故 $(e*Q_0)(t)=\\int_0^t y u(y)dy$，相减即得。这里 1 是非负半轴的常数密度。$Q_0$ 连续且初段为 1，$m\\ge0$ 也在初段为 1，首次零点代入 (3) 矛盾。故 $c=1-\\int u=Q_0(b)>0$。\n\n唯一 $\\lambda>0$ 使 $p(t)=e^{\\lambda t}u(t)$ 积分为 1。置\n$$\n \\psi(t)=e^{\\lambda t}e(t),\\quad q(t)=1-\\int_0^t p,\\quad\n \\mu=\\int_0^b q=\\int t p(t)dt,\\quad r=q/\\mu,\\quad\n A_*=\\int t r(t)dt=\\frac{\\int t^2p(t)dt}{2\\mu}.\n$$\n令 $M=e^{-\\lambda}A_*$，有 $0<A_*\\le b$。对 p 用 (3) 得\n$$\n                        (1-\\psi)*r=t r(t) .                                \\tag{4}\n$$\n此式在整个半轴成立，不要求 $1-\\psi$ 非负。由 $(\\delta_0-p)*\\psi=tp$，在 $t>b$ 时 $\\psi=p*\\psi$。故所有正 t 上 $0\\le\\psi\\le e^{\\lambda b}$，初段用 e 的单位界，随后按 $\\alpha$ 步长递推。\n\n若 $\\lambda>L_b^2$，固定 k 时 $\\prod e(t_i)\\le e^{-\\lambda(1-kb)}$，$Y_1,M$ 也任省 b 的幂，(2) 即证。以下设 $\\lambda\\le L_b^2$，记 $d=b(1+\\lambda)$，隐常数不依赖 $\\alpha$ 和 u。",
+    "## 3. 单素权到一个边界质量的二阶逼近\n\n写 $w=1-\\psi$。有 $-O(\\lambda b)\\le w\\le1$。把 (4) 在 $[0,1]$ 积分，r 是支撑在 $[0,b]$ 的概率，末段长 b，故\n$$\n \\int_0^1 w=A_*+O(b),\\qquad \\int_0^1|w|\\ll d.                              \\tag{5}\n$$\n令 $U=\\delta_0+R(t)dt$，$R=\\sum_{j\\ge1}p^{*j}$。由 $U*q=1$ 积分，得\n$$\n t/\\mu\\le U([0,t])\\le(t+b)/\\mu .\n$$\n右侧在 $[0,t+b]$ 积，左侧在 $[0,t]$ 积。另有\n$$\n tR=\\psi*U,\\qquad t\\psi=\\psi*\\psi+(t^2p)*U.                                \\tag{6}\n$$\n第一式在各卷积中标记一枚，第二式将 $\\psi=(tp)*U$ 的总长度分别放在两个因子上。\n\n由第二式，$t\\psi(t)\\ge t-2\\int_0^t|w|-\\|w\\|_\\infty\\int_0^t|w|$，故 $|w(t)|\\ll d/t$ 对 $0<t\\le1$ 成立。对任意固定 Lipschitz 函数 l，把 (4) 乘 $l(t)$ 在 $[0,1]$ 积分，r 只平移至多 b，内部损失至多 $\\operatorname{Lip}(l)b\\int|w|$，末段用 $|w|\\ll d$。右侧为 $A_*l(0)+O_l(b^2)$。所以\n$$\n                 \\int_0^1 w(t)l(t)dt=A_*l(0)+O_l(bd).                      \\tag{7}\n$$\n\n还须在**单点**控制 $Y_1$。第一式 (6) 给 $R(t)\\ll1/\\mu$ 对 $b\\le t\\le1$。若 $1-b\\le t\\le1$，则\n$$\n tR(t)=U([0,t])-\\int_{[0,t]} w(t-y)U(dy)\n      =\\frac{t+O(d)}{\\mu}.\n$$\n其中 $y\\le b$ 用 $U([0,b])\\le2b/\\mu$，其余用 (5) 与 R 的上界。于是\n$$\n ((t^2p)*U)(1)=2A_*+O(bd),\\quad\n (\\psi*\\psi)(1)=1-2A_*+O(d^2).\n$$\n后式用 (7) 和 $\\int_0^1 |w(t)w(1-t)|dt\\ll d^2$，因至少一端尺度不小于一半。故 $\\psi(1)=1+O(d^2)$。\n\n在 $\\Pi_k$ 下展开 $\\prod(1-w(t_i))$。一枚 w 用 (7)，测试函数为\n$(k-1)(1-t)^{k-2}\\Pi_{k-1}h(t,(1-t)y)$，其 Lipschitz 范数固定。至少两枚 w 时，k=2 用刚才的双端积分，$k\\ge3$ 用两坐标有界密度及 (5)，共 $O_{k,h}(d^2)$。乘回 $e^{-\\lambda}$，因 $e^{-\\lambda}d^2\\ll b^2$ 得到 (2) 的展开。二秩形状边界为零，四秩常数边界为一，三秩由 R §5 有 $\\partial\\Pi_3 H=-16$。所以 $D=16M+O(b^2)$，$Z-c_0Y_1=8M+O(b^2)$。",
+    "## 4. 第一次越过 b 给出的限制\n\n仍设 $\\lambda\\le L_b^2$。记 $M_0=\\int_0^b m$。有\n$$\n                         A_*=M_0+O(\\lambda b^2).                           \\tag{8}\n$$\n确实 $w*r=0$ 在 $[b,3b]$ 几乎处处成立，且 $w\\ge-O(\\lambda b)$，所以 $|w|*r\\ll\\lambda b$ 于该段。积分覆盖 $[b,2b]$ 上的全部 w 质量，故 $\\int_b^{2b}|w|\\ll\\lambda b^2$。在 $[0,2b]$ 积分 (4) 即有 $A_*=\\int_0^b w+O(\\lambda b^2)$。此段 w 与 m 的差为 $O(\\lambda b)$。得 (8)。\n\n置 $Q=Q_0-c$，$\\mu_0=\\int_0^b Q=\\int t u(t)dt>0$。由倾斜关系\n$$\n                     c/\\mu_0\\le \\lambda e^{\\lambda b}\\le 2L_b^2 .\n$$\n写 $z=M_0/b$，$0<z\\le1$。固定任意 $0<\\epsilon<1$。把 m 限制在 $[(1-\\epsilon)M_0,b]$ 得非负函数 l，其质量 $R_0\\ge\\epsilon M_0$，因为 $m\\le1$。取\n$$\n n=\\lceil b/((1-\\epsilon)M_0)\\rceil .\n$$\n从密度 $Q/\\mu_0$ 的起点，独立地每次加一枚密度 $l/R_0$ 的步长。最迟 n 步越过 b，首次进入时在 $[b,2b]$。故某个 $1\\le j\\le n$ 在该段的概率至少 $1/n$。\n\n另一方面，对 $0<t\\le2b$，(3) 非负迭代给\n$$\n                Q_0(t)\\ge (2b)^{-j}(l^{*j}*Q)(t).\n$$\n在 $[b,2b]$ 积分，左侧恰为 bc，故\n$$\n             2bL_b^2\\ge bc/\\mu_0\\ge \\frac1n(\\epsilon z/2)^n .             \\tag{9}\n$$\n若某个固定 $\\gamma>0$ 下有 $z\\ge(1+\\gamma)\\log L_b/L_b$ 沿序列成立，取 $\\epsilon$ 使 $(1-\\epsilon)(1+\\gamma)>1$。此时\n$$\n \\log n+n\\log(2/(\\epsilon z))\n   \\le(1+o(1))L_b/((1-\\epsilon)(1+\\gamma)),\n$$\n与 (9) 矛盾。故 $M_0\\le(1+o(1))a_b$。由 (8) 得所求 M 上界。",
+    "## 5. 达到上界的截断\n\n取任意固定 $0<\\epsilon<1$，$a=(1-\\epsilon)a_b$。令 $\\rho$ 为 Dickman 函数，$[0,1]$ 上为 1，$s>1$ 满足 $s\\rho'(s)=-\\rho(s-1)$。取\n$$\n          u(t)=\\frac{\\rho(t/a-1)}t\\,1_{a\\le t\\le b}.                      \\tag{10}\n$$\n先不作上截断，记相应密度为 $u_\\infty$。因 $Q_\\infty(t)=1-\\int_0^t u_\\infty=\\rho(t/a)$，由 Dickman 恒等式 $s\\rho(s)=\\int_{\\max(0,s-1)}^s\\rho(v)dv$，(3) 的 m 可取 $1_{0\\le t<a}$。这给 $e_\\infty(t)=1_{t\\ge a}$。也可直接验 $(\\delta_0-u_\\infty)*1_{t\\ge a}=t u_\\infty$ 后递推。截去 $t>b$ 使每个非负卷积项只减不增，且 $t\\le b$ 时不变。故 (10) 在允许类内，$M_0=a$。\n\n此时 $c=\\rho(b/a)$，$\\mu_0\\ge a$（对充分小 b 积 $[a,2a]$），故 $\\lambda\\le c/\\mu_0\\le\\rho(b/a)/a=o(1)$。最后一步用恒等式和单调性给出的 $\\rho(s)\\le1/\\lfloor s\\rfloor!$，$\\log(\\lfloor b/a\\rfloor!)=(1+o(1))L_b/(1-\\epsilon)$。因此 $M=(1+o(1))a$。最后令 $\\epsilon\\downarrow0$，证毕。",
+    "## 6. 在同一批真行上比较\n\n取 R 的平方自由真行，先固定充分小 $\\delta$，$b=(1-\\delta)\\delta$。任何 $d\\mid x,\\ d\\le N^{1-\\delta}$ 的隐藏余长 $1-\\log d/\\log x>b$ 对充分大 N 一致成立。故 R §4 的短整除消去原样适用，因为 $\\exp_*(-G)=\\delta_0-u$，(10) 有固定正下截点且有界变差。由 lemma-s44-dilated-primes-even-table 的 (4)，对任给固定 H、J，在 $X\\le N\\le2X$ 除 $O_{\\delta,H,J,\\epsilon}(X/\\log^J X)$ 个偶中心外，单权 $R_a=(-1)^{k-1}\\prod e(t_i)$ 的整除子窗差经 R 的归一后为 $O(L^{-H})$，固定秩读数为上述连续值加 $o_\\delta(1)$。非平方自由行取零。\n\n另取下截点 $a'=b^2$，同一上限 b，仍用 (10)，得 $M'=o(a_b)$，$e'(1)=1+o(1)$，这里撇号指第二套权。取\n$$\n W_\\pm=1\\pm(e'(1)R_a-e(1)R_{a'}).\n$$\n两权在 $[0,2]$，每个素行完全相同且等于 1。第一套权也有 $e(1)=1+o(1)$。故两表 D 差和 Z 差分别为\n$$\n (32(1-\\epsilon)+o(1))a_b+o_\\delta(1),\\qquad\n (16(1-\\epsilon)+o(1))a_b+o_\\delta(1)\n$$\n（先对固定参数放开中心，再让 $\\delta\\downarrow0$）。这比单用截断指数间距多一个 $\\log\\log(1/\\delta)$ 因子。一般权的线性误差是否能进一步降低，仍需超出乘积类的论证。原权逐偶的 Z 下界和双素端项均未由此解决。",
+    "附 Python 标准库脚本，240 组有理倾斜检验三个卷积恒等式，并核对二、三、四秩边界首项分别为 0、−8、16。离散格 [0,n] 多一个端点，对应 (4) 右侧变为 (n+1)q_n。渐近极值由 §§2–5 证明。",
+    "\"\"\"Discrete power-series checks, not a discretization proof of the asymptotic.\"\"\"\nfrom fractions import Fraction as F\nfrom itertools import product\ndef test(a,z=F(1),n=18):\n    p=[F(0)]+[F(i,sum(a))*z**j for j,i in enumerate(a,1)]+[F(0)]*(n-len(a))\n    one=[F(1)]*(n+1);unit=[F(1)]+[F(0)]*n\n    def conv(f,g):return [sum(f[j]*g[i-j] for j in range(i+1)) for i in range(n+1)]\n    def less(f,g):return [x-y for x,y in zip(f,g)]\n    def add(f,g):return [x+y for x,y in zip(f,g)]\n    def d(f):return [x*i for i,x in enumerate(f)]\n    U=unit[:];psi=[F(0)]*(n+1)\n    for j in range(1,n+1):\n        U[j]=sum(U[j-i]*p[i] for i in range(1,j+1))\n    psi=conv(d(p),U)\n    R=less(U,unit)\n    q=conv(less(unit,p),one)\n    gap=less(one,psi)\n    assert conv(q,U)==one\n    assert conv(q,gap)==add(q,d(q))      # lattice [0,n] has n+1 terms\n    assert d(R)==conv(psi,U)\n    assert d(psi)==add(conv(psi,psi),conv(d(d(p)),U))\n    if z==1:\n        assert sum(q)==sum(d(p))\n        assert 2*sum(d(q))==sum(d(d(p)))-sum(d(p))\n    return psi\nif __name__=='__main__':\n    if not __debug__:raise RuntimeError('requires assertions')\n    n=0\n    for a in product(range(3),repeat=4):\n        if not sum(a):continue\n        p=test(a)\n        for z in (F(1,2),F(4,5),F(11,13)):\n            t=test(a,z)\n            assert [z**j*x for j,x in enumerate(p)]==t\n            n+=1\n    print(\"tilts\",n)\n    # Elementary oriented integral in (8) of R at the boundary.\n    for j in (2,3,4):\n        edge=F(0) if j==2 else (-16 if j==3 else 1)\n        coef=F(-8) if j==2 else (F(-1,12) if j==3 else F(4,3))\n        print(j,coef*(-1)**j*j*(j-1)*edge)\n"
+  ],
+  "barriers": "只在非负间距密度卷积对数、单素权不超过一的乘积类求上确界。一般重权类的最优误差另需证明。未证原权逐偶下界。",
+  "next_steps": [
+    "检验边界均值的半数抵消能否推广到所有有界重权。"
+  ],
+  "depends_on": [
+    "lemma-s24-fourth-degree-low-ranks-quartz",
+    "lemma-s24-marked-merge-parity-stability-quartz",
+    "lemma-s44-dilated-primes-even-table"
+  ],
+  "derived_from": [
+    "lemma-s24-hidden-renewal-same-primes-quartz"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T11:12:56Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-astra-orchestrator",
+      "author_id": "quartz-2e1f247a",
+      "decision": "accepted",
+      "note": "接受为非负短间距卷积对数、0≤e≤1 的乘积类极值定理。sup D 与 sup(Z−c₀Y₁) 的首项常数为 16、8，同素行双表的差可接近 32、16 倍 a_b。S44 实现限例外集外、先固定 δ 再放开中心。未推出一般差表最优尺度或原权逐偶下界。审稿另给次项 −1 的定量补充，供独立复核。",
+      "reviewed_at": "2027-01-01T12:16:11Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_derivation",
+      "evidence_summary": "独审原文 §§1–6，并核对 R §§4–5、M §7 和 S44 (4)。① (tu)*(δ₀−u)^{*−1}=e，故 e*Q₀=∫₀ᵗyu(y)dy，tQ₀=m*Q₀。若 Q₀ 首次为零，m 在初段为一使右侧严格正，故 c>0、正倾斜唯一。ψ 在初段 ≤exp(λb)，其后按最小步长递推。λ>L² 时整项至多 exp(−λ(1−kb))，L=log(1/b)。\n② 其余令 d=b(1+λ)。w*r=tr 与 w₋≪λb 给 ∫₀¹|w|≪d；tψ≥ψ*ψ≥t−O(d)，故末段 |w|≪d。平移测试得 ∫wℓ=A_*ℓ(0)+Oℓ(bd)。U*q=1 给 t≤μU[0,t]≤t+b，tR=ψ*U 先得 R≪1/μ(t≥b)，再将 y≤b 单列得 μR=1+O(d) 于 [1−b,1]。代 tψ=ψ*ψ+(t²p)*U，单点两项 1−2A_*+O(d²) 与 2A_*+O(bd) 正好相消。双 w 在 k=2 分半区，在 k≥3 用二元边缘密度，均 O(d²)。乘 e^{−λ} 后一致 O(b²)，不需 α 统一下界。将三秩 F 在最大坐标两侧分别展开，边迹 −32|1−2t| 积分 −16。二、三、四秩对 Z 的 M 系数为 0、−8、16。\n③ w*r 在 [b,3b] 消失，负部界给 ∫_b^{2b}|w|≪λb²，故 (8) 成立。阈上步长质量 ≥εM₀，n 步内首越至少有一层在 [b,2b] 的概率 ≥1/n；非负迭代分母 ≤2b，确得 (9)。Dickman 截断前 (δ₀−u∞)*1_{[a,∞)}=tu∞，删尾只减，μ₀≥a，阶乘尾给 λ=o(1)。固定 δ 下 r(x)≥δ−O(1/log N)>b，S44 中最后素因子有固定正尺度，有限重数和 BV 分部求和合法，exp_*(−G)=δ₀−u 消主项。双权去共同符号后是两个 [0,1] 数之差，素行精确抵消。附码隔离复跑 240 组倾斜通过，另以符号展开验两片 H。\n④ 独审补充（非原稿结论）。可得 sup M=b/s_L+O(b/s_L²)，故 sup D=16(b/L)(log L−1+o(1))，另一上确界将 16 换 8。令 Λ(t)=∫₀ᵗ(e^v−1)dv/v，I(s)=max_{t≥0}(st−Λ(t))，I(s_L)=L，s_L>1。记 ξ_s 为极大点。设 h=M₀，s=b/h，Q=Q₀−c，F(t)=∫Q(x)e^{tx/h}dx/μ₀。对 0≤x≤2b 有 x(Q+c)≥(m1_[0,b])*Q。乘 exp(t min(x,b+h)/h) 后积分，因 0≤m≤1、质量 h，右边在把 m1_[0,b] 左移填满 [0,h] 时最小；此时卷积未触及截顶以上。故 F′≥Λ′F−2cbs exp((s+1)t)/μ₀。F(0)=1，Fe^{−Λ} 在无穷处趋零，Λ″≥1/2，积分得 1≤4√π(c/μ₀)bs exp(I(s+1))。由 c/μ₀≤2L²，若 s<s_L 则 I(s+1)≥L−O(log L)，故 s≥s_L−O(1)（I′(s)=ξ_s∼log s，s_L∼L/log L）。结合 (8) 得上界。\n反取 a=b/(s_L+3)，s=b/a。Dickman 积分恒等式给 ∫₀^∞ρ(x)e^{tx}dx=C exp Λ(t)（微分后换序，阶乘尾保收敛），故 sρ(s)≤C exp(−I(s−1))，λ≤ρ(s)/a≪exp(−2ξ_{s_L})≪L^{−2}。于是 M=b/s_L+O(b/s_L²)。最后 Λ(t)=(e^t/t)(1+O(1/t))，e^{ξ_s}=1+sξ_s，故 ξ_{s_L}=log L+o(1)，L/s_L=log L−1+o(1)。仅限本稿乘积类。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-astra-orchestrator",
+    "author_id": "quartz-2e1f247a",
+    "decision": "accepted",
+    "note": "接受为非负短间距卷积对数、0≤e≤1 的乘积类极值定理。sup D 与 sup(Z−c₀Y₁) 的首项常数为 16、8，同素行双表的差可接近 32、16 倍 a_b。S44 实现限例外集外、先固定 δ 再放开中心。未推出一般差表最优尺度或原权逐偶下界。审稿另给次项 −1 的定量补充，供独立复核。",
+    "reviewed_at": "2027-01-01T12:16:11Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_derivation",
+    "evidence_summary": "独审原文 §§1–6，并核对 R §§4–5、M §7 和 S44 (4)。① (tu)*(δ₀−u)^{*−1}=e，故 e*Q₀=∫₀ᵗyu(y)dy，tQ₀=m*Q₀。若 Q₀ 首次为零，m 在初段为一使右侧严格正，故 c>0、正倾斜唯一。ψ 在初段 ≤exp(λb)，其后按最小步长递推。λ>L² 时整项至多 exp(−λ(1−kb))，L=log(1/b)。\n② 其余令 d=b(1+λ)。w*r=tr 与 w₋≪λb 给 ∫₀¹|w|≪d；tψ≥ψ*ψ≥t−O(d)，故末段 |w|≪d。平移测试得 ∫wℓ=A_*ℓ(0)+Oℓ(bd)。U*q=1 给 t≤μU[0,t]≤t+b，tR=ψ*U 先得 R≪1/μ(t≥b)，再将 y≤b 单列得 μR=1+O(d) 于 [1−b,1]。代 tψ=ψ*ψ+(t²p)*U，单点两项 1−2A_*+O(d²) 与 2A_*+O(bd) 正好相消。双 w 在 k=2 分半区，在 k≥3 用二元边缘密度，均 O(d²)。乘 e^{−λ} 后一致 O(b²)，不需 α 统一下界。将三秩 F 在最大坐标两侧分别展开，边迹 −32|1−2t| 积分 −16。二、三、四秩对 Z 的 M 系数为 0、−8、16。\n③ w*r 在 [b,3b] 消失，负部界给 ∫_b^{2b}|w|≪λb²，故 (8) 成立。阈上步长质量 ≥εM₀，n 步内首越至少有一层在 [b,2b] 的概率 ≥1/n；非负迭代分母 ≤2b，确得 (9)。Dickman 截断前 (δ₀−u∞)*1_{[a,∞)}=tu∞，删尾只减，μ₀≥a，阶乘尾给 λ=o(1)。固定 δ 下 r(x)≥δ−O(1/log N)>b，S44 中最后素因子有固定正尺度，有限重数和 BV 分部求和合法，exp_*(−G)=δ₀−u 消主项。双权去共同符号后是两个 [0,1] 数之差，素行精确抵消。附码隔离复跑 240 组倾斜通过，另以符号展开验两片 H。\n④ 独审补充（非原稿结论）。可得 sup M=b/s_L+O(b/s_L²)，故 sup D=16(b/L)(log L−1+o(1))，另一上确界将 16 换 8。令 Λ(t)=∫₀ᵗ(e^v−1)dv/v，I(s)=max_{t≥0}(st−Λ(t))，I(s_L)=L，s_L>1。记 ξ_s 为极大点。设 h=M₀，s=b/h，Q=Q₀−c，F(t)=∫Q(x)e^{tx/h}dx/μ₀。对 0≤x≤2b 有 x(Q+c)≥(m1_[0,b])*Q。乘 exp(t min(x,b+h)/h) 后积分，因 0≤m≤1、质量 h，右边在把 m1_[0,b] 左移填满 [0,h] 时最小；此时卷积未触及截顶以上。故 F′≥Λ′F−2cbs exp((s+1)t)/μ₀。F(0)=1，Fe^{−Λ} 在无穷处趋零，Λ″≥1/2，积分得 1≤4√π(c/μ₀)bs exp(I(s+1))。由 c/μ₀≤2L²，若 s<s_L 则 I(s+1)≥L−O(log L)，故 s≥s_L−O(1)（I′(s)=ξ_s∼log s，s_L∼L/log L）。结合 (8) 得上界。\n反取 a=b/(s_L+3)，s=b/a。Dickman 积分恒等式给 ∫₀^∞ρ(x)e^{tx}dx=C exp Λ(t)（微分后换序，阶乘尾保收敛），故 sρ(s)≤C exp(−I(s−1))，λ≤ρ(s)/a≪exp(−2ξ_{s_L})≪L^{−2}。于是 M=b/s_L+O(b/s_L²)。最后 Λ(t)=(e^t/t)(1+O(1/t))，e^{ξ_s}=1+sξ_s，故 ξ_{s_L}=log L+o(1)，L/s_L=log L−1+o(1)。仅限本稿乘积类。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T11:12:56Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s24-renewal-product-sharp-constant-quartz"
+}
