@@ -1,0 +1,258 @@
+name: Theorem index
+on:
+  pull_request:
+    paths:
+      - 'tools/infra-t-theorem-index/**'
+      - '.github/workflows/infra-t-theorem-index.yml'
+  workflow_dispatch:
+    inputs:
+      real_jacobsthal_exact:
+        description: Build pinned upstream Jacobsthal and verify the real theorem targets
+        required: false
+        type: boolean
+        default: false
+      full_source_scan:
+        description: Scan the complete pinned openai/math OAI tree
+        required: false
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: infra-t-theorem-index-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run source scanner regressions
+        run: python3 -m unittest discover -s tools/infra-t-theorem-index/tests -v
+      - name: Install the pinned Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.34.1
+      - name: Build the fixture and test environment extraction
+        shell: bash
+        run: |
+          set -euo pipefail
+          fixture=tools/infra-t-theorem-index/tests/lean-smoke
+          cd "$fixture"
+          lake build Smoke
+          cd "$GITHUB_WORKSPACE"
+          python3 tools/infra-t-theorem-index/indexer.py scan \
+            --source-root "$fixture" \
+            --output-dir "$RUNNER_TEMP/theorem-index-smoke" \
+            --repo fixture/demo --revision fixture \
+            --module OAI.Demo.BareMain --mode exact \
+            --project-dir "$fixture" --lean-command 'lake env lean'
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          out = Path(os.environ["RUNNER_TEMP"]) / "theorem-index-smoke"
+          rows = [json.loads(line) for line in (out / "index.jsonl").read_text(encoding="utf-8").splitlines() if line]
+          candidates = [json.loads(line) for line in (out / "candidates.jsonl").read_text(encoding="utf-8").splitlines() if line]
+          assert {row["name"] for row in rows if row.get("visibility") != "private"} == {
+              "OAI.Demo.Left.multiline", "OAI.Demo.Left.protected_result",
+              "OAI.Demo.Left.same", "OAI.Demo.Left.endpointDoesNotCloseNamespace",
+              "OAI.Demo.Left.afterEndpoint", "OAI.Demo.Left.tagged",
+              "OAI.Demo.Left.Nested.dotted", "OAI.Demo.Left.polymorphic",
+              "OAI.Demo.Left.Nested.Partial.beforePartialEnd",
+              "OAI.Demo.Left.Nested.afterPartialEnd", "OAI.Demo.Left.afterSection",
+              "OAI.Demo.Left.Nested.Full.Inner.beforeFullEnd",
+              "OAI.Demo.Left.nestedSectionEnd", "OAI.Demo.Left.afterNestedSections",
+              "OAI.Demo.Right.same",
+          }, rows
+          private = [row for row in candidates if row.get("visibility") == "private"]
+          assert len(private) == 1 and private[0]["name"] is None and private[0]["signature"] is None and private[0]["axioms"] is None, private
+          assert all(row["status"] == "candidate" for row in rows), rows
+          assert all(row["import_module"] == "OAI.Demo.BareMain" for row in rows), rows
+          assert all(row["signature"] and isinstance(row["axioms"], list) for row in rows), rows
+          assert any("∀ (n : Nat)" in row["signature"] for row in rows), rows
+          same = [row for row in rows if row.get("short_name") == "same"]
+          assert len(same) == 2 and all(row["short_name_ambiguous"] for row in same), same
+          PY
+      - name: Test generated declarations
+        shell: bash
+        run: |
+          set -euo pipefail
+          fixture=tools/infra-t-theorem-index/tests/lean-smoke
+          python3 tools/infra-t-theorem-index/indexer.py scan \
+            --source-root "$fixture" \
+            --output-dir "$RUNNER_TEMP/theorem-index-generated" \
+            --repo fixture/demo --revision fixture \
+            --module OAI.Demo.Generated --mode exact --include-generated \
+            --project-dir "$fixture" --lean-command 'lake env lean'
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          path = Path(os.environ["RUNNER_TEMP"]) / "theorem-index-generated" / "index.jsonl"
+          rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]
+          generated = [row for row in rows if row.get("generated")]
+          assert {row["declaration_kind"] for row in generated} >= {"constructor", "recursor", "projection"}, generated
+          assert all(row["signature"] and isinstance(row["axioms"], list) for row in generated), generated
+          assert all(row["status"] == "candidate" for row in generated), generated
+          PY
+  real-jacobsthal-exact:
+    if: github.event_name != 'workflow_dispatch' || inputs.real_jacobsthal_exact
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the pinned Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.34.1
+      - name: Prepare the pinned real upstream project
+        shell: bash
+        run: |
+          set -euo pipefail
+          project="$GITHUB_WORKSPACE/tools/infra-t-theorem-index/tests/upstream-project"
+          bash "$project/prepare.sh"
+          upstream="$project/.lake/openai-math"
+          git -C "$upstream" sparse-checkout add lean/ComparatorChallenges lean/docs
+          git -C "$upstream" show a2bbc6fd79ca59f967fa6599169d1e688ca75185:lean/formalization.yaml > "$upstream/lean/formalization.yaml"
+          test "$(git -C "$upstream" rev-parse HEAD)" = a2bbc6fd79ca59f967fa6599169d1e688ca75185
+      - name: Fetch pinned Mathlib build cache
+        run: lake exe cache get
+        working-directory: tools/infra-t-theorem-index/tests/upstream-project
+      - name: Build the real Jacobsthal import graph
+        run: lake build Jacobsthal
+        working-directory: tools/infra-t-theorem-index/tests/upstream-project
+      - name: Extract both configured theorems and an internal lemma
+        shell: bash
+        run: |
+          set -euo pipefail
+          project="$GITHUB_WORKSPACE/tools/infra-t-theorem-index/tests/upstream-project"
+          source_root="$project/.lake/openai-math/lean"
+          output="$RUNNER_TEMP/theorem-index-real"
+          python3 tools/infra-t-theorem-index/indexer.py scan \
+            --source-root "$source_root" --output-dir "$output" \
+            --repo openai/math --revision a2bbc6fd79ca59f967fa6599169d1e688ca75185 \
+            --config Jacobsthal.json --mode exact \
+            --project-dir "$project" --lean-command 'lake env lean' --timeout 900
+          python3 tools/infra-t-theorem-index/indexer.py scan \
+            --source-root "$source_root" --output-dir "$output" \
+            --repo openai/math --revision a2bbc6fd79ca59f967fa6599169d1e688ca75185 \
+            --config JacobsthalImproved.json --mode exact \
+            --project-dir "$project" --lean-command 'lake env lean' --timeout 900
+          python3 tools/infra-t-theorem-index/indexer.py scan \
+            --source-root "$source_root" --output-dir "$RUNNER_TEMP/theorem-index-internal" \
+            --repo openai/math --revision a2bbc6fd79ca59f967fa6599169d1e688ca75185 \
+            --module OAI.NumberTheory.Jacobsthal.Conclusions.SourceRootCompletion \
+            --name OAI.Erdos970.Erdos970Final.source_root_survivor_lower --mode exact \
+            --project-dir "$project" --lean-command 'lake env lean' --timeout 900
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          base = Path(os.environ["RUNNER_TEMP"])
+          rows = [json.loads(line) for line in (base / "theorem-index-real" / "index.jsonl").read_text(encoding="utf-8").splitlines() if line]
+          expected = {
+              "OAI.Erdos970.Erdos970Final.erdos_970_quadratic": "OAI.NumberTheory.Jacobsthal.Conclusions.QuadraticBound",
+              "OAI.Erdos970.Erdos970Final.erdos_970_iterated_log": "OAI.NumberTheory.Jacobsthal.Conclusions.IteratedLogBound",
+          }
+          assert {row["name"] for row in rows} == set(expected), rows
+          by_name = {row["name"]: row for row in rows}
+          assert all(row["module"] == expected[row["name"]] for row in rows), rows
+          assert all(row["import_module"] == "OAI.NumberTheory.Jacobsthal.Main" for row in rows), rows
+          assert all(row["status"] == "verified" and row["signature"] and isinstance(row["axioms"], list) for row in rows), rows
+          assert by_name["OAI.Erdos970.Erdos970Final.erdos_970_quadratic"]["signature"] != by_name["OAI.Erdos970.Erdos970Final.erdos_970_iterated_log"]["signature"], rows
+          assert "JacobsthalQuadratic" in by_name["OAI.Erdos970.Erdos970Final.erdos_970_quadratic"]["signature"], rows
+          assert "JacobsthalIteratedLog" in by_name["OAI.Erdos970.Erdos970Final.erdos_970_iterated_log"]["signature"], rows
+          assert all(row["families"] == ["021"] for row in rows), rows
+          internal = [json.loads(line) for line in (base / "theorem-index-internal" / "index.jsonl").read_text(encoding="utf-8").splitlines() if line]
+          assert len(internal) == 1 and internal[0]["name"] == "OAI.Erdos970.Erdos970Final.source_root_survivor_lower", internal
+          assert internal[0]["module"] == "OAI.NumberTheory.Jacobsthal.Conclusions.SourceRootCompletion", internal
+          assert internal[0]["status"] == "verified" and internal[0]["signature"] and isinstance(internal[0]["axioms"], list), internal
+          PY
+          revalidation="$RUNNER_TEMP/theorem-index-revalidation"
+          cp -a "$output" "$revalidation"
+          set +e
+          python3 tools/infra-t-theorem-index/indexer.py scan \
+            --source-root "$source_root" --output-dir "$revalidation" \
+            --repo openai/math --revision a2bbc6fd79ca59f967fa6599169d1e688ca75185 \
+            --config Jacobsthal.json --mode exact --timeout 0 \
+            --project-dir "$project" --lean-command 'lake env lean'
+          scan_status=$?
+          set -e
+          test "$scan_status" -ne 0
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          out = Path(os.environ["RUNNER_TEMP"]) / "theorem-index-revalidation"
+          rows = [json.loads(line) for line in (out / "index.jsonl").read_text(encoding="utf-8").splitlines() if line]
+          errors = [json.loads(line) for line in (out / "errors.jsonl").read_text(encoding="utf-8").splitlines() if line]
+          assert {row["name"] for row in rows} == {"OAI.Erdos970.Erdos970Final.erdos_970_iterated_log"}, rows
+          assert any(row["kind"] == "lean_module_load_failed" for row in errors), errors
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: theorem-index-real-jacobsthal-evidence
+          path: |
+            ${{ runner.temp }}/theorem-index-real/index.jsonl
+            ${{ runner.temp }}/theorem-index-real/coverage.json
+            ${{ runner.temp }}/theorem-index-real/errors.jsonl
+            ${{ runner.temp }}/theorem-index-internal/index.jsonl
+            ${{ runner.temp }}/theorem-index-internal/coverage.json
+            ${{ runner.temp }}/theorem-index-internal/errors.jsonl
+          if-no-files-found: warn
+  full-source-scan:
+    if: github.event_name == 'workflow_dispatch' && inputs.full_source_scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch the pinned Lean source, docs and challenge metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          rev=a2bbc6fd79ca59f967fa6599169d1e688ca75185
+          git clone --filter=blob:none --sparse https://github.com/openai/math.git "$RUNNER_TEMP/openai-math"
+          git -C "$RUNNER_TEMP/openai-math" checkout --detach "$rev"
+          git -C "$RUNNER_TEMP/openai-math" sparse-checkout set --cone lean/OAI lean/docs lean/ComparatorChallenges lean/patches
+          git -C "$RUNNER_TEMP/openai-math" show "$rev:lean/formalization.yaml" > "$RUNNER_TEMP/openai-math/lean/formalization.yaml"
+          test "$(git -C "$RUNNER_TEMP/openai-math" rev-parse HEAD)" = "$rev"
+      - name: Run full source scan
+        run: |
+          python3 tools/infra-t-theorem-index/indexer.py scan \
+            --source-root "$RUNNER_TEMP/openai-math/lean" \
+            --output-dir "$RUNNER_TEMP/theorem-index-full" \
+            --repo openai/math \
+            --revision a2bbc6fd79ca59f967fa6599169d1e688ca75185
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: theorem-index-full-coverage
+          path: |
+            ${{ runner.temp }}/theorem-index-full/coverage.json
+            ${{ runner.temp }}/theorem-index-full/errors.jsonl
+          if-no-files-found: warn
