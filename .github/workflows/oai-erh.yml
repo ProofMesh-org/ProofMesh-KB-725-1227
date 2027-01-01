@@ -34,16 +34,17 @@ jobs:
         run: |
           lake env lean Check.lean | tee axioms.log
           python3 - <<'PY'
+          import re
           from pathlib import Path
           expected = {line.split()[-1] for line in Path("Check.lean").read_text().splitlines()
                       if line.startswith("#print axioms ")}
           seen = set()
-          for line in Path("axioms.log").read_text().splitlines():
-              name, sep, deps = line.partition(" depends on axioms: ")
-              if sep:
-                  seen.add(name.strip("'"))
-                  if set(deps.strip("[]").split(", ")) - {"propext", "Classical.choice", "Quot.sound"}:
-                      raise SystemExit(line)
+          output = Path("axioms.log").read_text()
+          for name, deps in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", output):
+              seen.add(name)
+              extra = {a.strip() for a in deps.split(",")} - {"propext", "Classical.choice", "Quot.sound"}
+              if extra:
+                  raise SystemExit(f"{name}: {extra}")
           if seen != expected or len(seen) != 5:
               raise SystemExit(f"unexpected declarations: {seen ^ expected}")
           PY
