@@ -26,6 +26,9 @@ fourierCoeff f k = (1 / (2π)) ∫₀²π f(x) exp(-i k x) dx
 ```lean
 import FourierLLogL
 
+open MeasureTheory Filter
+open scoped BigOperators Topology
+
 example (f : AddCircle (2 * Real.pi) → ℂ)
     (hfm : AEStronglyMeasurable f AddCircle.haarAddCircle)
     (hfi : Integrable (fun x ↦ ‖f x‖ * Real.log (2 + ‖f x‖))
@@ -47,7 +50,9 @@ example (f : AddCircle (2 * Real.pi) → ℂ)
 bash prepare.sh
 lake exe cache get
 lake build FourierLLogL
-lake env lean Check.lean
+set -eo pipefail
+lake env lean Check.lean | tee check.log
+python3 check_axioms.py
 ```
 
 `prepare.sh` 会验证检出 SHA，并从同一 SHA 读取 Comparator JSON。`check_axioms.py` 检查 `Check.lean` 打印的定理集合恰好等于 JSON 中的 `theorem_names`，再确认实际公理集合是该 JSON `permitted_axioms` 的子集。Lean 命令经 `pipefail` 运行，失败状态会使 CI 失败。
@@ -56,6 +61,12 @@ lake env lean Check.lean
 
 ## 可复用声明与研究边界
 
-入口导入还提供若干可复用结果：`OAI.FourierLLogL.MemLLogL.integrable` 从 L log L 可积性推出 `f` 可积；`OAI.FourierLLogL.almost_everywhere_fourier_convergence` 以圆周上的 `Torus`、`MemLLogL` 和 `symmetricPartialSum` 表述核心收敛；`OAI.FourierLLogL.maximal_good_sets` 暴露最大函数的 `GoodBound`，`OAI.FourierLLogL.weak_L1_maximal_bound` 给出相应的弱 L¹ 型界。`OAI.FourierLLogL.GoodBound.ae_convergence_bounded` 另给出有界可积函数的几乎处处收敛前提形式。它们和圆周/系数归一化引理都可用于进一步 Fourier 分析。
+入口导入的源码中，以下结果已逐项核对：
 
-上述结论没有关于素数或 Goldbach 表示的陈述；当前源码闭包没有证明这些 Fourier 结果可直接转化为 Goldbach 研究中的数论界。应用到哥猜需要另行证明相应的算术—分析约化。
+- `OAI.Analysis.Fourier.HeightLayers` 定义 `Torus`、概率 Haar 测度 `circleMeasure`、`MemLLogL` 与对称部分和。`OAI.FourierLLogL.MemLLogL.integrable` 从 L log L 可积性推出 `f` 可积；`fourierCoeff_eq_normalized_intervalIntegral` 给出系数的 `(1 / (2π)) ∫₀²π` 归一化。
+- `OAI.Analysis.FourierLLogL.Main` 提供 `almost_everywhere_fourier_convergence`（核心收敛声明）、`maximal_good_sets : GoodBound`，以及 `weak_L1_maximal_bound`：存在 `C > 0`，对 `MemLLogL f` 和 `w > 0`，有 `w * circleMeasure.real (cloudSet f w) ≤ C * luxNorm f`。
+- `OAI.Analysis.FourierLLogL.Fourier.Endpoint` 中的 `GoodBound.ae_convergence_bounded` 需要 `GoodBound`、`Integrable f circleMeasure`、常数 `B > 0`，以及 `‖f x‖ ≤ B` 几乎处处；结论是对称部分和几乎处处趋于 `f`。
+
+按实际导入闭包统计，本工程的 156 个 OpenAI Lean 模块与已接入 `oai-erh` 证明源码模块没有重叠；两者共享 Lean 4.34.1、Mathlib 提交 `d13f23b723b8a846827a245b89c10fc7d3f11612` 和相同的 8 个 Mathlib 传递包锁定版本。已接入 `grh` 使用 Lean 4.35.0 和不同的 Mathlib 提交 `56a005855ea17e0b0958f73ec801ae140b0a1679`，不共享精确工具链或 Mathlib 编译缓存。
+
+本工程可在独立 Lake 根目录中通过 `import FourierLLogL` 使用。仓库没有跨工程聚合 Lake 配置；与 `oai-erh` 或 `grh` 联合导入需要另行合并依赖图和锁文件，本次没有声称或验证这种联合导入。上述结论也没有关于素数或 Goldbach 表示的陈述；当前源码闭包没有证明这些 Fourier 结果可直接转化为 Goldbach 研究中的数论界。应用到哥猜需要另行证明相应的算术—分析约化。
