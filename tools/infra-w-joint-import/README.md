@@ -16,7 +16,7 @@ The pull-request workflow also runs `bash run-smoke.sh`. That smaller CI replay 
 
 The experiment first builds each source module separately and runs a downstream example for each. It then builds `Joint.lean`, which imports both different modules in one file and calls both theorem declarations, and compiles `JointReverse.lean` with the import order swapped. Every example is a proof term that invokes the upstream theorem. The script checks the exact expected `#print axioms` declarations and permits only `propext`, `Classical.choice`, and `Quot.sound`. A build or axiom-check error exits nonzero.
 
-Each timing log gets `RUN_STATUS=success` only after its command exits successfully. The JSONL generator requires exactly one such marker, so elapsed output or axiom lines printed before a later error cannot produce `verified` data.
+Each timing log ends with a unique `RUN_STATUS=success` line appended only after its command exits successfully. The JSONL generator requires that final marker, so elapsed output or axiom lines printed before a later error cannot produce `verified` data.
 
 The two JSON challenge records for Jacobsthal both point to `OAI.NumberTheory.Jacobsthal.Main`; they are included as configuration evidence but are not counted as two imported modules. The Ostmann proof entry is `OAI.NumberTheory.Ostmann.Main`, from `OstmannPrimes.json`. `ComparatorChallenges.*` files are not imported as proofs.
 

@@ -69,10 +69,10 @@ jobs:
           mkdir -p "$tmp/failed-run"
           printf 'ELAPSED_SECONDS=0.01\nRUN_STATUS=success\n' > "$tmp/failed-run/jacobsthal-small-build.log"
           printf 'ELAPSED_SECONDS=0.01\nRUN_STATUS=success\n' > "$tmp/failed-run/ostmann-small-build.log"
-          printf "'OAI.Erdos970.NumberTheoryLean.JacobsthalFinite.exists_offset_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OAI.Ostmann.shifted_difference_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]\nELAPSED_SECONDS=0.01\n" > "$tmp/failed-run/joint-forward.log"
+          printf "RUN_STATUS=success\n'OAI.Erdos970.NumberTheoryLean.JacobsthalFinite.exists_offset_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OAI.Ostmann.shifted_difference_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]\nELAPSED_SECONDS=0.01\n" > "$tmp/failed-run/joint-forward.log"
           printf "'OAI.Erdos970.NumberTheoryLean.JacobsthalFinite.exists_offset_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OAI.Ostmann.shifted_difference_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]\nELAPSED_SECONDS=0.01\nRUN_STATUS=success\n" > "$tmp/failed-run/joint-reverse.log"
           if python3 tools/infra-w-joint-import/capture_data.py --smoke --logs-dir "$tmp/failed-run" --output "$tmp/failed-run-output.jsonl"; then
-            echo "data smoke accepted axiom output from an unmarked failed run" >&2
+            echo "data smoke accepted a premature marker from a failed run" >&2
             exit 1
           fi
           test ! -e "$tmp/failed-run-output.jsonl"

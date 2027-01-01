@@ -75,8 +75,9 @@ def inspect_log(path: Path, expected: list[str] | None) -> float:
     if elapsed is None:
         raise SystemExit(f"log is missing its successful-run timing record: {path}")
     success_markers = re.findall(r"^RUN_STATUS=success$", output, re.MULTILINE)
-    if len(success_markers) != 1:
-        raise SystemExit(f"log is missing its unique post-success marker: {path}")
+    lines = output.splitlines()
+    if len(success_markers) != 1 or not lines or lines[-1] != "RUN_STATUS=success":
+        raise SystemExit(f"log is missing its unique final post-success marker: {path}")
     if expected is not None:
         if "sorryAx" in output:
             raise SystemExit(f"forbidden sorryAx found in {path}")
