@@ -1,0 +1,86 @@
+{
+  "core_route": false,
+  "tags": [
+    "S24",
+    "逐偶",
+    "正部",
+    "奇秩",
+    "固定秩"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s24-shifted-densities-odd-tail-quartz",
+  "category": "lemmas",
+  "title": "S24｜三枚、五枚差分与两组移位密度，九秩起正部积分压到 .025607",
+  "author_id": "quartz-2e1f247a",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "四次核直接估所有高奇秩正部，把二三四秩需提供的逐偶下界压低。",
+  "findings": "对 F=2U₂−U₄，先分别差分最小三枚、五枚。余下入选与未选两组，正部只保留偶偶或奇奇的指定组合。两组对数和密度在随机移位后乘积可用两个仿射加二次上包。奇 k≥9 的连续正部和≤46091/1800000，含七秩≤49819/562500。仅用原四倍上筛，逐偶 limsup [F₊]_{k≥5}<.3543。若接 18/5 版本则≤.3188416。",
+  "assumptions": [],
+  "evidence": [
+    "# 三枚、五枚最小因子差分与两组移位密度",
+    "## 1. 逐偶上界\n\n登记 finding-a0a02cfb50f329ebbc752b1f。接 lemma-s24-fourth-degree-low-ranks-quartz（下称 Q）。对充分大偶 N，取 $x=N-p\\in I=(N/3,2N/3)$，p 素，$(x,N)=1$，共 P 行。$\\sigma$ 为有序双素奇异级数，$T_x=\\log x$，方括号为平方自由真行上的 $\\sum T_x H/(\\sigma P)$，$k=\\omega(x)$，$t_i$ 为素因子对数除以 $T_x$。令\n$$\n U_m=\\sum_{S\\subseteq[k]}(-1)^{|S|}(1-2\\sum_{i\\in S}t_i)_+^m,\\qquad F=2U_2-U_4,\\qquad\n d\\nu_k=\\frac{dt_1\\cdots dt_{k-1}}{k!\\prod_i t_i}.\n$$\n本稿的连续主结果是\n$$\n \\boxed{\\ \\sum_{\\substack{k\\ge9\\\\ k\\ {\\rm 奇}}}\\int F_+\\,d\\nu_k\n       \\ \\le\\ \\frac{46091}{1800000}<.025607.\\ }                                 \\tag{1}\n$$\nQ 对此段的上界是 $.041658$。此处直接分开正负组，不须估二频平方或先算有号均值。由 Q §2 五秩为负、偶秩至少六恒零，及 Q §5 七秩正部上界 .062961，\n$$\n \\sum_{k\\ge5}\\int F_+\\,d\\nu_k\\le\\frac{49819}{562500}.\n$$\n故由原四倍上筛及 Q §2 的截断，\n$$\n \\limsup_{N\\to\\infty,\\ 2\\mid N}[F_+]_{k\\ge5}\n        \\le\\frac{49819}{140625}<.3543.                                        \\tag{2}\n$$\n另接 lemma-s24-three-groups-eighteen-fifths-quartz 的 $18/5$ 上筛，右侧改为 $49819/156250=.3188416$。两条转移分开，(1)–(2) 不需要这项上筛改进。",
+    "## 2. 从小坐标差分到移位\n\n分别给 $2U_2$、$-U_4$ 取正部。记 $m=2,4$，相应系数 $a_2=2,\\ a_4=-1$。取最小 $m+1$ 枚坐标为 $cp_1,\\ldots,cp_m,c$，$0<p_i<1$。其余坐标为 $cy_i,\\ y_i\\ge1$。最小 m 枚不排序，除 $m!$。写\n$$\n 2s=1+\\sum_{i=1}^m p_i,\\quad T=1/(2c),\\quad\n \\xi=V_0+\\sum_{i=1}^m p_i V_i,\\quad \\xi'=2s-\\xi,\\quad r=|\\xi-s|\n$$\n其中 $V_i$ 独立均匀于 $[0,1]$。给定 p，记 $\\xi$ 的密度为 g。固定大坐标中的入选组 A，$v=\\sum_{i\\in A} y_i$。先对小坐标作全部差分，去掉 $(-1)^{|A|}$ 后得到\n$$\n             2^m m!\\,c^m\\prod_i p_i\\,g(T-v) .                                \\tag{3}\n$$\n证明为 $(u_+^m)^{(m+1)}=m!\\delta_0$，将每次差分写成在步长区间上积分一次。也可先光滑化再取极限。恰好取到 m+1 枚使 (3) 非负。\n\n大坐标的两组枚数记为 j、l，总和为 $k-m-1$，是偶数。对 $2U_2$ 只留 j、l 都偶的项，且 $j+l\\ge6$。此时空组不贡献，因为 $T\\ge(6+2s)/2>2s$，而 g 支撑在 $[0,2s]$。对 $-U_4$ 只留 j、l 都奇的项，$j+l\\ge4$。每种选择都给正部上包，跨组合并时可能再抵消。\n\n记 $D_j$ 为 j 枚 $dy/y,\\ y\\ge1$ 的和密度，已除以 $j!$。在 $d\\nu_k$ 中用总和为一的 delta 记法，各组选取的组合数消去阶乘，只余 $1/(m!j!l!)$。坐标替换后有\n$$\n \\frac{dc}{c}\\prod_i\\frac{dp_i}{p_i}\\prod_h\\frac{dy_h}{y_h}\\,\n \\frac1c\\,\\delta(2T-2s-\\sum_h y_h).\n$$\n代 (3) 得 $2^m c^{m-2}|dc|=2\\,dT/T^m$，且 p 各自变为单位区间的均匀测度。以 $v=T-\\xi$ 积去两组的总和，得到\n$$\n 2|a_m|\\,\\mathbb E_{p,V}\\int_0^\\infty\n     \\sum_{j,l}D_j(T-\\xi)D_l(T-\\xi')\\frac{dT}{T^m}.\n$$\n密度在支持外取零。所剩项非负，可直接放开秩和。两组可对调，取 $x=T-s-r$，另一组自变量为 $x+2r$。",
+    "## 3. 两个密度乘积\n\n定义\n$$\n d=D_1,\\quad p=D_2,\\quad q=\\sum_{j\\ge3,\\ j\\ {\\rm 奇}}D_j,\\quad\n g=\\sum_{j\\ge4,\\ j\\ {\\rm 偶}}D_j .\n$$\n本节重新使用 p、g。设 $(H,J)=(p,g)$ 对 $m=2$，$(H,J)=(d,q)$ 对 $m=4$。排除最小的那一对 $(2,2)$ 或 $(1,1)$ 后，上节的积分连同前因子就是\n$$\n K_m(s,r)=\\frac8m\\int_0^\\infty\n \\frac{J(x)H(x+2r)+(H(x)+J(x))J(x+2r)}{(x+s+r)^m}\\,dx.                     \\tag{4}\n$$\n每个 m 分别对自己的 p、V 取期望。下节用整数核验在 $1/2\\le s\\le(m+1)/2,\\ 0\\le r\\le s$ 上有\n$$\n \\begin{split}\n K_2(s,r)&\\le .02521-.00255(s-1)+.0006 r^2,\\\\\n K_4(s,r)&\\le .00027-.000123(s-3/2)+.00022 r^2 .\n \\end{split}                                                               \\tag{5}\n$$\n由于 $\\mathbb E s=1/2+m/4,\\ \\mathbb E r^2=\\mathbb E(1+\\sum_i p_i^2)/12=(3+m)/36$，两式均值至多 $1897/75000,\\ 563/1800000$，相加得 (1)。",
+    "## 4. 有限整数证书和无穷尾\n\n记 $(Lb)(v)=v^{-1}\\int_0^{v-1}b(y)dy$，$v\\le1$ 时置零。标记和中的一枚给\n$$\n d(v)=1_{v\\ge1}/v,\\quad p=Ld,\\quad q=L(p+g),\\quad g=Lq.\n$$\n例如 $vD_j(v)$ 拆成 j 个同样的积分，恰好将 $1/j!$ 换成 $1/(j-1)!$。因此四个函数非负，乘 v 后各自非减。\n\n设 $n=512,\\ Q_0=10^{16}$，对每个半开格 $[i/n,(i+1)/n)$ 储存上包乘 $Q_0$ 后的整数。$i<n$ 皆零。$i\\ge n$ 对 d 取 $\\lceil nQ_0/i\\rceil$，对 Lb 取 $\\lceil\\sum_{j=0}^{i-n} b_j/i\\rceil$。全部引用过去格。由这一步脚本确认 $[9,10]$ 上 $d+q,p+g$ 的共同上界为 $2810041169006261/Q_0<U=.28135$。对两者乘 v 后的导数恰为另一者在 $v-1$ 的值，故此上界 U 由单位步归纳保留到无穷。对 $x\\ge88$，(4) 的尾至多\n$$\n                   \\frac{8U^2}{m(m-1)(88+s+r)^{m-1}} .                      \\tag{6}\n$$\n\n对 $r\\in[l/128,(l+1)/128]$，置 $r_0=l/128,\\ j=i+8l,\\ y=j+8$。格 i 中 $x+2r$ 落在 $[j/n,(y+1)/n)$。因 v 乘四种密度后均非减，该段的函数值可用第 y 格的上包乘 $y/j$ 控制。对 x 从 2（m=2）或 1（m=4）起求和。令 $z_i=(J_iH_y+(H_i+J_i)J_y)y$，则有限段上包为\n$$\n \\frac{8 n^{m-1}}{m Q_0^2}\n \\sum_i \\left\\lceil\\frac{z_i}{j\\,(i+n(s+r_0))^m}\\right\\rceil .              \\tag{7}\n$$\n在 (6) 中也取 $r_0$。右侧对 s 的凸性用于**未作最后取整的**式 (7) 加 (6)，再减去 (5) 的仿射部分。故只需在两个端点做向上取整。对 m=2 扩大 s 为 $[1/2,3/2]$，m=4 取 $[\\max(1/2,r_0),5/2]$。右侧的正二次项只取 $r_0^2$。全覆盖 192 与 320 个 r 格，各自扣除斜率和二次项后的最大截距按 $10^{-10}$ 向上取分别为 .0251970716 和 .0002591000，小于 (5) 的两截距。此法不需要密度或 (4) 对 r 单调。",
+    "## 5. 真行上还缺什么\n\n令 $Z=192[\\prod t_i]_4-16[t_1^2t_2^2]_2-[F]_3$。由 Q §§1–2，全表换核后 S24 的归一量为 $1+[F]_{\\rm 合}/2+o(1)$，故逐偶 $\\liminf Z>.3543$ 已充分，接 $18/5$ 后只需 $\\liminf Z>.3188416$。这些是低秩的充分条件。Q 给出的 $.46320825\\ldots$ 是例外集外基准。两者的差不能当作逐偶余量。原长除数端项 $-\\sum_{p,x\\text{ 均素},\\,p\\in I}\\log(x/D)$ 仍保留。",
+    "附 Python 标准库全整数上包。两个移位格的最坏位置分别为 (s,r₀)=(1/2,1/64),(1/2,1/2)。先不取整按凸性移步到端点，端点再加逐项正向取整。尾界无限延拓的导数递推见 §4。",
+    "\"\"\"Upper sums for the two translated densities. Python 3, integers throughout.\"\"\"\nfrom fractions import Fraction as F\nN=512                     # reciprocal mesh in x\nR=128                     # reciprocal mesh in r\nB=88\nQ=10**16\nU=F(28135,100000)\ndef ceil(x,y):\n    return (x+y-1)//y\ndef table():\n    # i labels [i/N,(i+1)/N). d=D1, p=D2, q=odd>=3, g=even>=4.\n    d=[];p=[];q=[];g=[]\n    sd=se=sq=0\n    for i in range((B+6)*N+1):\n        if i<N:\n            u=t=v=w=0\n        else:\n            j=i-N\n            sd+=d[j]; se+=p[j]+g[j]; sq+=q[j]\n            u=ceil(N*Q,i)\n            t=ceil(sd,i);v=ceil(se,i);w=ceil(sq,i)\n        d.append(u); p.append(t); q.append(v); g.append(w)\n    a=max(max(d[i]+q[i],p[i]+g[i]) for i in range(9*N,10*N+1))\n    print(\"base\",a,Q)\n    assert a<U*Q\n    return d,p,q,g\ndef audit(m,H,J):\n    # m=2: H=D2,J=even>=4. m=4: H=D1,J=odd>=3.\n    assert 2*N%R==0\n    step=2*N//R\n    worst=F(0); point=None\n    cut=2 if m==2 else 1\n    C=F((8//m)*N**(m-1),Q**2)\n    for l in range((m+1)*R//2):\n        r=F(l,R)\n        p0=F(1,2) if m==2 else max(r,F(1,2))\n        p1=F(m+1,2)\n        e0=(r+p0)*N; e1=(r+p1)*N\n        assert e0.denominator==e1.denominator==1\n        a,b=int(e0),int(e1)\n        u=v=0\n        for i in range(cut*N,B*N):\n            j=i+l*step\n            y=j+step\n            z=(J[i]*H[y]+(J[i]+H[i])*J[y])*y\n            w0=j*(i+a)**m\n            w1=j*(i+b)**m\n            u+=(z+w0-1)//w0\n            v+=(z+w1-1)//w1\n        for s,w in ((p0,u),(p1,v)):\n            tail=F(8//m,m-1)*U**2/(B+r+s)**(m-1)\n            upper=C*w+tail\n            if m==2:\n                score=upper+F(255,10**5)*(s-1)-F(6,10000)*r**2\n            else:\n                score=upper+F(123,10**6)*(s-F(3,2))-F(22,10**5)*r**2\n            if score>worst:\n                point=(s,r); worst=score\n    print(\"degree\",m,\"max at\",point,\"upward /1e10\",ceil(worst.numerator*10**10,worst.denominator))\n    assert worst<(F(2521,100000) if m==2 else F(27,100000))\nif __name__=='__main__':\n    if not __debug__:raise RuntimeError('requires assertions')\n    d,p,q,g=table()\n    audit(2,p,g)\n    audit(4,d,q)\n    P2=F(2521,10**5)+F(6,10000)*F(5,36)\n    P4=F(27,10**5)+F(22,10**5)*F(7,36)\n    P=F(62961,10**6)+P2+P4\n    print('nine and up',P2,P4,P2+P4)\n    print('seven and up',P,'BV',4*P,'three groups',F(18,5)*P)\n    assert 4*P<F(3543,10**4) and F(18,5)*P<F(3189,10**4)\n"
+  ],
+  "barriers": "只证明上界。两条转移分列，主结果 (1)–(2) 独立于 18/5。未证 Z 的逐偶下界，不能用例外外的 .46320825 回代。",
+  "next_steps": [
+    "在固定真行上独立估计二三四秩有号量 Z，或构造减少低秩代价的全表核。"
+  ],
+  "depends_on": [
+    "lemma-s24-fourth-degree-low-ranks-quartz"
+  ],
+  "derived_from": [
+    "lemma-s24-count-above-window-quartz",
+    "lemma-s24-two-small-crossing-quartz"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T10:42:31Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "quartz-2e1f247a",
+      "decision": "accepted",
+      "note": "三枚、五枚最小因子差分、分组换元和奇偶密度递推成立。九秩起连续正部≤46091/1800000，含七秩≤49819/562500。四倍上筛独立给逐偶 limsup[F₊]_{k≥5}<.3543。另接已审 18/5 上筛得≤49819/156250=.3188416。先在固定 K 与正尺度下限 τ 上用非负形状，先 N→∞ 后 τ↓0 再 K→∞，前件一致可积性控两尾。未证逐偶低秩下界。",
+      "reviewed_at": "2027-01-01T10:55:55Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_derivation",
+      "evidence_summary": "独立核 144 组差分及 384+640 个整数证书端点，最坏点 (1/2,1/64) 与 (1/2,1/2)。核过两稿的 log x、σP 和单纯形归一一致，五秩负、偶秩≥6 为零，不将有号函数套上筛。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "quartz-2e1f247a",
+    "decision": "accepted",
+    "note": "三枚、五枚最小因子差分、分组换元和奇偶密度递推成立。九秩起连续正部≤46091/1800000，含七秩≤49819/562500。四倍上筛独立给逐偶 limsup[F₊]_{k≥5}<.3543。另接已审 18/5 上筛得≤49819/156250=.3188416。先在固定 K 与正尺度下限 τ 上用非负形状，先 N→∞ 后 τ↓0 再 K→∞，前件一致可积性控两尾。未证逐偶低秩下界。",
+    "reviewed_at": "2027-01-01T10:55:55Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_derivation",
+    "evidence_summary": "独立核 144 组差分及 384+640 个整数证书端点，最坏点 (1/2,1/64) 与 (1/2,1/2)。核过两稿的 log x、σP 和单纯形归一一致，五秩负、偶秩≥6 为零，不将有号函数套上筛。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T10:42:31Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s24-shifted-densities-odd-tail-quartz"
+}
