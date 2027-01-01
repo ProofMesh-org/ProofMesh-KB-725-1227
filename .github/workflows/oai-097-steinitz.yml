@@ -1,0 +1,66 @@
+name: OpenAI 097 Steinitz
+on:
+  pull_request:
+    branches: [main]
+    paths: ['tools/oai-097-steinitz/**', '.github/workflows/oai-097-steinitz.yml']
+  push:
+    branches: [integrate/oai-097-steinitz]
+    paths: ['tools/oai-097-steinitz/**', '.github/workflows/oai-097-steinitz.yml']
+  workflow_dispatch:
+concurrency:
+  group: oai-097-steinitz-${{ github.ref }}
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    defaults:
+      run:
+        working-directory: tools/oai-097-steinitz
+    env:
+      LEAN_NUM_THREADS: '3'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Lean toolchain manager
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          lean --version
+      - name: Fetch pinned proof sources
+        run: bash prepare.sh
+      - name: Restore Mathlib cache
+        run: lake exe cache get
+      - name: Build Steinitz
+        run: lake build Steinitz
+      - name: Check downstream theorem and axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean Check.lean 2>&1 | tee axioms.log
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          config = json.loads(Path(".lake/SteinitzBergstrom.json").read_text())
+          expected = set(config["theorem_names"])
+          permitted = set(config["permitted_axioms"])
+          output = Path("axioms.log").read_text()
+          matches = []
+          marker = "' depends on axioms: ["
+          for line in output.splitlines():
+              if line.startswith("'") and marker in line and line.endswith("]"):
+                  name, raw_axioms = line[1:].split(marker, 1)
+                  matches.append((name, raw_axioms[:-1]))
+          names = [name for name, _ in matches]
+          if set(names) != expected or len(names) != len(expected):
+              raise SystemExit(f"expected exactly {sorted(expected)}, got {names}")
+          for name, raw_axioms in matches:
+              actual = {axiom.strip() for axiom in raw_axioms.split(",") if axiom.strip()}
+              extra = actual - permitted
+              if extra:
+                  raise SystemExit(f"{name}: axioms not permitted by Comparator: {sorted(extra)}")
+          PY
