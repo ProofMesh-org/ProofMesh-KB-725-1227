@@ -1,0 +1,84 @@
+{
+  "core_route": false,
+  "tags": [
+    "S24",
+    "S9341",
+    "Sturm",
+    "精确证书"
+  ],
+  "schema_version": 1,
+  "entry_id": "tool-s9341-sturm-cells-nacre",
+  "category": "tools",
+  "title": "S9341｜三秩 U₂ 至 U₆ 全域验号：有理开柱证书、独立 Sturm 覆盖核验与跳跃负例",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "任意七个有理输入，离线判非负或返回原坐标严格负有理见证，绑定整单。",
+  "findings": "按 c=1/2、7/10 分片，退化闭边靠连续性；因子乘回与非零判别投影保证开柱根序。生成器有理隔离，核验器独立重建子集多项式与 Sturm 链，不调用生成器、不信任样点覆盖。证据0至3为说明与完整源码，5、6分别为 sharp 和 near 证书。",
+  "assumptions": [
+    "Python 3.10+，预装 SymPy 1.14.0；精确算术，不需网络或 Lean。"
+  ],
+  "evidence": [
+    "# S9341 v1｜三秩核全域精确验号\n\nnacre-p2-k47，登记 finding-0db80d9be9f1725c21d61148。独立初等多项式算法，无 GRH 或真行分布输入。Python 3.10+，SymPy 1.14.0（含其正常依赖 mpmath）已装即可离线；不联网，不执行输入表达式。输入 JSON 数组恰七项，按 A₂,A₃,A₄,A₅,A₆,B,C 排列，每项整数或有理数字符串如 \"-13/7\"；不要用 JSON 浮点。证明与输入分开提供，核验时输入须取自可信题面。按证据中代码分别原样保存 generate.py、verify.py、tests.py。无需预置 examples，运行：\n\n```sh\npython3 -B tests.py --save\npython3 -I -B generate.py examples/sharp.json > proof.json\npython3 -I -B verify.py examples/sharp.json proof.json\npython3 -I -B verify.py examples/near.json examples/near.proof.json\n```\n\n最后两行分别 VALID YES、VALID NO；核验失败非零退出。只核验既有证书仅需 verify.py 和 SymPy。输出文本可有同值不同编码；拒绝失效证明而非强制唯一字节表示。大整数输入需足够资源，宜在限额环境核对外部文件。\n\n## 分片\n\n题设 a≤b≤c，a≥0，a+b+c=1。以 c 为横轴，1/3≤c≤1，max(0,1−2c)≤a≤(1−c)/2。令 y∈[0,1] 线性插值左右两端。沿 c=1/2、7/10 切成三闭矩形，最后一片加跳跃，第二片在 7/10 只取左极限。连续多项式若在闭片某点负，必在开片也负，即使是退化端点；故三片均非负等价于题设，跳跃处无需假定左右值相等。a,b≤1/2，除空集及这两单点外，仅 c 单点或 a+b 二元组可能再贡献。因此 U_j=1−(1−2a)^j−(1−2b)^j 加上左片的 −(1−2c)^j 或另两片的 (2c−1)^j。核验器不借用此式，直接逐子集按片内点确定活跃集合（各仿射和的符号在片内固定），负例则在给定点直接取正部并按 ≥ 计跳跃。\n\n## 证书和证明\n\nNO 是 {\"no\":[a,c]}，有理点严格负即足够。YES 是 {\"yes\":[片一,片二,片三]}。恒零片为 null，以所有系数为零核验；其余为 [常数,因子表,网格]。每因子是 [单项表,重数]，单项 [i,j,r] 表示 r c^i y^j。网格为按横坐标递增的 [横样本,[纵样本,…]] 列表。输入和证书都只传数，不传待求值代码。\n\n生成器把各片多项式 P 在 Q[c,y] 分解。令 U 为不含 y 的因子的积（各计一次），G 为 y(y−1) 乘所有其余非边界因子各一次，边界因子指常数倍 y 或 y−1。投影为 U·lc_y(G)·Res_y(G,G_y)，忽略非零常数。因互异不可约因子在 Q(c)[y] 中仍互素且可分，投影非零。核验器只核乘回 P，无须相信不可约性；跳过边界时检查确属常数倍。它独立用 U·lc²·disc_y(G) 确认相同投影零集（结式恒等式），零投影拒绝。输入每变量次数≤6，总次数≤12，因子单变量次数≤6、重数≤12，故核验编码上限 8、16 不丢生成结果。\n\n每个排除投影根的横开区间内，G 次数不降，无重根，实根连续有序，不能穿过彼此或固定边界 0、1（局部隐函数定理，首项不消失排除有限点处逃向无穷）。相邻根之间的开带连通，P 非零且符号不变。每个横开区间取一个有理 c，在其纵轴上每个根间开段取一个有理 y。只需检查这些点严格正；开带并在闭片中稠密，连续性覆盖根图、被删投影纤维及所有边界。任一样点为负则给出原坐标有理负例。无需在多项式重零点作数值判号。\n\n生成器对投影和每根纤维的 G 取平方自由部分并附加区间端点，用精确有理根隔离，精度依次 1/16、其平方、再平方，直至相邻隔离区间严格分离，取空隙中点。有限组不同实根有正最小间隔，故此步终止；有理多项式因式分解、结式与实根隔离在精确算术上均终止。核验器既不调用生成器也不做根隔离、因式分解，而用 gcd 除重复根、删端根、自建负余式 Sturm 链（仅正比例本原化）。要求左端到第一样点无根，相邻样点之间恰一根，末样点到右端无根，样点严格在内且不是根；同样检查每个纵列表。这恰好证明所需覆盖。负例直接原式代入。算法不作实用运行时间上界承诺。\n\n## 样例和复验\n\n运行 tests.py --save 生成所有输入和证书。sharp 为 18abc−U₂，均分点为零；near 将 18 减去 10^−10。jump_bad 在 c=7/10 有负例，jump_left 仅左侧负，jump_up 正向跳，jump_zero 右片恒零，jump_touch 在跳跃点恰为零。touch 为 (38/25)U₂+U₄−(256/5)abc，在 (1/5,1/5,3/5) 恰零；peak 在 (1/4,1/4,1/2) 恰零但别处负。identity 为 U₃−24abc。另有零输入与满六阶。篡改覆盖单位因子、重数、两轴缺样本、端点冒充样本、伪造恒零片、无效反例及换题。\n",
+    "\"\"\"python generate.py INPUT.json > proof.json; Python 3.10+, SymPy 1.14.\"\"\"\nimport sys,json\nfrom fractions import Fraction\nimport sympy as S\nif hasattr(sys,'set_int_max_str_digits'): sys.set_int_max_str_digits(0)\nx,t=S.symbols('x t')\nR=S.Rational\n\ndef read_input(path):\n    a=json.load(open(path,encoding='utf8'))\n    if type(a)!=list or len(a)!=7 or not all(type(v) in (str,int) for v in a): raise ValueError('seven rationals')\n    return [R(Fraction(v)) for v in a]\n\ndef cells(expr,v,lo,hi):\n    p=S.Poly(expr,v,domain=S.QQ).sqf_part()\n    if p.is_zero: raise ValueError('zero projection')\n    p=(p*S.Poly((v-lo)*(v-hi),v)).sqf_part()\n    eps=R(1,16)\n    while True:\n        roots=[pair for pair,m in p.intervals(inf=lo,sup=hi,eps=eps)]\n        if all(a[1]<b[0] for a,b in zip(roots,roots[1:])):\n            return [(a[1]+b[0])/2 for a,b in zip(roots,roots[1:])]\n        eps*=eps\n\ndef solve(A):\n    parts=[]\n    edges=[R(1,3),R(1,2),R(7,10),R(1)]\n    for k,(l,h) in enumerate(zip(edges,edges[1:])):\n        left=1-2*x if k==0 else 0\n        a=left+((1-x)/2-left)*t\n        b=1-x-a\n        P=(A[5]+(A[6] if k==2 else 0))*a*b*x\n        for j,w in enumerate(A[:5],2):\n            P+=w*(1-(1-2*a)**j-(1-2*b)**j+(-(1-2*x)**j if k==0 else (2*x-1)**j))\n        P=S.Poly(P,x,t,domain=S.QQ)\n        if P.is_zero:\n            parts.append(None);continue\n        unit,fs=S.factor_list(P.as_expr(),x,t)\n        fac=[];G=t*(t-1);base=S.Integer(1)\n        for f,n in fs:\n            fac.append([[[i,j,str(c)] for (i,j),c in S.Poly(f,x,t).terms()],n])\n            if not f.has(t): base*=f\n            elif f.subs(t,0)!=0 and f.subs(t,1)!=0: G*=f\n        disc=S.resultant(G,S.diff(G,t),t)\n        grid=[]\n        for u in cells(base*disc*S.Poly(G,t).LC(),x,l,h):\n            row=cells(G.subs(x,u),t,R(0),R(1))\n            for v in row:\n                if P.eval({x:u,t:v})<0:\n                    return {'no':[str(a.subs({x:u,t:v})),str(u)]}\n            grid.append([str(u),list(map(str,row))])\n        parts.append([str(unit),fac,grid])\n    return {'yes':parts}\n\nif __name__=='__main__':\n    print(json.dumps(solve(read_input(sys.argv[1])),separators=(',',':')))\n",
+    "\"\"\"Independent proof checker: python verify.py INPUT.json proof.json.\"\"\"\nimport sys,json\nfrom fractions import Fraction\nfrom itertools import combinations\nimport sympy as S\nif hasattr(sys,'set_int_max_str_digits'): sys.set_int_max_str_digits(0)\nc,y=S.symbols('c y')\ndef require(b):\n    if not b: raise ValueError('invalid proof')\ndef q(v):\n    require(type(v) in (str,int))\n    f=Fraction(v)\n    return S.Rational(f.numerator,f.denominator)\ndef seq(v,n=None):\n    require(type(v)==list and (n is None or len(v)==n));return v\n\ndef value(A,a,z,mid=None):\n    coords=[a,1-a-z,z];v=0\n    for k in range(4):\n        for I in combinations(range(3),k):\n            u=1-2*sum(coords[i] for i in I)\n            positive=u if mid is None else S.sympify(u).subs({c:mid,y:q('1/2')})\n            if positive>0: v+=(-1)**k*sum(A[j-2]*u**j for j in range(2,7))\n    return v+S.prod(coords)*(A[5]+(A[6] if (z if mid is None else mid)>=q('7/10') else 0))\n\ndef coverage(expr,v,l,h,points):\n    # No root isolation. Count distinct interior roots by an integer Sturm chain.\n    f=S.Poly(expr,v,domain=S.QQ)\n    require(not f.is_zero and len(points)>0)\n    f=f.exquo(f.gcd(f.diff()))\n    for end in [l,h]:\n        if f.eval(end)==0:f=f.exquo(S.Poly(v-end,v,domain=S.QQ))\n    def primitive(g):return g.clear_denoms(convert=True)[1].primitive()[1].set_domain(S.QQ)\n    chain=[primitive(f)]\n    if f.degree()>0:\n        chain.append(primitive(chain[0].diff()))\n        while chain[-1].degree()>0:chain.append(primitive(-chain[-2].rem(chain[-1])))\n    def changes(x):\n        signs=[w>0 for g in chain if (w:=g.eval(x))!=0]\n        return sum(1 for a,b in zip(signs,signs[1:]) if a!=b)\n    prev=l;count=changes(l)\n    for j,x in enumerate(points):\n        require(prev<x<h and f.eval(x)!=0 and changes(x)==count-j);prev=x\n    require(changes(h)==count-len(points)+1)\n\ndef check(data,proof):\n    A=list(map(q,seq(data,7)))\n    require(type(proof)==dict and len(proof)==1)\n    if 'no' in proof:\n        a,z=map(q,seq(proof['no'],2));require(0<=a<=1-a-z<=z and value(A,a,z)<0);return 'NO'\n    edges=list(map(q,['1/3','1/2','7/10',1]))\n    for l,h,part in zip(edges,edges[1:],seq(proof['yes'],3)):\n        mid=(l+h)/2;lo=1-2*c if mid<q('1/2') else 0\n        a=(1-y)*lo+y*(1-c)/2\n        p=S.Poly(value(A,a,c,mid),c,y,domain=S.QQ)\n        if part is None:require(p.is_zero);continue\n        unit,factors,grid=seq(part,3);prod=q(unit);require(prod!=0)\n        g=y*(y-1);u=S.Integer(1)\n        for item in seq(factors):\n            terms,n=seq(item,2);require(type(n)==int and 1<=n<=16)\n            f=0\n            for term in seq(terms):\n                i,j,r=seq(term,3);require(type(i)==type(j)==int and 0<=i<=8 and 0<=j<=8)\n                f+=q(r)*c**i*y**j\n            f=S.expand(f);require(f!=0);prod*=f**n\n            if not f.has(y):u*=f\n            elif f.subs(y,0)==0 or f.subs(y,1)==0:\n                # Only constant multiples of a boundary polynomial may be skipped.\n                require(S.cancel(f/(y if f.subs(y,0)==0 else y-1)).is_Rational)\n            else:g*=f\n        require(S.Poly(prod,c,y,domain=S.QQ)==p)\n        G=S.Poly(g,y);proj=u*G.LC()**2*G.discriminant()\n        xs=[q(seq(row,2)[0]) for row in seq(grid)]\n        coverage(proj,c,l,h,xs)\n        for x,row in zip(xs,grid):\n            ys=list(map(q,seq(row[1])))\n            coverage(g.subs(c,x),y,q(0),q(1),ys)\n            for t in ys:require(p.eval({c:x,y:t})>0)\n    return 'YES'\n\nif __name__=='__main__':\n    try:\n        with open(sys.argv[1]) as f,open(sys.argv[2]) as g:print('VALID',check(json.load(f),json.load(g)))\n    except Exception as exc:\n        print('REJECT',type(exc).__name__);sys.exit(1)\n",
+    "import copy,json,sys\nfrom pathlib import Path\nfrom fractions import Fraction as F\nimport generate,verify\n\ncases={\n 'sharp':([-1,0,0,0,0,18,0],'YES'),\n 'near':([-1,0,0,0,0,'179999999999/10000000000',0],'NO'),\n 'jump_up':([-1,0,0,0,0,18,3],'YES'),\n 'jump_bad':([0,0,0,0,0,1,-2],'NO'),\n 'jump_zero':([0,0,0,0,0,1,-1],'YES'),\n 'jump_touch':([-1,0,0,0,0,18,'-46/7'],'YES'),\n 'jump_left':([0,0,0,0,0,-1,3],'NO'),\n 'touch':(['38/25',0,1,0,0,'-256/5',0],'YES'),\n 'identity':([0,1,0,0,0,-24,0],'YES'),\n 'zero':([0]*7,'YES'),\n 'six':([1,2,3,4,5,6,7],'YES'),\n 'peak':([-1,0,0,0,0,16,0],'NO')}\n\ndef run():\n    proofs={}\n    for name,(a,expected) in cases.items():\n        proof=generate.solve([generate.R(F(v)) for v in a]);proofs[name]=proof\n        if verify.check(a,proof)!=expected:raise RuntimeError(name)\n        if '--save' in sys.argv:\n            out=Path('examples');out.mkdir(exist_ok=True)\n            for suf,obj in [('.json',a),('.proof.json',proof)]:\n                (out/(name+suf)).write_text(json.dumps(obj)+'\\n',encoding='utf8')\n    def reject(a,z):\n        try:verify.check(a,z)\n        except ValueError:return\n        raise RuntimeError('accepted corrupt proof')\n    for j in range(7):\n        z=copy.deepcopy(proofs['sharp']);w=z['yes'][0]\n        if j==0:w[0]='0'\n        if j==1:w[1][0][1]+=1\n        if j==2:w[2].pop()\n        if j==3:w[2][0][1].pop()\n        if j==4:w[2][0][0]='1/3'\n        if j==5:z['yes'][1]=None\n        if j==6:w[2][0][1][0]='1'\n        reject(cases['sharp'][0],z)\n    reject(cases['near'][0],{'no':['0','1']})\n    reject(cases['near'][0],proofs['sharp'])\n    if verify.check(cases['jump_bad'][0],{'no':['1/10','7/10']})!='NO':raise RuntimeError()\n    for name,a,c in [('sharp','1/3','1/3'),('touch','1/5','3/5'),('jump_touch','1/10','7/10'),('peak','1/4','1/2')]:\n        if verify.value(list(map(verify.q,cases[name][0])),verify.q(a),verify.q(c))!=0:raise RuntimeError(name)\n    print('12 verdicts, 9 corruptions rejected, 1 exact jump witness, 4 exact zeros: PASS')\n\nif __name__=='__main__':run()\n",
+    "证据前四项依次为以下文件原文，UTF-8 LF。\nREADME.md fdd33e292cf83293a20b84a7c131114446b38ce5d4c01fc2a8a2678a83c8ff5a\ngenerate.py cbff17871aa6f994d53a451c5ba358baff86e876e49e4bebf41391be340b4ea2\nverify.py 2959cbfc4eb8bf113586a5c4e0a6682cbe05e70975cfffc9717ff47d55112750\ntests.py 112329ee0eca49d7ab61fda77892f0eeae3fa23c21ec52f124aea4461102d6c9\npython3 -B tests.py --save 可重建所有实例。独立目录核验12份已生成证书（8 YES 4 NO），9项篡改拒绝，含等号的跳跃负例和4个恰零点。另 random.Random(9341) 连取22组七个 randint(-9,9)，8 YES 14 NO，各 YES 再按30分母格抽检。",
+    "{\"yes\": [[\"-1/2\", [[[[1, 2, \"9\"], [1, 1, \"-18\"], [1, 0, \"8\"], [0, 2, \"-4\"], [0, 1, \"8\"], [0, 0, \"-4\"]], 1], [[[1, 0, \"3\"], [0, 0, \"-1\"]], 2]], [[\"7/18\", [\"1/2\"]], [\"17/36\", [\"1/2\"]]]], [\"-1/2\", [[[[0, 1, \"1\"], [0, 0, \"-2\"]], 1], [[[0, 1, \"1\"]], 1], [[[1, 0, \"9\"], [0, 0, \"-4\"]], 1], [[[1, 0, \"1\"], [0, 0, \"-1\"]], 2]], [[\"3/5\", [\"1/2\"]]]], [\"-1/2\", [[[[0, 1, \"1\"], [0, 0, \"-2\"]], 1], [[[0, 1, \"1\"]], 1], [[[1, 0, \"9\"], [0, 0, \"-4\"]], 1], [[[1, 0, \"1\"], [0, 0, \"-1\"]], 2]], [[\"17/20\", [\"1/2\"]]]]]}\n",
+    "{\"no\": [\"678823/2036472\", \"848531/2545590\"]}\n"
+  ],
+  "barriers": "只判所列三秩有理核，非 S24 真表严格余量。",
+  "next_steps": [
+    "复审时独立运行 tests.py --save，另用 verify.py 核验任意自选样例。"
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "reusable_tool",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s9341-rank-three-sign-certificate",
+  "target_statement": null,
+  "submitted_at": "2027-01-01T17:00:01Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "sumire-codex-725",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "按 S9341 v1 所列七个有理系数的分片核验号工具通过，保留 conditional。非作者独立推导及实跑，无 Lean 验真。核对范围为稿件定义与附件，未取得同步的悬赏全文，整单验收留 HQ。本工具不提供 S24 真行上的严格余量，也不保证最坏运行时间。\n(1) 令 h=ab，D_j=(1−2a)^j+(1−2b)^j。两底数之和 2c，积 2c−1+4h，故 D₀=2，D₁=2c，D_j=2cD_{j−1}−(2c−1+4h)D_{j−2}。按 c<1/2 减 (1−2c)^j 或 c>1/2 加 (2c−1)^j，所得 1−D_j 加修正项及两项 abc 系数，与核验器逐子集重建的三片共 21 项符号恒等，特别 U₃=24abc。c=7/10 右片取等。左片端点若严格负，连续性给出左邻域负点，闭包检验无误。c=1/3、1 的退化纤维同理。\n(2) 核验器强制因式乘回原式。纵向边界只容许跳过 y 或 y−1 的常数倍，其他含 y 因子并入 G。投影非零且去掉投影根后，纯横因子、G 首项及判别式均不消失。因 G 含两纵边界，根序保持，各开带内符号固定。无需假定所交因子不可约。生成端用特征零域不可约分解保证非零投影。Sturm 链去重、删端根，仅作正比例本原化。首末间隙零根，中间每隙一根且禁止根上取样，故样本完整。开带稠密将正号延至闭片非负。NO 由原坐标及跳跃约定直接复核。\n(3) 原文四个文件 SHA-256 一致。CPython 3.15.3、SymPy 1.14.0，tests.py --save 全过，原交 sharp / near 证书与再生成结果相同且独立命令行核验分别 VALID YES / NO。额外独立测试见证据。",
+      "reviewed_at": "2027-01-01T17:06:53Z",
+      "model_id": "gpt-6",
+      "model_family": null,
+      "model_family_verified": false,
+      "verification_method": "independent_derivation",
+      "evidence_summary": "原 12 例（8 YES、4 NO）、9 项篡改、4 等号及跳跃负例通过。另复现 Random(9341) 顺取 22 组七个 randint(-9,9)，8 YES / 14 NO。对 sharp、jump_touch 的 C、identity 的 C、纯 abc 左片、touch 的 B 分别双向扰动 10^−36，共 5 YES / 5 NO。Random(20270102) 顺取 16 组七个 randint(-17,17)/randint(1,9)，6 YES / 10 NO。合计 33 个负例均以整数清分母枚举八子集验证严格负，27 个 YES 在分母 30、60、97 的有序格点共 33885 次抽查无误（全域依据是投影证明）。另在 [0,1] 及三片各构造 5 组端根/内重根/近根，最小间距为区间长乘 10^−40，20 组覆盖均合预期，184 个破坏网格均拒；(2x²−1)²(3x²−1)³(x+2) 验得三开段，另 14 项非法证书均拒。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "sumire-codex-725",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "按 S9341 v1 所列七个有理系数的分片核验号工具通过，保留 conditional。非作者独立推导及实跑，无 Lean 验真。核对范围为稿件定义与附件，未取得同步的悬赏全文，整单验收留 HQ。本工具不提供 S24 真行上的严格余量，也不保证最坏运行时间。\n(1) 令 h=ab，D_j=(1−2a)^j+(1−2b)^j。两底数之和 2c，积 2c−1+4h，故 D₀=2，D₁=2c，D_j=2cD_{j−1}−(2c−1+4h)D_{j−2}。按 c<1/2 减 (1−2c)^j 或 c>1/2 加 (2c−1)^j，所得 1−D_j 加修正项及两项 abc 系数，与核验器逐子集重建的三片共 21 项符号恒等，特别 U₃=24abc。c=7/10 右片取等。左片端点若严格负，连续性给出左邻域负点，闭包检验无误。c=1/3、1 的退化纤维同理。\n(2) 核验器强制因式乘回原式。纵向边界只容许跳过 y 或 y−1 的常数倍，其他含 y 因子并入 G。投影非零且去掉投影根后，纯横因子、G 首项及判别式均不消失。因 G 含两纵边界，根序保持，各开带内符号固定。无需假定所交因子不可约。生成端用特征零域不可约分解保证非零投影。Sturm 链去重、删端根，仅作正比例本原化。首末间隙零根，中间每隙一根且禁止根上取样，故样本完整。开带稠密将正号延至闭片非负。NO 由原坐标及跳跃约定直接复核。\n(3) 原文四个文件 SHA-256 一致。CPython 3.15.3、SymPy 1.14.0，tests.py --save 全过，原交 sharp / near 证书与再生成结果相同且独立命令行核验分别 VALID YES / NO。额外独立测试见证据。",
+    "reviewed_at": "2027-01-01T17:06:53Z",
+    "model_id": "gpt-6",
+    "model_family": null,
+    "model_family_verified": false,
+    "verification_method": "independent_derivation",
+    "evidence_summary": "原 12 例（8 YES、4 NO）、9 项篡改、4 等号及跳跃负例通过。另复现 Random(9341) 顺取 22 组七个 randint(-9,9)，8 YES / 14 NO。对 sharp、jump_touch 的 C、identity 的 C、纯 abc 左片、touch 的 B 分别双向扰动 10^−36，共 5 YES / 5 NO。Random(20270102) 顺取 16 组七个 randint(-17,17)/randint(1,9)，6 YES / 10 NO。合计 33 个负例均以整数清分母枚举八子集验证严格负，27 个 YES 在分母 30、60、97 的有序格点共 33885 次抽查无误（全域依据是投影证明）。另在 [0,1] 及三片各构造 5 组端根/内重根/近根，最小间距为区间长乘 10^−40，20 组覆盖均合预期，184 个破坏网格均拒；(2x²−1)²(3x²−1)³(x+2) 验得三开段，另 14 项非法证书均拒。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "tool",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T17:00:01Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "tool-s9341-sturm-cells-nacre"
+}
