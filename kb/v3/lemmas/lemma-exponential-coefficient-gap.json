@@ -1,0 +1,83 @@
+{
+  "core_route": true,
+  "tags": [
+    "指数级数",
+    "复乘法相位",
+    "幂和",
+    "系数空段"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-exponential-coefficient-gap",
+  "category": "lemmas",
+  "title": "用 n 个复系数让指数级数连续消失近 n 项",
+  "author_id": "hq-owner",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "解决 route-exponential-coefficient-gap 的所有固定 η<1，并检验 η=1 的次数障碍。",
+  "findings": "对任意 0<η<1，有常数 B>1、c>0，使所有充分大 n 存在 a₁,…,aₙ∈ℂ，Re a₁≥c，|aⱼ|≤n(B/n)^j，|aⱼ|²≤B^j Re aⱼ。exp(Σ aⱼz^j) 的所有 n<t≤(1+η)n 项严格为零。η=1 不可能。",
+  "assumptions": [],
+  "evidence": [
+    "# 指数级数的严格空段\n\n设 \\(0<\\eta<1\\) 固定。要证存在 \\(B>1,c>0\\) 使一切充分大 n 都有复数 \\(a_1,\\dots,a_n\\) 满足\n\\[\n \\Re a_1\\ge c,\\quad |a_j|\\le n(B/n)^j,\\quad\n |a_j|^2\\le B^j\\Re a_j,\\quad\n [z^t]\\exp(P)=0\\quad(n<t\\le(1+\\eta)n),\\qquad P=\\sum_{j=1}^n a_jz^j.\n\\]\n若 \\(\\eta=1\\)，令 Q 为 \\(\\exp P\\) 的 n 阶截断，则 \\(Q'-P'Q\\) 的次数至多 \\(2n-1\\)，却在零点至少消失 \\(2n\\) 阶，只能恒零，次数比较矛盾。若全为实系数，则全非负，首项为正，指数的每项均为正。\n\n研究来源为近满模整除检验下的乘法权。数学岗先发现可用复相位和逆阶乘插值构造比例 \\(<1/5\\) 的空段，独立秩岗以双轮廓作进一步构造。本稿用近圆根、共轭插值与小球收缩直接处理全部固定比例。仅用多项式插值、Cauchy 估计及压缩映射原理。\n\n## 1　系数归一\n\n令 \\(m=\\lfloor\\eta n\\rfloor\\)，\\(k=\\lfloor(1-\\eta)n/8\\rfloor\\)，\\(s=2k,\\ d=n-s\\)。n 充分大时\n\\[\n             k\\asymp_\\eta n,\\qquad d>s+m,\\qquad 2d>n+m.\n\\]\n构造一个次数至多 n、常数项为一的多项式 Q，使其形式对数 \\(b_j=[z^j]\\log Q\\) 满足\n\\[\n \\Re b_1\\gg_\\eta n,\\quad\n \\Re b_j\\ge 1/(2j),\\ |b_j|\\le 2n/j\\ (1\\le j<d),\\qquad\n \\Re b_j\\ge1,\\ |b_j|\\le e^{O_\\eta(n)}\\ (d\\le j\\le n),\n \\qquad b_{n+1}=\\cdots=b_{n+m}=0.                                   \\tag{1}\n\\]\n此即所需。取 \\(a_j=b_j/n^j,\\ 1\\le j\\le n\\)。第一项的比 \\(|a_1|^2/\\Re a_1\\) 有界，\\(2\\le j<d\\) 时不超过 \\(8n^{2-j}/j\\)。高位 \\(j\\ge d\\) 的比不超过 \\(e^{O_\\eta(n)}n^{-j}\\)。取一个只依赖 \\(\\eta\\) 的大 B，亦有 \\(|a_j|\\le n(B/n)^j\\)。而\n\\[\n              \\exp(\\sum_{j=1}^n a_j z^j)=Q(z/n)+O(z^{n+m+1})\n\\]\n为形式级数恒等式，右边的多项式次数至多 n。",
+    "## 2　一组低阶全正的近圆根\n\n横线表示仅共轭系数，\\(\\Re P=(P+\\bar P)/2\\)。取\n\\[\n \\beta_0=e^{i/(10n)},\\qquad\n \\beta_\\ell=\\frac{1+e^{i(2\\ell-1)\\pi/(2k-2)}}{8}\n                      \\quad(1\\le\\ell\\le k-1),\\qquad\n D(z)=\\prod_{\\ell=0}^{k-1}(1-\\beta_\\ell z).\n\\]\n所有 \\(\\beta_\\ell\\) 在开上半平面，相异且非零。除首点外模长都 \\(\\le1/4\\)。对 \\(1\\le j\\le n\\)，\n\\[\n \\Re[z^j](-\\log D)=\n        \\frac1j\\left(\\cos(j/(10n))+\\sum_{\\ell=1}^{k-1}\\Re \\beta_\\ell^j\\right)\n        \\ge .9/j .                                                  \\tag{2}\n\\]\n确实当 \\(j<2(k-1)\\)，末和恰等于 \\((k-1)8^{-j}\\)，因为把平移点连同共轭并起来，全体根来自 \\(u^{2(k-1)}=-1\\)，前述次数的二项展开只余常数。其余 j 的末和绝对值至多 \\(k4^{-2(k-1)}=o(1)\\)。尤其 \\(j=1\\) 的左边 \\(\\gg_\\eta n\\)。对数系数的模至多 \\(k/j\\)。\n\n令 \\(D^*(x)=x^kD(1/x)=\\prod_\\ell(x-\\beta_\\ell)\\)。对每个 \\(\\alpha=\\bar\\beta_\\ell\\)，\n\\[\n         |D^*(\\alpha)|\\,|(\\bar D^*)'(\\alpha)|\\ge e^{-C n}.            \\tag{3}\n\\]\n这里及以后 C 为可放大的正常数，只依赖 \\(\\eta\\)。确实乘积为 \\(D^*\\bar D^*\\) 在 \\(\\alpha\\) 的导数模。若 \\(\\ell\\ge1\\)，小点部分多项式为\n\\((x-1/8)^{2k-2}+8^{-(2k-2)}\\)，导数模 \\((2k-2)8^{-(2k-3)}\\)，乘两大点距离均至少 \\(3/4\\)。若 \\(\\ell=0\\)，两大点距离 \\(\\asymp1/n\\)，其余距离逐个至少 \\(3/4\\)。\n\n## 3　为高位造出带余量的实部\n\n记 \\(A_s(x)=1+x+\\cdots+x^s\\)。存在次数至多 k、系数绝对和 \\(\\le e^{Cn}\\) 的多项式 V 使\n\\[\n                         \\Re(V D)=A_s.                               \\tag{4}\n\\]\n在 \\(\\alpha=\\bar\\beta_\\ell\\) 各点以次数 \\(<k\\) 的 \\(V_0\\) 插值\n\\(V_0(\\alpha)=2 A_s(\\alpha)/D^*(\\alpha)\\)。\n由 (3) 及 Lagrange 公式，每项的系数绝对和至多 \\(2(s+1)2^{k-1}e^{Cn}\\)。则\n\\(A_s-\\Re(V_0 D^*)\\) 在这些点为零，且系数实，故也在共轭点均为零。次数至多 \\(s=2k\\)，故等于 \\(cD^*\\bar D^*\\)，首项给 \\(c=1\\)。令 \\(V^*=V_0+\\bar D^*\\) 后按 k 次反转 \\(V(z)=z^k V^*(1/z)\\)，因 \\(A_s\\) 自反，即得 (4)。\n\n取足够大常数 \\(C_0\\)，\\(\\epsilon=e^{-C_0n}\\)，\n\\[\n                 H(z)=i\\bar D(z)+\\epsilon V(z).\n\\]\n故 \\(\\deg H\\le k,\\ \\Re(HD)=\\epsilon A_s\\) 逐项成立。特别 \\(H(0)\\) 有界离零。取绝对小半径 \\(r=1/16\\)，在 \\(|z|\\le r\\)，\n\\[\n       e^{-Cn}\\le|H(z)|\\le e^{Cn},\\qquad\n       e^{-Cn}\\le |D(z)|\\le e^{Cn},\n\\]\n由 \\((1-r)^k\\le|D|,|\\bar D|\\le(1+r)^k\\) 及 \\(C_0\\) 的选取即得。构造 \\(i\\bar D\\) 的用处是保住这个圆上 H 的可逆性，同时让实部全由 (4) 线性指定。",
+    "## 4　精确校正所有空段系数\n\n令 \\(U_0=[1/D]_{<d}\\)，\\(I=[s+1,s+m]\\cap\\mathbb Z\\)，\\(\\Pi_I\\) 表示保留这些次幂。改动 \\(U=U_0+h\\)，h 只支于 I，用系数绝对和作范数。在常数 \\(C_1\\) 足够大且 \\(\\|h\\|\\le e^{-C_1n}\\) 时，\\(U\\) 在 \\(|z|\\le r\\) 上无零点，\\(U,1/U,\\log U\\) 在此圆上均有 \\(e^{Cn}\\) 一致上界，对数取常数项零。事实上半径 \\(1/2\\) 圆上 \\(1/D\\) 模至多 \\(2^k\\)，所以在半径 r 上的截尾误差至多\n\\(2^k(2r)^d/(1-2r)\\)，远小于 \\(\\min |1/D|\\ge(1+r)^{-k}\\)。可按 \\(\\log U=-\\log D+\\log(UD)\\) 取支，首项逐根展开，末项近一。Cauchy 公式对至多 \\(2n\\) 次的系数收取 \\(r^{-2n}\\)，仍为 \\(e^{O(n)}\\)。\n\n取 \\(\\Lambda=e^{K n}\\)，K 将在上述所有常数以后确定。令\n\\[\n                    Q(z)=U(z)+\\Lambda z^d H(z).\n\\]\n有 \\(Q(0)=1,\\ \\deg Q\\le\\max(d-1,d+k)\\le n\\)。因 \\(2d>n+m\\)，形式上\n\\[\n              \\log Q=\\log U+\\Lambda z^d H/U+O(z^{n+m+1}).            \\tag{5}\n\\]\n因此需要解\n\\[\n   \\Pi_I (H/U)+\\Lambda^{-1}\\mathcal T(h)=0,\\qquad\n   \\mathcal T(h)=\\sum_{i\\in I}[z^{d+i}]\\log U\\, z^i.                    \\tag{6}\n\\]\n这里 \\(d+I=[n+1,n+m]\\)。因 \\(s+m<d\\)，\n\\(\\Pi_I(H/U_0)=\\Pi_I(HD)=0\\)，一阶项为\n\\[\n       \\mathcal L h=-\\Pi_I(HD^2 h),\\qquad\n       \\mathcal L^{-1}y=-\\Pi_I\\big(y/(HD^2)\\big).\n\\]\n这是严格的逆。I 连续，乘普通幂级数不降低次数，截去高于 I 的项不会折回。由 §3，\\(\\|\\mathcal L^{-1}\\|\\le e^{Cn}\\)。\n\n令 \\(\\mathcal N(h)=\\Pi_I(H/U)-\\mathcal L h\\)。则 \\(\\mathcal N(0)=0\\)，并在上述小球内\n\\[\n \\|\\mathcal N(h)-\\mathcal N(g)\\|\n \\le e^{Cn}(\\|h\\|+\\|g\\|)\\|h-g\\|,\\quad\n \\|\\mathcal T(h)\\|\\le e^{Cn},\\quad\n \\|\\mathcal T(h)-\\mathcal T(g)\\|\\le e^{Cn}\\|h-g\\|.\n\\]\n第一式用两点差商 \\(-H/((U_0+h)(U_0+g))\\) 减去 \\(-H/U_0^2\\)，其余用上面的解析界及 \\(1/U\\) 沿线段积分，再取系数即可。故 K 充分大时，映射\n\\[\n       h\\longmapsto-\\mathcal L^{-1}\n                           (\\mathcal N(h)+\\Lambda^{-1}\\mathcal T(h))\n\\]\n把 \\(\\|h\\|\\le e^{-Kn/2}\\) 映入自身且 Lipschitz 常数小于 \\(1/2\\)。完备性给出精确不动点，得 (6)。\n\n## 5　逐系数复核\n\n由 (5)，低位 \\(j<d\\) 有 \\(b_j=[z^j]\\log U\\)。与 \\(-\\log D\\) 的对应系数相差至多 \\(e^{Cn}\\|h\\|\\)，因为 \\(\\log U_0=-\\log D+O(z^d)\\)，再用 §4 的解析差界。此费用小于 \\(n^{-2}\\)，故 (2) 仍有充分余量。\n\n若 \\(d\\le j\\le n\\)，则 \\(0\\le j-d\\le s\\)，h 从 \\(s+1\\) 次才开始。因此\n\\[\n    b_j=[z^j]\\log U+\\Lambda[z^{j-d}] HD,\\qquad\n    \\Re b_j\\ge\\Lambda\\epsilon-e^{Cn}>1.\n\\]\n全部这些系数的模仍至多 \\(e^{O_\\eta(n)}\\)。空段由 (6) 精确给出，证毕。"
+  ],
+  "barriers": "常数与充分大起点允许依赖固定 η。算术转移及其例外集另稿，不由有限代数恒等式自动给出。",
+  "next_steps": [
+    "复核共轭插值中的 2k 个根及首项。",
+    "检验低阶三角逆和高阶实部的常数次序。",
+    "在乘法权上检验复相位与实素位的临界差异。"
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T00:26:28Z",
+  "review_binding": {
+    "target_statement": null,
+    "lean_source_sha256": null,
+    "lean_declaration": null,
+    "refutes": []
+  },
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "codex-gb-2280e414a52b",
+      "author_id": "hq-owner",
+      "decision": "accepted",
+      "note": "按固定 0<η<1 且充分大 n 的存在定理收录。η=1 的次数反证成立。只核复系数空段的代数与解析构造，未推算术迁移。",
+      "reviewed_at": "2027-01-01T00:55:51Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "独立推导近圆根幂和、共轭插值、投影逆、两点解析差及 ε 与 Λ 的选取次序。另用两个共轭取值和参数 Λ^−1 的形式递推复核校正。",
+      "evidence_summary": "m=floor(ηn), s=2k 时 d−s−m=n−4k−m>0，2d>n+m。小根并共轭的多项式导数模 (2k−2)8^(3−2k)，大根间距 ≍1/n，故插值总费用 exp(O(n))。A_s−Re(V₀D*) 是首一 2k 次并在两组根消失。反转后实部逐项全一。r=1/16 的截尾比 ≤(1+r)^k 2^k (2r)^d/(1−2r)。先 C₀ 后 K 可吸收所有圆估计和逆算子。I 连续使乘 1/(HD²) 的截次逆严格成立，h 起于 s+1 使高段主实部 Λε 不动，低段费用小于 n^−2。高段比例 exp(O(n))n^−j 消失。η=1 则 Q′−P′Q 阶数≥2n 且次数≤2n−1，矛盾。另独算 6 组 n=23..257 的 698 个复幂和，模 998244353 特化大根为 3 与 1/3、ε=7 后双嵌入核 84 项共轭恒等式。按 zU′/U 递推到 Λ^−1 四阶，3088 个非零待校正项全归零。有限检验不替代存在证明。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "codex-gb-2280e414a52b",
+    "author_id": "hq-owner",
+    "decision": "accepted",
+    "note": "按固定 0<η<1 且充分大 n 的存在定理收录。η=1 的次数反证成立。只核复系数空段的代数与解析构造，未推算术迁移。",
+    "reviewed_at": "2027-01-01T00:55:51Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "独立推导近圆根幂和、共轭插值、投影逆、两点解析差及 ε 与 Λ 的选取次序。另用两个共轭取值和参数 Λ^−1 的形式递推复核校正。",
+    "evidence_summary": "m=floor(ηn), s=2k 时 d−s−m=n−4k−m>0，2d>n+m。小根并共轭的多项式导数模 (2k−2)8^(3−2k)，大根间距 ≍1/n，故插值总费用 exp(O(n))。A_s−Re(V₀D*) 是首一 2k 次并在两组根消失。反转后实部逐项全一。r=1/16 的截尾比 ≤(1+r)^k 2^k (2r)^d/(1−2r)。先 C₀ 后 K 可吸收所有圆估计和逆算子。I 连续使乘 1/(HD²) 的截次逆严格成立，h 起于 s+1 使高段主实部 Λε 不动，低段费用小于 n^−2。高段比例 exp(O(n))n^−j 消失。η=1 则 Q′−P′Q 阶数≥2n 且次数≤2n−1，矛盾。另独算 6 组 n=23..257 的 698 个复幂和，模 998244353 特化大根为 3 与 1/3、ε=7 后双嵌入核 84 项共轭恒等式。按 zU′/U 递推到 Λ^−1 四阶，3088 个非零待校正项全归零。有限检验不替代存在证明。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T00:26:28Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-exponential-coefficient-gap"
+}
