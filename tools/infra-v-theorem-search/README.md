@@ -116,6 +116,8 @@ python3 ../validate_lean_log.py --search /tmp/v-search-lean.jsonl --log /tmp/v-l
 
 The generated file imports the record’s actual `import_module` once, then runs `#check` and `#print axioms` for the two retrieved Jacobsthal declarations. `validate_lean_log.py` rejects Lean errors, requires a nonempty `#check` type matching the indexed signature for every retrieved name, requires one axiom report per name, and allows only `propext`, `Classical.choice`, and `Quot.sound`. `set -o pipefail` preserves a Lean process failure through `tee`. `prepare.sh` needs network access for the fixed source and dependencies; the normal search command remains offline.
 
+The checked-in [`examples/lean-check.log`](examples/lean-check.log) is the actual output from the pinned project. Both retrieved Jacobsthal declarations type-check with the indexed aliases and report `propext`, `Classical.choice`, and `Quot.sound`. The Ostmann row stays `untested` because this run selected only the Jacobsthal import module.
+
 When T’s formal index is available, replace the sample path only:
 
 ```sh
