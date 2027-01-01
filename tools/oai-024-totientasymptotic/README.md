@@ -42,7 +42,7 @@ Within namespace `OAI.TotientAsymptotic`, source-confirmed reusable declarations
 - `N_le_V` (`Arithmetic.lean`): for every natural `k` and real `x`, `N k x ≤ V x`.
 - `fk_nonneg` (`Companion.lean`): when `0 ≤ r`, `0 ≤ fk k r` for every natural `k`.
 - `AH_nonneg` (`TailBounds.lean`): for `s ∈ [0,1)` and `f` satisfying `0 ≤ f r ≤ 1` for every `r ≥ 1`, proves `0 ≤ AH H f s`.
-- `ell_eq_mul_of_full_fiber` (`Arithmetic.lean`): if `IsTotient d`, `b > 0`, and every positive preimage of `v` is `b` times a positive preimage of `d` iff it has the matching source preimage, then `ell v = b * ell d`.
+- `ell_eq_mul_of_full_fiber` (`Arithmetic.lean`): if `IsTotient d`, `b > 0`, and for every `n`, `(0 < n ∧ n.totient = v) ↔ ∃ m, 0 < m ∧ m.totient = d ∧ n = b*m`, then `ell v = b * ell d`.
 
 These declarations support least-preimage and weighted totient-value estimates. In the existing OpenAI ERH integration, no OAI source module overlaps this 811-module closure; both standalone projects pin the same Mathlib commit. They do not currently share a Lake workspace, so joint imports have not been tested. The source has no Goldbach statement or bridge to additive prime representations; its value for Goldbach work is indirect, and no direct Goldbach application is established here.
 

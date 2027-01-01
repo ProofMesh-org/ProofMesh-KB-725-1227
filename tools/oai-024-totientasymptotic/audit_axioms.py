@@ -8,16 +8,25 @@ from pathlib import Path
 root = Path(__file__).parent
 allowed_decls: dict[str, set[str]] = {}
 config_theorems: set[str] = set()
+config_solutions: set[str] = set()
 for path in sorted((root / "config").glob("*.json")):
     data = json.loads(path.read_text())
     if data.get("definition_names") != []:
         raise SystemExit(f"{path.name}: unexpected definition_names")
+    config_solutions.add(data["solution_module"])
     permitted = set(data["permitted_axioms"])
     for name in data["theorem_names"]:
         if name in allowed_decls:
             raise SystemExit(f"duplicate configured theorem: {name}")
         config_theorems.add(name)
         allowed_decls[name] = permitted
+
+expected_solutions = {
+    "OAI.NumberTheory.TotientAsymptotic.UnconditionalMain",
+    "OAI.NumberTheory.TotientAsymptotic.Main",
+}
+if config_solutions != expected_solutions:
+    raise SystemExit(f"Comparator solution_module mismatch: {sorted(config_solutions)}")
 
 check_text = (root / "Check.lean").read_text()
 checked = re.findall(r"^#check\s+([^\s]+)\s*$", check_text, re.M)
