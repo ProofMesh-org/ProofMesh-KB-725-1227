@@ -26,9 +26,30 @@ The exported theorem is `OAI.QuarticPowerFree.allDegrees`. For an integer polyno
 - `4 ≤ f.natDegree`;
 - `LocallyAdmissible f (f.natDegree - 2)`.
 
-The last hypothesis says that for every prime `p`, fewer than all residues modulo `p^k` are roots of `f`, where `k = f.natDegree - 2`. Equivalently, no fixed prime `k`th power divides every integer value of `f`. `Check.lean` gives the degree-four specialization: `k = 2`, so `DensityStatement f 2` is the positive-density square-free-values result, under explicit irreducibility and local-admissibility hypotheses.
+The last hypothesis says that for every prime `p`, fewer than all residues modulo `p^k` are roots of `f`, where `k = f.natDegree - 2`. Equivalently, no fixed prime `k`th power divides every integer value of `f`.
 
-`DensityStatement` contains convergence of the local-factor product, positivity of its value, and the asymptotic `count f k X = densityConstant f k * X + o_f(X)` for each fixed `f` and `k` (with `k = natDegree f - 2` in the main theorem). The local factor is `1 - rho f (p^k) / p^k`; local admissibility makes every factor positive, and the theorem proves that the infinite product is positive. The count ranges over positive integers `n ≤ X`; `f(n)` may be negative, since divisibility treats either sign alike. Zero is not counted as power-free because every prime power divides zero. The theorem places no monicity, primitivity, or coefficient-height restriction on `f`.
+The pinned Comparator JSON names exactly this one theorem, lists no separate definitions, and permits only `propext`, `Quot.sound`, and `Classical.choice`. The checked type agrees with `Main.lean`: `f` is irreducible over `ℚ`, `4 ≤ f.natDegree`, and `LocallyAdmissible f (f.natDegree - 2)` imply `DensityStatement f (f.natDegree - 2)`. Its supporting definitions are imported unchanged from the pinned [`Model.lean`](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/PowerFree/Model.lean): `PowerFree k a` excludes divisibility of `a` by every prime `k`th power; `LocallyAdmissible` is the strict root-count inequality `rho f (p^k) < p^k`; `localFactor` is `1 - rho f (p^k) / p^k`; and `DensityStatement` contains multipliability of the local factors, positivity of their product, and the little-o count estimate.
+
+`Check.lean` contains the degree-four specialization: `k = 2`, so `DensityStatement f 2` is the positive-density square-free-values result under explicit irreducibility and local-admissibility hypotheses. This is the exact checked downstream example:
+
+```lean
+import PowerFree
+
+#check OAI.QuarticPowerFree.allDegrees
+
+example (f : Polynomial ℤ)
+    (hirr : Irreducible (f.map (Int.castRingHom ℚ)))
+    (hdegree : f.natDegree = 4)
+    (hlocal : OAI.QuarticPowerFree.LocallyAdmissible f 2) :
+    OAI.QuarticPowerFree.DensityStatement f 2 := by
+  have hdeg : 4 ≤ f.natDegree := by omega
+  simpa [hdegree] using
+    OAI.QuarticPowerFree.allDegrees f hirr hdeg (by simpa [hdegree] using hlocal)
+
+#print axioms OAI.QuarticPowerFree.allDegrees
+```
+
+`DensityStatement` contains convergence of the local-factor product, positivity of its value, and the asymptotic `count f k X = densityConstant f k * X + o_f(X)` for each fixed `f` and `k` (with `k = natDegree f - 2` in the main theorem). It does not assert an estimate uniform over varying `f`. The local factor is `1 - rho f (p^k) / p^k`; local admissibility makes every factor positive, and the theorem proves that the infinite product is positive. The count ranges over positive integers `n ≤ X`; `f(n)` may be negative, since divisibility treats either sign alike. Zero is not counted as power-free because every prime power divides zero. The theorem places no monicity, primitivity, or coefficient-height restriction on `f`.
 
 ## Reusable source components
 
