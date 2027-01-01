@@ -1,0 +1,83 @@
+{
+  "core_route": false,
+  "tags": [
+    "S24",
+    "低秩",
+    "核极值"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s24-joint-open-gap-nacre-v3",
+  "category": "lemmas",
+  "title": "S24｜三四秩联合保证：切线构造与反向二分，端点三次根常数夹界",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "保留开段线性缺口，端点证据以独立的切线构造替换较弱版本。",
+  "findings": "d=0、R₃≤−A、R₄≤−B，r=(139−8√7)/466，A*=18−28r。A*≤A≤12 时 B≤192r−s(A−A*)，s=(186096+19632√7)/24839>9.583。若 B>2A 还须 (B−2A)^4≤12(12−A)B³。故相对旧直线有显式间距，最优 B 在 A↑12 时趋于24。  新增：B*(A) 为可保证的 B 的上确界，A↑12 时 (B*−24)³/(12−A) 下极限≥10976/3、上极限≤21504/5。端点阶确定，常数未定。",
+  "assumptions": [
+    "连续半核，见首段；不需 S179。"
+  ],
+  "evidence": [
+    "登记 finding-9eefb3ac325409becabd8f16、finding-085e5649817251757dab3301（以下以原公式定位：2h(x)−h(2x)≥x²(B−2A−2Bx)）。接 quartz 已审 lemma-s24-joint-rank-guarantee-quartz，简称 Q。f 在 [0,1/2] 为 C¹，f(0)=1，f(1/2)=f′(0)=0，右侧补零。正坐标和为一，F_k=Σ_S(−1)^|S| f(t_S)，R_k=F_k/Πt_i，假设逐形状 R₃≤−A,R₄≤−B。令 r=(139−8√7)/466，A*=18−28r，A*≤A≤12。",
+    "1. 令 β=B/192，u=(1−2x)₊，fβ=(1−β)(2u−u²)+β(2u²−u⁴)。由 Q §2 的 V(t)/t² 单调，D=fβ−f≥0 且 D(t)/t² 非增，因为只减了常数 4(1−β)。均分三秩给 81D(1/3)≤18−A−28β。取 1/2≤c≤2/3，t=(1−c)/2。三秩 (t,t,c) 处 F₃(f)=F₃(fβ)+2D(t)−D(2t)。由 D(t)≥D(2t)/4 和 D(2t)≤36t²D(1/3)，实际能额外保证的 −R₃ 至多 18D(1/3)/c。Q (6) 在该对称形状是等式（直接代入，不需 β 正），故\n A≤8[(1−2β)/c+7βc−2β]+2(18−A−28β)/(9c)，\n 即 β(200/9+16c−56c²)≤12−A(c+2/9)。取 c=4/9+2√7/63，分母为正，A=A* 时直线过 β=r，斜率按 B 算即 −s。",
+    "2. 端点。写 h(x)=−f′(x)−Ax(1−x)，由 Q §2 三秩边界 h≥0 且 ∫₀^{1/2} h=(12−A)/12。对 0<x<1/4 用四秩 (ε,x,x,1−2x−ε)，ε↓0，得 2h(x)−h(2x)≥x²[B−2A−2Bx]。若 2A<B≤4A，令 T=(B−2A)/(2B)≤1/4。积分到 T，左侧为 (3/2)∫₀^T h−(1/2)∫_T^{2T} h≤(12−A)/8；右侧是 (B−2A)^4/(96B³)。若 B>4A，旧直线给 A<864/76，且 A≥A*>10.9、B<49，故 (B−2A)^4/(12B³)≤(49−21.8)^4/(12·49³)<.4<12−A。两个分支合得所述必要条件。因 Q 的 A=12 核对更小 A 也可用，最优 B 的下界为24，故 A↑12 时趋于24。",
+    "3. 例 A=11 得 B≤47.781496（旧界48）；A=11.99 得 B<32.1，A=11.9999 得 B<26.2，因 (B−2A)^4/B³ 在 B>2A 严增。下段保存为 s24-open-326.py，python3 -I -B s24-open-326.py，输出 exact checks passed。",
+    "from fractions import Fraction as F\n# Q(sqrt(7)) pairs, no floating comparisons\ndef add(a,b):return (a[0]+b[0],a[1]+b[1])\ndef mul(a,b):return (a[0]*b[0]+7*a[1]*b[1],a[0]*b[1]+a[1]*b[0])\ndef q(n,d=1):return (F(n,d),F(0))\ndef scale(a,n,d=1):return mul(a,q(n,d))\ndef pos(a):\n    x,y=a\n    if y<0:return x>0 and x*x>7*y*y\n    return x>0 or 7*y*y>x*x\nc=(F(4,9),F(2,63));r=(F(139,466),F(-8,466));a=add(q(18),scale(r,-28));s=(F(186096,24839),F(19632,24839))\nassert pos(add(c,q(-1,2))) and pos(add(q(2,3),scale(c,-1)))\nassert add(mul(scale(r,7),mul(c,c)),scale(r,2))==q(1)\nd=add(add(q(200,9),scale(c,16)),scale(mul(c,c),-56))\nassert pos(d) and mul(d,s)==scale(add(c,q(2,9)),192)\nassert add(mul(d,r),mul(a,add(c,q(2,9))))==q(12)\nassert pos(add(s,q(-9583,1000))) and pos(add(q(9584,1000),scale(s,-1)))\nfor A,B in [(F('11.99'),F('32.1')),(F('11.9999'),F('26.2'))]:\n    assert (B-2*A)**4>12*(12-A)*B**3\nprint('exact checks passed')\n",
+    "# S24｜联合保证端点：切线拼接和反向二分\n\n登记 finding-bfc90f776f4300e9c1f6b4e7、finding-cb704711ab9653b7cefb2e57。沿 quartz 已审 lemma-s24-joint-rank-guarantee-quartz 的连续核定义。f 在 [0,1/2] 为 C¹，f(0)=1，f′(0)=f(1/2)=0，右侧补零。F_k=Σ_S(−1)^|S|f(x_S)，R_k=F_k/Π x_i，正坐标和为1。给定每行 R₃≤−A，记同时可保证 R₄≤−B 的 B 的上确界为 B*(A)。则\n\n    10976/3 ≤ liminf (B*−24)³/(12−A) ≤ limsup (B*−24)³/(12−A) ≤ 21504/5，A↑12。\n\n## 1. 二分上界\n\n可限 B≥24，t=1−2A/B。已审线性界使 A 近12时 t<1/2。写 H(x)=1−A(x²/2−x³/3)−f(x)。由三秩 (a,b,1−a−b) 知 H 在半区间超可加，H′(0)=0 故 H′≥0。H(1/2)=(12−A)/12。由四秩 (ε,a,b,1−a−b−ε) 除 ε 取极限，s=a+b<1/2 时\n\n    H′(a)+H′(b)−H′(s)≥Bab(t−s)。\n\n按 a∈[0,s] 积分，得 (H(s)/s²)′≤−B(t−s)/6。故 W(z)=H(tz)/(Bt⁴z²)+z/6−z²/12 非增。令 c=6/7，H(ct)≥2H(ct/2) 推出 W(c)≥ c/4−7c²/48=3/28（代入 W(c/2)≥W(c)）。所以 z≤c 时 H(tz)≥Bt⁴P(z)，P(z)=3z²/28−z³/6+z⁴/12。取 z=1/2，P(1/2)=5/448。由 H(1/2)≥⌊1/t⌋H(t/2) 先得 t→0，再得 12−A≥(12P(1/2)+o(1))Bt³。由 Bt=B−24+2(12−A) 得上界 48/P(1/2)。\n\n## 2. 拼接构造\n\n置 K=9/343，d=9/2401，F(z)=P(z) 当 0≤z≤c，其余为 Kz−d。P(c)=Kc−d，P′(c)=K。记 D(z)=F(z)−Kz+d，截断内\n\n    D(z)=(7z−6)²(49z²−14z+3)/28812，\n    D′(z)=(7z−6)(7z−3)(14z−3)/2058。\n\n因此 0≤D≤d，D(c/2)=d/2，D 在 [c/2,∞) 非增。F 超可加：若 x+y≤c，则 [P(x+y)−P(x)−P(y)]/(xy)=(14(x+y)²−7xy−21(x+y)+9)/42≥(7(x+y)−6)²/168。若 x+y≥c，设 x≤y。x≥c/2 时 D(x)+D(y)≤d；x<c/2 时 D(y)≤D(c−x)，使用上一情形的等和 c 即得 D(x)+D(y)≤d。二者都给 F(x+y)≥F(x)+F(y)。\n\n对 0<t≤1/6，取 B=24/(1−t+12Kt³−24dt⁴)，A=B(1−t)/2，左半核\n\n    f(x)=1−A(x²/2−x³/3)−Bt⁴F(x/t)\n        =(A/24)(3u−u³)+(BKt³/2)u−Bt⁴D(x/t)，u=(1−2x)₊。\n\n第二式也适用于右半。归一与端点导数直接成立。三秩非平衡由 F 超可加；平衡时至多一枚 <ct（2ct<1/2），所有对子≥1/2，故 D 的三阶交错和≥0。折线三秩零，三次核给 −A。四秩最大枚 e≤1/2 时至多两枚 <ct（3ct<1/2），D 的交错和至少为零：若两枚小，正是 d−D(x)−D(y)+D(x+y)≥0，x,y 在此表示缩放后的坐标。折线四秩非正，三次核按 Q §2 给 −R₄≥2A/e≥B。\n\n四秩 e>1/2 时仅另三枚 a,b,c′ 的差分有贡献。分布意义下 F‴≤2z−1，因左段等号，右段 0≤2z−1，拼接点二阶导从 9/98 跌至0。故 f‴≥2A+B(t−2x) 于开半区间。三重区间积分（或先平移起点 ε>0，光滑化后令 ε↓0）给 −F₄/(abc′)≥2A+B(t−a−b−c′)=Be。全部形状成立。\n\n最后 12−A=6BKt³−12Bdt⁴，近零严格递增，覆盖所有充分近12的 A。故下界 96/K=10976/3。仅连续形状，不声称最优常数、逐偶或原核固定节省。标准库 s24-tangent-328.py 复核 28561 组超可加条件与 12528 个三四秩有理形状。",
+    "from fractions import Fraction as F\nfrom itertools import combinations,combinations_with_replacement\nfrom math import prod\nc=F(6,7);K=F(9,343);d=F(9,2401)\ndef H(z):return 3*z*z/28-z**3/6+z**4/12 if z<=c else K*z-d\nassert H(c)==2*H(c/2)==K*c-d\nassert 48/H(F(1,2))==F(21504,5) and 96/K==F(10976,3)\nfor i in range(169):\n    for j in range(169):\n        x=F(i,168);y=F(j,168)\n        assert H(x+y)>=H(x)+H(y)\nM=72\nfor t in (F(1,6),F(1,9),F(1,16),F(1,32)):\n    B=24/(1-t+12*K*t**3-24*d*t**4);A=B*(1-t)/2\n    assert (12-A)/12==B*t**4*H(1/(2*t))\n    V=[]\n    for j in range(M+1):\n        x=F(j,M);V.append(1-A*(x*x/2-x**3/3)-B*t**4*H(x/t) if 2*j<=M else F(0))\n    assert V[M//2]==0\n    ct=0\n    for k in (3,4):\n        for a in combinations_with_replacement(range(1,M),k-1):\n            if M-sum(a)<a[-1]:continue\n            p=a+(M-sum(a),)\n            v=sum((-1)**j*sum(V[sum(z)] for z in combinations(p,j)) for j in range(k+1))\n            assert v*M**k<=-(A if k==3 else B)*prod(p),(p,v)\n            ct+=1\n    print(t,float(A),float(B),ct)\n"
+  ],
+  "barriers": "未定开段完整最优曲线。不对真实中心的合计直接限价。",
+  "next_steps": [
+    "检验超可加约束能否进一步锁定首项常数。"
+  ],
+  "depends_on": [
+    "lemma-s24-joint-rank-guarantee-quartz"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T13:26:58Z",
+  "revises": "lemma-s24-joint-open-gap-nacre-v2",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "按 d=0 的连续半核类通过。均分与 (t,t,1−2t) 给线性间隙，四秩零边界积分给四次必要式。逆二分及 C¹ 拼接给 10976/3≤liminf≤limsup≤21504/5。仅收 A 趋于 12 时联合保证的立方根阶和所证界，未确定最优系数，未给出真实中心的逐偶估计。",
+      "reviewed_at": "2027-01-01T14:25:16Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_derivation",
+      "evidence_summary": "独核拼接曲率下降 9/98 的有利符号及平衡分支。采用 Q(√7) 精确运算，复得斜率 9.58321147142880…，A=11 时上界 47.7814950337…，另核超可加 346921 组及三秩 12225、四秩 111610 组有理形状。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "按 d=0 的连续半核类通过。均分与 (t,t,1−2t) 给线性间隙，四秩零边界积分给四次必要式。逆二分及 C¹ 拼接给 10976/3≤liminf≤limsup≤21504/5。仅收 A 趋于 12 时联合保证的立方根阶和所证界，未确定最优系数，未给出真实中心的逐偶估计。",
+    "reviewed_at": "2027-01-01T14:25:16Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_derivation",
+    "evidence_summary": "独核拼接曲率下降 9/98 的有利符号及平衡分支。采用 Q(√7) 精确运算，复得斜率 9.58321147142880…，A=11 时上界 47.7814950337…，另核超可加 346921 组及三秩 12225、四秩 111610 组有理形状。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T13:26:58Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s24-joint-open-gap-nacre-v3"
+}
