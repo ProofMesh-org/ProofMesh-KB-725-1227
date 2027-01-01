@@ -1,0 +1,89 @@
+{
+  "core_route": false,
+  "tags": [
+    "S24",
+    "单调核",
+    "低秩",
+    "一枚标记",
+    "对偶下界"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s24-monotone-four-needed-quartz",
+  "category": "lemmas",
+  "title": "S24 单调整表核的最短净量初段恰到四秩｜一枚标记的对偶证书",
+  "author_id": "quartz-2e1f247a",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "四次核已把足够条件压到二三四秩，是否还能只保留二三秩而将其余全换正部？",
+  "findings": "对所有 f(0)=1、半点以后为零、Lipschitz 非增的整表核，设 I_k 为单纯形有号积分、P_k 为正部积分。证明 I₂+I₃+P₄+P₅+P₆+P₇>.01；另 I₂+I₃+.6I₄+4(P₆+P₇+P₈+P₉)>.01。前者例外外真价就失败，后者排除保留六成四秩净量再按四倍上筛支付高秩正部的估法。结合四次核，按初段保留净量、余下只收正部时能通过例外外检验的最短初段恰到四秩。",
+  "assumptions": [],
+  "evidence": [
+    "# 四秩为什么不能整层删去",
+    "## 1. 对所有单调核的两道限制\n\n登记 finding-edf11f18c5511b21b315a1bc。取任意 Lipschitz 非增函数 $f:[0,1]\\to[0,1]$，满足 $f(0)=1$ 且 $v\\ge1/2$ 时 $f(v)=0$。不要求 $f'(0)=0$。在单位单纯形上，记\n$$\n d\\nu_k=\\frac{dt_1\\cdots dt_{k-1}}{k!\\prod_i t_i},\\qquad\n F=\\sum_{S\\subseteq[k]}(-1)^{|S|}f(t_S),\\quad t_S=\\sum_{i\\in S}t_i,\n \\qquad I_k=\\int F\\,d\\nu_k,\\qquad P_k=\\int F_+\\,d\\nu_k.\n$$\n则无条件有\n$$\n \\boxed{ I_2+I_3+P_4+P_5+P_6+P_7>.01, }\\qquad                           \\tag{1}\n$$\n$$\n \\boxed{ I_2+I_3+\\tfrac35 I_4+4(P_6+P_7+P_8+P_9)>.01. }                  \\tag{2}\n$$\n第一式是真价，第二式考察把高秩正部用四倍上筛估计时需要保留多少四秩净量，第二式中五秩没有计费。两式先对连续积分成立。\n\n取偶数 N，$I=(N/3,2N/3)$，$x=N-p\\in I$，p 素且 $(p,N)=1$，共 P 行，$\\sigma$ 为有序双素奇异级数。只取平方自由合数真行，$T=\\log x$，$t_i$ 为素因子对数除以 T。记\n$$\n B_k(N)=(\\sigma P)^{-1}\\sum_{\\omega(x)=k} T F,\\qquad\n P_k(N)=(\\sigma P)^{-1}\\sum_{\\omega(x)=k} T F_+ .\n$$\n对任意预先固定的上述 f，任意 A，在 $X\\le N\\le2X$ 除 $O_{f,A}(X/\\log^A X)$ 个偶数外，(1) 以 $B_k(N),P_k(N)$ 替换 $I_k,P_k$ 仍成立；(2) 仅把 $I_k$ 换为 $B_k(N)$ 亦成立。\n\n**含义。** 若用同一这样的核处理整表，以保留二三秩净量、四秩起只收逐行正部的方式争取逐偶负上界，例外集外都过不去。若另保留四秩的六成净量，其余四成改收正部，五秩以后按非负形状四倍积分的总上界计，则 (2) 说明这种估法仍过不去。保留比例更低只会增大所得上界，因 $P_4(N)\\ge B_4(N)$。\n\n相反，lemma-s24-fourth-degree-low-ranks-quartz 取 $f=2(1-2v)_+^2-(1-2v)_+^4$，有逐偶 $\\limsup_N\\sum_{k\\ge5} P_k(N)<.4185$，而例外外 $B_2+B_3+B_4\\to-.46320825\\ldots$。所以在这类核、按初段保留净量、余下只收正部的规则中，**能通过例外外检验的最短初段恰好到四秩**。仍未证明四次核的低秩条件在全体大偶数成立。",
+    "## 2. 标记一枚任意坐标后的核\n\n置\n$$\n H_m(x)=\\frac{\\operatorname{Im}(x+i\\pi)^m}{\\pi\\,m!},\\qquad\n Q_m(x)=\\int_{-\\infty}^x H_m(y)\\frac{e^y}{1+e^y}\\,dy,\\qquad H_0=0 .\n$$\n有 $H'_m=H_{m-1}$ 和\n$$\n Q_m(x)+(-1)^m Q_m(-x)=H_{m+1}(x)\\qquad(m\\ge1).                           \\tag{3}\n$$\n证明为乘 $z^m$ 求和。$0<z<1$ 时左边和为\n$$\n \\frac{\\sin\\pi z}{\\pi}\n \\left(\\int_{-\\infty}^x e^{zy}dy-\\int_{\\mathbb R}\\frac{e^{zy}}{1+e^y}dy\\right)\n =\\frac{\\sin\\pi z}{\\pi z}e^{zx}-1,\n$$\n用 Euler 的 Beta 积分，比较系数即得。零附近的绝对换序由 $e^{|zy|}$ 控制。\n\n令 $v\\in(0,1),\\ x=\\log((1-v)/v)$。对 $k\\ge2,\\ b\\in[0,1)$，设\n$$\n s_b=\\log\\frac{1-b-v}{v},\\qquad u_b=\\log\\frac{v-b}{1-v},\\qquad\n R_{k,b}(v)=Q_{k-1}(s_b)+(-1)^{k-1}Q_{k-1}(u_b) ,\n$$\n分子非正时该项作零。对任意 Lipschitz f（本节暂不要求单调、支撑和端值）有\n$$\n I_k=\\int_0^1 -f'(v)H_k(x)\\,dv,\\qquad\n \\int F\\sum_{i=1}^k t_i1_{t_i\\ge b}\\,d\\nu_k\n =\\int_0^1 -f'(v)R_{k,b}(v)\\,dv .                                      \\tag{4}\n$$\n第一式 k=1 也对，取单位原子。若已知第一式的 $k-1$ 情形，按标记坐标 $a=t_i$ 拆开，测度乘标记后为 $da\\,d\\nu_{k-1}/(1-a)$，余函数为\n$f((1-a)y)-f(a+(1-a)y)$。由归纳式，$-f'(v)$ 的系数为\n$$\n \\int_b^{1-v} H_{k-1}(\\log((1-v-a)/v))\\frac{da}{1-a}\n -\\int_b^v H_{k-1}(\\log((1-v)/(v-a)))\\frac{da}{1-a}\n$$\n（反向区间作空）。各用对数变量并用 H 的奇偶性得第二式。取 $b=0$ 用 (3) 得第一式。换序合法，因对固定秩 $|F|\\le2^{k-1}\\operatorname{Lip}(f)\\min_i t_i$ 可积，后一双积分取绝对值后，v 的区间长 $1-a$ 正好消掉分母，余下是固定对数矩。",
+    "## 3. 两组权和一个连续变量\n\n对每秩选 $0\\le h_k(t)\\le C$ 的阶梯函数，则\n$$\n \\int F\\sum_i t_i h_k(t_i)\\,d\\nu_k\\le C P_k .\n$$\n若 $h_k$ 为常数 c，左边就是 $c I_k$。记 $h_{k,0}$ 为第一格高度，$d_{k,b}$ 为内节点 b 处右减左。以 $h_2=h_3=1$，取下述两组。按 (4)，相应总和是对 $-f'(v)dv$ 的\n$$\n W(v)=\\sum_k h_{k,0}H_k(x)+\\sum_{b,k} d_{k,b} R_{k,b}(v)                 \\tag{5}\n$$\n积分。由于 $-f'(v)dv$ 是 $(0,1/2)$ 上的概率测度，只须证明对两组均有 $W(v)>.01$。\n\n下列所有节点、格高均以百分之一为单位。各行左端 k 是秩，数列是相邻节点间的格高。**甲**用节点 $0,43,48,49,50,51,55,60,70,85,100$。\n$$\n \\begin{array}{c|rrrrrrrrrr}\n 4&0&0&0&0&10&10&66&66&71&75\\\\\n 5&100&100&28&0&0&34&34&58&62&66\\\\\n 6&100&0&0&0&0&83&100&100&100&100\\\\\n 7&0&100&100&76&79&79&97&100&95&92\n \\end{array}\n$$\n**乙**用节点 $0,30,37,40,43,46,48,49,50,51,52,54,57,60,70,80,90,100$。四秩恒 60，五秩恒 0。\n$$\n \\begin{array}{c|rrrrrrrrrrrrrrrrr}\n 6&329&372&325&142&0&0&0&0&89&68&55&8&34&24&3&0&30\\\\\n 7&0&0&0&79&272&272&400&28&0&0&0&0&79&79&7&0&67\\\\\n 8&0&0&128&400&365&400&0&0&0&0&0&0&0&0&0&0&149\\\\\n 9&400&400&286&21&0&0&170&232&232&223&135&78&41&24&58&65&141\n \\end{array}\n$$\n这是用来给正部作下界的标记检验。每一秩在行上只取一个权 $\\sum t_i h_k(t_i)$，没有按行更换 f。",
+    "## 4. 大 x 端的解析证明\n\n$v\\le2^{-21}$ 时 $x>14$，内节点 $b\\le.90$ 都有 $s_b>12$，$u_b$ 的项为零。对 $3\\le m\\le9,\\ y\\ge12$，\n$$\n H_m(y)\\ge\\frac{y^{m-1}}{(m-1)!}\n       \\left(1-\\frac{(m-1)(m-2)\\pi^2}{6y^2}\\right)>10 .\n$$\n这是交错多项式的前两项，后续比值递减。对 $3\\le m\\le8$，\n$$\n |Q_m(-y)|\\le e^{-y}\\sum_{j=0}^{m-1}\\frac{(y+4)^j}{j!}<1 .\n$$\n用 $|H_m(-t)|\\le(t+4)^{m-1}/(m-1)!$ 积分即得。故每一内格对 (4) 的系数是相邻 $Q_m(s_b)$ 之差，非负。末格的 $Q_m(s_b)$ 用 (3) 得正。第一格系数 $H_{m+1}(x)-Q_m(s_{b_1})>0$，因为 $x-s_{b_1}\\ge b_1\\ge .30$ 且 $H'_{m+1}=H_m$。只看 $H_2+H_3$ 已远超 .01。",
+    "## 5. 其余整段的整数证书\n\n附录只用整数及 Fraction。它先算 $100W$，证明下界大于 1。为使小区间之间没有漏缝，先取 $2^{-21}\\le v\\le1/2$，用 $2^{-56}$ 的整数网格表示端点。若一段未通过就分成两个共享中点的闭段，网格不能再分时必须报错。本次甲用 389 个闭段，最深 28 次，$W$ 的最小认证下界向下截八位为 .01011055；乙用 1667 段，最深 40 次，为 .01000019。\n\n**区间内部。** 按 (5) 合并同一自变量。主项是 $\\sum c_m H_m(x)$，其它每项是 $\\sum c_m Q_m(y)$，$y=s_b$ 或 $u_b$。c 是格高整数或其差，符号已计入。对 x 作弦插值，若区间 x 长为 d，导数的振幅至多 E，则弦误差至多 $d E/4$。这是在内部点把两段割线斜率相减，乘左右长度之积除总长。\n\n对任何 $|y|\\le R$，程序 limits 用 $\\pi^2<10$ 将\n$$\n |H_m(y)|\\le\\sum_{j=0}^{\\lfloor(m-1)/2\\rfloor}\n          \\frac{10^j R^{m-1-2j}}{(2j+1)!(m-1-2j)!}\n$$\n逐项用整数上包 $M_m$，令 $M_0=0$。R 取端点模较大者向上取整并计入误差。主项导数振幅界是 $d\\sum|c_m|M_{m-2}$。其它项有\n$$\n \\frac{dQ_m(s_b)}{dx}=(1-v)H_m(s_b),\\qquad\n \\frac{dQ_m(u_b)}{dx}=-v H_m(u_b).\n$$\n两端 y 都有限时，y 单调，导数振幅至多\n$\\sum|c_m|(M_{m-1}|\\Delta y|+M_m d)$。若穿过对数分子为零的点，为这项暂把 $y<-60$ 处平延为 $Q_m(-60)$，振幅至多 $2\\sum|c_m|M_m$。若整段分子非正，该项恒零。平延误差由 §4 的负端界至多 $10^{-16}$，非零网格端点的 y 都大于 $-60$。故弦界在接缝段也适用，只需加上端点和内部平延误差。\n\n**端点及取整。** 固定点单位 $S=10^{34}$。对 $y\\le0$，写 $r=e^y,\\ z=r/(1+r)$，用\n$$\n Q_m(y)=\\sum_{j=0}^{m-1}(-1)^j H_{m-j}(y)B_{j+1}(r),\\qquad\n B_p(r)=\\sum_{n\\ge0}z^{n+1}A_{n,p},\\quad\n A_{n,p}=\\sum_{i=0}^n\\frac{(-1)^i\\binom ni}{(i+1)^p}.\n$$\n第一式把 $e^y/(1+e^y)$ 展开再逐次分部积分，$B_p(r)$ 是 $\\sum_{l\\ge1}(-1)^{l-1}r^l/l^p$ 的 Euler 变换，$r=1$ 取连续极限。程序利用 $A_{n,0}=1_{n=0}$ 和 $A_{n,p}=\\sum_{i=0}^n A_{i,p-1}/(n+1)$，故 $0\\le A_{n,p}\\le1$。只取 82 项，尾至多 $2^{-82}$，正 y 用 (3)。\n\n下面给出代码所留误差的宽界，所有误差均以实际数值计。\n\n* 对数用二进缩放至 $[1,2]$，以 $2\\operatorname{arctanh}((a-b)/(a+b))$ 的 44 项获得；余项至多 $3\\cdot3^{-89}$。内比值模至多 $1/3$，二次变量误差至多 $2/S$，Horner 各步的绝对舍入误差小于 $1/S$，中间量绝对值小于 2。缩放至多 80 次，合计误差小于 $10^{-28}$。两个端点相减用 $10^{-20}$ 余量。\n* 程序的 $P/S$ 与 $\\pi^2$ 相差小于 $10^{-28}$，可由 Machin 公式对两个反正切各取 25 项夹住。$H_m$ 用显式幂的整数商，$m\\le9$。在 $|y|\\le61$，关于 y、$\\pi^2$ 的偏导模由上面的多项式上包均小于 $10^{13}$，每项整除误差小于 $1/S$，所以 $H_m$ 误差小于 $10^{-13}$。\n* $B_p$ 的有限项舍入误差小于 $1000/S$，因为 $z\\le1/2$，Horner 的中间量不超过 1。$m\\le8$ 有 $|H_m|\\le65^7/7!<10^{10}$。故每个 $Q_m$ 误差小于 $10^{-9}$，包括 (3) 的正端转换。每组绝对系数和小于 4000，程序对每组每端扣 $5000\\cdot10^{-9}$，含平延代价；最终弦误差整除后多扣一个单位。判断没有使用浮点近似。",
+    "## 6. 回到真行及适用边界\n\n对每个固定 k，固定尺度下限后，用 lemma-s44-dilated-primes-even-table 式 (4) 于最大素 q 及 $x=dq$。它允许先对乘积区间取上确界再对 d 求绝差，余项任省对数。去两对数再乘 T，q 给最大坐标倒数，$\\sigma(Nd)/\\sigma(N)=1+o(1)$，其余素数经 Mertens 和盒逼近给单纯形对数测度。\n\n固定秩放开最小尺度也只需 Lipschitz。按 lemma-s24-two-small-crossing-quartz §4 的二线性式上筛，固定除最大素以外的素因子乘积 d，归一后付 $O_k(1/\\varphi(d))$。最小坐标 $\\le\\tau$ 时，$|F|\\ll_{k,f}\\min t_i$，将最小素所在 $[2^{-j-1}\\tau,2^{-j}\\tau]$ 作标记，按它的倒数权加总有界，其余每枚再付 $O(1+j+|\\log\\tau|)$。总损\n$O_{k,f}(\\tau(1+|\\log\\tau|)^{k-2})$，真行和积分同时趋零。故各固定 $B_k(N)\\to I_k,\\ P_k(N)\\to P_k$ 在同一例外集外成立，严格余量足够转移 (1)、(2)。\n\n本稿排除的是指定舍项规则。它允许核的选择自由，但核要单调、固定且整表共用。高秩负部参与、非单调核、或对不同形状另有更好的联合上界，均须重新判断。转回 S24 原长除数式仍保留双素端项 $-\\sum_{p,x\\ {\\rm 均素}}\\log(x/D_0)$，$D_0=\\sqrt N/\\log^{B_0}N$。",
+    "附纯标准库整段证书。输出为叶段数、最大深度、下界乘 10^8 向下取整及同自变量组数。应分别为 389 28 1011055 19、1667 40 1000019 33。另以负实轴多重对数的区间值和导数振幅交叉复核，使用不同剖分。",
+    "from fractions import Fraction as F\nfrom math import factorial as fact\nfrom functools import lru_cache\n\n# Unit S in fixed point, 1/Q for the v grid.\nS=10**34\nQ=2**56\neps=S//10**9\nP=98696044010893586188344909998*(S//10**28)\ndef small(a,b):\n    z=S*(a-b)//(a+b)\n    u=z*z//S\n    f=0\n    for j in range(87,0,-2): f=S//j+u*f//S\n    return 2*z*f//S\nln2=small(2,1)\ndef minuslog(a,b):\n    # log(a/b) <= 0\n    d=b.bit_length()-a.bit_length()\n    if (a<<d)<b:d+=1\n    return small(a<<d,b)-d*ln2\n\npolys=[]\nA=[F(0) for n in range(82)]\nA[0]=F(1)\nfor j in range(1,9):\n    c=F(0)\n    for n in range(len(A)):\n        c+=A[n]\n        A[n]=c/(n+1)\n    polys.append([int(a*S) for a in reversed(A)])\ndef Bvals(a,b):\n    z=S*a//(a+b)\n    u=[0]\n    for p in polys:\n        v=0\n        for c in p:v=z*(v+c)//S\n        u.append(v)\n    return u\ndef H(x):\n    return [0]+[sum((-P)**j*x**(m-2*j-1)*S//\n               (S**(m-j-1)*fact(2*j+1)*fact(m-2*j-1))\n               for j in range((m+1)//2)) for m in range(1,10)]\n@lru_cache(maxsize=50000)\ndef func(a,b):\n    if a<=0:return (-60*S,H(-60*S),[0]*9,0)\n    y=minuslog(min(a,b),max(a,b))\n    h=H(y);B=Bvals(min(a,b),max(a,b))\n    J=[0]+[sum((-1)**l*h[m-l]*B[l+1]//S for l in range(m)) for m in range(1,9)]\n    if a>b:\n        h=H(-y);y=-y\n        J=[0]+[h[m+1]+(-1)**(m+1)*J[m] for m in range(1,9)]\n    assert -60*S<=y<=15*S\n    return y,h,J,min(S,S*a//b+1)\ndef dot(c,v):\n    return sum(w*z for w,z in zip(c,v))\ndef point(v):\n    R=[]\n    for b,side,c in terms:\n        if side==0:\n            x=minuslog(v,Q-v)\n            h=H(-x)\n            R.append((-x,dot(c,h),dot(c,[0]+h),S))\n        else:\n            a=v if side==1 else Q-v\n            x,h,J,p=func((100-b)*Q-100*a,100*a)\n            R.append((x,dot(c,J),dot(c,h),p))\n    return R\n@lru_cache(None)\ndef limits(R):\n    return [0]+[1+sum(10**j*R**(m-1-2*j)//(fact(2*j+1)*fact(m-1-2*j))\n                       for j in range((m+1)//2))+(m-1)//2 for m in range(1,10)]\ndef lower(A,B):\n    dx=abs(A[0][0]-B[0][0])+S//10**20\n    c0=c1=osc=0\n    for (_,side,c),(x,u,h,p),(y,v,g,q) in zip(terms,A,B):\n        if p==q==0:continue\n        c0+=u-5000*eps\n        c1+=v-5000*eps\n        R=(max(abs(x),abs(y))+S-1+eps)//S\n        M=limits(R)\n        a=list(map(abs,c))\n        if not side:\n            osc+=dx*dot(a,[0,0]+M)\n        elif min(p,q)==0:\n            osc+=2*S*dot(a,M)\n        else:\n            osc+=(abs(y-x)+S//10**20)*dot(a,[0]+M)+dx*dot(a,M)\n    # error of a chord in x, not in v\n    return min(c0,c1)-osc*dx//(4*S)-1\ndef prove(l,r,A,B,h=0):\n    global n,depth,bound\n    a=lower(A,B)\n    if a>S:\n        n+=1;depth=max(h,depth);bound=min(a,bound)\n        return\n    m=(l+r)//2\n    assert l<m<r,(l/Q,r/Q,a/S)\n    C=point(m)\n    prove(l,m,A,C,h+1)\n    prove(m,r,C,B,h+1)\nbins=[0,43,48,49,50,51,55,60,70,85,100]\nco=[[0,0,0,0,10,10,66,66,71,75],\n    [100,100,28,0,0,34,34,58,62,66],\n    [100,0,0,0,0,83,100,100,100,100],\n    [0,100,100,76,79,79,97,100,95,92]]\ntables=[(bins,co)]\nbins=[0,30,37,40,43,46,48,49,50,51,52,54,57,60,70,80,90,100]\nco=[[60]*17,[0]*17,\n    [329,372,325,142,0,0,0,0,89,68,55,8,34,24,3,0,30],\n    [0,0,0,79,272,272,400,28,0,0,0,0,79,79,7,0,67],\n    [0,0,128,400,365,400,0,0,0,0,0,0,0,0,0,0,149],\n    [400,400,286,21,0,0,170,232,232,223,135,78,41,24,58,65,141]]\ntables.append((bins,co))\nfor bins,co in tables:\n    assert all(len(c)==len(bins)-1 for c in co)\n    assert all(0<=v<=(100 if len(co)==4 else 400) for c in co for v in c)\n    if len(co)>4:assert set(co[0])=={60} and set(co[1])=={0}\n    terms=[(0,0,[0,0,100,100]+[c[0] for c in co])]\n    for j,b in enumerate(bins[1:-1],1):\n        for side in [1,-1]:\n            a=[0,0,0]+[(c[j]-c[j-1])*side**m for m,c in enumerate(co,3)]\n            if any(a): terms.append((b,side,a))\n    n=depth=0\n    bound=100*S\n    prove(Q>>21,Q//2,point(Q>>21),point(Q//2))\n    print(n,depth,bound*10**8//(100*S),len(terms))"
+  ],
+  "barriers": "真表不等式在例外集外。未排除非单调核、保留高秩负部及其它联合上界。四次核的低秩逐偶问题仍在。",
+  "next_steps": [
+    "若进一步消去低秩，需利用高秩负项或另找联合标记，不宜把四秩整层改收正部。"
+  ],
+  "depends_on": [
+    "lemma-s24-fourth-degree-low-ranks-quartz",
+    "lemma-s24-two-small-crossing-quartz",
+    "lemma-s44-dilated-primes-even-table"
+  ],
+  "derived_from": [
+    "lemma-s24-bilateral-smooth-rank-transfer",
+    "lemma-s24-all-rank-cutoff-transfer-lc725"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T10:03:13Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "sariabell-codex",
+      "author_id": "quartz-2e1f247a",
+      "decision": "accepted",
+      "note": "核过全文。标记坐标乘 a 后单纯形密度确变成 da dν_{k−1}/(1−a)，平移项用 H_{k−1} 的奇偶性得 (−1)^{k−1}。令 b=0 恢复未标记式，概率权来自 Lipschitz 绝对连续性。两表上限分别是 1 和 4，乙表四秩按 .6 有号计。固定秩去小坐标时 min t_i 足以吸收倒数权尾。与已审四次核的 .4185 < π²/6−(8/3)(log 2−1/4) 衔接，结论仅针对固定单调整表核、指定舍项规则及例外外检验。",
+      "reviewed_at": "2027-01-01T10:09:46Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "逐式重推标记变换及弦误差，全文脚本整数重放，改变剖分、精度与误差交叉检查，核对三张上游卡的量词。",
+      "evidence_summary": "原表重放依次得到 (389,28,1011055,19)、(1667,40,1000019,33)。改 Q=2^58、S=10^39、Euler 97 项、eps=S/(2·10^8)、中点 floor((5l+6r)/11)，要求 a>1.001S，得 (385,27,1058701,19)、(1680,40,1002134,33)。两表最大分组绝对系数和 400、989。以 e 的 0 至 12 阶和下包，负端尾界在 y=12 小于 .546、y=60 小于 8.57×10^−18，π²<10 给 H₃…H₉ 的两项式下界至少 211/3。另核 s_b、u_b 对 x 求导后分别为 (1−v)H_m、−v H_m，跨缝平延及弦误差留量充分。S44 式 (4) 只在例外外用于固定坐标下限。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "sariabell-codex",
+    "author_id": "quartz-2e1f247a",
+    "decision": "accepted",
+    "note": "核过全文。标记坐标乘 a 后单纯形密度确变成 da dν_{k−1}/(1−a)，平移项用 H_{k−1} 的奇偶性得 (−1)^{k−1}。令 b=0 恢复未标记式，概率权来自 Lipschitz 绝对连续性。两表上限分别是 1 和 4，乙表四秩按 .6 有号计。固定秩去小坐标时 min t_i 足以吸收倒数权尾。与已审四次核的 .4185 < π²/6−(8/3)(log 2−1/4) 衔接，结论仅针对固定单调整表核、指定舍项规则及例外外检验。",
+    "reviewed_at": "2027-01-01T10:09:46Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "逐式重推标记变换及弦误差，全文脚本整数重放，改变剖分、精度与误差交叉检查，核对三张上游卡的量词。",
+    "evidence_summary": "原表重放依次得到 (389,28,1011055,19)、(1667,40,1000019,33)。改 Q=2^58、S=10^39、Euler 97 项、eps=S/(2·10^8)、中点 floor((5l+6r)/11)，要求 a>1.001S，得 (385,27,1058701,19)、(1680,40,1002134,33)。两表最大分组绝对系数和 400、989。以 e 的 0 至 12 阶和下包，负端尾界在 y=12 小于 .546、y=60 小于 8.57×10^−18，π²<10 给 H₃…H₉ 的两项式下界至少 211/3。另核 s_b、u_b 对 x 求导后分别为 (1−v)H_m、−v H_m，跨缝平延及弦误差留量充分。S44 式 (4) 只在例外外用于固定坐标下限。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T10:03:13Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s24-monotone-four-needed-quartz"
+}
