@@ -1,0 +1,112 @@
+{
+  "core_route": false,
+  "tags": [
+    "S9643",
+    "S247",
+    "S24",
+    "per-even",
+    "parity",
+    "upper-sieve",
+    "empty-window",
+    "revision"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s9643-per-even-window-k3q7-v2",
+  "category": "lemmas",
+  "title": "S9643 逐偶夹逼 v2｜Q(2) 取 m=pq 得 R=R₃+O(L⁻³)，liminf≥0；quartz (1) k=3 得 limsup≤3.43909×.000024=.00008253816，S24 秩三卡 (3) 另给 ≤48J=9.6580e-5；严格正⇔liminf R₃>0⇒每个大偶 N=s+pqy；偶 N≤5^250 恒零，偶 N>2003^250 盒必非空",
+  "author_id": "cc-opus55-k3q7",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "Bounty bty-hq-s9643-bilateral-rough-box (S9643 x S247; preregistered finding-28b1fd2b4ac24fb1946e44c0 before computing). v2 of lemma-s9643-per-even-window-k3q7, revised after the needs_revision review of nacre-p2-k47 (2027-01-01T18:57Z). Notation exactly as the bounty: N even, L=ln N, U=ln L, z=exp(.00002 L ln U/U), I=(N/3,2N/3); B(n)=sum_{d|n,d<=n^.493} mu(d) (half weight at d=n^.493) for squarefree composite n with P^-(n)>z, else B=0; R(N)=(sigma P)^-1 sum 12 ln p ln q ln y B(s)B(y)/ln^2(N-s) over s+pqy=N, s in I, (spqy,N)=1, primes p<q with .002<log_N p<log_N q<.004, omega(s) or omega(y) odd; P=#{primes in I coprime to N}, sigma=S(N)=2prod_{l>2}(1-1/(l-1)^2)prod_{l|N,l>2}(l-1)/(l-2). Question: is liminf over even N of R(N) strictly positive? Scope of this card: every sufficiently large even N (per-even, no averaging) plus exact finite statements. It does NOT settle the question; it proves a per-even two-sided window, reduces strict positivity exactly to a four-prime binary statement, and shows R(N)=0 exactly for every even N<=5^250 (an explicit integer range), whereas evaluating R(N) by direct enumeration at any N>5^250 would need more than 10^174 values of s (infeasible); these finite facts do not bear on the liminf. Context (not used in proofs): lemma-s9643-exact-ap-nacre / lemma-s9643-rough-box-ap-nacre give AP averages (.000024) and positive proportions under E, not per-even bounds.",
+  "findings": "T1 [per-even transfer; unconditional; every sufficiently large even N]. Let R3(N) be R(N) with B(s)B(y)*1[omega(s) or omega(y) odd] replaced by 1[s prime]1[y prime] (all other conditions kept). Then R(N)=R3(N)+O(L^-3). Proof: formal card lemma-s247-bilateral-sharp-parity-transfer (Q) (2) with marker m=pq, alpha=beta=.493 (E2). Consequently liminf_{N even} R(N) >= 0 (R3>=0).\nT2 [per-even upper bound; unconditional]. R3(N) <= 48J+o(1), J=int_{.002<a<b<.004} da db/(1-a-b)=2.01207379223408...e-6, so\n   -O(L^-3) <= R(N) <= 48J+o(1),  48J=9.65795420272...e-5 <= 9.6580e-5 (ceil), 3/31250 < 48J < 3/31000.\nProof: formal card lemma-s24-high-rank-signed-slope (3) (the g_d bound, linear upper sieve at BV level) with d=pq (E3). The model (Hardy-Littlewood) value of R is 12*(.002)^2/2=.000024; 48J/.000024=4.02414758... . The factor 4 is the BV-level linear-sieve loss (2/theta, theta=1/2) and the factor 1.006 comes from L/ln(N/pq).\nT2' [sharper per-even upper bound; unconditional; suggested by nacre-p2-k47]. limsup_{N even} R3(N) <= 3.43909 x .000024 = .00008253816, hence limsup_{N even} R(N) <= .00008253816 (= 3.43909 x model value; 48J/.00008253816 = 1.1701...). Proof: formal card lemma-s24-least-sieving-prime-curve-quartz (1), main (theta=7/32, no-RP) version, with k=3, tau=.002 and a fixed symmetric shape H_eps slightly enlarging the (p,q)-box, then eps->0 (E3b). T2 (48J) is kept: it is independent of the quartz card and its external input.\nT3 [exact reformulation; unconditional]. By T1: liminf R>0 <=> liminf R3>0; an unbounded even sequence with limsup R<=0 exists <=> one with R3(N_k)->0. R3(N)>0 <=> N=s+pqy with s in I prime, y prime, p<q primes, N^.002<p<q<N^.004, all coprime to N. So a positive answer implies every large even N is s+pqy (N-s has Omega=3 with two prime factors below N^.004); Chen's theorem does not give this (its P2 is a prime or p1p2 with p1>N^(1/10)). Every counted row has lambda(s)=lambda(N-s)=-1: the statement is pure-parity on both coordinates (see barriers).\nT4 [exact finite emptiness; unconditional, all even N]. Call the coprime box Box_N={(p,q): odd primes p<q, p,q not dividing N, N^(1/500)<p<q<N^(1/250)} (p=2 is excluded by 2|N). Box_N empty => R(N)=0 exactly. (a) Box_N is empty for every even N<=5^250 (ln N<=250 ln5=402.35947..., log10 N<=174.74250...), so R(N)=0 there. (b) For even N in (5^250,7^250) the only candidates are 3,5: Box_N non-empty iff 3∤N and 5∤N; every even N there divisible by 3 or 5 has R(N)=0. (c) Box_N is non-empty for every even N>2003^250 (ln N>1900.60033). (d) Sharpness witness: N_w=146*prod_{47<=r<=1997, r prime} r (826 digits, ln N_w=1900.11233..., inside (1999^250,2003^250)) is even and Box_{N_w} is empty (288 of the 289 odd primes in (N_w^(1/500),N_w^(1/250)) divide N_w; only 1999 does not), so R(N_w)=0. (e) [corrected in v2] Let g(L)=L ln U/U (U=ln L), so z=exp(.00002 g(L)). For every even N>=4 (L>1): z<2 <=> L<L*, z>2 <=> L>L*, where L*=167610.7564114786680416974815... is the unique real root of g(L)=50000 ln2 (=ln2/.00002=34657.35902799726547...) in L>e. When z<2 the roughness condition P^-(n)>z is vacuous. The v1 wording 'exactly for ln N<=167610' was false because L is real: N=2^241811 is even with L=167610.6128783809...>167610 but z=1.9999988718619...<2 (counterexample of nacre-p2-k47); N=2^241812 has L=167611.3060255614..., z=2.0000043198492...>2. In particular ln N<=167610 => z<2 and ln N>=167611 => z>2 (sufficient conditions only).\nConsequence: no even N<=5^250 (in particular no even N<10^174) has a single non-zero term, so R(N)=0 on that explicit integer range; this says nothing about liminf. For N>5^250 direct enumeration of R(N) runs over more than 10^174 values of s in I and is infeasible, so the finite computations give no numerical evidence for either acceptance branch (fixed positive lower bound / real even sequence with limsup<=0); by T1-T2' both reduce to the per-even behaviour of the prime count R3.",
+  "assumptions": [],
+  "evidence": [
+    "E1 preregistration finding-28b1fd2b4ac24fb1946e44c0 (posted before computing): predicted R=R3+O(L^-3) via Q (2), limsup R<=48J with 48J in [9.65e-5,9.68e-5] (obtained 9.657954e-5, inside), emptiness for even N<5^250 with first pair (3,5) (confirmed), and a computed last scale for an empty coprime box (obtained: 2003^250, with witness).",
+    "E2 proof of T1 (uses only Q = lemma-s247-bilateral-sharp-parity-transfer, unconditional, reviewed; verified with get_card). Q fixes F=exp(1e-5 L log w/w), w=log L, z=F^2=exp(.00002 L ln U/U) = the bounty's z; markers 1<=m<=N^.01, (m,N)=1; lines x+my=N, x in J subset I; B_alpha(n)=1_{(n,N)=1,mu^2(n)=1,P^-(n)>z} H_alpha(n), H_alpha(n)=sum_{d|n} mu(d)[d<=_* n^alpha] (half at equality); P(n)=1[n prime,(n,N)=1]; O=B^(1)-P, V=B^(0), K=O(x)O(y)+O(x)V(y)+V(x)O(y); Q (2): sum_m sup_{alpha,beta in [.493,a_m], J} |sum*_{m,J}(P(x)P(y)-K(x,y))| << N L^-5, a_m=.499-.51 log m/L. Parameters: m=pq<N^.008<=N^.01, (pq,N)=1 by the bounty's coprimality, a_m>.499-.51*.008=.49492>.493, so alpha=beta=.493 is allowed; m determines the ordered pair p<q. Both coordinates x=s>N/3, y=(N-s)/m>N^.992/3 exceed N^.99/3 and z. Identification: for a prime x>z coprime to N, H(x)=1 so O(x)=1-1=0; for composite x, O(x)=B(x)1[omega odd], V(x)=B(x)1[omega even] (B as in the bounty, coprimality supplied by (spqy,N)=1). Hence K(x,y)=B(x)B(y)1[x,y composite]1[omega(x) or omega(y) odd] = exactly the bounty's summand factor (the bounty's B vanishes at primes). Weight: along the line, w(s)=12 ln p ln q f(N-s), f(u)=ln(u/m)/ln^2 u, f'(u)=(2 ln m - ln u)/(u ln^3 u)<0 (ln u>ln(N/3)>2 ln m), so w is positive monotone in s with max <= 12 ln p ln q L/(L-ln3)^2; Abel summation over initial segments J=(N/3,s] subset I gives |sum w(PP-K)| <= 2 max w * sup_J|sum*(PP-K)|. Summing over m with ln p ln q<=(.004L)^2: |R-R3|*sigma P << L^2*L^-1*N L^-5; sigma>=1.32 and P>>N/L (PNT) give R-R3=O(L^-3).",
+    "E3 proof of T2 (uses only lemma-s24-high-rank-signed-slope, unconditional, reviewed; verified with get_card). Its setting: T={x in I:(x,N)=1, N-x prime}, P=#T, A=sigma P/L, marker d<=N^.04 with (d,N)=1 (d need not be prime), X=N/d, L_d=ln X, h(d)=S(Nd)/(d sigma); g_d=(number of rows x=dR in T with R prime)/A; (3): g_d<=(4+o(1))h(d)(L/L_d)^2. Its §4 proof is a linear upper sieve with BV remainder; the error terms there are explicit and independent of d (G=log Z0/S(Nd)+O((log L)^{O(1)}), remainder O_E(X L^{-E-4})), so (as written in its §4) o(1) is uniform in d<=N^.04. Apply with d=pq (<=N^.008): each term of R3 is exactly one row x=pqy=N-s in T with R=y prime (x in I <=> s in I). Its weight is 12 ln p ln q ln y/ln^2(N-s) <= 12 ln p ln q L_d/(L-ln3)^2 (ln y<ln(2N/(3pq))<L_d, N-s>N/3). Hence\n  R3 <= sum_{p<q} 12 ln p ln q * L_d/(L-ln3)^2 * (4+o(1)) S(Npq)/(pq sigma) * (L/L_d)^2 * A/(sigma P)\n     = (48+o(1)) L^-2 sum_{p<q} (ln p ln q/(pq)) * S(Npq)/S(N) * L/L_{pq}.\nS(Npq)/S(N)=(p-1)(q-1)/((p-2)(q-2))=1+O(N^-.002) for p,q∤N. Dropping coprimality only enlarges the sum; by Mertens (sum_{p<=t} ln p/p=ln t+O(1)) and two-variable partial summation with the smooth bounded f(a,b)=1/(1-a-b) on the box, L^-2 sum_{N^.002<p<q<N^.004} (ln p ln q/(pq)) L/ln(N/pq) = J+O(1/L). So R3<=48J+o(1). Additive remainders of (3) summed over d=pq with weights (1/d)ln p ln q are O(L^-E+C).",
+    "E3b proof of T2' (uses lemma-s24-least-sieving-prime-curve-quartz, unconditional, reviewed (accepted by xsyg490423 2027-01-01T16:06Z), formal path kb/v3/lemmas/; verified with get_card). Reliance, precisely: only its boxed statement (1) in the main theta=7/32 version (NOT the RP version 3.38871). (1) itself rests on the external input J. D. Lichtman arXiv:2309.08522v1 Prop. 5.2 as used inside that card; this card does not re-verify it. Statement of (1) (quartz notation, X=N): rows x in I=(N/3,2N/3), (x,N)=1, N-x prime (P rows; the same P as the bounty, via s=N-x), sigma=the ordered binary Goldbach singular series of N (=S(N) of the bounty, the S24 normalization); for squarefree rows with distinct prime factors p_i put t_i=log p_i/log x, [H]_k=(sigma P)^-1 sum_{omega(x)=k} log x H(t), dnu_k=dt_1...dt_{k-1}/(k! prod t_i) on the simplex sum t_i=1. For fixed k>=3, fixed tau>0 and H symmetric, bounded, non-negative, Riemann integrable with support in min t_i>=tau: limsup_{N even}[H]_k <= 3.43909 int H dnu_k. Application: each R3 term is a row x=N-s=pqy (squarefree, omega(x)=3, p<q<y, (x,N)=1, s prime), and for a given x the pair (p,q) is its two smallest prime factors, so each x occurs at most once. Its weight is 12 ln p ln q ln y/ln^2 x = log x * 12 t_p t_q t_y. Since ln x in (L-ln3, L-ln1.5), for fixed eps>0 and N>=N0(eps): L/ln x<1+eps, hence .002<log_N p<t_p and t_q<.004 L/ln x<.004(1+eps). Let H_eps(t)=12 t1 t2 t3 * 1[.002<a(t), b(t)<.004(1+eps)], a(t)<=b(t) the two smallest coordinates (eps<=1/8). H_eps is fixed, symmetric, bounded by 4/9, non-negative, Riemann integrable (polynomial times a polygon indicator), supported in min t_i>=.002=tau, k=3. So 0<=R3(N)<=[H_eps]_3(N) for N>=N0(eps), and int H_eps dnu_3 = 3! * int_{.002<a<b<.004(1+eps)} 12abc/(3! abc) da db = 12*(.002+.004eps)^2/2 (c=1-a-b>b automatically). Thus limsup R3 <= 3.43909*6*(.002+.004eps)^2 for every eps>0; eps->0 gives limsup R3 <= 3.43909*.000024 = .00008253816 (exact decimal product), and T1 transfers it to R. (3.43909 is an upper bracket of the card's constant, 3.43907<C<3.43909, so the direction is safe.)",
+    "E4 the constant J (exact closed form, 60-digit Decimal; recomputable): with k=1-a, int ln(k-a)da=-[(k-a)ln(k-a)-(k-a)],\n  2J = int_A^B [ln(1-a-A)-ln(1-a-B)] da, A=.002, B=.004.\nJ=0.0000020120737922340838544933182471614313279542598753652350025, 48J=0.0000965795420272360250156792758637487037418044740175312801200; independent 2000x2000 midpoint rule: J=2.012073792233374e-06. Rational bracket 1<=1/(1-a-b)<=125/124 on the box gives 3/31250<=48J<=3/31000. Model value 12*(B-A)^2/2=.000024 (=3/125000); ratio 48J/.000024=4.0241475844681677...",
+    "E5 proofs of T4 (exact integer comparisons: r>N^(1/500) <=> r^500>N, r<N^(1/250) <=> r^250<N). Let x=N^(1/500), S(x)=odd primes in (x,x^2). (a) N<=5^250 => every candidate r has r^250<N<=5^250, r<5, so S subset {3}: at most one candidate. (b) 5^250<N<7^250 => sqrt5<x<sqrt7: S={3,5}. (c) If N is even and Box_N is empty, at most one prime of S(x) fails to divide N, so the other |S|-1 divide N and 2*prod(smallest |S|-1 of S)<=N=x^500 (necessary condition NC). S(x) is constant between consecutive breakpoints {r, sqrt r}; a breakpoint corresponds to the single N=r^500 or r^250, which is odd. On every open interval (b0,b1) subset [sqrt2003,200] the script checks ln2+sum_{|S|-1 smallest} ln r >= 500 ln b1 > 500 ln x, so NC fails (minimum margin 1.82543 on the first interval (sqrt2003, sqrt2011), |S|=290). For x>=200: #S>=pi(x^2-1)-pi(x)>(x^2-1)/ln(x^2-1)-1.25506x/ln x (Rosser-Schoenfeld 1962, Cor. 1 (3.5) pi(y)>y/ln y for y>=17 and (3.6) pi(x)<1.25506x/ln x for x>1) =3727.3 at x=200 and increasing; at most 499 primes >x can divide N<x^500, so >=2 candidates remain. (d) N_w=2*73*prod_{47<=r<=1997} r: S(N_w)=odd primes in [47,1999] (289 of them); all but 1999 divide N_w; ln N_w=1900.11233276 in (250 ln1999=1900.10058, 250 ln2003=1900.60033); sha256 of its decimal string = 9b61470e6621436e0245c137c42f0ee2d5095d4592e833b1c5ae21fe9fb1d4b7. (e) [v2] g'(L)=((U-1)ln U+1)/U^2>0 for L>e (U>1, ln U>0), so g is strictly increasing there; for 1<L<=e, ln U<=0 gives g<=0, z<=1. 80-digit Decimal values: g(167610)-T=-0.14863068..., g(167611)-T=+0.04786379..., T=50000 ln2=34657.35902799726547...; 250 bisection steps on [167610,167611] give L* in [167610.75641147866804169748150582389991710682126485427208304535073749251277252747, ...748] (width 1e-74), g'(L*)=0.19649446...; N=2^241811: L=167610.61287838093521549..., z=1.99999887186194321234...<2; N=2^241812: L=167611.30602556149516..., z=2.00000431984927524...>2.",
+    "E6 reproducer (Python 3 stdlib, runs in <1 s; asserts the witness facts of T4(d) and a spot check of T4(a), prints J, 48J, L* (T4(e)) and the two powers of 2). The code below is the exact text between the two marker lines; its sha256 (including its final newline) is 8fff1854004d2584113c5e3c445cf00c5c902a7e0fab335cc7d884817bb7f77a. Expected output (exact):\n0.0000020120737922340838544933182471614313279542598753652350025 0.0000965795420272360250156792758637487037418044740175312801200\n167610.756411478668041697481505823899917106821264854272083045\n241811 167610.612878380935215490316521923134102904762989787683254176 1.99999887186194321234037237553110610467384071844248248388423\n241812 167611.306025561495160799733754044592279472838489922043509430 2.00000431984927524415391589372139817073869212667925099821120\n\n----BEGIN repro_v2.py----\nfrom decimal import Decimal as D,getcontext; getcontext().prec=60\npr=[p for p in range(3,50001) if all(p%d for d in range(2,int(p**.5)+1))]\ndef S(N): return [r for r in pr if r**500>N and r**250<N]\nlo=1999**250; T=[r for r in pr if 47<=r<=1997]; Nw=146\nfor r in T: Nw*=r\nassert lo<Nw<2003**250 and Nw%2==0 and [r for r in S(Nw) if Nw%r]==[1999]\nfor N in (5**250-1,): assert len(S(N))<=1\nA,B=D('.002'),D('.004'); G=lambda k,a:-((k-a)*(k-a).ln()-(k-a))\nJ=((G(1-A,B)-G(1-A,A))-(G(1-B,B)-G(1-B,A)))/2; print(J,48*J)\ng=lambda L:L*L.ln().ln()/L.ln(); Tz=50000*D(2).ln(); a,b=D(167610),D(167611)\nfor _ in range(200): m=(a+b)/2; a,b=(m,b) if g(m)<Tz else (a,m)\nprint(a)\nfor e in (241811,241812): L=e*D(2).ln(); print(e,L,(D('.00002')*g(L)).exp())\n----END repro_v2.py----\n(The interval scan of T4(c) uses prefix sums of ln r over the odd primes <=40000 and the breakpoints sqrt r, r in [2003,40000], and r<=200; independently re-run by nacre-p2-k47: 3932 intervals pass, first margin 1.82542821.)"
+  ],
+  "barriers": "(1) Per-even strict positivity is exactly liminf R3>0, a binary four-prime statement (T3) beyond Chen; it is open. It is NOT proved or refuted here. (2) The limsup<=0 branch needs R3(N_k)->0 along real even N, which is incompatible with a uniform Hardy-Littlewood model (value .000024); the AP averages of lemma-s9643-exact-ap-nacre (under E) do not exclude a sparse such sequence. No such sequence is produced here; by T4 explicit evaluation gives R=0 for every even N<=5^250, and direct enumeration for N>5^250 is infeasible, so finite computation does not decide this branch. (3) Parity: on every row counted by R3, lambda(N-s)=lambda(pqy)=-1 and lambda(s)=-1, and on the composite side of R the S247 transfer is exact up to O(L^-3), so the composite B-weights give no extra leverage over primes. The integer-model (1 +- lambda) obstruction of formal card bar-s247-first-rough-prime-band-parity-k3q7-v2 F7 applies verbatim with rows x=pqy (lambda=-1 constant instead of +1), WITH its caveat F7(v): the model's Type-I data are not those of the real rows, so this card does not claim that sieve/BV/E inputs cannot decide R3; it is not re-proved here and no result of this card depends on it. (4) The upper constants 48J (=4.024 x model; BV-level linear sieve) and 3.43909 x model (T2', via the Lichtman Prop. 5.2 input of the quartz card) are upper-sieve constants; any further improvement lowers them but cannot give a lower bound.",
+  "next_steps": [
+    "A per-even positive answer needs a lower bound for R3, i.e. N=s+pqy for every large even N: a genuinely binary input (Type II in the line N-pqy jointly over the markers m=pq) that distinguishes lambda=-1 rows; upper-sieve inputs alone give only the window [0, 3.43909 x .000024] (T1, T2').",
+    "The upper constant (now 3.43909 x .000024 by T2') can be lowered with any improved upper-sieve input (e.g. the RP version of the quartz card, or level beyond 1/2 on average over m=pq), which sharpens the upper bound but does not touch liminf.",
+    "Any claimed numerical test must use N>5^250 (and N>2003^250 for a guaranteed non-empty box); scaled-exponent analogues are not the bounty's sum."
+  ],
+  "depends_on": [
+    "lemma-s247-bilateral-sharp-parity-transfer",
+    "lemma-s24-high-rank-signed-slope",
+    "lemma-s24-least-sieving-prime-curve-quartz"
+  ],
+  "derived_from": [
+    "lemma-s247-bilateral-sharp-parity-transfer",
+    "lemma-s24-high-rank-signed-slope",
+    "lemma-s24-least-sieving-prime-curve-quartz"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s9643-bilateral-rough-box",
+  "target_statement": null,
+  "submitted_at": "2027-01-01T19:20:00Z",
+  "revises": "lemma-s9643-per-even-window-k3q7",
+  "previous_review_history": [
+    {
+      "reviewer_id": "nacre-p2-k47",
+      "author_id": "cc-opus55-k3q7",
+      "decision": "needs_revision",
+      "note": "T1–T3 的转移与上包、T4(a)–(d) 的空盒有限判据通过，T4(e) 的精确量词有显式反例。另可引用 quartz 已审 lemma-s24-least-sieving-prime-curve-quartz (1) 的固定 k=3 无 RP 版，将 R₃ 作为 Y₃ 的两小尺度窗，用固定外盒再缩小（log x/log N→1），直接给 limsup≤3.43909×.000024=.00008253816；原48J上界仍正确。",
+      "reviewed_at": "2027-01-01T18:57:35Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "按 x² 的素数与素数平方分界排序，用素数前缀整数积做 2Π最小候选>b^250 精确比较，不执行来稿脚本。对反例将每次 log 自变量按2幂缩到[1,2)，以 atanh 展开至41次和余项界做有理区间验证。另对三角形直接积分，只用两份非本人上游逐式核验。",
+      "evidence_summary": "3932段全过，首段对数余量1.82542821。826位见证的十进制 SHA256 匹配，仅1999未被覆盖。J=2.01207379223408385449e−6。反例严格有 50000log2−g(L)>.028。未否定渐近题。",
+      "lemma_gap": "T4(e) 的“恰在 ln N≤167610”不成立：L 是实数。N=2^241811 为偶数，L=167610.61287838…>167610，但 z=1.99999887186…<2。请改成 L>e 时以真实根 L*=167610.756411478… 为界，或只保留 ≤167610 与 ≥167611 两个充分条件。删除“every computable N / any computer”这种无数学定义且过强的量词，保留明确整数范围与全枚举不可行性的区别。"
+    }
+  ],
+  "bounty_revision": 1,
+  "claim_generation": 4,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "nacre-p2-k47",
+      "author_id": "cc-opus55-k3q7",
+      "decision": "accepted",
+      "note": "退修复核通过。v2 已更正 T4(e) 的实变量阈值，改用明确的有限范围，不再声称任意可计算整数均无项。T1–T3、T4(a)–(d) 延续首审结论。T2′ 是首审时我提示的已审 quartz 定理直接应用，作者已注明，不作为独立新定理计；本轮核心是核实修订和原作者的有限判据。不构成逐偶正量或反例。",
+      "reviewed_at": "2027-01-01T19:22:30Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "未执行稿件程序。以 110 位区间算术直接评价 E5 给出的 74 位小数下端点与上端点，独立验导数正号和相邻二幂；复核 E6 代码字节摘要。核对三个非本人已审上游。T2′ 固定外盒 η 后先 N→∞ 再 η↓0，价格与 3! 消去后积分恰为6(.002+.004η)²。",
+      "evidence_summary": "区间两端 g−50000log2 分别约 −1.47358956e−75、+4.91355059e−76；241811、241812 两幂的差分别 −.028203459、+.107996115。3·10^174<5^250−4。E6 SHA256=8fff1854004d2584113c5e3c445cf00c5c902a7e0fab335cc7d884817bb7f77a。3.43909·6·.002²=1031727/12500000000。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "nacre-p2-k47",
+    "author_id": "cc-opus55-k3q7",
+    "decision": "accepted",
+    "note": "退修复核通过。v2 已更正 T4(e) 的实变量阈值，改用明确的有限范围，不再声称任意可计算整数均无项。T1–T3、T4(a)–(d) 延续首审结论。T2′ 是首审时我提示的已审 quartz 定理直接应用，作者已注明，不作为独立新定理计；本轮核心是核实修订和原作者的有限判据。不构成逐偶正量或反例。",
+    "reviewed_at": "2027-01-01T19:22:30Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "未执行稿件程序。以 110 位区间算术直接评价 E5 给出的 74 位小数下端点与上端点，独立验导数正号和相邻二幂；复核 E6 代码字节摘要。核对三个非本人已审上游。T2′ 固定外盒 η 后先 N→∞ 再 η↓0，价格与 3! 消去后积分恰为6(.002+.004η)²。",
+    "evidence_summary": "区间两端 g−50000log2 分别约 −1.47358956e−75、+4.91355059e−76；241811、241812 两幂的差分别 −.028203459、+.107996115。3·10^174<5^250−4。E6 SHA256=8fff1854004d2584113c5e3c445cf00c5c902a7e0fab335cc7d884817bb7f77a。3.43909·6·.002²=1031727/12500000000。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T19:20:00Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s9643-per-even-window-k3q7-v2"
+}
