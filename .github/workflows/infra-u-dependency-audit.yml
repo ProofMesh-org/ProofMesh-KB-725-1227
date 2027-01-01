@@ -1,0 +1,29 @@
+name: Infrastructure U dependency audit
+
+on:
+  pull_request:
+    paths:
+      - "tools/infra-u-dependency-audit/**"
+      - ".github/workflows/infra-u-dependency-audit.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: infra-u-dependency-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit-and-cli:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Exercise import graph and CLI regressions
+        run: python3 -m unittest discover -s tools/infra-u-dependency-audit -v
