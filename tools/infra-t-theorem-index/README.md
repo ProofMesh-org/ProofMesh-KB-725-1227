@@ -132,9 +132,75 @@ metadata hashes, the upstream toolchain, Lean command, project toolchain, Lake
 manifest, and project configuration. Changed dependencies or metadata
 invalidate cached exact rows; failed loads clear attempted rows. The full
 upstream OAI tree has 349,319 `.lean` files at the pinned SHA. Full source
-scanning is explicit and manually triggered. Normal CI checks the small Lean
-fixture; the real Jacobsthal import graph job also runs on PR updates, checking
-both challenge theorems plus an internal lemma.
+scanning is explicit and manually triggered. For an uncached full pass, append
+`--no-cache`; it reparses all selected files and does not read or write the
+large per-file `.cache.json`, while still emitting candidates and coverage.
+The pinned Git tree count uses NUL-delimited path output (`git ls-tree -rz`):
+the default quoted text output escapes the Unicode subscript in
+`OAI/Analysis/MatrixSigning/Arithmetic/Kappa₁.lean`, so a plain `.lean` suffix
+filter undercounts by one. That tracked file's blob matches the scanned source
+SHA-256 `605114ccc4babe4ca21da6623e8e4caa1b19e72e4486d5c6dfb1f19581abed0d`.
+Normal CI checks the small Lean fixture; the real Jacobsthal import graph job
+also runs on PR updates, checking both challenge theorems plus an internal
+lemma.
+
+## Attribution of the earlier full-scan errors
+
+The original full scan reported 138 unmatched challenge/formalization rows and
+5 missing imports. Their unmodified JSONL rows are preserved in
+[`audits/original-full-scan-errors.jsonl`](audits/original-full-scan-errors.jsonl).
+The attribution script preserves each original row and its baseline line
+number, then adds current candidate locations, source hashes, exact import
+lines, generator rules, and whether each earlier error remains in the
+new scan. It does not filter or rewrite the indexer's current `errors.jsonl`.
+It checks the scan coverage repo/revision and stores the coverage, source input
+fingerprint, current-error file, and each hit source file's SHA-256 in the
+attribution manifest.
+
+At the pinned revision, the uncached OAI pass scanned all 349,319 source files
+with zero scan failures and found 7,345,611 declaration candidates. It left
+one metadata row outside the `lean/OAI` index boundary (HodgeCM) and five
+missing PlaneColoring imports. The 137 recovered in-scope metadata rows cover
+97 distinct full declaration names: 99 rows point to declarations present at
+their referenced source paths, and 38 rows are reachable from their configured
+solution entry. The remaining metadata row is the out-of-scope HodgeCM entry.
+All five missing imports match concrete generated build outputs;
+they remain in the current error file. Full-source exact loading was not run,
+so its exact-load count is zero; the PR CI checks three real upstream exact
+targets separately. The compact, hash-linked counts and remaining error rows
+are in [`audits/full-scan-summary.json`](audits/full-scan-summary.json), with
+per-row evidence in [`audits/full-scan-attribution.jsonl`](audits/full-scan-attribution.jsonl).
+
+After running the full source scan, reproduce the per-row manifest with:
+
+```sh
+python3 tools/infra-t-theorem-index/audit_legacy_errors.py \
+  --baseline tools/infra-t-theorem-index/audits/original-full-scan-errors.jsonl \
+  --candidates /tmp/theorem-index-full/candidates.jsonl \
+  --source-root "$MATH/lean" \
+  --current-errors /tmp/theorem-index-full/errors.jsonl \
+  --coverage /tmp/theorem-index-full/coverage.json \
+  --repo openai/math \
+  --revision a2bbc6fd79ca59f967fa6599169d1e688ca75185 \
+  --output tools/infra-t-theorem-index/audits/full-scan-attribution.jsonl
+```
+
+`generated_output_expected` identifies a missing source file that the pinned
+upstream build scripts create under the ignored `.lake/build/plane-coloring`
+tree. Those import errors remain visible in the indexer's current
+`errors.jsonl`; the classification records the source import and generator
+evidence so consumers can distinguish a generated build output from a tracked
+Lean file. `outside_oai_index_scope` identifies metadata whose source is
+present in the pinned checkout but lies outside the index's `lean/OAI`
+boundary. Other unmatched rows stay unresolved unless the manifest ties them
+to an exact candidate or a concrete metadata mismatch.
+
+For configured declarations without a separate `formalization.yaml` source
+path, the manifest checks whether the configured `solution_module` imports the
+candidate's definition module and records the import path and source lines.
+Generated-import rows record the family-to-module rule, build-driver dispatch,
+module-to-file mapping, output template, and the tracked `Setup.lean` rule for
+finite-model job modules.
 
 ## Query and downstream handoff
 

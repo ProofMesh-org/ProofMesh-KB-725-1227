@@ -30,16 +30,60 @@ class SourceScanTests(unittest.TestCase):
 namespace Alpha
 theorem same
     (n : Nat) : n = n := by rfl
+theorem endpointDoesNotCloseNamespace : True := by
+  let endpointValue := 1
+  trivial
+theorem afterEndpoint : True := by trivial
 private theorem hidden : True := by trivial
 def text := "theorem Also.fake : False"
 end Alpha
 namespace Beta
 theorem same : True := by trivial
 end Beta
+namespace Gamma
+noncomputable section
+@[simp] public theorem tagged : True := by trivial
+theorem Nested.dotted : True := by trivial
+theorem polymorphic.{u, v} {α : Sort u} {β : Sort v} : α → β → β := fun _ b => b
+end
+theorem afterSection : True := by trivial
+end Gamma
+namespace Delta
+section
+namespace Nested.Inner
+theorem beforePartialEnd : True := by trivial
+end Inner
+theorem afterPartialEnd : True := by trivial
+end
+end Delta
+namespace Epsilon
+namespace Outer.Inner
+theorem beforeFullEnd : True := by trivial
+end Outer.Inner
+theorem afterFullEnd : True := by trivial
+theorem _root_.absoluteName : True := by trivial
+end Epsilon
+namespace Zeta
+section outer
+section inner
+namespace Nested.Deep
+theorem nestedScope : True := by trivial
+end Nested.Deep
+end inner
+end outer
+theorem afterNestedScopes : True := by trivial
+end Zeta
 '''
         rows, imports = indexer.scan_source_text(source, "Demo.File", "OAI/Demo/File.lean", "0" * 64)
         named = {row["name"]: row for row in rows if row["name"]}
-        self.assertEqual(set(named), {"Alpha.same", "Alpha.text", "Beta.same"})
+        self.assertEqual(set(named), {
+            "Alpha.same", "Alpha.endpointDoesNotCloseNamespace", "Alpha.afterEndpoint",
+            "Alpha.text", "Beta.same", "Gamma.tagged",
+            "Gamma.Nested.dotted", "Gamma.polymorphic", "Gamma.afterSection",
+            "Delta.Nested.Inner.beforePartialEnd", "Delta.Nested.afterPartialEnd",
+            "Epsilon.Outer.Inner.beforeFullEnd", "Epsilon.afterFullEnd", "absoluteName",
+            "Zeta.Nested.Deep.nestedScope", "Zeta.afterNestedScopes",
+        })
         self.assertTrue(named["Alpha.same"]["line"] > 0)
         private = next(row for row in rows if row["short_name"] == "hidden")
         self.assertIsNone(private["name"])
@@ -57,8 +101,43 @@ def real := "import Fake.Text"
 ''')
         self.assertEqual(indexer.source_imports(masked), ["Demo.Core", "Demo.More"])
 
+    def test_tsum_apostrophe_is_not_a_character_literal(self) -> None:
+        source = (
+            "namespace Alpha\n"
+            "theorem total : True := by\n  let _sum := ∑' n, n\n  trivial\n"
+            "theorem afterTsum : True := by trivial\n"
+            "end Alpha\n"
+        )
+        masked = indexer.strip_comments_and_strings(source)
+        self.assertIn("∑' n, n", masked)
+        self.assertIn("theorem total", masked)
+        self.assertNotIn("'x'", indexer.strip_comments_and_strings("def ch := 'x'\n"))
+        rows, _ = indexer.scan_source_text(source, "Demo.Tsum", "OAI/Demo/Tsum.lean", "0" * 64)
+        self.assertEqual({row["name"] for row in rows}, {"Alpha.total", "Alpha.afterTsum"})
+
 
 class OutputTests(unittest.TestCase):
+    def test_no_cache_does_not_read_or_write_local_state(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            temp_root = Path(temp) / "lean"
+            (temp_root / "OAI").mkdir(parents=True)
+            (temp_root / "OAI" / "Entry.lean").write_text(
+                "namespace OAI.Demo\npublic theorem one : True := by trivial\nend OAI.Demo\n",
+                encoding="utf-8")
+            out = Path(temp) / "out"
+            args = indexer.parser().parse_args([
+                "scan", "--source-root", str(temp_root), "--output-dir", str(out),
+                "--repo", "fixture/demo", "--revision", "fixture", "--no-cache",
+            ])
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(indexer.run_scan(args), 0)
+            coverage = json.loads((out / "coverage.json").read_text(encoding="utf-8"))
+            self.assertFalse(coverage["incremental_cache_enabled"])
+            self.assertEqual(coverage["incremental_cache_hits"], 0)
+            self.assertFalse((out / ".cache.json").exists())
+            rows = indexer.read_jsonl(out / "candidates.jsonl")
+            self.assertEqual([row["name"] for row in rows], ["OAI.Demo.one"])
+
     def test_repeat_is_deterministic_and_deleted_inputs_are_removed(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
             temp_root = Path(temp) / "lean"

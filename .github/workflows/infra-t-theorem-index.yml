@@ -65,7 +65,14 @@ jobs:
           candidates = [json.loads(line) for line in (out / "candidates.jsonl").read_text(encoding="utf-8").splitlines() if line]
           assert {row["name"] for row in rows if row.get("visibility") != "private"} == {
               "OAI.Demo.Left.multiline", "OAI.Demo.Left.protected_result",
-              "OAI.Demo.Left.same", "OAI.Demo.Right.same",
+              "OAI.Demo.Left.same", "OAI.Demo.Left.endpointDoesNotCloseNamespace",
+              "OAI.Demo.Left.afterEndpoint", "OAI.Demo.Left.tagged",
+              "OAI.Demo.Left.Nested.dotted", "OAI.Demo.Left.polymorphic",
+              "OAI.Demo.Left.Nested.Partial.beforePartialEnd",
+              "OAI.Demo.Left.Nested.afterPartialEnd", "OAI.Demo.Left.afterSection",
+              "OAI.Demo.Left.Nested.Full.Inner.beforeFullEnd",
+              "OAI.Demo.Left.nestedSectionEnd", "OAI.Demo.Left.afterNestedSections",
+              "OAI.Demo.Right.same",
           }, rows
           private = [row for row in candidates if row.get("visibility") == "private"]
           assert len(private) == 1 and private[0]["name"] is None and private[0]["signature"] is None and private[0]["axioms"] is None, private

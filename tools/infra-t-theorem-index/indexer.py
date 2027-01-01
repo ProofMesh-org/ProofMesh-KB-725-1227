@@ -29,8 +29,10 @@ DECL_KEYWORDS = (
     "coinductive|axiom|constant|syntax|macro"
 )
 DECL_RE = re.compile(
-    rf"(?m)^\s*(?P<mods>(?:(?:private|protected|noncomputable|unsafe|partial|scoped)\s+)*)"
-    rf"(?P<kind>{DECL_KEYWORDS})\s+(?P<name>[^\s:(\[]+)"
+    rf"(?m)^\s*(?:(?:@\[[^\]]*\])\s*)*"
+    rf"(?P<mods>(?:(?:private|protected|public|noncomputable|unsafe|partial|scoped)\s+)*)"
+    rf"(?P<kind>{DECL_KEYWORDS})\s+"
+    rf"(?P<name>(?:«[^»\n]+»|[^\s:(\[\{{]+|\{{[^{{}}]*\}})+)"
 )
 IDENT_PART = r"(?:[\w$']+|«[^»\n]+»|_root_)"
 FULL_IDENT_RE = re.compile(rf"^{IDENT_PART}(?:\.{IDENT_PART})*$", re.UNICODE)
@@ -89,7 +91,6 @@ def strip_comments_and_strings(source: str) -> str:
     i, n = 0, len(source)
     block_depth = 0
     in_string = False
-    in_char = False
     line_comment = False
     escaped = False
     while i < n:
@@ -116,17 +117,15 @@ def strip_comments_and_strings(source: str) -> str:
                     out[i] = " "
                 i += 1
             continue
-        if in_string or in_char:
+        if in_string:
             if ch != "\n":
                 out[i] = " "
             if escaped:
                 escaped = False
             elif ch == "\\":
                 escaped = True
-            elif in_string and ch == '"':
+            elif ch == '"':
                 in_string = False
-            elif in_char and ch == "'":
-                in_char = False
             i += 1
             continue
         if ch == "-" and nxt == "-":
@@ -141,10 +140,21 @@ def strip_comments_and_strings(source: str) -> str:
             out[i] = " "
             in_string = True
             i += 1
-        elif ch == "'" and (i == 0 or not (source[i - 1].isalnum() or source[i - 1] in "_$'")):
-            # Character literals are distinct from Lean's identifier prime.
-            out[i] = " "
-            in_char = True
+        elif ch == "'":
+            # Lean uses apostrophes both for character literals and for syntax
+            # such as `∑'`; only mask a short, closed character literal.
+            line_end = source.find("\n", i)
+            if line_end < 0:
+                line_end = n
+            close = next((j for j in range(i + 2, min(line_end, i + 12))
+                          if source[j] == "'"), None)
+            if close is not None:
+                literal = source[i + 1:close]
+                if len(literal) == 1 or (literal.startswith("\\") and len(literal) <= 10):
+                    for position in range(i, close + 1):
+                        out[position] = " "
+                    i = close + 1
+                    continue
             i += 1
         else:
             i += 1
@@ -152,34 +162,51 @@ def strip_comments_and_strings(source: str) -> str:
 
 
 def namespace_by_line(masked: str) -> list[str]:
-    """Compute the lexical namespace once, in linear time for the whole file."""
+    """Compute lexical namespaces while tracking section and dotted-end frames."""
     stack: list[tuple[str, str]] = []
     result: list[str] = []
+
+    def current_namespace() -> str:
+        return next((item[1] for item in reversed(stack) if item[0] == "namespace"), "")
+
+    def components(name: str) -> list[str]:
+        return [part.group(0) for part in re.finditer(IDENT_PART, name)]
+
     for line in masked.splitlines():
-        match = re.match(r"\s*(namespace|section|end)(?:\s+([^\s;]+))?", line)
+        match = re.match(r"\s*(?:noncomputable\s+)?(namespace|section|end)\b(?:\s+([^\s;]+))?", line)
         if match:
             kind, label = match.group(1), (match.group(2) or "").strip()
             if kind == "section":
-                stack.append(("section", ""))
+                stack.append(("section", label))
             elif kind == "namespace":
-                if label == "_root_":
-                    normalized = ""
-                else:
-                    parent = next((item[1] for item in reversed(stack) if item[0] == "namespace"), "")
-                    normalized = ".".join(item for item in (parent, label) if item)
-                stack.append(("namespace", normalized))
+                parts = components(label)
+                parent = current_namespace()
+                if parts and parts[0] == "_root_":
+                    parent = ""
+                    parts = parts[1:]
+                for part in parts:
+                    parent = ".".join(item for item in (parent, part) if item)
+                    stack.append(("namespace", parent))
             elif stack:
                 if not label:
                     stack.pop()
                 else:
+                    end_parts = components(label)
+                    if end_parts and end_parts[0] == "_root_":
+                        end_parts = end_parts[1:]
+                    end_name = ".".join(end_parts)
                     target = next((index for index in range(len(stack) - 1, -1, -1)
-                                   if stack[index][0] == "namespace" and
-                                   stack[index][1].split(".")[-1] == label), None)
+                                   if (stack[index][0] == "section" and stack[index][1] == label) or
+                                   (stack[index][0] == "namespace" and
+                                    (stack[index][1] == end_name or
+                                     stack[index][1].endswith("." + end_name)))), None)
                     if target is not None:
+                        if stack[target][0] == "namespace":
+                            target -= len(end_parts) - 1
                         del stack[target:]
                     else:
                         stack.pop()
-        result.append(next((item[1] for item in reversed(stack) if item[0] == "namespace"), ""))
+        result.append(current_namespace())
     return result
 
 
@@ -204,6 +231,9 @@ def scan_source_text(source: str, module: str, source_path: str, content_hash: s
     candidates: list[dict[str, Any]] = []
     for match in DECL_RE.finditer(masked):
         short_name = match.group("name").strip()
+        # Universe parameters are part of Lean declaration syntax, not the
+        # constant name (for example `theorem foo.{u} ...`).
+        short_name = re.sub(r"\.\{[^{}]*\}$", "", short_name)
         line = bisect.bisect_right(line_starts, match.start())
         namespace = namespaces[line - 1] if line - 1 < len(namespaces) else ""
         if not FULL_IDENT_RE.fullmatch(short_name):
@@ -220,7 +250,7 @@ def scan_source_text(source: str, module: str, source_path: str, content_hash: s
                 "source_hash": content_hash,
             })
             continue
-        name = short_name if "." in short_name or not namespace else f"{namespace}.{short_name}"
+        name = short_name if not namespace else f"{namespace}.{short_name}"
         if short_name.startswith("_root_."):
             name = short_name[len("_root_."):]
         modifiers = set(match.group("mods").split())
@@ -594,13 +624,13 @@ def run_scan(args: argparse.Namespace) -> int:
         return 1
     state_path = out / ".cache.json"
     state: dict[str, Any] = {}
-    if state_path.exists():
+    if not args.no_cache and state_path.exists():
         try:
             state = json.loads(state_path.read_text(encoding="utf-8"))
         except (OSError, UnicodeDecodeError, json.JSONDecodeError):
             state = {}
     scanner_fingerprint = source_scanner_fingerprint()
-    old_files = state.get("files", {}) if (state.get("repo") == args.repo and
+    old_files = state.get("files", {}) if (not args.no_cache and state.get("repo") == args.repo and
                                             state.get("revision") == args.revision and
                                             state.get("scanner_fingerprint") == scanner_fingerprint) else {}
     file_state: dict[str, Any] = {}
@@ -922,12 +952,13 @@ def run_scan(args: argparse.Namespace) -> int:
                         private_candidate_count += 1
     write_jsonl(out / "index.jsonl", exact_rows)
     write_jsonl(out / "errors.jsonl", [*scan_errors, *unmatched, *exact_failures])
-    with state_path.open("w", encoding="utf-8", newline="\n") as stream:
-        json.dump({"repo": args.repo, "revision": args.revision,
-                   "input_fingerprint": input_fingerprint,
-                   "scanner_fingerprint": scanner_fingerprint,
-                   "files": file_state}, stream, ensure_ascii=False, sort_keys=True, indent=2)
-        stream.write("\n")
+    if not args.no_cache:
+        with state_path.open("w", encoding="utf-8", newline="\n") as stream:
+            json.dump({"repo": args.repo, "revision": args.revision,
+                       "input_fingerprint": input_fingerprint,
+                       "scanner_fingerprint": scanner_fingerprint,
+                       "files": file_state}, stream, ensure_ascii=False, sort_keys=True, indent=2)
+            stream.write("\n")
     duplicate_names = []
     for short, names in sorted(by_short_names.items()):
         if len(names) > 1:
@@ -985,6 +1016,7 @@ def run_scan(args: argparse.Namespace) -> int:
         "exact_global_candidate_coverage": (exact_target_verified / candidate_count if candidate_count else 0.0),
         "incremental_cache_hits": sum(1 for row in file_state.values() if row.get("cache_hit")),
         "incremental_cache_files": len(file_state),
+        "incremental_cache_enabled": not args.no_cache,
         "source_bytes_scanned": total_bytes,
         "duplicate_short_names": duplicate_names,
         "duplicate_short_name_count": len(duplicate_names),
@@ -1062,6 +1094,8 @@ def parser() -> argparse.ArgumentParser:
     scan.add_argument("--project-dir", default=".", help="working directory for the Lean command")
     scan.add_argument("--lean-command", default="lake env lean", help="command used for exact mode")
     scan.add_argument("--timeout", type=int, default=180, help="per module exact-check timeout")
+    scan.add_argument("--no-cache", action="store_true",
+                      help="perform a full source pass without reading or writing the local parse cache")
     scan.set_defaults(func=run_scan)
     query = sub.add_parser("query", help="search generated JSONL by name, module or family")
     query.add_argument("--index", default="index.jsonl")
