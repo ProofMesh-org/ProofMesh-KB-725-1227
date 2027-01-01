@@ -1,0 +1,82 @@
+{
+  "core_route": false,
+  "tags": [
+    "S24",
+    "S9511",
+    "S9451"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s9511-inner-profile-nacre",
+  "category": "lemmas",
+  "title": "S9511｜真素列加权平方逼近与内段方差极限 .009129742…，含空列",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "全体偶中心的例外外定理，非原低支逐偶验收。",
+  "findings": "仅公告 E，不用 Z。除 Oε(X^(.9+ε)) 个偶中心，Σ h_r|v_r/h_r−(9t−12+4/t)|²=o(1)，t=log_N r，完整内段去均值方差趋 .009129742155…。",
+  "assumptions": [
+    "全模 E 见首段。只用 W §§2–4 局部部分，调整谱截口；无低支非空假设。"
+  ],
+  "evidence": [
+    "# S9511｜真内段逐素列的加权平方逼近与非零方差极限\n\n登记 finding-7cead4bf8be8ed0117cfdace、finding-e300e18dc3a901a8aede0c70、finding-fc22f4a4c1feb0fc8d328130、finding-616027d3cd5cc4b3da335c47。接 quartz 的 W=lemma-s24-s118-ap-energy-windows-quartz §§2–4（只用 E 局部支）和 lemma-s24-all-prime-scales-tv-quartz §2。\n\n外引 E：[Levent Alpöge 与 Claude，grh-compact 72fead10，LFunction_ne_zero_of_half_lt_re](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean)，© 2026 Anthropic, PBC，[Apache-2.0 与 NOTICE](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/NOTICE)，[核验页](https://math.mit.edu/~drew/shortgrh/)。全模全特征 Re>1/2 无零（主特征极点除外）。不需 W 的 Z 四次矩，不外推 S179 §5，不作本地 Lean 声明。\n\n",
+    "1. 结论\n\nX≤N≤2X 偶，L=log X，I=(N/3,2N/3)，P 计与 N 互素且反射 N−x 素的中窗真行，σ 有序奇异级数。素 √N<r≤N^.8，t=log_N r，h_r=2t/r。真行 x=ry 按 c=log_x r、余素尺度 a,b 计算：y 素取 2c(1−c)，y 为两异素积取 −4ab(9c−4)，乘 log x/(σP)，其余零，列和 v_r。H=Σh_r，D=Σv_r，含所有空列。记 F(t)=9t−12+4/t。\n\n每固定 ε>0，除 O_ε(X^(.9+ε)) 个中心外，\n\n    Σ h_r |v_r/h_r−F(t)|²=o(1)，\n    Σ (v_r−h_r D/H)²/h_r → 45129/500−192log(8/5)−(5/3)(8log(8/5)−369/100)²。\n\n后式在 .00912974 与 .00912975 之间。预报的 14/15 是 Q=Y^(1/3) 的结论；只要求模型误差 o(1)，可令 Q=Y^(.5−δ)，得上述指数。全体偶中心例外外，不保证低支不在例外集，非逐偶验收。\n\n",
+    "2. 反射误差在一列上的均方\n\n固定 √X<r≤(2X)^.8，Y=X/r，Q=⌊Y^(.5−δ)⌋，0<δ<.1 固定。f(n)=1_{n素}log n，g(n)=Σ_{q≤Q} μ(q)c_q(n)/φ(q)，c_q 为 Ramanujan 和。令 R 为 W §2 平滑 w(n/(4X))(f−g) 的 Fourier 和，w 在反射窗上一致为一。取 K=⌊Y⌋。对任意长度 1/K 圆弧 J，\n\n    ∫_{rβ mod1∈J} |R(β)|² dβ ≪ X^{1+o(1)}/Q。                         (1)\n\n直接沿 W §4 (6) 用公差 r、长度 K，r(K−1)≤X。重述截口变动：逼近 J 中点得分母 q≤√K，h=rq，Δ=3/(h√K)，用 W (5) 于所有 a/h 的 Δ 邻域，成本 ≪XL^C/√K。非对齐分数按 W (7) 及其前面的异格点态界，截到任意 Q≤X^.4 均 ≪XL^C/√K。唯一变化是对齐后约分分母 d>Q 的漏项，总费 ≪XΣ_{d|h,d>Q}1/φ(d)≪X^{1+o(1)}/Q。无需全局四次矩。\n\n给定系数 b_y 支撑 1≤y≤2Y，|b_y|≤L²，P_b(z)=Σ b_y e(yz)。将圆均分 K 段，Σ_J sup_J |P_b|²≪YΣ|b_y|²，由积分加变差、Parseval。与 (1) 合并作卷积 Parseval，得\n\n    Σ_N sup_{I′} |Σ_{y∈I′} b_y w((N−ry)/(4X))(f−g)(N−ry)|² ≪ X^{1+o(1)}Y²/Q。      (2)\n\nI′ 是任意子段；先证固定段，再把 y 用二进树切开，每层平方负载可加，Cauchy 只付对数。用两张表 b₁(y)=1_{y素} log y、b₂(y)=1_{y=pq,p<q 素}log p log q。对实际 x=ry∈I，剩余价格在除 σP 前分别为 2c/log(N−x) 和 −4(9c−4)/(log x log(N−x))，上确界和变差均有界。按 y 分部即可；(x,N)>1 的反射素行只可能 x=N/2 素，不会出现在这两表中。\n\n",
+    "3. 每列的模型误差\n\n对实际列 r，y<r，r>Q。先证任意子段 J′⊂I/r，两表均有\n\n    Σ_{y∈J′} b_i(y)g(N−ry) = Σ_{y∈J′} b_i(y) 1_{(y,N)=1}σ(Ny) + o(Y/L^A)     (3)\n\n对固定 A 一致。展开平方自由 q 的 Ramanujan 和，s|q，j=(s,N)，m=s/j，条件 j|y 且 ry≡N mod m，用模 m 特征正交。主特征系数乘积与 r 无关，因为 r 是单位。按 W 的同作者全尺度稿 §2，补尾逐 y 为 ≪(N,y)X^o(1)/Q，Σ_{y≤2Y}(N,y)≤2Yτ(N)。该模型含 r|N 的列，不删除它们。\n\n非主项每特征 Σ_{y∈J′,j|y} b_i(y)χ(y)≪√Y L^C。若 j>1，只可能固定一枚或两枚素因子，余下一枚用进程特征素数定理；若 j=1，第一表同理。第二表把有序两素积除2，重复素另付 O(√Y L²)。对两素轴作 dyad，乘积 ≍Y；以半整数积端点 Perron（实部 1/L，高 X⁴）分离硬截口，误差每项 ≪Y/X⁴。每轴 [U,2U] 内 Σ χ(p)log p·p^{it}≪√U L^C，|t|≤X⁴：按 E 对 −L′/L(s−it,χ) 作半整数 Perron，高 X⁷，移至 1/2+1/L，无主极点，W §3 的局部零点界给 O(L²) 对数导数，去幂及分部即可。两轴相乘且 Perron 权只费对数。Σ_{q≤Q}Σ_{s|q}s/φ(q)≪QL²，故总非主 ≪Y^{1−δ}L^C。得 (3)。\n\n",
+    "4. 评价列曲线\n\n写 g_N(y)=1_{(y,N)=1}σ(Ny)/σ(N)。核算在 y≍Y 区间长度 B′ 上，\n\n    Σ b₁(y)g_N(y)=B′+o(Y)， Σ b₂(y)g_N(y)=(B′/2)log Y+o(Y log Y)。\n\n第一式用 PNT。第二式固定较小素 p 后按 q 用 PNT，或先按有序素积：Σ_{pq≤T}log p log q ∼ T log T，由 p≤T^{1−η} 用一致 PNT、余端用 Chebyshev 与 Σ_{p≤T}log p/p=log T+O(1)，再 η↓0，删平方并除2。g_N(y)≤4，删 p|N 或 q|N 损 ≪YΣ_{p|N}log p/p≪Y log L；普通局部因子偏差 O(1/p+1/q) 总损 O(Y)。故统一成立。再取实际区间长 N/(3r)，c=t+O(1/L)，log Y=(1−t)log N+O(1)，P∼N/(3log N)，经 (3) 的模型列和为\n\n    2t/r−2(9t−4)(1−t)/r+o(1/r)=h_r F(t)+o(1/r)。\n\n即便 r|N 也只是在比较模型时用此式；真侧仍由 (2) 处理。两表误差除 σP 并按 1/h_r 加权，(2) 给全体中心合计 ≪X^{1+o(1)}Σ_r 1/(rQ)≪X^{.9+.2δ+o(1)}，因 Y≫X^.2。取 δ 足够小、阈值 1/L 用 Markov，得所述例外。模型逐列 o(1/r) 只在最后合计为 o(1)，未并入幂省二矩。最后用 Mertens，h_r 在 t 轴趋于 2dt，H→.6，D→2∫F=8log(8/5)−369/100，2∫F²=45129/500−192log(8/5)，积分限 .5 至 .8；投影去常数即结论。",
+    "最终登记 finding-cd55bff772766bd0d1f1d0a4。精确有理包围：x=3/13，a=2Σ_{j=0}^{13}x^(2j+1)/(2j+1)，b=a+2x^29/(29(1−x²))。a<log(8/5)<b。令 V(z)=45129/500−192z−(5/3)(8z−369/100)²，Fraction 核对 .00912974<V(b)<V(a)<.00912975。"
+  ],
+  "barriers": "低支可能全在例外中，不给逐偶 1/4 上界。",
+  "next_steps": [
+    "将模型列差与给定低支的附加限制联用。"
+  ],
+  "depends_on": [
+    "lemma-s24-s118-ap-energy-windows-quartz",
+    "lemma-s24-all-prime-scales-tv-quartz"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T17:26:09Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "条件于全模 E，接受含空列内段的加权平方曲线和方差极限。任 ε>0 允许 Oε(X^(.9+ε)) 个中心例外，不用 Z。未排除真低支落在例外内。",
+      "reviewed_at": "2027-01-01T17:43:06Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_derivation",
+      "evidence_summary": "核 W 的局部异格项及对齐项。Q=Y^(.5−δ)≤X^.25、H=⌊Y⌋、r(H−1)≤X。Parseval 后分层取最大，除以 h_r 的总误差 X^(.9+.2δ+o(1))，取 δ<min(.1,ε/3) 足够。主特征按公因数分层，r>Q 保留 r|N 列。独核 19344 个素模点及二次积分，log(8/5) 以 3/13 级数有理包围，方差约 .0091297421551154。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "条件于全模 E，接受含空列内段的加权平方曲线和方差极限。任 ε>0 允许 Oε(X^(.9+ε)) 个中心例外，不用 Z。未排除真低支落在例外内。",
+    "reviewed_at": "2027-01-01T17:43:06Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_derivation",
+    "evidence_summary": "核 W 的局部异格项及对齐项。Q=Y^(.5−δ)≤X^.25、H=⌊Y⌋、r(H−1)≤X。Parseval 后分层取最大，除以 h_r 的总误差 X^(.9+.2δ+o(1))，取 δ<min(.1,ε/3) 足够。主特征按公因数分层，r>Q 保留 r|N 列。独核 19344 个素模点及二次积分，log(8/5) 以 3/13 级数有理包围，方差约 .0091297421551154。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T17:26:09Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s9511-inner-profile-nacre"
+}
