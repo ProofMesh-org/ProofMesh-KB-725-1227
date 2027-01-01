@@ -1,0 +1,155 @@
+name: Infra W joint import
+
+on:
+  pull_request:
+    paths:
+      - tools/infra-w-joint-import/**
+      - .github/workflows/infra-w-joint-import.yml
+  workflow_dispatch:
+    inputs:
+      full:
+        description: Run the pinned Lean baseline and joint-import replay
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: infra-w-joint-import-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check scripts and lock metadata
+        run: |
+          python3 -m py_compile tools/infra-w-joint-import/capture_data.py tools/infra-w-joint-import/check_axioms.py tools/infra-w-joint-import/check_u_deps.py
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("tools/infra-w-joint-import")
+          manifest = json.loads((root / "lake-manifest.json").read_text())
+          mathlib = next(p for p in manifest["packages"] if p["name"] == "mathlib")
+          assert mathlib["rev"] == "d13f23b723b8a846827a245b89c10fc7d3f11612"
+          assert (root / "lean-toolchain").read_text().strip() == "leanprover/lean4:v4.34.1"
+          records = [json.loads(line) for line in (root / "joint.jsonl").read_text().splitlines() if line]
+          expected = {"OAI.NumberTheory.Jacobsthal.Main", "OAI.NumberTheory.Ostmann.Main"}
+          assert len(records) == len(expected), "duplicate or missing source records"
+          assert {row["module"] for row in records} == expected
+          for row in records:
+              assert row["schema_version"] == 1
+              assert row["repo"] == "openai/math"
+              assert row["revision"] == "a2bbc6fd79ca59f967fa6599169d1e688ca75185"
+              assert row["status"] in {"candidate", "verified", "failed", "blocked", "untested"}
+              assert isinstance(row["checks"], list)
+          print("lock metadata and two distinct fixed-source records passed")
+          PY
+          set -euo pipefail
+          tmp=$(mktemp -d)
+          printf "'Demo.bad' depends on axioms: [sorryAx]\nELAPSED_SECONDS=0.01\nRUN_STATUS=success\n" > "$tmp/bad-axioms.log"
+          if python3 tools/infra-w-joint-import/check_axioms.py "$tmp/bad-axioms.log" Demo.bad; then
+            echo "axiom smoke accepted sorryAx" >&2
+            exit 1
+          fi
+          printf "'Demo.foreign' depends on axioms: [Classical.choice, Demo.UnapprovedAxiom]\nELAPSED_SECONDS=0.01\nRUN_STATUS=success\n" > "$tmp/foreign-axiom.log"
+          if python3 tools/infra-w-joint-import/check_axioms.py "$tmp/foreign-axiom.log" Demo.foreign; then
+            echo "axiom smoke accepted an unapproved axiom" >&2
+            exit 1
+          fi
+          if python3 tools/infra-w-joint-import/capture_data.py --logs-dir "$tmp/missing" --output "$tmp/should-not-exist.jsonl"; then
+            echo "data smoke accepted missing current-run logs" >&2
+            exit 1
+          fi
+          test ! -e "$tmp/should-not-exist.jsonl"
+          printf 'stale verified data\n' > "$tmp/mixed-should-not-exist.jsonl"
+          if python3 tools/infra-w-joint-import/capture_data.py --mixed-main-finitecrt --logs-dir "$tmp/missing" --output "$tmp/mixed-should-not-exist.jsonl"; then
+            echo "mixed data smoke accepted missing current-run logs" >&2
+            exit 1
+          fi
+          test ! -e "$tmp/mixed-should-not-exist.jsonl"
+          mkdir -p "$tmp/failed-run"
+          printf 'ELAPSED_SECONDS=0.01\nRUN_STATUS=success\n' > "$tmp/failed-run/jacobsthal-small-build.log"
+          printf 'ELAPSED_SECONDS=0.01\nRUN_STATUS=success\n' > "$tmp/failed-run/ostmann-small-build.log"
+          printf "RUN_STATUS=success\n'OAI.Erdos970.NumberTheoryLean.JacobsthalFinite.exists_offset_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OAI.Ostmann.shifted_difference_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]\nELAPSED_SECONDS=0.01\n" > "$tmp/failed-run/joint-forward.log"
+          printf "'OAI.Erdos970.NumberTheoryLean.JacobsthalFinite.exists_offset_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OAI.Ostmann.shifted_difference_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]\nELAPSED_SECONDS=0.01\nRUN_STATUS=success\n" > "$tmp/failed-run/joint-reverse.log"
+          if python3 tools/infra-w-joint-import/capture_data.py --smoke --logs-dir "$tmp/failed-run" --output "$tmp/failed-run-output.jsonl"; then
+            echo "data smoke accepted a premature marker from a failed run" >&2
+            exit 1
+          fi
+          test ! -e "$tmp/failed-run-output.jsonl"
+
+  joint-smoke:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: tools/infra-w-joint-import
+    env:
+      LEAN_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch pinned proof sources
+        run: bash prepare.sh
+      - name: Install Lean toolchain and restore Mathlib cache
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          lean --version
+          mkdir -p "${RUNNER_TEMP}/infra-w-cache"
+          MATHLIB_CACHE_DIR="${RUNNER_TEMP}/infra-w-cache" lake exe cache get
+      - name: Replay small two-entrypoint Lean sample
+        run: bash run-smoke.sh
+      - name: Free isolated Lake build space
+        if: always()
+        run: rm -rf .lake "${RUNNER_TEMP}/infra-w-cache"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: infra-w-joint-smoke-${{ github.sha }}
+          path: tools/infra-w-joint-import/smoke-logs/
+          if-no-files-found: warn
+          retention-days: 14
+
+  full:
+    if: github.event_name == 'workflow_dispatch' && inputs.full
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    defaults:
+      run:
+        working-directory: tools/infra-w-joint-import
+    env:
+      LEAN_NUM_THREADS: '3'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch pinned proof sources
+        run: bash prepare.sh
+      - name: Install Lean toolchain and restore Mathlib cache
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          lean --version
+          mkdir -p "${RUNNER_TEMP}/infra-w-cache"
+          MATHLIB_CACHE_DIR="${RUNNER_TEMP}/infra-w-cache" lake exe cache get
+      - name: Build baselines and replay joint import
+        run: bash run-experiment.sh
+      - name: Free isolated Lake build space
+        if: always()
+        run: rm -rf .lake "${RUNNER_TEMP}/infra-w-cache"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: infra-w-joint-import-${{ github.sha }}
+          path: |
+            tools/infra-w-joint-import/run-logs/
+          if-no-files-found: warn
+          retention-days: 14
