@@ -4,7 +4,7 @@
 
 本工程从 [openai/math 的固定提交 `a2bbc6fd79ca59f967fa6599169d1e688ca75185`](https://github.com/openai/math/tree/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean) 获取源码。上游 `lean/lean-toolchain` 为 Lean 4.34.1；本工程沿用该版本。`prepare.sh` 在 `.lake/openai-math` 中固定检出该提交，只取证明闭包涉及的 OAI 目录和两份 Comparator Challenge。上游 Lean 源码目录含 Apache-2.0 `LICENSE` 和说明其为本仓库 Lean formalizations 的 `README.md`；未发现单独的 NOTICE 文件。不要在该生成目录中编辑源码。
 
-上游 Lean 工程的 Lake 清单还固定了两个被本证明闭包直接导入的包：StrongPNT `2f5835c322314f55f1026ec2f139d704b7c45c69` 与 PrimeNumberTheoremAnd `c39a751132c88b6e8080b74c74023fd95b3d8be0`。本工程把这两项和 Mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612` 作为证明依赖；同时显式固定上游清单解析出的六个传递包版本：PrimeCert `0803c2f6bd289c09704c7d352bb8fcf770cbb9b2`、leancert `7f91b6eb3567437f6cfac03ed279706603ee22f4`、doc-gen4 `953c8992d174b4e56955e01e101d46668c68f2bb`、UnicodeBasic `0e569d08b6443ce0908d356884c765397253e2f0`、BibtexQuery `4d8616fd4870d0a3453d845770833eac7951fe1c`、MD4Lean `31907cc18f48a95384f99cee5582c00fb39e0f67`。其余上游包不在这两个证明根的递归 import 闭包中。
+上游 Lean 工程的 Lake 清单还固定了两个被本证明闭包直接导入的包：StrongPNT `2f5835c322314f55f1026ec2f139d704b7c45c69` 与 PrimeNumberTheoremAnd `c39a751132c88b6e8080b74c74023fd95b3d8be0`。本工程把这两项和 Mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612` 作为证明依赖；同时显式固定上游清单解析出的六个传递包版本：PrimeCert `0803c2f6bd289c09704c7d352bb8fcf770cbb9b2`、leancert `7f91b6eb3567437f6cfac03ed279706603ee22f4`、doc-gen4 `953c8992d174b4e56955e01e101d46668c68f2bb`、UnicodeBasic `0e569d08b6443ce0908d356884c765397253e2f0`、BibtexQuery `4d8616fd4870d0a3453d845770833eac7951fe1c`、MD4Lean `31907cc18f48a95384f99cee5582c00fb39e0f67`。其余上游包不在这两个证明根的递归 import 闭包中。构建前，本工程从同一固定提交读取 `lean/patches/StrongPNT-lean4341.patch` 与 `lean/patches/PrimeNumberTheoremAnd-lean4341.patch`，并将它们应用到上述精确版本和来源的依赖检出中。这两份上游兼容补丁恢复固定源码导入的 `Erdos970` 模块路径。
 
 两份配置均声明空的 `definition_names`，合计四个验收定理：
 
@@ -21,6 +21,7 @@
 cd tools/oai-007-correlations
 bash prepare.sh
 MATHLIB_CACHE_DIR="${MATHLIB_CACHE_DIR:-$HOME/.cache/mathlib}" lake exe cache get
+bash apply-upstream-patches.sh
 lake build OrdinaryCorrelations
 set -o pipefail
 lake env lean Check.lean | tee .lake/axioms.log

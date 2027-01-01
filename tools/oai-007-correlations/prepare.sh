@@ -15,6 +15,8 @@ git sparse-checkout set --no-cone \
   '/lean/LICENSE' \
   '/lean/README.md' \
   '/lean/lean-toolchain' \
+  '/lean/patches/StrongPNT-lean4341.patch' \
+  '/lean/patches/PrimeNumberTheoremAnd-lean4341.patch' \
   '/lean/ComparatorChallenges/OrdinaryElliott.json' \
   '/lean/ComparatorChallenges/OrdinaryElliott.lean' \
   '/lean/ComparatorChallenges/OrdinaryTwoPointCorrelations.json' \
