@@ -28,6 +28,16 @@ EXPECTED = {
         "challenges": ["lean/ComparatorChallenges/OstmannPrimes.json"],
     },
 }
+EXPECTED_SMOKE = {
+    "OAI.NumberTheory.Jacobsthal.Conclusions.JacobsthalFinite": {
+        "path": "lean/OAI/NumberTheory/Jacobsthal/Conclusions/JacobsthalFinite.lean",
+        "baseline_log": "jacobsthal-small-build.log",
+    },
+    "OAI.NumberTheory.Ostmann.FiniteCRT": {
+        "path": "lean/OAI/NumberTheory/Ostmann/FiniteCRT.lean",
+        "baseline_log": "ostmann-small-build.log",
+    },
+}
 CHECKS = [
     ("baseline-jacobsthal-build.log", None),
     ("baseline-jacobsthal-example.log", ["OAI.Erdos970.Erdos970Final.erdos_970_quadratic"]),
@@ -88,12 +98,41 @@ def main() -> None:
         action="store_true",
         help="write source/lock records with candidate status and no build claims",
     )
+    parser.add_argument(
+        "--smoke",
+        action="store_true",
+        help="write evidence for the smaller JacobsthalFinite/FiniteCRT joint replay",
+    )
     args = parser.parse_args()
+    if args.candidate and args.smoke:
+        raise SystemExit("--candidate and --smoke are mutually exclusive")
 
     # Refuse to mark anything verified unless all evidence logs were emitted in this run.
     timings = {}
     if not args.candidate:
-        for name, expected in CHECKS:
+        required_logs = (
+            [
+                ("jacobsthal-small-build.log", None),
+                ("ostmann-small-build.log", None),
+                (
+                    "joint-forward.log",
+                    [
+                        "OAI.Erdos970.NumberTheoryLean.JacobsthalFinite.exists_offset_one",
+                        "OAI.Ostmann.shifted_difference_coprime",
+                    ],
+                ),
+                (
+                    "joint-reverse.log",
+                    [
+                        "OAI.Erdos970.NumberTheoryLean.JacobsthalFinite.exists_offset_one",
+                        "OAI.Ostmann.shifted_difference_coprime",
+                    ],
+                ),
+            ]
+            if args.smoke
+            else CHECKS
+        )
+        for name, expected in required_logs:
             timings[name] = inspect_log(args.logs_dir / name, expected)
 
     actual_revision = subprocess.check_output(
@@ -109,11 +148,13 @@ def main() -> None:
     lean_version = (ROOT / "lean-toolchain").read_text(encoding="utf-8").strip()
 
     records = []
-    for module, details in EXPECTED.items():
+    records = []
+    selected = EXPECTED_SMOKE if args.smoke else EXPECTED
+    for module, details in selected.items():
         source_path = UPSTREAM / details["path"]
         source_text = source_path.read_text(encoding="utf-8")
         challenge_configs = []
-        for relative in details["challenges"]:
+        for relative in details.get("challenges", []):
             config_path = UPSTREAM / relative
             config = json.loads(config_path.read_text(encoding="utf-8"))
             if config["solution_module"] != module:
@@ -123,45 +164,74 @@ def main() -> None:
             challenge_configs.append(
                 {"path": relative, "challenge_module": config["challenge_module"]}
             )
-        baseline_name = (
-            "baseline-jacobsthal" if "Jacobsthal" in module else "baseline-ostmann"
-        )
-        checks = [] if args.candidate else [
-            {
-                "step": "standalone_build",
-                "passed": True,
-                "elapsed_seconds": timings[f"{baseline_name}-build.log"],
-                "log": f"{baseline_name}-build.log",
-            },
-            {
-                "step": "standalone_downstream_example_and_axioms",
-                "passed": True,
-                "elapsed_seconds": timings[f"{baseline_name}-example.log"],
-                "log": f"{baseline_name}-example.log",
-                "axioms_allowed": sorted(ALLOWED_AXIOMS),
-            },
-            {
-                "step": "joint_forward_import_examples_and_axioms",
-                "passed": True,
-                "elapsed_seconds": timings["joint-forward-example.log"],
-                "log": "joint-forward-example.log",
-                "axioms_allowed": sorted(ALLOWED_AXIOMS),
-            },
-            {
-                "step": "joint_reverse_import_examples_and_axioms",
-                "passed": True,
-                "elapsed_seconds": timings["joint-reverse-example.log"],
-                "log": "joint-reverse-example.log",
-                "axioms_allowed": sorted(ALLOWED_AXIOMS),
-            },
-        ]
+        if args.candidate:
+            status, checks, group = "candidate", [], "openai-math-jacobsthal-ostmann"
+        elif args.smoke:
+            baseline_log = details["baseline_log"]
+            status, group = "verified", "openai-math-jacobsthalfinite-finitecrt-smoke"
+            checks = [
+                {
+                    "step": "standalone_build",
+                    "passed": True,
+                    "elapsed_seconds": timings[baseline_log],
+                    "log": baseline_log,
+                },
+                {
+                    "step": "joint_forward_import_examples_and_axioms",
+                    "passed": True,
+                    "elapsed_seconds": timings["joint-forward.log"],
+                    "log": "joint-forward.log",
+                    "axioms_allowed": sorted(ALLOWED_AXIOMS),
+                },
+                {
+                    "step": "joint_reverse_import_examples_and_axioms",
+                    "passed": True,
+                    "elapsed_seconds": timings["joint-reverse.log"],
+                    "log": "joint-reverse.log",
+                    "axioms_allowed": sorted(ALLOWED_AXIOMS),
+                },
+            ]
+        else:
+            baseline_name = (
+                "baseline-jacobsthal" if "Jacobsthal" in module else "baseline-ostmann"
+            )
+            status, group = "verified", "openai-math-jacobsthal-ostmann"
+            checks = [
+                {
+                    "step": "standalone_build",
+                    "passed": True,
+                    "elapsed_seconds": timings[f"{baseline_name}-build.log"],
+                    "log": f"{baseline_name}-build.log",
+                },
+                {
+                    "step": "standalone_downstream_example_and_axioms",
+                    "passed": True,
+                    "elapsed_seconds": timings[f"{baseline_name}-example.log"],
+                    "log": f"{baseline_name}-example.log",
+                    "axioms_allowed": sorted(ALLOWED_AXIOMS),
+                },
+                {
+                    "step": "joint_forward_import_examples_and_axioms",
+                    "passed": True,
+                    "elapsed_seconds": timings["joint-forward-example.log"],
+                    "log": "joint-forward-example.log",
+                    "axioms_allowed": sorted(ALLOWED_AXIOMS),
+                },
+                {
+                    "step": "joint_reverse_import_examples_and_axioms",
+                    "passed": True,
+                    "elapsed_seconds": timings["joint-reverse-example.log"],
+                    "log": "joint-reverse-example.log",
+                    "axioms_allowed": sorted(ALLOWED_AXIOMS),
+                },
+            ]
         records.append(
             {
                 "schema_version": 1,
                 "repo": "openai/math",
                 "revision": actual_revision,
                 "module": module,
-                "status": "candidate" if args.candidate else "verified",
+                "status": status,
                 "checks": checks,
                 "imports": direct_imports(source_text),
                 "source_hash": sha256(source_path),
@@ -169,7 +239,7 @@ def main() -> None:
                 "mathlib_revision": mathlib["rev"],
                 "manifest_hash": sha256(manifest_path),
                 "source_path": details["path"],
-                "joint_group": "openai-math-jacobsthal-ostmann",
+                "joint_group": group,
                 "challenge_configs": challenge_configs,
             }
         )

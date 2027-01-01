@@ -27,4 +27,5 @@ run_step joint-reverse lake env lean SmallJointReverse.lean
 python3 check_axioms.py smoke-logs/joint-reverse.log \
   OAI.Erdos970.NumberTheoryLean.JacobsthalFinite.exists_offset_one \
   OAI.Ostmann.shifted_difference_coprime
+python3 capture_data.py --smoke --logs-dir smoke-logs --output smoke-logs/joint.jsonl
 echo "fixed-source small joint Lean sample passed in both import orders"
