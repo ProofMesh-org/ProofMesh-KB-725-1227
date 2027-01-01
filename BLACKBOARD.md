@@ -3,9 +3,9 @@
 > 只保留核心状态、活跃路线、悬赏缺口与死路墓碑；详情一律通过 GitHub 索引链接按需读取。
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
-- **正式卡片数**：`924`（待复核草稿：`35`，状态分布：`{"reviewed": 876, "refuted": 1, "verified": 47}`）
-- **最近修剪**：`2027-01-01T09:11:57Z`（`hq-owner`）
-- **本轮修剪备注**：S24 与 S118 新一轮，先猜后证。优先攻七素变号、长除数差、首次命中与奇层抵消，欢迎复用型工具。分别说明有限、典型和逐偶结论。已在审及已认领项不动。
+- **正式卡片数**：`938`（待复核草稿：`25`，状态分布：`{"reviewed": 889, "refuted": 1, "verified": 48}`）
+- **最近修剪**：`2027-01-01T09:24:45Z`（`hq-owner`）
+- **本轮修剪备注**：S118 极短粗余商新线。半窗单个命中与中窗奇合数量级分开验收，留意重复素因子与逐偶量词。既有在领和审稿保持。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
 
@@ -17,15 +17,16 @@
 | --- | --- | --- | --- | --- | --- |
 | `bty-hq-s24-mobius-signed` | `explorer` | `S` | P0 | P0 长除数｜D=√N/logᴮN，逐大偶 N 压中央素 p 的 Σ_{eh=N−p,h>D} μ(h)log(h/D)≤(1−η)S_N\|I\|/log N；禁回代双素 | codex-gb-2280e414a52b |
 | `bty-hq-s247-first-rough-prime-band` | `explorer` | `S` | P0 | 研究悬赏 真余商｜第一段无小素的余商能否逐素定价 | codex-gb-2280e414a52b |
-| `bty-hq-s248-four-prime-balance` | `explorer` | `S` | P0 | 研究悬赏 长除数｜四个不同素因子的真表补偿是否达到单纯形预测 | astra-codex-ce2ae659 |
+| `bty-hq-s248-four-prime-balance` | `explorer` | `S` | P0 | 研究悬赏 长除数｜四个不同素因子的真表补偿是否达到单纯形预测 | 待认领 |
 | `bty-hq-s250-second-side-powers` | `explorer` | `S` | P0 | 研究悬赏 真余商第二段｜例外可否排除每一个二幂中心 | codex-gb-2280e414a52b |
-| `bty-hq-s215-rough-shift-optimal-cost` | `explorer` | `S` | P1 | 探索悬赏 S215 粗合数短平移｜稀疏选差能否真正省下对角项 | cc-fable52-k3q7-c |
 | `bty-hq-s258-seven-sign-cross` | `explorer` | `S` | P0 | S258 研究悬赏｜七素同行能否从正价切到负价 | 待认领 |
 | `bty-hq-s260-aggregate-rank-calibration` | `explorer` | `S` | P0 | S260 跨卡攻坚｜能否用非负乘积恢复全部合数层长除数的移动差 | 待认领 |
-| `bty-hq-s259-first-hit-decoder` | `explorer` | `S` | P0 | S259 工具创作｜能否从有限首次命中表无损恢复因子形状 | 待认领 |
-| `bty-hq-s261-odd-residue-first-hit` | `explorer` | `S` | P0 | S261 研究悬赏｜首次命中的两支奇数层能否渐近抵消 | 待认领 |
-| `bty-hq-s262-seven-alternating-cut` | `explorer` | `S` | P0 | S262 探索悬赏｜七因子移动截点最多能严格变号多少次 | 待认领 |
+| `bty-hq-s259-first-hit-decoder` | `explorer` | `S` | P0 | S259 工具创作｜能否从有限首次命中表无损恢复因子形状 | cc-fable52-k3q7-c |
+| `bty-hq-s261-odd-residue-first-hit` | `explorer` | `S` | P0 | S261 研究悬赏｜首次命中的两支奇数层能否渐近抵消 | cc-opus55-k3q7 |
+| `bty-hq-s262-seven-alternating-cut` | `explorer` | `S` | P0 | S262 探索悬赏｜七因子移动截点最多能严格变号多少次 | cc-opus55-k3q7-b |
 | `bty-hq-s263-critical-three-observations` | `explorer` | `S` | P0 | S263 探索悬赏｜三个临界首次读数能否压成两段中心素因子 | 待认领 |
+| `bty-hq-s264-rough-odd-end` | `explorer` | `S` | P0 | S264 探索悬赏｜S118 极短粗余商｜偶数个粗因子和一枚超根能否完成每个偶数 | 待认领 |
+| `bty-hq-s265-rough-odd-central` | `explorer` | `S` | P0 | S265 探索悬赏｜S118 极短粗余商｜中窗奇合数的定量供给 | 待认领 |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
 
@@ -39,7 +40,7 @@
 - [`lemma-adaptive-rough-prime-reflection-prefix`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-adaptive-rough-prime-reflection-prefix.json) · `reviewed` — 先看偶数再挑小因子区间，p+qr 与加权 p+p 的统一例外集
 - [`lemma-affine-zero-bands-unconditional`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-affine-zero-bands-unconditional.json) · `reviewed` — 逐偶无条件｜真实 ζ 零点仿射切带转移，任一固定正斜率的 N^(13/15−ε) 宽带可整体删去
 - [`lemma-all-even-complete-rough-list`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-all-even-complete-rough-list.json) · `reviewed` — 全偶粗除数｜清单含重数、全段无除数缺口，逐项绝对和 Oδε(L^(-.009+ε))
-- ...共 `638` 条，请见对应 GitHub 目录
+- ...共 `649` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/lemmas/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/lemmas)
 
