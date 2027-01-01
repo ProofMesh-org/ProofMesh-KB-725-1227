@@ -1,0 +1,59 @@
+name: "OpenAI #076 Littlewood flatness"
+on:
+  push:
+    branches: [integrate/oai-076-littlewoodflatness]
+    paths:
+      - 'tools/oai-076-littlewoodflatness/**'
+      - '.github/workflows/oai-076-littlewoodflatness.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: oai-076-littlewoodflatness-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    defaults:
+      run:
+        working-directory: tools/oai-076-littlewoodflatness
+    env:
+      LEAN_NUM_THREADS: '3'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch pinned proof sources
+        run: bash prepare.sh
+      - name: Set up Lean and Mathlib cache
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          lean --version
+          lake exe cache get
+      - name: Build Littlewood flatness closure
+        run: lake build LittlewoodFlatness
+      - name: Check downstream calls and theorem axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean Check.lean 2>&1 | tee axioms.log
+          python3 check_axioms.py axioms.log
+      - name: Static source checks
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          root = Path('.')
+          project_sources = [root / name for name in ('LittlewoodFlatness.lean', 'Check.lean')]
+          for path in project_sources:
+              source = path.read_text(encoding='utf-8')
+              if re.search(r'^\s*(?:sorry|admit|axiom)\b', source, re.MULTILINE):
+                  raise SystemExit(f'forbidden proof escape in {path}')
+          workflow = Path('../../.github/workflows/oai-076-littlewoodflatness.yml').read_text()
+          assert 'workflow_dispatch:' in workflow
+          assert 'cancel-in-progress: false' in workflow
+          print('STATIC_CHECKS_OK', len(project_sources))
+          PY
