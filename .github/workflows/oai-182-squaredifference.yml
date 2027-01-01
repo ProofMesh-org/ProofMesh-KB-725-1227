@@ -1,0 +1,72 @@
+name: OAI-182 square difference
+on:
+  push:
+    branches: [integrate/oai-182-squaredifference]
+    paths:
+      - 'tools/oai-182-squaredifference/**'
+      - '.github/workflows/oai-182-squaredifference.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/oai-182-squaredifference/**'
+      - '.github/workflows/oai-182-squaredifference.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: oai-182-squaredifference-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    defaults:
+      run:
+        working-directory: tools/oai-182-squaredifference
+    env:
+      LEAN_NUM_THREADS: '3'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch and validate pinned proof sources
+        run: bash prepare.sh
+      - name: Set up Lean and Mathlib
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          lean --version
+          lake exe cache get
+      - name: Build SquareDifference
+        run: lake build SquareDifference
+      - name: Check downstream application and axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean Check.lean 2>&1 | tee axioms.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          declared = re.findall(r"(?m)^#print axioms (\S+)$", Path("Check.lean").read_text())
+          expected = {"OAI.SquareDifference.power_saving", "power_saving_at_fixed_N"}
+          if set(declared) != expected or len(declared) != len(expected):
+              raise SystemExit(f"unexpected axiom audit declarations: {declared}")
+
+          output = Path("axioms.log").read_text()
+          rows = re.findall(r"(?m)^'([^']+)' depends on axioms:\s*\[([^\]]*)\]", output)
+          if len(rows) != len(expected):
+              raise SystemExit(f"expected {len(expected)} axiom rows, got {len(rows)}")
+          found = {}
+          for name, raw_axioms in rows:
+              if name in found:
+                  raise SystemExit(f"duplicate axiom output for {name}")
+              axioms = {item.strip() for item in raw_axioms.split(",") if item.strip()}
+              extra = axioms - allowed
+              if extra:
+                  raise SystemExit(f"{name}: unexpected axioms {sorted(extra)}")
+              found[name] = axioms
+          if set(found) != expected:
+              raise SystemExit(f"missing or unexpected theorem output: {set(found) ^ expected}")
+          PY
