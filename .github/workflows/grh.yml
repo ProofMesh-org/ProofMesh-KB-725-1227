@@ -1,0 +1,35 @@
+name: GRH compact
+on:
+  push:
+    branches: [feat/grh-compact]
+    paths: ['tools/grh/**', '.github/workflows/grh.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    defaults:
+      run:
+        working-directory: tools/grh
+    env:
+      LEAN_NUM_THREADS: '3'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Lean toolchain manager
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          lean --version
+      - name: Fetch pinned dependencies and build
+        run: |
+          lake exe cache get
+          lake build
+      - name: Check downstream proof and axioms
+        shell: bash
+        run: |
+          lake env lean Check.lean | tee axioms.log
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" = 5
