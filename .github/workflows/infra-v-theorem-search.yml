@@ -1,0 +1,96 @@
+name: Infra V theorem search
+
+on:
+  pull_request:
+    paths:
+      - 'tools/infra-v-theorem-search/**'
+      - '.github/workflows/infra-v-theorem-search.yml'
+  push:
+    branches: [infra-v-theorem-search]
+    paths:
+      - 'tools/infra-v-theorem-search/**'
+      - '.github/workflows/infra-v-theorem-search.yml'
+  workflow_dispatch:
+    inputs:
+      run_lean:
+        description: 'Run the pinned upstream Lean build and retrieved #check commands'
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: infra-v-theorem-search-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline-search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: tools/infra-v-theorem-search
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run contract and safety regressions
+        run: python3 -m unittest discover -s tests -v
+      - name: Run bilingual ranking benchmark
+        run: python3 evaluate.py --index examples/index.jsonl --annotations examples/annotations.jsonl --cases examples/benchmark.jsonl
+      - name: Exercise JSONL output and result-driven check generation
+        run: |
+          python3 search.py 'OAI.NumberTheory.Jacobsthal.Main' \
+            --index examples/index.jsonl --annotations examples/annotations.jsonl \
+            --output "$RUNNER_TEMP/infra-v-search.jsonl"
+          python3 check_from_search.py \
+            --search "$RUNNER_TEMP/infra-v-search.jsonl" \
+            --output "$RUNNER_TEMP/Check.generated.lean"
+          grep -Fx 'import OAI.NumberTheory.Jacobsthal.Main' "$RUNNER_TEMP/Check.generated.lean"
+
+  pinned-lean-check:
+    if: github.event_name == 'workflow_dispatch' && inputs.run_lean
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    defaults:
+      run:
+        working-directory: tools/infra-v-theorem-search/validation
+    env:
+      LEAN_NUM_THREADS: '3'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Lean toolchain manager
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          lean --version
+      - name: Set writable Mathlib cache path
+        run: echo "XDG_CACHE_HOME=$RUNNER_TEMP/infra-v-lean-cache" >> "$GITHUB_ENV"
+      - name: Fetch pinned source and dependencies
+        run: bash prepare.sh
+      - name: Restore Mathlib cache and build imported source
+        run: |
+          lake exe cache get
+          lake build Jacobsthal
+      - name: Check declarations selected from search output
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 ../search.py 'OAI.NumberTheory.Jacobsthal.Main' \
+            --index ../examples/index.jsonl \
+            --annotations ../examples/annotations.jsonl \
+            --output "$RUNNER_TEMP/infra-v-search.jsonl"
+          python3 ../check_from_search.py \
+            --search "$RUNNER_TEMP/infra-v-search.jsonl" \
+            --output Check.generated.lean
+          lake env lean Check.generated.lean | tee axioms.log
+          python3 ../validate_lean_log.py \
+            --search "$RUNNER_TEMP/infra-v-search.jsonl" \
+            --log axioms.log
