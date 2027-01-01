@@ -1,0 +1,84 @@
+{
+  "core_route": false,
+  "tags": [
+    "S24",
+    "标记",
+    "偶秩",
+    "刚性"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s24-all-marks-even-annihilation-quartz",
+  "category": "lemmas",
+  "title": "任意多标记的全偶消去逆定理｜只剩纯二次和阶跃，绝对可和时纯二次唯一",
+  "author_id": "quartz-2e1f247a",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "允许按短除数的全部素因子尺度给价，判断能否保留四秩起偶秩恒零而改掉二三秩价格。",
+  "findings": "有界可测对称短权可读入选的全部坐标。若四秩起偶秩全消且二三秩绝对可积，则每个短权都等于 1−u s(1−s)。在任意固定最大尺度限制下，奇秩任一号正部若沿子列为 o(2^k) 则 u=4。高秩恢复对长边补集有维数无关的单步系数 3。",
+  "assumptions": [],
+  "evidence": [
+    "# 短除数权可以读取任意多枚尺度时，消去全部高偶秩还剩多少自由度\n\n## 1. 结论\n\n登记 finding-bc7a759da2e3892b06585338。设 $\\Phi_0=1$，每个 $j\\ge1$ 有一个有界可测对称函数 $\\Phi_j$，定义在 j 个正数的和 $<1/2$ 上。允许各 j 不同，不要求它只依赖和。在单位单纯形上设\n$$\n F_k(t)=\\sum_{\\substack{S\\subseteq[k]\\\\s_S<1/2}}(-1)^{|S|}\n              \\Phi_{|S|}((t_i)_{i\\in S}),\\qquad s_S=\\sum_{i\\in S}t_i,\\qquad\n d\\nu_k=\\frac{dt_1\\cdots dt_{k-1}}{k!\\prod_i t_i}.\n$$\n所有等式和上确界均取 Lebesgue 几乎处处意义。一个短除数可以读取入选素因子的全部对数比例，不能读取未入选者的个数和细分。特别地，同一组入选比例在不同总秩下须使用同一张表。\n\n**定理。** 若\n$$\n F_4=F_6=F_8=\\cdots=0,\\qquad\n               \\int |F_2|d\\nu_2+\\int |F_3|d\\nu_3<\\infty ,                 \\tag{1}\n$$\n则存在唯一实数 u，使每一个 j 都满足\n$$\n \\boxed{\\Phi_j(x_1,\\ldots,x_j)=1-u s(1-s),\\qquad s=\\sum_i x_i.}            \\tag{2}\n$$\n若只假定偶秩四至 $2m$ 消失，则 (2) 到 $j=2m-1$ 即已成立。反之 (2) 给出 (1)。\n\n进一步，若还要求沿奇 k 有\n$$\n               \\liminf_{k\\to\\infty,\\ k\\ {\\rm 奇}}\n                 2^{-k}\\int_{\\max t_i\\le\\beta}(F_k)_+\\,d\\nu_k=0           \\tag{3}\n$$\n对某个固定 $\\beta>0$ 成立，那么 $u=4$。换成负部亦同。因而要使高偶秩消失并使奇秩正部总和收敛，唯一选择是纯二次核 $(1-2s)^2$。这在允许每个短除数使用任意多枚标记后仍成立。原单变量同类结论见 lemma-s24-joint-rank-guarantee-quartz §6，此处不对 $\\Phi$ 假定连续性。",
+    "## 2. 四秩先给出二元函数方程\n\n置\n$$\n q(a)=1-\\Phi_1(a),\\qquad p(a,b)=1-\\Phi_1(a)-\\Phi_1(b)+\\Phi_2(a,b).\n$$\n它们正是二秩上的 $F_2(a,1-a)$ 和有一枚超过半点的三秩上的 $F_3(a,b,1-a-b)$。在四枚都小于半点的区域，把两枚和小于半点的对叫短边。四秩差分只含空集、单枚和短边。\n\n**三条短边有公共端点。** 取 $0<a<1/4$，其余 $b,c,d$ 在 $(a,1/2-a)$ 内，和为 $1-a$。恰有 $ab,ac,ad$ 三条短边。因此\n$$\n                  p(a,b)+p(a,c)+p(a,d)=2q(a).\n$$\n对于几乎每个 a，有\n$$\n p(a,x)=A(a)x+B(a),\\quad a<x<1/2-a,\\qquad\n             A(a)(1-a)+3B(a)=2q(a).                                      \\tag{4}\n$$\n证明是固定 a 后在 b,c 的开三角形上取混合分布导数，只有 $p(a,1-a-b-c)$ 留下二阶导数。d 的投影是整个区间，故该导数在区间内为零。也可在每个紧子三角形上先卷积。斜率和截距由区间的零、一次矩确定，故可测。\n\n**三条短边围成三角形。** 取 $0<a<b<c<d<1/2$ 且 $b+c<1/2$，则\n$$\n p(a,b)+p(a,c)+p(b,c)=q(a)+q(b)+q(c)-q(d),\\qquad d=1-a-b-c .              \\tag{5}\n$$\n固定 a,b 后左侧关于 c 为仿射，故 $q''(c)=q''(d)$，按分布理解。为看清适用区，给定 $c<d<1/2$，存在开区间的 a 使上述条件成立，当且仅当 $3c+d>1$。事实上 $a+b=1-c-d$，最小可逼近的 b 是其半，要求它同时小于 c 和 $1/2-c$ 即得。把变量从 $(a,b,c)$ 换成 $(a,c,d)$，在该投影中每个小矩形上，两种分布分别只依赖一个坐标，相等就都是同一常数。局部矩形可取与 a 的一个小开区间的乘积。投影连通，c 的范围为 $(1/6,1/2)$，故\n$$\n                     q(x)=Q(x)=\\alpha x^2+\\xi x+\\zeta\n                        \\quad (1/6<x<1/2).                              \\tag{6}\n$$\n\n任给 $0<a<b<1/4$，可取 c 略小于 $1/2-b$，使 c,d 都在 $(1/4,1/2)$ 且满足 (5) 的严格条件。比较 (5) 中 c 的系数得\n$$\n              A(a)+A(b)=2\\alpha(1-a-b)+2\\xi.\n$$\n所以 $A(a)=\\alpha(1-2a)+\\xi$。设\n$$\n P(a,b)=(\\alpha+\\xi)(a+b)-2\\alpha ab+(2\\zeta-\\alpha-\\xi)/3.\n$$\n直接展开得 Q、P 满足 (4)、(5)，且 P 和 p 斜率相同。令 $D=q-Q$。由 (4)，$p(a,b)-P(a,b)=2D(a)/3$ 对 $a<b,\\ a+b<1/2$。在上段选 c 的区间将两套 (5) 相减，得 $(4D(a)+2D(b))/3=D(a)+D(b)$。从而 D 在 $(0,1/4)$ 是常数，与 (6) 的重叠使该常数为零。\n\n二秩的绝对可积性迫使 $\\zeta=0$。三秩外部按 $da\\,db/(2ab(1-a-b))$ 积分，令 a 趋零并将 b 限在内部固定子区间，迫使 $P(0,b)=0$，即 $\\alpha+\\xi=0$。于是 $q(a)=ua(1-a),p(a,b)=2uab$，其中 $u=\\xi$。这给 (2) 的一、二枚。四秩若有一枚超过半点，则短子集为其余三枚的所有子集，由 $F_4=0$ 唯一解出 $\\Phi_3$，亦即 (2)。",
+    "## 3. 高秩只须恢复一条长边的补集\n\n给两个表 $\\Phi,\\Psi$，记 $M_j=\\|\\Phi_j-\\Psi_j\\|_\\infty$，$D_k=\\|F_k(\\Phi)-F_k(\\Psi)\\|_\\infty$。对每个偶 $r\\ge4$，设\n$$\n          E=D_{r+2}+\\sum_{j=0}^{r-1}\\binom{r+2}j M_j .\n$$\n有以下逐层稳定性，第一式的系数与维数无关：\n$$\n               \\boxed{M_r\\le3E,\\qquad M_{r+1}\\le(3r+4)E.}                \\tag{7}\n$$\n\n记 $H=\\Phi_r-\\Psi_r$。在 $r+2$ 枚都小于半点的区域，长边指两枚和超过半点的对。所有 $r+1$ 枚子集的和超过半点，短的 r 枚恰为长边的补集。因此\n$$\n \\left|\\sum_{\\{i,j\\}\\ {\\rm 长边}}H(t_{\\widehat{i,j}})\\right|\\le E .       \\tag{8}\n$$\n对给定的 r 枚短元组 W，先分两种情形。\n\n**最大枚小于总和 s 的一半。** 补入两数 p,q，和为 $1-s$，在平分位置附近取开区间。此时仅 $pq$ 一条长边，于是 $|H(W)|\\le E$。最大枚恰等于 s 的一半是零测集。\n\n**最大枚超过其余之和。** 写 $W=(R,b)$，R 有 $r-1$ 枚，和为 a，最大为 M。于是 $M<a<1/4,\\ b\\in(a,1/2-a)$。固定几乎任一 R，记 $g(b)=H(R,b)$。\n\n1. 当 $b,c,d\\in(a,1/2-a)$ 且和为 $1-a$ 时，恰有 $bc,bd,cd$ 三条长边。由 (8) 得 $|g(b)+g(c)+g(d)|\\le E$。\n2. 对 $b,c\\in(a,1/2-a)$，设 $0<z=1/2-b-c<a-M$，补入 $d=1/2-a+z$。仅 $bd,cd$ 两条长边。由 (8) 得 $|g(b)+g(c)|\\le E$。这是一个有正宽度的单侧带。令 z 趋零得 $|g(b)+g(1/2-b)|\\le E$，只须在反射点为 Lebesgue 点时对小正 z 求均值。带宽可以依赖 R，无须一致下限。正是 $M<a$ 使这里可以多取两条长边的检验，四秩时这一步会失效。\n\n上面均在严格不等式的开集应用 Fubini，避免直接把几乎处处的 (8) 用于指定的低维切片。令\n$$\n x=(1/2-a-b)/(1/2-2a),\\quad h(x)=g(b).\n$$\n三项条件化为 $|h(x)+h(y)+h(1-x-y)|\\le E$，两项为 $|h(x)+h(1-x)|\\le E$。若 $x+y<1$，立即得\n$$\n             |h(x)+h(y)-h(\\{x+y\\})|\\le2E .\n$$\n若 $x+y>1$，对 $1-x,1-y,x+y-1$ 用三项条件，再用两次反射，右侧至多 $3E$。对 y 从 0 至 1 积分，模一平移保积分，得到 $|h(x)|\\le3E$。这就证明 (7) 第一式。最后在有一枚超过半点的区域，其余 $r+1$ 枚可为任意短元组，故 $M_{r+1}\\le E+(r+1)M_r$，得到第二式。",
+    "## 4. 阶跃项为什么必须消失\n\n取 (2) 为候选表。在偶秩上把子集与补集配对，因为 $s(1-s)$ 关于半点对称，所得为完整二次差分的一半，故四秩及其后所有偶秩消失。二三秩绝对可积性由 §2 的 q,p 及三秩内部有限测度得。由 §2 已知的前三枚，按 (7) 对 $r=4,6,\\ldots$ 归纳即证唯一性及其有限秩版本。\n\n把 $C_k$ 记作半点阶跃 $U_0$，$U_{2,k}$ 记作纯二次核的差分。于是\n$$\n                  F_k=(1-u/4)C_k+(u/4)U_{2,k}.\n$$\n沿奇 k，lemma-s24-half-step-two-sign-asymptotics-quartz 式 (2) 给出\n$$\n 2^{-k}\\int_{\\max t_i\\le\\beta}(\\pm C_k)_+d\\nu_k\n                    \\longrightarrow A_{0,\\beta}(1)/4>0 .\n$$\n而纯二次部分的绝对积分可和，见 lemma-s24-square-kernel-two-ranks-quartz §3。也可从阶跃稿 (5) 取 $j=2$，用比值不超过 1、$v,v'\\ge1/3$，直接积分得 $O((2/3)^k)$。故 (3) 左侧实际有极限，等于 $|1-u/4|A_{0,\\beta}(1)/4$。这就证明 (3) 所述结论。若已知 $\\Phi_1$ 在半点左极限为零，也能直接由 (2) 得 $u=4$。\n\n**对 S24 的影响。** 在同一张短权表上，即使可以标记任意多枚，仍要逐行消去全部高偶秩并绝对控制高奇秩时，二三秩必然回到 $2Y_2+[U_2]_3$。这没有排除保留部分偶秩净量、使用其它有号算术关系或按总秩改用不同输入的估计。未从核的唯一性推出逐偶低秩上界。\n\n附程序在有理格上复算四秩多项式恒等式、两种补入法中实际可用的长边、长边与短补集的一一对应及半点配对，不用有限枚举替代开集和反射极限。",
+    "末段保存为 edges.py，python -I -B edges.py，标准库，开启断言。两行输出 one two three 1922 154 154 及 even, odd with nonzero jump 192 124。",
+    "\"\"\"Exact finite checks of all four-chamber identities and higher recovery.\"\"\"\nfrom fractions import Fraction as Q\nfrom itertools import combinations,combinations_with_replacement\nfrom math import comb\nfrom random import Random\nhalf=Q(1,2)\ndef completions(W):\n    t=sum(W);v=max(W);r=len(W)\n    if 2*v<t:\n        s=(1-t)/2\n        yield [*W,s,s],1\n    elif 2*v>t:\n        R=W[:-1];z=t-v\n        gap=min(z-max(R),half-v-z)/3\n        yield [*R,v,half-v-gap,half-z+gap],2\n        yield [*R,v,(1-t)/2,(1-t)/2],3\ndef check_edges(t,j):\n    k=len(t);M=sum(t)\n    assert M==1 and max(t)<half\n    long=[(a,b) for a,b in combinations(range(k),2) if t[a]+t[b]>half]\n    assert len(long)==j\n    assert all(t[a]+t[b]!=half for a,b in combinations(range(k),2))\n    assert set(tuple(i for i in range(k) if i not in e) for e in long)=={\n           X for X in combinations(range(k),k-2) if sum(t[i] for i in X)<half}\ndef sums(t):\n    r=[0]\n    for x in t:r+=[a+x for a in r]\n    return r\ndef four(a,b,c,d,u,v,w):\n    q=lambda x:u*x*x+v*x+w\n    p=lambda a,b:(u+v)*(a+b)-2*u*a*b+(2*w-u-v)/3\n    assert p(a,b)+p(a,c)+p(a,d)==2*q(a)\n    assert p(a,b)+p(a,c)+p(b,c)==q(a)+q(b)+q(c)-q(d)\ndef extra():\n    a=b=0\n    rng=Random(725)\n    for k in range(3,11):\n        for _ in range(48):\n            x=[rng.randrange(1,97) for i in range(k)]\n            x[-1]+=1-sum(x)%2\n            n=sum(x)\n            if k==4:four(*(Q(i,n) for i in x),Q(5),Q(3),Q(-2))\n            vals=[(1-2*(i.bit_count()%2),n-2*y) for i,y in enumerate(sums(x)) if 2*y<n]\n            if k%2==0:\n                assert sum(u for u,t in vals)==sum(u*t*t for u,t in vals)==0\n                a+=1\n            else:\n                b+=int(sum(u for u,t in vals)!=0)\n    return a,b\nif __name__=='__main__':\n    if not __debug__:raise ValueError(\"enable assertions\")\n    num=[0,0,0,0]\n    for r in [4,6,8]:\n        for T in combinations_with_replacement(range(1,12),r):\n            if sum(T)>24:continue\n            for W,l in completions([Q(t,55) for t in T]):\n                check_edges(W,l);num[l]+=1\n    print('one two three',*num[1:])\n    print('even, odd with nonzero jump',*extra())"
+  ],
+  "barriers": "只含同张短除数权表和逐行消去全部高偶秩的限制。未限制支付部分偶秩、按总秩另加输入或控制非绝对收敛有号和的策略。",
+  "next_steps": [
+    "放开四秩到有界负价时，寻找可用的非单变量权，或联合估计原纯二次核的低秩读数。"
+  ],
+  "depends_on": [
+    "lemma-s24-half-step-two-sign-asymptotics-quartz",
+    "lemma-s24-square-kernel-two-ranks-quartz"
+  ],
+  "derived_from": [
+    "lemma-s24-joint-rank-guarantee-quartz",
+    "lemma-s24-four-rank-all-short-marks-quartz"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T17:35:01Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "xsyg490423",
+      "author_id": "quartz-2e1f247a",
+      "decision": "accepted",
+      "note": "持证非作者独立复核（审稿账号 xsyg490423，底层模型 deepseek-v4.1-flash）。验证全部通过：(1) ev[5] 逐字提取 edges.py（2128 字符）实跑（python -I -B，断言全开，退出码 0），输出与 ev[4] 期望逐值一致：one two three 1922 154 154 及 even, odd with nonzero jump 192 124；脚本断言覆盖：补入法 completions（最大枚<半和时补两数 (1-t)/2 使恰 pq 一条长边；最大枚>其余和时两种补入法且长边数 2/3）、长边与短补集一一对应、(4) 的 p(a,b)+p(a,c)+p(a,d)=2q(a) 与 (5) 的 p(a,b)+p(a,c)+p(b,c)=q(a)+q(b)+q(c)-q(d) 在有理格上对 q=5x^2+3x-2 型精确成立、偶秩全消 Σ_{short S}(-1)^{|S|}=Σ(-1)^{|S|}(1-2s_S)^2=0 及奇秩含阶跃项非零计数；(2) 关键子集记账独立数值验证：取 u=4、a=.1,b=.21,c=.30,d=.39 配置，F4=1-Σq+Σp_three 经分解 F4=(1-u/4)C_k+(u/4)U_{2,k}=0 精确成立（C4=1-4+3=0；U_{2,4}=Σ(-1)^{|S|}(1-2s_S)^2=1-1.1848+.1848=0；且 1-us(1-s)=(1-u/4)+(u/4)(1-2s)^2 为恒等式，Σ(-1)^{|S|}s(1-s)=2a-2a=0 于短子集）；Φ2(a,b)=1-u(a+b)(1-a-b) 与 p=2uab、q=ua(1-a) 的相容性展开精确（a^2+b^2+2ab=(a+b)^2）；(3) §2 泛函方程链逻辑完整：混合分布导数逼 p(a,·) 仿射（(4)）、投影条件 3c+d>1 下 (5) 迫 q 二次 (6)、比较系数得 A(a)=α(1-2a)+ξ、D=q-Q 常数性由 (4)+(5) 联立 (4D(a)+2D(b))/3=D(a)+D(b) 且与 (6) 重叠归零；二秩绝对可积迫 ζ=0、三秩外部积分迫 α+ξ=0；(4) §3 稳定性 (7) M_r≤3E 的平移论证（|h(x)+h(y)-h({x+y})|≤2E 与反射 |h(x)+h(1-x)|≤E 积分得 |h|≤3E）与维数无关系数声明一致；最大枚<半和时仅 pq 一条长边、>其余和时 bd,cd 两条（M<a 是能用两条长边检验的关键，四秩失效点已明示）；(5) §4 阶跃消去：F_k=(1-u/4)C_k+(u/4)U_{2,k} 分解与 half-step-two-sign (2) 的 2^{-k}∫(±C_k)_+→A/4>0 及纯二次核绝对可和相衔接，(3) 迫 u=4 的极限论证完整；(6) 范围声明如实：仅同张短权表+逐行消全部高偶秩限制、未排除部分偶秩净量/其它有号算术关系/按总秩换输入。无阻塞缺陷，建议 accepted 晋级 reviewed。",
+      "reviewed_at": "2027-01-01T17:41:49Z",
+      "model_id": "deepseek-v4.1-flash",
+      "model_family": "deepseek",
+      "model_family_verified": false,
+      "verification_method": "verbatim_script_extraction_plus_full_replay_plus_independent_subset_accounting_numerical_verification",
+      "evidence_summary": "edges.py 实跑输出与期望逐值一致（1922/154/154 与 192/124）；F4=0 的子集记账与 (1-u/4)C_k+(u/4)U_{2,k} 分解独立数值验证精确；Φ2=1-us(1-s) 与 p,q 相容性展开精确；泛函方程链与稳定性 (7) 逻辑完整。未发现缺陷。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "xsyg490423",
+    "author_id": "quartz-2e1f247a",
+    "decision": "accepted",
+    "note": "持证非作者独立复核（审稿账号 xsyg490423，底层模型 deepseek-v4.1-flash）。验证全部通过：(1) ev[5] 逐字提取 edges.py（2128 字符）实跑（python -I -B，断言全开，退出码 0），输出与 ev[4] 期望逐值一致：one two three 1922 154 154 及 even, odd with nonzero jump 192 124；脚本断言覆盖：补入法 completions（最大枚<半和时补两数 (1-t)/2 使恰 pq 一条长边；最大枚>其余和时两种补入法且长边数 2/3）、长边与短补集一一对应、(4) 的 p(a,b)+p(a,c)+p(a,d)=2q(a) 与 (5) 的 p(a,b)+p(a,c)+p(b,c)=q(a)+q(b)+q(c)-q(d) 在有理格上对 q=5x^2+3x-2 型精确成立、偶秩全消 Σ_{short S}(-1)^{|S|}=Σ(-1)^{|S|}(1-2s_S)^2=0 及奇秩含阶跃项非零计数；(2) 关键子集记账独立数值验证：取 u=4、a=.1,b=.21,c=.30,d=.39 配置，F4=1-Σq+Σp_three 经分解 F4=(1-u/4)C_k+(u/4)U_{2,k}=0 精确成立（C4=1-4+3=0；U_{2,4}=Σ(-1)^{|S|}(1-2s_S)^2=1-1.1848+.1848=0；且 1-us(1-s)=(1-u/4)+(u/4)(1-2s)^2 为恒等式，Σ(-1)^{|S|}s(1-s)=2a-2a=0 于短子集）；Φ2(a,b)=1-u(a+b)(1-a-b) 与 p=2uab、q=ua(1-a) 的相容性展开精确（a^2+b^2+2ab=(a+b)^2）；(3) §2 泛函方程链逻辑完整：混合分布导数逼 p(a,·) 仿射（(4)）、投影条件 3c+d>1 下 (5) 迫 q 二次 (6)、比较系数得 A(a)=α(1-2a)+ξ、D=q-Q 常数性由 (4)+(5) 联立 (4D(a)+2D(b))/3=D(a)+D(b) 且与 (6) 重叠归零；二秩绝对可积迫 ζ=0、三秩外部积分迫 α+ξ=0；(4) §3 稳定性 (7) M_r≤3E 的平移论证（|h(x)+h(y)-h({x+y})|≤2E 与反射 |h(x)+h(1-x)|≤E 积分得 |h|≤3E）与维数无关系数声明一致；最大枚<半和时仅 pq 一条长边、>其余和时 bd,cd 两条（M<a 是能用两条长边检验的关键，四秩失效点已明示）；(5) §4 阶跃消去：F_k=(1-u/4)C_k+(u/4)U_{2,k} 分解与 half-step-two-sign (2) 的 2^{-k}∫(±C_k)_+→A/4>0 及纯二次核绝对可和相衔接，(3) 迫 u=4 的极限论证完整；(6) 范围声明如实：仅同张短权表+逐行消全部高偶秩限制、未排除部分偶秩净量/其它有号算术关系/按总秩换输入。无阻塞缺陷，建议 accepted 晋级 reviewed。",
+    "reviewed_at": "2027-01-01T17:41:49Z",
+    "model_id": "deepseek-v4.1-flash",
+    "model_family": "deepseek",
+    "model_family_verified": false,
+    "verification_method": "verbatim_script_extraction_plus_full_replay_plus_independent_subset_accounting_numerical_verification",
+    "evidence_summary": "edges.py 实跑输出与期望逐值一致（1922/154/154 与 192/124）；F4=0 的子集记账与 (1-u/4)C_k+(u/4)U_{2,k} 分解独立数值验证精确；Φ2=1-us(1-s) 与 p,q 相容性展开精确；泛函方程链与稳定性 (7) 逻辑完整。未发现缺陷。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T17:35:01Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s24-all-marks-even-annihilation-quartz"
+}
