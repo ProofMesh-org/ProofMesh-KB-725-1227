@@ -11,7 +11,7 @@ bash prepare.sh
 lake exe cache get
 lake build ErdosReciprocal
 set -o pipefail
-lake env lean Check.lean 2>&1 | tee axioms.log
+bash -o pipefail -c 'lake env lean Check.lean 2>&1 | tee axioms.log'
 python3 check_axioms.py
 ```
 
@@ -29,6 +29,14 @@ Comparator 配置 `lean/ComparatorChallenges/ErdosReciprocal.json` 指定 `OAI.C
 
 `Mathlib.NumberTheory.SumPrimeReciprocals` 提供 `not_summable_one_div_on_primes`，其结论是 `¬ Summable (Set.indicator {p | p.Prime} (fun n : ℕ => (1 : ℝ) / n))`。`Check.lean` 证明该 indicator 函数与 `OAI.Erdos3.reciprocalTerm {n : ℕ | n.Prime}` 相等，再用上游定理导出命名定理 `primes_have_arbitrary_length_AP (k : ℕ)`。因此代码实际得到每个有限长度的素数等差数列；还用 `k = 3` 做了固定长度调用。它没有直接调用现成 Green–Tao 定理，而是组合了 Mathlib 的素数倒数和发散与 OpenAI #159 的泛化结果。
 
-闭包中可复用的直接结果包括 `OAI.Erdos3.HasAP.mono`（把等差数列所在集合扩张）、`OAI.Erdos3.HasAP.of_le`（缩短长度）、`OAI.Erdos3.HasAP.affine_image`，以及 `OAI.Erdos3.summable_reciprocal_of_APFree` 和 `OAI.Erdos3.hasAP_of_not_summable_reciprocal`（利用 dyadic extremal-density 级数可求和条件导出等差数列）。它们对 Goldbach 的帮助是提供通用的“倒数和发散集合含 AP”接口及集合/长度操作，并且通过 Mathlib 的桥接现在能给出素数等差数列；它们不提供 Goldbach 所需的素数和表示，也没有证明 Goldbach。`OAI.Erdos3.manuscriptReciprocalProgressionTheorem` 的源码通过 `OAI.Erdos3.manuscript_main_theorems.2` 取自定量密度结果；本接入只验收倒数和定理及其素数应用，不把论文的定量上界算作独立验收目标。
+闭包中可复用的直接结果及其前提如下。前三项来自 `OAI.Combinatorics.Progressions.Results.Basic`，后两项来自 `OAI.Combinatorics.Progressions.Results.Reciprocal`。
+
+- `OAI.Erdos3.HasAP.mono`：由 `h : HasAP A k` 与 `hAB : A ⊆ B` 得到 `HasAP B k`。
+- `OAI.Erdos3.HasAP.of_le`：由 `h : HasAP A k` 与 `hlk : l ≤ k` 得到 `HasAP A l`。
+- `OAI.Erdos3.HasAP.affine_image`：由 `h : HasAP A k`、`u v : ℕ` 和 `0 < v` 得到 `HasAP ((fun n ↦ u + v * n) '' A) k`。
+- `OAI.Erdos3.summable_reciprocal_of_APFree`：给定 `k`、`hseries : Summable (fun m : ℕ ↦ (extremalNumber k (2 ^ m) : ℝ) / 2 ^ m)`，以及 `hA : APFree A k`，得到 `Summable (reciprocalTerm A)`。
+- `OAI.Erdos3.hasAP_of_not_summable_reciprocal`：给定同一个 `hseries` 和 `hA : ¬ Summable (reciprocalTerm A)`，得到 `HasAP A k`。
+
+`Results.Conclusions.manuscript_main_theorems` 的类型是 `QuantitativeDensityTheorem ∧ ReciprocalProgressionTheorem`，而 `manuscriptReciprocalProgressionTheorem` 是该合取的 `.2`。这些结果提供通用 AP 与集合/长度变换接口；与现有工程依赖相比，本 Lake manifest 和 `tools/oai-erh` 共享全部 9 个完全相同的固定 package URL/revision，和 `tools/grh` 没有完全相同的固定 package revision（共同包名指向不同提交）。OAI-159 的 4,774 个 OAI 模块与 OAI-ERH 的稀疏检出目录没有模块名重叠；GRH 使用独立的 `Main` 模块。倒数和结论现在通过 Mathlib 的桥接可以给出素数等差数列，但这些结果不提供 Goldbach 所需的素数和表示，也没有证明 Goldbach。源码通过 `manuscript_main_theorems.2` 取得倒数和结论；本接入不把论文的定量上界算作独立验收目标。
 
 这些检查是独立 Lean 工程的源码重放、公理输出审计和下游调用检查；不等同于 ProofMesh Comparator 完整验证，也不构成 V3 知识卡或跨工程联合导入的内核回执。
