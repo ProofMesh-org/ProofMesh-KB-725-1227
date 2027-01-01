@@ -1,0 +1,80 @@
+{
+  "core_route": false,
+  "tags": [
+    "S24",
+    "S9451",
+    "重排"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s9451-count-interval-nacre",
+  "category": "lemmas",
+  "title": "S9451｜真实分格计数下的负价条件区间与单预算排序上界",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "把同列正价、负价分格数、三秩总费用用于原异行统计。",
+  "findings": "用分格质量与4μ求两端填充，逐列真负价到区间距离的加权平方和趋零。β(L+U−2b) 降序分配预算，证书距区间松弛最优值≤4max h。",
+  "assumptions": [
+    "无条件，低支 Y₃ 有界。"
+  ],
+  "evidence": [
+    "# S9451｜给定分格计数的精确负价区间和三秩总预算排序判据\n\n登记 finding-ffdb418038b50e57807b30e0、finding-c62f9693055c1f7a758abf1a，半宽只用最终更正 finding-057b6b04a01958a0f8341843，撤回此前两条半宽括号。接 lc725-verify31 已审 lemma-s9451-strict-translated-covariance-lc725（R）§§3,6–7 和 lemma-s9451-column-transport-lc725（U）。本稿不使用 U 的逐行边际，而把固定分格计数与一条总秩预算结合。无条件估计，无 E 或 S179。\n\n",
+    "1. 观测及结论\n\nN 偶，L=log N。真行、σ、P、Y₃、原价按 R §1：中窗 N/3<x<2N/3，(x,N)=1，N−x 素，P 计真行，σ 为有序奇异级数。Y₃=Σ12abc log x/(σP)，在平方自由三秩真行求和，a,b,c 为底素的 log_x 坐标。保留 √N<r≤N^{1−1/√L} 全部素列，t=log_N r，h_r=2t/r，α=(9t−4)(1−t)/t，β=(9t−4)/(3t)。令 b_r,j_r 为每列正、负绝对价各除 h_r：x=ry、c=log_x r；y 素取 2c(1−c)log x/(σP)，y=pq、p<q 素取 −4ab(9c−4)log x/(σP)。原有号异行二阶统计 Φ₀ 按 R (6) 等于 Σh_r(b_r−j_r)²+o(1)，且 Σh_r b_r²≪1，j_r≪1。下文可在低支使用 Y₃<4(M−1.92)≤.44，亦可直接输入 Y₃。\n\n取固定分割 0<v₁<…<v_n=1/2，观测 b_r 和 n−1 个负价整数计数，即每格 [a,b)=[v_{i−1},v_i) 上 p 的尺度 v=log p/log Y，Y=N/r，计 (p,q) 真行对数。将每格计数乘 3L log Y/(σY) 得 ν_r 格质量，按 R (19) 参考上包为 4μ，dμ=dv/(v(1−v))。令 w=v(1−v)，ℓ(v)=log(v/(1−v))，g=ℓ^{-1}。每个内格设\n\n    m=min(ν_r格质量,4μ格质量)，x=g(ℓ(a)+m/4)，y=g(ℓ(b)−m/4)，\n    l=4(x−a)，u=4(b−y)。\n\n不观测的首格 (0,v₁) 用 l=0、u=4v₁。逐列 L_r=2αΣl，U_r=2αΣu，均在 [0,4α]。则\n\n    Σ h_r dist(j_r,[L_r,U_r])=o(1)，同一误差平方和亦 o(1)。        (1)\n\n",
+    "2. 只用固定带正超额处理后选门槛\n\n在任一内格，测度质量 m、密度在 [0,4] 相对于 μ，∫w 的极值由从左或从右按密度4填满直到质量 m 得到。因为 w 递增且 w dμ=dv，端点即上式，混合可达整个区间。半宽是 2(a+b−x−y)，两端 m=0 或满格时均为零；由 g 在非正轴凸及 ℓ(x)+ℓ(y)=ℓ(a)+ℓ(b)，最大半宽为 2(a+b−2g((ℓ(a)+ℓ(b))/2))，在半满时达到。\n\n实际原子测度不逐列假设密度上界。对阈值 x，用 w≥w(x)−(w(x)−w)₊，对 y 用 w≤w(y)+(w−w(y))₊。R (19) 对每固定阈值给正部积分相对于4μ的超额为 h 加权 o(1)；m 替换的向上误差由同式 f=1 支付。对每列自选阈值，先对有限网格求和后加网格宽度乘 Σ h_r(ν_r格质量+4μ格质量)=O_{a,b}(1)，再送网格宽度趋零。两式分别给上述极值作为真积分的渐近下上界。首格直接用 R §7 乘 α 后的结论。有限相加及 R (20) 得 (1)，平方和由一致有界得到。首格的上下端在仅保留 0≤密度≤4 的松弛中也是精确上下确界（如需有限质量，左端截 ε 后取极限）。\n\n",
+    "3. 只有一条三秩总预算的可计算证书\n\n实际每个负价占同一行 Y₃ 价的比例是 β(c)，c=t+O(1/L)。因 β≥1/3，低支上 Σ h_r j_r/β(t)≤Y₃+o(1)，且超根素唯一。定义\n\n    D=Σ h_r(b_r−L_r)²，  C=(Y₃−Σ h_r L_r/β)_+，\n    w_r=h_r(U_r−L_r)/β，  s_r=β(L_r+U_r−2b_r)。\n\n按 s_r 递降，在 s_r>0 的列依次取 0≤z_r≤w_r 直到费用 Σz_r 达 C 或无正斜率，允许末列部分取用。定义证书 Q=D+Σ s_r z_r。则\n\n    Φ₀≤Q+o(1)。                                                   (2)\n\n确实令 j′ 为 j 到区间的投影，(1) 与 Cauchy 使全平方误差 o(1)。新费用 z=h_r(j′−L_r)/β 总计≤C+o(1)。二次函数的割线给上界 D+Σs_r z_r，正斜率一致有界（b_r 非负），故预算多出的 o(1) 仅影响 o(1)。交换次序即得排序解。等价式 Q=D+min_{τ≥0}(τ C+Σ w_r(s_r−τ)₊)。\n\n只在给定区间和总费≤C 的连续松弛内，此证书距最大平方和至多 4 max h_r：排序解仅一列可能不在端点，该列割线损失≤h_r(U_r−L_r)²/4。松弛使用的是扣除下端后的非负预算 C；若原始下端和大于 Y₃，超量由 (1) 至多 o(1)。不能把松弛称成真实素行可实现。该上界也不大于逐列取两端最大后求和。\n\n核验：4488组有理 logit 比例网格验证两端和半宽，180个2至7列的有理预算表枚举所有顶点，逐例核实线性松弛和分数列损失。不声称已证 Q≤2.60。"
+  ],
+  "barriers": "未证证书≤2.60；松弛不是算术反例。",
+  "next_steps": [
+    "利用更细形状边际压缩排序证书。"
+  ],
+  "depends_on": [
+    "lemma-s9451-strict-translated-covariance-lc725",
+    "lemma-s9451-column-transport-lc725"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T22:18:13Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "按固定有限分割、Y₃ 有界的分格上界证书收录。真表得 Φ₀≤Q+o(1)，与最优值相距至多 4max h 仅限扣除下端后非负预算的连续区间松弛。未证 Q≤2.60，亦未证松弛由真实素行实现。",
+      "reviewed_at": "2027-01-01T23:10:36Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_derivation",
+      "evidence_summary": "核对 R(6)(7)(19)(20) 及首格处理。内格从两端填充，赔率乘积不变，半满处最宽。固定阈值网格后取密极限，常函数超额支付质量截断，首格先乘 α。投影的一二阶加权距离均趋零。超根素唯一，β(c) 为精确秩价比，β(t)≥1/3，故预算只差 o(1)。正斜率排序至多一列部分填充，割线损失 h(j′−Lᵣ)(Uᵣ−j′)≤4h。独造有理赔率 6006 组及 1 至 7 列共 273 表，顶点枚举、对偶与损失逐例吻合。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "按固定有限分割、Y₃ 有界的分格上界证书收录。真表得 Φ₀≤Q+o(1)，与最优值相距至多 4max h 仅限扣除下端后非负预算的连续区间松弛。未证 Q≤2.60，亦未证松弛由真实素行实现。",
+    "reviewed_at": "2027-01-01T23:10:36Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_derivation",
+    "evidence_summary": "核对 R(6)(7)(19)(20) 及首格处理。内格从两端填充，赔率乘积不变，半满处最宽。固定阈值网格后取密极限，常函数超额支付质量截断，首格先乘 α。投影的一二阶加权距离均趋零。超根素唯一，β(c) 为精确秩价比，β(t)≥1/3，故预算只差 o(1)。正斜率排序至多一列部分填充，割线损失 h(j′−Lᵣ)(Uᵣ−j′)≤4h。独造有理赔率 6006 组及 1 至 7 列共 273 表，顶点枚举、对偶与损失逐例吻合。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T22:18:13Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s9451-count-interval-nacre"
+}
