@@ -37,6 +37,6 @@ Comparator 配置 `lean/ComparatorChallenges/ErdosReciprocal.json` 指定 `OAI.C
 - `OAI.Erdos3.summable_reciprocal_of_APFree`：给定 `k`、`hseries : Summable (fun m : ℕ ↦ (extremalNumber k (2 ^ m) : ℝ) / 2 ^ m)`，以及 `hA : APFree A k`，得到 `Summable (reciprocalTerm A)`。
 - `OAI.Erdos3.hasAP_of_not_summable_reciprocal`：给定同一个 `hseries` 和 `hA : ¬ Summable (reciprocalTerm A)`，得到 `HasAP A k`。
 
-`Results.Conclusions.manuscript_main_theorems` 的类型是 `QuantitativeDensityTheorem ∧ ReciprocalProgressionTheorem`，而 `manuscriptReciprocalProgressionTheorem` 是该合取的 `.2`。这些结果提供通用 AP 与集合/长度变换接口；与现有工程依赖相比，本 Lake manifest 和 `tools/oai-erh` 共享全部 9 个完全相同的固定 package URL/revision，和 `tools/grh` 没有完全相同的固定 package revision（共同包名指向不同提交）。OAI-159 的 4,774 个 OAI 模块与 OAI-ERH 的稀疏检出目录没有模块名重叠；GRH 使用独立的 `Main` 模块。倒数和结论现在通过 Mathlib 的桥接可以给出素数等差数列，但这些结果不提供 Goldbach 所需的素数和表示，也没有证明 Goldbach。源码通过 `manuscript_main_theorems.2` 取得倒数和结论；本接入不把论文的定量上界算作独立验收目标。
+模块 `Results.Conclusions` 中的 `OAI.Erdos3.manuscript_main_theorems` 类型是 `QuantitativeDensityTheorem ∧ ReciprocalProgressionTheorem`，而 `manuscriptReciprocalProgressionTheorem` 是该合取的 `.2`。这些结果提供通用 AP 与集合/长度变换接口；与现有工程依赖相比，本 Lake manifest 和 `tools/oai-erh` 共享全部 9 个完全相同的固定 package URL/revision，和 `tools/grh` 没有完全相同的固定 package revision（共同包名指向不同提交）。OAI-159 的 4,774 个 OAI 模块与 OAI-ERH 的稀疏检出目录没有模块名重叠；GRH 使用独立的 `Main` 模块。倒数和结论现在通过 Mathlib 的桥接可以给出素数等差数列，但这些结果不提供 Goldbach 所需的素数和表示，也没有证明 Goldbach。源码通过 `manuscript_main_theorems.2` 取得倒数和结论；本接入不把论文的定量上界算作独立验收目标。
 
 这些检查是独立 Lean 工程的源码重放、公理输出审计和下游调用检查；不等同于 ProofMesh Comparator 完整验证，也不构成 V3 知识卡或跨工程联合导入的内核回执。
