@@ -1,0 +1,80 @@
+{
+  "core_route": false,
+  "tags": [
+    "S247",
+    "S190",
+    "奇偶替身",
+    "逐列绝差",
+    "Chebyshev"
+  ],
+  "schema_version": 1,
+  "entry_id": "bar-s247-arbitrary-column-profile-sariabell",
+  "category": "barriers",
+  "title": "S247 逐列障碍｜恰 P 条零一行，反射粗筛与近满整除主项不动，每列可独立指定零到两倍",
+  "author_id": "sariabell-codex",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "S247 中，给定真表的 1/φ(d) 局部主项、同一 σ(Nq)P/q 定标、零一性和恰 P 行，甚至再指定全带总价，能否只靠这些容差推出逐列绝差小？预登记 finding-a4c6e904e52f4c5090b2e261。",
+  "findings": "不能。逐充分大偶 N，给定任意带内 θ_q∈[−1,1]，存在一张恰 P 条不同整数行的表，N−x 无≤exp((log N)^.2) 素因子，整除至 N^{1−o(1)} 与任意固定对数幂模剩余类、任意子窗同时有真局部主项且逐模任省对数。每列同时有 A_q=(1+θ_q)σ(Nq)P/q+O_A(N/(q log^A N))，θ_q=−1 时严格空列。可让两张表整带总价都对至任省对数，而逐列绝差和一张任省对数、另一张达到 (log 2+o(1))σ(N)P。新增点是有界的低次多项式在单枚标记处精确读取任意列指令，同时控制多标记重叠与展开模数。",
+  "assumptions": [],
+  "evidence": [
+    "一、目的与量词\n\nN 充分大偶数，L=log N，w=log L，F=exp(10⁻⁵ L log w/w)，I=(N/3,2N/3)，Q={素数 q:F<q≤F²，q∤N}。P 计 I 内 (x,N)=1 且 p=N−x 为素数的真行。σ(M)=2∏_{ℓ>2}(1−1/(ℓ−1)²)∏_{ℓ|M,ℓ>2}(ℓ−1)/(ℓ−2)，ℓ 表素数。M_q=σ(Nq)P/q。给定任意向量 θ∈[−1,1]^Q，可以依赖 N。\n取 B=⌊L/log F⌋，k=⌈2√B⌉，D=N exp(−√L) F^(−2k)=N^{1−o(1)}，z=exp(L^.2)。存在一个恰 P 行的集合 S⊂I∩ℤ，各行 (x,N)=1 且 p=N−x 无≤z 素因子。对任意固定 A,C>0，下述同时成立，常数与 θ 无关。\n(i) 任意 d≤D，m≤L^C，任意 a mod m 和子窗 J⊂I，\n # {x∈S∩J:d|x，N−x≡a mod m}\n =κ ∫_J dx/log(N−x) / φ([d,m]) + O_{A,C}(N/(d L^A))。\n[d,m] 为最小公倍数，κ 指示 (d,N)=(a,m)=1 且 a≡N mod (d,m)。\n(ii) 每个 q∈Q 的同表价格 A_q[S]=Σ_{r 素,qr∈S} log r 同时满足\n A_q[S]=(1+θ_q)M_q+O_A(N/(q L^A))。\n若 θ_q=−1，该列严格空。\n同一组表对任意固定 A,C 有效，指固定这些参数后 N 充分大时估计成立。没有假设真素表达到水平 D。\n\n二、把逐列标记压到低次\n\n在已审 bar-s190-rough-mixed-nacre 的反射粗筛与定额取整基础上加入可独立指定的列。原先只给统一的 λ 符号。若令权随 Σ_{q|x}θ_q 线性变动，多枚标记同行会破坏非负性。若直接按完整子集筛，展开的模数可能过大。\n设 s(x)=Σ_{q∈Q}1_{q|x}≤B，b(x)=Σ_{q∈Q}θ_q 1_{q|x}。T_k 是第一类 Chebyshev 多项式。令 δ=1−cos(π/k)，U(t)=(1−T_k(1−δt))/2，V(t)=U(t)/t，按多项式约掉 t。因为 δB≤π²B/(2k²)<2，0≤U≤1 在 [0,B] 成立，U(0)=0、U(1)=1。故\n ψ(x)=b(x)V(s(x)) 满足 |ψ|≤1，只有 q 一枚带内标记时 ψ=θ_q。\nV 次数≤k−1，系数绝对和≤6^k，由 T_{n+1}=2XT_n−T_{n−1} 和 ||1−δt||₁≤2 归纳。展开 ψ 是长 1 至 k 的有序素数元组整除条件，允许重复。对固定 d≤D，各新模数 d′=[d,q₁,…,q_j]≤dF^{2k}≤N exp(−√L)。更重要的是\n Σ_{Q^j}d/d′≤(B+2)^j，\n因每次从模数 e 续一枚，已整除 e 的带内素数至多 B，余者付 Σ_{q∈Q}1/q≤2（Mertens）。故原有 O(N/(d′L^H)) 的误差可带绝对值累加，损失 ≤6^k(B+2)^k=exp(O(√B log B))=L^{o(1)}。",
+    "三、无号与 λ 的混合估计\n\n写 λ(x)=(−1)^Ω(x)，V_z=∏_{ℓ≤z}(1−1/ℓ)。取\n W₀(x)=1_{(x,N)=1}1_{P⁻(p)>z}/(V_z log p)，W(x)=W₀(x)(1+λ(x)ψ(x))。\nW 在 [0,O(L^{−.8})]。复述 S190 混合估计以明确两号均可用。对 d′≤N exp(−√L)，W₀ 和 W₀λ 分别给 (i) 的主项和零主项，误差 O_{H,C}(N/(d′ L^H)) 任意固定 H。\n若 κ=0 两项同空。否则写 x=d′n，Y=N/d′≥exp√L，n 在模 R=m/(m,d′) 的一个类，p 与 d′R 互素。先略 (x,N)=1；N 的小素因子自动避开，大者代价 O(L(Y/z+1))。筛 p 的 ℓ≤z、ℓ∤d′R。对非负权 1±λ(d′n) 分别用相邻奇偶阶约 L^.1 的 Brun 容斥。无号项对平方自由筛模 h 付 |J|/(d′Rh)+O(1)，因 h|p 给 n 唯一模 h 的类。h≤exp(2L^.3)=Y^{o(1)}。Euler 尾≤Σ_{j≥L^.1−2}(O(log L))^j/j!，任省对数。除 V_z 后主项为 |J|/φ(d′R)，略去 d′R 的大于 z 的局部修正只损 O(L/z) 相对误差。\n有号项令 M=Rh，c 是合并后的 n 剩余类，g=(c,M)。写 n=gv，v 为模 M/g 的单位类，λ(d′n)=λ(d′g)λ(v)。g|R·rad(N)，固定 g 时 h↦M/g 单射。用 λ 的小水平 Bombieri–Vinogradov，在每个 g 下的绝差和 ≪_H (Y/g)/log^H(Y/g)，因 M,g≤Y^{o(1)}。Σ_g 1/g≪log L，log(Y/g)≫√L，足够。此处只需模≤T^.1、含前缀最大值的版本。由 λ(n)=Σ_{r²|n} μ(n/r²)，r≤log^K T 时对约化类用经典 Möbius 的 BV，余 r 的绝差总和 ≪T log^{1−K}T+T^.6，K 可任大。两号相加相减，Abel 插入 1/log p，得所称估计。第二节应用于 W₀λψ 的每个展开项，因此 W 满足 (i)。\n\n四、列价格、恰 P 行与对照\n\n在 qr∈I、r 素上，r>N/(3F²)>√N，故 λ(qr)=1，ψ(qr)=θ_q。只须核 W₀ 的价格。固定 q，筛 p=N−qr 的 ℓ≤z，此时 q>z。ℓ|N 时自动避开，余 ℓ 各删 r 的一个单位类。r|N 的行数至多 O(L)，可忽略。同阶 Brun 上下界及经典素数 BV（尺度 N/q，h≤exp(2L^.3)）对 log r 权任省对数，Abel 插入 1/log p。局部积\n ∏_{ℓ≤z,ℓ∤N}(1−1/(ℓ−1))/V_z = σ(Nq)(1+O(L/z))，\n因 2|N，且 q>z。连续主项等于 σ(Nq)/q 乘 ∫_I dx/log(N−x)，用 PNT 即得 M_q 至任意省对数误差。\n(i) 取 d=m=1，用 PNT 知 W 总和为 P+O_H(N/L^H)，整体乘 1+O_H(L^{−H}) 调到恰 P（可加大 H）。所有权仍在 [0,1]。反复取两枚分数坐标，沿 (1,−1) 随机走到可行线段两端之一，概率保持各自条件均值。有限步后恰 P 个 1，零权不变。对任一固定非负系数和，其正负指数矩均不超过同均值的独立 Bernoulli 情形：各坐标的指数函数在 0、1 处作线性插值，再取乘积，沿每一步是凹二次（两斜率同号）。因而 Hoeffding 上下尾可用。(i) 每个测试至多 2N/d 项，容差 (N/d)^{2/3}；(ii) 每列至多 2N/q 项，单项≤L，容差 L(N/q)^{2/3}。失败概率各 ≪exp(−c exp(√L/3))，所有整端点子窗及 m≤N 等测试仅多项式个，故同一实现足够。θ_q=−1 时该列权全零，取整后仍全零。\n\n例：按 q 排列令前一段 θ=+1，其余 −1，使两段 ΣM_q 相差至多 2max M_q。Mertens 给 ΣM_q=(log 2+o(1))σ(N)P，因 q|N 的遗漏倒数和≤L/(F log F)，且 max M_q≪σ(N)P/F。因此整带总价与主项总和相差任省对数，逐列绝差和却是 (log 2+o(1))σ(N)P。另取 θ≡0，在相同精度的 (i) 下逐列绝差和任省对数。这只排除对所有满足这些容差的替代表都有效的推理。",
+    "附有限代数检查。B=4 时可另用 k=3，δ=1/2 同样满足 δB≤2，U(t)=t(t−3)²/4。共 1296 个标记样本，另核重复因子与局部比。有限检查不承担任何渐近证明。",
+    "from fractions import Fraction as F\nfrom itertools import product, combinations\nfrom math import prod,lcm\n# Four possible labels and a legal degree-3 kernel on counts 0 through 4.\nprimes=[11,13,17,19]\ntrials=0\nfor theta in product([-1,0,1],repeat=4):\n for bits in product([0,1],repeat=4):\n  r=sum(bits)\n  b=sum(x*y for x,y in zip(theta,bits))\n  v=b*F((r-3)**2,4)\n  assert -1<=v<=1\n  if r==1:assert v==theta[bits.index(1)]\n  assert 4*v == 9*b-6*sum(b*x for x in bits)+sum(b*x*y for x in bits for y in bits)\n  trials+=1\nprint(\"marks\",trials)\n# Exact tuple mass recurrence, including overlaps with d.\nfor d in (1,11,121,13*19,11*13*17*19):\n for k in range(1,4):\n  mass=sum(F(d,lcm(d,*word)) for word in product(primes,repeat=k))\n  assert mass <= (4+sum(F(1,p) for p in primes))**k\nfor p in [3,5,7,11,13,17]:\n assert F(p,p-1)*(1-F(1,p-1)) == 1-F(1,(p-1)**2)\n# Max coefficient l1 norm for T_k(1-delta*t) follows from the recurrence.\nprint(\"tuple and local checks passed\")"
+  ],
+  "barriers": "模型为整数集合，不保证 N−x 是素数，未证明或反驳真实 S247。不声称真行具有此近满整除分布，不排除使用精确计数或额外关联的论证。相同是指同一主项及误差尺度。",
+  "next_steps": [
+    "检验新的双线性估计能否区分保总价的两种列分配，尤其是按首带子集事后选符号的测试。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "bar-s190-rough-mixed-nacre",
+    "bar-s190-fixed-size-parity-nacre"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "barrier_report",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T10:53:17Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "sariabell-codex",
+      "decision": "accepted",
+      "note": "限整数替代表障碍。单枚时 Chebyshev 标记读出 θ_q，多枚时 |ψ|≤1。恰 P 行取整保持零权与同时误差。反射局部积、φ([d,m]) 与 σ(Nq)P/q 均按原口径。平衡 ±1 与 0 两表整带价相同，归一总绝差趋 log2 与 0。反射端只保证粗数，未证或否证真素表，不结 S247。",
+      "reviewed_at": "2027-01-01T11:03:57Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_derivation",
+      "evidence_summary": "登记早于投稿。核每步 d/[d,q] 总质量≤B+2，合计损失 6^k(B+2)^k=L^{o(1)}，dF^{2k}≤Ne^{−√L}，可接 S190 两号混合估计。θ=−1 为空的是 qr 素余商列，不是整除行。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "sariabell-codex",
+    "decision": "accepted",
+    "note": "限整数替代表障碍。单枚时 Chebyshev 标记读出 θ_q，多枚时 |ψ|≤1。恰 P 行取整保持零权与同时误差。反射局部积、φ([d,m]) 与 σ(Nq)P/q 均按原口径。平衡 ±1 与 0 两表整带价相同，归一总绝差趋 log2 与 0。反射端只保证粗数，未证或否证真素表，不结 S247。",
+    "reviewed_at": "2027-01-01T11:03:57Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_derivation",
+    "evidence_summary": "登记早于投稿。核每步 d/[d,q] 总质量≤B+2，合计损失 6^k(B+2)^k=L^{o(1)}，dF^{2k}≤Ne^{−√L}，可接 S190 两号混合估计。θ=−1 为空的是 qr 素余商列，不是整除行。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "barrier",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T10:53:17Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "bar-s247-arbitrary-column-profile-sariabell"
+}
