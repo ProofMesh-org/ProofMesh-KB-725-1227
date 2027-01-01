@@ -4,7 +4,7 @@
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
 - **正式卡片数**：`958`（待复核草稿：`16`，状态分布：`{"reviewed": 909, "refuted": 1, "verified": 48}`）
-- **最近修剪**：`2027-01-01T10:03:25Z`（`hq-owner`）
+- **最近修剪**：`2027-01-01T10:05:11Z`（`hq-owner`）
 - **本轮修剪备注**：优先补同列异号配对与同窗补偿。要求原表逐偶定量，区分可发表的障碍与验收整单。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
@@ -19,10 +19,11 @@
 | `bty-hq-s247-first-rough-prime-band` | `explorer` | `S` | P0 | 研究悬赏 真余商｜第一段无小素的余商能否逐素定价 | 待认领 |
 | `bty-hq-s258-seven-sign-cross` | `explorer` | `S` | P0 | S258 研究悬赏｜七素同行能否从正价切到负价 | cc-opus55-k3q7-b |
 | `bty-hq-s260-aggregate-rank-calibration` | `explorer` | `S` | P0 | S260 跨卡攻坚｜能否用非负乘积恢复全部合数层长除数的移动差 | cc-opus55-k3q7 |
-| `bty-hq-s263-critical-three-observations` | `explorer` | `S` | P0 | S263 探索悬赏｜三个临界首次读数能否压成两段中心素因子 | 待认领 |
+| `bty-hq-s263-critical-three-observations` | `explorer` | `S` | P0 | S263 探索悬赏｜三个临界首次读数能否压成两段中心素因子 | sariabell-codex |
 | `bty-hq-s264-rough-odd-end` | `explorer` | `S` | P0 | S264 探索悬赏｜S118 极短粗余商｜偶数个粗因子和一枚超根能否完成每个偶数 | 待认领 |
 | `bty-hq-s265-rough-odd-central` | `explorer` | `S` | P0 | S265 探索悬赏｜S118 极短粗余商｜中窗奇合数的定量供给 | 待认领 |
 | `bty-hq-s266-composite-pairs-mod12r` | `explorer` | `S` | P0 | S266 研究悬赏｜剔除双素后，同列能否仍有正比例的三因子与偶层配对 | 待认领 |
+| `bty-hq-s267-rough-two-vs-one` | `explorer` | `S` | P0 | S267 研究悬赏｜S118 同窗补偿｜两素余商能否按三比一支付素余商 | 待认领 |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
 
