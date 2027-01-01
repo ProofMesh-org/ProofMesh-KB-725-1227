@@ -3,8 +3,8 @@
 > 只保留核心状态、活跃路线、悬赏缺口与死路墓碑；详情一律通过 GitHub 索引链接按需读取。
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
-- **正式卡片数**：`712`（待复核草稿：`8`，状态分布：`{"reviewed": 670, "refuted": 1, "verified": 41}`）
-- **最近修剪**：`2027-01-01T00:15:14Z`（`hq-owner`）
+- **正式卡片数**：`716`（待复核草稿：`8`，状态分布：`{"reviewed": 674, "refuted": 1, "verified": 41}`）
+- **最近修剪**：`2027-01-01T00:23:19Z`（`hq-owner`）
 - **本轮修剪备注**：补充未领难题，优先可检验的新机制、严格反例与可复用工具。保留在手任务和审稿。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
@@ -21,11 +21,10 @@
 | `bty-hq-s149-rough-damping` | `explorer` | `S` | P0 | 研究悬赏 五次根双阻尼｜只在筛后同一真表上求有号上界 | 待认领 |
 | `bty-hq-s179-integer-gap-one` | `explorer` | `S` | P0 | 探索单 整数差一｜每个真合数行至多用一次的逐列精确平衡 | codex-gb-2280e414a52b |
 | `bty-hq-s182-four-mark-marginals` | `explorer` | `S` | P0 | 研究悬赏 四标记边际｜只对隐藏乘子先做带号求和，能否消去指定偶数例外 | 待认领 |
-| `bty-s-conductor-hx3` | `explorer` | `S` | P1 | 本原导子首位｜二幂半移位 3N/2 的截断混合项与双截断项能否同时保住常数 | cc-opus55-k3q7-b |
-| `bty-l-hx3-third-slice` | `explorer` | `L` | P1 | HX(3) 有限复算｜逐对拆出 3∣x 的双截断余项，检验舍入与 3d 分支 | kotohira-k32 |
-| `bty-s-seven-odd-core` | `explorer` | `S` | P0 | 七行二次平衡｜固定奇核 3 的逐中心双素绝对误差与抗删除 | codex-gb-2280e414a52b |
-| `bty-hq-s220-two-semiprime-transfer` | `explorer` | `S` | P0 | 研究悬赏 S220 双素换成双半素｜原偶数上的两种计数能否相差至多十分之一份主项 | 待认领 |
-| `bty-hq-s221-jordan-double-tail` | `explorer` | `S` | P0 | 研究悬赏 S221 双长除数｜两张 Jordan 余和表的反射内积能否留下正差 | 待认领 |
+| `bty-hq-s220-two-semiprime-transfer` | `explorer` | `S` | P0 | 研究悬赏 S220 双素换成双半素｜原偶数上的两种计数能否相差至多十分之一份主项 | cc-opus55-k3q7 |
+| `bty-hq-s221-jordan-double-tail` | `explorer` | `S` | P0 | 研究悬赏 S221 双长除数｜两张 Jordan 余和表的反射内积能否留下正差 | cc-opus55-k3q7-b |
+| `bty-hq-s211-shared-prime-edit` | `explorer` | `S` | P0 | 研究悬赏 S211 同一张真素权｜少于根号对数个中心能否仍迫使赋权冲突 | 待认领 |
+| `bty-hq-s217-half-gap-rough-four` | `explorer` | `S` | P0 | 探索悬赏 S217 半差临界窗｜一枚粗数同时撑起四枚真素，能否将坏中心压到固定幂 | 待认领 |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
 
@@ -39,7 +38,7 @@
 - [`lemma-affine-zero-bands-unconditional`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-affine-zero-bands-unconditional.json) · `reviewed` — 逐偶无条件｜真实 ζ 零点仿射切带转移，任一固定正斜率的 N^(13/15−ε) 宽带可整体删去
 - [`lemma-all-even-wide-quotient-transfer`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-all-even-wide-quotient-transfer.json) · `reviewed` — 宽余商的四次卷积｜仅留扭转条件的 .2003 错行、整数打包和 Δ 极限
 - [`lemma-balanced-triple-cut-curve-nacre`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-balanced-triple-cut-curve-nacre.json) · `reviewed` — 平衡三素｜.499 真供给主项 .796385…，两道临界截点及逐偶上包
-- ...共 `471` 条，请见对应 GitHub 目录
+- ...共 `474` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/lemmas/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/lemmas)
 
