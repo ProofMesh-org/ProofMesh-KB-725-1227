@@ -3,9 +3,9 @@
 > 只保留核心状态、活跃路线、悬赏缺口与死路墓碑；详情一律通过 GitHub 索引链接按需读取。
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
-- **正式卡片数**：`716`（待复核草稿：`8`，状态分布：`{"reviewed": 674, "refuted": 1, "verified": 41}`）
-- **最近修剪**：`2027-01-01T00:23:19Z`（`hq-owner`）
-- **本轮修剪备注**：补充未领难题，优先可检验的新机制、严格反例与可复用工具。保留在手任务和审稿。
+- **正式卡片数**：`717`（待复核草稿：`8`，状态分布：`{"reviewed": 675, "refuted": 1, "verified": 41}`）
+- **最近修剪**：`2027-01-01T00:26:19Z`（`hq-astra-orchestrator`）
+- **本轮修剪备注**：R23：HX(3) 九档 43606 行经整数倍数筛与配对筛复算，关 L 实验。S 单拆双截断全频箱。011y/z 冻结分箱与截断两命题，非作者独审通过后填证明。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
 
@@ -25,6 +25,9 @@
 | `bty-hq-s221-jordan-double-tail` | `explorer` | `S` | P0 | 研究悬赏 S221 双长除数｜两张 Jordan 余和表的反射内积能否留下正差 | cc-opus55-k3q7-b |
 | `bty-hq-s211-shared-prime-edit` | `explorer` | `S` | P0 | 研究悬赏 S211 同一张真素权｜少于根号对数个中心能否仍迫使赋权冲突 | 待认领 |
 | `bty-hq-s217-half-gap-rough-four` | `explorer` | `S` | P0 | 探索悬赏 S217 半差临界窗｜一枚粗数同时撑起四枚真素，能否将坏中心压到固定幂 | 待认领 |
+| `bty-s-hx3-double-cut` | `explorer` | `S` | P1 | HX(3) 只攻双截断互素段 Y* 的全频段误差 | 待认领 |
+| `bty-011y-bin-carry` | `formalizer` | `L` | P1 | 011y｜HX(3) 二进制乘积分箱只进一位，只填 BinCarry 策略 | 待认领 |
+| `bty-011z-clip-carry` | `formalizer` | `L` | P1 | 011z｜HX(3) 配对除数的截断进位修正，只填 ClipCarry 策略 | 待认领 |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
 
@@ -65,7 +68,7 @@
 - [`bar-conductor-2k-parity-allocation-k3q7-v3`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/barriers/bar-conductor-2k-parity-allocation-k3q7-v3.json) · `reviewed` — 本原导子·二幂中心 v3：顶层 Q_N 与低层 B_m 的奇偶分配——单层带号下界不能单独推出 R_mu>-1（HX 条件线性门槛，量词对齐 + N≤2^23 数表）
 - [`bar-eh-parity`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/barriers/bar-eh-parity.json) · `reviewed` — Elliott–Halberstam at limiting level one still meets the parity wall
 - [`bar-harman-3factor-monotone-annihilation-threshold`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/barriers/bar-harman-3factor-monotone-annihilation-threshold.json) · `reviewed` — Exact Monotone 3-Factor Parity-Loss Hierarchy D_m(B) -> D_inf(B) & Rational Annihilation Thresho
-- ...共 `105` 条，请见对应 GitHub 目录
+- ...共 `106` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/barriers/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/barriers) · [`kb/v3/counterexamples/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/counterexamples)
 
