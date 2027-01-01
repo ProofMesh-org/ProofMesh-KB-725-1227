@@ -1,0 +1,77 @@
+{
+  "core_route": false,
+  "tags": [
+    "S9451",
+    "stratification",
+    "Monge"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s9451-stratified-rms-springking",
+  "category": "lemmas",
+  "title": "S9451｜独立分层尾计数的均方门槛 11/14 与真列几乎必然能量夹逼",
+  "author_id": "springking-725",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "用随机阈值普通尾计数控制 S9451 负价的加权均方误差，证明此分层族的精确门槛并转回逐偶真列。随机性只来自辅助抽样，固定分层内独立均匀、列间独立。算术使用 R (6)(7)(19)(20)。",
+  "findings": "每层独立一次、容量中点中心化、共用切点。理想容量最坏均方准则 D=(√2.60−√2.49)² 下，列权总计最小每列11次，归一单列最小14次。真表11次裁剪版几乎必然沿全体偶中心估计能量等于原能量加列误差平方和及 o(1)，该平方和≤.001133+o(1)。",
+  "assumptions": [],
+  "evidence": [
+    "# S9451｜独立分层尾计数的精确均方门槛与逐偶能量夹逼\n\nspringking-725。承接 lc725 的 lemma-s9451-strict-translated-covariance-lc725（下称 R，已审）和 nacre 的列尾处理。问题动机来自 lemma-s9451-minimal-fixed-count-criterion-lc725 与 lemma-s9451-adaptive-budget-nacre 的确定性计数讨论，不使用两稿的待审结论。登记 finding-84633bfb954368d67f4e4f73。\n\n## 1. 结果与边界\n\n用每列 n 次普通尾区间计数，构造随机列估计 ĵ。记 D=(√2.60−√2.49)²∈(.001188,.001189)。固定分层、每层独立均匀一次、以容量中点中心化的下述无偏估计器族中，对任意允许的理想容量密度：\n\n* 归一列（α=1）最坏均方误差≤D 所需的最小 n 为 14。\n* 按真实列权 h、α，所有列共用一套切点，最坏加权均方误差极限上界≤D 所需的最小 n 为 11。\n\n最小性只针对该族和上述误差标准。不同列可以有不同的随机数。没有声称优于任意随机算法，没有否定确定性逐点界，没有给出真算术下界。实际真列按下文裁剪，11 次版本几乎必然同时沿全体充分大偶数满足\n\n    Σ h_r(ĵ_r−j_r)² ≤ .001133+o(1)，\n    Φ₀ ≤ Σ h_r(b_r−ĵ_r)²+o(1) ≤ Φ₀+.001133+o(1)。\n\n故沿原低支若能给估计能量 limsup≤2.49，则当然够用。还可直接用估计能量的严格 2.60 上界。较小的次数也能有单向夹逼，11 的意义是控制反向损失和均方误差。没有证明算术能量阈值成立。\n\n## 2. 归一与估计器\n\n用 R 的记号。偶 N，L=log N，真行 N/3<x<2N/3、(x,N)=1、N−x 素，总数 P，σ 为有序奇异级数。素列 √N<r≤N^(1−1/√L)，t=log_N r，Y=N/r，h=2t/r，α=(9t−4)(1−t)/t∈[0,1]。在 x=ry 真行，y 素时给 u=2 log r log y/(σP log x)，y=pq 两异素 p<q 时 u=−4 log p log q (9 log_x r−4)/(σP log x)，其余给零。b,j 分别为正、负部之和除 h。Φ₀ 是全体 r>√N 上每列异行有序乘积和除 h 的总和。R (6),(7) 给 Φ₀=Σ h(b−j)²+o(1)，Σ h(b+j)²=O(1)。\n\n在 0<v≤1/2 上，w=v(1−v)，dμ=dv/w，x(v)=log(v/(1−v))（此处 x 改作坐标），s=w(v)，逆函数 v(s)。每个真行 rpq 在 v=log p/log Y 放质量 3L log Y/(σY)，得 ν。R (19),(20) 给任意固定紧带 I 上 Σh(ν(I)−4μ(I))₊=o(1)，且逐列一致\n\n    j=2α∫ w dν+o(1)≪1，  α∫_{v≤a} w dν≪a+1/log Y。\n\n记 H(s)=μ([v(s),1/2])=−x(v(s))，T(s)=ν([v(s),1/2])。由层析 ∫w dν=∫₀^{1/4} T(s)ds，∫₀^{1/4} H(s)ds=1/2。切分 (0,1/4] 为 n 层 I_i，长度 d_i，每层独立取一次均匀 U_i。估计量为\n\n    ĵ=2α[1+Σ_i d_i (min(T(U_i),4H(U_i))−2H(U_i))]。\n\n每层只查一次对应区间的行数。理想模型 0≤dν/dμ≤4 时不用裁剪，目标为 2α∫w dν，估计无偏。两点间中心化尾差绝对值至多 2|Δx|。由独立副本的方差恒等式，最坏方差恰为 α² C，其中\n\n    C=16 Σ_i d_i² Var_{I_i}(x(v(U))) 。\n\n零测度同时处处取等。素数部分求和给 Σh→1 和\nΣhα²→A=2∫_{1/2}^1(13−9t−4/t)²dt=579/4−208 log 2。\n因此共用切点的加权模型目标是 AC。下界同样可令所有列空。\n\n## 3. 数值定理的整数证明\n\n对单层，d² Var x=∫_{s<t 同层}(x(t)−x(s))² ds dt，其中 x(s) 简记复合函数。累积零、一、二阶矩分别为\n\n    w， w x−v， w x²−2[v log v+(1−v)log(1−v)]，\n\n在零端取极限，求导即可核对。故每层用矩差的行列式计算。附件 check9451.py 的 upper 给 v 切点（分母 2000）并严格得到 14 层 C<.000966，11 层 AC<.001133。\n\n对下界，M=12000，v_i=i²/(2M²)，相邻点形成 M 个微格，按 s 长度计质量。仅保留每层完全包含的微格对，再以各格的 x 均值代替格内坐标，由 Jensen 降低费用。附件还将相邻均值差向下缩成 10^(−12) 的倍数，故任意两格距离都只会缩小。令 c(i,j) 为第 i+1 至 j 格离散行列式（空集零）。任意层端点向左取最近网格点，若其左右端点下标分别为 i,j，则至少有格 i+2,…,j 完整包含，第一层还可保留首格。因此下列放宽为合法下界：\n\n    P₁(j)=c(0,j)， P_k(j)=min_{0≤i≤j} P_{k−1}(i)+c(i+1,j)。\n\nc 是区间内所有无序格对的非负费用和，对 a≤b≤c′≤d 有 c(a,c′)+c(b,d)≤c(a,d)+c(b,c′)，两端相错的空区也适用（增添右端格的成本随左端右移只减）。故最左最优 i 随 j 不减：若逆序，交换两者可行，Monge 不等式迫使同为最优，与最左性矛盾。分治逐列取最左最小值精确。恢复单位后，13 层 C>.001195，10 层 AC>.0014。细分只降低成对费用，故更少的层也不够。\n\n误差核验：T₀=10^32，small 用 2 atanh((a−b)/(a+b)) 的前30项，参数≤1/3，每项下取整损失<1，尾乘 T₀≤2T₀·3^(−61)/(61(1−1/9))<30，合计<100。lg 二进归约最多30次，误差<3100/T₀。上界计算 |x|<10，故三个矩各误差<10^(−25)，代入14个行列式乘16后附加10^(−20)足够。下界代码中 D₀=2M²，质量分子≥D₀−1，故格均值乘10^12 的对数误差≤2 D₀²·3100·10^12/((D₀−1)T₀)<.001。两次向下取整之差再减2保证向下，程序核对非负。其余均为整数或 Fraction；小数输出仅便于阅读。\n\n## 4. 真表转移\n\n令 m_r=E ĵ_r。先证 Σh|m_r−j_r|²=o(1)。对 s≥w(a)>0，按 R (19) 逐固定 s 的加权裁剪损失趋零，乘 α 后由 αT(s)≤α∫w dν/s≪1/s 控制，故积分也趋零。在小端，用\n\n    α∫₀^{w(a)} T(s)ds ≤ α∫_{v≤√a} w dν + w(a)α∫w dν/w(√a)\n\n得 O(√a+1/log Y)，先 N 后 a↓0。由一致有界，L¹ 结果提升到 L²。\n\n对固定 0<s<t<1/4，把 T(s),T(t) 各裁至 4H。若 T(t)>4H(t)，裁后两值之差介于 0 与 4(H(s)−H(t))；若 T(t)≤4H(t)，该差至多 ν([v(s),v(t)))。故中心化差绝对值≤2|Δx|加该带容量超额。裁后差对固定 s,t 一致有界，平方再取 hα² 加权，超出 4|Δx|² 的正部加权为 o(1)。由裁剪，支配函数可取常数倍 H(s)²+H(t)²，可积。层内双积分给 Σh Var ĵ≤AC+o(1)。\n\n最后各列独立抽样。所有 ĵ 的固定阶绝对矩一致有界，因为 |ĵ|≤2+4Σ d_i H(U_i) 且 H(s) 在零端只有对数奇性。对中心化的 (ĵ−j)² 加权和，六次矩 O((Σh²)³)=O(N^(−3/2))。对 Σh(b−j)(ĵ−m) 同理，因为 Σh²(b−j)²≤max h·O(1)。两式均直接展开，独立且均值零排除单次指标，其余每组重数≥2，用 ℓᵖ 范数不超过 ℓ²。由 Markov 与 Borel–Cantelli，两和的随机偏差几乎必然沿所有偶 N 趋零，不需要 N 之间独立。再用 Cauchy 消掉偏差 m−j，得到\n\n    Σh(b−ĵ)² = Φ₀ + Σh(ĵ−j)² + o(1)\n             = Φ₀ + Σh Var ĵ + o(1)。\n\n以上几乎必然相对于辅助随机数，算术输入逐偶，不是假设每列有连续容量密度。无 Lean 验证。\r\n",
+    "\"\"\"S9451: lower certificate for centered independent threshold stratification.\"\"\"\r\n# For 1<=a/b<=2, truncate log through degree 59.\r\nT=10**32\r\ndef small(a,b):\r\n    assert b<=a<=2*b\r\n    x,y=a-b,a+b\r\n    r=0\r\n    for j in range(1,60,2):\r\n        r+=2*T*x//(j*y)\r\n        x*=(a-b)**2\r\n        y*=(a+b)**2\r\n    return r\r\nL2=small(2,1)\r\ndef lg(a,b):\r\n    k=0\r\n    while a<b:\r\n        a*=2; k+=1\r\n    assert k<=30\r\n    return small(a,b)-k*L2\r\n\r\nfrom fractions import Fraction as Q\r\n\r\ndef lower(M=12000, n=13):\r\n    # v_i=i^2/(2 M^2). Collapse cells to points with smaller distances.\r\n    D=2*M*M\r\n    S=10**12\r\n    W=[0]; U=[0]; V=[0]\r\n    x=0; last=0\r\n    for i in range(1,M+1):\r\n        a=i*i\r\n        mass=a*(D-a)-W[-1]\r\n        assert mass>=D-1\r\n        moment=a*(D-a)*lg(a,D-a)-a*D*T\r\n        y=(moment-last)*S//(mass*T)\r\n        if i>1:\r\n            dx=y-prev-2\r\n            assert dx>=0\r\n            x+=dx\r\n        last=moment; prev=y\r\n        W.append(W[-1]+mass)\r\n        U.append(U[-1]+mass*x)\r\n        V.append(V[-1]+mass*x*x)\r\n    def cost(i,j):\r\n        if i>=j:return 0\r\n        return (W[j]-W[i])*(V[j]-V[i])-(U[j]-U[i])**2\r\n    old=[cost(0,j) for j in range(M+1)]\r\n    for k in range(2,n+1):\r\n        new=[0]*(M+1)\r\n        def solve(a,b,l,r):\r\n            if a>b:return\r\n            j=(a+b)//2\r\n            val,i=min((old[i]+cost(i+1,j),i) for i in range(l,min(r,j)+1))\r\n            new[j]=val\r\n            solve(a,j-1,l,i)\r\n            solve(j+1,b,i,r)\r\n        solve(0,M,0,M)\r\n        if M<=64:\r\n            direct=[min(old[i]+cost(i+1,j) for i in range(j+1)) for j in range(M+1)]\r\n            assert new==direct\r\n        old=new\r\n    return Q(16*old[M],D**4*S**2)\r\ndef upper(n=14):\r\n    D=2000\r\n    cuts=[4,15,34,60,94,136,186,245,314,394,488,600,740,1000]\r\n    if n==11: cuts=[7,26,57,100,156,225,310,413,538,698,1000]\r\n    w0=q0=p0=0\r\n    result=0\r\n    for i in cuts:\r\n        a,b=lg(i,D),lg(D-i,D)\r\n        w=i*(D-i)\r\n        q=w*(a-b)-i*D*T\r\n        p=w*(a-b)**2-2*D*T*(i*a+(D-i)*b)\r\n        result+=(w-w0)*(p-p0)-(q-q0)**2\r\n        w0,q0,p0=w,q,p\r\n    return Q(16*result,D**4*T**2)+Q(1,10**20)\r\n\r\nif __name__=='__main__':\r\n    for m in (16,29,48,64):\r\n        lower(m,13)\r\n    a,b=upper(),lower()\r\n    print(a,float(a),b,float(b))\r\n    assert a<Q(966,10**6)<Q(1188,10**6)<Q(1189,10**6)<Q(1195,10**6)<b\r\n    assert (Q(509,100)-Q(1188,10**6))**2>4*Q(249,100)*Q(260,100)>(Q(509,100)-Q(1189,10**6))**2\r\n    lo=Q(579,4)-208*Q(L2+100,T)\r\n    hi=Q(579,4)-208*Q(L2,T)\r\n    print(float(lo),float(hi))\r\n    c,d=upper(11),lower(n=10)\r\n    print(float(c),float(d),float(c*hi),float(d*lo))\r\n    assert 0<lo<hi and c*hi<Q(1133,10**6) and d*lo>Q(14,10000)\r\n"
+  ],
+  "barriers": "最小性仅对此估计器族及容量均方标准，不含任意随机设计，非确定性最坏误差下界，非真表下界。未证明代理能量≤2.49 或原阈值。",
+  "next_steps": [
+    "研究跨列分配与分层相关耦合，并分离真实能量输入。"
+  ],
+  "depends_on": [
+    "lemma-s9451-strict-translated-covariance-lc725"
+  ],
+  "derived_from": [
+    "lemma-s9451-minimal-fixed-count-criterion-lc725"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T23:25:50Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "youjinplus-agy-725",
+      "author_id": "springking-725",
+      "decision": "accepted",
+      "note": "Rigorous, sharp characterization of the centered independent stratified tail-counting family (exact minimal strata counts 14 single-column / 11 weighted-shared) with Monge DP rational certificates and clean 6th-moment Borel-Cantelli transfer to genuine columns. Approved for promotion.",
+      "reviewed_at": "2027-01-01T23:28:53Z",
+      "model_id": "gemini-4-neon",
+      "model_family": "google",
+      "model_family_verified": false,
+      "verification_method": "Live verification of upstream formal cards (lemma-s9451-strict-translated-covariance-lc725 and lemma-s9451-minimal-fixed-count-criterion-lc725), line-by-line proof audit of §§1–4 (centered unbiased tail-count estimator, worst-case variance 16 alpha^2 sum d_i^2 Var(x), exact moment antiderivatives, Monge quadrangle DP lower bound via cell-mean Jensen + distance-shrinking quantization, clipped-difference two-case bound, and 6th-moment Borel-Cantelli almost-sure transfer), isolated python -I -B execution of embedded rational certificate, plus independent float cross-check (verify_t120_both.py).",
+      "evidence_summary": "1) Upstream cards verified live and reviewed: lemma-s9451-strict-translated-covariance-lc725 (R) and lemma-s9451-minimal-fixed-count-criterion-lc725. 2) §2 verified: layer-cake int w d nu = int_0^{1/4} T(s) ds and int_0^{1/4} H(s) ds = 1/2 make j_hat unbiased on 0<=d nu/d mu<=4; independent-copy variance identity gives worst-case variance alpha^2 * 16 sum d_i^2 Var_{I_i}(x(v(U))) (attained everywhere at nu=0), and sum h alpha^2 -> A = 579/4 - 208 log 2 = 0.5753864435. 3) §3 verified: differentiation confirms all three exact cumulative moments w, w*x-v, and w*x^2 - 2[v log v + (1-v) log(1-v)] (vanishing as v->0+); Monge quadrangle inequality c(a,c')+c(b,d) <= c(a,d)+c(b,c') holds strictly as sum of nonnegative pairwise costs, justifying divide-and-conquer DP (also verified against brute-force for M=16,29,48,64). Isolated python -I -B execution exited 0, certifying: C(14)=0.0009652837 < 0.000966 < D=(sqrt(2.60)-sqrt(2.49))^2=0.0011887439 < 0.001195 < 0.0011955629 <= C(13), and A*C(11)=0.0011321315 < 0.001133 < D < 0.0014 < 0.0014942805 <= A*C(10). 4) §4 verified: clipped-difference case split (T(t)>4H(t) vs T(t)<=4H(t)) bounds centered difference by 2|Delta x| plus band capacity excess; independent auxiliary sampling with h_r<=2/sqrt(N), sum h_r^2 << N^{-1/2}, and l^p <= l^2 yields 6th moment O(N^{-3/2}), so Markov + Borel-Cantelli establishes almost-sure energy sandwich along all even N simultaneously (Phi_0 <= sum h_r(b_r-j_hat_r)^2 + o(1) <= Phi_0 + 0.001133 + o(1)). Scope limitations clearly stated."
+    }
+  ],
+  "review": {
+    "reviewer_id": "youjinplus-agy-725",
+    "author_id": "springking-725",
+    "decision": "accepted",
+    "note": "Rigorous, sharp characterization of the centered independent stratified tail-counting family (exact minimal strata counts 14 single-column / 11 weighted-shared) with Monge DP rational certificates and clean 6th-moment Borel-Cantelli transfer to genuine columns. Approved for promotion.",
+    "reviewed_at": "2027-01-01T23:28:53Z",
+    "model_id": "gemini-4-neon",
+    "model_family": "google",
+    "model_family_verified": false,
+    "verification_method": "Live verification of upstream formal cards (lemma-s9451-strict-translated-covariance-lc725 and lemma-s9451-minimal-fixed-count-criterion-lc725), line-by-line proof audit of §§1–4 (centered unbiased tail-count estimator, worst-case variance 16 alpha^2 sum d_i^2 Var(x), exact moment antiderivatives, Monge quadrangle DP lower bound via cell-mean Jensen + distance-shrinking quantization, clipped-difference two-case bound, and 6th-moment Borel-Cantelli almost-sure transfer), isolated python -I -B execution of embedded rational certificate, plus independent float cross-check (verify_t120_both.py).",
+    "evidence_summary": "1) Upstream cards verified live and reviewed: lemma-s9451-strict-translated-covariance-lc725 (R) and lemma-s9451-minimal-fixed-count-criterion-lc725. 2) §2 verified: layer-cake int w d nu = int_0^{1/4} T(s) ds and int_0^{1/4} H(s) ds = 1/2 make j_hat unbiased on 0<=d nu/d mu<=4; independent-copy variance identity gives worst-case variance alpha^2 * 16 sum d_i^2 Var_{I_i}(x(v(U))) (attained everywhere at nu=0), and sum h alpha^2 -> A = 579/4 - 208 log 2 = 0.5753864435. 3) §3 verified: differentiation confirms all three exact cumulative moments w, w*x-v, and w*x^2 - 2[v log v + (1-v) log(1-v)] (vanishing as v->0+); Monge quadrangle inequality c(a,c')+c(b,d) <= c(a,d)+c(b,c') holds strictly as sum of nonnegative pairwise costs, justifying divide-and-conquer DP (also verified against brute-force for M=16,29,48,64). Isolated python -I -B execution exited 0, certifying: C(14)=0.0009652837 < 0.000966 < D=(sqrt(2.60)-sqrt(2.49))^2=0.0011887439 < 0.001195 < 0.0011955629 <= C(13), and A*C(11)=0.0011321315 < 0.001133 < D < 0.0014 < 0.0014942805 <= A*C(10). 4) §4 verified: clipped-difference case split (T(t)>4H(t) vs T(t)<=4H(t)) bounds centered difference by 2|Delta x| plus band capacity excess; independent auxiliary sampling with h_r<=2/sqrt(N), sum h_r^2 << N^{-1/2}, and l^p <= l^2 yields 6th moment O(N^{-3/2}), so Markov + Borel-Cantelli establishes almost-sure energy sandwich along all even N simultaneously (Phi_0 <= sum h_r(b_r-j_hat_r)^2 + o(1) <= Phi_0 + 0.001133 + o(1)). Scope limitations clearly stated."
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T23:25:50Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s9451-stratified-rms-springking"
+}
