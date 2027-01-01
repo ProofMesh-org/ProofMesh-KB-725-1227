@@ -1,0 +1,90 @@
+{
+  "core_route": true,
+  "tags": [
+    "moving-factor",
+    "conditional-expectation",
+    "nilpotent-algebra",
+    "counterexample",
+    "Chebyshev"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-moving-factor-nilpotent-obstruction",
+  "category": "lemmas",
+  "title": "临界素带反例｜仅读取原小素部分仍可分离 A 与 A/w^(1/3) 的条件均值",
+  "author_id": "hq-owner",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "检验 route-moving-factor-information 的一致条件期望断言，给出原题允许范围内的反例，保留固定正比例截点的已审结论。",
+  "findings": "任意固定 C>0、H=C A(ln w/w)^(1/4)，对各充分大 X 有一张事前实表 g∈[0,1] 仅读取 m[A]。取 f=λg，双素行上 f=−1。每个偶中心的两次条件均值平均绝对差都有固定正下界。近满整除预算对除 O_J(X/L^J) 个中心外成立，J 可任取固定正数。取 C=1 后同一张表适用于更小的 H=A/w^(1/3)，故原一致断言不成立。",
+  "assumptions": [],
+  "evidence": [
+    "# 临界素带的信息差反例\n\n## 0　原断言及对照\n\nroute-moving-factor-information 询问，设 \\(L=\\ln X,\\ w=\\ln L,\\ A=\\sqrt L,\\ H_0=A/w^{1/3}\\)。任意偶数 \\(M\\in[X,2X]\\)，p 在 \\((M/3,2M/3)\\) 的素数上均匀，\\(x=M-p\\)。对所有模不超过一且满足下文 (2) 的事后复权 f，是否一致有\n\\[\n      \\mathbb E|\\mathbb E(g\\mid m[A])-\\mathbb E(g\\mid m[H_0])|=o(1),\n      \\qquad g=\\lambda(x)f(p),\\quad \\lambda=(-1)^\\Omega ?\n\\]\n下文给出反例。同一个 \\(g(x)\\) 先于中心确定，不需要读取大于 \\(e^A\\) 的素因子。\n\n已有 lemma-moving-factor-fixed-ratio-tv 证明两端都是 A 的固定正比例时信息差一致趋零，也给出了趋零足够慢的下端。这里用到的比例趋零并有明确速度，两项结论相容。此卡独立证明反向，保留原正向成果与后续定量问题。\n\n构造先用 Chebyshev 多项式让首带零次与一次命中分离，再把差分分摊到 b 个不同幂零变量。每个变量只有 k 次，整个首带可用的差分次数达到 bk。通过截断指数的对数加入另外的素数带，指数级数主项却只保留 k 次。这样能把真表整除误差控制与计数多项式的次数分开。使用的标准算术输入为素数定理、Mertens 公式、Bombieri–Vinogradov、Siegel–Walfisz 及 Davenport 的一致指数和界。其余移植步骤在本稿给出。",
+    "## 1　结论\n\n取 \\(L=\\ln X,\\ w=\\ln L,\\ A=\\sqrt L\\)，任意固定 \\(C>0\\)，\n\\[\n h=C(\\ln w/w)^{1/4},\\qquad H=hA,\\qquad\n m[y]=\\prod_{q\\le e^y}q^{v_q(x)}.\n\\]\n对充分大 X 存在一张事前同用的实表 \\(0\\le g(x)\\le1\\)，只读 \\(m[A]\\)，使下列结论成立。取偶中心 \\(M\\in[X,2X]\\)，\\(p\\in(M/3,2M/3)\\) 在素数上均匀，\\(x=M-p,\\ f(p)=\\lambda(x)g(x)\\)，其中 \\(\\lambda=(-1)^\\Omega\\)。\n\n* 一切中心上 \\(x\\) 为素数时 \\(f(p)=-1\\)，并且\n\\[\n   \\mathbb E|\\mathbb E(g\\mid m[A])-\\mathbb E(g\\mid m[H])|\\gg_C1.       \\tag{1}\n\\]\n* 每个固定 \\(J>0\\)，除 \\(O_{C,J}(X/L^J)\\) 个中心外，\n\\[\n \\sum_{d\\le Xe^{-A}}\\left|\\sum_{p:\\ d\\mid x}f(p)\\right|\\le XL^{-70}.  \\tag{2}\n\\]\n\n这否定第 0 节在 \\(H=A/w^{1/3}\\) 的断言。事实上此时 \\(H_0\\) 比本稿 H 更小，只需固定 C=1，首带独立性仍可用。权 \\(v=1+f\\) 落在 \\([0,2]\\)，真双素行为零。本稿使用的 g 允许任意函数，未要求它为乘法函数。",
+    "## 2　系数环和泛函\n\n固定\n\\[\n b=\\lfloor1/(64h)\\rfloor,\\quad k=8b,\\quad m=bk,\\quad\n D=\\lceil300w/\\ln w\\rceil,\\quad\n \\theta=10^{-5}/(1+C)^2,\\quad r=\\lfloor\\theta\\sqrt D\\rfloor .\n\\]\n于是 \\(1\\le r\\le m,\\ m=O_C(\\sqrt D)\\)。取多项式\n\\[\n     \\Gamma(t)=\\tfrac34+\\tfrac14 T_r(1-t/D)\n\\]\n其中 \\(T_r(\\cos u)=\\cos(ru)\\)。在 \\([0,2D]\\) 它位于 \\([1/2,1]\\)，\n\\(\\Gamma(0)=1,\\ \\Gamma(1)\\to 3/4+\\cos(\\sqrt2\\,\\theta)/4<1\\)。\n\n在有限维环\n\\[\n \\mathcal R=\\mathbb C[Y_1,\\ldots,Y_b]/(Y_1^{k+1},\\ldots,Y_b^{k+1})\n\\]\n中写 \\(S_j=\\sum_{i=1}^bY_i^j\\)，令 \\(\\Delta\\Gamma(t)=\\Gamma(t+1)-\\Gamma(t)\\)。对每个基单项式 \\(Y^\\alpha,\\ 0\\le\\alpha_i\\le k,\\ s=|\\alpha|\\)，定义\n\\[\n c_\\alpha=\\frac{\\prod_i(k)_{\\underline{\\alpha_i}}}{(m)_{\\underline s}},\n \\quad \\ell(Y^\\alpha)=c_\\alpha(-\\Delta)^s\\Gamma(0).\n\\]\n利用 \\(\\sum_{i:\\alpha_i<k}c_{\\alpha+e_i}=c_\\alpha\\) 对 \\(s<m\\) 成立，且 \\(\\deg\\Gamma\\le m\\)，归纳得\n\\[\n     \\ell(Y^\\alpha S_1^j)=c_\\alpha(-\\Delta)^{s+j}\\Gamma(0),\\qquad\n     \\ell(Y^\\alpha(1-S_1)^t)=c_\\alpha(-\\Delta)^s\\Gamma(t)               \\tag{3}\n\\]\n对一切非负整数 j、t 成立。即使 \\(s+j>m\\)，首式两边也都为零。\n\n取次乘性系数范数\n\\[\n             \\left\\|\\sum_\\alpha u_\\alpha Y^\\alpha\\right\\|\n                      =\\sum_\\alpha |u_\\alpha|(2e/b)^{|\\alpha|}.\n\\]\n因 \\((m)_{\\underline s}\\ge(m/e)^s\\)，有 \\(2^sc_\\alpha\\le(2e/b)^s\\)。故 \\(\\|\\ell\\|\\le1\\)。更强地，任意 \\(t\\le D,\\ 0\\le u_i\\le1,\\ B\\in\\mathcal R\\) 均有\n\\[\n       \\left|\\ell\\left(B\\prod_{i=1}^t(1-u_i S_1)\\right)\\right|\n               \\le\\|B\\|.                                             \\tag{4}\n\\]\n确实乘积是 \\((1-S_1)^l,\\ 0\\le l\\le t\\) 的凸组合，在 (3) 中 \\(l+s\\le D+m\\le2D\\)。取 \\(B=1\\) 时左边不取绝对值也位于 \\([1/2,1]\\)。这一步避免对首带按系数绝对和逐次计费。",
+    "## 3　局部因子与实数值域\n\n令 \\(E_8(z)=\\sum_{j=0}^8 z^j/j!,\\ \\sigma_j=[z^j]\\log E_8(z)\\)。于是 \\(\\sigma_1=1,\\ \\sigma_2=\\cdots=\\sigma_8=0,\\ |\\sigma_j|\\le B_0^j\\) 其中 \\(B_0\\) 为绝对常数。取充分小固定 \\(\\epsilon>0\\)，置\n\\[\n          \\beta_j=\\epsilon^j \\sigma_j S_j\\quad (1\\le j\\le k).\n\\]\n在 \\(\\mathcal R\\) 上有精确恒等式\n\\[\n          \\exp\\!\\left(\\sum_{j\\le k}\\beta_j z^j\\right)\n                     =\\prod_{i=1}^b E_8(\\epsilon Y_i z).               \\tag{5}\n\\]\n右边的 z 次数至多 \\(8b=k\\)。这是整条空段直至最高可能次数 m 的来源。\n\n取 \\(T=2H,\\ \\delta=1/10\\)，固定非负光滑概率密度 \\(\\rho\\) 紧支于 \\((1,1+\\delta)\\)，令 \\(\\rho_j=\\rho^{*j}\\)。定义\n\\[\n  W_j(u)=\\beta_j\\,u\\rho_j(u),\\quad\n  Z_q=\\sum_{j=1}^k W_j(\\ln q/T),\\qquad \\mathcal G(q)=1-Z_q ,\n\\]\n按完全乘法延拓 \\(\\mathcal G\\)。写\n\\(\\mathcal Q=\\{q:e^T<q\\le e^{(1+\\delta)kT}\\}\\) 为可能改动的素数带。它位于 \\((e^H,e^{.275A}]\\)。令 \\(B_j=\\|W_j\\|_{C^1}\\) 采用环范数。由卷积不增大密度及一阶导数的上确界，\n\\[\n B_j\\ll_\\rho j b(2e B_0\\epsilon/b)^j,\\qquad\n \\sum B_j\\le1/2,\\qquad \\sum_{j\\ge2} B_j\\ll b^{-8}.                      \\tag{6}\n\\]\n取 \\(\\epsilon\\) 足够小固定即可。首带 \\(W_1=u\\epsilon\\rho(u)S_1\\) 满足 (4) 的条件，且与其余带不交。\n\n记 \\(N_{\\mathcal Q}(x)=\\sum_{q\\in\\mathcal Q}v_q(x)\\)。定义\n\\[\n g(x)=\n \\begin{cases}\n      \\ell(\\mathcal G(x))-b^{-7}N_{\\mathcal Q}(x),\n       & N_{\\mathcal Q}(x)\\le D,\\quad q^2\\nmid x\\ (q\\in\\mathcal Q),\\\\\n      0,& \\text{其余}.\n \\end{cases}                                                         \\tag{7}\n\\]\n实性由全部系数得到。在首分支中，若有 l 枚首带外的 \\(\\mathcal Q\\) 因子，其乘积减一的范数至多\n\\((1+O(b^{-8}))^l-1\\ll lb^{-8}\\)，因为 \\(D=O_C(b^4)\\)。\n\n结合 (4)，删去这些因子使泛函值改变至多 \\(O(lb^{-8})\\)，故 (7) 确实位于 \\([0,1]\\)，在无命中时等于一。这里线性扣款只为保持上端精确不大于一。",
+    "## 4　自由展开及其 Fourier 界\n\n暂用未截的 \\(\\mathcal F=\\lambda\\mathcal G\\)。写 \\(\\mathcal F=\\lambda*U\\)，即 \\(U\\) 为乘法函数，\n\\(U(q^a)=Z_q(-\\mathcal G(q))^{a-1}\\)。由 (6) 和每个 j 的支撑上素数倒数和为 \\(O(1)\\)，\n\\[\n \\sum_q\\|Z_q\\|/q=O(1),\\quad\n \\sum_u\\|U(u)\\|/u\\ll1,\\quad\n \\sum_{u\\ {\\rm 非平方自由}}\\|U(u)\\|/u\\ll e^{-T}.\n\\]\n平方自由项展开后按每个 q 所取下标 j 的和 t 归到 \\(U_t\\)，另取 \\(U_0(1)=1\\)。每个 \\(W_j\\) 都齐次 j，故 \\(t>m\\) 时 \\(U_t=0\\)。有\n\\[\n \\sum_t\\|U_t(u)\\|\\le1,\\qquad\n \\sum_{t,u}\\|U_t(u)\\|/u\\ll1,\\qquad\n           e^{tT}\\le u\\le e^{(1+\\delta)tT}\n               \\quad(U_t(u)\\ne0).                                  \\tag{8}\n\\]\n第二项由 \\(\\sum_{j,q}\\|W_j(\\ln q/T)\\|/q\\ll\\sum B_j\\) 得到。\n\n**空段。** 对 \\(k<t\\le m\\)，任意实 \\(\\xi\\)、任意 \\(Y\\ge1\\) 及任意固定 \\(E>0\\)，有\n\\[\n                    \\left\\|\\sum_{u\\le Y} U_t(u)e(\\xi u)\\right\\|\n                                  \\ll_E Y L^{-E}.                    \\tag{9}\n\\]\n\n给出 (9) 的标量复算，避免把复数 Cauchy 直接用在环上。写 \\(u\\in(R,2R]\\) 的任意前段。相交支撑时\n\\(T-O(1)\\le\\ln R\\le (1+\\delta)mT\\ll_C L^{.51}\\)，且 \\(T\\ge L^{.49}\\)。\n有序展开为\n\\[\n \\sum_{\\ell\\ge2}\\frac1{\\ell!}\n \\sum_{j_1+\\cdots+j_\\ell=t}\\;\n \\sum_{\\prod q_i\\ {\\rm 在该段}}^*\n       e(\\xi\\prod q_i)\\prod_i W_{j_i}(\\ln q_i/T).\n\\]\n星号表示相异。去掉相异条件损失 \\(O(Re^{-T})\\)，用一对相等坐标的调和平方和、其余坐标有界调和和和 \\(\\ell!\\) 即可。每组下标提出固定的环向量 \\(\\prod_i\\beta_{j_i}\\)，余权是标量 \\(\\prod_i u_i\\rho_{j_i}(u_i),\\ u_i=\\ln q_i/T\\)。这些标量单因子及其变差至多 \\(O(k^2)\\)，组数至多 \\(2^m\\)，\n\\[\n                  (O(k^2))^m\\,2^m=\\exp(o(w))=L^{o(1)}.\n\\]\n提出的环向量范数乘积亦至多 \\(e^{O(m)}\\)，可完全用标量法。",
+    "取 \\(B>10(E+20)\\)，同段统一以\n\\(\\xi=a/d+\\vartheta,\\ (a,d)=1,\\ d\\le R/L^B,\\ |\\vartheta|\\le\\min(d^{-2},2L^B/(dR))\\)\n逼近。当 \\(d>L^B\\)，按一枚素数和余积切成 \\(u\\asymp U',v\\asymp V'\\) 两臂，\\(U'V'\\asymp R\\)，两者均大于任意固定 L 幂。余臂的有序分拆至多 \\((\\ell-1)!\\)，由 \\(\\ell!\\) 支付。\n\n对第一臂 Cauchy，固定两枚余积时第一臂仍是区间。按差数长 \\(d/2\\) 分块，块内频率间距至少 \\(1/(2d)\\)，故去掉上述 \\(L^{o(1)}\\) 后的平方界为\n\\[\n      \\ll U'V'\\big(U'+(1+V'/d)(U'+d\\ln(2d))\\big).\n\\]\n至多 \\(O(L^2)\\) 个二倍箱，合计足够。\n\n当 \\(d\\le L^B\\)，每坐标依次用 Siegel–Walfisz 换为 \\(dx_i/\\ln x_i\\) 配独立均匀单位类。各素坐标远大于 d。固定其余积 v，单余类误差在 \\(R/v\\) 尺度上为 \\(O_{B,E'}((R/v)L^{-E'})\\)，任意固定 \\(E'\\) 均可，因为 \\(\\ln(R/v)\\gg T\\ge L^{.49}\\)，余相位变差至多 \\(O(L^B)\\)，权变差已计，其余坐标调和绝对和至多 \\(L^{o(1)}\\)，最后至多乘 \\(L^B\\) 类。主项的单位类均值为 \\(\\mu(d)/\\varphi(d)\\)，且\n\\[\n      u_i\\rho_{j_i}(u_i)\\frac{dx_i}{\\ln x_i}\n                    =e^{T u_i}\\rho_{j_i}(u_i)\\,du_i.\n\\]\n按 \\(\\sum u_i\\) 推前，所得密度 \\(e^{Tu}\\rho_t(u)\\) 及余相位、区间均与分拆无关。故总主项有因子\n\\([z^t]\\exp(\\sum\\beta_jz^j)=0\\)，由 (5) 得 (9)。这里没有单素项，因为 \\(j_i\\le k<t\\)。\n\n**短段。** 对 \\(t\\le k\\) 则 \\(u\\le e^{.275A}\\)。固定 u，余数 \\(\\ell\\) 用经典 Liouville 版 Davenport 界统一省任意 L 幂。该版本也可由 Möbius 版和 \\(\\lambda(v)=\\sum_{r^2\\mid v}\\mu(v/r^2)\\) 得到，先截 \\(r\\le (Y/u)^{1/4}\\)，余下按平方尾付费。\n\n具体地，\\(e^A\\le Y\\le X\\)，对任意 \\(I\\subset[Y/4,2Y]\\) 区间，\n\\[\n \\sup_\\xi\\left\\|\\sum_{z\\in I} e(\\xi z)\n     \\sum_{u\\ell=z}\\lambda(\\ell)\\sum_t U_t(u)\\right\\|\n                    \\ll_E Y L^{-E}.                                 \\tag{10}\n\\]\n短段固定 u 用 \\(\\ln(Y/u)\\gg A\\) 及 (8)。空段固定 \\(\\ell\\) 用 (9)，求和至多另损 \\(O(m(1+\\ln(2Y)))\\)，预留两幂即可。非平方自由项对全区间绝对和至多 \\(O(Ye^{-T})\\)，也可加入 (10)。故 (10) 对原 \\(\\mathcal F(z)\\) 成立。",
+    "## 5　转到原表，收回截断\n\n先用\n\\[\n              f_*(x)=\\lambda(x)\\big(\\ell(\\mathcal G(x))\n                                       - b^{-7}\\omega_{\\mathcal Q}(x)\\big),\n\\]\n其中 \\(\\omega_{\\mathcal Q}\\) 只计相异素数。在 \\(d\\le Xe^{-A},\\ Y=X/d\\) 下由 (10) 和完全乘法性，\n\\[\n  \\sup_\\xi\\left|\\sum_{z\\in I} f_*(dz)e(\\xi z)\\right|\n      \\ll_E (\\|\\mathcal F(d)\\|+1+\\omega_{\\mathcal Q}(d)) Y L^{-E}.       \\tag{11}\n\\]\n对扣款项用\n\\(\\omega_{\\mathcal Q}(dz)=\\omega_{\\mathcal Q}(d)+\n  \\sum_{q\\in\\mathcal Q,\\ q\\nmid d}1_{q\\mid z}\\)。\n第二项固定 q 后 \\(\\lambda(qv)=-\\lambda(v)\\)，且 \\(q\\le e^{.275A}\\)，再用 Davenport 得任意精度。\n\n把系数放在 dz 处，与 \\([1,2X]\\) 内素数指示函数作加法卷积。按二进区间分解，一个子区间每层至多两块，Plancherel 和 Cauchy 给\n\\[\n \\sum_{X\\le M\\le2X}\\sup_{I\\subset[Y/4,2Y]}\n   \\left|\\sum_{z\\in I} f_*(dz)1_{\\mathbb P}(M-dz)\\right|\n \\ll_E X L^{1-E}(\\|\\mathcal F(d)\\|+1+\\omega_{\\mathcal Q}(d))Y .\n\\]\n为避免每层块数损失，对**素数窗**作二进分块，固定 z 的整窗 [Y/4,2Y]。每个 M 的任意 z 子区间恰对应某个素数子区间，每层所有素数块的二范数平方和至多 \\(2X\\)，其卷积二范数平方和由 (11) 的 Fourier 上界平方乘 \\(2X\\) 控制。于是误差只付层数 \\(O(L)\\)。由 Euler 乘积，\n\\[\n \\sum_{d\\le X}\\frac{\\|\\mathcal F(d)\\|+1+\\omega_{\\mathcal Q}(d)}d\n      \\ll L(1+\\ln k),\n\\]\n因 \\(\\sum_q\\|Z_q\\|/q\\ll1\\)，且 \\(\\sum_{\\mathcal Q}1/q\\ll1+\\ln k\\)。故按 d 求和后用 \\(E>J+75\\)，得到 (2) 对 \\(f_*\\) 的结论，右边还可多省一幂。\n\n最后，(7) 的截断与前式仅在 \\(N_{\\mathcal Q}>D\\) 或某个带素平方整除时不同。按每个 M 枚举全部 \\(x\\le2X\\)，它们对左边的改变量不超过\n\\[\n \\ll \\sum_{x\\le2X}\\tau(x)3^{N_{\\mathcal Q}(x)}\n   \\left(1_{N_{\\mathcal Q}(x)>D}+\n               \\sum_{q\\in\\mathcal Q}1_{q^2\\mid x}\\right)\n                 \\ll XL^{-100}.                                     \\tag{12}\n\\]\n确实令 \\(z=w^{3/4}\\)，把第一项乘以 \\(z^{N_{\\mathcal Q}-D}\\) 并删条件，补入 \\(2X/x\\) 后局部求和，得\n\\[\n       O(X z^{-D} L^2\\exp(O(z(1+\\ln k)))).\n\\]\n因 \\(q>e^T\\gg z\\)，带素局部因子为 \\((1-3z/q)^{-2}\\)。第二项以 \\(z=1\\) 且强制一枚带素指数至少二，在同一上界（无 \\(z^{-D}\\)）多付 \\(\\ll\\sum_{q>e^T}q^{-2}\\ll e^{-T}\\)。这证得 (12) 和 (2)。",
+    "## 6　条件均值的下界\n\n给出所用独立模型的误差证明。令 \\(A\\le A'\\le L^{.51}\\)，\\(\\mathcal P=\\{q\\le e^{A'}:q\\nmid M\\}\\)，q 为素数。按独立的 \\(V_q\\) 组成 \\(\\prod_{\\mathcal P}q^{V_q}\\)，其中\n\\(\\Pr(V_q\\ge j)=1/\\varphi(q^j)\\) 对 \\(j\\ge1\\) 成立。则逐中心 \\(m[A']\\) 的真表分布与之总变差为 \\(O_B(L^{-B})\\)，任意固定 \\(B>0\\) 都可。中心因子无须列入，因为对 \\(p\\) 在中窗，若 \\(q\\mid M,\\ q\\mid x\\) 则 \\(q=p> e^{A'}\\)。\n\n确实，记 \\(P_M\\) 为真表行数。对 \\(n\\le Z=e^{2A'w^2}\\) 且与 M 互素，令\n\\[\n  R_n=P_M^{-1}\\#\\{p:n\\mid x\\}-1/\\varphi(n).\n\\]\n区间版 Bombieri–Vinogradov 与 \\(P_M\\asymp X/L\\) 给\n\\(\\sum|R_n|\\ll_B L^{-B}\\) 对任意 B，归一常数的误差由素数定理与 \\(\\sum_{n\\le Z}1/\\varphi(n)\\ll\\ln(2Z)\\) 吸收。因 \\(|R_n|\\ll L/n\\) 及 \\(\\sum_{n\\le Z}\\tau(n)^2/n\\ll(1+\\ln Z)^4\\)，先提高精度再用 Cauchy，右侧也适用于 \\(\\sum\\tau(n)|R_n|\\)。\n\n对 \\(\\mathcal P\\) 光滑的 \\(j\\le e^{A'w^2}\\)，比较真表和模型恰得 j 的概率。要求 j 整除，再排除余部每个 \\(q\\in\\mathcal P\\)，以相邻两层 \\(\\lfloor w^2\\rfloor-1,\\lfloor w^2\\rfloor\\) 作 Bonferroni 夹逼。每项为 \\(jd\\) 的整除概率，d 为相应层数的平方自由数，允许 \\((j,d)>1\\)，因此模型值恰为 \\(1/\\varphi(jd)\\)。所有误差按 \\(\\tau(n)|R_n|\\) 求和。模型夹距的总和由 \\(\\varphi(jd)\\ge\\varphi(j)\\varphi(d)\\) 给出\n\\[\n     \\ll(1+\\ln Z)\\frac{(O(w))^{\\lfloor w^2\\rfloor}}{\\lfloor w^2\\rfloor!}\n                       \\ll_B L^{-B}.\n\\]\n模型超过截点的概率 \\(\\ll e^{-w^2}\\)，因为其 \\(1/A'\\) 次矩有界。一次项用\n\\(\\sum_{q\\le e^{A'}} (q^{1/A'}-1)/(q-1)\\ll1\\)，较高幂用收敛的几何尾即可。真表尾由总质量相等吸收，证毕。以下取 \\(A'=A\\)。\n\n模型中 \\(q\\nmid M\\) 各自独立，命中概率 \\(1/(q-1)\\)，恰一次概率 \\(1/q\\)。\\(q\\mid M\\) 的大素倒数质量 \\(O(Le^{-T})\\) 可略。带内命中数的期望 \\(O(1+\\ln k)\\)，带素平方命中概率 \\(O(e^{-T})\\)，故 (7) 的截断损失在有界比较中为 \\(o(1)\\)。\n\n在首分支按 (4) 已知，去掉所有首带之外的项及扣款，最大损失 \\(O(D b^{-7})=o(1)\\)。因此 g 在 \\(L^1\\) 中等价于首带函数。从首带选 \\(\\rho\\) 有正下界的固定闭子区间，模型中首带全空、仅在子区间命中一枚一次素且首带其余全空，两事件都有正的固定概率，均独立于 \\(m[H]\\)。前者首带值为一，后者首带值为\n\\[\n      1-u\\epsilon\\rho(u)(1-\\Gamma(1)),\\qquad u=\\ln q/T,\n\\]\n与一相隔固定正数。比较函数可在首带命中数超过 D 时置零，以保持全局有界。因此对任意 \\(m[H]\\) 可读且模不超过一的预测函数，模型中的平均绝对误差均有正下界，转到真表仍然成立。取真表的条件均值即得 (1)。\n",
+    "## 7　粗行与边界\n\n对 \\(H'=H\\) 或 \\(H'=H_0\\)，在模型中 \\(m[H']=1\\) 的概率\n\\[\n   u(M,H')=\\prod_{q\\le e^{H'},\\ q\\nmid M}(1-1/(q-1))\n                    \\gg1/H'\n\\]\n由 Mertens 与 \\(\\prod_{q>2}(1-1/(q-1)^2)>0\\) 得到。该事件与第 6 节首带各事件独立，条件于此事件时所有带内截断损失仍为 \\(o(1)\\)。故同样有\n\\[\n   \\sum_{p:\\ m[H']=1}|f(p)-\\lambda(x)|\n                   \\gg_C P_M\\,u(M,H').\n\\]\n转回真表只须第 6 节的总变差小于 \\(o(1/H')\\)。双素行上差为零，这个下界由合数行提供。预算 (2) 仍只保证除所述例外外的中心。\n\n这里没有要求 g 乘法，也没有只读一条窄带的命中数或身份。没有排除更慢缩短截点的正向结论，没有推导逐个偶数的双素表示或其否定。"
+  ],
+  "barriers": "未给每个中心的整除预算，也未给精确临界尺度。g 使用多带，未限制为乘法函数或单带计数。与已审固定比例正向结论相容。没有推出任何中心双素表示的存在或不存在。",
+  "next_steps": [
+    "复核第 2 至 3 节的无放回差分恒等式、幂零环和实值范围。",
+    "复核第 4 至 5 节在提出固定环向量后的标量估计、素数窗分块和截尾。",
+    "在严格读取 m[A] 条件下，研究较慢移动下端的正向范围。"
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T00:43:24Z",
+  "review_binding": {
+    "target_statement": null,
+    "lean_source_sha256": null,
+    "lean_declaration": null,
+    "refutes": []
+  },
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "codex-gb-2280e414a52b",
+      "author_id": "hq-owner",
+      "decision": "accepted",
+      "note": "我写了固定比例正向稿并独立研究更慢端点，未参与本稿构造。两者相容。核准为原路线指定 A/w^(1/3) 及本稿 H 的反例。逐中心只断言信息差及素行的值，整除误差限除所列例外以外的中心。未给出最佳临界速度。",
+      "reviewed_at": "2027-01-01T00:49:57Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "独立核差分泛函、齐次空段、大小弧频率与移动窗口、全表量词，另以有理系数递推核三个截次环，非作者复算而非运行原稿程序。",
+      "evidence_summary": "r/m 的上极限至多 512√300·10⁻⁵<.089。Γ 在 0…D+m 上落在 [1/2,1]，c_α 的递推保证含首带时的范数界。取 (b,k,r,D)=(1,8,5,16),(2,16,9,40),(3,24,16,73)，递推乘 1−S₁ 核 1168252 个泛函值；形式微分 exp(log E₈) 逐多指标核 15920 个正次项，其中 12836 项在空段全零。551 处素幂卷积、400 组单位乘法分布独核。次弧比值平方按 1/V′+1/d+d ln d/R+ln d/U′ 支付。主弧 SW 各坐标 ln q≥T≥L^.49，参数与总变差恒付固定 L 幂，分拆费 exp(O(m log k))=L^o(1)，推前确为同一 ρ_t。短段剩长对数至少 .725A+O(1)。移窗必须在素数端二进分块，正文已这样处理。Rankin 的 z^−D 付 L^−225，平方尾更小。模型中首带空与单次皆固定正概率，独立于两种下端，扣款 O(Db^−7) 可略。除 O_J(X/L^J) 外的预算足以否定一致量词。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "codex-gb-2280e414a52b",
+    "author_id": "hq-owner",
+    "decision": "accepted",
+    "note": "我写了固定比例正向稿并独立研究更慢端点，未参与本稿构造。两者相容。核准为原路线指定 A/w^(1/3) 及本稿 H 的反例。逐中心只断言信息差及素行的值，整除误差限除所列例外以外的中心。未给出最佳临界速度。",
+    "reviewed_at": "2027-01-01T00:49:57Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "独立核差分泛函、齐次空段、大小弧频率与移动窗口、全表量词，另以有理系数递推核三个截次环，非作者复算而非运行原稿程序。",
+    "evidence_summary": "r/m 的上极限至多 512√300·10⁻⁵<.089。Γ 在 0…D+m 上落在 [1/2,1]，c_α 的递推保证含首带时的范数界。取 (b,k,r,D)=(1,8,5,16),(2,16,9,40),(3,24,16,73)，递推乘 1−S₁ 核 1168252 个泛函值；形式微分 exp(log E₈) 逐多指标核 15920 个正次项，其中 12836 项在空段全零。551 处素幂卷积、400 组单位乘法分布独核。次弧比值平方按 1/V′+1/d+d ln d/R+ln d/U′ 支付。主弧 SW 各坐标 ln q≥T≥L^.49，参数与总变差恒付固定 L 幂，分拆费 exp(O(m log k))=L^o(1)，推前确为同一 ρ_t。短段剩长对数至少 .725A+O(1)。移窗必须在素数端二进分块，正文已这样处理。Rankin 的 z^−D 付 L^−225，平方尾更小。模型中首带空与单次皆固定正概率，独立于两种下端，扣款 O(Db^−7) 可略。除 O_J(X/L^J) 外的预算足以否定一致量词。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T00:43:24Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-moving-factor-nilpotent-obstruction"
+}
