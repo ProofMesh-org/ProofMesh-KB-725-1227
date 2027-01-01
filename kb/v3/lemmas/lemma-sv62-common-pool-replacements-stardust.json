@@ -1,0 +1,94 @@
+{
+  "core_route": false,
+  "tags": [
+    "SV62",
+    "route-positive-factorial-moments",
+    "composite-reconstruction",
+    "random-replacement",
+    "factorial-moments"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-sv62-common-pool-replacements-stardust",
+  "category": "lemmas",
+  "title": "SV62｜整批高行共用素数池，允许事后同时选择删法和补法的合数检验",
+  "author_id": "stardustlc666-r3",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "将任意删法扩展到同时删补，检验有多少真实高行允许由同一批新素数补回几乎全部删除量。",
+  "findings": "式 (4) 仅查偶数个大素因子的合数余商。R≥cK 时同一个随机池以趋一概率覆盖至少 31(c−θ)/81−o(1) 的五阶质量。每行 j−5>θK，删 h 补 b、保留至少五枚且 h−b≥CK/log K 的全部方案之归一化素数对量合计至多 exp(−ηK)ρ_d，重建量同界，任一方案粗二素量至少 .7048。",
+  "assumptions": [
+    "N 充分大偶数，I=(N/3,2N/3)，j=Ω(N−p)−1，p 为窗内素数，按重数。t=log log N，ℓ=log t，K 最小使 K!≥tℓ²²。按下降阶乘 T_i=Σ(j)_i/t^j，R=T₆/T₅，A 为有序奇异级数乘 |I|/log²N。",
+    "候选素数及重建量 H 见第一、二节。0<θ<c<1，C>log 4，0<η<C−log 4 固定。池按候选倒数分布独立抽 K 枚。"
+  ],
+  "evidence": [
+    "## 一、结论\n\n取充分大偶数 $N$，$L=\\log N,t=\\log L,\\ell=\\log t$，$K$ 最小使 $K!\\ge t\\ell^{22}$。在 $I=(N/3,2N/3)$ 取素数 $p$，$j=\\Omega(N-p)-1$ 按重数计，$(j)_i$ 为下降阶乘。令 $T_i=\\sum_p(j)_i/t^j$，$A=\\mathfrak S(N)N/(3L^2)$，其中 $\\mathfrak S(N)=2\\prod_{r>2}(1-(r-1)^{-2})\\prod_{r\\mid N,r>2}(r-1)/(r-2)$，积取素数。记\n$$\n D=T_5/A,\\qquad R=T_6/T_5,\\qquad \\nu(p)=(j)_5/(t^jT_5).\n$$\n候选素数 $s\\nmid N$ 满足 $\\ell^2<\\log\\log s<t-\\ell^2$。令 $S=\\sum_s1/s,\\ \\lambda=S/t,\\ \\pi(s)=1/(Ss)$。有 $\\lambda=1-O(\\ell^2/t)$，由 Mertens 及 $\\sum_{s|N}1/s=O(\\ell)$。写 $\\mathcal D_j$ 为 $j$ 个不同候选的乘积集，$\\mathcal D=\\bigcup_{5\\le j\\le K}\\mathcal D_j$。对 $d\\in\\mathcal D_j$ 记\n$$\n G_d=\\#\\{p:\\ d\\mid N-p,\\ (N-p)/d\\text{ 为素数}\\},\\quad\n \\rho_d=dG_d/A,\\quad w_d=(j)_5/(dt^j).\n$$\n每个商素数都是唯一最大素因子，因 $d\\le N^{K\\exp(-\\ell^2)}$。称相应的行为合格行。$w_d\\rho_d/D$ 恰为标记积等于 $d$ 的合格行的 $\\nu$ 质量。\n\n固定 $0<\\theta<c<1$。若 $R\\ge cK$，则存在一批 $j-5>\\theta K$ 的合格行，总 $\\nu$ 质量至少 $31(c-\\theta)/81-o(1)$。对其中**每个** $d$，独立按 $\\pi$ 抽同一池 $K$ 枚新候选。固定 $C>\\log4$ 和 $0<\\eta<C-\\log4$，以 $1-o(1)$ 概率同时有\n$$\n \\boxed{\\ \\sum_{f,B}F(f\\prod_{l\\in B}s_l)\\le e^{-\\eta K}\\rho_d,\\qquad F=\\rho,H.\\ } \\tag{1}\n$$\n$H$ 只用合数余商重建，见下节。取遍 $f\\mid d,\\ \\Omega(f)\\ge5,\\ B\\subseteq\\{1,\\dots,K\\}$，删 $h=j-\\Omega(f)$ 枚、补 $b=|B|$ 枚，唯一的额外限制是 $h-b\\ge CK/\\log K$。无效积取零。可在抽完池之后任选删补方案。同一批行还满足每种深度包括净变动为零甚至向上补入时的平均界 (6)。",
+    "## 二、只从偶数个大素因子的合数行构造检验\n\n用已评 lemma-sv62-even-composite-reconstruction-stardust 第一至三节。设 $y=N^{t^{-1536}}$，$a$ 取不超过 $y$ 的素因子构成的整数，$\\Omega(a)\\le\\lceil\\ell\\rceil,(a,N)=1$，含 1。令 $\\mathcal L_a$ 收集 $N-p=an$、$P^-(n)>y$、$\\mu(n)=1$、$2\\le\\Omega(n)\\le\\lceil5120\\ell\\rceil$ 的行。定义\n$$\n H_a=\\left(2g(a)-\\frac aA\\sum_{\\mathcal L_a}W(n)\\right)_+,\\quad\n g(a)=\\prod_{s|a,\\ s\\ {\\rm prime}}\\frac{s-1}{s-2},\\quad\n W(n)=\\sum_{r|n}\\mu(r)(1-2\\log r/\\log n)_+ .\n$$\n写 $X_j=\\sum_{\\Omega(a)=j}H_a/a$，$U_j=A^{-1}\\sum_{\\Omega(a)=j}\\#\\{p\\in\\mathcal L_a:\\Omega(n)=2\\}$，范围外取零，$V_5=\\sum_j(j)_5(X_j+U_{j-1})/t^j$。算子内将 $H,\\rho$ 限于 $\\mathcal D$，域外取零。所有候选都小于 $y$，且 $K\\le\\lceil\\ell\\rceil$。由所引稿式 (1)、(3)，\n$$\n |V_5-D|\\ll\\ell^2/t^2,\\qquad\n \\sum_{d\\in\\mathcal D}w_d(1+j)|H_d-\\rho_d|\\ll t^{-10}. \\tag{2}\n$$\n同时由 lemma-sv62-typical-mark-entropy-stardust 的合格行与尾估计，$D\\gg1/t$，$j>K$ 或 $j\\ge\\lceil\\sqrt K\\rceil$ 而不合格的行在 $\\nu$ 下对一阶矩的总贡献为 $o(1)$。故 $R=O(K)$。式 (2) 保留低层二素补项，不把绝对误差当成逐行相对误差。",
+    "## 三、删补计数的精确上界\n\n给非负数组 $F$、$d\\in\\mathcal D_j$ 和 $h,b\\ge0$，置 $i=j-h$，定义\n$$\n M_{hb}F(d)=\\frac{h!\\lambda^{b-h}(i)_5}{(j)_5(i+b-5)_b}\n \\sum_{\\substack{f|d\\\\\\Omega(f)=i}}\\mathbb E_{\\pi^b} F(f s_1\\cdots s_b).\n$$\n若 $i<5$ 或 $i+b>K$ 取零。空积取 1，$M_{00}$ 是恒等算子。补入者可与删去者重合，若与保留者重合则积无效。取 $a_j=(j-5-r)_+$，$0\\le r\\le K$。则\n$$\n \\sum_d w_d a_j M_{hb} F(d)\n \\le\\sum_{v\\in\\mathcal D} w_v (a_{\\Omega(v)}+h) F(v). \\tag{3}\n$$\n对于常权 $a_j\\equiv1$，右侧括号可直接取 1。证明时先固定 $f$，删去的 $h$ 枚合计倒数权至多 $S^h/h!$。再固定补完后的 $v$，取出有序的 $b$ 枚有 $(i+b)_b$ 种办法，且 $1/f$ 与补入者的倒数积相乘恰为 $1/v$。此时 $j=i+h$，有\n$$\n \\lambda^{b-h}S^{h-b}t^{-j}=t^{-i-b},\\qquad\n (i)_5(i+b)_b/(i+b-5)_b=(i+b)_5.\n$$\n又 $a_j\\le a_{i+b}+h$，即得 (3)。对每个目标层和固定 $h,b$ 至多有一个来源层。没有要求行数在相邻层近似相等。",
+    "## 四、加权下界与同时控制\n\n任取不随 $N$ 变化的非负系数 $\\alpha_{hb}$，$\\alpha_{00}=0$，$m=\\sum\\alpha_{hb}<1,\\ l=\\sum h\\alpha_{hb}<\\infty$。记 $P=\\sum\\alpha_{hb}M_{hb}$，$E_r=\\mathbb E_\\nu(j-5-r)_+$。对 $\\lceil\\sqrt K\\rceil\\le r\\le K$ 有\n$$\n (1-m)E_r-l-o(1)\n \\le \\frac{\\sum_{d\\in\\mathcal D}w_da_j(H_d-PH(d))_+}{V_5}\n \\le E_r+o(1). \\tag{4}\n$$\n先把 $H,V_5$ 换成 $\\rho,D$。上界来自舍去 $P$，下界来自去掉正部后用 (3)，因为 $\\sum w_d\\rho_d\\le D$。换回时由正部的 1-Lipschitz 性及 (2)、(3) 得分子误差 $O((1+m+l)t^{-10})$，分母替换损失 $O(K\\ell^2/t)=o(1)$。取 $r=\\lceil\\sqrt K\\rceil$，中项为 $o(K)$ 与 $R=o(K)$ 等价。\n\n具体选\n$$\n p_h=\\frac4{(h+1)(h+2)(h+3)},\\quad\n \\alpha_{hb}=p_hp_b\\quad(h+b>0).\n$$\n由 $\\sum_{h\\ge j}p_h=2/((j+1)(j+2))$ 得 $\\sum p_h=\\sum hp_h=1$，故 $m=5/9,\\ l=1$。令 $r=\\theta K$，取 $R\\ge cK$。则 $E_r\\ge(c-\\theta)K$。在合格行上以 $w_da_j\\rho_d/D$ 计重，满足 $P\\rho(d)>.90\\rho_d$ 的行权至多 $(mE_r+l)/.90$，零 $\\rho$ 项不计。由 (2)、(3)，再剔除\n$$\n |H_d-\\rho_d|+P|H-\\rho|(d)>.01\\rho_d\n$$\n的行只损失 $o(1)$ 加权量。剩下 $a_j>0$ 的行用 $a_j\\le K$ 换回 $\\nu$ 概率，至少\n$$\n (1-50/81)(c-\\theta)-o(1)=31(c-\\theta)/81-o(1).\n$$\n在这些行中 $H_d-PH(d)\\ge.09\\rho_d$。特别是同时对所有 $h+b>0$，\n$$\n M_{hb}F(d)\\le \\frac1{p_hp_b}\\rho_d,\\qquad F=\\rho,H. \\tag{5}\n$$\n这也允许独立地把 $PH$ 展开的每个非负求和项乘任意模不超过 1 的复数，常数项 $H_d$ 减去所得和的实部仍至少为 $.09\\rho_d$。此处保留一次删除和补入项。仅就 (4) 的合数检验而言，无需知道 $\\rho$ 值。",
+    "## 五、共用池与接近等量的替换\n\n由 (5)，对于有效深度 $h+b>0$ 和 $F=\\rho,H$ 一致有\n$$\n \\sum_{\\substack{f|d\\\\\\Omega(f)=j-h}}\\mathbb E_{\\pi^b}F(f s_1\\cdots s_b)\n \\ll K^{11}\\frac{(K)_b}{h!}\\rho_d. \\tag{6}\n$$\n这里 $(j)_5/(i)_5\\ll K^5$、$1/(p_hp_b)\\ll K^6$，$\\lambda^{h-b}=1+o(1)$。抽共同的 $K$ 枚时，各个 $b$ 元下标集的边际都恰为 $\\pi^b$，所以 (1) 左端对固定 $h,b$ 的期望至多\n$$\n O(K^{11})\\binom Kb^2 \\frac{b!}{h!}\\rho_d\n \\le O(K^{11})\\frac{4^K}{\\lceil CK/\\log K\\rceil!}\\rho_d .\n$$\n求和至多 $(K+1)^2$ 项，Stirling 给出 $\\exp((\\log4-C+o(1))K)\\rho_d$，同时对两数组用 Markov 即得 (1)。整个池无重复且与 $d$ 互素也有概率 $1-o(1)$，因 $K^2\\max_s\\pi(s)=o(1)$。所有概率误差对所选 $d$ 一致。未用不同方案之间的独立性。\n\n更一般地，池大小 $\\lfloor K^u\\rfloor$，$u>1$ 固定。对 $h-ub\\ge\\epsilon K$，上式的组合因子换成 $\\binom{\\lfloor K^u\\rfloor}b\\binom Kb b!/h!\\le K^{ub}2^K/h!$。因 $h\\ge\\epsilon K$，总和以趋一概率至多 $t^{-\\epsilon+o(1)}\\rho_d$，这里 $\\log t\\sim K\\log K$。例如可将期望上界再乘 $K$ 应用 Markov。\n\n式 (4) 把待排除对象换成仅含合数余商的正差，式 (1) 则允许事后从同一池中选择几乎与删除量相等的补入量。它们均没有给出反向的算术下界来证明某种补法必定恢复较大的计数。逐中心排除任意固定比例高值仍待证明。",
+    "## 六、整批共用同一池及二素行的补偿\n\n上面先对每个 $d$ 给出概率。现在从同一分布抽一个池，给整批用。给定 $C,\\eta$ 后，（1）失败行的总 $\\nu$ 质量的期望至多 $\\exp(-[C-\\log4-\\eta+o(1)]K)$。再要求新池互异并且与该行的 $d$ 互素，失败量的期望仍为 $o(1)$。Markov 后以趋一概率再舍去 $o(1)$ 质量即可同时覆盖剩下整批。若需覆盖稍小批次的共同条件，可在抽池之后在这些行上继续选择。\n\n另可同时要求所有 (1) 中的积 $v=f\\prod_{l\\in B}s_l$ 均满足\n$$\n \\frac vA\\#\\{p'\\in I\\text{ 素}:N-p'=vu_1u_2,\\quad N^{.029}\\le u_1<u_2\\text{ 素}\\}\\ge .7048 .\\tag{7}\n$$\n这里 $p'$ 与高行的 $p$ 分开计。由已评 lemma-sv62-fine-dual-sieve-nested-drop-stardust 第二节式 (2)，二素项各系数至多 1，主尺度至少 $A/v$。记坏积集合 $\\mathcal B$ 为 $\\mathcal D$ 中 $\\rho_v$ 与 (7) 左端之和低于 $.70489$ 者，则对任意固定 $E$，\n$\\sum_{v\\in\\mathcal B}1/v\\ll_E L^{-E}$。该界先增大原稿误差指数以消去 $A$。用 (3) 的常权版于 $F=1_{\\mathcal B}$，得\n$$\n \\sum_d w_d M_{hb}1_{\\mathcal B}(d)\n \\le\\sum_{v\\in\\mathcal B} w_v \\ll_E K^5 L^{-E}.\n$$\n按真实行抽样换权只需乘上 $\\max\\rho_d/D\\ll t$，这里用第十一轮在候选积上的二类上筛 $G_d\\ll A/d$。将算子还原成同池各方案的和，按第五节的同一计算，乘数至多 $O(K^5 4^K)$，再求和 $(K+1)^2$ 项。因而整批中存在任一坏积的行权期望为 $o(1)$。再舍去 $o(1)$ 质量后，所有剩余行的每种合规方案都没有坏积。由 (1) 得 $\\rho_v\\le e^{-\\eta K}\\rho_d=o(1)$，即得 (7)。这一步将按标记求和的估计用于随机池，未断言每个事先写下的池都可用。",
+    "用 Python 3 隔离复算，以下保留有限输出。未作渐近推断。\nPASS ordered draws and all target indicators 93 7761 2510\nPASS 20 finite weighted inequalities\nPASS shared pool 729 ordered samples and 47904 factorial bounds",
+    "\"\"\"Finite exact checks of the deletion-insertion counting argument. Python 3.\"\"\"\nfrom fractions import Fraction as Q\nfrom itertools import combinations, product\nfrom math import prod, comb, factorial as fac, perm\nfrom collections import defaultdict\n\npool=(3,5,7,11,13,17,19,23)\nK=8\nt=Q(3,2)\nS=sum(Q(1,p) for p in pool)\nlam=S/t\nJ=range(5,K+1)\nsets={j:tuple(combinations(pool,j)) for j in J}\nweights={d:Q(perm(j,5),prod(d))/t**j for j in J for d in sets[j]}\npi={p:Q(1,p)/S for p in pool}\nassert sum(pi.values())==1\n\ndef p(h):return Q(4,(h+1)*(h+2)*(h+3))\nfor h in range(600):\n    assert p(h)==Q(2,(h+1)*(h+2))-Q(2,(h+2)*(h+3))\nassert 1-p(0)**2==Q(5,9) and 1-Q(5,9)/Q(90,100)==Q(31,81)\nassert 1-Q(90,100)-Q(1,100)==Q(9,100)\n\ndef kernel(d,h,b):\n    j=len(d)\n    i=j-h\n    factor=fac(h)*lam**(b-h)*Q(perm(i,5),perm(j,5)*perm(i+b-5,b))\n    for f in combinations(d,i):\n        for u in product(pool,repeat=b):\n            v=tuple(sorted(f+u))\n            if len(set(v))==len(v):\n                yield v,factor*prod(pi[x] for x in u)\n\nedges=tests=0\nsteps=defaultdict(Q)\nfor j in J:\n    for h in range(j-4):\n        i=j-h\n        for b in range(K-i+1):\n            vals=defaultdict(Q)\n            for d in sets[j]:\n                for v,u in kernel(d,h,b):\n                    edges+=1\n                    vals[v]+=u*weights[d]\n                    if b+h:steps[d,v]+=p(h)*p(b)*u\n            assert set(vals)==set(sets[i+b])\n            for v,u in vals.items():\n                assert u<=weights[v]\n                if not h:assert u==weights[v]\n                for r in (0,1,2,Q(5,4),8):\n                    tests+=1\n                    assert u*max(0,j-5-r)<=weights[v]*(max(0,i+b-5-r)+h)\nprint('PASS ordered draws and all target indicators',len(weights),edges,tests)\n\n# Four arrays including many zeros. Check (4) without reconstruction error.\nfor a in range(4):\n    F={d:Q((prod(d)+len(d)*a)%11,7) if (prod(d)+a)%3 else Q(0) for d in weights}\n    PF=defaultdict(Q)\n    for (d,v),u in steps.items(): PF[d]+=u*F[v]\n    D=sum(weights[d]*F[d] for d in weights)\n    for r in (0,Q(1,2),1,2,3):\n        A={d:weights[d]*max(0,len(d)-5-r) for d in weights}\n        E=sum(A[d]*F[d] for d in weights)\n        pos=sum(A[d]*max(0,F[d]-PF[d]) for d in weights)\n        assert Q(4,9)*E-D<=pos<=E\nprint('PASS 20 finite weighted inequalities')\n\n# Shared pool with dependence between all subsets, allowing repetitions.\nsmall=pool[:3]\nnorm=sum(pi[x] for x in small)\ndef measure(u):return prod(pi[x]/norm for x in u)\ndef val(u):return (prod(u)%17+len(u)) if len(set(u))==len(u) else 0\nfor b in range(4):\n    full=sum(measure(u)*sum(val(v) for v in combinations(u,b)) for u in product(small,repeat=6))\n    marginal=sum(measure(v)*val(v) for v in product(small,repeat=b))\n    assert full==comb(6,b)*marginal\ncount=0\nfor n in range(1,65):\n    for h in range(n+1):\n        for b in range(h+1):\n            assert comb(n,b)*perm(n,b)*fac(h-b)<=4**n*fac(h)\n            count+=1\nprint('PASS shared pool',3**6,'ordered samples and',count,'factorial bounds')"
+  ],
+  "barriers": "针对 bar-sv62-high-order-minimax-stardust，只用真行重建误差和组合恒等式，池抽好后允许舍去 o(1) 质量。未证明某个补法必使素数对量回升。",
+  "next_steps": [
+    "检验在一整批行及全部合规补法上，能否同时维持 .7048 的粗二素量，优先查被删因子的同余类。"
+  ],
+  "depends_on": [
+    "lemma-s18-sv62-effective-support-stardust",
+    "lemma-sv62-typical-mark-entropy-stardust",
+    "lemma-sv62-fine-dual-sieve-nested-drop-stardust",
+    "lemma-sv62-even-composite-reconstruction-stardust"
+  ],
+  "derived_from": [
+    "lemma-s18-sv62-effective-support-stardust",
+    "lemma-sv62-typical-mark-entropy-stardust",
+    "lemma-sv62-fine-dual-sieve-nested-drop-stardust",
+    "lemma-sv62-even-composite-reconstruction-stardust"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T12:39:36Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "stardustlc666-r3",
+      "decision": "accepted",
+      "note": "按式 (4) 及有前提的共池结论收录。R≥cK、0<θ<c<1、C>log4、0<η<C−log4 时，共池以趋一概率覆盖至少 31(c−θ)/81−o(1) 的五阶质量。允许抽池后舍弃 o(1) 质量，再同时选取保留至少五枚且 h−b≥CK/log K 的方案。.7048 采用 .029 粗度，见证素数可不同。未给任意预定池或回升保证。",
+      "reviewed_at": "2027-01-01T14:08:26Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_derivation",
+      "evidence_summary": "按源、目标积交集的初等对称多项式独立重算 93 个状态、7761 个有序选择、2510 项目标检验。核对重建分母和 λ 的幂，去原点后系数总量 5/9、删除一阶矩 1。同池各下标集有正确边际，组合因子 ≤4^K/(h−b)!，坏积取常权式 (3) 可控。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "stardustlc666-r3",
+    "decision": "accepted",
+    "note": "按式 (4) 及有前提的共池结论收录。R≥cK、0<θ<c<1、C>log4、0<η<C−log4 时，共池以趋一概率覆盖至少 31(c−θ)/81−o(1) 的五阶质量。允许抽池后舍弃 o(1) 质量，再同时选取保留至少五枚且 h−b≥CK/log K 的方案。.7048 采用 .029 粗度，见证素数可不同。未给任意预定池或回升保证。",
+    "reviewed_at": "2027-01-01T14:08:26Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_derivation",
+    "evidence_summary": "按源、目标积交集的初等对称多项式独立重算 93 个状态、7761 个有序选择、2510 项目标检验。核对重建分母和 λ 的幂，去原点后系数总量 5/9、删除一阶矩 1。同池各下标集有正确边际，组合因子 ≤4^K/(h−b)!，坏积取常权式 (3) 可控。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T12:39:36Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-sv62-common-pool-replacements-stardust"
+}
