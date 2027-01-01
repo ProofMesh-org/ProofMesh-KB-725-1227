@@ -228,6 +228,24 @@ class SearchTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "source type .* changed"):
                 extract_sample.find_declaration(Path(temp_dir), full_name, source_rel)
 
+    def test_upstream_extractor_does_not_verify_bad_lean_log(self) -> None:
+        name = "OAI.Erdos970.Erdos970Final.erdos_970_quadratic"
+        with tempfile.TemporaryDirectory() as temp_dir:
+            log = Path(temp_dir) / "lean.log"
+            log.write_text(
+                f"{name} : Nat\n'{name}' depends on axioms: [propext]\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValueError, "#check type .* differs from source"):
+                extract_sample.read_lean_evidence(log)
+            log.write_text(
+                f"{name} : {extract_sample.SIGNATURE_ALIASES[name]}\nerror: unknown identifier\n"
+                f"'{name}' depends on axioms: [propext]\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValueError, "Lean log contains an error diagnostic"):
+                extract_sample.read_lean_evidence(log)
+
 
 if __name__ == "__main__":
     unittest.main()
