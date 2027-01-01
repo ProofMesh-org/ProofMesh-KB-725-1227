@@ -26,7 +26,7 @@ lake build GaussianMoat
 lake env lean Check.lean
 ```
 
-`prepare.sh` sparse-checks out the recursive proof-source closure at the pinned commit and verifies both the source SHA and license. At that SHA, the deduplicated closure contains 41 Lean modules and 12,703 source lines, all under `OAI/NumberTheory/GaussianMoat`. There are no overlapping OAI source modules in the already integrated `tools/grh` or `tools/oai-erh` source closures; both projects use the same Mathlib revision. This remains a separate Lake workspace.
+`prepare.sh` sparse-checks out the recursive proof-source closure at the pinned commit and verifies both the source SHA and license. At that SHA, the deduplicated closure contains 41 Lean modules and 12,703 source lines, all under `OAI/NumberTheory/GaussianMoat`. There are no overlapping OAI source modules in the already integrated `tools/grh` or `tools/oai-erh` source closures. The 9-package Mathlib lock exactly matches `tools/oai-erh`; `tools/grh` uses different revisions for Mathlib and all eight of its transitive dependencies. This remains a separate Lake workspace.
 
 ## Statement and use
 
