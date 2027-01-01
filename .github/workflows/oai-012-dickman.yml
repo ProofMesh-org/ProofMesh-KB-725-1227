@@ -1,0 +1,61 @@
+name: OAI-012 Joint Dickman
+on:
+  push:
+    branches: [integrate/oai-012-dickman]
+    paths: ['tools/oai-012-dickman/**', '.github/workflows/oai-012-dickman.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: oai-012-dickman-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    defaults:
+      run:
+        working-directory: tools/oai-012-dickman
+    env:
+      LEAN_NUM_THREADS: '3'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Lean toolchain manager
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          lean --version
+      - name: Fetch pinned proof sources
+        run: bash prepare.sh
+      - name: Fetch Mathlib cache
+        run: lake exe cache get
+      - name: Build JointDickman and its imports
+        run: lake build JointDickman
+      - name: Check theorem types and permitted axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean Check.lean 2>&1 | tee check.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          expected = {
+              "OAI.JointDickmanPaper.joint_law",
+              "OAI.JointDickmanPaper.increasing_order",
+              "OAI.JointDickmanPaper.decreasing_order",
+          }
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          output = Path("check.log").read_text()
+          records = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", output)
+          found = {name: [axiom.strip() for axiom in axioms.split(",") if axiom.strip()]
+                   for name, axioms in records}
+          if len(records) != 3 or set(found) != expected:
+              raise SystemExit(f"expected exactly three axiom reports; found {set(found)}")
+          for name, axioms in found.items():
+              extra = set(axioms) - allowed
+              if extra:
+                  raise SystemExit(f"{name} uses unpermitted axioms: {sorted(extra)}")
+          PY
