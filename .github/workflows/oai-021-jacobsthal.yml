@@ -1,0 +1,74 @@
+name: OpenAI Jacobsthal bounds
+
+on:
+  push:
+    branches:
+      - integrate/oai-021-jacobsthal
+    paths:
+      - tools/oai-021-jacobsthal/**
+      - .github/workflows/oai-021-jacobsthal.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: oai-021-jacobsthal-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    defaults:
+      run:
+        working-directory: tools/oai-021-jacobsthal
+    env:
+      LEAN_NUM_THREADS: '3'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch pinned proof sources
+        run: bash prepare.sh
+      - name: Set up Lean and Mathlib
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          lean --version
+          lake exe cache get
+      - name: Build Jacobsthal and its imports
+        run: lake build Jacobsthal
+      - name: Check downstream proofs and both axiom lists
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean Check.lean | tee axioms.log
+          python3 - <<'PY'
+          import re
+          from collections import Counter
+          from pathlib import Path
+
+          expected = {
+              "OAI.Erdos970.Erdos970Final.erdos_970_quadratic",
+              "OAI.Erdos970.Erdos970Final.erdos_970_iterated_log",
+          }
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          output = Path("axioms.log").read_text()
+          entries = re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", output)
+          counts = Counter(name for name, _ in entries)
+          names = set(counts)
+          if names != expected:
+              raise SystemExit(
+                  f"axiom output declarations differ: missing={expected - names}, extra={names - expected}"
+              )
+          duplicates = {name: count for name, count in counts.items() if count != 1}
+          if duplicates:
+              raise SystemExit(f"expected one axiom result per declaration: {duplicates}")
+
+          for name, raw_axioms in entries:
+              axioms = {axiom.strip() for axiom in raw_axioms.split(",") if axiom.strip()}
+              extra = axioms - allowed
+              if extra:
+                  raise SystemExit(f"{name} uses disallowed axioms: {sorted(extra)}")
+          PY
