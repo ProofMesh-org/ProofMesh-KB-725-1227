@@ -44,7 +44,7 @@ example (N : ℕ) (hN : 1 ≤ N) (A : Finset ℤ)
 
 ## 可复用内容与研究边界
 
-从 `Main.lean` 与其递归导入的 81 个唯一上游 OAI 模块中核对，源码共 24,221 行；闭包的外部 Lean 根导入为 Mathlib。可复用声明包括：
+从 `Main.lean` 与其递归导入的 81 个唯一上游 OAI 模块中核对，源码共 24,221 行；闭包的外部 Lean 根导入为 Mathlib。与 `tools/oai-erh` 的 Lake manifest 完全一致，共共享 9 个固定包（Mathlib、plausible、LeanSearchClient、importGraph、proofwidgets、aesop、Qq、batteries、Cli）；两项接入的 OAI 源模块没有重叠。可复用声明包括：
 
 - `OAI.SquareDifference.nat_power_saving`：对 `Finset ℕ ⊆ range N` 上的 `NatSquareFree` 版本给出统一幂次节省。
 - `OAI.SquareDifference.natTranslate` 及 `natTranslate_sub`、`natTranslate_card`、`natTranslate_free`：把正整数区间中的无平方差集合平移到自然数区间，并保留基数和禁差性质。
