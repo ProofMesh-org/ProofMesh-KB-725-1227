@@ -9,12 +9,14 @@ run_step() {
   shift
   local log="smoke-logs/$label.log"
   echo "== $label =="
-  if ! { TIMEFORMAT='ELAPSED_SECONDS=%3R'; time "$@"; } >"$log" 2>&1; then
+  if { TIMEFORMAT='ELAPSED_SECONDS=%3R'; time "$@"; } >"$log" 2>&1; then
+    printf 'RUN_STATUS=success\n' >>"$log"
+    cat "$log"
+  else
     cat "$log"
     echo "failed: $label (raw log: $log)" >&2
     return 1
   fi
-  cat "$log"
 }
 
 run_step jacobsthal-small-build lake build OAI.NumberTheory.Jacobsthal.Conclusions.JacobsthalFinite

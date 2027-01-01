@@ -74,6 +74,9 @@ def inspect_log(path: Path, expected: list[str] | None) -> float:
     elapsed = re.search(r"^ELAPSED_SECONDS=([0-9]+(?:\.[0-9]+)?)$", output, re.MULTILINE)
     if elapsed is None:
         raise SystemExit(f"log is missing its successful-run timing record: {path}")
+    success_markers = re.findall(r"^RUN_STATUS=success$", output, re.MULTILINE)
+    if len(success_markers) != 1:
+        raise SystemExit(f"log is missing its unique post-success marker: {path}")
     if expected is not None:
         if "sorryAx" in output:
             raise SystemExit(f"forbidden sorryAx found in {path}")
@@ -147,7 +150,6 @@ def main() -> None:
         raise SystemExit("root manifest does not pin the expected Mathlib revision")
     lean_version = (ROOT / "lean-toolchain").read_text(encoding="utf-8").strip()
 
-    records = []
     records = []
     selected = EXPECTED_SMOKE if args.smoke else EXPECTED
     for module, details in selected.items():
@@ -243,6 +245,9 @@ def main() -> None:
                 "challenge_configs": challenge_configs,
             }
         )
+    modules = [record["module"] for record in records]
+    if len(modules) != len(set(modules)):
+        raise SystemExit(f"duplicate module records would be emitted: {modules}")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     temporary = args.output.with_suffix(args.output.suffix + ".tmp")
     temporary.write_text(

@@ -18,6 +18,8 @@ def main() -> int:
     log_path = Path(sys.argv[1])
     expected = set(sys.argv[2:])
     output = log_path.read_text(encoding="utf-8")
+    if len(re.findall(r"^RUN_STATUS=success$", output, re.MULTILINE)) != 1:
+        raise SystemExit(f"{log_path}: missing unique post-success marker")
     if "sorryAx" in output:
         raise SystemExit(f"{log_path}: forbidden sorryAx appeared in Lean output")
     entries = re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", output)

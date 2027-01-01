@@ -28,7 +28,7 @@ jobs:
           persist-credentials: false
       - name: Check scripts and lock metadata
         run: |
-          python3 -m py_compile tools/infra-w-joint-import/capture_data.py tools/infra-w-joint-import/check_axioms.py
+          python3 -m py_compile tools/infra-w-joint-import/capture_data.py tools/infra-w-joint-import/check_axioms.py tools/infra-w-joint-import/check_u_deps.py
           python3 - <<'PY'
           import json
           from pathlib import Path
@@ -39,6 +39,7 @@ jobs:
           assert (root / "lean-toolchain").read_text().strip() == "leanprover/lean4:v4.34.1"
           records = [json.loads(line) for line in (root / "joint.jsonl").read_text().splitlines() if line]
           expected = {"OAI.NumberTheory.Jacobsthal.Main", "OAI.NumberTheory.Ostmann.Main"}
+          assert len(records) == len(expected), "duplicate or missing source records"
           assert {row["module"] for row in records} == expected
           for row in records:
               assert row["schema_version"] == 1
@@ -50,9 +51,14 @@ jobs:
           PY
           set -euo pipefail
           tmp=$(mktemp -d)
-          printf "'Demo.bad' depends on axioms: [sorryAx]\nELAPSED_SECONDS=0.01\n" > "$tmp/bad-axioms.log"
+          printf "'Demo.bad' depends on axioms: [sorryAx]\nELAPSED_SECONDS=0.01\nRUN_STATUS=success\n" > "$tmp/bad-axioms.log"
           if python3 tools/infra-w-joint-import/check_axioms.py "$tmp/bad-axioms.log" Demo.bad; then
             echo "axiom smoke accepted sorryAx" >&2
+            exit 1
+          fi
+          printf "'Demo.foreign' depends on axioms: [Classical.choice, Demo.UnapprovedAxiom]\nELAPSED_SECONDS=0.01\nRUN_STATUS=success\n" > "$tmp/foreign-axiom.log"
+          if python3 tools/infra-w-joint-import/check_axioms.py "$tmp/foreign-axiom.log" Demo.foreign; then
+            echo "axiom smoke accepted an unapproved axiom" >&2
             exit 1
           fi
           if python3 tools/infra-w-joint-import/capture_data.py --logs-dir "$tmp/missing" --output "$tmp/should-not-exist.jsonl"; then
@@ -60,6 +66,16 @@ jobs:
             exit 1
           fi
           test ! -e "$tmp/should-not-exist.jsonl"
+          mkdir -p "$tmp/failed-run"
+          printf 'ELAPSED_SECONDS=0.01\nRUN_STATUS=success\n' > "$tmp/failed-run/jacobsthal-small-build.log"
+          printf 'ELAPSED_SECONDS=0.01\nRUN_STATUS=success\n' > "$tmp/failed-run/ostmann-small-build.log"
+          printf "'OAI.Erdos970.NumberTheoryLean.JacobsthalFinite.exists_offset_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OAI.Ostmann.shifted_difference_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]\nELAPSED_SECONDS=0.01\n" > "$tmp/failed-run/joint-forward.log"
+          printf "'OAI.Erdos970.NumberTheoryLean.JacobsthalFinite.exists_offset_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OAI.Ostmann.shifted_difference_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]\nELAPSED_SECONDS=0.01\nRUN_STATUS=success\n" > "$tmp/failed-run/joint-reverse.log"
+          if python3 tools/infra-w-joint-import/capture_data.py --smoke --logs-dir "$tmp/failed-run" --output "$tmp/failed-run-output.jsonl"; then
+            echo "data smoke accepted axiom output from an unmarked failed run" >&2
+            exit 1
+          fi
+          test ! -e "$tmp/failed-run-output.jsonl"
 
   joint-smoke:
     if: github.event_name == 'pull_request'
@@ -85,6 +101,9 @@ jobs:
           MATHLIB_CACHE_DIR="${RUNNER_TEMP}/infra-w-cache" lake exe cache get
       - name: Replay small two-entrypoint Lean sample
         run: bash run-smoke.sh
+      - name: Free isolated Lake build space
+        if: always()
+        run: rm -rf .lake "${RUNNER_TEMP}/infra-w-cache"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -117,6 +136,9 @@ jobs:
           MATHLIB_CACHE_DIR="${RUNNER_TEMP}/infra-w-cache" lake exe cache get
       - name: Build baselines and replay joint import
         run: bash run-experiment.sh
+      - name: Free isolated Lake build space
+        if: always()
+        run: rm -rf .lake "${RUNNER_TEMP}/infra-w-cache"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

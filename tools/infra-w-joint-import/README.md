@@ -16,6 +16,8 @@ The pull-request workflow also runs `bash run-smoke.sh`. That smaller CI replay 
 
 The experiment first builds each source module separately and runs a downstream example for each. It then builds `Joint.lean`, which imports both different modules in one file and calls both theorem declarations, and compiles `JointReverse.lean` with the import order swapped. Every example is a proof term that invokes the upstream theorem. The script checks the exact expected `#print axioms` declarations and permits only `propext`, `Classical.choice`, and `Quot.sound`. A build or axiom-check error exits nonzero.
 
+Each timing log gets `RUN_STATUS=success` only after its command exits successfully. The JSONL generator requires exactly one such marker, so elapsed output or axiom lines printed before a later error cannot produce `verified` data.
+
 The two JSON challenge records for Jacobsthal both point to `OAI.NumberTheory.Jacobsthal.Main`; they are included as configuration evidence but are not counted as two imported modules. The Ostmann proof entry is `OAI.NumberTheory.Ostmann.Main`, from `OstmannPrimes.json`. `ComparatorChallenges.*` files are not imported as proofs.
 
 On success, `capture_data.py` writes `joint.jsonl` from the fixed source files. Each record includes the full source revision, direct imports, source SHA-256, Lean version, Mathlib revision, manifest SHA-256, challenge-to-solution mapping, and the checked steps. `run-logs/` keeps raw per-step output and elapsed time locally; the specialized workflow uploads the same logs as an artifact.
@@ -42,6 +44,21 @@ for line in open(sys.argv[1], encoding="utf-8"):
     print(row["repo"], row["revision"], row["module"], row["status"])
 PY
 ```
+
+## U dependency handoff
+
+When U exports `deps.jsonl`, give W the explicit paths to that file and U's lock inputs. W joins by `repo`, `revision`, and `module`, checks the imports and source hash against its fixed-source records, verifies U's manifest hash, Mathlib pin, and Lean toolchain, then reports whether the complete environment tuple matches W's lock:
+
+```sh
+python3 tools/infra-w-joint-import/check_u_deps.py \
+  --deps "$U_ROOT/deps.jsonl" \
+  --u-manifest "$U_ROOT/lake-manifest.json" \
+  --u-toolchain "$U_ROOT/lean-toolchain" \
+  --module OAI.NumberTheory.Jacobsthal.Main \
+  --module OAI.NumberTheory.Ostmann.Main
+```
+
+The consumer reads U's UTF-8 JSONL and leaves it untouched. A `null` hash, toolchain, or Mathlib revision is not compatibility evidence. A different manifest or toolchain group is reported without calling it an exact environment match. No T/U/V artifact was supplied in this task workspace, so this path-based handoff is implemented but cross-workstation validation is pending their explicit exports. The real W proof result above comes from the pinned OpenAI source checkout, not from a local path in another workstream.
 
 ## Scope and migration suggestion
 
