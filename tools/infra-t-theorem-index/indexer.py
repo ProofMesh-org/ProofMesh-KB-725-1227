@@ -52,20 +52,23 @@ def source_scanner_fingerprint() -> str:
     return sha256(payload.encode("utf-8"))
 
 
-def read_jsonl(path: Path) -> list[dict[str, Any]]:
+def iter_jsonl(path: Path) -> Iterable[dict[str, Any]]:
     if not path.exists():
-        return []
-    out = []
-    for line_no, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-        if not line.strip():
-            continue
-        try:
-            value = json.loads(line)
-            if isinstance(value, dict):
-                out.append(value)
-        except json.JSONDecodeError as exc:
-            raise ValueError(f"{path}:{line_no}: invalid JSONL: {exc}") from exc
-    return out
+        return
+    with path.open("r", encoding="utf-8") as stream:
+        for line_no, line in enumerate(stream, 1):
+            if not line.strip():
+                continue
+            try:
+                value = json.loads(line)
+                if isinstance(value, dict):
+                    yield value
+            except json.JSONDecodeError as exc:
+                raise ValueError(f"{path}:{line_no}: invalid JSONL: {exc}") from exc
+
+
+def read_jsonl(path: Path) -> list[dict[str, Any]]:
+    return list(iter_jsonl(path))
 
 
 def write_jsonl(path: Path, rows: Iterable[dict[str, Any]]) -> None:
@@ -749,30 +752,24 @@ def run_scan(args: argparse.Namespace) -> int:
     loaded_source_modules: set[str] = set()
     exact_targets_total = 0
     exact_target_verified = 0
+    explicit_names = list(dict.fromkeys(args.name or []))
+    unmatched_name_requests = 0
     if args.mode == "exact":
         if not (args.module or args.config or args.directory):
             raise ValueError("exact mode requires a bounded --module, --config, or --directory scope")
         selected_candidates = candidate_rows
-        requested_names: set[str] | None = None
-        if args.name:
-            requested_names = set(args.name)
-            selected_candidates = [row for row in selected_candidates if
-                                   row.get("name") in requested_names or
-                                   row.get("short_name") in requested_names or
-                                   ".".join(part for part in (str(row.get("namespace_hint") or ""),
-                                                              str(row.get("short_name") or "")) if part) in requested_names]
+        config_names: set[str] | None = None
         if args.config:
             normalized = args.config if args.config.startswith("ComparatorChallenges/") else f"ComparatorChallenges/{args.config}"
             if not normalized.endswith(".json"):
                 normalized += ".json"
             config_data = configs[normalized]
-            names = set(config_data.get("theorem_names", []) + config_data.get("definition_names", []))
-            requested_names = names if requested_names is None else requested_names & names
-            selected_candidates = [row for row in selected_candidates if row.get("name") in requested_names]
+            config_names = set(config_data.get("theorem_names", []) + config_data.get("definition_names", []))
             solution_module = str(config_data.get("solution_module"))
             if args.module and args.module != solution_module:
                 raise ValueError(f"--module {args.module} does not match config solution_module {solution_module}")
-            selected_candidates = [row for row in selected_candidates if row.get("import_module") == solution_module]
+            selected_candidates = [row for row in selected_candidates
+                                   if row.get("name") in config_names and row.get("import_module") == solution_module]
         elif args.module:
             # A bare import entry can be a pure re-export with no declaration in
             # its own file. Re-key every source declaration in the scanned import
@@ -788,23 +785,53 @@ def run_scan(args: argparse.Namespace) -> int:
         if args.directory:
             prefix = args.directory.strip("/")
             selected_candidates = [row for row in selected_candidates if row.get("source_path", "").startswith(prefix)]
+        if explicit_names:
+            requested_candidates: list[dict[str, Any]] = []
+            for requested_name in explicit_names:
+                def matches_request(row: dict[str, Any]) -> bool:
+                    full_from_hint = ".".join(part for part in (str(row.get("namespace_hint") or ""),
+                                                                  str(row.get("short_name") or "")) if part)
+                    return requested_name in {row.get("name"), row.get("short_name"), full_from_hint}
+
+                matches = [row for row in selected_candidates if matches_request(row)]
+                public = [row for row in matches if row.get("name") and row.get("visibility") != "private"]
+                private = [row for row in matches if row.get("visibility") == "private"]
+                unresolved = [row for row in matches if not row.get("name") and row.get("visibility") != "private"]
+                if not matches:
+                    unmatched_name_requests += 1
+                    exact_failures.append({"kind": "requested_name_not_found", "name": requested_name,
+                                           "module": args.module, "config": args.config, "scope": scope})
+                    continue
+                request_unresolved = False
+                if private:
+                    request_unresolved = True
+                    exact_failures.append({"kind": "private_name_not_exported", "requested_name": requested_name,
+                                           "candidates": [{"short_name": row.get("short_name"),
+                                                           "namespace_hint": row.get("namespace_hint"),
+                                                           "source_path": row.get("source_path")} for row in private]})
+                if unresolved:
+                    request_unresolved = True
+                    exact_failures.append({"kind": "candidate_name_unresolved", "requested_name": requested_name,
+                                           "candidates": [{"short_name": row.get("short_name"),
+                                                           "namespace_hint": row.get("namespace_hint"),
+                                                           "source_path": row.get("source_path")} for row in unresolved]})
+                if request_unresolved:
+                    unmatched_name_requests += 1
+                requested_candidates.extend(public)
+            deduplicated: dict[tuple[str, str, str, str], dict[str, Any]] = {}
+            for row in requested_candidates:
+                deduplicated[_record_id(row)] = row
+            selected_candidates = list(deduplicated.values())
         modules = sorted({str(row["import_module"]) for row in selected_candidates})
-        if not modules:
+        if not modules and not explicit_names:
             exact_failures.append({"kind": "no_exact_targets", "scope": scope,
-                                   "requested_names": sorted(requested_names or [])})
+                                   "requested_names": sorted(config_names or [])})
         module_sources = {module_for_path(lean_root, path): path.relative_to(lean_root).as_posix() for path in paths}
         module_hashes = {module_for_path(lean_root, path): file_hashes.get(path.relative_to(lean_root).as_posix()) for path in paths}
         for entry_module in modules:
             module_rows = [row for row in selected_candidates if row["import_module"] == entry_module]
             target_rows = [row for row in module_rows if row.get("name") and row.get("visibility") != "private"]
             if not target_rows:
-                if args.name:
-                    private_requested = [row for row in module_rows if row.get("visibility") == "private"]
-                    if private_requested:
-                        exact_failures.append({"kind": "private_name_not_exported", "module": entry_module,
-                                               "candidates": [{"short_name": row.get("short_name"),
-                                                               "namespace_hint": row.get("namespace_hint"),
-                                                               "source_path": row.get("source_path")} for row in private_requested]})
                 continue
             target_keys = {_record_id(row) for row in target_rows}
             exact_rows = [old for old in exact_rows if _record_id(old) not in target_keys]
@@ -846,6 +873,8 @@ def run_scan(args: argparse.Namespace) -> int:
                                            "expected_definition_module": row.get("module"),
                                            "actual_definition_module": result.get("module") if result else None,
                                            "name": row.get("name"), "diagnostic": result.get("error") if result else raw[-4000:]})
+        if exact_targets_total == 0 and not exact_failures:
+            exact_failures.append({"kind": "no_exact_targets", "scope": scope})
             if args.include_generated:
                 seen_generated: set[tuple[str, str]] = set()
                 for result in generated_results:
@@ -943,10 +972,13 @@ def run_scan(args: argparse.Namespace) -> int:
         "private_candidates_unresolved": private_candidate_count,
         "exact_modules_loaded": len(loaded_modules),
         "exact_verified_records": len([row for row in exact_rows if row.get("status") == "verified"]),
-        "exact_target_declarations": exact_targets_total,
+        "exact_target_declarations": exact_targets_total + unmatched_name_requests,
         "exact_target_declarations_extracted": exact_target_verified,
         "exact_module_coverage": (loaded_files / total_files if total_files else 0.0),
-        "exact_declaration_coverage": (exact_target_verified / exact_targets_total if exact_targets_total else 0.0),
+        "exact_declaration_coverage": (exact_target_verified / (exact_targets_total + unmatched_name_requests)
+                                        if exact_targets_total + unmatched_name_requests else 0.0),
+        "exact_requested_names": len(explicit_names),
+        "exact_unmatched_name_requests": unmatched_name_requests,
         "exact_global_candidate_coverage": (exact_target_verified / candidate_count if candidate_count else 0.0),
         "incremental_cache_hits": sum(1 for row in file_state.values() if row.get("cache_hit")),
         "incremental_cache_files": len(file_state),
@@ -968,9 +1000,6 @@ def run_scan(args: argparse.Namespace) -> int:
 
 
 def run_query(args: argparse.Namespace) -> int:
-    index_rows = read_jsonl(Path(args.index))
-    candidate_rows = read_jsonl(Path(args.candidates))
-
     def identity(row: dict[str, Any]) -> tuple[str, str, str, str, str]:
         key_name = (row.get("short_name") if row.get("visibility") == "private" else
                     row.get("name") or row.get("short_name"))
@@ -978,19 +1007,38 @@ def run_query(args: argparse.Namespace) -> int:
                 str(row.get("module") or ""), str(key_name or ""),
                 str(row.get("source_path") or "") + "\0" + str(row.get("import_module") or ""))
 
-    indexed = {identity(row) for row in index_rows}
-    rows = index_rows + [row for row in candidate_rows if identity(row) not in indexed]
-    hits = []
-    for row in rows:
+    def matches(row: dict[str, Any]) -> bool:
         if args.name and args.name.casefold() not in str(row.get("name") or row.get("short_name") or "").casefold():
-            continue
+            return False
         if args.module and args.module not in {str(row.get("module")), str(row.get("import_module"))}:
-            continue
+            return False
         if args.family and args.family not in row.get("families", []):
+            return False
+        return True
+
+    # Stream query results. Exact records are visited first so their candidate
+    # counterparts can be skipped without loading either complete JSONL file.
+    indexed_hits: set[tuple[str, str, str, str, str]] = set()
+    count = 0
+    for row in iter_jsonl(Path(args.index)):
+        if not matches(row):
             continue
-        hits.append(row)
-    print("\n".join(json_line(row) for row in sorted(hits, key=lambda item: (str(item.get("name") or ""), str(item.get("module") or "")))))
-    return 0 if hits else 1
+        key = identity(row)
+        if key in indexed_hits:
+            continue
+        indexed_hits.add(key)
+        print(json_line(row))
+        count += 1
+    for row in iter_jsonl(Path(args.candidates)):
+        if not matches(row):
+            continue
+        key = identity(row)
+        if key in indexed_hits:
+            continue
+        indexed_hits.add(key)
+        print(json_line(row))
+        count += 1
+    return 0 if count else 1
 
 
 def parser() -> argparse.ArgumentParser:

@@ -7,6 +7,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -118,6 +119,60 @@ class OutputTests(unittest.TestCase):
             errors = indexer.read_jsonl(out / "errors.jsonl")
             self.assertTrue(any(row["kind"] == "missing_module" and row["module"] == "OAI.Absent"
                                 for row in errors), errors)
+
+    def test_exact_name_requests_report_partial_misses_and_private_names(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            temp_root = Path(temp) / "lean"
+            (temp_root / "OAI").mkdir(parents=True)
+            (temp_root / "OAI" / "Entry.lean").write_text(
+                "namespace Demo\ntheorem visible : True := by trivial\n"
+                "private theorem hidden : True := by trivial\nend Demo\n", encoding="utf-8")
+            project = Path(temp) / "project"
+            project.mkdir()
+            out = Path(temp) / "out"
+            args = indexer.parser().parse_args([
+                "scan", "--source-root", str(temp_root), "--output-dir", str(out),
+                "--repo", "fixture/demo", "--revision", "fixture", "--module", "OAI.Entry",
+                "--name", "Demo.visible", "--name", "missing", "--name", "Demo.hidden",
+                "--mode", "exact", "--project-dir", str(project),
+            ])
+            result = ({"Demo.visible": {"name": "Demo.visible", "module": "OAI.Entry",
+                                        "signature": "True", "axioms": []}}, [], "loaded", 0)
+            with patch.object(indexer, "exact_probe", return_value=result), contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(indexer.run_scan(args), 1)
+            errors = indexer.read_jsonl(out / "errors.jsonl")
+            self.assertTrue(any(row["kind"] == "requested_name_not_found" and row["name"] == "missing"
+                                for row in errors), errors)
+            self.assertTrue(any(row["kind"] == "private_name_not_exported" and
+                                row["requested_name"] == "Demo.hidden" for row in errors), errors)
+            coverage = json.loads((out / "coverage.json").read_text(encoding="utf-8"))
+            self.assertEqual(coverage["exact_requested_names"], 3)
+            self.assertEqual(coverage["exact_unmatched_name_requests"], 2)
+            self.assertAlmostEqual(coverage["exact_declaration_coverage"], 1 / 3)
+
+    def test_query_streams_and_prefers_exact_record_for_same_identity(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            index_path = Path(temp) / "index.jsonl"
+            candidates_path = Path(temp) / "candidates.jsonl"
+            indexed = {"repo": "fixture/demo", "revision": "fixture", "module": "OAI.Entry",
+                     "name": "Demo.one", "import_module": "OAI.Entry", "source_path": "OAI/Entry.lean",
+                     "status": "candidate", "extra": "preserved"}
+            candidate = {**indexed, "extra": "candidate copy"}
+            other = {**candidate, "name": "Demo.two", "source_path": "OAI/Other.lean"}
+            index_path.write_text(indexer.json_line(indexed) + "\n", encoding="utf-8")
+            candidates_path.write_text(indexer.json_line(candidate) + "\n" + indexer.json_line(other) + "\n",
+                                       encoding="utf-8")
+            args = indexer.parser().parse_args([
+                "query", "--index", str(index_path), "--candidates", str(candidates_path), "--name", "one",
+            ])
+            output = io.StringIO()
+            with patch.object(indexer, "read_jsonl", side_effect=AssertionError("query must stream")), \
+                 contextlib.redirect_stdout(output):
+                self.assertEqual(indexer.run_query(args), 0)
+            rows = [json.loads(line) for line in output.getvalue().splitlines()]
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(rows[0]["status"], "candidate")
+            self.assertEqual(rows[0]["extra"], "preserved")
 
     def test_challenge_and_docs_map_to_shared_entry(self) -> None:
         configs, _, errors = indexer.load_metadata(FIXTURE_ROOT)
