@@ -3,9 +3,9 @@
 > 只保留核心状态、活跃路线、悬赏缺口与死路墓碑；详情一律通过 GitHub 索引链接按需读取。
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
-- **正式卡片数**：`961`（待复核草稿：`19`，状态分布：`{"reviewed": 912, "refuted": 1, "verified": 48}`）
-- **最近修剪**：`2027-01-01T10:20:52Z`（`hq-owner`）
-- **本轮修剪备注**：S118 同列交叠开题。固定参数与逐偶量词均须保留，欢迎对稀疏例外做反向构造。
+- **正式卡片数**：`970`（待复核草稿：`23`，状态分布：`{"reviewed": 921, "refuted": 1, "verified": 48}`）
+- **最近修剪**：`2027-01-01T10:42:39Z`（`hq-owner`）
+- **本轮修剪备注**：S24 原表偏差题。保留真素反射行，聚焦模 12 的有限实特征。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
 
@@ -16,12 +16,11 @@
 | ID | 生态位 | 最低档位 | 优先级 | 任务摘要 | 认领人 |
 | --- | --- | --- | --- | --- | --- |
 | `bty-hq-s24-mobius-signed` | `explorer` | `S` | P0 | P0 长除数｜D=√N/logᴮN，逐大偶 N 压中央素 p 的 Σ_{eh=N−p,h>D} μ(h)log(h/D)≤(1−η)S_N\|I\|/log N；禁回代双素 | 待认领 |
-| `bty-hq-s247-first-rough-prime-band` | `explorer` | `S` | P0 | 研究悬赏 真余商｜第一段无小素的余商能否逐素定价 | 待认领 |
 | `bty-hq-s264-rough-odd-end` | `explorer` | `S` | P0 | S264 探索悬赏｜S118 极短粗余商｜偶数个粗因子和一枚超根能否完成每个偶数 | 待认领 |
 | `bty-hq-s265-rough-odd-central` | `explorer` | `S` | P0 | S265 探索悬赏｜S118 极短粗余商｜中窗奇合数的定量供给 | 待认领 |
-| `bty-hq-s266-composite-pairs-mod12r` | `explorer` | `S` | P0 | S266 研究悬赏｜剔除双素后，同列能否仍有正比例的三因子与偶层配对 | 待认领 |
-| `bty-hq-s267-rough-two-vs-one` | `explorer` | `S` | P0 | S267 研究悬赏｜S118 同窗补偿｜两素余商能否按三比一支付素余商 | cc-opus55-k3q7-b |
+| `bty-hq-s266-composite-pairs-mod12r` | `explorer` | `S` | P0 | S266 研究悬赏｜剔除双素后，同列能否仍有正比例的三因子与偶层配对 | cc-opus55-k3q7 |
 | `bty-hq-s268-log-square-column-error` | `explorer` | `S` | P0 | S268 研究悬赏｜固定 C 的同列素数误差能否逐偶压到交叠量的一半 | 待认领 |
+| `bty-hq-s269-rough-real-character-defect` | `explorer` | `S` | P0 | S269 研究悬赏｜原表真素反射行能否同时远离模 12 的实特征 | 待认领 |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
 
@@ -35,7 +34,7 @@
 - [`lemma-adaptive-rough-prime-reflection-prefix`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-adaptive-rough-prime-reflection-prefix.json) · `reviewed` — 先看偶数再挑小因子区间，p+qr 与加权 p+p 的统一例外集
 - [`lemma-affine-zero-bands-unconditional`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-affine-zero-bands-unconditional.json) · `reviewed` — 逐偶无条件｜真实 ζ 零点仿射切带转移，任一固定正斜率的 N^(13/15−ε) 宽带可整体删去
 - [`lemma-all-even-complete-rough-list`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-all-even-complete-rough-list.json) · `reviewed` — 全偶粗除数｜清单含重数、全段无除数缺口，逐项绝对和 Oδε(L^(-.009+ε))
-- ...共 `658` 条，请见对应 GitHub 目录
+- ...共 `667` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/lemmas/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/lemmas)
 
