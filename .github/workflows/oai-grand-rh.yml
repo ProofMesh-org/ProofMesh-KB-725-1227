@@ -1,0 +1,69 @@
+name: OpenAI Grand RH
+on:
+  push:
+    branches: [feat/grand-rh-389]
+    paths: ['tools/oai-grand-rh/**', '.github/workflows/oai-grand-rh.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    defaults:
+      run:
+        working-directory: tools/oai-grand-rh
+    env:
+      LEAN_NUM_THREADS: '3'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch pinned proof sources
+        run: bash prepare.sh
+      - name: Set up Lean and Mathlib
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          lean --version
+          lake exe cache get
+      - uses: actions/cache/restore@v4
+        with:
+          path: tools/oai-grand-rh/.lake/build
+          key: grand-rh-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: grand-rh-${{ github.sha }}-
+      - name: Build GrandRH
+        id: build
+        shell: bash
+        run: |
+          df -h .
+          status=0
+          timeout -k 60s 315m lake build GrandRH || status=$?
+          if [ "$status" = 124 ]; then
+            echo "resume=true" >> "$GITHUB_OUTPUT"
+          fi
+          exit "$status"
+      - uses: actions/cache/save@v4
+        if: failure() && steps.build.outputs.resume == 'true'
+        with:
+          path: tools/oai-grand-rh/.lake/build
+          key: grand-rh-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Check downstream proof and three axiom lists
+        shell: bash
+        run: |
+          lake env lean Check.lean | tee axioms.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          expected = {line.split()[-1] for line in Path("Check.lean").read_text().splitlines()
+                      if line.startswith("#print axioms ")}
+          seen = set()
+          output = Path("axioms.log").read_text()
+          for name, deps in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", output):
+              seen.add(name)
+              extra = {a.strip() for a in deps.split(",")} - {"propext", "Classical.choice", "Quot.sound"}
+              if extra:
+                  raise SystemExit(f"{name}: {extra}")
+          if seen != expected or len(seen) != 3:
+              raise SystemExit(f"unexpected declarations: {seen ^ expected}")
+          PY
