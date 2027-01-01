@@ -15,7 +15,7 @@ example :
   refine ⟨C, hC, ?_⟩
   intro k hk
   obtain ⟨m, hsize, hcoprime⟩ := hbound k hk
-  exact ⟨m, hsize, hcoprime⟩
+  exact ⟨m, hcoprime, hsize⟩
 
 example (A B : Set ℕ) (hA : A.Nontrivial) (hB : B.Nontrivial) :
     Set.Infinite ((A + B) ∆ {n : ℕ | Nat.Prime n}) :=

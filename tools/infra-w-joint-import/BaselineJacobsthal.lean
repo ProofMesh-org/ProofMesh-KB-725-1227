@@ -11,4 +11,4 @@ example :
   refine ⟨C, hC, ?_⟩
   intro k hk
   obtain ⟨m, hsize, hcoprime⟩ := hbound k hk
-  exact ⟨m, hsize, hcoprime⟩
+  exact ⟨m, hcoprime, hsize⟩

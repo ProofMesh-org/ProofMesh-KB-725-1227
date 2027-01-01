@@ -34,7 +34,7 @@ prepare_repo() {
 }
 
 prepare_repo .lake/openai-math "$math_url" "$math_rev" \
-  'lean/OAI/NumberTheory/Jacobsthal lean/OAI/NumberTheory/Ostmann lean/ComparatorChallenges lean/patches'
+  'lean/OAI/NumberTheory/Jacobsthal lean/OAI/NumberTheory/Ostmann lean/OAI/NumberTheory/PrimeGaps lean/ComparatorChallenges lean/patches'
 test -z "$(git -C .lake/openai-math status --porcelain --untracked-files=all)"
 
 manifest=.lake/openai-math/lean/lake-manifest.json

@@ -38,6 +38,24 @@ EXPECTED_SMOKE = {
         "baseline_log": "ostmann-small-build.log",
     },
 }
+EXPECTED_MIXED = {
+    "OAI.NumberTheory.Jacobsthal.Main": {
+        "path": "lean/OAI/NumberTheory/Jacobsthal/Main.lean",
+        "challenges": [
+            "lean/ComparatorChallenges/Jacobsthal.json",
+            "lean/ComparatorChallenges/JacobsthalImproved.json",
+        ],
+        "baseline_log": "jacobsthal-main-build.log",
+        "example_log": "jacobsthal-main-example.log",
+        "axiom": "OAI.Erdos970.Erdos970Final.erdos_970_quadratic",
+    },
+    "OAI.NumberTheory.Ostmann.FiniteCRT": {
+        "path": "lean/OAI/NumberTheory/Ostmann/FiniteCRT.lean",
+        "baseline_log": "ostmann-finitecrt-build.log",
+        "example_log": "ostmann-finitecrt-example.log",
+        "axiom": "OAI.Ostmann.shifted_difference_coprime",
+    },
+}
 CHECKS = [
     ("baseline-jacobsthal-build.log", None),
     ("baseline-jacobsthal-example.log", ["OAI.Erdos970.Erdos970Final.erdos_970_quadratic"]),
@@ -107,15 +125,24 @@ def main() -> None:
         action="store_true",
         help="write evidence for the smaller JacobsthalFinite/FiniteCRT joint replay",
     )
+    parser.add_argument(
+        "--mixed-main-finitecrt",
+        action="store_true",
+        help="write evidence for Jacobsthal.Main + Ostmann.FiniteCRT in both import orders",
+    )
     args = parser.parse_args()
-    if args.candidate and args.smoke:
-        raise SystemExit("--candidate and --smoke are mutually exclusive")
+    modes = sum((args.candidate, args.smoke, args.mixed_main_finitecrt))
+    if modes > 1:
+        raise SystemExit("--candidate, --smoke, and --mixed-main-finitecrt are mutually exclusive")
+
+    # Do not leave an older verified artifact behind when this invocation fails.
+    args.output.unlink(missing_ok=True)
 
     # Refuse to mark anything verified unless all evidence logs were emitted in this run.
     timings = {}
     if not args.candidate:
-        required_logs = (
-            [
+        if args.smoke:
+            required_logs = [
                 ("jacobsthal-small-build.log", None),
                 ("ostmann-small-build.log", None),
                 (
@@ -133,9 +160,24 @@ def main() -> None:
                     ],
                 ),
             ]
-            if args.smoke
-            else CHECKS
-        )
+        elif args.mixed_main_finitecrt:
+            required_logs = []
+            for details in EXPECTED_MIXED.values():
+                required_logs.extend(
+                    [
+                        (details["baseline_log"], None),
+                        (details["example_log"], [details["axiom"]]),
+                    ]
+                )
+            mixed_axioms = [details["axiom"] for details in EXPECTED_MIXED.values()]
+            required_logs.extend(
+                [
+                    ("joint-forward.log", mixed_axioms),
+                    ("joint-reverse.log", mixed_axioms),
+                ]
+            )
+        else:
+            required_logs = CHECKS
         for name, expected in required_logs:
             timings[name] = inspect_log(args.logs_dir / name, expected)
 
@@ -152,7 +194,11 @@ def main() -> None:
     lean_version = (ROOT / "lean-toolchain").read_text(encoding="utf-8").strip()
 
     records = []
-    selected = EXPECTED_SMOKE if args.smoke else EXPECTED
+    selected = (
+        EXPECTED_MIXED
+        if args.mixed_main_finitecrt
+        else EXPECTED_SMOKE if args.smoke else EXPECTED
+    )
     for module, details in selected.items():
         source_path = UPSTREAM / details["path"]
         source_text = source_path.read_text(encoding="utf-8")
@@ -178,6 +224,37 @@ def main() -> None:
                     "passed": True,
                     "elapsed_seconds": timings[baseline_log],
                     "log": baseline_log,
+                },
+                {
+                    "step": "joint_forward_import_examples_and_axioms",
+                    "passed": True,
+                    "elapsed_seconds": timings["joint-forward.log"],
+                    "log": "joint-forward.log",
+                    "axioms_allowed": sorted(ALLOWED_AXIOMS),
+                },
+                {
+                    "step": "joint_reverse_import_examples_and_axioms",
+                    "passed": True,
+                    "elapsed_seconds": timings["joint-reverse.log"],
+                    "log": "joint-reverse.log",
+                    "axioms_allowed": sorted(ALLOWED_AXIOMS),
+                },
+            ]
+        elif args.mixed_main_finitecrt:
+            status, group = "verified", "openai-math-jacobsthal-main-finitecrt-mixed"
+            checks = [
+                {
+                    "step": "standalone_build",
+                    "passed": True,
+                    "elapsed_seconds": timings[details["baseline_log"]],
+                    "log": details["baseline_log"],
+                },
+                {
+                    "step": "standalone_downstream_example_and_axioms",
+                    "passed": True,
+                    "elapsed_seconds": timings[details["example_log"]],
+                    "log": details["example_log"],
+                    "axioms_allowed": sorted(ALLOWED_AXIOMS),
                 },
                 {
                     "step": "joint_forward_import_examples_and_axioms",

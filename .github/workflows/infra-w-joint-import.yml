@@ -66,6 +66,12 @@ jobs:
             exit 1
           fi
           test ! -e "$tmp/should-not-exist.jsonl"
+          printf 'stale verified data\n' > "$tmp/mixed-should-not-exist.jsonl"
+          if python3 tools/infra-w-joint-import/capture_data.py --mixed-main-finitecrt --logs-dir "$tmp/missing" --output "$tmp/mixed-should-not-exist.jsonl"; then
+            echo "mixed data smoke accepted missing current-run logs" >&2
+            exit 1
+          fi
+          test ! -e "$tmp/mixed-should-not-exist.jsonl"
           mkdir -p "$tmp/failed-run"
           printf 'ELAPSED_SECONDS=0.01\nRUN_STATUS=success\n' > "$tmp/failed-run/jacobsthal-small-build.log"
           printf 'ELAPSED_SECONDS=0.01\nRUN_STATUS=success\n' > "$tmp/failed-run/ostmann-small-build.log"
