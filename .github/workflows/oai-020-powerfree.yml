@@ -1,0 +1,44 @@
+name: OpenAI PowerFree
+on:
+  push:
+    branches: [integrate/oai-020-powerfree]
+    paths: ['tools/oai-020-powerfree/**', '.github/workflows/oai-020-powerfree.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: oai-020-powerfree-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    defaults:
+      run:
+        working-directory: tools/oai-020-powerfree
+    env:
+      LEAN_NUM_THREADS: '3'
+      XDG_CACHE_HOME: ${{ runner.temp }}/oai-020-powerfree-cache
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch pinned proof sources
+        run: bash prepare.sh
+      - name: Set up Lean and Mathlib
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          lean --version
+          df -h . "$RUNNER_TEMP"
+          lake exe cache get
+      - name: Build the PowerFree import closure
+        run: lake build PowerFree
+      - name: Report disk after replay
+        run: df -h . "$RUNNER_TEMP"
+      - name: Check downstream application and configured axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean Check.lean | tee axioms.log
+          python3 audit_axioms.py axioms.log
