@@ -1,0 +1,99 @@
+name: OpenAI 003 zero-free region
+on:
+  push:
+    branches: [integrate/oai-003-zerofree]
+    paths:
+      - 'tools/oai-003-zerofree/**'
+      - '.github/workflows/oai-003-zerofree.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: oai-003-zerofree-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    defaults:
+      run:
+        working-directory: tools/oai-003-zerofree
+    env:
+      LEAN_NUM_THREADS: '3'
+      MATHLIB_CACHE_DIR: /tmp/mathlib-cache
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install elan
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          lean --version
+          lake --version
+      - name: Restore Mathlib cache
+        run: lake exe cache get
+      - name: Prepare sparse proof sources and compatibility patches
+        run: bash prepare.sh
+      - name: Build the downstream import
+        run: lake build ZeroFree
+      - name: Check all Comparator declarations and axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean Check.lean 2>&1 | tee verification.log
+          python3 - <<'PY'
+          import json
+          import re
+          from pathlib import Path
+
+          configs = (
+              "QuasiRiemannHypothesis",
+              "DirichletSevenEighths",
+              "HeckeSevenEighths",
+              "SiegelZeros",
+          )
+          base = Path(".lake/openai-math/lean/ComparatorChallenges")
+          allowed_global = {"propext", "Classical.choice", "Quot.sound"}
+          expected_axioms = {}
+          expected_names = set()
+          for config in configs:
+              data = json.loads((base / f"{config}.json").read_text())
+              names = set(data["theorem_names"]) | set(data["definition_names"])
+              allowed = set(data["permitted_axioms"])
+              if not allowed <= allowed_global:
+                  raise SystemExit(f"{config}: unexpected configured axioms: {allowed - allowed_global}")
+              if expected_names & names:
+                  raise SystemExit(f"{config}: duplicate expected declaration names")
+              expected_names |= names
+              for name in names:
+                  expected_axioms[name] = allowed
+
+          source = Path("Check.lean").read_text()
+          checked = set(re.findall(r"^#check\s+([\w.]+)\s*$", source, re.M))
+          printed = set(re.findall(r"^#print axioms\s+([\w.]+)\s*$", source, re.M))
+          if checked != expected_names or printed != expected_names:
+              raise SystemExit(
+                  f"Check.lean declaration mismatch: missing #check={expected_names - checked}, "
+                  f"extra #check={checked - expected_names}, missing axioms={expected_names - printed}, "
+                  f"extra axioms={printed - expected_names}"
+              )
+
+          output = Path("verification.log").read_text()
+          actual = {}
+          for name, raw in re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", output, re.S):
+              if name in actual:
+                  raise SystemExit(f"duplicate axiom report for {name}")
+              actual[name] = {part.strip() for part in raw.replace("\n", " ").split(",") if part.strip()}
+          if set(actual) != expected_names:
+              raise SystemExit(f"axiom report mismatch: {set(actual) ^ expected_names}")
+          for name, axioms in actual.items():
+              if not axioms <= allowed_global:
+                  raise SystemExit(f"{name}: extra axiom(s): {axioms - allowed_global}")
+              if not axioms <= expected_axioms[name]:
+                  raise SystemExit(f"{name}: axiom(s) not permitted by Comparator JSON: {axioms - expected_axioms[name]}")
+          print(f"Verified {len(expected_names)} declarations against all four Comparator JSON files.")
+          PY
