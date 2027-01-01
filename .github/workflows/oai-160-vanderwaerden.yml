@@ -1,0 +1,43 @@
+name: "OpenAI van der Waerden #160"
+on:
+  push:
+    branches: [integrate/oai-160-vanderwaerden]
+    paths: ['tools/oai-160-vanderwaerden/**', '.github/workflows/oai-160-vanderwaerden.yml']
+  pull_request:
+    branches: [main]
+    paths: ['tools/oai-160-vanderwaerden/**', '.github/workflows/oai-160-vanderwaerden.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: oai-160-vanderwaerden-${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    defaults:
+      run:
+        working-directory: tools/oai-160-vanderwaerden
+    env:
+      LEAN_NUM_THREADS: '3'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch pinned proof sources
+        run: bash prepare.sh
+      - name: Set up Lean and Mathlib
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          lean --version
+          lake exe cache get
+      - name: Build the downstream import
+        run: lake build VanDerWaerden
+      - name: Check downstream examples and configured axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean Check.lean 2>&1 | tee axioms.log
+          python3 audit_axioms.py axioms.log
