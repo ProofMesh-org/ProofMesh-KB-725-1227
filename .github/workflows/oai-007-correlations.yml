@@ -1,0 +1,40 @@
+name: OAI 007 correlations
+on:
+  push:
+    branches: [integrate/oai-007-correlations]
+    paths: ['tools/oai-007-correlations/**', '.github/workflows/oai-007-correlations.yml']
+  workflow_dispatch:
+concurrency:
+  group: oai-007-correlations-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      LEAN_NUM_THREADS: '3'
+    defaults:
+      run:
+        working-directory: tools/oai-007-correlations
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch pinned proof sources
+        run: bash prepare.sh
+      - name: Set up Lean and Mathlib
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          lean --version
+          lake exe cache get
+      - name: Build OrdinaryCorrelations
+        run: lake build OrdinaryCorrelations
+      - name: Check downstream proofs and axioms
+        run: |
+          set -o pipefail
+          lake env lean Check.lean | tee .lake/axioms.log
+          python3 check_axioms.py
