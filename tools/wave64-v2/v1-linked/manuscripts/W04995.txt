@@ -1,0 +1,211 @@
+# `27305a` 全周期数学成果、数学工具与验证测试零遗漏总台账（`MATH_CATALOG_R01_R12.md`）
+
+> **编制准则（零遗漏 & 严禁夸大）**：本总账对 **`L-goldbach-cut-27305a17163572cfdaf1ad79`** 跨 **第 1–12 轮（A–P 16 组、根汇总、17 个 Lean 骨架、R5–R12）+ 总复盘（96 个重放脚本 + 7 个独立审计脚本）+ 3 个外部伴随审计** 的全部研究产出、数学工具、算例反例、测试脚本与分支路线做**逐项核验并严格四分**：
+> - **`[DEAD-100%]`（100% 死路）**：已被精确恒等式、反例模型、对偶下界或官方 `Refute*` 证伪；按该写法/方法继续推进 100% 无解。
+> - **`[OPEN/VIABLE]`（仍活 / 可推进机会）**：尚未被证伪、且存在明确未封闭缺口或可证伪下一步测试的路线/核心目标。
+> - **`[CONDITIONAL/STALLED]`（条件受阻 / 暂挂）**：形式合法的条件归约、重整化或常数未达标路线（常差对数次幂、奇偶壁或全局系数仍高于 `0.378 V`）。
+> - **`[BANKED TOOL/ASSET]`（已落袋工具 / 引理 / 测试资产）**：可复用的有效恒等式、局部估计、反例压力测试、Lean 骨架或精确检验脚本（明确区分 `Lean-3-axioms`、`Python-exact`、`Paper-only`、`Unreviewed` 与 `Priority-Overlap`）。
+>
+> **总体结论（截至 `2026-12-18`）**：原题 `C(n) <= (189/500) V(n) = 0.378 V(n)`（即使允许 Dirichlet GRH）**尚未证明，亦未找到反例**；**0 条完整无/GRH 条件终局证明**；唯一已无条件封口的整段主结论是有限范围 $n \le e^{14854}$（仅纸面 + 脚本验证，尚未 Lean 化）。
+
+---
+
+## 一、全周期分阶段总览与四态分布表
+
+| 阶段 / 目录 | 覆盖体量（已逐项核对） | `[DEAD-100%]` 代表项 | `[OPEN/VIABLE]` 代表项 | `[CONDITIONAL/STALLED]` 代表项 | `[BANKED TOOL/ASSET]` 核心工具与验证凭证 |
+|---|---|---|---|---|---|
+| **根基线 + Lean + 脚本** | 1 冻结签名 + 17 `.lean` + 6 `.py` + 12 汇总 | `dual_match_kc §§7–9` 固定第二目标唯一邻点；`P14(123)` 旧误 | `second.md` `(PT)` 引擎；有限范围接入口 | `Aggregate(1/2800)`、`PanelGate(1/640)`、`LongGate(V^2/296)`、`double_match`、`four_match`、`sampled_kc` | **17 个 `.lean` 仅标准 3 公理**（`Inspect.log` 全绿）；6 根脚本（`pause_check`、`stage_check`、`weighted_constants` PASS） |
+| **R1–R4: A–H 组** | **233 / 233** 文件（A24/B25/C17/D29/E17/F18/G30/H73） | `A/inverse` 亚幂预筛、`A08` 3次居中尾、`B01/B06` 仿射全好/阿贝尔、`B08` Hilbert 矢量、`D/additive`/`marked`/`maynard`、`E` 007/012/Hughes、`F/gowers`/`red`/`hk\|j`、`H08d` 移位、`H11` 局部估值 | `A01 (107)` 补积分、`B/mixed_real` 稠密频、`B07 (4)`、`C03` `R1`、`C06` `j=0`、`D/kcprime`、`D/lp` `1/21000`、`E13 (Q)`、`F/farey` `T-M`、`G06/G12`、`H.18/H.20/H.21` | `A04/A08/A15`、全局候补 `D/asymptotic (1.525687V)`、`C09 (1.541725V)`、`O15d (1.540421V)`、`H01c/D/betasieve` 右上角、`F/rationalpoints`、`P13 (0.078873)` | `A/translated`、`A/frontier (4/9)`、`B04/B12 (X^{233/384})`、`C09` 证书、`D/{lp,marked,split,tagged}.py`、`E05 (0.2535M)`、`G/radical`、`G06(231)`、`H.18–H.22` |
+| **R1–R4: I–P 组** | **282** `.md`（I19/J72+1/K65/L31/M29/N22/O73/P23） | `I/synthesis` 浅层 `X_j` & 逐项 `\|H\|`、`I11` 单侧大筛、`K/fourth` `0.166` 误乘、`K09` 全频 Cauchy、`L/obstruction`/`doubling`/`FINAL` 低秩、`M06/M09` 6次幂`4/7>1/2`、`M09 §33` 撤回、`P/five (7)` & `P14(123)` | `N04` $n\le e^{9000}$ 完成！`I/third §§1–7`、`P/beyond_half`、`O/transverse`（非零移位）、`L/fixedr (102)-(103)`、`M/hybrid (H)` | `K04c/d`、`L/balanced`/`anisotropic`/`matrix`、`N/forest (A)/(B)`、`O02/O10d (.472085)/O15d`、`P13 (.078873)`、`J/swapped/bilinear/triple` | `J/signed.md` + `signed_check.py` ($X^{0.1807+\epsilon}$)、`N04 U1–U5`、`M/{trace,spectral,sixth,hybrid,atoms}`、`N/{multiple,partial,quadratic}`、`O/{shear,phases}`、`P/amplify` |
+| **R5 (`r5/`)** | 256 席 + 主线程（3,851 文件，`replay.txt` 12/12） | `plateau` ($D\le 2/3$)、`B2/h08` ($193/273$)、`B4/new_law` ($5/7$)、`m2` ($.7065$)、`three` ($.3079$)、`occupancy` (`N-2` 核)、`M3` ($17/18$)、`dual`、`V1` 循环；撤回 `b1/moment.py`, `B2/h02`, `B2/h12`, `V2/h15`, `M4/h13`, `X1/h05` | `director/rough_energy.md` (`Q_+ \le 0.00524` 转入 R6 主入口) | `b4/split.md` (GRH 例外集 $X^{0.17417}$)、全局候补 `director/eight.md` (`1.464224V` ~ `i1` `1.480369V`) | **`n <= e^{14854}` (`< 0.3779 V`, `final-check.py` PASS)**、`e^{14000}`/`e^{14456}`、`replay.txt` 12 脚本全过 |
+| **R6 (`r6/`)** | 32 席 `q01–q32` + `director/`（1,376 文件） | `critical_rectangles`/`interleaved`、`q02/wide_design`、`q03/unclipped`、`q06/high_rank`、`q11 (P148–P154)` 完整周期、`q14/column_choice`、`q19/{axis,local}_spike`、`q22/frame`、`q29` 模型(`.017/.007`)、`q30` | **`TOOL_PROTOTYPE.md`** (`H<f\le n` 本原核 `E_n(s)`)、`director/zero_average` (`144/37t_s`)、`q06/pascadi`、`q16/linear`、`q26/moving`、`q29/smooth_complement`、`q31/trial`、`q32/{taper,recurrence}` | 全局 `Q_+` 压低：`q25` (`16.318414`) < `q20` (`18.491479`) < `q24` (`18.60814`) < `q08` (`18.62942`)；`q20/root_cap` `-14.22` **不可叠加**；`q31` `7/64` | 全部 `director/*.py` + `q01,q03,q07,q19,q20,q23,q24,q25,q31,q32` 定点/有理/C++ 证书库 |
+| **R7 (`r7_learning` & `tool_lab`)** | `r7_learning`(130)+`refs`(19,411)+`tool_lab`(65) | `ShortModularDilationLift` 短升整除；黑盒套用 `SignedTitchmarsh`/`011c`/`Green64`/`BFI`/`Stadlmann`/`007`；**`tool_lab` `(87),(91),(92)` 证伪 `T=L^2` 先取绝对值**；`T=L` 外推；任意删导子 `d/adversary`；`discovery` 各反例 | 保留真实 $\Gamma_f$ 跨行符号结构攻 `(34)` / `(45)` / `(U-C)_+`；选择性拆解官方 Dec 14–17 内部模块 | `tool_lab/core/(34),(45)`（卡在 $d=1$ 与线性 $-V_1$）；`FIBERS (2)`；`b/signed.md` 满低公因子；`c/complete.md` 真整数传递 | **`tool_lab` 无 GRH 带符号尾部 $\mathcal{S}(T)\ll T^{-(1-\epsilon)/2}$**（`(1)–(94)`、`signed_check` `PASS 159360`、`real_columns`、`DIVISOR_IDENTITY`、`19,411` 参考库 & 8 课实证 |
+| **R8 (`r8_tensor/`)** | 277 文件（135 学 + 232 研，含 18 测试） | `PLAN.md` 拆 `a` 双 Poisson；`02_spectrum` 切秩平均；`08_methods` `min` 分支；`crossing` $\rho \le 4\sqrt{2}-5$（正八边形逃逸）；`geometry` 4 心平面/非欧共面；`11_finite` 有限乘积最优 | 在 `development/06_boundary (28)` 寻找不保 $S_1$ 的 $\Gamma_f$ 真符号约束 | 权重再平衡归约 `development/(8)–(55)`（卡在 $(U-C)_+$ 与 `(28)`） | **独立定理**：正八边形阈值 $4\sqrt{2}-5$、CAT(0) Thm F & Petersen $\sqrt{1+1/\sqrt{5}}$、交集极值 $H_{d,r}(b)$（含 **Eriksson** / **Vaddi–Rajan** / **BT** 重叠标注）；18 复算全绿 |
+| **R9 (`r9_grh/`)** | 4,043 文件（803 回放/18 编/10 公理） | **官方 Compact 路径在第 6 文件 `QuadField.lean` 编译失败**；`06_conductors (15)` 移植失败；`13_cost` 单靠严格分离无法拿满 $T$ 阶 | 向固定模 $n$、固定正幂 $X=n^\theta$ 推进 $\mathcal{A}_\infty \ll \mathcal{B}^{1/384}$ | `16_finite_limit`（仅限 $X=\exp(\sqrt{\log n})$）；`04/05/10` 真算术探针缺两座独立桥梁 | **Migrated GRH 803 模块内核回放 + 18 重编 + 10 仅 3 公理**；OAI 384 审计；9 个局部 `.lean` 过 `module_guard`；严格分离与 $\mathfrak{C}\in(1/2,1/\sqrt2)$ |
+| **R10 (`r10_family/`)** | 273 文件（**#01–#124 全清点** + Arb 窗） | **`#112` L59 任意平方自由推广**；`#114` 独家银弹幻觉（$K\equiv 1$, $e(xy/q)$）；`#22–#25` 目标尺度落入误差；`#26` 对数矩；`#19–#21` 单靠 `-1` 方向；`CLOSE` 同 $v$ 斜率扩散 | **`#97–#103` 超根双平方（组合模至 `.568`）** + `#67–#68` 有界秩；若能绕开 `#118` 盲区或降下 `#124 (501)` 上界 | **`#119–#124` 四角归约**（`(501)` $\mathcal{R}_N$ 只有下界无上界且缺 $SP$）；`#09,#11,#16–18,#31–34,#39–45,#57–63` | 27/27 Python 检查 + Arb 29,250 节点 `P1 PASS`；`#12` 连续可辨识、`#53–55` 容斥求积与 7 预算反模型、`#82`（**重叠 Ford–Maynard**）、`#113`（**重叠 Conlon–Fox–Zhao**） |
+| **R11 (`r11_fibers/`)** | 7 理论 + 2 脚本（`ovoid.py` 现场 PASS） | `EXAMPLES.md` 两侧两两独立 ($\sim k$) 与三重×两两 ($\sim\sqrt k$) 反例；同时删 2 槽正性反例 $(-1)^{xy}$ | 接入满足(26)式三重独立参数的真实算术观测并配合小基线 $B$ | 尚未接通真实素数与未控制基线 $B$ 本身小 | **双侧三重独立常数总和 $(1+\sqrt 3)^2$**；整数矩阵同步剩余类大筛 $O(1)$；`ovoid.py`（$q=2..16$ PASS）；`mask_lp.py`（缺 `scipy` 未能现场跑） |
+| **R12 (`side_review_r12_20261218/`)** | 4 核心文档（V1–V4 红队与任务书） | **V1 弱 B（$\Leftrightarrow$ A）已撤**；**V2 `D1D2-D1`**（错杀缓变项）与 **V2 `C1`**（被 Ford 除数定理无条件满足）；短弧单点优函数壁垒 | **V4.0 跨模真素数主线 `(F)`**；**强 B**（等价 $\mathcal{P}_2\ll M_0/\lambda$）；Layer 3 双圆法(18)；双素乘积测试(14) | `(F)\to(10)`（需跨过近零/剩余频/复合模/$L/H$ 与 $E_P$）；回填 R6 原型 `(17)-(18)` | 红队二次型 `(R6)`；V4 基线(2)-(5)；**附录 B（$\mathcal{B}_j^0\ll H^{-9/2}$ 纸面稿，未独审未 Lean，含 3 个待核点）** |
+| **外部 3 伴随审计** | `27305a-audit`(4)+`6786`(9)+`b2a`(16) | **讨论 `#6786` 全部路径**（`PARITY_REWRITING_TRAP` + $10^{-17}$ 死锁）；角落 GRH 榨取/`G06 §35`；顶带 `Taskb3d1bc1b`/GRH/$k$ 微调 | **`B2+A` 的 `Lemma K*`**（54% 正原子可证伪探针，但仍需破奇偶 Type-II） | `audit.md` `(3)/(7)`；`slope_reduction` `(T)`（差 GRH $\log^5$）；顶带余区 $<1.205\times$ | `num_check_6786.py`、`topstrip_budget.py`、`verify_constants.py`、`verify_slopes.py`、`FrozenLeftHalf` Lean 外壳 |
+
+---
+
+## 二、全周期逐阶段明细清点（A–P + 根件 + R5–R12 + 总复盘 + 外部审计）
+
+> 为保证单文件精炼易检、零遗漏且全部链接经真实存在性校验，下面按阶段给出**每一组、每一条工具/定理/测试/脚本**的精确定位与四分类状态；部分更深层细目亦可直接点进各组原件。
+
+### 2.0 冻结基线、17 个本地 Lean 模块、6 根脚本与 12 篇根汇总
+
+- **冻结目标**：statement.txt〔W42052〕 / FrozenType.lean〔W13293〕（SHA-256 `4498b4e2...` / 命题核 `214632ad...`），要求对所有充分大偶数 $n$ 满足 $C(n) \le \frac{189}{500}V(n) = 0.378V(n)$。基准主项系数 $K=(\ln 2)^2-\ln^2(4/3)\approx 0.397692$，$V/M\to 4e^{-2\gamma}\approx 1.260947$，$K/v_0\approx 0.315392$，允许相对放大倍率仅 **$1.19851\times < 2\times$ 奇偶地板**，超额预算 `$0.07894593\,M \approx 0.06260844\,V$`。
+- **17 个本地 Lean 4 骨架模块（全数过 module_guard.py〔原引〕 + Inspect.log〔原引〕 全 32 声明仅 `[propext, Classical.choice, Quot.sound]`，0 `sorry` / 0 自定义公理，全为 `[BANKED TOOL/ASSET]`）**：
+  - 入口与定向：FrozenType.lean〔W13293〕、Orientation.lean〔W13298〕（调用官方 `power_separation_loss` 化归为定向计数）、PrimeMatrix.lean〔W13302〕（矩阵与三元组双射）。
+  - 能量与面板门禁：WeightedEnergy.lean〔W13306〕、Aggregate.lean〔W13290〕（需 $LV^4/2800$）、Panel.lean〔W13299〕、PanelBound.lean〔W13300〕、PurePanel.lean〔W13303〕、SlotArithmetic.lean〔W13304〕、PanelGate.lean〔W13301〕（需 $LV^4/640$，未证）。
+  - 长纤维与 KC 匹配代数：LongFibre.lean〔W13294〕、LongGate.lean〔W13295〕（需 $Y_c \le V^2/296$，未证）、MarkArithmetic.lean〔W13296〕、Matchings.lean〔W13297〕、DoubleMatch.lean〔W13291〕、FourMatch.lean〔W13292〕、TripleShift.lean〔W13305〕（形式化认证了固定第二目标的唯一邻点阻塞 `fixed_target_matching`，对应 `dual_match_kc §§7–9` `[DEAD-100%]`）。
+- **6 个根验证/构建脚本（全绿 `[BANKED TOOL/ASSET]`）**：weighted_constants.py〔W42123〕、lean_local.py〔原引〕、check_roster.py〔原引〕（校验 256 席与 625 链接）、pause_check.py〔W13288〕（复算 `0.1658646`、`N04` `n<=e^9000`、`H01c`、`O10d`、`betasieve`）、stage_check.py〔原引〕（复算 17 模块与 `Inspect.log`）、signed_check.py〔W04863〕（复算 `J/signed` $0.1807$ / $0.1837$）。
+- **12 篇根汇总文档**：weighted_energy.md〔W42124〕、panels.md〔W13286〕、long_fibre.md〔W13256〕、double_match.md〔W13246〕、four_match.md〔W13248〕、sampled_kc.md〔W42038〕 均为 `[CONDITIONAL/STALLED]`；mellin_match.md〔W13257〕、third.md〔W42054〕、fourth.md〔W13249〕、stage_2026-12-14.md〔W42050〕 为 `[BANKED TOOL/ASSET]`（`fourth.md` 载明 `P14(123)` 旧错 `[DEAD-100%]`）；second.md〔W42040〕 `(PT)` + CRT 稀疏引擎为 `[OPEN/VIABLE]`；dual_match_kc.md〔W13247〕 §§7–9 固定第二目标 KC 走步 **`[DEAD-100%]`**，其余三重移位恒等式为 `[CONDITIONAL/STALLED]`。
+
+---
+
+### 2.1 第 1–4 轮工作组 `A–P`（全 16 组完整覆盖，0 组遗漏）
+
+- **Group A**（24 md，A/FINAL.md〔W01453〕、A/synthesis.md〔W01475〕）：
+  - `[BANKED TOOL/ASSET]`：translated.md〔W01476〕（GRH 下双平滑合数转移恒等式）、frontier.md〔W01472〕（双自由商抵消至 $\theta=4/9$）、crossed.md〔W01470〕/amp.md〔W01469〕/spectral.md〔W01474〕（Kuznetsov/Assing–Blomer–Li 至 $10/23$ 与 $19/44$）、a01.md〔W01454〕 §§26–30（有理频 4 素分解）与 `(84)`、`a02 §§23–26` 低秩消除、`a03 §§23–26` 双特征矩阵范数、`a05 (169)/(196)` 行列式算子、`a06` 除数剥离、`a07` 移位四次矩、`a09` 8次矩、`a10` 无标签 Wu 扣减、`a11` 异常特征排除、`a12` 步长-$d$ Mellin、`a13` 依赖-$a$ 投影、`a14` 动截断主弧。
+  - `[DEAD-100%]`：inverse.md〔W01473〕（亚幂/$o((\log L)^2/\log\log L)$ 预筛反例）、`a01 §§1–8` 布尔外推、`a03` 稀疏裁剪、撤回 `a04` `U=p*l_max`、`a07` Hughes 小比值强剪、`a08` `O(n\lambda^{3-\xi})` 居中尾、`a11` `4/7>1/2` 双折替换、`a12` 撤回前像重数平移/Voronoi、`a13` 混合差 `-ade` 破坏 `P/five U^3` 平行四边形。
+  - `[OPEN/VIABLE]` / `[CONDITIONAL/STALLED]`：`a01 (107)` 补符号积分；cycles.md〔W01471〕、`a04 (AK1)`、`a08/a15` 条件候选（`1.5417V`、换标签 `0.077725` 不可直接用于原题）。
+
+- **Group B**（25 md，B/FINAL.md〔W01510〕、B/synthesis.md〔W01533〕）：
+  - `[BANKED TOOL/ASSET]`：mixed_real.md〔W01528〕（三元组自适应实相位）、mixed_rows.md〔W01529〕、path_ratios.md〔W01530〕、pt_mellin.md〔W01531〕、ratio_match.md〔W01532〕（强迫公共素数 `d=2p`）、wide_arcs.md〔W01534〕、annular_zeros.md〔W01511〕、`b04` 非对称几何均、**`b12 §§10–12`（独立至 $X^{233/384-\epsilon}$ 谱界 & `(B12.105)`）**、`b06 (147)/(152)`、**`b07` 修复 I 组重复素数项**、`b09` $n^{0.525}$ 区间、`b11 (199)–(204)`、`b14` Rosser 词尾任意对数幂节省、`b15 §27` 非平方自由卷积纠偏。
+  - `[DEAD-100%]`：`b01 §§1–5`（Adelic 局部均布加倍）、`b02` 有界复杂度平滑包络 & 固定 $z>0$ $\zeta(s)^z$ 替换、`b03` 极限深尖点马蹄轮均布、`b05 (12)` 有限秩除数优函数 & `d|n`、`b06` 全好仿射上筛（$\ge 0.38665V$）与 `(3,3,1,1)` 槽反例、`b08 §§37–38` Hilbert 矢量平方包络（$\ge 0.63078V / 2.26466V$）、`b10` 分离变量矩、`b11`、`b13` 密度 $1/2$ 素数子集、`b15 §§1–6`。
+  - `[OPEN/VIABLE]` / `[CONDITIONAL/STALLED]`：`mixed_real` 稠密频/`h=0`、`b07 (4)` 正四素数方差；`b04 (1.5469V)`、`b06 (+0.11339g)`、`b08 (1.569409V)`、`closing_placements`、`b14 (C)`。
+
+- **Group C**（17 md，C/FINAL.md〔W04333〕、C/synthesis.md〔W04349〕）：
+  - `[BANKED TOOL/ASSET]`：`synthesis` Thm 1–6 & §9 有理频密度排除、`c03 (173)–(174)` 小素差 Bonferroni 抵消、`c04` 局放恒等式、`c05` 稀疏特征谱剔除、`c06 (33),(87),(102)–(104)`、`c07` Mellin 转加性、`c08` $3/20$ 严格内盒、`c09` `§§18–20` 有理证书（`(AG4) 1.569427V`, `(AG3) 1.541725V`）、`c11` 零均值预筛、`c12 §12`、**`c13` mod-$K$ 极短推进 $K=o(n/\log^2 n)$**、`c14` BHM 无条件谱迹延拓、`c15` 斜率方差精确常数极限。
+  - `[DEAD-100%]`：`c01` 裸 $o(1)$ 零点阶乘矩、`c02` 纯特征矩正性、`c03` 列举优函数族、`c04` 漏检特征外推、`c12` 仅靠移位除数矩（$\le N\exp(-3(\log N)^{2/3})$ 得 $4K/v$）、`c13 §§1–3` 局部反例、`c14` 无穷远盲范数推论。
+  - `[OPEN/VIABLE]` / `[CONDITIONAL/STALLED]`：`c03 (174)` 单侧标量 $R_1$、`c06` 孤立 `j=0`；`c09` `(F)` 与 §21、`c01 (0.039M)`。
+
+- **Group D**（24 md + 5 `.py`，D/FINAL.md〔W04350〕、D/synthesis.md〔W04375〕）：
+  - `[BANKED TOOL/ASSET]`：**4 个全绿精确 `Fraction` 脚本 lp.py〔W04364〕、marked.py〔W04366〕、split.py〔W04374〕、tagged.py〔W04377〕**（无条件 `< 1.739495V`）；dispersion.md〔W04357〕（Lichtman `281/512`）、match.md〔W04368〕、unique.md〔W04378〕、`betasieve < 1.83088V`（无条件）、`harman`、`lambda2`、**`lp.md §§6,9,12`**（`A=1781/7500` 有理证书）。
+  - `[DEAD-100%]`：additive.md〔W04351〕、marked.md〔W04365〕（`0.1795` / `5/32`）、`asymptotic §3`、`buchstab` `2.14V` 与全除数反例、`chen`、`entire`、`lp §§1–4,7,8,13`（`29/27`、`1.8707M`）、`maynard` 单侧平方和、`parity`、`rough`（`(ln 2)^2`）、`selberg`（`8.2743M` / `0.413V` / `0.63078V`）。
+  - `[OPEN/VIABLE]` / `[CONDITIONAL/STALLED]`：kcprime.md〔W04361〕（§6 四真素插入 `f_Z` 消去）、`lp §10`（`1/21000`）；`asymptotic (1.525687V)`、`betasieve §41.4`、`critic (1.569287V)`、`marklp.py`（非认证启发）。
+
+- **Group E**（17 md，E/FINAL.md〔W04383〕、E/synthesis.md〔W04399〕）：
+  - `[BANKED TOOL/ASSET]`：`synthesis` §§2–14（含 AP 均值 `(E.9)`、**`(E.54)` 半素数行负质量留存 `>0.25353M`**、**`(E.57)` 一致可积剥边**）、`e01` 互反移位、`e02` 附录 W 证书（`cert(9600)=0.078722095`）、`e04 (14)`、`e05 (74)`、`e07` `B>6` 窗 & Frobenius 界、`e09` $pq+ars=N$ 均摊、`e10` 中央 Möbius、`e12`、**`e14 (76)–(77)` 严格 `k < 6/41`**、`e15 §§30–33`。
+  - `[DEAD-100%]`：`synthesis §1` 双侧平滑包络封死 `<0.889`、`e02` OpenAI-012 辅除数外推、`e03` Hughes 上确界反例、`e04 §34` 尖截断丢对数、`e06` OpenAI-007 反射图适配、`e07` 多标记表（`>0.07906M`）、`e08` Elliott 外推、`e11` 单边乘性检验盲区、`e14` Dickman 反卷积 & 边界 `S=35/41` 幻觉、`e15 §1` 密度 `1/2` 素数子集。
+  - `[OPEN/VIABLE]` / `[CONDITIONAL/STALLED]`：`e13` 6 素正矩 `(Q)`（$a<1.41\implies <0.37766V$）、`e01` 次弧协方差；`V_7/M < 1.34648`、`e11 (1.575567V)`、`e06 (0.014V^2)`。
+
+- **Group F**（18 md，F/FINAL.md〔W04400〕、F/synthesis.md〔W04417〕、F/second.md〔W04415〕）：
+  - `[BANKED TOOL/ASSET]`：Thms F1–F14（含 $c_4=0.0005229626 \implies 0.00170$ 阈值）、`bsgraph §9` ($P>n^{4/9}$)、`farey` 主弧与正交非对角消去、`fourierinverse §§30–31`（对标 Bourgain Thm 2）、`geom`（修正 `P14` 模数 loss）、`gowers §§9–13`、`incidence`、`inversecrt`（$7/107\to 25/214$ 匹配 B15）、`largevalues`（按行截断 von Mangoldt 幂次剥离）、`recollision §17`、`red §3,§§23–26`、`sparsepolynomial`（<$n^{1/4}$ 代数轨迹剔除）。
+  - `[DEAD-100%]`：**`second §12` & `finitefield §40` 正式撤回 `hk|j`（`3,5,7,4,2,6,34,1` 反例）与 `v`-移位 Cauchy 互换**；`finitefield` 模 $\le D$ 同余下界 `0.10513V`；`geom` F1 矩反例；**`gowers` 任意定阶 $U^k$ 一致性仍得 `>=0.63078V`**；`largevalues (164)` 错当 $U^3$ 平行四边形；`red` `mod 5` (`0.42052V`) 与绕过 `60n` 的 2 点素权。
+  - `[OPEN/VIABLE]` / `[CONDITIONAL/STALLED]`：`farey (174)/(193)` 对角 `T-M`、`gowers` 四角格点常数；`rationalpoints (<0.03947M)`、`kakeya`、`entropygeometry`。
+
+- **Group G**（30 md，G/FINAL.md〔W04545〕、G/synthesis.md〔W04573〕）：
+  - `[BANKED TOOL/ASSET]`：radical.md〔W04570〕（超根号替换 $1_{\mathbb P}(q)-\sum_{d\le n^{1/2-\alpha+\Delta}}\mu(d)$）、two_caps.md〔W04574〕（`0.0058606M` 边际与 §7 有理脚本 + `g14 §22.1` 更紧证书与同号证伪自消）、**g06.md〔W04555〕 §34 `(230)–(238)` 3 区交集带符号消去**、`g05` 任意 AP 例外 $O(\sqrt{X}L^C)$、`g12` 短区间 $O(\sqrt{H}L^3)$、`g13` 随机探针、`g15` 复合模数 $L^{40}$、其余命名辅助件（`color_local`/`curve_cover`/`dual_match`/`four_direct`/`hybrid`/`matched_residues`/`pt_local`/`relative`）。
+  - `[DEAD-100%]`：`g08` 正式撤回“未补偿上抬折叠 `1/6` 截点”（漏 `q=Ppf` 因子）；`g05` 撤回主特征直接幂省并揭示 AP 无法推逐点（`5/4 C >= 0.3875V`）；`g04` 有理平移边缘外推；`g10` 上确界探测素性；`g13` 4 型直套圆法；`g14` 近 Farey 边缘模型（`0.54974M`）与重叠自消；`g15 §§11–13` 平滑不能抹除对角线 $x=y$。
+  - `[OPEN/VIABLE]` / `[CONDITIONAL/STALLED]`：`g06` 残余正半素原子（如 `(0.24,0.23)`）、`g12` `j=0` 中央滞后；`g06 §35` 未核降阶、`rational_slope (32)`、`graph (C)`、`g03 (A)`、`g11 (0.54784M)`。
+
+- **Group H**（73 md，H/FINAL.md〔W04656〕、H/synthesis.md〔W04726〕）：
+  - `[BANKED TOOL/ASSET]`：**`H.18`** (unit_cube.md〔W04727〕 有限阿贝尔群极大特征不等式 `n^{-1/12}` 省)、`H.19`、`H.20` (vaughan_transfer.md〔W04728〕 Vaughan Type-II)、`H.21` (sampled_factor.md〔W04723〕 绕过 $RU\ll A\sqrt{n}$ 的四范数双素插入)、`H.22` (sieve_prefix.md〔W04725〕 自适应 Rosser 水平)、`H.3/7/9/10–17` 全套配套引擎、`h01/h01b/h01c (73)`（顶角 `t=0.474288 -> 0.0789287M`）、`h02b (4 ln(4/3))`/`h02c` Maynard-III 幂分散/`h02d`、`h05`（$X^{167/168}$ 例外集 & `<0.476575M`）、`h06b`（$\alpha>35/72$ 合数转化）、`h07c` 任意零测角频率删去、`h11c`/`h11d §1`（`<1.978604471 M`）、`h13b`（$L^{-400}$ 列特征解耦）、`h14c` 对角频域曲率省。
+  - `[DEAD-100%]`：`h07b` 逐模绝对值与未投影 `||K_off||_op`；`h08d` 严证 `h!=0` 移位均值无法阻止孤立 `h=0` 尖峰；`h09b (56)` 未投影 Bessel 丢对数；`h11` RH 除数<= $n^{1-\epsilon}$ 奇偶模型；`h14` `5/4 K/v` 模型。
+  - `[OPEN/VIABLE]` / `[CONDITIONAL/STALLED]`：`H.18` `1/A` 整数解稀疏弥补、`H.21` 插后原臂符号和、`h05c (47)`/`h15c` 稠密高导子；`H.23` 未验证草稿、`h01c` 余区（仅剩 `0.000004M` 缓冲）、`h06 (0.37709V)`、`h10c`（需 `J^{1/2}`）。
+
+- **Groups I–P（209 md，已逐篇清点）**：
+  - **I**（19 md，I/FINAL.md〔W04778〕）：`[BANKED]` `synthesis (I.1)`、`second (8)/(10)` 无条件大筛、`third §§1–7` 有符号除数剥离（I/third.md〔W04796〕）；`[DEAD-100%]` `synthesis` 逐项 `|H|` 与 `P/corners` 浅迹、`i05 (132)` 误套合数、`i11 §21` 单侧大筛；`[CONDITIONAL]` `third §8` `(50)-(51)` 未审、`i12 (0.078737)`。
+  - **J**（72 md + signed_check.py〔W04863〕，J/FINAL.md〔W04797〕）：`[BANKED]` `signed` + `signed_check`（$X^{0.1807+\epsilon}$）、`arithmetic`/`dilation`/`lattice` 无 GRH 同余疏界、`rough_spectrum`；`[DEAD-100%]` `j12`（`<6N` 盲区 `0.3855V`）、`j14c`、`j07` Hughes、`J/triple §5` `g=n, k=b-a`、`j04d`、`j05 (39)`；`[CONDITIONAL]` `bilinear`/`triple`/`free_shift`/`swapped`/`swapped2`/`j02d (.060)`。
+  - **K**（65 md，K/FINAL.md〔W04870〕）：`[BANKED]` `synthesis (K1),(K8)-(K9)`、`k02` 固定偶数上界 `1.647512V`、`k05 (37)`、`k09c (37)` 高导子全删、`k13` Gowers/零流序列按行界；`[DEAD-100%]` `K/fourth` `0.166` 无 `+1` 误当乘子、`k05d` 6次幂 `4/7>1/2`、`k06c (17)` 错用在 `√A`、`k07 (53)` 移位传递失败、`k08 (E),(G)`、`k09` 全频 Cauchy、`k12` KC 无对角常模；`[CONDITIONAL]` `k04b (0.377988)`、`k04c/d (1/256,1/171,1/97.8)`、`k11d §2` 未审。
+  - **L**（31 md，L/FINAL.md〔W04935〕）：`[BANKED]` `sample`、`incidence`、`crossed`、`degree`/`pairdegree`、`six`（6 坐标 17 二次型）、`crtpairs`（`25/256`, `1/8`）；`[DEAD-100%]` **`L/FINAL` 严证 `JE√C/H >= E` 杀死泛化低秩投影**、`obstruction`/`doubling`（除数边缘至 $X^{0.55}$ 或 $\mathrm{lcm}\le X/U$）；`[OPEN]` `L/fixedr (102)-(103)`（$R>0\implies \max\Omega\ge 3$）；`[CONDITIONAL]` `balanced`/`anisotropic`/`transition`/`matrix`、`l08 H=.15065` 未审。
+  - **M**（29 md，M/FINAL.md〔W04981〕）：`[BANKED]` `trace`/`spectral`（无 GRH 至 `13/12`, `9/8`）、`typeI`/`three`（FKM 秩 2/3）、`sixth`/`hybrid (H)`、`atoms`/`fractions`、`m09 (159),(106)–(126)`、`m15` 反例检验墙；`[DEAD-100%]` `M09 §33` 尖点增益撤回、6 次幂 `4/7>1/2`、`m10` `2/7` 朴素 $\delta^6$；`[CONDITIONAL]` `switched (.01857M)`、`m14` R4 尾未审。
+  - **N**（22 md，N/FINAL.md〔W04996〕）：`[OPEN/VIABLE & 证明完结]` **`n04` $0<n\le e^{9000} \implies C(n)<0.3742V(n)$ 无条件成立（含 pause_check.py〔W13288〕 复算）** + 无条件逐 AP 均值；`[BANKED]` `multiple`、`partial`、`quadratic`、`n09 (14)`；`[DEAD-100%]` `forest §4` 森林图外推 `W^#`、`n15` 线性上下筛净扣；`[CONDITIONAL]` `forest (A)/(B)`、`n09 (1/124)`。
+  - **O**（73 md，O/FINAL.md〔W05018〕）：`[BANKED]` `shear`、`cycles`、`rational`、`phases`、`matrix`、`o06`、`o09`；`[OPEN]` **`transverse`（全频非零移位抵消，零移位除外）**；`[DEAD-100%]` `transfer`/`transverse` 零移位外推、`o10d` 撤回的 `.673`、`o07 §9` 纯 4 阶迹 LP 极限、`o04d` 低 `M` 丢 `A^{3/2}`；`[CONDITIONAL]` `weighted_cycles (W4)`、`o10d`（`0.472085`, `.677`）、`o15d`（`1.569093` / `1.540421`）。
+  - **P**（23 md，P/FINAL.md〔W05091〕）：`[BANKED]` `beyond_half`、`signed_band`、`emission`、`amplify`、`p14 §25.4` 修正版；`[DEAD-100%]` `corners` 浅层 $X_j$、`five (7)`/`k=s`/变 $h$ 传回原臂（被 `p03`/`p14` 推翻）、`p12 §36` 贪心 `L_2=.211`（被 `p04` 推翻）、`p13` `107/480`（`0.07902M` 超预算）、**`p14 (123)` 旧错误**、`p15 (206)` 比值 1 误用、`p06` `p` 扇区按秩拆分；`[CONDITIONAL]` `p13`（`357/1600 -> 0.078873M`）、`p12 y<.44` 重试。
+
+---
+
+### 2.2 第 5 轮（`r5/`）、第 6 轮（`r6/`）
+
+- **Round 5**（r5/SUMMARY.md〔W13596〕、r5/replay.txt〔W16130〕 12/12 PASS）：
+  - `[BANKED TOOL/ASSET]`：**全周期最强有限范围无条件界 `n <= e^{14854} => C(n) < 0.3779 V(n)`**（b1/final-check.py〔W13601〕，仅靠纸面 BMOR/Knightly-Li + 整数脚本，未 Lean；超越了 `e^{14000}` 与 `e^{14456}`）；12 个重放脚本（含 `verify_exact.py`, `verify_segments.py`, `hooks.py`, `three.py`, `wide.py`, `parity.py`, `box_certificate.py`）；`r5/upstream/` 官方镜像快照。
+  - `[DEAD-100%]`：plateau.md〔W14743〕（$D\le 2/3 \to 0.38102554V$）、b2/h08〔W13959〕（$D=193/273 \to 0.4771167>0.4766529$）、`m2`（$0.7065$）、`b4/new_law`（$22/31, 5/7, 91/127$）、three.md〔W14757〕（`.30794668`）、occupancy.md〔W14742〕（`N-2` 核）、`dual.md`/`b2` 对偶下界（`1.99834M` / `1.92967M` / `1.86569M`）、`m3/boundary.md`（$D>17/18$ vs $5/6$）、`positive.md`/`hard_jump.md`、`b4/supply` & `joint` `{0,1,2}` 反模型、`v1/closeout` 逻辑循环；**明确撤回/作废项**：`b1/moment.py`、`B2/h02 §1(12)`、`B2/h12` 浮点、`V2/h15(143)`、`M4/h13 (.247)`、`X1/h05 (y>9/22)`。
+  - `[CONDITIONAL/STALLED]`：`b4/split.md` GRH 例外集 $X^{0.17417}$（盲于孤立点，含未复核解析稿）；全局 GRH 上界 `director/eight.md` `1.464224V` ~ `i1` `1.480369V`。
+  - `[OPEN/VIABLE]`：rough_energy.md〔W14748〕 粗糙列超额 $Q_+(n) \le 0.00524$（直接孵化 R6）。
+
+- **Round 6**（r6/SUMMARY.md〔W16781〕、r6/TOOL_PROTOTYPE.md〔W16782〕、`q01–q32` 全 32 席 + 19 `director/`）：
+  - `[OPEN/VIABLE]`：**TOOL_PROTOTYPE.md〔W16782〕（固定 $a=n$ 粗糙列 $H<f\le n$ 原型 `E_n(s)`）**、`director/{square_point,high_order,wide_auxiliary}.md`（能量降为 $O(\Sigma/L)$）、zero_average.md〔W16807〕（无 GRH `144/(37 t_s)`）、`q06/pascadi.md`（去掉裸 $|\vartheta|A^2$ 项）、`q16/linear.md`、`q19/{pair_drop,balanced_axes}`、`q21`（Bettin–Chandee `37/72`）、`q26/moving.md`（死钉 $f\le n$）、`q29/smooth_complement.md`（无 GRH 双矩）、`q31/trial.md`（无条件 $\sqrt{n}$ 试除删至 $L^{-1/1000}$）、`q32/{taper,spectrum,recurrence}`（`.93\to .84`）。
+  - `[DEAD-100%]`：`director/critical_rectangles.md` & `interleaved.md`（`1.10^d` vs `1.02^d`）、`q02/wide_design.md`、`q03/unclipped.md`、`q06/high_rank.md`、`q11/critical_signed.md`（65,528 约束 `(P148–P154)` 完整周期带符号仍平 Selberg 障碍）、`q14/column_choice.md`、`q19/{axis_spike,local_spike,joint_test}` & `uncapped >= 2/(3b)`、`q22/frame.md`、`q29/final_model.md`（`.017`/`.007` > `.00524`）、`q30/report.md`。
+  - `[CONDITIONAL/STALLED]`：全局 `Q_+` 上界 `q25`（`<16.318414`）< `q20/weighted`（`<18.491479`）< `q24`（`<18.60814`）< `q08`（`<18.62942`），距 `.00524` 仍差 3,100 倍以上；**注意 `q20/root_cap.md` 的 `-14.22037317` 已耗尽臂交换线性信息，绝对不可从 `18.60814` 中再减！** `q31/compound.md` 依赖 $\theta=7/64$。
+  - `[BANKED TOOL/ASSET]`：`director/{auxcheck,axischeck,checkpoint,gridcheck,linecheck,paircheck}.py` 与 `q01,q03,q07,q19,q20,q23,q24,q25,q31,q32` 全部 C++/Python 有理 DP 与区间证书库。
+
+---
+
+### 2.3 第 7 轮（`r7_learning` / `r7_openai_refs` / `tool_lab`）与第 8 轮（`r8_tensor`）
+
+- **`r7_openai_refs/`**（19,411 文件，`19,411/19,411` SHA-256 PASS）：仅收 `Apache-2.0`/`MIT`/`CC-BY-4.0` 宽松许可库（`DottedCalculator`/`Axiomatic-AI`/`atlas-lean`/`moving-shift` 因无/限许可已剔除）；`ext_official_dec14_17_breakthroughs/`（259 文件，含 `ShortModularDilationLift`、`SignedTitchmarshGrhClosure`、`FordDivisorParityGrhClosure`、`SynthTwf5over8`、`Bfi1986`、`Stadlmann2023`、`ChowlaLiouvilleAllOrders` 等）作为参考与合法移植雷达。
+- **`r7_learning/`**：
+  - `[BANKED TOOL/ASSET]`：DIVISOR_IDENTITY.md〔W18116〕（精确整数除数反演主式 `(3)` + 含 $> \sqrt n$ 因子则 $H(m)=0$）、finite_checks.py〔W18238〕 & tag_checks.py〔W18245〕（60 位小数 + $2^{152}$ 分数检验通过）、METHODS.md〔W18119〕（10 个公开推理轨迹排雷法）、8 课实证与盲测防卫 discovery/run_20261217/SUMMARY.md〔W18233〕（Session 1–8 全绿：Welch 秩、单位距 **Will Sawin** 简化标注、`M>=13` AlphaEvolve 逆转分类、线性记忆维数、Aletheia 假引用查证、$M(k,1/t)=t^k$ 等）。
+  - `[DEAD-100%]`：FIBERS.md〔W18117〕（证伪 `ShortModularDilationLift` 跨行直接整除，反例 $n=30030, s=349$）；TRANSFER.md〔W18122〕（**黑盒直接套用** `SignedTitchmarshGrhClosure` / `FordDivisorParityGrhClosure` / `011c` / `Green64` / `007` 有限律 / `BFI` / `Stadlmann` / `ModularHyperbola` / `CompositeConductorBV` / `RankTrace` 仅支撑 / `ChowlaLiouville` / `PcParityFiber` 进 `27305a` 全判 `DEAD-100%`）；Session 1 `signed sum`、Session 3 1D 反例、Session 6 Cilleruelo 假引用与 `erdos367` `n=1` 规范漏洞、Session 7 非对易线。
+  - `[CONDITIONAL/STALLED]`：`FIBERS (2)` 非对角 $\mathcal E_{\ne}$；`SignedTitchmarshGrhClosure` 内部广义权 Type-II 可供研究结构不可黑盒代换。
+- **`tool_lab/`**（tool_lab/README.md〔W42058〕、`core/(1)–(95)`）：
+  - `[BANKED TOOL/ASSET]`：**无 GRH 无条件大公因子带符号尾 $\mathcal S(T)\ll_\epsilon T^{-(1-\epsilon)/2}$ 与显式对数尾 `(56)`**（root_tail.md〔W42096〕、log_tail.md〔W42090〕）、无损互素补子 `(71)–(73)`、精确校验脚本 exact.py〔W42079〕/coefficients.py〔W42078〕/real_columns.py〔W42080〕/b/signed_check.py〔W42070〕（`PASS 159360`；transcript.txt〔W42081〕 全绿）；（**诚实注记**：`core/threshold.md (95)` 末项未过二审，但不影响 `(91)–(94)`）。
+  - `[DEAD-100%]`：**threshold.md〔W42100〕 `(87),(91)–(94)` 严格证明在 $T=L^2$ 处按行或按对先取绝对值 $\mathcal A(T), \mathcal A_{\rm pair}(T)$ 恒不趋零**；d/threshold_review.md〔W42107〕 反例禁止向 $T=L$ 外推；d/adversary.md〔W42103〕 证明任意按 $n$ 自由删导子不可行；`b/unweighted.md` 无权 $L^2$ 不可行。
+  - `[CONDITIONAL/STALLED]`：`(34)` 强条件与 `(45)` 线性项 $-V_1$（$d=1$ 小公因子仍为常数量级）；`b/signed.md`；`c/complete.md` 真整数传递。
+- **`r8_tensor/`**（LEARNING_SUMMARY.md〔W37660〕、transcript.txt〔原引〕 18 脚本全绿）：
+  - `[BANKED TOOL/ASSET]`（独立定理与重构）：**正八边形跨越刚性阈值 $\rho > 4\sqrt 2 - 5$**（03_octagon.md〔W37698〕）、**CAT(0) 定理 F / 协方差准则 / Petersen 锥 $\sqrt{1+1/\sqrt 5}$ / 五元组唯一性**（geometry/〔W37708〕）、**有界密度放大交集极值 $H_{d,r}(b)$ 与稳定性**（08_intersection.md〔W37686〕）。
+  - **重要优先权重叠标注**：`05b_six_points.md` / `02_six.md` 的 $(4+\sqrt{13})/4$ 与 `135/71` 以及 `03b_crossing` 几何阈值区域，**撞车 Lluis Eriksson 12月1/6日预印本**；`07b` 循证循环矩阵有 **Vaddi–Rajan** 先行；平均宽度本身有 **Bryant–Tupper** 先行。
+  - `[DEAD-100%]`：PLAN.md〔W37693〕 拆 $a$ 双 Poisson；`02_spectrum` 几何/算术切秩平均；`08_methods` `min` 分支（243/256 表失败）；$\rho\le 4\sqrt 2 -5$ 等权跨越；CAT(0) 4 心平面/非欧共面；`11_finite.md` 有限乘积最优。
+  - `[CONDITIONAL/STALLED]`：保行和导子重加权 `(1)–(55)`（卡在 `(28)`，可把费用全塞进 $d=1$ 而不受 $(U-C)_+$ 控制）。
+
+---
+
+### 2.4 第 9 轮（`r9_grh/`）与第 10 轮（`r10_family/` 全 124 篇）
+
+- **Round 9**（r9_grh/LEARNING_SUMMARY.md〔W37871〕、checks/STATUS.md〔W37882〕）：
+  - `[BANKED TOOL/ASSET]`：**官方 Migrated GRH 生产路线 803 模块内核回放 + 18 模块干净源码重编 + 10 声明（含 `New.grh`、`riemannHypothesis`）仅依赖标准 3 公理**；OAI 384 范围审计；tests/〔原引 transcript.txt〕 10 项有限机制检查 + 5 份局部 `.lean`（23 个过 `module_guard` 与 `leanchecker` 引理）；12_strict.md〔W37954〕 费用严格分离（$H$ vs $N$）；15_limit.md〔W37959〕 极限常数 $\mathfrak{C}\in(1/2, 1/\sqrt 2)$；17_purity.md〔W37962〕 $\mathcal A_\infty \ll \mathcal B^{1/384}$（**注**：`18_pattern.md` L32 遗漏假设已在 06_NINTH.md〔W41901〕 中打补丁）；08_parity.md〔W37946〕–`11` 反例模型。
+  - `[DEAD-100%]`：**官方 Compact GRH 路径（`r9_grh/sources/official/`）在 Lean 4.36 第 6 个文件 `QuadField.lean` 处编译失败**（`map_star_complex` / `Star` 实例缺失）；06_conductors.md〔W37944〕 `(15)` 移植失败（两阈值抵消公共偏差）；`13_cost` 单靠分离推至全 $\log$ 阶节省。
+  - `[OPEN/VIABLE]` / `[CONDITIONAL/STALLED]`：将 $\mathcal A_\infty \ll \mathcal B^{1/384}$ 与 $\mathfrak C$ 从独立相位 / $X=\exp(\sqrt{\log n})$ 推到固定模 $n$、固定正幂 $X=n^\theta$。
+
+- **Round 10**（r10_family/FINAL.tsv〔原引〕 全 **#01–#124** 无缺号 + REPLAY.log〔原引〕 27 脚本 + window/verify.log〔原引〕 Arb 29,250 节点 `P1 PASS`）：
+  - **集群 A（#01–#11）**：`#01,#05,#09,#11` `[CONDITIONAL/STALLED]`（均值或仅重写）；`#02,#03,#04,#06,#07,#08,#10` `[BANKED TOOL/ASSET]`（#10 半点样条 $2\mathcal V<0.985784$）。
+  - **集群 B（#12–#18）**：`#12` (12_threshold.md〔W13343〕 两读数可辨识当且仅当定理) `[BANKED TOOL/ASSET]`（证明 $\theta<1$ 无权高段存在不可见方向 `[DEAD-100%]`）；`#14,#15` `[BANKED TOOL/ASSET]`；`#13,#16,#17,#18` `[CONDITIONAL/STALLED]`。
+  - **集群 C（#19–#36）**：`#19–#21`（单靠 `-1` 方向 `[DEAD-100%]`，界限工具 `[BANKED]`）；**`#22–#25`（奇偶能量目标尺度落入误差 -> 对标目标 `[DEAD-100%]`）**；**`#26` (26_multiples.md〔W13357〕 有限对数矩 Möbius 反演 `[DEAD-100%]`)**；`#27–#32,#35–#36` `[BANKED TOOL/ASSET]`；`#33–#34` `[CONDITIONAL/STALLED]`。
+  - **集群 D（#37–#38,#56,#69–#71）**：全为 `[BANKED TOOL/ASSET]`（或对单偶数 `n` `[CONDITIONAL/STALLED]`，例外集无法排除孤立反例）。
+  - **集群 E（#39–#47）**：`#39–#45` `[CONDITIONAL/STALLED]`（Jacobi 编码不消未知 $c(N)$）；`#46–#47` `[BANKED TOOL/ASSET]`（删稀疏集至 $p^{0.66}$，留稠密 $O(p^2)$）。
+  - **集群 F（#48–#55,#72,#92–#93,#96,#117–#118）**：**`#53–#55`（无碰撞容斥求积与 7 预算反模型，R10 关键独创技术）**、`#48–#50,#52,#72,#92,#93,#96,#117,#118` `[BANKED TOOL/ASSET]`；`#51` `[CONDITIONAL/STALLED]`。
+  - **集群 G（#57–#68）**：`#57–#60,#62–#63` `[CONDITIONAL/STALLED]`（停在(267)）；`#61,#64–#68` `[BANKED TOOL/ASSET]`（**`#67–#68` 正支配 $\to$ 四素矩阵有限秩 `[OPEN/VIABLE]`，留单个秩一方向**）。
+  - **集群 H（#73–#91,#94–#95）**：全为 `[BANKED TOOL/ASSET]`；**重大优先权重叠**：`#82` (82_cumulants.md〔W13413〕) 硬截断核即 **Ford–Maynard (arXiv:2407.14368)** 截断 Linnik 函数（仅保留一般复权有限代数推广）。
+  - **集群 I（#97–#103）**：**R10 固定 $N$ 实算术最强进展 `[OPEN/VIABLE]` / `[BANKED TOOL/ASSET]`**（共标签双平方将 GRH 下双除数组合模推过 $\sqrt N$ 至 $N^{0.568}$，限值 $153/256$；仍受 `#118` 盲区与无 `SP` 第二标签所限）。
+  - **集群 J（#104–#116）**：`#104–#106,#109–#111,#115–#116` `[BANKED]`；`#107–#108` `[CONDITIONAL]`；**`#112` L59“任意平方自由推广” `[DEAD-100%]`**（单个素数 $p>5$ 证伪，原始向下封闭界仍活）；**`#113` 抽象图定理撞车 Conlon–Fox–Zhao (`1305.5440`)**；**`#114` 撤回独占性并证伪两种误读**（$K\equiv 1$, $e(xy/q)$ 为 `[DEAD-100%]`）。
+  - **集群 K（#119–#124）**：`#119–#124` 四角行列式与 $\delta$-展开（`CLOSE.md〔W13431〕` 封存，归 **`[CONDITIONAL/STALLED]`**：`(501)` 只有正性下界缺 $(\log N)^{-28}$ 上界，直接 $L^2$ 亏 $N^{1-2\alpha}$，且完全漏掉 $SP$）。
+
+---
+
+### 2.5 第 11 轮（`r11_fibers/`）、第 12 轮（`side_review_r12_20261218/`）、总复盘与外部审计
+
+- **Round 11**（PROGRAM.md〔W13587〕）：
+  - `[BANKED TOOL/ASSET]`：THEORY.md〔W13588〕（$d$ 轴独立总增量 $(3^d-1)/2$）、MATRIX.md〔W13586〕、THREE.md〔W13589〕、TWO_SIDED.md〔W13590〕（**双侧三重独立恢复常数总和 $(1+\sqrt 3)^2 \approx 7.4641$**）、INTEGERS.md〔W13585〕（**整数矩阵大筛在 $T\ge P^4, H\ge P^2$ 得 $O(1)$ 总增量，将 R10 `#114` 的 $O(k^{-1/1404})$ 压至 $O(1/k)$**）、**checks/ovoid.py〔W13591〕（本轮现场实测退出码 `0`：`PASS finite field constructions` $q=2,4,8,16$）**、explore/mask_lp.py〔W13592〕（**现场实测缺 `scipy` 模块，且头注释自标非证明**）。
+  - `[DEAD-100%]`：EXAMPLES.md〔W13584〕 两类有限域反例（封死“双侧两两”与“三重×两两”独立控增量）+ `THEORY` 同步双槽 $(-1)^{xy}$ 反例。
+  - `[OPEN/VIABLE]` / `[CONDITIONAL/STALLED]`：需同时满足(26)式三重独立条件的真实算术观测 + 控制基线 $B$ 本身小。
+
+- **Round 12**（`side_review_r12_20261218/` 4 文档）：
+  - `[DEAD-100%]`：**01_RED_TEAM.md〔W42041〕 正式撤销“弱 B（$\mathcal E=o(\lambda M_0)$）作独立目标”**（严证 `弱 B ⇔ A`，仅仅把 $T_s$ 重复测 $\log\log n$ 次）；**03_RESEARCH_CHARTER_V3.md〔W42043〕 §4 废除 V2 的 `D1D2-D1`**（错把缓变项当主项）与 **`C1` 素分解检验**（被 Ford 定理无条件满足），并确立单短弧优函数阶 $\gg s/m$ 壁垒。
+  - `[OPEN/VIABLE]`：**04_RESEARCH_CHARTER_V4.md〔W42044〕 主线 `(F)`**（跨不同素模 $s\ne s'$ 共享整点 $x$ 的真素数频率带 $1/\sqrt n$ 相关趋零）；双素乘积测试 `(14)`；Layer 3 双圆法 `(18)`；**强 B**（$\mathcal E\ll M_0 \iff \mathcal P_2\ll M_0/\lambda$）。
+  - `[CONDITIONAL/STALLED]`：`(F) -> (10)` 全频与复合模传递（需过近零、剩余频、$L/H$ 代价与正交投影 $E_P$ 红线）、V3 混合差分 `P_2, P_3`（作为外部检验保留）、回填 R6 原型（`t<=n^{0.04}` 必须绕经 R6 带符号筛方能接触 `27305a` 的 $P^->n^{1/3}$）。
+  - `[BANKED TOOL/ASSET]`：`(R6)` 中心化整除二次型、V4 已证基线 `(2)-(5)`（异模非互素、真因子消去、$p=p'/r=r'$）、附录 C Python 校验（5,609 频对、75,000 辅因子）；**特别警示**：V4 **附录 B**（$\mathcal B_j^0 \ll H^{-9/2}$）目前为**未经独立多方核验与未经 Lean 化的纸面稿**，自标 3 处待重审步骤，且向真素数 $\mathcal L$ 限制时失效。
+
+- **总复盘 `review_01_10/` 与 3 个外部伴随审计**：
+  - review_01_10/〔W41909〕：**全部 96 个历史重放脚本**（77 主 + 11 课 + 8 加测）+ **7 个新独立审计脚本**（`audit_values`, `independent_checks`, `family_check`, `crt_audit`, `shared_audit`, `support_audit`, `cross_checks`）+ `10` OpenAI 摘要 + `10` 历史归档包全绿 `EXIT 0`（EVIDENCE.md〔W41908〕）。
+  - w64-27305a-audit〔W00001〕：`[CONDITIONAL/STALLED]`（`HARD_OPEN_WALL` 在 `(3)/(7)`；slope_reduction.md〔W00002〕 `(T)` 差 GRH $\log^5 n$）；verify_constants.py〔W00003〕 与 verify_slopes.py〔W00004〕 `[BANKED TOOL/ASSET]`。
+  - w64-6786-probe〔原引 OPUS_REPORT_6786.md〕：**`#6786` 100% 证实 `PARITY_REWRITING_TRAP` (`[DEAD-100%]`)**，仅 `FrozenLeftHalf` 骨架归 `[BANKED TOOL/ASSET]`（参见 GEMINI_REPORT_6786.md〔原引〕 与 num_check_6786.py〔原引〕）。
+  - w64-b2a-scout〔W43321〕：顶带（OPUS_TOPSTRIP_REPORT.md〔W43322〕）证死 `Taskb3d1bc1b`/GRH/$k$ 微调并算清余区须 $\le 1.205\times$；拐角证死 GRH 挖潜与 `G06 §35`，提炼可证伪 **`Lemma K*`** (`[OPEN/VIABLE]`，仍须再破奇偶)。
+
+---
+
+## 三、总分类速查：完整“100% 死路”清单 vs “尚有机会”排序矩阵
+
+### A. 完整 100% 已封死路线（汇总增补条目，细节见上节与 `DEAD_ENDS.md`）
+1. 官方 `Refute*` 4 题 + **讨论 `#6786`**（`PARITY_REWRITING_TRAP` + $10^{-17}$ 见证死锁）。
+2. 纯正上筛 / 取 $|\cdot|$ / 丢弃 $\Omega\ge 3$ 负项 / **先逐项或逐对 $|\cdot|$ 延拓至 $T\lesssim L^4/\Sigma^8$（含 $T=L^2$）与 $T=L$**（R5 `three`、`tool_lab (87),(91),(92)`、`d/threshold_review`）。
+3. **朴素 B3 $\chi(-1)$**（$A+B=0 \implies 2A$ 同向叠加）、**R12 V1 弱 B**（$\Leftrightarrow A$）、**R12 V2 `D1D2-D1` 与 `C1` 检验**、**短弧逐弧优函数**。
+4. 右上角 `[0.472, 0.5]²` 靠显式化 `Taskb3d1bc1b` / GRH / `k·m` 清零；`(0.36, 0.44)/(0.24, 0.23)` 拐角挖 GRH 或套 `G06 §35`。
+5. 全部**边缘/除数/Gowers/移位/低秩**纯模型推导：`plateau` ($D\le 2/3$)、`B2/h08` ($193/273$)、`m2` ($.7065$)、`B4/new_law` ($5/7$)、`occupancy` (`N-2` 核)、`M3` ($17/18$)、`dual`、`V1` 循环、`A/inverse` 亚幂、`F/gowers` 任意阶 $U^k$、`I/synthesis` 浅层 `X_j` & 逐项 `|H|`、`I11` 单侧大筛、`L/FINAL` 低秩 (`JE\sqrt C/H\ge E`)、`L/obstruction`/`doubling`（至 $X^{0.55}$ / $\mathrm{lcm}\le X/U$）、`M15`/`N/forest §4`/`J12 (<6N)`、`r6/q11 (P148–P154)` 完整周期与 `q06/q14/q22/q29/q30`、`r7/d/adversary` 任意删导子。
+6. 全部**特定代数/重放失败/撤回**：`hk|j` & `v`-移位互换、`ShortModularDilationLift` 短升整除、`dual_match_kc §§7–9` 固定第二目标、非零移位外推至 $j=0$（`O/transverse`、`H08d`、`r10/CLOSE` 同 $v$）、`P/five (7)`/`k=s`/变 $h$ 传回原臂、`K/fourth` `0.166` 无 `+1` 误乘、`M06/M09/K04c` 6 次幂 `4/7>1/2`、`P14(123)` 旧误、`P12 §36`、`P13 107/480`、`M09 §33` 撤回、`r10 #22–26,#112 L59, #114 误读`、`r11` 双侧两两 / 三重×两两独立、`r9` Compact `QuadField.lean`、**黑盒套用** `SignedTitchmarsh`/`011c`/`Green64`/`007`/`BFI`/`Stadlmann`/`ModularHyperbola`/`RankTrace`/`PcParityFiber`、例外集/加性能量直接推逐点、R5/R6 明确作废稿（`b1/moment.py`, `B2/h02`, `B2/h12`, `V2/h15`, `M4/h13`, `X1/h05`, `wide_design`, `unclipped` 等）。
+
+### B. 仍活 / 尚有机会的主线排序矩阵（按突破潜力排序）
+
+| 优先级 | 路线 / 核心资产 | 已具备条件 | 唯一真瓶颈（未证缺口） | 最锐利的可证伪下一步 |
+|---|---|---|---|---|
+| **1** | **R12 V4.0 跨模 `(F)`** + 强 B (`01_RED_TEAM`) + Layer 3 `(18)` | `(R6)` 二次型；基线 `(2)-(5)`；去真因子与 `p=p'` | 不同素模 $s\ne s'$ 在 $d/Q\asymp 1/\sqrt n$ 频带上的真素数均值相消 `(F)`，及向 `(10)` / `E_P` 传递 | 在 `(F)` 拿下第一条不降格真素数的跨模节省，并与 `(14)` 双素乘积、V4 §5.2 两反模型对拍 |
+| **2** | **R6 `TOOL_PROTOTYPE.md`** (`E_n(s)` 本原展开) + `q26/moving` + `q31/trial` + `zero_average` | 无条件 `144/(37 t_s)`；`H<f\le n` 能量 $O(\Sigma/L)$；$\sqrt n$ 试除删至 $L^{-1/1000}$ | 固定移位 $a=n$ 上 $E_n(s)$ 的单侧带符号抵消以把 `Q_+` 从 `16.32` 压进 `.00524` | 结合 R7 `tool_lab` 与 R12 `(F)` 避免 `f=n` 下退回大筛 $(F/\sqrt n)L$ 损失 |
+| **3** | **R10 `#97–#103` 超根双平方** + `#67–#68` 有界秩 | 组合模至 `.568`（一端真素数）；子图固定精度有界秩 | 补上识别 `#118` 盲区的非线性/跨模信息，及单秩一方向控制与 `SP` 补齐 | 测试针对 `#118` 两权重扰动的非线性判别算子 |
+| **4** | **`B2+A` 的 `Lemma K*`** + 高导子破奇偶 Type-II | `A(10)+H.20+G06(231)` 已清外围；`K*` 可过 `C13` 灭 54% 正原子 | `K*` 奇偶中性；总闭合仍缺 $>\sqrt n$ 高导子破奇偶 Type-II | 先核 `M09(159)` `3b_*+k<1` 是否可拆并在 $n\sim 10^{12}$ 做 `K*` 标度数值测 |
+| **5** | **R7 `tool_lab` 带符号尾** $\mathcal S(T)$ + **`r8/dev/06`**（保留真实 $\Gamma_f$ 约束） | 无 GRH 已证大 $d$ 尾 $\mathcal S(T)\ll T^{-(1-\epsilon)/2}$；已精准刻画 `(28)` 瓶颈 | $d=1$ 与线性项 $(-V_1)_+$；必须破坏保行和重加权对称性 | 直接对原始 $\Gamma_f$（非自由权重 $w_{r,s}$）找跨行符号正负互斥估计 |
+| **6** | **R11 双侧三重独立 `(25)`** + **整数同步大筛 `INTEGERS`** | 通用空间常数上界 $(1+\sqrt 3)^2$；$T\ge P^4,H\ge P^2$ 得 $O(1)$ | 在真实算术观测接入三重独立且同时控制原基线 $B$ 本身小 | 检查小算术子集上 `(26)` 条件与 R12 `(F)` 耦合可能 |
+| **7** | **R9 纯度判据 $\mathcal A_\infty \ll \mathcal B^{1/384}$** + 辅助素数逆传（`H.18/H.19`） | 短多项式与独立相位已闭环；$n^{-1/12}$ 群上节省 | 推至 $X=n^\theta$ 固定模；或补出 $j=0$ 无损逆传不等式 | 研究非独立圆相位下的真特征高阶纯度 |
+
+---
+
+## 四、目录导航
+
+- 核心死路专账与 3 道 5 分钟红灯闸门：DEAD_ENDS.md〔W04379〕
+- 尚有机会与条件受阻路线排行：STALLED_OR_OPEN_LEADS.md〔W13068〕
+- 已落袋数学工具、Lean 骨架与程序复算资产专账：BANKED_TOOLS_AND_ASSETS.md〔W01535〕
+- 研究总入口与第 1–5 轮历史表：README.md〔W05206〕
+- R12 红队与 V4.0 研发任务书：side_review_r12_20261218/01_RED_TEAM.md〔W42041〕 · 04_RESEARCH_CHARTER_V4.md〔W42044〕
+- 第 1–10 轮官方总复盘目录：review_01_10/README.md〔W41909〕 · review_01_10/EVIDENCE.md〔W41908〕

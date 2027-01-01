@@ -1,0 +1,321 @@
+# frg02　07 与 10 的真单位表可见的全部素因子记录
+
+固定充分大偶数 \(N\)，设 \(L=\log N,\ I=[N/3,2N/3]\)。沿用 07 §4〔W08509〕 的真单位 \(A_Y(x)\)、参照 \(B_Y(x)\) 和 \(D_Y=A_Y-B_Y\)。\(Y=P\) 或较小因子指数在 \((u_0,v_0]\subset[1/4,1/2]\) 的单一真半素数窗，允许包含平方根端。采用 Dirichlet GRH 和 SHIFT (3)〔W01602〕 的 KC 预印本输入，奇偶推论另用 KC Lemma 10.9。没有独立复证这些外部估计。下文不假设 (1R)。
+
+## 1　定价范围
+
+固定 \(0<\zeta<\theta<1/2,\ 0<\varepsilon<1/2,\ C,E>0\)。取
+\[
+ z=e^{L^\zeta},\quad b=\lfloor\log_2(L^{\theta-\zeta})\rfloor,\quad
+ Z=\exp(2^b L^\zeta),\qquad
+ \mathcal B_j=\{q\ {\rm prime}:2^j L^\zeta<\log q\le 2^{j+1} L^\zeta\},
+                       \quad 0\le j<b .
+\]
+对整数 \(k\) 作唯一分解
+\[
+ k=u m r,\quad
+ P^+(u)\le z,\quad q\mid m\ \Rightarrow\ z<q\le Z
+           \text{ 对素数 q},\quad P^-(r)>Z.
+\]
+设 \(\mathbf j(m)\) 为每个 \(\mathcal B_j\) 中素因子的总个数组成的向量，计重数。允许 \(u,m,r\) 中任何一项为一。
+
+
+令 \(1\le d\le N^{1/2-\varepsilon},\ (du,N)=1\)，取任意事后选择器
+\(0\le w_{d,u}\le L^C\tau(du)^C\)。记
+\[
+ \begin{aligned}
+ S_{d,u,r,J}(G;I')&=
+ \sum_{\substack{dk\in I',\ k=u m r\\ \mathbf j(m)=J}}
+                   G(dk),\\
+ \pi_d(u)&=\frac{\varphi(d)}{\varphi(du)}
+       \prod_{\substack{q\le z\\q\nmid N}}
+           \left(1-\frac{\varphi(du)}{\varphi(duq)}\right),\\
+ M_{d,u}&=\frac{\pi_d(u)}{\varphi(d)}
+                   \int_I\rho_Y(N-x)\,dx,\qquad
+ M(w)=\sum_{d,u}w_{d,u}M_{d,u}.
+ \end{aligned} \tag{165}
+\]
+第一行使用上面的唯一分解，J 为非负整数向量，\(I'\subset I\) 为区间；\(G\) 可取 \(A_Y,B_Y,D_Y\)。d 不必为素数，允许大批不同 d 对同一 x 重复计数。对 \((d,N)=1\)，\(\sum_{u:(u,N)=1,\ P^+(u)\le z}\pi_d(u)=1\)，由各素数幂的几何和即得。
+
+有
+\[
+ \boxed{\begin{aligned}
+ \sum_{d,u}w_{d,u}\left|
+      \sum_{r,J} S_{d,u,r,J}(A_Y;I)-M_{d,u}\right|&\ll NL^{-E},\\
+ \sum_{d,u,r,J} w_{d,u}\sup_{I'\subset I}
+      |S_{d,u,r,J}(D_Y;I')|
+         &\ll L^{\zeta-\theta+o(1)}M(w)+NL^{-E}.
+ \end{aligned}} \tag{166}
+\]
+
+
+同样成立于每个 d 事后另选 \(Y_d\) 的半素数短端窗，只要求各窗的指数宽度至少为一个预定正常数。特别
+\(N^{1/3}<d=p\le N^{1/2-\varepsilon}\) 时可取另一端的较小素数 \(a\ge p\)。
+第二式的绝对值在**每个 d、小素数全部乘积 u、大素数全部乘积 r、全部中间带的计数向量 J 之内**。恢复 \(r\) 就恢复了其中的每个素数及重数。未恢复中间带内每一枚素数的具体取值。即使其中没有任何素数，误差也只受全体的总预算限制。
+
+## 2　所有小素数整除图样的精确中心
+
+先验算 (165)。写 \(G=du\)。对素数 \(q\le z,\ q\nmid N\)，有
+\(\varphi(G)/\varphi(Gq)=1/q\) 若 \(q\mid G\)，否则为 \(1/(q-1)\)。从 \(q\nmid d\) 到 \(q\mid u\) 时，先命中概率为 \(1/(q-1)\)，此后每次继续的条件概率为 \(1/q\)。若 \(q\mid d\) 则从开始就是 \(1/q\)。这给几何分布及其总质量。直接对局部因子相乘，得
+\[
+ \frac{\pi_d(u)}{\varphi(d)}
+   =\frac{e^{-\gamma}\Sigma(N)w(G)}{G\log z}(1+o(1)),
+       \qquad G\le N,\qquad
+ w(G)=\prod_{q\mid G,\ q>2}\frac{q-1}{q-2}.
+ \tag{167}
+\]
+右边 \(w(G)\) 与选择器 \(w_{d,u}\) 不同。确因 \(q>z\) 的新素因子总局部误差 \(O(L/z)\)，而
+\((1-1/(q-1))/(1-1/q)=1-1/(q-1)^2\) 对 \(q>2\)。素数 2 整除 N，故未加入筛乘积。再用 Mertens。
+
+
+先只取 \(u\le N^{\varepsilon/4}\)。更大 u 在真实、参照和主项的总权都是 \(O_A(NL^{-A})\) 对每个固定 A。确因实轴和参照粗上盖 \(L^{O(1)}\)，计数可按 \(G\mid x\) 支付 \(N/G\)；主项用 \(\pi_d(u)/\varphi(d)\le1/\varphi(du)\)。另按 \(1/\log z\) 用 Rankin，
+\[
+ \sum_{\substack{P^+(u)\le z\\u>N^{\varepsilon/4}}}
+   \frac{\tau(u)^{C+2}}{u}
+   \ll \exp(-\varepsilon L/(4\log z))L^{O_C(1)} .
+\]
+这由 Euler 积和 \(\sum_{q\le z}q^{-1+1/\log z}\ll\log L\) 得出。对 d 的倒数加权固定阶除数矩只费对数幂。
+
+在保留位置取整数 \(R=\lfloor(\log L)^2\rfloor\)。对 \(x=G v\) 的 \(P^-(v)>z\) 限制用相邻两阶 \(R,R+1\) 的 Bonferroni，不需筛 \(q\mid N\)。每个模为 \(G h\)，其中 h 是平方自由，素因子均 \(\le z\)，且可与 G 有公因子。因 \(h\le z^{R+1}=N^{o(1)}\)，模数至多 \(N^{1/2-\varepsilon/2}\)。
+
+
+
+由 09 §4 的小模证明〔W08511〕 和 frc04 (R8)〔W09130〕，
+\[
+ \sum_{Gh\mid x,\ x\in I} Y(N-x)
+ =\frac{1}{\varphi(Gh)}\int_I\rho_Y(N-t)\,dt
+      +O(N^{1/2+o(1)}+N^{1-c+o(1)}/\varphi(Gh))
+\]
+用于单位部分时可将非单位真源另作总量扣除。明确地，先计 \(Y(N-x)\)，非主特征按素数扭曲与半素两轴排序分离给 \(O(N^{1/2+o(1)})\)；主角色以 GRH 和部分求和给上式某个固定 \(c>0\)。再扣 \((x,N)>1\) 时，必有 \(q\mid N,\ q\ge N^{1/4}\) 同时整除 \(N-x\)，这种 x 至多 \(O(N^{3/4} L)\)，按固定次除数权合计仍可省幂。对 \(B_Y\) 直接由 (R8) 可用更小误差。所有项按 \(G h\) 合并，每模重数至多 \(\tau(Gh)^2\)，总余项省固定幂，任意 d 单独取窗亦如是。
+
+
+
+主项级数按 \(h\) 乘开，遗漏项相对于 \(\int_I\rho_Y/\varphi(G)\) 至多
+\[
+        \frac1{R!}\left(\sum_{2<q\le z}\frac1{q-1}\right)^R
+                   \ll_A L^{-A}
+\]
+对每个固定 A。已用 \(R\asymp(\log L)^2\)。全乘积为 (165)，证明 (166) 第一行。上述证明对 \(B_Y\) 同样成立。对任一给定 \(d,u\) 的区间 \(I_{d,u}\)，把 \(I\) 的中心换成相应积分，仍有全部绝对误差总和界。
+
+## 3　全部可见记录的绝对误差
+
+先固定源 Y。按 frg02_marked §3〔W09597〕，在 m 中从小到大选占用带，每选一带跳过下两带。能选够充分多的固定 \(k_0\) 条即为成功。对成功的 J 有
+\[
+    \sum_{d,u,r,J\ {\rm 成功}}w_{d,u}
+       \sup_{I'}|S_{d,u,r,J}(D_Y;I')|\ll NL^{-E}. \tag{168}
+\]
+最关键的量词是 r 与 J 都在绝对值之外。
+
+
+每个 \((d,u,r,J)\) 独立选到区间及符号。固定被选带清单，提取 \(k_0\) 枚标记成 a，写 \(m=a m'\)。对 \(q>z\) 有 \(q^2\mid dk\) 的位置先删后补，按 frg02_marked §2.1〔W09597〕 的平方尾和固定阶除数矩支付。每个被选带按
+\(1/(1+\omega_j(m'))\) 分摊。给定 \(H=du m' r\) 的一个分解，u 与 r 已知，
+\[
+                    J=\mathbf j(m')+\mathbf1_{\rm 选中带}.
+\]
+所以清单是否合法、分摊权及事后选择的权和端点，全部不再看具体 a。即便 r 是给定一个很大的素数、J 有很多种状态，固定清单后一律由 H 的分解复原。H 的有序分解数至多 \(\tau(H)^4\)，(146) 和区间包络遂给 (168)，费用只按固定清单数 \(O((\log L)^{k_0})\) 取并。
+
+若 J 不成功，至多 \(3(k_0-1)\) 个占用带。将绝对值移至各项，再对互不相交的记录求和，只需对 \(A_Y+B_Y\) 作正上界。固定 \(G=du\)，以 \(k/u=v\) 为整数轴，保留 \(P^-(v)>z\) 并将未占用中间带的零类也全部禁止。对 \(A_Y\) 同时筛去 \(N-Gv\) 的小素数至 \(N^{.001}\)。
+
+
+仍设 \(u\le N^{\varepsilon/4}\)，故 \(N/G\ge\sqrt N\)。与 frg02_true07 §1.2〔W09605〕 同样的平方筛，真源一侧给 \(O(1/L)\)，v 一侧给
+\(O_{k_0}(1/\log Z)\)，冲突和缺根只费 \(O(\Sigma(N) w(G))\)。参照用
+\(B_Y(Gv)\ll\Sigma(N)w(G)L^{-1+o(1)}\)，再筛 v。合计失败部分每对 \(d,u\) 至多
+\[
+   \frac{N\Sigma(N)w(G)}{G L\log Z}L^{o(1)}
+       \ll L^{\zeta-\theta+o(1)} M_{d,u}.
+\]
+已吸收 \(O((\log L)^{3k_0})\) 张占用清单，末式由 (167) 和源宽下界。相加得 (166) 第二式。
+
+### 3.1　按 d 后选半素数窗
+
+对 \(a\asymp A\) 的每个固定倍段，其中 a 现在表示 Y 的较小素因子。各 d 可以选择自己的 a 区间。按有限循环群展开这个区间，频率共同、绝对包络总和 \(O(L)\)。每个固定频率的 a 系数 \(v_a\) 与标记及 H 全无关，故 SHIFT (1) 和 (3) 的任意短轴表版本适用，仍在长轴上同时限定 \(a\le h\)。此处不能在每个频率上直接用普通素数定理把 \(v_a\) 还原成连续积分。
+
+
+具体在 (146) 的校准中使用离散混合密度
+\[
+       \sum_{\substack{a\asymp A,\ a\le\sqrt y\\a\ {\rm prime}}}
+                     \frac{v_a}{a\log(y/a)} .
+\]
+上确界和总变差为 \(O(L^{O(1)})\)，因每个 a 最多一处跳跃，各自变差在绝对值下可加。故 (146) 的证明不变。合回所有频率后，在各自 d 的窗口内得到原离散混合密度，此时才按 GRH 的素数定理和部分求和换成连续积分，误差 \(O(N^{-1/8}L^C)\)，对端点一致。删除 \(a\mid N\) 的同阶误差可忽略。这样 (168) 仍成立。若逐 d 选择 P 或半素窗，先分两组即可。
+
+## 4　条件奇偶与全部小素观测
+
+记 \(\lambda(n)=(-1)^{\Omega(n)}\) 为 Liouville 函数，\(\chi_{\pm}(n)=(1\pm\lambda(n))/2\)。沿用全部选择器。则
+\[
+ \boxed{\displaystyle
+ \sum_{d,u}w_{d,u}
+ \left|\sum_{\substack{dk\in I\\ k_{\le z}=u}}
+             \chi_\pm(k)A_Y(dk)
+          -\tfrac12 M_{d,u}\right|
+    \ll L^{\zeta-\theta+o(1)}M(w)+NL^{-E}.} \tag{169}
+\]
+这里 \(k_{\le z}\) 是含重数的全部不超过 z 的素因子之积。给定 \(u,r,J\)，奇偶由
+\(\Omega(u)+\Omega(r)+\sum_j J_j\) 确定，故 (166) 第二式允许把有号项换为 \(B_Y\)。
+
+
+对参照固定 \(G=du,\ u\le N^{\varepsilon/4}\)，\(v=k/u\asymp N/G\) 有 \(P^-(v)>z\)。于是
+\(\Sigma(NGv)=\Sigma(NG)(1+O(L/z))\)；删去 \((v,N)>1\) 和 v 含平方素因子的部分也各只费 \(O((N/G)L/z)\) 笔。故只须证对任意固定 A
+\[
+    \sum_{\substack{v\in J'\\P^-(v)>z}}\mu(v)
+       \ll_A (N/G)L^{-A}
+\]
+其中 \(J'\) 为上述 v 倍段内任一区间，再对 \(\rho_Y(N-Gv)\) 用部分求和。取 \(z_1=e^{\sqrt L}\)，写 v 为 \(z<q\le z_1\) 的因子积 b 乘 \(P^-(r')>z_1\) 的余积。若 \(b>N^{1/10}\)，由 Rankin 的 \(1/\log z_1\) 界可付任意对数幂。否则 \(r'\gg N^{.4}\)，按 frg02_vv §2.2〔W09606〕 所用的 KC Lemma 10.9，主特征零频给每个 b 至多 \(O_A((N/(Gb))L^{-A-3})\)。被跳过的 \(r'\) 与 N 不互素项只费 \(O((N/(Gb))L/z_1)\)。求和证毕。合用 (166) 第一式即得 (169)。若改看 \(\mu(k)\)，则每个 u 的符号贡献多一枚 \(\mu(u)\)，平方自由条件仅另删 v 中平方素数，次数已在预算内。
+
+
+## 5　同商的增长阶真乘积
+
+取固定常数
+\[
+          0<\alpha<\beta<\zeta<\theta<1/2,\qquad
+          W=L^\alpha,\qquad 1\le R\le\exp(L^{\beta-\alpha}).
+\]
+对每个 d 可独立选取整数 \(1\le r_d\le R\)，每个位置选择 \(1\le s_{d,j}\le l^{C_0}\)，\(l=\log L\)，\(C_0\) 固定。写
+\[
+ \begin{aligned}
+ V_s(k)&=(\mu*n^{-s/W})(k),\\
+ G_d(k)&=\prod_{j=1}^{r_d} V_{s_{d,j}}(k),\qquad
+ h_d(v)=\prod_{j=1}^{r_d}(1-e^{-s_{d,j}v}),\\
+ H_d(k)&=\prod_{q\mid k} h_d(\log q/W).
+ \end{aligned}
+\]
+\(H_d\) 是非负局部乘积。与 10〔W08512〕 的紧支 \(H_T\) 记号不同，一根 \(1-q^{-s/W}\) 在这里对应 \(f(v)=e^{-v}\) 的素数局部乘积。记
+\[
+ \mathcal M_d=\frac{\int_I \rho_{Y_d}(N-x)\,dx}{\varphi(d)}
+  \prod_{\substack{q\le z\\q\nmid N}}
+   \left(1-\frac{\varphi(d)}{\varphi(dq)}
+                    (1-h_d(\log q/W))\right). \tag{170}
+\]
+令 \(\mathcal M'_d\) 为上式中每个 \(h_d(v)\) 换为
+\[
+         h_d(v)\frac{1-1/q}{1-q^{-1}\exp(-v\sum_j s_{d,j})}.
+\]
+
+
+取任意 \(0\le b_d\le L^C\tau(d)^C\)，前文 d 及单位条件不变。逐充分大偶 N 一致有
+\[
+ \boxed{\begin{aligned}
+ \sum_d b_d\left|\sum_{dk\in I} H_d(k) A_{Y_d}(dk)-\mathcal M_d\right|
+             &\ll NL^{-E},\\
+ \sum_d b_d\left|\sum_{dk\in I}|G_d(k)| A_{Y_d}(dk)-\mathcal M'_d\right|
+             &\ll NL^{-E},\\
+ \sum_d b_d\left|\sum_{dk\in I}G_d(k) A_{Y_d}(dk)
+                     -1_{2\mid r_d}\mathcal M'_d\right|
+ &\ll L^{\zeta-\theta+o(1)}
+               \sum_{d:\,2\nmid r_d} b_d\mathcal M'_d+NL^{-E}.
+ \end{aligned}} \tag{171}
+\]
+第三式的奇数阶抵消使用 KC，前两式只需 §2 的小模估计。若改以 \(D_{Y_d}\) 代 \(A_{Y_d}\)，所有主项置零，右边原样保留。
+
+证明。对任何 \(q>z\) 及所有 d 有
+\[
+     0\le1-h_d(\log q/W)
+          \le R\exp(-L^{\zeta-\alpha})
+          \ll_A L^{-A} \qquad(A>0).
+\]
+此处可选任意 A，因为 \(\zeta>\beta\)。故 \(H_d(k)\) 可直接换成 \(H_d(u)\)。而
+\[
+ V_s(q^j)=-(1-e^{-s\log q/W})e^{-(j-1)s\log q/W}.
+\]
+因此当 \(k/u\) 平方自由时，可把 \(|G_d(k)|\) 换为 \(|G_d(u)|\)，把 \(G_d(k)\) 换为 \(G_d(u)\lambda(k/u)^{r_d}\)。平方尾按 \(q>z\) 单独删除，在真实和参照上合计均可忽略。
+
+
+前两式此时是 (166) 第一式，按 (165) 的各素数独立几何分布取期望。给定 \(q\mid u\) 后，其剩余重数 \(j-1\) 的概率为 \((1-1/q)q^{1-j}\)，所以出现 \(\mathcal M'_d\) 中的修正因子。第三式在偶数阶就是第二式；奇数阶用 (169)，选择器取 \(b_d|G_d(u)|\)，符号 \(\lambda(u)\) 不影响绝对值。整个证明不按位置乘 \(C^{r_d}\)，因为整数乘积已在同一商内合并。
+
+### 5.1　显式主项
+
+令
+\[
+   \mathfrak C(h)=\exp\left(
+    \int_0^1 h(v)\frac{dv}{v}
+         +\int_1^\infty (h(v)-1)\frac{dv}{v}\right).
+\]
+在 (171) 的全部参数内，一致有
+\[
+ \boxed{\quad
+ \mathcal M'_d=(1+o(1))\mathcal M_d,\qquad
+ \mathcal M_d=
+     (1+o(1))
+      \frac{e^{-\gamma}\Sigma(Nd)}{dW}
+          \int_I\rho_{Y_d}(N-x)\,dx\ \mathfrak C(h_d).
+        \quad} \tag{172}
+\]
+这里 \(\gamma\) 为 Euler 常数。证明时以 \(\pi_d(1)\) 的乘积为基准。对 \(q\nmid N d\)，局部比为 \(1+h_d(\log q/W)/(q-2)\)，对 \(q\mid d\) 则为 \(1+h_d(\log q/W)/(q-1)\)。因为
+\[
+ h_d(\log q/W)\le\min(1,l^{C_0}\log q/W)
+\]
+且 \(\sum_{q\mid N}(\log q)/q\ll(\log L)^2\)（在 \(q=L^2\) 分段），取对数后局部比之和等于
+\[
+       \sum_{q\le z} h_d(\log q/W)/q+o(1).
+\]
+
+替换为 \(\mathcal M'_d\) 的对数误差至多
+\(O(\sum_q h_d(\log q/W)/q^2)=o(1)\)。
+在 \(q\le e^{\sqrt W}\) 先按上界删去，误差 \(O(l^{C_0}/\sqrt W)\)。余下按 Mertens 分部求和，因 \(h_d\) 单调且变差至多一，得到
+\[
+ \sum_{q\le z}\frac{h_d(\log q/W)}q
+   =\int_0^{\log z/W}h_d(v)\frac{dv}v+o(1)
+   =\log(\log z/W)+\log\mathfrak C(h_d)+o(1).
+\]
+最后一步用 \(1-h_d(v)\le R e^{-v}\)。与 (167) 在 \(u=1\) 的值相乘即得 (172)。
+
+若全部 \(s_{d,j}=1\)，记
+\(C_r=\mathfrak C(v\mapsto(1-e^{-v})^r)\)。则
+\[
+                 C_r\asymp\frac1{\log(2r)},\qquad
+                 C_r\log r\longrightarrow1\quad(r\to\infty).
+\]
+设 \(v_0=\log r\)。在 \([0,1]\) 用 \((1-e^{-v})^r\le v^r\)，给 \(O(1/r)\)。在 \([1,v_0/2]\) 用 \(e^{-\sqrt r}\)，在 \([v_0/2,v_0]\) 用 \(\exp(-e^{v_0-v})\)，在 \(v\ge v_0\) 对补项用 \(e^{v_0-v}\)，后两段合计 \(O(1/v_0)\)。故 \(\log C_r=-\log v_0+O(1/v_0)\)。一般各 \(s_{d,j}\) 由单调性和 \(\mathfrak C(h(c\cdot))=c\mathfrak C(h)\) 得
+\(C_{r_d}\le\mathfrak C(h_d)\le l^{C_0}C_{r_d}\)。
+
+
+## 6　读数示例及限制
+
+取 \(d=p\) 为 \(N^{1/3}<p\le N^{1/2-\varepsilon}\) 的真素数，取 \(Y_d\) 为 10 §2〔W08512〕 的 \(p\le a\le h\) 真半素数源，或取素数 P。若 p 在固定正宽指数带上，\(b_p=1\)，所有 \(s_{p,j}=1\)，所有阶数 \(r_p=r\)，则 (172) 的合计正主量级为
+\[
+                 \frac{N\Sigma(N)}{L^{1+\alpha}\log(2r)} .
+\]
+故即使 \(r\) 增长到 \(\exp(L^{\beta-\alpha})\)，奇数阶也比同阶绝对矩省 \(L^{\theta-\zeta-o(1)}\) 倍，偶数阶保持该主量级。所有这些是同一个充分大 N 的后选估计，无需取 N 的例外。
+
+该窗口的关键尺度是 \(W\log(2r)\ll L^\beta\)，严格低于 \(\sqrt L\)。它不能替换 10 §4〔W08512〕 里需要的固定正比例对数长度 \(T_p\)。特别 \(m=1\) 的记录全部未成功，仍包含 \(k\) 本身为大素数的记录。式 (166) 没有对这些少量记录单独给相对精度，亦未排除其负担全部目标偏差。
+
+
+## 7　同一批真记录上的补偿检验
+
+取 \(N^{.35}<p\le N^{.36}\) 真素且 \(p\nmid N\)。只用两源
+\[
+   Y_1=P,\qquad
+   Y_2=\{a h:\ a,h\text{ 真素},\
+                 N^{.42}<a\le N^{.44},\ a\le h\}.
+\]
+于是 \(p<a\)，两源逐笔属于原定向 SP 和 SS 的内域。若从更细 SP/SS 表先限制到此子窗再读取，下面结论直接适用。记
+\[
+   b=(p,u,r,J),\qquad
+   A_i(b)=S_{p,u,r,J}(A_{Y_i};I),\qquad
+   B_i(b)=S_{p,u,r,J}(B_{Y_i};I).
+\]
+两个 B 的比例为 \(B_2/B_1=c_2+O(1/L)\) 于 \(B_1>0\)，其中
+\(c_2=\int_{.42}^{.44}dt/(t(1-t))\)。这是对每个 \(y=N-pk\) 的连续密度直接比较。由 (166)、(165) 的 \(\pi_p\) 总质量和素数倒数和，有
+\[
+ \begin{aligned}
+ M_0&=\sum_p\frac1{\varphi(p)}\int_I\rho_P(N-x)\,dx
+      \sim \log(.36/.35)\frac N{3L},\\
+ \sum_b|A_i(b)-B_i(b)|&\ll M_0 L^{\zeta-\theta+o(1)},\\
+ \sum_b\min\{A_1(b),A_2(b)/c_2\}
+             &=\big(1+O(L^{\zeta-\theta+o(1)})\big)M_0 .
+ \end{aligned} \tag{173}
+\]
+第三式按 \(\min(x,y)=\frac12(x+y-|x-y|)\) 即得。
+
+
+若某张改权表在每个格 b 上给两源真记录分别乘
+\(1+\vartheta\lambda(k)+C_b\) 和 \(1-\vartheta\lambda(k)+C_b\)，
+则 \(\lambda(k)=\lambda(u)\lambda(r)(-1)^{\sum_j J_j}\) 在格内恒定。记改后两读数为 \(\widetilde A_i\)，则逐格三角不等式给
+\[
+ \sum_b\left(|\widetilde A_1-A_1|
+          +|\widetilde A_2-A_2|/c_2\right)
+    \ge 2|\vartheta|\sum_b\min(A_1,A_2/c_2). \tag{174}
+\]
+因此若两个改后读数还满足 (173) 的第二行，就有
+\(|\vartheta|\ll L^{\zeta-\theta+o(1)}\)，不需对 \(C_b\) 设逐点上界。lead_v5 (D4)〔W09653〕 的补偿
+\(C(k)=a\xi_Q\lambda(k/Q)\) 属于这个范围，因 \(Q>\sqrt N\) 的检出、其值和 \(\lambda(k/Q)\) 都由格 b 决定。这一步要求另保留 (166) 的真实多重记录检验；原 (D5) 不自动包含它。若允许共同项随隐藏的中间素数取值逐个 k 改选，则不能直接套用 (174)。式 (173) 的匹配也不是逐个相同整数商的匹配。
+

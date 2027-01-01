@@ -1,0 +1,503 @@
+# One positive two-edge test for the full moving range
+
+Private r5/v2. The argument uses Dirichlet GRH, elementary divisor estimates and the asymptotic for the frozen normalization in the audit〔W00001〕. It takes the squared sieve weights suggested in h11 §§27–30〔W16304〕, whose four-cycle estimate (111) I checked, and uses **only the smaller of the short labels** to define a row. Compare the unweighted one-coordinate moments in h03 §10〔W16257〕. This version keeps the two true prime partners in each copy, handles the complete label region at once, and specifies a sufficient relative upper error of $0.0032$. The signed mixed term is proved below using elementary character separation, without a spectral estimate or a conjecture beyond Dirichlet GRH. The last positive count is still open.
+
+## 1. Statement
+
+Let $n$ be any sufficiently large even integer and write
+\[
+ L=\log n,\qquad U=\sqrt n\,e^{-2L^{2/3}},\qquad
+ \Sigma=\frac n{\varphi(n)}
+         \prod_{\ell\nmid n}\left(1-\frac1{(\ell-1)^2}\right),\qquad
+ M=\frac{n\Sigma}{3L^2},\qquad
+ K=(\log 2)^2-(\log(4/3))^2 .
+\]
+The products over $\ell$ use primes. On the interval
+\[
+                    J=[n/(3U),\,2n^{2/3}/3]
+\]
+let $D(k)$ count triples of primes $m,a,h$, all units modulo $n$, satisfying
+\[
+  m k+a h=n,\qquad n/3\le m k\le 2n/3,\qquad
+           n^{1/3}<m<a\le U,\qquad a>n^{2/5}.                      \tag{1}
+\]
+Put $D(k)=0$ on nonunits. Write $P(k)=1_{k\ {\rm prime},\ (k,n)=1}$. The actual ordered target count $C(n)$ satisfies
+\[
+                  C(n)=2\sum_{k\in J}P(k)D(k)+O(n^{2/3}).           \tag{2}
+\]
+Indeed both long factors exceed $\sqrt n$ in the central window. A common prime of the two products must divide $n$ and exceed $n^{1/3}$, giving $O(n^{2/3})$ terms on summing over the bounded number of possibilities. Each product has at most one valid short label. In each remaining pair the two short labels are different and one is smaller. Interchanging the summands preserves centrality.
+
+Define
+\[
+ Y(k)=\Sigma\int_{\substack{n^{1/3}<m<a\le U,\ a>n^{2/5}\\
+                                        n/3\le m k\le2n/3}}
+                \frac{dm\,da}{a\log m\log a\log((n-mk)/a)},\qquad
+                    Y_0(k)=M/k .
+\]
+Use the nonnegative squared sieve $g(k)$ and its exact reference density $\delta(k)$ specified in §2. They are chosen on the dyads of $k$, with $g(k)=1$ at every unit prime and zero off the units. Set
+\[
+ c(k)=\delta(k)\log k,\qquad
+ W(k)=\left(Y(k)+Y_0(k)/L\right)\frac{c(k)}{\sqrt{c(k)-1}},
+ \qquad
+ \mathcal P(n)=\int_J\frac{\delta(k)Y(k)^2}{W(k)}\,dk .           \tag{3}
+\]
+The extra $Y_0/L$ makes $W$ positive even at a clipped endpoint. We have $c(k)>1$ uniformly.
+
+The statistic $\mathcal Q(n)$ is the sum of $g(k)/W(k)$ over all $k\in J$ and all **ordered** pairs of triples $(m,a,h),(u,b,j)$ counted by (1) with the same $k$, requiring all six prime labels to be pairwise distinct. There is no further primality requirement on $k$. Equivalently the six labels determine $k$ by the exact conditions
+\[
+     u a h-m b j=(u-m)n,\qquad
+                 k=(n-a h)/m=(n-b j)/u .                          \tag{4}
+\]
+The equality in (4) ensures integrality by $(m,u)=1$. Membership, centrality, unit and size conditions in (1) are retained. This leaves a single positive test involving a difference of two products of three primes.
+
+Write
+\[
+ \mathcal I=\int_{1/3}^{1/2}
+       \frac{\log\!\big((1-\max(x,2/5))/\max(x,2/5)\big)}
+                           {x(1-x)}
+                  \sqrt{\,1+\frac1{1/2-x}\,}\,dx .
+\]
+Then for every sufficiently large even $n$, with errors tending to zero along all such integers,
+\[
+ \begin{aligned}
+  \mathcal P(n)&=(\mathcal I+o(1))M,\\
+  \mathcal Q(n)-\mathcal P(n)
+          &=\sum_{k\in J}\frac{g(k)}{W(k)}(D(k)-Y(k))^2+o(M),\\
+   |C(n)-K M|&\le
+        2\sqrt{(\mathcal I+o(1))M
+                 \big(\mathcal Q(n)-\mathcal P(n)+o(M)\big)}+o(M).
+ \end{aligned}                                                     \tag{5}
+\]
+The small errors in the square root can be taken so its terms are nonnegative. Section 4 certifies $\mathcal I<.69770$ and $.378\cdot4e^{-2\gamma}-K>.07894$. It follows that the single uniform bound
+\[
+ \boxed{\displaystyle
+                     \mathcal Q(n)\le (1.0032+o(1))\mathcal P(n)}   \tag{6}
+\]
+would suffice for the frozen eventual inequality. No shrinking power of $\log n$ is required in the relative error of (6). In particular a violation along an unbounded sequence forces a strictly larger relative positive excess. We have not proved (6).
+
+## 2. A one-sided weighted mean
+
+For each dyad $B\le k<2B$ intersecting $J$, let $P_B=2n/(3B)$, hence $n^{1/3}\le P_B\le 4U$. Set
+\[
+ w=e^{\sqrt L},\quad
+ D_B=(\sqrt n/P_B)^{1/2}e^{-L^{.61}},\quad
+ Z=e^{L^{.55}},\quad
+ C_w=\prod_{\ell\le w\ {\rm or}\ \ell\mid n}(1-1/\ell)^{-1}.
+\]
+Use the squarefree divisor set $\mathcal S_B$ of $d\le D_B$ with $(d,n)=1$ and $P^-(d)>w$, including 1, and define
+\[
+ G_B=\sum_{d\in\mathcal S_B}\frac1{\varphi(d)},\quad
+ \lambda_d=\frac{\mu(d)}{G_B}\frac d{\varphi(d)}
+          \sum_{\substack{d r\in\mathcal S_B}}\frac1{\varphi(r)}
+                    \quad(d\in\mathcal S_B),\qquad
+ b_e=\sum_{[d,d']=e}\lambda_d\lambda_{d'} .
+\]
+Use $\lambda_d=0$ elsewhere. Finally set
+\[
+ g(k)=1_{(k,n)=1,\ P^-(k)>w}\left(\sum_{d\mid k}\lambda_d\right)^2,
+                   \qquad \delta(k)=1/(C_w G_B).                   \tag{7}
+\]
+In particular $|\lambda_d|\le1$ by expanding $d/\varphi(d)$ into $\sum_{a\mid d}1/\varphi(a)$ and embedding the resulting products in $\mathcal S_B$. We have $|b_e|\le 3^{\omega(e)}$ on its squarefree support, $e\le D_B^2$, and $\sum_e b_e/e=1/G_B$ exactly. For the last identity use $1/[d,d']=(dd')^{-1}\sum_{r\mid d,d'}\varphi(r)$ and $\sum_{r\mid d}\lambda_d/d=\mu(r)/(G_B\varphi(r))$ for each $r\in\mathcal S_B$, with the latter sum over multiples of $r$. This is immediate on grouping the two factors in $\lambda_d$ at their product and applying Möbius inversion.
+
+For arbitrary real $F$ of sup norm and total variation at most $L^{O(1)}$ on $J\cap[B,2B)$, every fixed $A>0$ gives
+\[
+ \begin{aligned}
+  \sum_k g(k)F(k)&=\int\delta(k)F(k)\,dk+O_A(B L^{-A}),\\
+  \sum_k P(k)F(k)&=\int F(k)\frac{dk}{\log k}+O_A(B L^{-A}),\\
+  \sum_k g(k)D(k)F(k)&=\int\delta(k)Y(k)F(k)\,dk+O_A(nL^{-A}).
+ \end{aligned}                                                     \tag{8}
+\]
+Here sums and integrals are on the stated single dyad. The constants may depend on the fixed exponent in $L^{O(1)}$. We give the details especially for the third line, which requires only the two genuine primes $a,h$ at a common modulus.
+
+First, uniformly with $x=1-\log k/L$,
+\[
+ G_B\sim \log D_B/C_w,\qquad
+ \delta(k)\sim\frac{2}{(1/2-x)L},\qquad
+ c(k)\sim\frac{2(1-x)}{1/2-x}.                                    \tag{9}
+\]
+For the first equivalence, the difference between $1/\varphi(d)$ on squarefree integers and $1/d$ on all integers, with all prime divisors $>w$ in both lists, has total absolute value $O(L/w)$ up to $D_B$. Indeed terms with a square have harmonic sum $O(L/w)$, and expanding $d/\varphi(d)-1$ by divisors gives the same estimate via $\prod_{\ell>w}(1+1/(\ell(\ell-1)))$. Removing primes of $n$ above $w$ costs $O(L^2/w)$ in the harmonic sum. For the remaining pre-sieve, expand by Möbius and truncate to $d\le Z$. The omitted harmonic sum of the divisors alone is
+\[
+   \sum_{\substack{d>Z\\d\mid\prod_{\ell\le w}\ell}}\frac1d
+       \ll L^{O(1)}e^{-c_0 L^{.05}}                                \tag{10}
+\]
+by Rankin with exponent $1/\log w$. The same bound with a smaller constant $c_0>0$ holds with $1/\varphi(d)$ or with a factor $\log d$, by halving that exponent if necessary. For $d\le Z$ use $\sum_{j\le D_B/d}1/j=\log(D_B/d)+\gamma+O(d/D_B)$. Then the harmonic sum is
+\[
+ \prod_{\ell\le w}(1-1/\ell)
+  \left(\log D_B+\gamma+\sum_{\ell\le w}\frac{\log\ell}{\ell-1}\right)
+     +O\left(Z/D_B+L^{O(1)}e^{-c_0 L^{.05}}\right).
+\]
+Here $\log D_B\gg L^{2/3}$ even at the moving cap and $\sum_{\ell\le w}\log\ell/(\ell-1)\ll\log w$. These facts prove the first equivalence. The others follow from $\log(n/P_B^2)=(1-2x)L+O(1)$ and $L^{.61}=o(L^{2/3})$. In particular $c(k)$ is bounded away from one.
+
+For the first line of (8) expand the square and pre-sieve as just described, using primes of $n$ separately by inversion. The absolute truncation error is negligible by (10), Cauchy and $\sum_{k\asymp B}\tau(k)^j\ll_j B L^{2^j}$ for any fixed $j$. Indeed the omitted terms are supported where some pre-sieve divisor exceeds $Z$, and both the divisor multiplicities and all coefficients have fixed divisor-power envelopes. The rounding error is $\ll ZD_B^2 n^{o(1)}\le n^{1/6+o(1)}$ uniformly on any interval. The density is $C_w^{-1}\sum b_e/e$, giving (8) by partial summation. The second line is the prime number theorem under GRH, deleting at most $O(L)$ prime divisors of $n$.
+
+
+### 2.1. The mixed term with two true primes at a common modulus
+
+The elementary inequality $D(k)\le P_B$ holds throughout the dyad, since a fixed $m$ permits at most one factorization $a h=n-mk$ with $a<\sqrt n<h$. Thus the truncation error from (10) remains $O_A(nL^{-A})$ in the third line of (8). On a solution the unit conditions on $m,a,h$ imply that $k$ is a unit. Expand the pre-sieve over primes $\ell\le w$ outside $n$, and the square as above. For fixed unit prime $m\le P_B$ the two divisibility tests at $d\le Z$ and $e\le D_B^2$ give precisely
+\[
+                    a h\equiv n\pmod{m d e}.
+\]
+Here $d,e$ are coprime, both smaller than $m$, and the modulus is at most $\sqrt n\exp(-2L^{.61}+L^{.55})$. The remaining restrictions are $a>\max(m,n^{2/5})$, $a\le U$, the central interval for $a h$, and the interval and weight at $k=(n-ah)/m$. Use the bounded-variation representation by initial intervals in $k$. For an interval this only imposes another interval on $a h$. Both primes $a,h$ are units at the modulus since $h>\sqrt n$ and $a>m$.
+
+Each nonprincipal character modulo $m d e$ contributes $O(\sqrt n L^{O(1)})$ in the double prime sum, before the prefactor $1/\varphi(m d e)$. Indeed split $a,h$ into dyads, with $a h\asymp n$ in each contributing pair. Separate the interval on their product by Fourier expansion in $\log(a h/n)$ at total coefficient cost $O(L)$ up to a fixed polynomial height. For example move endpoints to half-integers between the sampled products, smooth on scale $n^{-2}$ in the normalized logarithm and integrate by parts to discard the tail at $n^5$. The twists are nonprincipal on both factors. Each separate sum is bounded by its square-root length times $L^{O(1)}$ by the GRH prime estimate with polynomial Mellin heights of h01 §6〔W16249〕. Excluding prime divisors of $n$ costs at most $O(L)$ per prime sum. The same bound thus holds after averaging all the nonprincipal characters, uniformly in each interval. Summing over $m,d,e$ with the coefficient costs gives
+\[
+             \ll \sqrt n\,P_B Z D_B^2 L^{O(1)}=O_A(nL^{-A})
+\]
+by $\sum_{e\le D_B^2}|b_e|\ll D_B^2 L^{O(1)}$.
+
+In the principal term complete the $d$ sum by (10). The scalar multiplying the two prime sums at each $m$ is
+\[
+   \frac1{m-1}
+     \prod_{\ell\le w,\ \ell\nmid n}
+                  \left(1-\frac1{\ell-1}\right)
+                       \sum_e\frac{b_e}{\varphi(e)}
+    =\frac{\Sigma\,\delta(k)}m+O_A(m^{-1} L^{-A}).
+\]
+For the $e$ sum use $1/\varphi(e)=e^{-1}(1+O(L/w))$, $\sum |b_e|/e\ll L^{O(1)}$ and (7). The product times $C_w$ agrees with $\Sigma$ up to relative error $O(L/w)$ by the convergent Euler product. Replace the prime measures in $a,h$ by $da/\log a,\ dh/\log h$ with a power saving by the GRH interval estimate and partial summation. More explicitly, on a pair of dyads at scales $A',H'$ one may integrate the inner $h$ variable over an interval clipped by two hyperbolas. The error is $O(A'\sqrt{H'} L^{O(1)})$. The resulting integral has variation $O(H' L^{O(1)})$ in $a$, yielding error $O(\sqrt{A'}H' L^{O(1)})$. The change of variables $h=(n-mk)/a$ gives $|dh|=m\,dk/a$. For each fixed $a,k$, the $m$ interval is clipped by $m<a$ and centrality. The logarithmic denominators have bounded variation at these scales, and replacing the $m$ prime measure similarly costs $O(B\sqrt{P_B} L^{O(1)})$. Thus the full expression is the last integral in (8), including the prescribed $F$. All these errors are $O_A(nL^{-A})$. This proves (8).
+
+## 3. The positive test and its error
+
+All functions used below have bounded variation up to fixed logarithmic factors on each dyad when normalized to their natural scales. For $Y$ use $Y_0$ as its scale, equivalently $M/B$ on the dyad. We have $0\le Y\ll Y_0$ and $Y/Y_0$ has bounded variation uniformly. To verify this, substitute $u=mk/n$ in the integral for $Y$ and hold $u\in[1/3,2/3]$ fixed. The label condition on $m=nu/k$ is an interval in $k$. The lower limit $\max(m,n^{2/5})$ on $a$ is monotone in $k$. On the allowed range $L/\log m$ is bounded and monotone in $k$, and $L/\log((1-u)n/a)$ is bounded. The factor $da/(a\log a)$ has bounded total mass. Integrating in $u$ proves the assertion. For the reciprocal of $W$ the additive $Y_0/L$ in (3) gives a bound by a fixed logarithmic power after the analogous normalization. Finally $c$ is smooth on each dyad with $1<c\ll L^{1/3}$ and $c-1$ bounded below. Consequently all the applications of (8) below have errors $o(M)$ after summing the $O(L)$ dyads.
+
+First replace the count of ordered pairs in $\mathcal Q$ by $D(k)^2$. This costs $o(M)$. At fixed $k$ two distinct triples cannot have the same $m$. If they have the same $a$ then $m\equiv u\bmod a$ and $m,u<a$ force equality, since $k$ is a unit modulo $a$ by (1). The same reasoning works at a shared $h$, using $h>\sqrt n$. A cross equality $m=b$ fixes $u$ by $u k\equiv n\bmod m$ and $u<m$ if $k$ is a unit there, and otherwise gives no solution. The other cross equality works by reversing the order. Thus all repeated-label cases amount to $O(D(k))$ pairs. Since $D(k)\le P_B$ and $1/W(k)\ll B L^{O(1)}/n$, their total cost is at most $O(n^{2/3} L^{O(1)})$ by (8).
+
+The mixed term follows from (8) with $F=Y/W$. Similarly evaluate the second $Y$ term with the first line of (8). This proves the second identity in (5). The linear form relevant to (2) is
+\[
+ \sum_k P(k)(D(k)-Y(k))
+       =\sum_k g(k)\left(P(k)-1/c(k)\right)(D(k)-Y(k))+o(M),       \tag{11}
+\]
+since $gP=P$ and (8) applies to $1/c$ and $Y/c$ after scaling. The second Cauchy factor after taking out the variance in (5) is the square root of
+\[
+ \begin{aligned}
+ \sum_k W(k)g(k)(P(k)-1/c(k))^2
+ &=\int_J W(k)\left(\frac{1-2/c(k)}{\log k}
+                              +\frac{\delta(k)}{c(k)^2}\right)dk+o(M)\\
+ &=\int_J\left(Y(k)+Y_0(k)/L\right)
+                            \sqrt{c(k)-1}\,\frac{dk}{\log k}+o(M).
+ \end{aligned}                                                      \tag{12}
+\]
+This uses (8) and the exact identity $P^2=P$. The integral in (12) differs from $\mathcal P(n)$ by $o(M)$ since
+\[
+   \mathcal P(n)=\int_J\frac{Y(k)^2}{Y(k)+Y_0(k)/L}
+                          \sqrt{c(k)-1}\,\frac{dk}{\log k}
+\]
+and $Y_0\sqrt{c-1}/L$ integrated against $dk/\log k$ costs $O(M L^{-5/6})$. The subtraction in (11) improves the weight from $\sqrt c$ to $\sqrt{c-1}$. Indeed $1/c$ minimizes the pointwise continuous cost $(1-2z)/\log k+\delta z^2$ among real subtractions $z$. With this subtraction, the continuous Cauchy loss is minimized by choosing $W=Yc/\sqrt{c-1}$ wherever $Y>0$, up to a constant factor. The regularization at the endpoints costs $o(M)$ as shown above.
+
+For completeness set $x=1-\log k/L$, with $dk/(k\log k)=-dx/(1-x)$. At every interior $1/3<x<1/2$, uniformly on compact subintervals,
+\[
+ \frac{Y(k)}{Y_0(k)}
+       \ \longrightarrow\
+ \frac1x \int_{\max(x,2/5)}^{1/2}\frac{dy}{y(1-y)}
+      =\frac1x\log\frac{1-\max(x,2/5)}{\max(x,2/5)} .               \tag{13}
+\]
+In fact use $u=mk/n$ as above and $y=\log a/L$. The $u$ interval has length $1/3$, $\log m=xL+O(1)$ and $\log((1-u)n/a)=(1-y)L+O(1)$. The cut on $a$ has upper endpoint $1/2-2L^{-1/3}$ and the lower endpoint in (13) up to $O(1/L)$. The actual transformed range of $J$ lies in $[1/3,1/2]$ for all large $n$ and tends to this interval. Equations (9), (13), and the uniform bound on $Y/Y_0$ provide an integrable majorant $O((1/2-x)^{-1/2})$ after scaling by $M$. Thus (12) equals $(\mathcal I+o(1))M$, proving the first line of (5). Without the square-root factor, the integral is $K M/2+o(M)$ by symmetry of the two label ranges, or by direct integration. The second line of (8) gives the same evaluation of $\sum P Y$. Taking Cauchy in (11) now proves the last line of (5).
+
+## 4. A certificate for the strict numerical margin
+
+The standard-library script two_edge_certificate.py〔W16331〕 gives rational bounds. For $\mathcal I$ substitute $z=\sqrt{1/2-x}$. The integrand on $0\le z\le\sqrt{1/6}$ becomes the increasing function
+\[
+ \frac{2\sqrt{1+z^2}}{1/4-z^4}
+   \log\!\left(\frac{1+t}{1-t}\right),\qquad
+                    t=\min(2z^2,1/5).
+\]
+The right endpoint sum of mesh $10^{-5}$ goes to the first grid point at or above $\sqrt{1/6}$. The function stays increasing there. At each point the script rounds the square root and logarithm upwards in units of $10^{-18}$. For the logarithm it sums the first twelve odd terms of $2\operatorname{atanh} t$ and bounds the tail by $2t^{25}/(25(1-t^2))$, replacing $1/(1-t^2)$ by $25/24$. These operations prove $\mathcal I<.69770$.
+
+For the other constant, $\gamma\le H_{200000}-\log(200000)$ by monotonicity of $H_j-\log j$. Split off $17\log 2$ and use the same odd series with 25 terms for the remaining logarithms. This gives $\gamma<.577219$. The alternating Taylor polynomial through degree 21 at $-2(.577219)$ is a lower bound on its exponential by the Taylor remainder. Using the upper and lower rational bounds for the logarithms in $K$ gives $.378\cdot4e^{-2\gamma}-K>.07894$. The last check is the strict rational comparison
+\[
+           4(.0032)(.69770)^2<(.07894)^2 .
+\]
+The audit gives $V/M\to4e^{-2\gamma}$. Together these bounds prove the sufficiency of (6) for $C(n)\le .378 V(n)$ eventually. The numerical verification covers only this deduction and does not estimate the six-prime sum (4).
+
+
+## 5. A uniform order bound including the moving cap
+
+The positive statistic in (4) can be bounded on the right scale for every $n$ under the same hypothesis. The constant will be much too large for (6). An additional benefit is control of the variance on thin strips of the label region. Put
+\[
+ b(x)=\max(x,2/5),\quad f(x)=1/(x(1-x)),\quad
+ c_x=2(1-x)/(1/2-x),\quad v(x)=\sqrt{c_x-1},\qquad
+ t(x)=\int_{b(x)}^{1/2} f(y)\,dy .
+\]
+Then
+\[
+ \begin{split}
+ 0\le \mathcal Q(n)-\mathcal P(n)+o(M)
+       &\le (\mathcal V+o(1))M,\\
+ \mathcal V
+       &=\int_{1/3}^{1/2}\frac{f(x)v(x)}{t(x)}
+            \left(\int_{b(x)}^{1/2} f(y)v(y)\,dy\right)^2dx<\infty .
+ \end{split}                                                        \tag{14}
+\]
+The integrand is $O((1/2-x)^{-1/2})$. The elementary inequality $v(y)\ge\sqrt{11}$ on the inner interval shows $\mathcal V\ge11\mathcal I$, so (14) alone does not give the requisite constant.
+
+### 5.1. A second sieve, now on a long prime inside a row
+
+On one dyad $B$ for $k$ keep the notation of (7). For every dyad $[A,2A)$ intersecting $(n^{2/5},U]$, write $D_A,Y_A$ for the restrictions of $D,Y$ to this dyad in $a$. Put $y_A=\log A/L$, let $c_A=c_{y_A}$ and $v_A=v(y_A)$. The third assertion of (8) applies with $D_A,Y_A$, since its proof retains arbitrary interval cuts in $a$. It will suffice to show that for each fixed $N$,
+\[
+ \sum_{k\asymp B,\ k\in J} g(k)
+     \left(D_A(k)-(1+\eta_n)c_A Y_A(k)\right)_+^2
+           \ll_N B P_B^2 L^{-N},\qquad \eta_n\longrightarrow0 .       \tag{15}
+\]
+The same $\eta_n\ge0$ works for all dyads. Here $t_+=\max(t,0)$.
+
+Let $D'_A=(\sqrt n/(2A))^{1/2}e^{-L^{.61}}$ and use $g'_A(h)$, $\delta'_A$ defined by (7) with this new cutoff. Denote its square coefficients by $b'_e$. For $k$ in the support of $g$, replace the requirement that $h=(n-mk)/a$ be prime by $g'_A(h)$, still requiring $h$ integral. This increases the count because $h>\sqrt n$. Units of $m,k$ imply that $h$ is a unit automatically. We will show that the enlarged sum equals
+\[
+ U_A(k)=\Sigma \delta'_A
+                 \int_{\text{same restrictions as }Y_A}
+                            \frac{dm\,da}{a\log m\log a}              \tag{16}
+\]
+up to an error with weighted square bounded as in (15). This gives (15) since $\delta'_A\log((n-mk)/a)=(1+o(1))c_A$ uniformly by the proof of (9).
+
+Truncate the pre-sieve on $h$ at $Z$ in the same way as in §2. We give details because the eventual second moment has an extra unbounded weight $g(k)$. For fixed $k,m$, the number of possible $a$ is bounded, each being a prime factor of $n-mk$ greater than $n^{2/5}$. Thus the square of the absolute truncation error at $k$ is
+\[
+     \ll P_B\sum_{m,a,h:\,mk+ah=n}
+           \tau(h)^{O(1)}1_{\rm bad}(h),
+\]
+with $m,a$ prime and the same size constraints, where a bad $h$ has a squarefree divisor $d>Z$ built of primes at most $w$. Cauchy on these incidence tuples bounds the sum after multiplication by $g(k)$ by
+\[
+ \ll P_B\left(P_B\sum_{k\asymp B}g(k)^2\right)^{1/2}
+ \left(\sum_{a\asymp A}\ \sum_{h\ll n/A}
+                         \tau(h)^{O(1)}1_{\rm bad}(h)\right)^{1/2}.
+\]
+Indeed for fixed $a,h$ there are only $O(1)$ choices of the prime $m>n^{1/3}$ dividing $n-ah$, which is positive here. The first parenthesis is $\ll n L^{O(1)}$. In the second, (10) and Cauchy with a divisor moment give $O_N(nL^{-N})$ for every $N$. This handles the truncation.
+
+The remaining sum, without requiring $k$ to be prime, is
+\[
+ \sum_{a\asymp A}\ \sum_l b(l)
+                \sum_m 1_{k\equiv n\bar m\bmod a l},
+ \qquad b(l)=\mu(d)b'_e,\qquad l=de ,
+                                                                     \tag{17}
+\]
+where $a,m$ are the unit primes in (1), $d\le Z$ uses only primes $\le w$ outside $n$, and $e\le (D'_A)^2$ is supported on the complementary primes outside $n$. The decomposition of $l$ is unique. Write $L_A=Z(D'_A)^2\le n^{1/10+o(1)}$. Then $l\le L_A<m<a$ and $|b(l)|\le3^{\omega(l)}$.
+
+Expand the congruence in (17) additively and reduce the fractions. All terms whose reduced denominator is prime to $a$ recombine to
+\[
+          \sum_{a\asymp A}\frac1a\sum_l b(l)
+                                \sum_m1_{mk\equiv n\bmod l}.
+                                                                     \tag{18}
+\]
+For $(k,l)>1$ the inner sum vanishes. Otherwise GRH gives the $m$ integral with measure $dm/(\varphi(l)\log m)$ and error $\ll\sqrt{P_B}L^{O(1)}$, since the remaining $m$ range is an interval. Thus the total error in (18) is $\ll L_A\sqrt{P_B}L^{O(1)}\ll P_B n^{-1/20}$ as $P_B\ge n^{1/3}$. The scalar in the integral is
+\[
+              \sum_{(k,l)=1}\frac{b(l)}{\varphi(l)}
+                         =\Sigma\delta'_A+O_N(L^{-N}).
+\]
+In fact $(k,d)=1$ holds by support, and removing those $e$ with $(e,k)>1$ costs $\ll L^{O(1)}\sum_{\ell\mid k,\ell>w}1/\ell\ll L^{O(1)}/w$, using the absolute squarefree coefficient bound. Complete (10) and use the same Euler product as in §2.1. At fixed $m$ the $a$ sum now ranges over an interval with weight $1/a$, so replacing it by its PNT integral costs $\ll A^{-1/2} L^{O(1)}$. These bounds reduce (18) to (16) up to $O_N(P_B L^{-N})$ pointwise on the support required.
+
+### 5.2. The large denominators
+
+Every other fraction has reduced denominator $a j$, $j\mid l$. For a fixed interval of $m$ independent of $k$, its coefficient at $t/(a j)$ for $(t,a j)=1$ is
+\[
+ \frac{B_j}{a j}\sum_{m<a} \exp(-2\pi i t n\bar m/(a j)),
+ \qquad B_j=\sum_{j\mid l} b(l)j/l ,
+                                                                     \tag{19}
+\]
+with all other restrictions on $m$ understood. Here and below the notation $\sum_{j\mid l}$ for $B_j$ sums over **multiples** $l$ of fixed $j$. The bound $|B_j|\ll 3^{\omega(j)}L^{O(1)}$ follows from the corresponding bound for $b$. Denominators from different $a,j$ cannot coincide since $j\le L_A<a$. For the sum of coefficient squares over $t$, extend to all $a j$ residues and apply orthogonality. The residues $n\bar m\bmod a j$ are distinct because $n$ is a unit there and $m<a$. Thus the resulting bound is $|B_j|^2/(a j)$ times the number of allowed $m$.
+
+Put $Q_*=2A L_A=\sqrt n\exp(-2L^{.61}+L^{.55})$. The additive large sieve on $B\le k<2B$ costs $\ll(B+Q_*^2)L^{O(1)}$, since distinct fractions have circular spacing at least $Q_*^{-2}$. The logarithmic loss version also follows by expanding the square and summing the geometric-series bound in each row. For any fixed range of $m$ as in (19), this gives a square bound of
+\[
+       \ll (B+Q_*^2)L^{O(1)}\#\{m\text{ in that range}\},
+\]
+since $\sum_{a\asymp A}1/a\ll1$ and $\sum_{j\le L_A}|B_j|^2/j\ll L^{O(1)}$. The moving centrality cut on $m$ causes only logarithmic factors. Decompose its intersection with the original $m$ interval as a disjoint union of $O(L)$ binary intervals of integers from a common grid. Apply Cauchy pointwise in $k$, enlarge to all grid intervals at each scale, and then use the preceding square bound. At every fixed scale the $m$ intervals are disjoint, so their combined cardinality is $\ll P_B$.
+
+This gives an unweighted square bound $\ll (B+Q_*^2)P_B L^{O(1)}$ in total. Its ratio to $B P_B^2$ is $O_N(L^{-N})$ for every $N$. To insert $g$, the fourth moment of the large denominator sum is $\ll B P_B^4 L^{O(1)}$. Indeed this sum is (17) minus (18), the latter bounded trivially by $P_B L^{O(1)}$ on rough $k$ by the above GRH estimate. On each $k$ in (17), use Hölder over the $\ll P_B$ possible $m,a$ and the divisor envelope $\tau(h)^{O(1)}$. Upon summing over $k$, reversal to $a,h$ as above costs only $O(1)$ choices for $m$, giving the bound. We need this fourth moment only on the support of $g$. Hölder with powers $2,4,4$ on the absolute error, its absolute value again, and $g$ gives the weighted square bound in (15), since $\sum g(k)^4\ll B L^{O(1)}$. This proves (15).
+
+
+### 5.3. Integrability from the exact mixed first moment
+
+Define
+\[
+ J_n(k)=\sum_A s_A(k),\qquad
+ s_A(k)=v_A Y_A(k)+Y_0(k)L^{-3}.
+\]
+Every one of $s_A/Y_0$, $J_n/Y_0$, $W/Y_0$ and their reciprocals has norm and variation bounded by $L^{O(1)}$ on each $k$ dyad, by the arguments of §3. Pointwise Cauchy gives
+\[
+     (D-Y)^2\le J_n\sum_A (D_A-Y_A)^2/s_A.
+\]
+For a single summand, use (15) and $D_A\le P_B$ to bound $D_A^2$ above by $(1+\eta_n)c_A Y_A D_A$ up to negligible error after summation against $g J_n/(W s_A)$. The latter multiplier divided by $g$ is $\ll P_B^{-1}L^{O(1)}$ on each dyad. Using (8) for $D_A$ in the remaining linear terms and for the $Y_A^2$ term gives, for arbitrarily large fixed $N$,
+\[
+ \begin{split}
+  \sum_k\frac{g J_n}{W s_A}(D_A-Y_A)^2
+     &\le \int_J\frac{\delta J_n}{W s_A}Y_A^2
+                        \big((1+\eta_n)c_A-1\big)\,dk+O_N(nL^{-N})\\
+     &\le (1+O(\eta_n))\int_J\frac{\delta J_n}{W}s_A\,dk
+                            +O_N(nL^{-N}).
+ \end{split}
+\]
+This uses $c_A-1\gg c_A$ and $s_A\ge v_A Y_A$. Consequently
+\[
+ \sum_k\frac{g(k)}{W(k)}(D(k)-Y(k))^2
+       \le(1+o(1))\int_J
+       \frac{J_n(k)^2}{Y(k)+Y_0(k)/L}\sqrt{c(k)-1}\,\frac{dk}{\log k}
+            +o(M).                                                  \tag{20}
+\]
+It matters here that (8) is an equality for the mixed term, so only one copy of $D_A$ needs an upper bound. The loss $c_A$ on a single slice behaves as $(1/2-y_A)^{-1}$ and is not integrable by itself.
+
+For the integral in (20), fixed $1/3<x<1/2$ gives
+\[
+  J_n(k)/Y_0(k)\longrightarrow
+       x^{-1}\int_{b(x)}^{1/2}v(y)f(y)\,dy .
+\]
+This follows by (13) with $v_A=(1+o(1))v(y)$ uniformly on its dyad, using $1/2-y\ge 2L^{-1/3}$. To justify passage under the outer integral even where $Y$ is clipped to zero, note
+\[
+              J_n^2 \ll Y_0 Y+Y_0^2 L^{-4}.                       \tag{21}
+\]
+Indeed, after $u=mk/n$, $y=\log a/L$, the density in $Y/Y_0$ is bounded above and below by positive constants on its support. For each fixed $u$ this support is an interval of $y$, say of length $d(u)$, possibly zero. Its integral with the extra factor $v(y)$ is $\ll\sqrt{d(u)}$ since $v(y)\ll(1/2-y)^{-1/2}$. Integrate in $u$, apply Cauchy, and include the $O(L)$ regularizers. This proves (21). The outer integral is thus dominated after scaling by $M$ by a constant times $(1/2-x)^{-1/2}$. Substituting the limits from (9) and (13) proves (14).
+
+### 5.4. Consequence for removal of thin regions
+
+For a fixed $\epsilon>0$, remove from (1) the union of
+\[
+ \log_n a>1/2-\epsilon,\qquad \log_n(a/m)<\epsilon,\qquad
+ \log_n m<1/3+\epsilon,\qquad \log_n a<2/5+\epsilon .
+\]
+Let the resulting positive statistic be $\mathcal Q_\epsilon$, with the **original** $g,W$. Then
+\[
+    0\le\mathcal Q-\mathcal Q_\epsilon
+            \ll(\epsilon^{1/4}+o_\epsilon(1)) M.                    \tag{22}
+\]
+To see this let $D_*,Y_*$ count the removed triples and the corresponding integral. Each restriction can be imposed in (8) and (15), uniformly for fixed $\epsilon$. Partition the union using interval cuts on $m,a$ and the comparison $a<n^\epsilon m$. At fixed $m$ the extra $a$ restriction is an interval, and at fixed $a$ the extra $m$ restriction is an interval. In (19) the latter is imposed on the initial coefficients independently of $k$. In replacing $m$ in §2.1 one instead fixes $a,k$. Thus the bounds retain their uniformity with these cuts. The same variation assertion holds by splitting monotone endpoints.
+
+Apply (20) to the removed triples with unchanged $W$. After division by $M$ the limiting bound is
+\[
+ \int_{1/3}^{1/2}\frac{f(x)v(x)}{t(x)}
+             \left(\int_{\text{removed at }x}f(y)v(y)\,dy\right)^2dx ,
+\]
+with the inner interval(s) in $b(x)\le y\le1/2$. The bound (21) still applies by splitting the fixed number of pieces. Outside $x<1/3+\epsilon$ the inner integral is $\ll\min(\sqrt\epsilon,\sqrt{1/2-x})$ and $t(x)\asymp1/2-x$. This makes the displayed bound $O(\sqrt\epsilon)$, including the $O(\epsilon)$ contribution of $x<1/3+\epsilon$. The square of $Y_*$ in the same norm is no larger in the limit, by (8) and $v(y)\ge1$. Thus $\sum g D_*^2/W\ll(\sqrt\epsilon+o_\epsilon(1))M$ and $\sum g D^2/W\ll M$ by (14) and (5). Cauchy on $2\sum gD D_*/W$ gives (22).
+
+In particular, proving the sharp relative upper test (6) can be localized to compact interior regions where labels within each triple have polynomially separated sizes. This localization does not separate labels in opposite triples, and gives no gain in the relative constant on the interior.
+
+
+## 6. Stronger comparison by preserving the other true triple
+
+The pairwise argument gives a sharper constant and permits removal of short labels of similar sizes even across the two triples. In (14) replace $\mathcal V$ by the smaller number
+\[
+ \mathcal V'=
+       2\int_{1/3}^{1/2}\frac{f(x)v(x)}{t(x)}
+           \int_{b(x)}^{1/2} f(y)v(y)^2t(y)\,dy\,dx .
+                                                                     \tag{23}
+\]
+Indeed for each **ordered** pair of dyads $A\le A'$ use (15) on $D_A$ only. The error multiplied by $gD_{A'}/W$ contributes $O_N(nL^{-N})$ by Cauchy, (8), $D_{A'}\le P_B$ and $1/W\ll P_B^{-1}L^{O(1)}$. For the main term apply (8) with the **true** triple $D_{A'}$ and multiplier $Y_A/W$. Consequently
+\[
+ \sum_k\frac{g(k)D_A(k)D_{A'}(k)}{W(k)}
+       \le (1+\eta_n)c_A\int_J\frac{\delta(k)Y_A(k)Y_{A'}(k)}{W(k)}dk
+                                  +O_N(nL^{-N}).                    \tag{24}
+\]
+Reverse the roles for $A>A'$. Subtracting $\mathcal P$ after summation introduces the kernel
+\[
+          \min(v_A^2,v_{A'}^2)
+                   \quad\hbox{in place of}\quad v_Av_{A'} .
+\]
+The uniform $O(\eta_n)$ loss and passage to the limit are controlled by (21) since the new kernel is no larger. On the limiting domain $y\le y'$ the kernel equals $v(y)^2$, and integration of $f(y')$ gives $t(y)$. This proves (23), including the factor two by symmetry. No independence of the two triples was used. As in (14) the constant does not suffice for (6).
+
+Now remove from $\mathcal Q$ any pairs with $|\log_n(a/b)|\le\epsilon$, where $b$ is the second triple's larger short label. Their total contribution is
+\[
+                       O\big((\sqrt\epsilon+o_\epsilon(1))M\big).
+                                                                     \tag{25}
+\]
+To prove this use (24) on all dyad pairs meeting the stated strip. For $n$ large at fixed $\epsilon$ they lie in $|y-y'|\le2\epsilon$. Bound the inner integral in (23), now with $v(y)^2$ replaced by $c_y$, by a constant times
+\[
+ \int_0^{1/2-b(x)} \frac{\min(\epsilon,z)}z\,dz
+   \ll
+   \begin{cases}
+       1/2-x,& 1/2-x\le\epsilon,\\
+       \epsilon(1+\log((1/2-x)/\epsilon)),&1/2-x>\epsilon.
+   \end{cases}
+\]
+Since the outer density is $\ll(1/2-x)^{-3/2}$, the total is $O(\sqrt\epsilon)$. This proves (25) by the same domination as for (23).
+
+After (22) and (25) we may work on a fixed interior region with $a,b$ mutually separated by a power, and each larger by a power than both $m,u$, since $1/2\le m/u\le2$. Similarly $h,j$ are separated by a power. We can also remove $|m-u|\le P_B L^{-C}$ on the dyad $B$ at $o(M)$ cost for any sufficiently large fixed $C$. In fact there are at most $1+2P_BL^{-C}$ values of $u$ per first triple and each gives at most one second triple. Now $1/W\ll P_B^{-1}L^{3}$ uniformly and $\sum_{k\in J}gD\ll n$ by (8), (9) and the bound on $Y$. The contribution is $\ll(n^{-1/3}+L^{-C})nL^3=o(M)$ for $C>5$.
+
+Thus off a set with arbitrarily small positive cost the two-edge test is for
+\[
+       u a h-m b j=(u-m)n
+\]
+with six different primes in **five** scale groups. Only $m,u$ need share their exponent of size. Their difference can be assumed large on the logarithmic scale. Exact unit, centrality and sieve requirements from (4) are still present.
+
+
+## 7. A relative allowance of $0.0045$ by averaging separately over the larger label
+
+This is a different choice of the **positive statistic** in (4). The changes are a fixed finite partition of the larger short label and a Rosser weight on each part. The fixed-target input now includes three_parts (12)〔W16330〕, proved by prime Kloosterman completion and Dirichlet GRH. The numerical improvement below does not assert the same improved allowance for the original weight of (7).
+
+Use the continuous function
+\[
+         d(x,y)=\frac13+\frac{5y}{12}-x+
+                              \frac{(1/2-2y+x)_+}{6}.             \tag{26}
+\]
+Fix small $\epsilon>0$ and partition $[2/5+\epsilon,1/2-\epsilon]$ into finitely many intervals $I$ of length at most $\epsilon$. Use disjoint half-open intervals, assigning the very last endpoint either way. On each $k$ dyad put $x_B=1-\log_n B$. Retain only dyads with $x_B\ge1/3+\epsilon$ and only pairs $(B,I)$ with $\inf I\ge x_B+\epsilon$. For fixed $\epsilon$ the original label caps will then be automatic for large $n$ except for the central interval, which is always imposed. Write $D_I,Y_I$ for the restrictions to $\log_n a\in I$. For each retained pair set
+\[
+          d_{B,I}=\min_{y\in\bar I}d(x_B,y)-\epsilon^2,\qquad
+                          Y_*=n^{d_{B,I}} .
+\]
+Use $w,Z,C_w$ from §2. Use upper Rosser coefficients $\lambda^+(l)$ as in three_parts (14)〔W16330〕 with level $Y_*$, on the primes $\ell$ outside $n$ with $w<\ell<Y_*^{1/2}$. Define the weight and density in this pair by
+\[
+ g_I(k)=1_{(k,n)=1,\ P^-(k)>w}\sum_{l\mid k}\lambda^+(l),\quad
+ \delta_I=C_w^{-1}\sum_l\lambda^+(l)/l,\quad c_I(k)=\delta_I\log k .
+                                                                     \tag{27}
+\]
+Here $g_I$ is nonnegative and $g_I P=P$. The upper and lower bounds of [Kumchev–Tolev (4.19)](https://arxiv.org/pdf/math/0412220#page=33), with the same argument as in three_parts §6〔W16330〕, applied with local density $1/\ell$, give
+\[
+       \frac{2e^{-\gamma}+o(1)}{d_{B,I} L}
+          \le\delta_I\le\frac{2+o(1)}{d_{B,I} L}.                 \tag{28}
+\]
+The omitted primes $\ell\le w$ and $\ell\mid n$ are accounted for by $C_w$ exactly up to a $1+o(1)$ factor. In particular $c_I$ is bounded and bounded away from one from above uniformly over all these dyads.
+
+The three formulas (8) hold on a retained pair with $g_I,\delta_I,D_I,Y_I$ in place of $g,\delta,D,Y$. For the first line, expand the pre-sieve as in §2; its rounding error is $\ll Y_* Z n^{o(1)}\ll n^{1/3}$. For the mixed line, truncate the pre-sieve outside $n$ using (10), permitted by the divisor envelope and $D_I\le P_B$. On dyads of $m,a$ within the allowed scales apply three_parts (12)〔W16330〕 with $p_0=m,\ r=a,\ s=h$. In its allocation one may reduce $G,V$ by $\epsilon^2/10$ and use $d_{B,I}$ as level exponent. The exponent of each actual label differs from its fixed-ratio representative by $O(1/L)$, and (26) has bounded one-sided derivatives. Thus all inequalities have fixed slack, including the residual upper bound, into which the extra pre-sieve divisor at most $Z=n^{o(1)}$ is placed. Its prime support is disjoint from the Rosser primes. The signed coefficients may be chosen jointly by (12). A cutoff on $k$ is a row interval on $h$, so partial summation permits the stated multipliers.
+
+The principal coefficient at $m$ is, up to $O_N(m^{-1}L^{-N})$ for every fixed $N$,
+\[
+       \frac1{m-1}
+       \prod_{\ell\le w,\ \ell\nmid n}\left(1-\frac1{\ell-1}\right)
+                \sum_l\frac{\lambda^+(l)}{\varphi(l)}
+                       =\frac{\Sigma\delta_I}m+O_N(m^{-1}L^{-N}).
+\]
+As before all primes of $l$ exceed $w$, so replacement of $1/\varphi(l)$ by $1/l$ is valid even with an absolute bound on the coefficients. The remaining two prime measures and the integral give $Y_I$ by the argument in §2.1. This proves the needed version of (8), with errors uniform at fixed $\epsilon$.
+
+Define
+\[
+ \begin{split}
+ W_I&=(Y_I+Y_0/L)c_I/\sqrt{c_I-1},\\
+ \mathcal P_\epsilon'&=\sum_{B,I}\int_{[B,2B)\cap J}
+                                 \delta_I Y_I^2/W_I\,dk,\\
+ \mathcal Q_\epsilon'&=\sum_{B,I}
+       \sum_{k\in [B,2B)\cap J}\frac{g_I(k)}{W_I(k)}
+          \#\{\text{ordered pairs in (4) with }
+                                  \log_n a,\log_n b\in I\}.
+ \end{split}                                                        \tag{29}
+\]
+The six distinct prime conditions, units and central windows remain unchanged. All sums over $(B,I)$ use just the retained pairs. Use Cauchy on the **direct sum** of these spaces. Primality of $k$ in the original count is used once per label part; it is not required in $\mathcal Q_\epsilon'$. Formula (5) now gives
+\[
+ C-KM\le 2\sqrt{(\mathcal P_\epsilon'+o_\epsilon(M))
+               (\mathcal Q_\epsilon'-\mathcal P_\epsilon'+o_\epsilon(M))}
+                     +O(\epsilon\log(1/\epsilon))M+o_\epsilon(M).
+                                                                     \tag{30}
+\]
+Here $o_\epsilon(M)$ means $o(M)$ for each fixed $\epsilon$. For the removed region, majorize $P(k)$ by the original $g(k)$ and use (8) with the corresponding restrictions, which are a fixed number of intervals in $m,a$ on each $k$ dyad for fixed $\epsilon$. After normalization, (9) and (13) bound the result by the integral of $O((1/2-x)^{-1})$ over the deleted part of the triangle. Its section away from $x<1/3+2\epsilon$ has length $O(\min(\epsilon,1/2-x))$ up to $O(1/L)$ endpoint shifts. The moving cap satisfies $1/2-x\gg L^{-1/3}$ and the contribution on $x>1/2-O(\epsilon)$ is $O(\epsilon)$ even with the clipped interval. Thus this cost is as in (30). The main term on the retained set is no greater than $KM+o(M)$ by nonnegativity. All other steps in (11)–(13) apply unchanged; the finitely many regularizers cost $o_\epsilon(M)$ in total.
+
+In the order $n\to\infty$ then $\epsilon\downarrow0$ the upper limit of $\mathcal P_\epsilon'/M$ is at most
+\[
+ \mathcal I_d
+ =\int_{1/3}^{1/2}\int_{\max(x,2/5)}^{1/2}
+       \frac{1}{x(1-x)y(1-y)}
+                   \sqrt{\frac{2(1-x)}{d(x,y)}-1}\,dy\,dx .
+                                                                     \tag{31}
+\]
+Indeed use (28) and the computation (13) on each part; the level differs from the continuous value by $O(\epsilon)+O(1/L)$ uniformly, and is bounded below by a positive constant. The right side is less than $.58603$. Hence a sufficient upper criterion is
+\[
+ \boxed{\displaystyle
+       \limsup_{\epsilon\downarrow0}\ \limsup_{\substack{n\to\infty\\2\mid n}}
+                 \frac{\mathcal Q_\epsilon'}{\mathcal P_\epsilon'}
+                         \le1.0045 .}                              \tag{32}
+\]
+The positive denominator is $\gg M$ at all sufficiently small fixed $\epsilon$, by (28) and the part of a fixed interior rectangle retained. We have $2\sqrt{.0045}\cdot .58603<.07894$. Thus the threshold in (32) has strict numerical slack and applying (30) to just one sufficiently fine fixed partition would also suffice. This result is a reduction. The relative bound in (32) itself has not been proved.
+
+For the modified weight one still has (24) on each pair for the larger-label dyads there: (15) uses only rough support and divisor-power moment bounds for the outer $g$. Its proof applies as written to (27), and (8) holds with additional interval cuts on $a$. Thus the modified statistic has order $O_\epsilon(M)$ for each fixed partition. Moreover any further smaller strip $|\log_n(a/b)|\le\epsilon'$ has cost $O_\epsilon(\epsilon')M+o_{\epsilon,\epsilon'}(M)$ in (29). Indeed $c_y$ is bounded on the retained compact region, and the limiting interval $I$ has fixed positive length. Apply (24) just to dyad pairs meeting the smaller strip and integrate as in (25). This permits power separation of the two larger labels at a smaller fixed scale, after selecting the first partition.
+
+### 7.1. Quantitative verification and two conditional alternatives
+
+The integer certificate box_certificate.py〔W16240〕 uses a square grid of denominator 3000. On a cell starting at $(i/N,j/N)$, use the left endpoints in $f(x)f(y)$, the right endpoint in $x$ and the left endpoint in $y$ for the square root. These give upper bounds because $d$ increases in $y$ and each branch has $-\partial_x d\ge5/6$, with $d<1/3$ on the region. A diagonal cell has half its square area. Round each square root and each area contribution strictly upwards in units $10^{-18}$. This gives $\mathcal I_d<.586027807$, and the script checks the strict squared margin against $.07894$. Its arithmetic also gives the following variants.
+
+* Taking the additional spectral input h09 (17)〔W16296〕, including its integer-base form as in §44 there, the allowed residual exponent at every absorbed base $a\le y$ is $(1-y-7/64)/4$ with a fixed inward margin. Indeed $2y+a>1+7/64$ throughout the original region. With the two parts in h09 §45〔W16296〕 and no $w$ factor, the level in (26) can be replaced by $d_{\rm A}=y-x+(1-y-7/64)/4$. The projection (157) there is needed for separated coefficients, so one uses exactly the Rosser allocation, order truncation, coloring and rank comparisons of §45.2 there. Presieve primes are disjoint and their $n^{o(1)}$ divisors are included in the residual part. The same calculation gives $\mathcal I_{d_{\rm A}}<.498905$ and a sufficient allowance of $.0062$.
+* Also taking h09 (155)〔W16296〕, use $d_{\rm S}=d_{\rm A}+7/256$ where $x\ge17/37$ or $y\ge.4799$. Elsewhere keep $d_{\rm A}$. To avoid the two transition lines use the smaller level in a band of width $\epsilon$ around each. This has no cost in the limiting integral. On grid cells use the higher level only if the **lower** endpoint in $x$ or $y$ already meets the corresponding threshold. The resulting bound is $\mathcal I_{d_{\rm S}}<.486763$, with a sufficient allowance of $.0065$.
+
+These last two thresholds are conditional on the indicated spectral estimates as additional proof inputs. They correspond to their own statistics in (29), each with its own weights. They must not be added together or used for (6). The first threshold in (32) uses neither spectral input.
+
+

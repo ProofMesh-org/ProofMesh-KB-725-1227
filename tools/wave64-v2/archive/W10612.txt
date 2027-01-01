@@ -1,0 +1,323 @@
+# w08/s02　同阶预解式共用一个半群，二次门槛的解析延拓
+
+沿 h06_fejer〔W10536〕 的标量核和 frp03_D6_fejer〔W10896〕 的缩放、相对误差。这里用同一阶在所有尺度的 Laplace 核只付一次边界参数的代价。第二个节省来自对不同阶的联合方向直接取 Cauchy，避开逐阶绝对相加的一次幂损失。本文仍只证明带原算术输入的改权探测。
+
+## 1　命题与参数
+
+复交换含幺 Banach 代数，$\|1\|=1$，连续半范数 $p\le\|\cdot\|$ 满足 $p(XY)\le\|X\|p(Y)$。固定 $C,C_0\ge1$。$H$ 在 $|z|\le4T$ 的邻域解析，$\|H(z)\|,\|H'(z)\|\le e^{C(1+|z|)}$。记
+$$
+ V=1+H-H(0),\quad U=H',\quad b_{d-1}=[z^{d-1}]U/V .
+$$
+设 $A_{d-1}$ 增生，即 $\|\exp(-tA_{d-1})\|\le1$ 对 $t\ge0$，且
+$$
+ p(H(0)-1)\le e^{-m},\qquad
+ p(A_{d-1}-b_{d-1})\le e^{-m} C_0^d\qquad(1\le d\le m).
+ \tag{E1}
+$$
+这里用固定初始半径，恰为 frp03 (F1)。则存在 $K_{C,C_0}$，使充分大 T 时
+$$
+ m\ge K_{C,C_0} T^2(\log T)^4
+ \quad\Longrightarrow\quad
+ p\left(H(T)\exp\left(-\sum_{j=0}^n\frac{T^{j+1}}{j+1}A_j\right)-1\right)
+ \le e^{-n/100},\qquad n\asymp_C T^2(\log T)^3 .
+ \tag{E2}
+$$
+
+取 $L=10C(T+1),\ D=\lceil10^6 L\rceil,\ r=1.1T$。由小圆 $|z|\le(4e^{2C})^{-1}$ 上 $\|V-1\|\le1/4$ 可取常数 $B=B_C\ge2$ 使 $\|b_{d-1}\|\le B^d$。尺度 $s$ 从 $(2B)^{-1}$ 起按比 $e^{1/D}$ 增至 $2T$，末段必要时缩短。记
+$$
+ t_{s,d}=s^d/D,\quad R_{s,d}=(1+t_{s,d}A_{d-1})^{-1},
+ \quad \eta_d=\frac{c^2 d}{D^2\log D},
+ \quad \eta_0=D^{-12},\qquad 1\le d\le D .
+$$
+$c>0$ 是稍后选定的充分小绝对常数。每枚 R 为收缩元，由密度 $t^{-1}e^{-x/t}$ 在 $x\ge0$ 对 $e^{-xA}$ 的积分得到。关键预算为
+$$
+ \sum_d\eta_d^{-1}\ll_c D^2(\log D)^2,\quad
+ \sum_d \eta_d D^2/d^2\le 2c^2,\quad
+ \sum_d\eta_d D/d=c^2/\log D,\quad
+ \max_d\eta_d=c^2/(D\log D).
+ \tag{E3}
+$$
+
+## 2　同阶原范数只付一个频率参数
+
+固定 d，省略下标 d，令 $u=(u_s)_s\in\mathbb C^{|\mathcal S|},\ a=\sum_s |u_s|$，
+$$
+ \lambda_s(\xi)=(1+i t_s\xi)^{-1},\quad
+ h(u)=\sup_{\xi\in\mathbb R\cup\{\infty\}}\Re\sum_s u_s\lambda_s(\xi).
+$$
+$\lambda_s(\infty)=0$，故 $h\ge0$。若 $t_-,t_+$ 为该组最小、最大 t，则
+$$
+ \left\|\exp\left(\sum_su_sR_s\right)\right\|
+ \le e^{h(u)}\big(1+C_1 a(t_+/t_-)^{1/4}\big).
+ \tag{E4}
+$$
+为证此式，令 $k=\sum_su_s t_s^{-1}e^{-x/t_s}1_{x\ge0}$，$\phi=\sum_{q\ge1} k^{*q}/q!$。它在 $L^1$ 收敛，$\delta_0+\phi\,dx$ 对半群积分就是待估指数。其连续部分 Fourier 变换
+$$
+ \widehat\phi(\xi)=e^{F(\xi)}-1,\qquad F=\sum_su_s\lambda_s(\xi).
+$$
+由指数线段积分及乘法求导，
+$$
+ |\widehat\phi|\le e^{h(u)}|F|,\qquad
+ |\widehat\phi'|\le e^{h(u)}|F'|.
+$$
+故 Plancherel 及缩放给 $\|\phi\|_2\ll e^h a t_-^{-1/2},\ \|x\phi\|_2\ll e^h a t_+^{1/2}$。这些式子也可先用 $k,xk\in L^1\cap L^2$ 和 Young 不等式确认卷积级数的二范数收敛。按长度 $(t_-t_+)^{1/2}$ 截开，两端分别对 $\phi$ 及 $x\phi$ 用 Cauchy，得 $\|\phi\|_1\ll e^h a (t_+/t_-)^{1/4}$。证毕。此处没有假设代数为 Hilbert 空间，也没有假设任意有界全纯函数的算子范数估计。
+
+每组取共同有限网 $\mathcal T_d$，含 $0,\infty$，满足 $|\mathcal T_d|\le D^{24}$ 且对任何 $\xi$ 有一网点 $\xi'$ 使 $\max_s|\lambda_s(\xi)-\lambda_s(\xi')|\le 2D^{-20}$。只需在 $D^{-20}/t_+\le|\xi|\le D^{20}/t_-$ 取对数步长 $D^{-20}$，因对 $\log|\xi|$ 的导数模长 $\le1$，且 $\log(t_+/t_-)=O_C(D\log D)$。记
+$$
+ \Phi_d(u)=\frac1{\eta_d}\log\left(\frac1{|\mathcal T_d|}
+    \sum_{\xi'\in\mathcal T_d} \exp\left(\eta_d\Re\sum_su_s\lambda_s(\xi')\right)\right)
+       +\eta_0\sum_s|u_s|^2 .
+$$
+于是 $\Phi_d(0)=0$，
+$$
+ \Phi_d(u)\ge h(u)-2D^{-20}a-24\eta_d^{-1}\log D+\eta_0 \sum_s|u_s|^2.
+$$
+由 (E4)，扣去 $\Phi_d$ 后的对数上界至多
+$$
+ O_C(D\log D)+24\eta_d^{-1}\log D-\tfrac12\eta_0\sum_s|u_s|^2,
+$$
+因 $a\le D(\sum|u_s|^2)^{1/2}$，$2D^{-20}a+\log(1+C_1a)$ 由半个二次项与 $O(\log D)$ 控制。各组交换可乘，写 $\Phi=\sum_d\Phi_d$，得
+$$
+ \left\|e^{-\Phi(u)}\exp\left(\sum_{s,d}u_{s,d}R_{s,d}\right)\right\|
+ \le\exp\{C_2 D^2(\log D)^3-\tfrac12\eta_0 |u|^2\}.
+ \tag{E5}
+$$
+$C_2$ 可依 C 与固定 c。这一步节省整个尺度个数。
+
+## 3　共同极值，定向矩与重复坐标
+
+取 $n=\lceil 10^4(1+C_2)D^2(\log D)^3\rceil$，(E2) 中 K 取大，保证 $m\ge100n\log(2Br C_0)$。将证
+$$
+                   p(r^jb_j)\le e^{n/100}\qquad(0\le j\le n).
+ \tag{E6}
+$$
+否则取
+$$
+ S=\max_{u,\ 0\le j\le n}e^{-\Phi(u)}
+     p\left(\exp\left(\sum_{s,d}u_{s,d}R_{s,d}\right)r^j b_j\right)> e^{n/100}.
+$$
+(E5) 保证最大值在有限点达到，记极值为 $u,j_*$。置
+$$
+ W=S^{-1}e^{-\Phi(u)}\exp\left(\sum u_{s,d}R_{s,d}\right),\quad
+ X_j=W r^j b_j,\qquad
+ d\Phi(u)[v]=\Re\sum \lambda_{s,d}v_{s,d}.
+$$
+此处无自变量的 $\lambda_{s,d}$ 指实微分给出的复数，与 §2 的网点值区分。由极值及 (E5)，
+$$
+ p(X_j)\le1,\quad p(X_{j_*})=1,\quad
+ \|W\|\le e^{-n/110},\qquad\|X_j\|\le e^{m/20}.
+$$
+固定同一 s，略去 s 记 $E_d=R_{s,d}-\lambda_{s,d}$。只在此格调 $v_d$，则 $\Phi_d$ 的首项沿实直线的二阶导数为 $\eta_d$ 倍 $\Re(v_d\lambda_s(\xi'))$ 在指数倾斜分布中的方差，至多 $\eta_d|v_d|^2$。二次项二阶导数为 $2\eta_0|v_d|^2$。从极值性得
+$$
+       p\left(\exp\left(\sum_d v_d E_d\right)X_j\right)
+       \le \exp\left(2\sum_d\eta_d |v_d|^2\right)
+       \qquad(v\in\mathbb C^D).
+ \tag{E7}
+$$
+此处只用同格的扰动，极值点则全格共用。特别 $p(E_dX_j)\le C_3\sqrt{\eta_d}$，$|\lambda_{s,d}|\le1+C_3\sqrt{\eta_d}$，故 $\|E_d\|\le3$。
+
+对 $Y=\sum_d y_d E_d,\ \sigma^2=\sum_d\eta_d|y_d|^2$，任意 $a,b\ge0$ 及任意可重复的 $d_i$，有
+$$
+ p\left(Y^a E_{d_1}\cdots E_{d_b}X_j\right)
+ \le (C_3\sqrt a\,\sigma)^a
+                \prod_{i=1}^b C_3\sqrt{b\,\eta_{d_i}} .
+ \tag{E8}
+$$
+空幂按 1。确实在 (E7) 取 $v=t y+\sum_{i=1}^b w_i e_{d_i}$，$e_d$ 为坐标向量。取 $|t|=\sqrt a/\sigma,\ |w_i|=1/\sqrt{b\eta_{d_i}}$，删去无关变量；若 $\sigma=0,a>0$ 则直接为零。加权二范数至多 $\sqrt a+\sqrt b$，故指数上界 $e^{4(a+b)}$。按复变量 $t^a\prod w_i$ 做 Cauchy，系数须乘 $a!\le a^a$。这给出 (E8)，常数可取 $C_3=e^4$。对 p 的 Cauchy 可直接按连续半范数取积分，或用 Hahn–Banach。
+
+## 4　非线性逆元的方向估计
+
+固定格点 s，暂设全部 $|\lambda_d|\ge1/100$。令
+$$
+ \mu_d=D(\lambda_d^{-1}-1),\quad \Delta_d=s^d b_{d-1}-\mu_d,\quad
+ F_d=(1+s^d b_{d-1}/D) R_{s,d}-1 .
+$$
+由 (E1) 有 $p(F_d)\le e^{-.9m}$。以下用辅助形式变量 w，记
+$$
+ h_d(w)=D\sum_{b\ge1}\frac{(-wE_d)^b}{\lambda_d^{b+1}},\qquad
+ Q=\lceil 1000D\log D\rceil,\qquad
+ [\![F]\!]=\sum_{q=0}^Q [w^q]F.
+$$
+对任意复数 $|z_d|\le1$，令 $G(w)=\sum_{d=1}^D(z_d/d)h_d(w)$。选定一个充分小的绝对 c 后，所有这些 $z_d$、所有 $j\le n$ 和当前格点均有
+$$
+ p\big([\![G]\!]X_j\big)\le 10^{-9},\qquad
+ p\big([\![e^G-1]\!]X_j\big)\le10^{-9}.
+ \tag{E9}
+$$
+
+**证明。** 写 $G=wY+\sum_{b\ge2}w^b H_b$。$Y=\sum y_d E_d$ 的 $|y_d|\le10^4 D/d$，故 (E3) 给 $\sigma\le 2\cdot10^4 c$。在 $H_b$ 内 $E_d^b$ 的系数至多 $100^{b+1} D/d$。考虑 $e^G$ 的一项
+$$
+              \frac{Y^a}{a!}\frac{H_{b_1}\cdots H_{b_h}}{h!},
+ \qquad b_i\ge2,\quad b=\sum_i b_i,\qquad 1\le a+b\le Q .
+$$
+左乘 $X_j$ 后，按 (E8)，线性部分支付 $(C_4 c/\sqrt a)^a$，空幂仍为 1。对每份 $H_{b_i}$ 合并 d 后费用至多
+$$
+ \sum_d 100^{b_i+1}\frac Dd (C_3\sqrt{b\eta_d})^{b_i}
+ \le C_5^{b_i} b\left(\sum_d\frac{D\eta_d}d\right)
+               (\sqrt{b\max\eta_d})^{b_i-2}.
+$$
+于是 $h\ge1$ 时全部高次部分连上 $1/h!$ 合计至多
+$$
+ C_5^b\frac{(b c^2/\log D)^h}{h!}
+                 (32 c)^{b-2h}\le (C_6 c)^b .
+$$
+这里 $b\le Q$ 和 $(b/h)^h\le e^{b/e}$ 足够。对固定 b，全部有序拆分至多 $2^b$ 项，$b=0$ 时只留 1。合并 a、b 后，除常数项外的总价被
+$$
+ \left(1+\sum_{a\ge1}(C_4 c/\sqrt a)^a\right)
+ \left(1+\sum_{b\ge1}(2C_6 c)^b\right)-1
+$$
+控制。取 c 充分小。只取 $a+h=1$ 即得第一式。证毕。
+
+**截断回代。** 如 $1\le k\le D,\ \sum_i d_i\le D$，则
+$$
+ p\left(\left\{\prod_{i=1}^k\Delta_{d_i}
+       -[\![\prod_{i=1}^k h_{d_i}(w)]\!]\right\}X_j\right)\le D^{-100D}.
+ \tag{E10}
+$$
+这里没有假定 $\|A_j\|$ 有界。恒等式为
+$$
+ \Delta_d= -D E_d/\lambda_d^2-E_d\Delta_d/\lambda_d+(D/\lambda_d)F_d .
+$$
+每次只代首个未消掉的 $\Delta$。有 F 就停，所有 $\Delta$ 用尽就停，或到 Q 次就停。无 F 且已用尽者恰是 (E10) 中的形式截断，包括恰好第 Q 次用尽的分支。其余项中任何剩余子积的原范数至多
+$\prod_i((2TB)^{d_i}+101D)\le D^{4D}$。分支数至多 $3^{Q+1}$，每条标量至多 $10^{4Q}D^k$。出现 F 的分支用该份 F 的 p、其余因子的原范数，合计 $\le 3^{2Q+1}10^{4Q}D^{5D}\exp(m/20-.9m)\le e^{-m/2}$。无 F 且仍有余项的分支持有 Q 份 E，按 (E8) 代价至多
+$$
+ 3^{Q+1}10^{4Q} D^{5D}(C_3\sqrt{Q\max\eta_d})^Q
+ \le D^{-200D}.
+$$
+最后用 $Q\max\eta_d\le1001 c^2$，需要时再减小绝对 c。于是 (E10) 得证。
+
+## 5　Fejér 排零只用方向估计
+
+取 $|f|\le p$ 的复线性泛函，$f(X_{j_*})=1$。置 $g(z)=f(V(z)X_{j_*})$，则 $g(0)=1,\ |g|\le e^L$ 于 $|z|\le4T$。记
+$$
+ P_s(z)=\sum_{d=1}^D \frac{\mu_d}d(z/s)^d,\qquad
+ \mathcal E_s(z)=V(z)e^{-P_s(z)}-1 .
+$$
+由 $\log V$ 在 0 的形式系数 $b_{d-1}/d$，有
+$$
+ \mathcal E_s(s\zeta)=
+        \exp\left(\sum_{d=1}^D\frac{\zeta^d}{d}\Delta_d\right)-1
+             \pmod{\zeta^{D+1}}.
+$$
+令 $J(\zeta)=[\![e^G-1]\!]$，$G$ 中取 $z_d=\zeta^d$。由 (E9)，$p(J(\zeta)X_j)\le 10^{-9}$ 于 $|\zeta|\le1$。对前 D 阶，(E10) 给出
+$$
+ \sum_{d=1}^D p\left(([\zeta^d](\mathcal E_s(s\zeta)-J(\zeta)))X_j\right)
+ \le D^{-100D}\exp\left(\sum_{d=1}^D1/d\right)\le D^{-90D}.
+$$
+记 $K_j(\zeta)$ 为 $J(\zeta)X_j$ 加上此处差的前 D 项多项式。则 $K_j(0)=0$，且
+$$
+ K_j(\zeta)=\mathcal E_s(s\zeta)X_j\bmod\zeta^{D+1},\qquad
+ p(K_j(\zeta))\le 2\cdot10^{-9}\quad (|\zeta|\le1).
+ \tag{E11}
+$$
+所以 $\epsilon(\zeta)=\log(1+f(K_{j_*}(\zeta)))$ 为解析函数，
+$$
+ \sup_{|\zeta|\le1}|\epsilon(\zeta)|\le 4\cdot10^{-9},\qquad
+ s^d[z^d]\log g =\mu_d/d+\epsilon_d\qquad(1\le d\le D),
+ \quad\epsilon_d=[\zeta^d]\epsilon .
+ \tag{E12}
+$$
+这里保留高次多项式的余项以保证圆盘上界，直接把 $J$ 截到 D 阶未必有同样上界。
+
+另一方面 (E9) 第一式及 (E10) 中 $k=1$ 的情况允许各 d 独立选相位，给
+$$
+ \sum_{d=1}^D\frac1d |f(\Delta_d X_{j_*})|\le 2\cdot10^{-9}.
+$$
+由 $|f(e^{-t A_{d-1}} X_{j_*})|\le1$ 在 $t=0$ 的右导数，$\Re f(A_{d-1}X_{j_*})\ge0$。再用 (E1) 与 $\|X_{j_*}\|\le e^{m/20}$ 得
+$$
+                   \sum_{d=1}^D(-\Re\mu_d)_+\le 3\cdot10^{-9} D .
+ \tag{E13}
+$$
+
+列 $|z|\le3T$ 内 g 的零点 $\alpha$，含重数。逐个除半径 $4T$ 的 Blaschke 因子后在 0 取值，个数 $\le L/\log(4/3)\le4L$。除去 $\prod_\alpha(1-z/\alpha)$ 后所得函数在 $4T$ 圆上模长 $\le e^L3^{4L}\le e^{6L}$，于半径 $3T$ 闭盘无零。其对数系数的模长至多 $12L(3T)^{-d}$，用 $6L$ 减该对数的实部后取 Fourier 系数即可。如最近零点 $\alpha_0=u e^{i\theta}$ 有 $u\le s$，由 (E12)
+$$
+ \Re\sum_\alpha(u/\alpha)^d\le
+    12Ld(2/3)^d +(-\Re\mu_d)_+ - (u/s)^d d\Re\epsilon_d.
+$$
+取 $w_d=1-d/(D+1)$，乘非负权 $w_d(1+\cos d\theta)$ 后相加。前两项按 (E13) 合计至多 $144L+6\cdot10^{-9} D$。最后一项须保留符号。令 $P(\zeta)=\sum_{d=1}^D w_d\epsilon_d\zeta^d$，它是 $\epsilon$ 的 Fejér 平均，故 $\|P\|_{\infty,1}\le4\cdot10^{-9}$。由倒序多项式及半径 $1/D$ 的 Cauchy 圆，$\|P'\|_{\infty,1}\le4e\cdot10^{-9}D$。在 $\zeta=u/s,(u/s)e^{\pm i\theta}$ 用 $\zeta P'(\zeta)$ 得最后一项总价 $\le8e\cdot10^{-9}D$。因此全右侧 $<D/100$。
+
+每个 $w=u/\alpha$ 的左侧贡献为
+$$
+ \Re\big(F_D(w)+\tfrac12 F_D(we^{i\theta})
+                    +\tfrac12 F_D(we^{-i\theta})\big),\quad
+ F_D(w)=\sum_{d=1}^D w_d w^d .
+$$
+由 $1+2\Re F_D\ge0$ 于闭单位盘，单个贡献 $\ge-1$，最近零点还多给至少 $D/4$。故总和 $\ge D/4-4L>D/100$，矛盾。于是 g 在半径 s 闭盘无零。再由 (E12) 与上述零点展开，
+$$
+ |\mu_d|\le12Ld(2/3)^d+4L+4\cdot10^{-9}d\le D/100,\qquad
+ |\lambda_d|\ge .99 .
+ \tag{E14}
+$$
+
+## 6　全部格点与高阶系数
+
+在最小格 $s=(2B)^{-1}$，
+$$
+ p((1-R_{s,d})X_{j_*})\le \frac{s^d}D
+       \left(\|b_{d-1}\|+\|X_{j_*}\|p(A_{d-1}-b_{d-1})\right)\le 1/D.
+$$
+由 (E8) 得 $|\lambda_{s,d}|\ge.99$。相邻两格 $s<s'$，设 $v=(s'/s)^d\le e$，有
+$$
+ R_{s,d}=R_{s',d}(v+(1-v)R_{s,d}).
+$$
+所以 $p(R_{s',d}X_{j_*})\ge p(R_{s,d}X_{j_*})/(2e-1)$。由前一格的 .99 与 (E8) 得下一格全部 $|\lambda_{s',d}|\ge1/100$，于是 (E14) 重新给 .99。极值从一开始就共用，不累加格间误差。
+
+在末格 $s=2T$，由 (E14)，在 $|z|\le1.5T$ 有
+$$
+ |P_s(z)|\le12L\sum_{d\ge1}2^{-d}
+        +4L\sum_{d\ge1}(3/4)^d/d+4\cdot10^{-9}\sum_{d\ge1}(3/4)^d
+ \le20L .
+$$
+于是 $\|\mathcal E_s\|\le e^{22L}$。前 D 阶用 (E11) 的 Cauchy 估计，余尾用该原范数估计，得
+$$
+ \sum_{d\ge1}r^d\max_{0\le j\le n}
+     p\left(([z^d]\mathcal E_s)X_j\right)
+ \le 2\cdot10^{-9}\sum_{d\ge1}(.55)^d+
+           e^{22L}\sum_{d>D}(1.1/1.5)^d<10^{-6}.
+$$
+由 $V\sum b_jz^j=U$，有
+$$
+ \sum_{j=0}^n X_j(z/r)^j=
+ WU(z)e^{-P_s(z)}
+ -\mathcal E_s(z)\sum_{j=0}^n X_j(z/r)^j\bmod z^{n+1}.
+$$
+取 $(z/r)^{j_*}$ 系数，$1=p(X_{j_*})\le e^{-n/110+21L}+10^{-6}$，矛盾，证得 (E6)。
+
+最后令 $P_n(z)=\sum_{j=0}^n A_j z^j$。对实 $0\le t\le T$，$Q_n=VP_n-U$ 的前 $n+1$ 项用 (E1) 和形式消去，余尾用 (E6) 及半径 r 的 Cauchy 估计。由 $p(A_j-b_j)\le e^{-.9m}$ 和 $p(A_j)\le2r^{-j}e^{n/100}$ 得
+$$
+ p(Q_n(t))\le 2(n+1)^2 e^L T^n e^{-.9m}
+      +5(n+1)e^{L+n/100}\sum_{k>n}(1/1.1)^k
+       \le e^{-n/20}.
+$$
+$K(t)=\exp(-\int_0^tP_n)$ 由增生及交换性收缩，$(VK)'=-Q_n K$，$V(0)=K(0)=1$。于是
+$p(H(T)K(T)-1)\le T e^{-n/20}+e^{-m}$。这证明 (E2)。
+
+## 7　整数应用
+
+取 chair/06 §§4–8〔W08508〕 的原算术输入，尤其 (11)–(16) 的单位卷积和初始比较。令 $L_{\rm ar}=\log N,\ l=\log L_{\rm ar},\ W_{\rm ar}=L_{\rm ar}^\zeta,\ B_{\rm ar}=|I|\Sigma(N)/W_{\rm ar}^2$，$0<\zeta<1$ 固定。参数取
+$$
+ J=l^{1/3},\quad\eta_{\rm ar}=l^{-1/8},\quad
+ m=\lfloor(\log l)/1000\rfloor,\quad
+ T=c_0\frac{\sqrt m}{(\log m)^2},\quad b=100\log T/T,\quad s=d_0/b ,
+$$
+$c_0>0$ 固定且充分小。这里 s 是伙伴参数，和前六节解析格点无关。06 的 H 满足 $\|H\|+\|H'\|\ll e^{6|z|}$，在原点某个固定半径 $2r_0<1/4$ 可取 $\|V^{-1}\|\le 2$。对 $Q=M_{1-z}/(1-z)$，$Q,Q^{-1}$ 在半径 $1/2$ 有界。先用 06 (15) 在较大圆取导，再用
+$V^{-1}-Q^{-1}=V^{-1}(Q-V)Q^{-1}$ 和半径 $r_0$ 的 Cauchy 公式，合 06 (16) 后改值的 $A_j$，得
+$$
+ p(H(0)-1)\ll\eta_{\rm ar}^{1/2},\qquad
+ p(A_j-b_j)\ll r_0^{-j}\eta_{\rm ar}^{1/2}+(m+1)\eta_{\rm ar}.
+$$
+因此 (E1) 成立，$C_0$ 固定。$e^{KT}=l^{o(1)}$ 对所有固定 K 成立，06 的筛、截断与撤核费用如 s02_fejer §5〔W10613〕 仍可用。
+
+特别核对 $n\asymp_C T^2(\log T)^3$ 已未必达到 06 旧稿选用的 $T^3$。在 $b\le v\le T$ 有
+$$
+ \Pr(1\le\mathrm{Pois}(Tv)\le n+1)
+ \ \ge\ 1-e^{-Tb}-T^2/(n+1)\ >1/2.
+$$
+故正字母的支配仍有 $e^{(T-1)v}/(2v)\ge T^{40}$。第一项带权范数可加，最大项补偿仍由 $4\eta_{\rm ar}^2\sum_{j\le n}T^{j+1}/(j+1)$ 覆盖。取 $r_0'=\lceil T\rceil$ 时，(E2) 余项在 06 (5)–(6) 的代价至多 $40 r_0'e^{-n/(100r_0')}\ll T^{-15}$。余下积分及两向抵消沿 06 §§4、8。若按新 s 预列伙伴，具备 06 的两向增量与绝对伙伴模估计、大素幂删价、真 PP 绝对改量上界，且 $|\theta|\ge c_1>0$ 固定，取 $d_0=d_0(c_1)>0$ 充分小，则逐充分大偶数
+$$
+ \boxed{\displaystyle
+ \sum_x|\Delta(x,N-x)|\gg_{c_1,C,C_0,\zeta}
+ B_{\rm ar}\frac{\log_2 L_{\rm ar}}{(\log_3 L_{\rm ar})^6}.}
+ \tag{E15}
+$$
+下标为迭代次数，平方因子来自 $(T/\log T)^2$。结论约束改权，未证真单位表关于独立中心的模估计。

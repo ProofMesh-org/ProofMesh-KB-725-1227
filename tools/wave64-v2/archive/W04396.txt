@@ -1,0 +1,1646 @@
+# E13 · Large prime dilations and a positive six-prime moment
+
+**Status on 2026-12-14.** The moment inequality (Q) below is open. I obtain its natural order of magnitude and a lower bound with the same main term, an optimized sufficient upper threshold, and an unconditional uniform row bound retaining the vanishing logarithmic width at the moving cutoff. Everything here is on paper. The exact frozen statement is in statement.txt〔W42052〕. I use the notation and elementary normalization in the audit〔W00001〕, including its GRH prime-counting input and multiplicative large sieve. All estimates below concern an individual even integer \(n\), uniformly as \(n\to\infty\).
+
+## 1. What must be bounded
+
+Let \(L=\log n,\ I=[n/3,2n/3]\cap{\mathbb Z},\ J=|I|,\ b=1/2-2L^{-1/3}\). Put
+\[
+ \Sigma=2C_2\prod_{\ell\mid n,\ \ell>2}\frac{\ell-1}{\ell-2},
+ \quad M=J\Sigma/L^2,\quad v=4e^{-2\gamma},
+ \qquad K=\log^22-\log^2(4/3).
+\]
+Products indexed by \(\ell\) run over primes. The right-hand side in the frozen statement is \((0.378v+o(1))M\). Define
+\[
+ F_s=2\#\{(r,p,q)\ {\rm primes}:\quad
+ n=pq+rs,\quad rs\in I,\quad
+ n^{1/3}<r<p\le n^b,\quad p>n^{2/5},\quad (rpqs,n)=1\}.
+\]
+Throughout, \(s\) is a positive integer. The original count is
+\[
+ C(n)=\sum_{s\ {\rm prime}}F_s+O(n^{2/3}).
+\]
+Indeed each companion \(q,s\) exceeds \(n^b\) when it is part of a prime factorization, and both short labels are uniquely determined. Equal labels would divide \(n\). The contribution removed by coprimality is bounded by summing multiples of the at most two prime divisors of \(n\) exceeding \(n^{1/3}\). Orienting by the smaller label \(r\) gives the factor 2. This uses the actual moving cutoff. The integer floors coincide with the integer tests in these formulas.
+
+Use dyadic blocks \(S_j=[S,2S)\), \(S=2^j\), meeting \([n^{1-b}/3,2n^{2/3}/3]\). Always sum over the whole selected blocks. Write
+\[
+ t=t_j=\log(n/S)/L,\quad x=1/2-t,\quad
+ d=d(t)=2\log\frac{1-\max(t,2/5)}{\max(t,2/5)},\quad
+ \pi=\pi(t)=\frac{x}{2(1-t)},\quad U=U(t)=\frac{d}{\sqrt{\pi(1-\pi)}} .
+\]
+Here \(1/3\le t\le b+O(1/L)\), \(x\gg L^{-1/3}\), \(d\asymp x\), \(\pi\asymp x\), \(U\asymp\sqrt{x}\). Local density and scale are
+\[
+ g(s)=1_{(s,n)=1}\prod_{\ell\mid s,\ \ell>2}\frac{\ell-1}{\ell-2},
+ \qquad G_s=\frac{M g(s)}{s\,t_j}.
+\]
+Omit terms with \(g(s)=0\) whenever dividing by \(G_s\).
+
+Take \(W_j(s)\) to be the explicit nonnegative Selberg square in §3. It equals 1 on all primes in its block. Define the raw moment
+\[
+ Q=\sum_j\sum_{s\in S_j}\frac{W_j(s)}{U(t_j)G_s}\,F_s^2,\qquad
+ a=\int_{1/3}^{1/2}\frac{d(t)}{t(1-t)}
+                    \sqrt{\frac{1-\pi(t)}{\pi(t)}}\,dt .
+\]
+The following single positive upper bound would suffice.
+\[
+ \boxed{\displaystyle\limsup_{2\mid n,\ n\to\infty} Q/M
+                  \ \le\ (1+31/10000)\,a.}\tag{Q}
+\]
+The tested variable \(s\) is unrestricted by primality. By §6 the square can be restricted to six **pairwise distinct** primes \(r,p,q,r',p',q'\), also coprime to \(s\). The simultaneous equations can then be replaced by
+\[
+        r'(n-pq)=r(n-p'q').
+\]
+Since \(r,r'\) are distinct primes, this forces the common quotient \(s=(n-pq)/r=(n-p'q')/r'\) to be integral. Retain the original windows, ordering and the weight \(4 W_j(s)/(U G_s)\) on each ordered sextuple. No averaging over \(n\) is involved.
+
+## 2. Uniform row bound, including the shrinking upper window
+
+I claim unconditionally
+\[
+                   0\le F_s\ll d(t_j)\,G_s.                         \tag{R}
+\]
+Write \(R=n/s\asymp n^t\). If \((s,n)>1\), both sides vanish. For \(t\le2/5\), sieve \(1\le r\le R\) and \(n-rs\) simultaneously, up to a small fixed power of \(R\), e.g. \(R^{1/65}\). Both are free of such prime factors on our support. There are one or two removed residue classes according as \(\ell\mid ns\) or \(\ell\nmid ns\). The elementary Selberg inequality from §3.3 of the audit gives
+\[
+ F_s\ll \Sigma g(s)R/L^2.
+\]
+There is at most one allowed \(p\) for fixed \(r,s\). Here \(d\) is bounded below.
+
+For \(t\ge2/5\) one can retain the factor \(d\) by sieving on a modular hyperbola. Cover the \(p\)-range from \(\max(n^{2/5},R/3)\) to \(n^b\) by \(O(1+xL)=O(dL)\) dyadic rectangles
+\[
+       P\le p<2P,\qquad n/(6P)\le q\le 2n/(3P).
+\]
+For each, begin with all integers \(p,q\) in the rectangle with \(pq\equiv n\bmod s\). The corresponding \(r=(n-pq)/s\) is integral. Enlarging the rectangle for an upper bound is harmless, even if this permits other signs of \(r\). Sieve out the prime divisors of \(pqr\) up to \(z=n^{1/2000}\). If \(h\) is squarefree, \(h\le n^{1/100}\), the number with \(h\mid pqr\) equals
+\[
+ X\rho(h)+O_\epsilon(hs^{1/2}n^\epsilon),\qquad
+ X=\frac{\varphi(s)}{s^2}\,{\rm area}(\text{rectangle}),
+\]
+where \(\rho\) is multiplicative and
+\[
+ \rho(\ell)=
+ \begin{cases}
+  1/\ell & \ell\mid s,\\
+  2/\ell-1/\ell^2 & \ell\mid n,\\
+  3/\ell-2/\ell^2 & \ell\nmid ns.
+ \end{cases}
+\]
+To check the estimate put \(h_1=(h,s)\), \(h_2=h/h_1\). At primes of \(h_1\) the two coordinates are units and the divisibility condition lifts the hyperbola to modulus \(m=s h_1\). For \(\ell\mid h_2\), the allowed pairs modulo \(\ell\) have \(pq=0\) or \(pq=n\). These sets coincide if \(\ell\mid n\). Their counts yield the last two displayed densities, with at most \(3^{\omega(h_2)}h_2\) pairs modulo \(h_2\). In each pair of classes, substitute \(p=a+h_2u,\ q=c+h_2v\). As \((m,h_2)=1\), translating \(u,v\) modulo \(m\) gives two intervals and product congruent to the unit \(n\overline{h_2}^2\bmod m\).
+
+For integer intervals of lengths \(A,B\le m\) the count on this hyperbola is \(\varphi(m)AB/m^2+O_\epsilon(m^{1/2+\epsilon})\). This follows by completing both interval sums and using the [Weil–Estermann bound, equation (1.4)](https://doi.org/10.1112/jlms.70291) for arbitrary modulus. More explicitly, the normalized Fourier coefficients of an interval are bounded by \(O((1+|k|)^{-1})\) for centered frequencies. Bound \((k,l,m)^{1/2}\) by the sum of \(\sqrt e\) over common divisors \(e\mid m\). For \(k,l\ne0\) the total frequency weight is \(O(\log^2(2m)\sum_{e\mid m}e^{-3/2})\). For exactly one zero frequency it is \(O(\log(2m)\sum_{e\mid m}e^{-1/2})\). The double zero gives the main term. Longer intervals are reduced by whole periods using the unit count in a residual interval with \(O(\tau(m))\) error. This adds \(O((1+(A+B)/m)\tau(m))\), harmless since here \(A+B\ll n^{3/5}\) and \(m\gg n^{1/2}\). Rounding interval lengths costs \(O(1+(A+B)/m)\) as well. Finally \(\varphi(s h_1)/(s h_1)^2=\varphi(s)/(h_1s^2)\), and \(h_2\sqrt{h_1}\le h\), as required.
+
+Use Selberg square coefficients of level \(D=n^{1/200}\) with primes at most \(z\). The elementary diagonalization in audit §3.3 applies to these multiplicative densities. The distribution of the squarefree divisor with independent prime probabilities \(\rho(\ell)\) has expected logarithm at most \((3+o(1))\log z\), so the Selberg main term is \(\ll X\prod_{\ell\le z}(1-\rho(\ell))\). The total remainder is
+\[
+ \ll_\epsilon D^4 s^{1/2} n^\epsilon \ll_\epsilon n^{0.32+\epsilon}=o(R/L^3).
+\]
+Removing \(\prod_{\ell\le z}(1-1/\ell)^3\) from the product produces the ordinary \(\Sigma\) factors away from \(s\). At \(\ell\mid s\) the additional ratio to the \(\Sigma\) factor is \(1/(1-2/\ell)\), which combines with \(\varphi(s)/s\) from \(X\) to give \(g(\ell)\). Thus each rectangle contributes \(\ll R\Sigma g(s)/L^3\). Summing the \(O(dL)\) rectangles proves (R). This argument only needs a fixed positive margin in \(R/\sqrt{s}\) on the upper portion of the exponent range.
+
+### 2.1. A uniform upper bound for much narrower tag rectangles
+
+Allow the labels in either order. For fixed \(0<\varepsilon<1/20\), suppose
+\[
+ n^{1/3}\le P\le\sqrt n,\qquad n^{2/5}\le T\le\sqrt n,\qquad
+ n^{-1/20+\varepsilon}\le w,v_0\le1.
+\]
+For every sufficiently large even \(n\), the number of prime quadruples
+\[
+ pq+rs=n,\quad rs\in I,\quad
+ P\le p\le(1+w)P,\quad T\le r\le(1+v_0)T
+\]
+is
+\[
+                  \ll_\varepsilon w v_0\,\frac{\Sigma n}{L^4}.       \tag{R'}
+\]
+No GRH is needed. This also allows intersections with the actual tag restrictions. Fix the prime \(s\asymp n/T\). Terms with \((s,n)>1\) in total cost \(O(n^{2/3})\), by counting multiples of large prime factors of \(n\), with bounded factorization multiplicity. Otherwise \(g(s)\ll1\). Divide the \(p\)-interval into \(O(w/\gamma)\) intervals of length at most \(\gamma P\), where \(\gamma=\min(w,v_0)\). On each, \(q=(n-rs)/p\) varies in an interval of length \(O(v_0 n/P)\). Thus one may use the preceding modular-hyperbola calculation with area \(O(\gamma v_0 n)\). The longest involved interval is now \(O(n^{2/3})\), giving period error \(O(n^{1/6+o(1)})\), still below the square-root modulus bound. Take instead \(D=n^{\varepsilon/8}\), \(z=n^{\varepsilon/80}\). The remainder \(D^4\sqrt s\,n^{o(1)}\) is \(o(\gamma v_0 T/L^3)\) by \(\sqrt s/T\ll n^{-1/10}\) and \(\gamma v_0\ge n^{-1/10+2\varepsilon}\). Each piece therefore contributes \(O_\varepsilon(\gamma v_0\Sigma T/L^3)\). Sum the pieces and use \(O(n/(T L))\) available primes \(s\), proving (R'). The coprimality removal is negligible at these widths.
+
+In particular prime-tag exponent windows of lengths \(u_1,u_2\), the second lying above \(2/5\), have count \(O(M(u_1+1/L)(u_2+1/L))\) by dyadic covering. Estimate (R') also retains both savings when the actual relative widths of the two individual windows are inverse powers of \(n\).
+
+## 3. Explicit positive weights
+
+For a selected dyadic block set
+\[
+  \alpha_j=(1/2-L^{-1/6})(1/2-t_j),\qquad y=n^{\alpha_j}.
+\]
+Use squarefree \(e\le y\) coprime to \(n\), and write
+\[
+ H_e(Y)=\sum_{\substack{k\le Y\\(k,en)=1}}
+      \mu^2(k)\prod_{\ell\mid k}\frac1{\ell-2},\qquad
+ \lambda_e=\mu(e)\prod_{\ell\mid e}\frac{\ell-1}{\ell-2}
+                \frac{H_e(y/e)}{H_1(y)},\qquad
+ W_j(s)=\left(\sum_{e\mid s}\lambda_e\right)^2.
+\]
+Other \(\lambda_e\) vanish. This gives \(|\lambda_e|\le1\), \(\lambda_1=1\), and
+\[
+ \sum_{e,f}\frac{\lambda_e\lambda_f}{\varphi([e,f])}
+        =\frac1{H_1(y)}=:\xi_j
+        =(1+o(1))\frac{\Sigma}{\alpha_j L}.                 \tag{1}
+\]
+The first equality is the elementary Selberg diagonalization with local density \(1/(\ell-1)\), and the bound on the coefficients follows by expanding the numerator into a subsum of the denominator. For the asymptotic, convolve \(k\mapsto1/k\) with coefficients \(h\) defined locally by
+\[
+ h(\ell)=2/(\ell(\ell-2)),\quad h(\ell^2)=-1/(\ell(\ell-2))
+       \quad(\ell\nmid n),\qquad
+ h(\ell)=-1/\ell\quad(\ell\mid n),
+\]
+with no other positive powers. This gives the summand of \(H_1\), and \(\sum h=1/\Sigma\). Also \(\sum |h(k)|(1+\log k)\ll (1+\log L)^2\), by splitting the factors of \(n\) at \(L^2\) and using Mertens. Summing the harmonic inner sum yields \(H_1(y)=\log y/\Sigma+O((1+\log L)^2)\). The estimate is uniform since \(\alpha_j L\gg L^{2/3}\), \(\Sigma\ll\log L\).
+
+For \(m\) coprime to \(n\), \(m\le y^2\), one has uniformly for \(X\asymp S\)
+\[
+ \sum_{\substack{s\le X\\ m\mid s}}g(s)
+     =\frac{X}{\Sigma\varphi(m)}+O(n^{o(1)}).
+\]
+Indeed \(g=1*g_0\), where \(g_0\) vanishes off squarefree integers, \(g_0(\ell)=-1\) at primes of \(n\) and \(1/(\ell-2)\) elsewhere. Expand \(g(mu)=g(m)\sum_{d\mid u,(d,m)=1}g_0(d)\). The Euler product gives the main term. For every fixed \(0<\epsilon<1\), \(\sum |g_0(d)|/d^\epsilon\ll_\epsilon n^{o(1)}\), using \(2^{\omega(n)}=n^{o(1)}\). This controls both floor errors and the tail after multiplication by \(X/m\), with exponent \(\epsilon+o(1)\). As \(\epsilon\) is arbitrary this proves the assertion.
+
+Expanding \(W_j\), applying (1) and partial summation gives
+\[
+ \sum_{s\in S_j}W_j(s)G_s
+  =(1+o(1))\,M\frac{\log 2}{L}\frac1{t_j\alpha_j}.           \tag{2}
+\]
+The \(y^2 n^{o(1)}\) remainder in the unweighted block is negligible since \(y^2\le n^{1/6}\) and \(S\gg n^{1/2}\). By the PNT,
+\[
+ \sum_{\substack{s\in S_j\\s\ {\rm prime}}}G_s
+  =(1+o(1))\,M\frac{\log 2}{L}\frac1{t_j(1-t_j)}.           \tag{3}
+\]
+Here \(g(s)=1+o(1)\) for those primes not dividing \(n\). Both estimates are uniform on all selected blocks.
+
+## 4. The first moment
+
+On every fixed compact subinterval of \(1/3<t<1/2\), under Dirichlet GRH,
+\[
+ \sum_{s\in S_j}W_j(s)F_s
+  =(d(t_j)+o(1))\,M\frac{\log 2}{L}\frac1{t_j\alpha_j}.      \tag{4}
+\]
+To see this, expand the Selberg square, \(m=[e,f]\le y^2\). For each prime \(r\asymp n/S\) with \(r\nmid n\), set \(J_r=\{u\in[n/3,2n/3]: (n-u)/r\in[S,2S)\}\), of real length \(H_r\). The lower and upper restrictions on \(r\) are automatic on this compact range for all large \(n\). Since \(m<r\), the relevant congruence is \(pq\equiv n\bmod rm\), with \(pq\in J_r\), \(p>\max(n^{2/5},r)\), \(p\le n^b\). Work with the factor 2 in \(F_s\). Forbidden \(q\mid n\) can be discarded at total cost \(O(n^{2/3+o(1)})\) using \(W_j\le\tau^2(s)\), since each such \(pq\) admits only boundedly many short prime divisors \(r\mid n-pq\). The condition \((s,n)=1\) follows from \((pq,n)=1\).
+
+Split characters modulo \(r\) and \(m\) as in audit §3.1. The nonprincipal \(r\)-characters cost \(O(L^C (n/S)\sqrt n)\) per pair \(e,f\) for some absolute \(C\). For clarity, split \(p,q\) into dyadic intervals \(P,Q'\) with \(PQ'\asymp n\). Both lengths are at most \(O((n/S)^2)\), because \(p\ll\sqrt n,\ q\ll n^{3/5}\) and \(r\gg n^{1/3}\). On each such rectangle the multiplicative large sieve in the audit and Cauchy give
+\[
+ \frac{1}{n/S}
+ \sqrt{(P+(n/S)^2)(Q'+(n/S)^2)P Q'}
+      \ll (n/S)\sqrt n.
+\]
+The modulus \(m\) character is absorbed into each variable, with its absolute sum canceled by \(1/\varphi(m)\). To handle the \(r\)-dependent endpoints, use the integer map \(k\mapsto\lfloor n^3\log k\rfloor\) on \(p,q\) and a cyclic group of order \(\lceil10n^3L\rceil\). Successive integer products \(\ll n\) are separated on this scale by \(\gg n^2\), so the product test is an exact interval test on the summed coordinates. The prime cutoff \(p>r\) is another interval test. Each normalized Fourier coefficient has an endpoint-independent majorant \(O(1/(1+|k|))\) for centered frequencies. After separation, coefficients depending on \(r\) can thus be bounded before Cauchy, at a total polylogarithmic cost. Summing over \(e,f\) gives
+\[
+ \ll L^C n^{1/2+t_j+2\alpha_j}
+ =L^C n\exp(-2(1/2-t_j)L^{5/6}) .
+\]
+This is negligible even for the smallest available \(1/2-t_j\).
+
+For the principal character modulo \(r\), count \(q\equiv n\bar p\bmod m\) by the GRH estimate used in audit §2.1. The prime range \(q\asymp n/p\gg n^{1/2}\) exceeds \(m\), and \(p>r>m\). The cumulative errors are \(O(y^2 n^{3/4} L^C)=o(n^{0.95})\), by summing \(\sqrt{n/p}\) and \((r-1)^{-1}\). The main term is
+\[
+ \xi_j\sum_r\frac{1}{r-1}
+  \int_{J_r}\sum_{\substack{\max(n^{2/5},r)<p\le n^b\\ p\nmid n}}
+     \frac{2\,du}{p\log(u/p)}.
+\]
+The prime sum is \((d(t_j)+o(1))/L\) uniformly on compact subintervals, by PNT and \(b\to1/2\). Interchanging the remaining integral and sum gives \(\sum_r H_r/(r-1)\sim J\log 2/(t_j L)\), since for each \(u\) the \(r\)-window has endpoints \((n-u)/(2S),(n-u)/S\). Equation (1) now proves (4).
+
+## 5. Optimized projection and budget
+
+The sum of \(M(\log 2)/L\) times a function of \(t_j\) is a Riemann sum. For all passages below one can first work on compact subintervals, then pass to the endpoints using (R), (2), (3), \(d\asymp x\), \(U\asymp\sqrt{x}\), \(\alpha_j\asymp x\). For instance the summand majorant for \(Q\), after extracting \(M(\log 2)/L\), is \(\ll d^2/(U t\alpha_j)\ll\sqrt{x}\). In particular \(Q=O(M)\) unconditionally.
+
+Using (2)–(4) gives
+\[
+ \begin{aligned}
+ \sum W_j\pi F_s&=(K+o(1))M,&
+ \sum (1_{\mathbb P}(s)-\pi)W_j dG_s&=o(M),\\
+ \sum W_j \frac{d F_s}{U}&=(a+o(1))M,&
+ \sum W_j\frac{d^2 G_s}{U}&=(a+o(1))M,\\
+ \sum W_j(1_{\mathbb P}(s)-\pi)^2 U G_s&=(a+o(1))M .
+ \end{aligned}
+\]
+All sums run over the selected blocks and their integers \(s\). These equalities use
+\[
+ \int_{1/3}^{1/2}\frac{d(t)}{t(1-t)}dt=K,\qquad
+ \frac{d^2}{U\alpha}=\frac{U(1-\pi)}{1-t}
+       =\frac{d}{1-t}\sqrt{\frac{1-\pi}{\pi}},\quad
+ \alpha=\frac{1/2-t}{2}.
+\]
+In particular
+\[
+ Q-aM+o(M)=\sum W_j\frac{(F_s-dG_s)^2}{U G_s}\ge0 .
+\]
+Projecting out the known first moment and using \(W_j(s)=1\) at prime \(s\) yields
+\[
+ C-KM=\sum W_j(1_{\mathbb P}(s)-\pi)(F_s-dG_s)+o(M).
+\]
+Cauchy gives
+\[
+ \limsup C/M\le K+\sqrt{a\big(\limsup Q/M-a\big)}.          \tag{5}
+\]
+The particular \(U\) optimizes the allowed **relative** error in the raw moment among positive scalar profiles. Indeed for a general profile the product of the two integrals \(\int d^2/(U t\alpha)\) and \(\int U(1-\pi)/(t(1-t))\) is at least \(a^2\) by Cauchy. Equality occurs for the displayed \(U\), up to scaling.
+
+Numerically \(a\approx1.39519\). A rational upper certificate \(a<1.41\) is enough. With \(y=\sqrt{1/2-t}\) its integral becomes
+\[
+ 8\int_0^{1/\sqrt6}
+ \frac{\operatorname{atanh}(2\min(y^2,1/10))\sqrt{1+y^2}}
+      {1/4-y^4}\,dy.
+\]
+The integrand increases. Use \(1/\sqrt6<0.40825\), \(\sqrt{1+y^2}\le1+y^2/2\), and \(\operatorname{atanh}z\le z+z^3/(3(1-z^2))\). The following rational right-endpoint computation was checked.
+
+~~~python
+from fractions import Fraction as F
+h = F(40825, 100000*200)
+T = F(0)
+for k in range(1, 201):
+    y = k*h
+    z = 2*min(y*y, F(1,10))
+    T += 8*h*(z + z**3/(3*(1-z*z)))*(1+y*y/2)/(F(1,4)-y**4)
+assert T < F(141,100)
+assert (F(37766,100000)*F(12609469,10000000) - F(3976921,10000000))**2 > F(141,100)**2*F(31,10000)
+~~~
+
+By the audit's elementary constants \(v>1.2609469,\ K<0.3976921\), (Q) would imply \(\limsup C/V<0.37766\), hence the frozen eventual inequality.
+
+## 6. Diagonals and remaining difficulty
+
+For each \(s\), a fixed \(r\) determines at most one \(p,q\). Thus the \(r=r'\) contribution before division by \(U G_s\) is \(O(R)\). With \(r\ne r'\), sharing \(p\) would imply \(p\mid r-r'\) since \(p\nmid s\), contradicting \(p>\max(r,r')\). Sharing \(q\) is impossible for the same reason. The companion sizes exclude equality with any short label. Cross-equalities \(r=p'\) or \(r'=p\) contribute \(O(R)\) per \(s\), because one of the two representations fixes the other's \(r\)-label. The cases \(r\mid s\) or \(r'\mid s\) also contribute \(O(R)\), since \(s\ll n^{2/3}\) has boundedly many prime factors above \(n^{1/3}\). Common factors with \(p,q,p',q'\) contradict coprimality with \(n\). As \(G_s\gg R/L^2\) on units, \(U\gg L^{-1/6}\), and \(W_j(s)\le\tau(s)^2\), all discarded terms together are \(O(n^{2/3+o(1)})=o(M)\).
+
+The classical [Kátai–Bourgain–Sarnak–Ziegler criterion](https://terrytao.wordpress.com/2011/11/21/the-bourgain-sarnak-ziegler-orthogonality-criterion/) uses comparisons at distinct fixed prime dilations to control a bounded multiplicative correlation on the full density scale. In the present problem every fixed prime is excluded from the two factors eventually. Here the dilations \(r,r'\) themselves are large primes and the procedure replaces the final prime test by a projection in a positive sieve measure. The missing estimate (Q) is a narrow upper bound for the collision count of those large dilations. A generic pointwise sieve constant in (R) fails to give this precision. For fixed short labels the common \(s\) would satisfy two congruences modulo \(p,p'\) with \(pp'>n^{4/5}\) and \(s\ll n^{2/3}\), so simply counting complete periods does not give (Q). The six-prime moment estimate, and therefore the original pointwise result, remains unproved.
+
+## 7. A mean-square replacement theorem at the same moving cutoff
+
+The following shows precisely which part of this six-prime moment survives after taking out a rough model for the prime \(q\). It holds with \(s\) unrestricted and even with arbitrary bounded coefficients depending jointly on both short prime labels and the tested divisor.
+
+Fix a selected \(S_j=[S,2S)\) and temporarily put \(R=n/S\). Use primes \(R/6\le r\le2R/3\), \(P\le p<2P,\ r<p\), with \((rp,n)=1\) and the restrictions in §1. Suppose \(1\le D<n^{1/3}\), \(|c_{p,r,h}|\le1\). Then
+\[
+ \left\|\sum_{h\le D}\sum_{p,r} c_{p,r,h}1_{rs\in I}
+ \left(1_{ph\mid n-rs}-\frac1p1_{h\mid n-rs}\right)\right\|_{\ell^2(s\in S_j)}
+ \ll L\sqrt R\left(\sqrt{SD}+PD\right).                      \tag{6}
+\]
+For fixed \(h\), the bracket has the expansion
+\[
+ \frac1{ph}\sum_{\substack{0\le k<ph\\p\nmid k}}
+     e\left(\frac{k(s-n\bar r)}{ph}\right).
+\]
+The inverse is modulo \(ph\), since \(r>h\). Frequencies from different \(p\) are distinct because \(p>h\) and their numerators are nonzero modulo \(p\). The combined spacing on the unit circle is at least \(1/(4P^2 h)\). For a fixed \(p\) the residues \(n\bar r\bmod ph\) are distinct already modulo \(p\), using \(r<p\). Thus by Parseval the squared coefficient norm summed over \(p,k\), before the interval test, is at most
+\[
+ \sum_p\frac{1}{ph}\sum_r |c_{p,r,h}|^2\ll R/h.
+\]
+To remove \(rs\in I\), take an interval Fourier expansion in \(r\) on \(\mathbb Z/(2n)\). Its coefficients, which can depend on \(s\), admit uniform bounds \(O(1/(1+|k|))\) using centered frequencies. The corresponding phases in \(r\) do not alter the Parseval bound. By the additive large sieve and the triangle inequality the norm for fixed \(h\) is \(\ll L\sqrt{(S+P^2h)R/h}\). For completeness the needed large sieve inequality follows by averaging \(|T|^2\) over disjoint arcs of length \(\delta\) centered at the \(\delta\)-spaced points and bounding the integrated derivative by \(2\|T\|_2\|T'\|_2\le4\pi S\|T\|_2^2\), after shifting the interval-supported trigonometric polynomial \(T\) to frequencies in \([0,S]\). Duality gives the claimed form. Sum the fixed-\(h\) bounds to obtain (6).
+
+In particular sum the \(p\)-blocks and take \(D=\exp(L^{2/3})\). Since \(n^b D=\sqrt n\exp(-L^{2/3})\), (6) is then
+\[
+ \ll L^2\sqrt S\,R\exp(-L^{2/3})
+\]
+on the entire moving range. The exception count for a deviation larger than \(R\exp(-L^{2/3}/4)\) is \(\ll S\exp(-L^{2/3})\) for large \(n\).
+
+Here is a consequence for the original prime count. Put
+\[
+ z=\exp\left(\frac{L^{2/3}}{2(\log L)^2}\right),\quad
+ W_*=\prod_{\ell\le z}\ell,\quad \rho_*=\frac{W_*}{\varphi(W_*)},\quad
+ B_*(q)=\frac{\rho_*}{\log q}1_{(q,W_*)=1},\qquad
+ E_*(q)=1_{\mathbb P}(q)-B_*(q).
+\]
+Let \(A_s\) have the same definition as \(F_s\) with \(q=(n-rs)/p\) an integer weighted by \(B_*(q)\) in place of the prime test. For clarity, \(p,r\) remain primes. Under GRH one has
+\[
+ \sum_{j,s}\frac{W_j(s)}{U G_s}(A_s-dG_s)^2=o(M),\qquad
+ \sum_{j,s}\frac{W_j(s)}{U G_s}(F_s-A_s)^2=Q-aM+o(M).          \tag{7}
+\]
+Thus the only unsolved input can equivalently be an upper bound of \(31a/10000\) for the second expression divided by \(M\) in the limit, now with a comparatively deep pre-sieve on the companion variable.
+
+To prove (7), freeze \(\log q=\log(n/p)+O(1)\) at relative cost \(O(1/L)\) in the nonnegative count. Truncate inclusion-exclusion for \(W_*\) between neighboring even and odd orders at \((\log L)^2+O(1)\). Every divisor \(h\) used is \(\le D\). Apply (6) to the two signed bounds with coefficients \(2\rho_*\mu(h)/\log(n/p)\), restricted to the corresponding divisor supports. These are bounded for large \(n\). Outside the exceptional set above, the counts are unchanged to \(O(R\exp(-L^{2/3}/4))\) upon replacing \(1_{ph\mid n-rs}\) by \(1_{h\mid n-rs}/p\).
+
+For the remaining expression, first fix \(p\) and apply the GRH prime-counting estimate to \(r\) in its allowed interval with \(rs\equiv n\bmod h\). If \((h,ns)>1\), there is no term for \((s,n)=1\), since \(r>h\). Otherwise the modulus is at most \(D\), and all such errors are \(O(D\sqrt R\,L^C)\) after the \(1/p\) sum. Inclusion-exclusion on the principal terms gives, up to \(O_A(L^{-A})\) for any fixed \(A\),
+\[
+ \rho_*\prod_{\substack{\ell\le z\\\ell\nmid ns}}
+               \left(1-\frac1{\ell-1}\right)
+           =(1+o(1))\Sigma g(s).
+\]
+The truncation error follows from the exponential-series tail with argument \(\sum_{2<\ell\le z}1/(\ell-1)=O(\log L)\) and order \((\log L)^2+O(1)\). Primes dividing \(ns\) above \(z\) have total reciprocal sum \(o(1)\). Interchanging the resulting \(p\)-sum and the integral in \(r\) now gives \(A_s=(d+o(1))G_s\) uniformly on fixed compact \(t\)-subintervals outside the exceptional set. Indeed the prime harmonic sum against \(2/\log(n/p)\) is \((d+o(1))/L\), and the length of the \(r\)-interval is \(J/s+O(1)\) there. On the entire range the same main term is \(O(dG_s)\), by bounding the prime harmonic sum over its \(O(1+xL)\) dyadic blocks. This suffices at the two endpoints.
+
+The exception count remains negligible with the Selberg weights. Indeed \(A_s\ll R\) trivially since \(n-rs\) has at most two distinct prime factors \(>n^{2/5}\), while \(\sum_{s\in S_j}W_j(s)^2\le\sum_{s\in S_j}\tau(s)^4\ll S L^{15}\). The latter follows from \(\tau^4\le\tau_{16}\) pointwise by checking prime powers and summing the 16-fold divisor convolution. Cauchy over exceptional \(s\) preserves a stretched-exponential saving. This proves the first part of (7) by (2) and the same integrable endpoint bounds as in §5. The second follows by expanding the square and using Cauchy with the first part and \(Q=O(M)\).
+
+## 8. A separate improvement of the reciprocal-sum region in E10
+
+This section concerns the nonzero frequencies in the E lead's (E.4)〔W04399〕, independently of (Q). The symbols \(a,b,g,x,y\) now have the meanings of that Poisson expansion and E10 §§6–7〔W04393〕. I use [Lichtman, Theorem 1.8 and equations (1.8)–(1.9)](https://arxiv.org/pdf/2309.08522#page=5) in its stated form with \(q_0=1,\ \vartheta=7/32\). The extension permits selecting unmarked divisors on **both** sides before Cauchy. It includes variables with a smooth-prime-factor restriction.
+
+Use dyads \(a\asymp n^x,\ b\asymp n^y\), \(x,y\ge1/2-o(1)\), and put
+\[
+ h=x+y-1,\qquad \rho=\frac{1-\vartheta-h}{3}.
+\]
+Prune \(g=(a,b)\mid n\) to \(g\le\exp(L^{1/3})\) by E10 §7. In (E.4) the two marks \(p,r\) must be distinct for a nonzero term because they do not divide \(n\). Neither can divide the unmarked part on either side, since each mark exceeds \(n^{1/3}\). Write
+\[
+ a/g=pD_1,\qquad b/g=rD_2.
+\]
+Then \(D_1D_2\) is squarefree and coprime to \(prg\). Fix \(\epsilon>0\) and suppose \(\rho\ge\max(h,0)+4\epsilon\). One can discard, with a power saving on the retained \(g\)'s, a specified class containing every summand for which
+\[
+ \exists\,z\mid D_1D_2,\qquad
+       \max(h,0)+\epsilon\le\log_n z\le\rho-\epsilon .        \tag{8}
+\]
+Precisely, the class is selected as follows. Set \(l=\max(h,0)+\epsilon,\ u=\rho-\epsilon,\ \eta=\epsilon/4\). List the primes \(>n^\eta\) of \(D_1D_2\) in increasing order and write \(D_0\) for the product of the smaller primes, including the equality case at the cutoff. Accept if a subset of the list has product \(v\) with \(v\le n^u\) and \(v D_0\ge n^l\). Choose the first such subset in a fixed order. If \(v<n^l\), append the smallest primes of \(D_0\) in increasing order until first reaching \(n^l\). The overshoot has exponent at most \(\eta<u-l\), and the case \(v\ge n^l\) requires no appending. Thus acceptance is equivalent to (8), with one specific divisor \(z\) marked. In particular it suffices that the product of the small primes \(\le n^\eta\) exceed \(n^l\). The remaining terms can be restricted to a genuine gap in their divisor spectrum.
+
+**Separation of the selection.** Split \(z=mj\) according to the sides \(m\mid D_1,\ j\mid D_2\), and write
+\[
+      a/g=u_1m,\qquad b/g=v_1j .
+\]
+There are \(O_\epsilon(1)\) large primes and therefore a bounded number depending on \(\epsilon\) of subset tests. Fix their number, the side of each, and the selected subset of indices. Products of the selected and unselected **small** primes on each side are four more variables. If small primes were appended, specify which selected small product contains their overall largest prime \(\ell_*\). Require all selected small primes to be smaller than all unselected ones, and impose \(z/\ell_*<n^l\le z\). This exactly enforces the prefix rule. All these comparisons use products of individual variables or functions of them, such as largest and smallest prime factors. Empty small blocks have product 1 and are handled separately. The upper prime cutoffs for \(D_i\), ordering of the large primes, and initial dyad restrictions are also finitely many such comparisons. For a fixed degree bound these integer inequalities can be separated by a cyclic Fourier expansion of the sum or difference of rounded logarithms, at polylogarithmic cost. Round real thresholds on integer products to half-integers. For direct comparisons of two integer products use a sufficiently small positive or negative shift of the log threshold to decide equality. Since all products involved are at most \(n^{O_\epsilon(1)}\), distinct logs are separated by at least \(n^{-O_\epsilon(1)}\). A finer inverse-polynomial mesh then suffices. This is the same device as E10 §4. Local constraints on the prime factors of an individual small product remain in its coefficient. For the fixed \(Z=n^{1/3}\) the upper prime cap separates outright.
+
+For exact pairwise coprimality among \(u_1,m,v_1,j\), use independent uniform colors on the primes from four colors, one per group. Impose monochromatic support of the designated color on each group and multiply its coefficient by \(4^{\omega(\cdot)}\). The expectation gives precisely the required indicator. This also applies if a group is 1. All internal conditions inside a group, including squarefreeness, can be kept in its coefficient. After grouping, all coefficients are \(n^{o(1)}\) by the divisor bound. Cross-coprimality restrictions may be retained redundantly before enlarging the outer square. This prevents introducing a noninvertible phase by enlargement.
+
+**Spectral estimate.** Write the four dyadic lengths as
+\[
+ U_1\asymp n^{\alpha},\quad V_1\asymp n^{\beta},\quad
+ M_1\asymp n^\delta,\quad J_1\asymp n^\zeta,\quad
+ \tau=\delta+\zeta,\quad \sigma=\alpha+\beta.
+\]
+Then \(x=\alpha+\delta+o(1),\ y=\beta+\zeta+o(1)\), \(\tau\in[l-o(1),u+o(1)]\), \(\sigma=1+h-\tau+o(1)\le1-\epsilon+o(1)\). Both outer lengths include their original prime marks and tend to infinity. For frequencies \(|k|\asymp K_0\ll n^{h+\kappa+o(1)}\) use E10 §3 to separate the smooth Fourier weights, at cost \(n^{-h+o(1)}\) including the Poisson prefactor. Here \(\kappa>0\) is sufficiently small in terms of \(\epsilon\). Higher frequencies have negligible total contribution by integration by parts.
+
+Apply Cauchy on \(u_1,v_1\), remove their coefficients, and enlarge to smooth dyadic majorants as in E10 §7. Retain \((u_1,v_1)=1\) outside, \((u_1,j)=(v_1,m)=1\) inside. Because of the coloring, every possible \(m\) is coprime to every \(j\). In the square the phase becomes
+\[
+ e\left(\frac{n}{g}\Delta\,\frac{\overline{u_1 m_1m_2}}{v_1 j_1 j_2}\right),
+ \qquad \Delta=k_1m_2j_2-k_2m_1j_1 .
+\]
+This follows by reducing the common inverse modulo \(v_1j_i\) separately. The zero differences have total cost at most
+\[
+ n^{-h+o(1)}U_1 V_1\sqrt{K_0M_1J_1}
+   \le n^{1-(\tau-h)/2+O(\kappa)+o(1)}
+\]
+after Cauchy, by counting equal products with the divisor bound.
+
+For \(\Delta\ne0\) use the variables of Lichtman's theorem
+\[
+ (c,d,n_{\rm index},r_{\rm index},s_{\rm index})
+          =(v_1,u_1,|\Delta|,m_1m_2,j_1j_2),\qquad
+ (C,D,N,R,S)\asymp(V_1,U_1,K_0M_1J_1,M_1^2,J_1^2).
+\]
+Split by sign and use dyads for the product indices. When \(j=1\) identically, E10 §6.1 uses an auxiliary polylogarithmic prime in the \(s_{\rm index}\) position. The same device handles \(m=1\) if one first reverses the reciprocal by additive reciprocity, whose additional factor \(e(k(n/g)/((a/g)(b/g)))\) is absorbable into the Fourier transform by translating its compactly supported original function. If a dyad contains 1, separate that value before this step. The coefficient estimate of E10 (11)–(12) applies with \(M_1J_1\) replacing its inner length: at fixed product indices choose the four factors at \(n^{o(1)}\) cost, use \((m_1j_1,m_2j_2)\) in the multiplicity argument, and note \(K_0/(M_1J_1)\ll1\). Thus the squared norm including the sum over indices dividing \((n/g)^\infty\), weighted by their \(\vartheta\)-th powers, is \(\ll n^{o(1)}(K_0M_1J_1)^2\).
+
+Here \(C\ll n^{o(1)}DR\) because \(\sigma\le 2x+o(1)\), and \(N\ll RS\) since \(\tau>h\) with a margin. Put \(F=\sigma+4\tau\). The two first-line terms of (1.9) before its multiplier have exponent at most \(F+O(\kappa)+o(1)\), since \(1+h=\sigma+\tau+o(1)\). The two second-line terms have exponents at most
+\[
+ F+2\vartheta(\beta-2\delta-\zeta),\qquad F+2\alpha-1-2\zeta
+\]
+up to the same errors. Indeed
+\[
+ \beta-2\delta-\zeta=2\sigma-2x-y+o(1)\le1/2+o(1),\qquad
+ 2\alpha-1-2\zeta=2\sigma-1-2y+o(1)\le o(1).
+\]
+Thus there is no condition that either grouped outer exponent be at most \(1/2\). Following (1.8), Cauchy and the Poisson prefactor give an off-diagonal contribution
+\[
+ \ll n^{-h}\sqrt{U_1V_1 K_0M_1J_1}\,
+           n^{(F+\vartheta)/4+O(\kappa)+o(1)}
+ \ll n^{1/2+(1+h+3\tau+\vartheta)/4+O(\kappa)+o(1)}
+\]
+with arbitrarily small additional fixed spectral losses. Since \(\tau\le\rho-\epsilon+o(1)\), both the diagonal and off-diagonal save a fixed power. The dyads, finitely many selection patterns, separated Fourier weights and retained \(g\)'s cost \(n^{o(1)}\). This proves the claimed removal.
+
+For example \(x=y=0.59\) and mark exponents \(0.35,0.41\) leave \(D_1,D_2\) with exponents \(0.24,0.18\). The grouped test handles the subfamily where \(D_1\) has a divisor of exponent \(0.19\), even though the two original marks alone fail E10 (vii) and the second unmarked exponent is exactly the lower endpoint \(h=0.18\). This is only a subfamily. The criterion requires \(h<25/128\) with a margin, and even inside that range the divisor gap still permits unhandled terms.
+
+## 9. A signed orientation and composite labels improve the one-prime detector
+
+This independent section strengthens the upper marking exponent \(0.245\) in E14 §13〔W04397〕 to
+\[
+             A=0.23765=4753/20000 .                            \tag{9}
+\]
+It uses a different finite family of tests. A proof of their required cancellation is still missing. These marks are polynomially large, whereas the merged Kc theorem〔原引 KcTargetThm26BilinearV2.lean〕 uses a family of subpower prime factors. All the distribution arguments in this section allow Dirichlet GRH. I use \(n,L,I,M,\Sigma,V,K\) as in §1, and the roughness function \(\rho_a(m)=1_{P^-(m)>n^a}\), with \(\rho_a(1)=1\).
+
+### 9.1. Precise conclusion
+
+Fix \(z=\exp(L^{1/3})\), \(P_n(q)=1_{\mathbb P}(q)1_{(q,n)=1}\), and
+\[
+ B_z(q)=\frac{1_{(q,n)=1}\,1_{P^-(q)>z}}
+      {\log q\prod_{\ell\le z}(1-1/\ell)},\qquad E_z=P_n-B_z
+\]
+on \(q\ge2\). Any fixed \(z=\exp(L^\zeta)\), \(0<\zeta<1\), works in this section. There exist constants \(\delta,\kappa,c>0\), and fixed finite exponent partitions as specified below, such that if the frozen inequality fails at a sufficiently large even \(n\), then some test has
+\[
+ \sum_{\substack{p\in\mathcal P,\ q\ge2\\ pq\in I}}
+                   E_z(q)\,G(n-pq)\le-cM .                   \tag{10}
+\]
+Here \(\mathcal P\) consists of primes in a fixed exponent interval within \((A,1/2-\delta]\), omitting prime divisors of \(n\). For a fixed band \((a,b]\subset(\kappa,A]\) define
+\[
+ D=\{\ell\ {\rm prime}:n^a<\ell\le n^b,\ (\ell,n)=1\},
+ \quad V_D=\sum_{\ell\in D}1/\ell,\qquad
+ G(u)=V_D^{-1}\sum_{\ell\in D,\ \ell\mid u}c_0(u/\ell).
+\]
+The quotient weight can be chosen from the following finite rules, including complements if retaining the negative sign:
+\[
+ c_0(v)=\frac{1_{(v,n)=1}}{16}\sum_{\substack{r\in\mathcal R\\r\mid v}}
+             \rho_j(v/r),\qquad j\in\{a,b\},
+ \quad\text{or}\quad 1-c_0(v).
+\]
+Here \(\mathcal R\) consists either of primes with exponent in a fixed interval in \((A,1/2-\delta]\), or of unordered products \(r=\ell_1\ell_2\) of distinct primes of exponents \(>A\) whose sum belongs to a fixed interval in \((2A,1/2-\delta]\). Retain only \(n\)-units. Each \(v\le n\) has at most four such prime divisors and at most six unordered pairs, so all weights lie in \([0,1]\). Without complements the conclusion is \(\ge cM\) in absolute value. Equivalently one may permit a signed weight \(-c_0\) in place of the complement, in which case its support is still rough.
+
+In a Kc comparison on fixed-ratio rectangles use the size parameter \(\delta_0=1/5\), since \(A<1/4\). The actual scales obey \(p>n^A\), \(q\ge n^{1/2+\delta}/3\), so even the lower ends of dyadic blocks containing them eventually exceed \(n^{1/5}\). Here \(\delta_0\) is independent of the upper trimming \(\delta\) and of the elementary-sieve exponent \(\kappa\). The dyadic subdivision argument of E14 §13.5 applies with this replacement: the quotient weights above have bounded multiplicity for fixed \(\kappa\), and both \(p\) and the factors of \(n-pq\) on the original \(c_0\) support exceed \(n^\kappa\). To retain this last property on every subwindow one can use signed \(c_0\) directly instead of its complement.
+
+### 9.2. Majorization
+
+Write \(t(q)=\log q/L\), \(g(t)=t-1/3\). Define \(F(x)\) for \(2/5\le x\le1/2\) by linear interpolation with mesh \(1/100\), starting at \(2/5\), and knot values \(10^{-4}\) times
+\[
+ 106211,\ 104143,\ 101076,\ 97004,\ 91901,\ 85714,\
+ 78367,\ 69751,\ 59716,\ 48053,\ 34469.
+\]
+It is nonnegative and bounded by 11. At all points of the square \([2/5,1/2]^2\),
+\[
+          F(x)g(y)+F(y)g(x)\le2.                            \tag{11}
+\]
+This is bilinear on each small square so the knot check below suffices.
+
+Keep labels \(t\in(A,1/2-\delta]\). For \(x,y\) in that interval let \(T(x,y)\) be the indicator of \(\min(x,y)>1/3,\ \max(x,y)>2/5\). On an ordered pair with \(x>y,\ x>2/5\), assign
+\[
+  W(x,y)=F(x)g(y),\qquad W(y,x)=2T(x,y)-F(x)g(y).
+\]
+Set \(W(x,x)=T(x,x)\), and otherwise set zero on pairs with neither high. Thus
+\[
+ W(x,y)+W(y,x)=2T(x,y),\qquad
+ \begin{cases}
+ W(x,y)\ge0 & x\le2/5,\\
+ W(x,y)\ge F(x)g(y)& x>2/5.
+ \end{cases}                                               \tag{12}
+\]
+The first lower bound uses \(F\le11\) and \(g(y)\le1/15\) for \(y\le2/5\). The second is (11).
+
+For each true semiprime \(u=pq\in I\), \(p,q\) prime with \(x=t(p)\in(A,1/2-\delta]\), write \(v=n-u\). Restrict to \((u,n)=1\). Weight this orientation by
+\[
+ \begin{aligned}
+ B(x,v)={}&\sum_{\substack{r\mid v,\ r\ {\rm prime}\\ A<t(r)\le1/2-\delta}}
+         W(x,t(r))\,\rho_A(v/r)\\
+ &+1_{x>2/5}\!\!
+    \sum_{\substack{r=\ell_1\ell_2\mid v,\ \ell_1<\ell_2\ {\rm primes}\\
+          t(\ell_i)>A,\ t(r)\le1/2-\delta}}
+         F(x)(2/3-t(r))\,\rho_A(v/r).
+ \end{aligned}                                             \tag{13}
+\]
+Only \(v\) with all prime factors above \(n^A\) contribute. For semiprime \(v\), a retained prime label is unique, and the two orientations give precisely the required count by (12) on the fixed truncated domain. For large \(n\) the retained upper endpoint lies below the moving cutoff. A prime \(v\) contributes zero. Squarefull exceptions on the rough support have total multiplicity \(O(n^{1-A})\) by summing multiples of large squares.
+
+Temporarily exclude \(v\) having a prime or a product of two such primes with exponent in \([1/2-\delta,1/2+\delta]\). If \(v\) has three prime factors with exponents \(y_i\) all at most \(1/2-\delta\), (12) gives \(B(x,v)\ge-O(1/L)\), since \(\sum_i y_i=1+O(1/L)\). If one exponent is greater than \(1/2+\delta\), the other two sum to at most \(1/2-\delta\), and the composite label exactly restores the missing amount \(F(x)(2/3-y_1-y_2)\) when \(x\) is high. This works regardless of which individual low factors carry a negative coefficient.
+
+If \(v\) has four factors, each exponent is \(\le1-3A<1/3\). Of each of the three partitions into complementary pairs at least one pair has sum at most \(1/2\). Thus at least three composite labels contribute. For high \(x\), their combined weight is at least \(F(x)/2\), exceeding the possible singleton deficit \(F(x)(1/3+O(1/L))\). For lower \(x\) all contributions are nonnegative. Five factors are impossible.
+
+For the excluded boundary use the following direct estimate suggested in discussion with E14. For every allowed prime or composite \(d\) at the boundary, sieve the integer \(a\) and \(n-da\) in \(a\asymp n/d\) up to \(n^{1/1000}\). This is valid because both \(v\) and the true semiprime side are \(n^A\)-rough. The two-class upper sieve of the audit gives \(O(M/d)\), uniformly for \(0<\delta<1/100\); here \(d\) has no small prime factors. Summing \(1/d\) over the strip costs \(O(\delta)+o(1)\) by prime reciprocal sums, fixing the first prime and using the thin residual interval for the second in the composite case. The same argument covers the original truncation loss and the \(O(1/L)\) debit on all double-rough pairs. Each \(B\) is uniformly bounded. Nonunits among original pairs cost \(O(n^{2/3})\). Hence
+\[
+         C(n)\le\sum_{u=pq}B(t(p),n-u)+O(\delta M)+o(M).      \tag{14}
+\]
+In particular the upper bound is uniform as \(\delta\downarrow0\) after \(n\to\infty\).
+
+### 9.3. Transfer to the model
+
+Partition the \(x\) and prime-label \(y\) intervals into fixed finite cells, split at \(1/3,2/5\) and all the knots of \(F\) that occur, and partition the composite sum exponent in the same fashion. On each cell take the supremum of its coefficient in (13), including its sign. This increases (14). The limiting integrals approach the original ones as the mesh tends to zero, since the coefficients are bounded and piecewise continuous off finitely many segments. A product containing both \(p\) and the opposite label as a common factor would force \(p\mid n\) and is excluded.
+
+For a positive coefficient bound \(\rho_A\) from above by
+\[
+  W^+(s)=\rho_\kappa(s)-\sum_{(a,b]}\sum_{\ell\in D,\ \ell\mid s}\rho_b(s/\ell)
+\]
+on units. For a negative coefficient bound it from below by \(W^-(s)\) defined by changing \(\rho_b\) to \(\rho_a\). Every unwanted \(s\) with least prime factor in the band is subtracted at least once in \(W^-\). As in E14 (26), the only discrepancy in either direction occurs when two of the smallest prime factors fall in the same band. For fixed \(\kappa\), its absolute value is bounded by a constant times the ordered-pair count in E14 (26). Each \(s\) here has size \(\gg n^{1/2+\delta}\); after two band primes are removed the residual is at least \(n^{1/2-2A}/3\). Thus E14 (31) applies.
+
+For clarity on the extended ranges, the modulus of the basic rough sieve in E14 §13.4 is \(rd\le n^{1/2-\delta/2}\), with \(d\le n^{\delta/2}\). The GRH estimate for the product \(pq\) on an individual unit residue class has error \(O(\sqrt n L^C)\) by separating the product window, since \(p\ge n^A\), \(q\gg\sqrt n\). The number of \((r,d)\) is at most \(n^{1/2-\delta/2}\). If \(r\) is composite here, both its factors are \(< n^{1/2-A}\), whereas \(p>n^{2/5}\), and \(\varphi(r)=r(1+O(n^{-A}))\). For prime \(r\), removal of a possible \(p=r\) from the principal approximation costs \(O(n^{1-A+o(1)})\) by the reciprocal square sum. The sieve-line length \(J/(pr)\gg n^{2\delta}\) is unchanged. The nonunit error or the omission of a large square is bounded using the bounded multiplicity of labels on either side. Consequently the summed \(E_z(q)\rho_\kappa(s)\) error can be made arbitrarily small compared with \(M\) by taking \(\kappa\) sufficiently small after fixing \(\delta\) and the coefficient mesh, by E14 (33).
+
+For the model calculation E14 (28)–(29) use variables \(p\asymp P,r\asymp R,s\asymp S,\ RS\asymp n\). The nonprincipal error from the large sieve has bound
+\[
+ L^C P^{-1}\sqrt{(P^2+R)(P^2+S)n}
+       \ll L^C\sqrt n\big(P+\sqrt S+\sqrt R+\sqrt n/P\big)=o(n^{1-\delta/2}).
+\]
+Indeed \(P\in[n^A/2,n^{1/2-\delta}],\ S\ll n^{1-A},\ R\le\sqrt n\), and \(\delta<1/100\). This bound does not require \(R,S\le P^2\). The coefficients of the composite \(r\)-sequence are bounded by unique factorization. The rough \(s\)-weights are independent of \(r\) apart from the product window. Removing \(p\mid s\) in the principal sum now costs \(O(n^{1-A+o(1)})\) by the same reciprocal square estimate. The small-modulus prime counting underlying (28) is valid for all needed \(s\), including products of three primes, by sorting the factors and using GRH only on the last one. The extra contribution of \(W^\pm-\rho_A\) is \(O_\kappa(\max\log(b/a))M+o(M)\) for the fixed cells. The band mesh can thus be chosen last.
+
+This leaves just finitely many marked sums in (10), with either sign. To recover the negative sign for a positive deviation replace \(c_0\) by \(1-c_0\). The extra term with \(c_0=1\) is \(o(M)\). Indeed at fixed \(\ell\in D,\ p\in\mathcal P\), \(p>\ell\) and \(q\equiv n\bar p\bmod\ell\). The true prime progression has GRH error \(O(\sqrt{n/p} L^C)\). The model progression agrees with its main term to an arbitrary log power by inclusion-exclusion at \(z\) through order \(\lceil(\log L)^2\rceil\), at end cost \(n^{o(1)}\) per pair, since \(\ell>z\). Removing \(q\) sharing a prime factor \(>z\) with \(n\) costs per pair \(O((n/(p\ell))L/z+L)\) before multiplication by the bounded model weight. Primes \(q\mid n\) also cost \(O(L)\) per pair. The summed progression errors are \(O(n^{3/4+A+o(1)})=o(M)\). Dividing by the fixed positive limiting \(V_D\) does not affect this. Thus (10) follows by the finite triangle inequality as soon as the limiting main-term budget below has a strict margin.
+
+### 9.4. Integrals and exact numerical certificate
+
+Define
+\[
+ f(t)=\frac1{t(1-t)},\quad h_2(t)=\max\left(0,\log\frac{t-A}{A}\right)
+ \quad(t>A),\qquad h(t)=h_2(1-t),
+\]
+\[
+ h_3(t)=\frac t3\int_A^{t-2A}
+       \frac{h_2(t-u)}{u(t-u)}\,du\quad(t\ge3A),
+ \qquad h_3(t)=0\quad(t<3A).
+\]
+For a single label exponent \(y\), the rough companion \(s\asymp n^{1-y}\) contributes relative density \(1+h( y)+h_3(1-y)\) compared with prime \(s\). This follows by integrating one prime reciprocal at a time, using the prime-counting asymptotic on the last factor. For a product of two the factor \(1/2\) on two ordered choices gives \(h_2\). For a product of three, selecting a prime in three ways gives the displayed recursion. Repetitions cost a power saving by square divisibility. In these intervals no product of four is possible for \(s\). Composite labels of exponent \(t=y+z\in[2A,1/2]\) contribute the measure \(f(t)h_2(t)\,dt\) instead of \(f(y)\,dy\), by integrating \(dy/(2y(t-y))\) and inserting the prime companion factor \(1/(1-t)\). Their remaining companion admits at most two prime factors.
+
+The singleton term with prime companions therefore contributes \(K\) in units of \(M\) by symmetry. Direct substitution of (12) and (13), pairing \(x>y\) with its reversal, gives the following extra cost in the limit \(\delta\downarrow0\):
+\[
+ \begin{split}
+ D&=\int_{2A}^{1/2} f(t)(2/3-t)h_2(t)(1+h(t))\,dt,\\
+ H(x)&=\int_A^x f(y)g(y)\big(h(y)+h_3(1-y)-h(x)\big)\,dy,\\
+ \mathcal E&=\int_{2/5}^{1/2} f(x)
+  \left(2\log\frac{2x}{1-x}\,h(x)+F(x)(H(x)+D)\right)\,dx .
+ \end{split}                                                \tag{15}
+\]
+In particular the logarithm in the baseline term is \(\int_{1/3}^x f(y)\,dy\), while the signed correction must begin at \(A\). Since \(h_3(1-y)\ne0\) only for \(y<1/3\), a lower bound for \(h_3\) gives an upper bound for \(\mathcal E\). The bound used below is
+\[
+ h_3(t)\ \ge\ \frac{2(t-3A)^2}{3t(t-2A)}
+       \quad(t\ge3A).
+\]
+Indeed \(t/(u(t-u))\ge4/t\), and
+\(\log((t-u-A)/A)\ge(t-u-2A)/(t-2A)\) on the range of integration.
+
+This integer certificate gives \(\mathcal E<0.07893\). The variable \(B\) in the code is a fixed-point scale and \(N\) a mesh denominator. The logarithm of \(a/b\in[1,3]\) is evaluated via \(2\operatorname{atanh}((a-b)/(a+b))\). The omitted tail after 24 odd terms is \(<1/B\); rounding the initial argument and the 24 successive odd powers downward costs at most \(300/B\) in total, since each multiplication by the squared argument contracts by \(1/4\) and the argument itself has error \(<1/B\). The endpoint functions \(f,h,F\) and the substituted lower bound for \(h_3(1-y)\) decrease on their respective intervals. The quantities \(g,\log(2x/(1-x)),h_2(t)\) increase. Interval multiplication uses all four corners. The prefixes \(R,Q\) enclose from above and below respectively the integrals of \(fg(h+h_{3,\rm low})\) and \(fg\). For \(x\ge2/5\) both prefixes increase, so the right endpoint of the former and left endpoint of the latter give an upper enclosure for \(H(x)\).
+
+~~~python
+B=10**12
+N=120000
+k=23765*N//100000
+X=[106211,104143,101076,97004,91901,85714,78367,69751,59716,48053,34469]
+assert all(X[i]*(20+3*j)+X[j]*(20+3*i)<=6000000
+           for i in range(11) for j in range(11))
+def up(a,b):
+    return -((-a)//b)
+def loglo(a,b):
+    assert b<=a<=3*b
+    z=(a-b)*B//(a+b)
+    p=z
+    q=0
+    for j in range(24):
+        q+=p//(2*j+1)
+        p=p*z*z//(B*B)
+    return 2*q
+def loghi(a,b): return loglo(a,b)+300
+def F(i):
+    j,m=divmod(i-2*N//5,N//100)
+    if j==10: return B*X[j]//10000
+    return B*((N//100-m)*X[j]+m*X[j+1])//((N//100)*10000)
+def f(i): return N*N*B//(i*(N-i))
+def h(i): return loglo(N-i-k,k)
+def mullu(A,B0):
+    M=[a*b for a in A for b in B0]
+    return (min(M)//B,up(max(M),B))
+def g(i): return (3*i-N)*B//(3*N)
+def hl3(i):
+    return 2*B*max(0,N-i-3*k)**2//(3*(N-i)*(N-i-2*k))
+def comp():
+    A=0
+    for i in range(2*k,N//2):
+        A+=(f(i)+1)*(2*N-3*i)*loghi(i+1-k,k)*(B+h(i)+300)
+    return up(A,3*N*N*B*B)
+D=comp()
+T=Q=R=0
+for i in range(k,N//2):
+    j=i+1
+    A=mullu((f(j),f(i)+1),(g(i),g(j)+1))
+    h1,h2=h(j),h(i)+300
+    P=mullu(A,(h1+hl3(j),h2+hl3(i)+1))
+    R+=P[1]
+    if i>=2*N//5:
+        DQ=mullu((h1,h2),(Q//N,Q//N))[0]
+        V=up(R,N)-DQ+D
+        PF=mullu((F(j),F(i)+1),(V,V))[1]
+        L=loghi(2*j,N-j)
+        T+=mullu((f(j),f(i)+1),(0,2*up(L*h2,B)+PF))[1]
+    Q+=A[0]
+assert T==9468413352912267
+assert T*100000<N*B*7893
+~~~
+
+The certificate was replayed from this file with \(T=9468413352912267\). Its upper bound \(T/(NB)<0.078903445\) leaves over \(0.000042\) of \(M\) below the available margin \(0.378v-K>0.0789459\) in the audit. The endpoint, cell, elementary-sieve, repeated-band and final asymptotic errors can each be kept below \(0.000008M\), in that order. First take the fixed upper trimming \(\delta\) sufficiently small, then the coefficient mesh sufficiently fine, then \(\kappa\) sufficiently small for the fundamental-lemma error, and finally the marker bands sufficiently fine. All other errors are \(o(M)\) for these fixed choices. The strict gap forces (10). This result narrows the polynomial single-marker hypothesis; it does not prove that hypothesis.
+
+## 10. Second seminar, 2026-12-14. Removing the longest \(pl\) blocks
+
+This is a conditional reduction under the same GRH inputs as E §§VI–VII. The estimate remaining below is open. I use the special shape of the opposite coefficient in (E.29). The long blocks in this reduction use a descending Buchstab identity in place of the Vaughan identity in (E.29). All estimates are for the fixed even integer \(N\). Write \(L=\log N,\ I=[N/3,2N/3]\cap\mathbb Z,\ J=|I|,\ M=J\Sigma(N)/L^2,\ t(u)=\log u/L\), and \(P^-(1)=+\infty\). Write \(\rho(Y;q)=1_{P^-(q)>Y}\), and abbreviate \(\rho_c(q)=\rho(N^c;q)\) for fixed exponents \(c\).
+
+The sufficient estimate is \(o(M)\) for the centered sums in (13) below with the stated finite family of coefficients. In particular the modulus \(m=pdl\) never exceeds \(N^{139/200}\), and the last variable \(k\) exceeds \(N^{61/200}/3\). For \(m>N^{2/3}\) one can require \(d=1\) and \(k\) prime. These properties hold simultaneously. This changes the test by admitting a small semiprime contribution to \(q\), paid for using signed weights. The auxiliary marker \(\ell\) may reach \(N^{1/4}\).
+
+### 10.1. Check of E §VI and the centered identity
+
+In (E.26) the small-conductor range \(F\le N^{\kappa/4}\) uses the twisted prime sum in the marker interval, saving \(Y^{1/2}\) for \(\ell\asymp Y\). For larger conductors, with the inducing modulus multiplied by \(j\), the two large sieves give, up to \(N^{o(1)}\),
+\[
+  j^{-1}(N/F+\sqrt{NY}+N/\sqrt Y+F\sqrt N).
+\]
+There is a power saving uniformly for \(N^\kappa\le Y\le N^{1/4}\), \(Fj\le N^{1/2-\tau}\) with fixed positive \(\kappa,\tau\). This verifies the extension of the marker ceiling to \(1/4\). The small product-window cuts can be made with a fixed power smaller than the saving. The same argument allows modulus multiplicities \(N^{o(1)}\) and partial summation with bounded variation \(N^{o(1)}\). I checked the local factors in the principal evaluation in §VI, including \(1/\varphi(pj)=(1-1/p)/((p-1)\varphi(j))\) if \(p\mid j\), and the use of \(\Sigma_z(N\ell v)\) there. The replacement by \(\Sigma(N)\) here uses \(P^-(\ell v)>z\). The algebra of (E.28) retains its dependency on (E.17). Nothing in the present argument needs that improvement in level.
+
+Take any fixed prime cell \(\mathcal P\) with \(x=t(p)\in(a_x,b_x]\subset[1/4,1/2-\delta]\), \(\delta>0\) fixed, and a fixed marker band \(N^a<\ell\le N^b\), \(\kappa\le a<b\le1/4\). Both primes are coprime to \(N\). Put \(H=139/200,\ Z=N^{H-b_x},\ z=\exp(L^{3/5})\), and
+\[
+ F_p(q)=\rho(Z;q),\qquad
+ \psi_Z(q)=\frac{1+\log^+((\log q-\log Z)/\log Z)}{\log q},\qquad
+ B_p(q)=\frac{\rho(z;q)}{\Pi(z)}\psi_Z(q),\quad E_p=F_p-B_p
+ \tag{11}
+\]
+on \(J_p=\{q:pq\in I\}\), with \(\Pi(z)=\prod_{u\le z,\ u\ {\rm prime}}(1-1/u)\) and \(\log^+s=\max(0,\log s)\). Use cells sufficiently narrow that \(3(H-b_x)>1-a_x\). Then \(q>Z\) and \(F_p\) counts primes and products of two primes above \(Z\). For a family \(f_p\) write \(\bar f_p=|J_p|^{-1}\sum_{q\in J_p}f_p(q)\) over **all** integers. Uniformly in the cell,
+\[
+ \bar F_p=\overline{\psi_Z}_p+O(N^{-c})
+\]
+for some fixed \(c>0\). Indeed replace each prime sum in half the ordered count of pairs above \(Z\) by its prime integral, using GRH and summing the square-root error in one variable with the other \(\ll (N/p)/Z\). Partial summation gives the same saving in the second replacement. Squares contribute \(O(\sqrt{N/p})\) before normalization. The double integral has density zero below \(Z^2\), and above it the density is
+\(\frac12\int_Z^{q/Z}du/(u\log u\,\log(q/u))=\log((\log q-\log Z)/\log Z)/\log q\).
+The change from continuous to discrete means is smaller than the displayed error.
+
+Let \(|c(v)|\le1\) be supported on \((v,N)=1,\ P^-(v)>N^\kappa\). In sums below the \(p,\ell\) ranges are those just fixed. Define
+\[
+ \mathcal T(f)=\sum_{p,\ell,v:\ell v\in I} c(v)1_{p\mid N-\ell v} f_p((N-\ell v)/p),
+\quad
+ \mathscr D(f)=\mathcal T(f)-
+ \sum_{p,\ell,v:\ell v\in I} c(v)1_{(p,\ell v)=1}
+ \frac{\Sigma(N)}{p-1}\bar f_p .
+\]
+No restriction on the mean to units is intended. The actual congruence forces \(q\) to be a unit modulo \(N\).
+
+Fix \(0<\sigma<\delta/4\) and take
+\[
+ X_p=\min(1/2,(2/3+x)/2)-\sigma,\qquad
+ \mathcal A_p=\{d:\mu^2(d)=1,\ z<u\le Z\text{ for every prime }u\mid d,\ pd\le N^{X_p}\}.
+\]
+In particular \(1\in\mathcal A_p\). Define the signed remainder
+\[
+ R_p(q)=\sum_{d\in\mathcal A_p}\mu(d)
+ \sum_{\substack{z<l\le Z,\ l<P^-(d)\\l\ {\rm prime},\ pdl>N^{X_p}}}
+ 1_{dl\mid q}1_{P^-(q/(dl))\ge l}.
+\]
+The exact identity is
+\[
+ F_p(q)=\rho(z;q)\sum_{d\in\mathcal A_p}\mu(d)1_{d\mid q}-R_p(q).
+ \tag{12}
+\]
+Expand the product over forbidden primes in \((z,Z]\), ordering each selected subset by decreasing primes. At the first crossing, let \(d\) be the preceding product, and \(l\) the crossing prime. Inclusion-exclusion over the remaining smaller primes removes every prime below \(l\) in \(q/(dl)\) after imposing \(\rho(z;q)\). Equality at \(l\) is allowed, including when \(l^2\mid q\).
+
+For each fixed \(B>0\) one has
+\[
+ \boxed{\ \mathcal T(E)=-\mathscr D(R)+O_B(N/L^B).\ }
+ \tag{13}
+\]
+Here the empirical means in \(\mathscr D(R)\) use exactly the same \(d,l,k\) restrictions as the actual terms, which have \(pdlk+\ell v=N\). To prove (13), expand \(\rho(z;q)\) by Bonferroni through \(K_0=2\lceil(\log L)^2\rceil\). Then \(h\mid\prod_{u\le z,\ u\ {\rm prime}}u,\ \omega(h)\le K_0\) gives \(h\le z^{K_0}=N^{o(1)}\). For the actual terms the truncation error after summation in \(p,d\) is bounded by a constant times
+\[
+ \kappa^{-1} N\sum_p p^{-1}\sum_{d\in\mathcal A_p}d^{-1}
+ \frac{(\sum_{u\le z,\ u\ {\rm prime}}1/u)^{K_0}}{K_0!}\ll_B N/L^B ,
+\]
+since \(\ell\) has multiplicity at most \(1/\kappa\) as a divisor, \((d,h)=1\), and \(\#\{q\in J_p:dh\mid q\}\le N/(pdh)\). The same factorial estimate works for the means and principal tails using \(1/(u-1)\) in place of \(1/u\) where needed. Powers of \(L\), including \(\Pi(z)^{-1}\), are harmless here.
+
+Apply (E.26) to \(m=pdh\le N^{1/2-\sigma/2}\) for \((m,N)=1\). Nonunits give no actual terms. The multiplicity for the finite expansion is divisor-bounded. Summing the \(h\) principal terms for a fixed \(p,d,\ell,v\) gives
+\[
+ \Pi(z)\Sigma_z(N)
+ \frac{1_{(pd,\ell v)=1,\ (d,N)=1}}{\varphi(pd)},
+ \qquad
+ \Sigma_z(N)=\Sigma(N)+O_B(L^{-B}),
+\]
+up to the already controlled tails. This follows by the local product \(\prod_{u\le z,\ u\nmid N}(1-1/(u-1))\) over primes \(u\), since \(P^-(\ell v)>z\). In the \(d\) sum one can replace this fraction by \(1_{(p,\ell v)=1}/((p-1)d)\) at cost \(O(L^C/((p-1)z))\) for fixed \(C\). The discarded primes dividing \(N\ell v\) have reciprocal sum \(O(L/z)\) above \(z\), and \(d/\varphi(d)=1+O(L/z)\), with the possible common prime \(p\mid d\) satisfying the same bound. Meanwhile
+\[
+ \overline{1_{d\mid q}\rho(z;q)}_p
+   =\Pi(z)/d+O_B(1/(d L^B))+O(N^{o(1)}/|J_p|).
+\]
+The floor errors sum with a power saving since \(\#\mathcal A_p\le N^{X_p}/p\). Thus the first term in (12) has \(\mathscr D=O_B(N/L^B)\). The same calculation with \(d=1\) and partial summation against \(\psi_Z/\Pi(z)\) gives \(\mathcal T(B_p)=\mathcal T(F_p)-\mathscr D(F_p)+O_B(N/L^B)\), proving (13).
+
+If \(d=1\), then \(m=pl\le pZ\le N^H\). If \(d>1\), \(l<d\) implies \(m<pd^2\le N^{2X_p-x}\le N^{2/3-2\sigma}\). Thus \(k=q/(dl)\ge N^{1-H}/3\) and \(k/\ell\ge N^{.055}/3\). When \(m>N^{2/3}\), \(d=1\) and \(l>N^{2/3-x}\ge N^{1/6+\delta}\). Then \(1<k<N^{1/3}<l^2\) and \(P^-(k)\ge l\) forces primality. If a higher initial level is preferred, the alternative \(X_p=\min(1/2,(H+x)/2)-\sigma\) still gives the \(H\) cap with \(X_p\ge.4725-\sigma\), at the cost of allowing \(d>1\) in the upper strip. Taking \(X_p=1/2-\sigma\) everywhere would leave a potential breach of the \(H\) cap for \(x<.305\).
+
+
+
+### 10.2. A signed detector allowing (11)
+
+Use \(A=1/4,\ T_0=28/60,\ T(x,y)=1_{\min(x,y)>1/3,\ \max(x,y)>2/5}\). Retain singleton prime labels \(p,r\) with \(x=t(p), y=t(r)\in(A+\delta,1/2-\delta]\). Restrict to units of \(N\). Let \(U(x,y)\) be the bilinear interpolant of E14 §14's matrix divided by \(896\), rows \(x=i/60,\ 24\le i\le30\) and columns \(y=j/60,\ 14\le j\le30\). The matrix is reproduced in the certificate. The following cases in the displayed order define \(W\).
+\[
+ W(x,y)=\begin{cases}
+ 1 & x,y>T_0,\\
+ 0 & x>T_0,\ y\le T_0,\\
+ 2\,1_{x>1/3} & y>T_0,\ x\le T_0,\\
+ U(x,y)& 2/5<x\le T_0,\ y\le T_0,\\
+ 2T(x,y)-U(y,x)&x\le2/5<y\le T_0,\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+The grid checks give \(|W|\le2,\ W(x,y)+W(y,x)=2T(x,y)\). Negative values occur only for \(2/5<x\le T_0,\ y<1/3\). Also whenever \(2/5<x\le T_0\), \(A\le y_i\le1/2\), and \(\sum_{i=1}^3 y_i=1\), one has \(\sum_i W(x,y_i)\ge0\). Indeed \(W(x,y_i)\ge U(x,y_i)\), and the minimum for \(U\) occurs on grid points. For fixed \(x\), the plane cuts each grid box in a polygon whose vertices have at least two grid coordinates, forcing the third onto the grid. For fixed \(y_i\) the row interpolation is linear. The matrix is monotone in the second coordinate, vanishes in column \(1/3\), and has slopes in either coordinate bounded by \(15\).
+
+Partition the label interval into identical fine fixed cells on both axes, including all interior knots \(j/60,\ 2H-1,\ H-A,\ T_0\). Let \(b_y\) denote the upper endpoint of the cell of \(y\), and similarly \(b_x\). Use \(F_p\) from (11), and put
+\[
+ C_{xy}=\begin{cases}
+  \min(A,H-b_y)&x<1/3,\ y>2/5,\\
+  A&\text{otherwise},
+ \end{cases}
+ \qquad G_{xy}(s)=\rho_{C_{xy}}(s).
+\]
+Ignoring equality \(x=1/3\) is harmless as \(N=p^3\) cannot hold for retained prime units. The count in the frozen problem satisfies
+\[
+ C(N)\ \le\ \sum_{p,r}\ \sum_{\substack{pq+rs=N,\ pq\in I\\(qs,N)=1}}
+       W(x,y)\,F_p(q)G_{xy}(s)+O(\delta M)+o(M).
+ \tag{14}
+\]
+The tags on the desired semiprimes are unique after the upper trim, their complementary primes satisfy both roughness thresholds, and the two orientations give the target by symmetry.
+
+To justify the inequality for all other terms, fix \(p,q\) in a row with possible negatives, and write \(w=N-pq\). A negative requires every prime of \(w\) to exceed \(N^A\), since \(r>N^{A+\delta}\) and \(G_{xy}=\rho_A\) throughout that row. There are at most three factors. For three distinct factors the grid inequality applies with an \(O(1/L)\) loss due to \(\sum t(r_i)=1+O(1/L)\). In detail, each \(t(r_i)\) lies in \((A,1/2)\), the sum is below \(1\), and one can increase the smallest coordinate by \(O(1/L)\) to reach \(1\), using the slope bound for \(U\). Omitting a label below \(A+\delta\) cannot hurt because its weight is negative. Missing labels above \(1/2-\delta\) cost \(O(\delta M)+o(M)\). For a semiprime \(w=rs\) yielding a negative, \(y<1/3\) forces \(s\) prime of exponent above \(1/2\). Swap \((p,q)\) with \((r,s)\). Then \(F_r(s)=1\) and \(G_{yx}(q)=1\) by \(F_p(q)=1\). Its coefficient is \(-W(x,y)\) and this reverse orientation has no desired target, since \(r<N^{1/3}\). These compensating terms are distinct by the involution, and none belongs to a row admitting negatives. A prime \(w\in I\) has no retained tag. All other terms are nonnegative. This explains the reduced threshold in \(G\).
+
+For the errors in (14), repeated prime factors above \(N^A\) in \(w\) cost \(O(N^{1-A})\) by counting multiples of squares, with label multiplicities bounded. Each contributing pair consists of two numbers all of whose primes exceed \(N^{.19}\). The elementary two-dimensional upper sieve gives \(O(M)\) such pairs. With a fixed prime tag \(r\in(N^{1/2-\delta},N^{1/2}]\) dividing one number, apply the same sieve to \(t,N-rt\) over \(t\in I/r\). The small-prime densities are unchanged since \(r\) exceeds the sieve limit. For example take level \(N^{.1}\), sifting limit \(N^{.001}\) and the upper fundamental lemma with the local factors of E14 §13.4. The main bound is \(O(M/r)\), and \(O(N^{.1}L)\) per tag in endpoint errors suffices. The reciprocal sum is \(O(\delta)+o(1)\), handling the upper trim on the target as well. Nonunit targets cost \(O(N^{2/3}L)\) by summing over prime divisors of \(N\) above \(N^{1/3}\). The analogous terms in (14) were excluded throughout. These bounds also control the \(O(1/L)\) interpolation loss.
+
+### 10.3. Transfer to one marked prime
+
+Increase \(W\) to its supremum \(w_{xy}\) on each fixed cell rectangle. Endpoint values may be taken as the appropriate one-sided limits on that rectangle. This costs \(O(\text{cell mesh})M\), since discontinuities are at fixed cell boundaries with the correct half-open convention. In particular the exceptional equalities \(x=1/3,2/5,T_0\) would require a prime unit whose positive power is a power of \(N\), which is impossible. Choose \(0<\kappa<\delta/200\) and partition \((\kappa,C_{xy}]\) into finitely many fixed marker bands \((a,b]\). In the rectangle replace \(G_{xy}(s)\) by
+\[
+ V^\pm(s)=\rho_\kappa(s)-\sum_{(a,b]}\ 
+   \sum_{\substack{\ell\mid s,\ \ell\ {\rm prime}\\N^a<\ell\le N^b}}\rho_j(s/\ell),
+ \qquad j=\begin{cases}b&w_{xy}\ge0,\\a&w_{xy}<0.\end{cases}
+\]
+Then \(w_{xy}V^\pm\ge w_{xy}G_{xy}\). For positive sign only a unique least factor in its band is subtracted, for negative sign every distinct prime in the least occupied band is subtracted. Absolute discrepancies are bounded by the same-band pair sum in E14 (26), with multiplicities allowed. The latter is needed only in the model term \(B_p\).
+
+The marked terms with \(E_p=F_p-B_p\) have exactly the form \(\mathcal T(E)\) in (13), up to a factor of four and a sign. For each rectangle with \(r\)-cell \(\mathcal R\) the coefficient is
+\[
+ c(v)=\frac{\operatorname{sgn}(w_{xy})}4\,1_{(v,N)=1}
+       \sum_{\substack{r\in\mathcal R\\ r\mid v}}\rho_j(v/r).
+ \tag{15}
+\]
+This satisfies \(|c(v)|\le1\) and \(P^-(v)>N^\kappa\) on its support. All prime cells contain only units. In particular the arbitrary bounded sequence in the original test can be replaced by this finite family in the present reduction.
+
+For completeness the following checks justify the use of E14 §§13.3–13.4 with the extra semiprimes.
+
+* In the \(\rho_\kappa(s)\) base term the model uses the same combined sieve on \(q,s\) along the line of length \(J/(pr)+O(1)\gg N^{2\delta}\). If \(p=r\) there is no actual solution, and the sum of the formal model masses there is negligible. Freeze \(\psi_Z(q)\) at \(N/p\) with relative error \(O(1/L)\). For the true term apply the upper and lower fundamental lemma on \(s\) at level \(D=N^{\delta/2}\), expanding modulo \(rd,\ d\le D\). The \(F_p\) sequence is primes plus half the ordered products \(u_1u_2\) of primes above \(Z\), up to squares. The diagonal may be discarded before applying the sieve, with actual error \(O(N^{3/4+o(1)})\) by counting \(pu^2\) and the bounded label multiplicity. The discrepancy in the corresponding principal means is also negligible. For every nonprincipal character modulo \(rd\), separate \(pu_1u_2\in I\) by the same Mellin separation as for \(pq\in I\) in E14 §13.4. Each of the three prime sums has square-root bound times \(L^{O(1)}\) by GRH with height. Thus each modulus contributes \(O(\sqrt N L^{O(1)})\) in nonprincipal error. There are \(O(N^{1/2-\delta/2})\) moduli counted with their indicated \(r,d\). For the principal terms \(d\) has factors too small to divide \(p,u_1,u_2\), and removing \(r\mid pq\) costs \(O(N^{1-A+o(1)})\) in total, using \(\sum_r N/r^2\) and \(\sum_{d\le D}1/\varphi(d)\ll L\). The unrestricted exact mean is taken outside the sieve before its replacement by (11). Removing nonunits among factors \(>N^{.19}\) gives a power saving. The two principal terms match to within \(O(\kappa^{-1}e^{-\delta/(2\kappa)}M)+o_\kappa(M)\) for each fixed rectangle, by the same products as in E14 (34).
+
+* For \(B_p\) on the band approximation use E14 (28)–(31) with the frozen factor \(\psi_Z(N/p)\) in place of \(1/\log(N/p)\). On dyadic scales \(p\asymp P,\ r\asymp R,\ s\asymp S,\ RS\asymp N\), the nonprincipal large-sieve bound is
+\[
+ \ll N^{1/2+o(1)}(P+\sqrt R+\sqrt S+\sqrt N/P)=o(M)
+\]
+with a power saving, even when \(S>P^2\). Here \(P,R\ge N^{1/4+\delta}/2,\ P,R\ll N^{1/2-\delta}\). The opposite sequences are fixed functions of \(s\) on each rectangle. For \(G_{xy}\) only primes and two-prime products occur, since \(1-y<3A\) in the usual case and \(1-y<3(H-b_y)\) in the lowered case. The repeated-band remainder \(s/(\ell\ell')\) is \(\ge N^\delta/3\), so it has at least one prime factor. Sorting its factors and applying GRH in the final prime gives (28) and the same error bound as (31). The repeated-band cost is \(O_\kappa(\max\log(b/a))M+o_\kappa(M)\). The constants can depend on the fixed label rectangles.
+
+
+
+### 10.4. Cost and reproducible certificate
+
+Define
+\[
+ f(t)=\frac1{t(1-t)},\quad
+ g(t)=\log^+\frac{1-H}{H-t},\quad
+ h(t)=\log\frac{1-t-A}{A},\quad
+ h_{xy}(y)=
+ \begin{cases}\max(h(y),g(y))&x<1/3,\ y>2/5,\\
+ h(y)&\text{otherwise}.\end{cases}
+\]
+In the limit of fine label cells the frozen density on \(q\) is \((1+g(x))/((1-x)L)\). The analogous expression on \(s\) is \((1+h_{xy}(y))/((1-y)L)\), by the same ordered-pair integral. These limits incur \(O(\text{cell mesh})\) in relative error. The untrimmed total model mass divided by \(M\) is \(K+\mathcal E\), where \(K=\log^22-\log^2(4/3)\) by \(W+W^t=2T\), and
+\[
+ \mathcal E=\int_A^{1/2}\int_A^{1/2}
+ f(x)f(y)W(x,y)
+ \left[(1+g(x))(1+h_{xy}(y))-1\right]\,dy\,dx .
+\]
+Extending to the full square costs \(O(\delta)\) in absolute value. The following integer calculation certifies \(\mathcal E<.0782\). The tensor trapezoid rule is used separately on each continuity rectangle, with all knots and the changes of formula at \(2H-1,\ H-A\) included. The basis functions are the usual two linear weights in the containing grid interval of length \(1/60\). The final integration has mesh \(1/6000\) in each coordinate.
+
+On each smooth piece, bounds on the absolute values of \(f,f',f''\) are \(6,20,170\). For \(g,h,\max(g,h)\) corresponding bounds are \(.7,6,27\). For the products of \(f\) with \(1+g,1+h,1+\max(g,h)\) they are \(11,70,730\). The sum of the two suprema of absolute pure second derivatives of the integrand is at most
+\(2[11(2\cdot730+2\cdot15\cdot70)+6(2\cdot170+2\cdot15\cdot20)]<100000\).
+Thus the tensor trapezoid error is below \(100000/(16\cdot12\cdot6000^2)<.000015\). In the integer arctanh series, \(0\le z\le1/2\). The rounding error in the initial \(z\) is at most \(1/B\), and in each recursively updated power at most \(4/B\) by geometric contraction. The truncation tail is bounded by \(2(1/2)^{49}/(49(1-1/4))\). Consequently each logarithm is within \(300/B\) and the integrated arithmetic error is below \(10^{-7}\). The code checks the more generous total error \(2\cdot10^{-5}\).
+
+~~~python
+D=[[-816,-744,-672,-600,-448,-224,0,224,448,672,896,1052,1200,1288,1344,1416,1488],
+   [-796,-706,-616,-526,-370,-185,0,185,370,555,740,896,1052,1162,1232,1322,1412],
+   [-776,-668,-560,-444,-296,-148,0,148,296,444,592,740,896,1036,1120,1228,1336],
+   [-756,-630,-504,-378,-252,-126,0,126,252,378,504,630,756,896,1008,1134,1260],
+   [-672,-560,-448,-336,-224,-112,0,112,224,336,448,560,672,784,896,1040,1184],
+   [-564,-470,-376,-282,-188,-94,0,94,188,282,376,470,564,658,752,896,1108],
+   [-456,-380,-304,-228,-152,-76,0,76,152,228,304,380,456,532,608,684,896]]
+from fractions import Fraction as R
+from itertools import combinations_with_replacement as cwr
+for row in D:
+    assert min(sum(row[j] for j in ids)
+               for ids in cwr(range(17),3) if sum(ids)==18)>=0
+    assert row[6]==0 and all(0<=y-x<=224 for x,y in zip(row,row[1:]))
+assert all(D[i][10+j]+D[j][10+i]==1792 for i in range(7) for j in range(7))
+assert all(abs(D[i+1][j]-D[i][j])<=224
+           for i in range(6) for j in range(17))
+assert all(abs(x)<=1792 for row in D for x in row)
+B=10**12
+N=6000
+T=28*N//60
+H=139*N//200
+A=N//4
+def loglo(x,y):
+    assert y<=x<=3*y
+    z=(x-y)*B//(x+y)
+    p=z
+    s=0
+    for j in range(24):
+        s+=p//(2*j+1)
+        p=p*z*z//(B*B)
+    return 2*s
+J=sorted(set([i*N//60 for i in range(15,31)]+[2*H-N,H-A]))
+cells=list(zip(J,J[1:]))
+# Linear basis trapezoids, with the common 1/60 grid for W knots.
+X=[]
+for left,right in cells:
+    k=60*left//N
+    M=[[0,0,0,0] for _ in range(2)]
+    for i in range(left,right+1):
+        f=N*N*B//(i*(N-i))
+        g=loglo(N-H,H-i) if i>=2*H-N else 0
+        h=loglo(N-i-A,A)
+        fac=[B,B+g,B+h,B+max(h,g)]
+        v=1 if i in (left,right) else 2
+        for a,b in enumerate([(k+1)*N-60*i,60*i-k*N]):
+            for j in range(4):
+                M[a][j]+=v*b*f*fac[j]
+    for a in [0,1]:X.append((left,k+a,M[a]))
+def weight(a,b,x,y):
+    if a>=T and b>=T:return 896
+    if a>=T:return 0
+    if b>=T:return 1792*(a>=N//3)
+    if a>=2*N//5:return D[x-24][y-14]
+    if b>=2*N//5:return 1792*(a>=N//3)-D[y-24][x-14]
+    return 0
+Z=0
+for a,x,m in X:
+    for b,y,v in X:
+        j=3 if a<N//3 and b>=2*N//5 else 2
+        Z+=weight(a,b,x,y)*(m[1]*v[j]-m[0]*v[0])
+E=R(Z,896*(2*N*N*B*B)**2)
+print(Z,float(E))
+assert E+R(2,10**5)<R(782,10000)
+~~~
+
+The replay gives \(0.0780889771444682\) before error allowance. Thus \(0.378v-K>0.0789459\) from the audit leaves over \(0.000745\) after the certified upper bound. Choose the trim \(\delta\), cell mesh, \(\kappa\), and marker mesh successively sufficiently small, followed by sufficiently large \(N\), so that all errors in (14) and §10.3 fit strictly inside this gap. The number of cells and bands is then fixed. If the frozen inequality fails, at least one of these tests has \(\mathcal T(E)\le-c_0M\) with \(c_0>0\) independent of \(N\), or equivalently by (13) \(\mathscr D(R)\ge c_0M/2\) for sufficiently large \(N\). The unresolved estimate is to exclude this **positive** centered remainder with (15). Neither the Bonferroni calculation nor the GRH inputs used here control this remaining correlation.
+
+
+## 11. Second seminar, 2026-12-14. Cancelling the excess by changing the prime tag
+
+This gives a stronger version of §10. The key is to use **different** cells on the first side for a positive count and its correction. It retains the opposite coefficient \(r\cdot\text{rough}\) throughout. Write \(A\) for the maximal auxiliary mark exponent and \(H\) for the upper exponent of \(m=pdl\) in (13). Here are sufficient alternatives. Choose any one line. In the last column the multiplicative constant of the extra model cost is given as a rigorous upper bound, before the arbitrarily small trims, partitions and sieve errors.
+
+| \(H\) | \(A\) | special condition | excess divided by \(M\) |
+|---:|---:|:---|---:|
+| .615 | .300 | | .078053420287 |
+| .620 | .300 | | .062897913540 |
+| .625 | .275 | | .064318371197 |
+| .630 | .260 | | .078864571258 |
+| .644 | .250 | | .078695463238 |
+| .659 | .245 | | .078698343018 |
+| .612 to .644 | \(.888-H\) | 20 strips in \(y\) | .078590218282 |
+| .658 | .270 | \(p/\ell>N^\epsilon\) | .077031620014 |
+
+The variable line gives \(m\ell\le N^{.888}\) and \(k/\ell\ge N^{.112}/3\). In the first six lines and the variable line the relabelled prime \(p\) can be smaller than the marker \(\ell\). No such separation enters (13). The last line restores it. In all lines the sufficient remaining estimate is to exclude \(\mathscr D(R)\ge c_0 M\) for a positive constant on the finite family specified below. The correlation remains open.
+
+### 11.1. Geometry of the correction
+
+Use the true orientation \(1/3<x<y,\ y>2/5,\ y\le1/2-\delta\), where \(x=t(p), y=t(r)\), counting with factor 2. Remove the upper boundary as in §10.2. A diagonal \(p=r\) implies \(p\mid N\) and is negligible. The official separation lemma in the audit also permits a small additional trim at \(x=y\), but we do not need it. For \(H\in[.612,2/3]\) write \(D=1-H\). On a fixed \(y\)-strip take fixed \(H,A\), with \(.24\le A\le .3\). In the limiting geometry enlarge the prime companion \(q\) to the weight \(\rho_{H-x}(q)\), and enlarge the prime companion \(s\) to \(\rho_{C(y)}(s)\), where \(C(y)=\min(A,(1-y)/2)\).
+
+Suppose \(q\) is a product of two primes with ordered exponents \(u\le v\). In the limiting plane \(x+u+v=1\), the added terms with \(x>D\) satisfy exactly
+\[
+ \max(u,1-u-y)<v<\min(H-u,D),\qquad H-1/2<u<H/2 .
+ \tag{16}
+\]
+Indeed \(x>D\) means \(u+v<H\), the new roughness condition on \(q\) is \(v<D\), and \(x<y\) gives \(v>1-u-y\). Ties in (16) have zero continuous mass. Conversely these inequalities give \(x>D\ge1/3\), \(x<y\), \(u+v=1-x\), \(u>H-x\). The triple is determined by its smallest prime and a complementary product with smaller exponent \(v\). This is why a second sum tagged by the prime of exponent \(u\) can subtract the entire region (16). For \(H=2/3\), (16) removes all added semiprimes up to boundaries. For smaller \(H\), only \(x\le D\) remains from the semiprimes, and higher products are retained at their full model cost.
+
+Here are exact discrete choices that make subtraction safe. Use fine fixed \(y\)-cells \((a_y,b_y]\) within each prescribed strip. Fix \(\epsilon>0\) arbitrarily small and use the **same** \(G_y(s)=\rho_{C_y}(s)\) on both sums, with \(C_y=\min(A,(1-b_y)/2-\epsilon)\). In the positive sum take all \(p\)-cells \((a_x,b_x]\subset(1/3,1/2-\delta]\) that meet the orientation for this \(y\)-cell. On each, use \(F_p(q)=\rho_{H-b_x}(q)\). Include entire cells meeting the orientation. This outer approximation only costs their overhang in the model.
+
+For the negative sum take \(u\)-cells \((a_u,b_u]\subset(H-1/2,H/2]\). In the separated version retain only cells with \(a_u\ge A+\epsilon\). If \(\eta>0\) bounds the fixed label mesh, set
+\[
+ c_-=\max(b_u,1-a_u-a_y)+\eta,\qquad
+ c_+=\min(H-b_u,D)-\eta .
+\]
+Use only \(c_-<c_+\). For a new prime tag of exponent \(u\), subtract the nonnegative weight
+\[
+ F^-(q')=\rho_{c_-}(q')-\rho_{c_+}(q') .                    \tag{17}
+\]
+All labels and products are units of \(N\). Since
+\[
+ 3\max(u,1-u-y)-(1-u)
+  \ge \min_{t\in\mathbb R}\max(4t-1,2-2t-3y)=1-2y\ge2\delta,
+\]
+the companion \(q'\) of exponent \(1-u+O(1/L)\) cannot have three factors under (17). A prime \(q'\) is above both thresholds. Thus every subtracted term has exactly two prime factors of exponents \(v\le x\), with \(c_-<v\le c_+\) and
+\(x=1-u-v+O(1/L)>D+\eta/2\), \(x<y\) for large \(N\). In particular \(x>v>u\). With \(p\) the prime of exponent \(x\) and \(q\) the product of the primes of exponents \(u,v\), we have \(u>H-x\) by the margin \(v\le D-\eta\). This is a positive term in the outer sum. Its unique smallest label recovers the subtracted term, so subtraction is injective, and none of the subtractions uses a desired semiprime. The opposite factor \(rs\) is unchanged.
+
+It follows that twice the positive count minus twice this correction is an upper bound on the trimmed count. All approximations are finite before \(N\) goes to infinity. No estimate on genuine counts in an \(O(\eta)\) strip of the new internal boundaries is required. Only the model mass of the rectangular overhangs and undercovers is needed, and converges by bounded convergence as \(\eta,\epsilon,\delta\) decrease. In particular the negative and positive model contributions for (16) have identical limiting density
+\[
+ 2\ \frac{du\,dv}{u v (1-u-v)}\,
+ \frac{1+h_A(y)}{y(1-y)}\,dy,\qquad
+ h_A(y)=\log^+\frac{1-y-A}{A}.
+\]
+The change of variables \((x,u)\mapsto(u,v)\) has absolute Jacobian one. Both counts use ordered smaller factors with the same convention. This proves the claimed cancellation in the model.
+
+
+
+### 11.2. Transfer and the remaining test
+
+In this subsection \(p\) means the current tag, which has exponent \(x\) on the positive cells or \(u\) on the correction cells. Each elementary rough companion has fixed threshold \(Z=N^c\), \(c\ge.11\) and \(pZ\le N^H\). In place of \(\psi_Z\) in (11), take
+\[
+ \psi_Z(q)=\frac{1+\sum_{j=2}^4\Phi_j(c;d)}{\log q},
+ \qquad d=t(q),\qquad
+ \Phi_j(c;d)=
+ \frac{d}{j!}\int_{\substack{t_i>c,\ 1\le i\le j\\\sum_{i=1}^j t_i=d}}
+          \frac{dt_1\cdots dt_{j-1}}{t_1\cdots t_j}.
+ \tag{18}
+\]
+The integral is zero for \(d\le jc\). In particular \(\Phi_2=\log^+((d-c)/c)\) on \(d>c\). On the positive cells \(5(H-b_x)>1-a_x\) for sufficiently fine mesh, since \(5\cdot.612-1-4\cdot.5=.06\). Thus no product of five primes is present. On the correction cells we already excluded three factors. For (17) use the difference of the two models and the difference of the two remainders.
+
+The empirical mean identity of §10.1 holds for (18). For a direct check, express each count as \(1/j!\) times the ordered prime products, discarding repeats at power-saving cost by the square-divisor bound. Replace one prime sum at a time by the prime integral on the interval allowed by the remaining product. If the interval is nonempty, the upper endpoint \(T\) is at least \(N^c\), so GRH gives \(O(T N^{-c/2}L^{O(1)})\) error. The remaining variables, discrete primes or continuous prime integrals, are summed with reciprocal weight and cost \(L^{O(1)}\). Differentiating the resulting volume in the product coordinate gives exactly (18). The functions in (18) have bounded variation uniformly on the indicated ranges. This follows for example by translating the simplex \(t_i=c+s_i\), then scaling the \(s_i\) to total 1 with the factor \((d-jc)^{j-1}\). Hence partial summation and freezing at \(N/p\) work as before.
+
+The transfer of §10.3 holds with the following changes.
+
+1. On the actual terms of the base sieve, remove repeats before expanding the congruences by replacing the prime products by the ordered tuples divided by \(j!\). Their aggregate difference is \(O(N^{1-.11+o(1)})\) before the sieve, since the opposite label has bounded multiplicity. Sieve the resulting nonnegative sequence. In the principal empirical means the same repeat bound suffices. For the nonprincipal error each separated tuple has at most five prime sums including the tag. The Mellin cutoff is on their product, and GRH gives \(O(\sqrt N L^{O(1)})\) per modulus as before. For (17) one can run this estimate on each of its two terms independently. The sieve level \(N^{\delta/2}\) is below every tag and every companion prime.
+2. For the opposite model \(G_y\), \(3 C_y>1-a_y\) for sufficiently fine cells and small \(\epsilon\), and the repeated-band term has residual \(\gg N^{2\epsilon}\). Thus the same proof of the model transfer applies. In its large-sieve bound \(P\gg N^{.11}\), \(P\ll N^{1/2-\delta}\), \(R\gg N^{.4}\), \(S\ll N^{.6}\), which still gives a power saving. The term \(N/P\) permits \(P\) below the old \(N^{1/4}\). The cut \(G_y\) is independent of which orientation on the first side is used.
+3. The upper Buchstab approximation \(V^+\) is used on positive cells and the lower \(V^-\) on (17). This is valid because (17) is nonnegative. For the positive sign put \(j=b\) on a marker band \((a,b]\) and for the correction put \(j=a\). Let \(\lambda=+1\) in the first case, \(-1\) in the second. Use
+\[
+  c(v)=\frac{\lambda}2 1_{(v,N)=1}
+       \sum_{\substack{r\in\mathcal R\\r\mid v}}\rho_j(v/r).             \tag{19}
+\]
+There are at most two possible labels as \(r>N^{.4}\), and \(P^-(v)>N^\kappa\) on the support. In (E.26) the marker ceiling \(Y\ll N^{.30}\) instead of \(N^{.25}\) still gives a power saving in the displayed bounds of §10.1. No factor \((p,\ell)\) is introduced in the Bonferroni step. The principal factor \(1_{(p,\ell v)=1}\) handles \(p=\ell\) automatically.
+4. In (12)–(13) use \(X_p=\min(1/2,(H+t(p))/2)-\sigma\). For every term \(pZ\le N^H\), so \(m=pdl\le N^H\) for \(d=1\), and \(m<pd^2\le N^{H-2\sigma}\) otherwise. This choice also has \(X_p>t(p)\) if \(0<\sigma<\delta/4\) and \(\delta\) is small. Consequently \(k=q/(dl)\ge N^{1-H}/3\) and \(k/\ell\ge N^{1-H-A}/3\) on actual and empirical terms.
+
+As in §10.4, the failure of the original cut forces a positive centered remainder in (13) for (19). In the correction case the remainder is \(R(c_-)-R(c_+)\), using the two thresholds from (17). The factor 2 in the orientation together with the \(1/2\) in (19) makes the marked contribution \(-4\mathcal T(E)\) per cell and band. Thus the forced sign is unchanged. The family of cells and bands remains finite after all choices. For the fixed pair \((.620,.300)\), E10 §20 gives a quantitative version using the combined nonnegative correction. F/largevalues §21 treats projections of the companion test for the same fixed thresholds in (18).
+
+
+
+### 11.3. Upper integration with integer arithmetic
+
+With \(f(t)=1/(t(1-t))\), the excess above \(K\) on a strip \(y\in(l,r]\) is bounded above by
+\[
+ 2\int_l^r f(y)\left[
+   \log\frac{2y}{1-y}\, h_A(y)
+    +(1+h_A(y))\int_{1/3}^y f(x)\,Q_H(x)\,dx
+ \right]dy .                                                         \tag{20}
+\]
+Here \(Q_H=Q_2+Q_3+Q_4\). Write \(d=1-x,\ c=H-x,\ D=1-H\). On \(x\le D\), \(Q_2=\log^+(D/c)\). On \(x>D\), \(Q_2=0\) by the cancellation (16), except in the separated version. In that version the uncancelled smallest prime has exponent between \(c\) and \(\min(A,d/2)\) in the limit. Integration over it gives
+\[
+ Q_2(x)=
+ \log^+\left(\frac D c\min\left(1,\frac A{d-A}\right)\right)
+       \qquad (x>D,\ \text{separated version}) .
+\]
+For \(j=3,4\) use zero if \(d\le jc\), otherwise use
+\[
+ Q_j(x)=\frac{d(d-jc)^{j-1}}
+       {j!(j-1)!\,c^{j-1}(d-(j-1)c)} .
+\]
+Indeed the minimum of \(\prod t_i\) on the closed simplex in (18) is \(c^{j-1}(d-(j-1)c)\), attained at a vertex by concavity of \(\sum\log t_i\), and its coordinate volume is \((d-jc)^{j-1}/(j-1)!\).
+
+The following certificate uses a uniform grid of denominator 60000. The function \(f\) decreases on the interval. The logarithm in \(Q_2\) increases on each smooth piece. In \(Q_j\), take \(d\) from the left endpoint, \(d-jc\) and \(c\) from the right, and the increasing denominator \(d-(j-1)c\) from the left. The prefix \(V\) extends through the right endpoint of each \(y\)-cell. In the final outer sum use \(h_A\) at the left and \(\log(2y/(1-y))\) at the right. These are one-sided bounds even across the onset of each positive part, and the jump at \(D\) is on a grid line. The logarithm error allowance is proved in §10.4. All later arithmetic rounds upwards.
+
+~~~python
+N=60000
+B=10**12
+def up(a,b):
+    assert b>0
+    return (a+b-1)//b
+def lg(x,y):
+    if x<=y:return 0
+    assert x<=3*y
+    z=(x-y)*B//(x+y)
+    p=z
+    s=0
+    for j in range(24):
+        s+=p//(2*j+1)
+        p=p*z*z//(B*B)
+    return 2*s+300
+def f(i):
+    return up(B*N*N,i*(N-i))
+def piece(h,a,l,r,separated=False):
+    H=h*N//1000
+    A=a*N//1000
+    assert h*N%1000==a*N%1000==0
+    L=l*N//1000
+    R=r*N//1000
+    V=E=0
+    for i in range(N//3,R):
+        c=H-i-1
+        d=N-i
+        q=lg(N-H,c) if i<N-H else 0
+        if separated and i>=N-H:
+            q=lg(N-H,c) if d-1<=2*A else lg((N-H)*A,c*(d-1-A))
+        for j,m in ((3,12),(4,144)):
+            if d-1>j*c:
+                q+=up(B*d*(d-1-j*c)**(j-1),
+                      m*c**(j-1)*(d-(j-1)*(c+1)))
+        V+=up(f(i)*q,B)
+        if i>=L:
+            z=lg(d-A,A)
+            rhs=up(lg(2*(i+1),N-i-1)*z,B)+up(V*(B+z),N*B)
+            E+=up(2*f(i)*rhs,B)
+    return up(E,N)
+tests=[(615,300),(620,300),(625,275),(630,260),(631,260),
+       (644,250),(645,250),(659,245),(660,245)]
+vals=[piece(h,a,400,500) for h,a in tests]
+assert vals==[78053420287,62897913540,64318371197,78864571258,
+              76524827311,78695463238,77233136550,78698343018,78220214588]
+path=[644,640,638,634,632,628,622,618,612,614,
+      616,618,620,622,624,628,630,632,634,636]
+variable=sum(piece(h,888-h,400+5*i,405+5*i) for i,h in enumerate(path))
+assert variable==78590218282
+sep=piece(658,270,400,500,True)
+assert sep==77031620014
+assert max(vals+[variable,sep])<78945900000
+print(vals,variable,sep)
+~~~
+
+All displayed integer assertions were replayed. Even the closest certified upper bound, \(0.078864571258\), leaves more than \(0.0000813\) below \(0.378v-K>0.0789459\). In each selected version take \(\delta\), then \(\epsilon\) and the cell mesh sufficiently small, then the base \(\kappa\) sufficiently small depending on these fixed choices, and finally the marker bands sufficiently fine. The limiting argument uses only bounded continuous model densities off finitely many boundary lines, with all relevant prime exponents bounded away from zero. This absorbs the approximation and sieve errors strictly inside the gap. A proof of the remaining centered estimate would finish this route.
+
+
+## 12. Second seminar, 2026-12-14. Keeping the length bounds and cutting off long prime factors on both sides
+
+This combines §11 with E14 §§15.3–15.5. The elementary version uses (E.26) and the GRH inputs already stated. A stronger version is conditional also on the paper spectral estimates used in P13 §20.1 (43)–(44) and E14 §15.5. I have checked the transfer of that input to the separated weights here, without independently establishing those spectral estimates.
+
+Choose any line of the table in §11. Under failure of the target we may require a centered remainder \(\mathscr D(\widetilde R)\ge c_* M\) with the following properties, for fixed positive constants \(c_*,\lambda_*\) possibly depending on the chosen line and a prescribed small \(\epsilon_0>0\).
+
+* The terms still have \(pdlk+\ell v=N,\ pdl\le N^H\), and \(k/\ell\ge N^{1-H-A}/3\). The support restrictions on \(p,r,\ell\) are as in §11. On correction cells use \(d=1\) and let \(l\) be the smaller prime of the pair in (17). On positive cells one has \(pdl>N^{.46}\).
+* All prime factors on both sides exceed \(N^{\lambda_*}\), and none exceeds \(N^{1/2+\epsilon_0}\). Using the additional spectral input, on the \(pdlk\) side the upper bound becomes \(N^{1/2-\gamma}\) for some fixed \(\gamma>0\).
+* The coefficient on \(v\) is a bounded signed sum of the form \(\sum_{r\mid v} b(v/r)\) on fixed \(r\)-segments, independent of the individual \(\ell\) in its segment. The weight on \(k\) is given below in (23). All weights and the numbers of terms per integer are bounded by constants allowed to depend on the fixed choices. The finite family of possible tests can enlarge. The centering in (13) is retained.
+
+In particular the variable line has this two-sided rough support and \(k/\ell\ge N^{.112}/3\) simultaneously. This is still a necessary condition for failure, with no bound established here on these final centered sums.
+
+### 12.1. Trimming the opposite side
+
+The following check of E14 §§15.3–15.4 also covers the negative sign in (17). Choose a witness for §11 first at the \(\mathcal T(E)\) stage. Subdivide the marker, \(r\), and any other needed intervals into finitely many smaller intervals with the original thresholds unchanged. For example on a subband of \((a,b]\), \(j=a\) or \(b\) in (19) continues to refer to the **original** band. A signed deviation on the original test gives one on a subband, by summation over the pieces.
+
+For a smooth cutoff to be specified, write
+\[
+ T_\nu(X)=\sum_{g\mid X}\mu(g)\chi_\nu(\log_N g).
+\]
+We give a common convention for both sides. For a desired cap \(N^{1-a_0}\) on a prime factor, take \(0<\tau\) small, make exponent boxes with the combined width of all prefix variables less than \(\tau/4\), and use their sum of upper endpoints \(\nu\). A box is admissible if \(\nu\le a_0+\tau/2\). For each admissible box take a smooth cutoff in \([0,1]\) equal to one through \(a_0+\tau-\nu\) and zero from \(a_0+2\tau-\nu\) on. Its plateau contains \([0,\tau/2]\).
+
+For the opposite side take \(a_0=1/2-\epsilon_0,\ \tau<\epsilon_0/4\). Ignoring the common sign and the factor \(1/2\) of (19), on each \(r\)-segment replace the coefficient by
+\[
+ \sum_{\substack{r\mid v\\ r\in\mathcal R}}\left[
+  \rho_j(v/r)-
+  \sum_{\substack{s\mid v/r,\ P^-(s)>N^j\\(\ell,r,s)\ {\rm admissible}}}
+     T_\nu(v/(rs))\right] .                                        \tag{21}
+\]
+Keep the unit condition. In (21) include \(s=1\). The exponent boxes for \(s\) can be disjoint half-open intervals with a separate point at zero. Admissibility uses **only the upper endpoints** of the fixed \(\ell,r,s\) segments. Thus (21) does not depend on the individual marker \(\ell\), nor does the weight on \(v/r\) depend on the individual \(r\) within its segment.
+
+To prove the support claim suppose \(P>N^{1-a_0}\) divides \(\ell v\). It cannot divide any admissible prefix \(\ell r s\) since \(\nu\le a_0+\tau/2<1-a_0\) here. The choice \(s=v/(rP)\) corresponds bijectively to the original \(\rho_j\) term if the latter is present, and is admissible because \(\ell v/P<N^{a_0}\). For all other contributing choices \(v/(rs)=P h\) with \(h>1\) and \(t(h)\le a_0-\nu+\tau/4\). Divisors involving \(P\) are too long for the cutoff, and the others are all on its plateau, so \(T_\nu(P h)=0\). Also \(T_\nu(P)=1\). This proves the cap, including when \(j=a\) and another prime can be below \(\ell\).
+
+Expanding the subtracted term against \(\mathcal T(E)\) gives moduli \(\ell r s g\le N^{a_0+2\tau}\). Apply (E.26) with \(p\) as the mark. It applies for these compact prime exponent ranges by the four terms in §10.1. The principal discrepancy of \(E\) on units coprime to the modulus is \(O_B((N/p)L^{-B})\) for every fixed \(B\). This follows from (18), the short Bonferroni expansion on \(B_p\), and the reciprocal tail \(O(L/z)\) for prime factors of the modulus and \(N\) above \(z\). The multiplicity of a modulus in the principal terms costs only powers of \(L\) after harmonic summation. Thus (21) changes \(\mathcal T(E)\) by \(o(M)\).
+
+Finally restrict (21) to \(P^-(v)>N^{\lambda_2}\) for sufficiently small fixed \(\lambda_2<\kappa\). The removed absolute error can be made arbitrarily small compared to \(M\) by E14 (41)–(42). Indeed all prefix primes exceed \(N^\kappa\), so the up to four smallest distinct primes below \(N^\theta\), \(\theta<\kappa/2\), act as finite differences on \(\chi_\nu\) in \(T_\nu\). The number of prefix representations is bounded in terms of \(\kappa\). The opposite multiplier in (42) bounds \(\sum_{p\mid m}|E_p(m/p)|\) up to constants, since \(F_p\) is power-rough and \(B_p\ll(\log z/L)1_{P^->z}\). This is exactly the two-variable hypothesis of (42). Write \(\widetilde c(v)\) temporarily for the resulting signed coefficient including the original normalization. It is bounded, and the corresponding weight on \(w=\ell v\) splits as a sum of bounded column functions of \(w/r\) over prime rows \(r\), as required later. Formula (13) applies to this coefficient after constant rescaling.
+
+
+### 12.2. A power-rough Buchstab expansion
+
+For (17), use \(\widetilde R=-F^-\) directly. Indeed \(\mathcal T(E)=\mathscr D(F^-)+o(M)\) by the model transfer in §10.1. With \(l\) the smaller prime in \(q'=lk\), the inequalities of §11.1 give \(t(k)>D\), \(t(k)<y\le1/2-\delta\) and \(t(pl)\le H\). All other primes on this side are also \(<N^{1/2-\delta}\) for small \(\delta\). This avoids applying high-level discrepancy bounds at the lower tag exponents in (17).
+
+It remains to consider a positive \(p\)-cell. In case the stronger spectral version is desired, retain a fixed power gap \(x<y-\delta_1\) in §11 using the official separation estimate. In (16) restrict \(x<y-\delta_1\) by increasing \(1-a_u-a_y\) to \(1-a_u-a_y+\delta_1\) in \(c_-\). The model undercoverage goes to zero with \(\delta_1\). Choose the cell mesh sufficiently small relative to the gap. All positive rectangles then have \(1/3<x<y-\delta_1/2\). One can take \(\delta_1\) sufficiently small without exhausting the strictly positive gap in §11.3.
+
+Fix \(0<\sigma<\min(\delta/4,.001)\), and replace the stopping rule by the constant bound on the cell
+\[
+ d\le D_x=N^{\min(1/2-b_x,(H-b_x)/2)-\sigma}.
+\]
+In (12), use \(Y=N^\lambda\) instead of \(z\) in the prime range and the short term, with \(0<\lambda<\min(\lambda_2,\sigma/100)\) sufficiently small. Thus \(d\) is squarefree with prime factors in \((Y,Z]\), \(l\in(Y,Z]\) prime, \(l<P^-(d)\), and \(dl>D_x\) in the remainder. In particular \(pdl>N^{.46}\) for the positive cells if the mesh is below .001, since \((.612+1/3)/2>.472\). The upper cap \(N^H\) is unchanged. Let \(R_\lambda\) denote this remainder.
+
+For this expansion the short part \(S_\lambda=F_p+R_\lambda\) satisfies
+\[
+ |\mathscr D(S_\lambda)|\ll_{\lambda_2,\text{fixed cells}}
+         \lambda^{-2} e^{-\sigma/(2\lambda)}M+o_\lambda(M).
+ \tag{22}
+\]
+Here and below the coefficient in \(\mathscr D\) is the trimmed \(\widetilde c(v)\). To prove (22), use upper and lower fundamental lemma weights of level \(N^{\sigma/2}\) to impose \(P^-(q)>Y\) after \(d\mid q\); equivalently impose this on \(q/d\). Split signs before applying the sieve. In (E.26) the moduli \(pdh\) now have \(pdh\le N^{1/2-\sigma/2}\). The principal terms have factor
+\[
+ \frac{1_{(pd,\ell v)=1,\ (d,N)=1}}{\varphi(pd)}
+ \Pi(Y)\Sigma_Y(N)\left(1+O(e^{-\sigma/(2\lambda)})\right).
+\]
+Indeed \(\ell v\) is rough through \(N^{\lambda_2}\), and the sieve density at a prime \(u\le Y\) is \(1_{u\nmid N}/(u-1)\). The empirical short means have factor \(\Pi(Y)/d\) with the same relative uncertainty by the density \(1/u\). Their floor errors summed over all \(p,d,h\) have a power saving by the modulus bound. The replacement of \(1/\varphi(pd)\) by \(1/((p-1)d)\) and the exceptional coprimality factors cost a power saving as in §10.1 with \(Y\) in place of \(z\). The reciprocal sum of the \(d\)'s is \(O(1/\lambda)\) by the Euler product on \((Y,N]\). Also \(\Pi(Y)\ll1/(\lambda L)\) and \(\sum_{\ell v\in I}|\widetilde c(v)|\ll_{\lambda_2}N/L\) by roughness and the bounded marker multiplicity. This proves (22). Take \(\lambda\) small enough after fixing every earlier parameter. A positive fraction of the forced deviation remains with \(R_\lambda\) in (13), since the model \(B_p\) is unchanged.
+
+### 12.3. Removing large prime factors from \(k\)
+
+For the elementary version use \(a_0=1/2-\epsilon_0,\ \tau<\epsilon_0/4\) as in §12.1. For the stronger version take \(a_0=1/2+\gamma,\ 0<\tau<\gamma/4\), with \(0<\gamma<\delta/100\). In either case the common cutoff convention applies. Use sufficiently fine further subdivisions of \(p,d,l,s\), with combined width below \(\tau/4\), retaining the already fixed \(D_x,Z\). Within the old \(R_\lambda\) replace \(1_{P^-(k)\ge l}\) by
+\[
+ 1_{P^-(k)>N^{\lambda_*}}
+ \left[
+  1_{P^-(k)\ge l}-
+  \sum_{\substack{s\mid k,\ P^-(s)\ge l\\(p,d,l,s)\ {\rm admissible}}}
+       T_\nu(k/s)
+ \right].
+ \tag{23}
+\]
+Here \(s=1\) is permitted, and \(\lambda_*>0\) is chosen last. This is \(\widetilde R\) for the positive cells, with the old factor \(\mu(d)\) and the old crossing restrictions.
+
+If \(P>N^{1-a_0}\) divides \(k\), it is larger than \(l\) and cannot occur in an admissible \(s\), since \(pdl>N^{.46}\) and \(pdls\le N^{a_0+\tau/2}\). Also \(P\) exceeds the divisor cutoff in \(T_\nu\) since \(\nu>.46\). The proof for (21) applies with prefix \(pdl\) and \(s=k/P\), giving zero in (23) whether or not \(P^-(k)\ge l\). This works even when \(a_0>1/2\). The other factors on the first side are already below \(N^{1/2-\gamma}\) in the stronger version, since \(p\le N^{1/2-\delta},\,d\le N^{1/6},\,l\le N^{H-1/3}\le N^{1/3}\).
+
+We verify that the subtracted expression in the brackets of (23) contributes \(o(M)\) to \(\mathscr D\) before the last rough cutoff. Put \(h_0=dls\). Its expansion imposes \(h_0 g\mid q\) with coefficient \(\mu(d)\mu(g)\chi_\nu(t(g))\). The total multiplicity is divisor-bounded, \(p h_0 g\le N^{a_0+2\tau}\), and all primes of \(h_0\) exceed \(Y=N^\lambda\). Contributions with a repeated factor in \(h_0g\) save a power in actual and empirical terms. Indeed such a repetition involves a prime \(>Y\) since \(g\) is squarefree, so a square-divisor bound on \(pq\) suffices with an \(N^{o(1)}\) loss. The same estimate on harmonic weights follows from \(\sum_{u>Y}u^{-2}\ll 1/Y\).
+
+For the elementary case use (E.26) at moduli \(ph_0g\). In the stronger case write \(x_0,y_0\) for dyadic exponents in the positive cells, \(\alpha=1/2-x_0,\ \beta=1/2-y_0\). We have
+\[
+ \min(\alpha+\beta,1/8+(\alpha+\beta)/4)-\alpha
+       \ge\delta/4-o(1),\qquad
+ t(h_0g)\le\alpha+\gamma+2\tau+o(1).
+\]
+Thus the P13 §20.1 estimate (43)–(44) applies to these squarefree moduli \(h_0 g\) coprime to \(N\), replacing \(1_{h_0g\mid q}\) by \(1/\varphi(h_0g)\) on the base \(pq+r v'=N\). The first modulus there is \(p\), the opposite row \(r\), and the column \(v'=\ell v/r\) with bounded weights from (21). For its low-frequency input the column is rough and (E.26) applies. For high frequencies the scalar contraction uses only separated bounded row and column weights, as in E14 (44). The dual coefficients of \(h_0g\) are independent of each individual \(p\) on a fixed segment by the constant \(D_x\) and the endpoint choices, with divisor bounds absorbing multiplicities. Also \(h_0 g<p\). This is where the stronger version uses the additional spectral input.
+
+In either case the resulting principal terms have a factor, up to power-saving coprimality corrections,
+\[
+ \sum_{(g,N)=1}\frac{\mu(g)}{\varphi(g)}\chi_\nu(t(g))
+       \ll_B L^{-B}\qquad\text{for every fixed }B.
+\]
+The excluded primes dividing \(p h_0\ell v\) are all above \(N^{\min(\lambda,\lambda_2)}\), so their harmonic tail is a power saving. The displayed bound follows by averaging the Möbius estimate of E §VI over the smooth cutoff, whose derivative is supported at exponents at least \(\tau/2\). The empirical counterpart uses \(\sum_g\mu(g)\chi_\nu(t(g))/g\) with the same conclusion, and has total floor error \(O(N^{a_0+2\tau+o(1)})\). The remaining harmonic weights cost at most powers of \(L\). In the P13 form the base count is \(O(N)\) by bounded tag multiplicities. Hence the asserted \(o(M)\) follows for the centered subtraction.
+
+Finally apply E14 (41)–(42) to impose \(P^-(k)>N^{\lambda_*}\). Use \(\theta<\min(\lambda,\lambda_2)/2\). All prefix primes exceed \(N^\lambda\), so the four finite differences act only on the smooth divisor sum and the count of prefix representations is bounded in terms of \(\lambda\). The actual multiplier on the other side is bounded and \(N^{\lambda_2}\)-rough. For the empirical error, the single-variable version of (42) is applied to the sum of absolute prefix weights over integers \(pq\in I\). That single-variable estimate remains valid on all integers, since the one-variable sieve in its proof no longer uses the reflected form and needs no coprimality of its prefix to \(N\). The coefficient of each empirical integer is \(O_{\lambda_2}(\Sigma(N)/L)\), since \((p-1)|J_p|\asymp N\) and the total opposite mass is \(O_{\lambda_2}(N/L)\). Thus both errors can be made arbitrarily small relative to \(M\) by taking \(\lambda_*\) sufficiently small. This proves the stated two-sided support and length bounds, leaving the signed centered test unresolved.
+
+
+## 13. Second seminar, 2026-12-14. Choosing the tested label and the cutoffs separately on each rectangle
+
+A further improvement comes from localizing the relabelling in §11. The coarse rectangle may choose which of the two true prime tags gets the clipped companion. All choices below are made by an integer upper bound on the model, independent of the actual correlations. Here \(H\) bounds the exponent of \(m=pdl\), and \(A\) bounds that of the marker \(\ell\). The alternatives are as follows.
+
+| parameters | may test the larger tag | marker separation on correction cells | model excess upper bound |
+|:---|:---:|:---:|---:|
+| \(H=.593,\ A=.333\) | yes | | .077001403347 |
+| \(H=.598,\ A=.300\) | yes | | .075352803790 |
+| \(H=.600,\ A=.300\) | yes | | .067636836831 |
+| \(H+A=.866\) | yes | | .077305743735 |
+| \(H+A=.869\) | no | | .077187137306 |
+| \(H+A=.907\) | no | \(p>\ell N^\epsilon\) | .077629690509 |
+
+For the line with \(H+A=.866\) we have \(m\ell\le N^{.866}\) and \(k/\ell\ge N^{.134}/3\). The elementary two-sided support of §12 holds for all six lines. The stronger version of §12 using the spectral input is asserted only on the last two lines since its proof uses the orientation of the lower tag on positive cells. As before failure forces a positive centered remainder. None of these certificates excludes that remainder.
+
+### 13.1. Local correction
+
+Retain the canonical triangle \(1/3<x<y,\ 2/5<y<1/2\) before trimming, and partition it on the grid of denominator 1500. On each rectangle select one of the allowed choices in the certificate. A choice consists of \(H,A\) and the decision to use as tested label either \(x\) or \(y\). In the second case reflect the orientation in the actual sum before doubling. Subdivide further into fine disjoint tested intervals \(T=(t_0,t_1]\) and opposite intervals \(U\), with the usual trim at \(1/2-\delta\). For a coarse diagonal cell use the fine cells meeting the canonical triangle from outside. At fixed coarse grid the extra model cost tends to zero with the fine mesh. The separation trim in the stronger version of §12 can be included in the same way.
+
+The opposite label has exponent \(r_0\in U\), and its companion \(s\) has the same weight \(\rho_{\min(A,(1-\sup U)/2-\epsilon)}(s)\) on the positive and correction cells for this rectangle. The tested label with exponent \(t\in T\) has companion weight \(\rho_{H-t_1}(q)\). For the correction use precisely (17) and the same range \(H-1/2<u\le H/2\), changing the two endpoints to
+\[
+ c_-=\max(b_u,1-a_u-t_1)+\eta,\qquad
+ c_+=\min(1-H,H-b_u,1-b_u-t_0)-\eta.                  \tag{24}
+\]
+This restricts the reconstructed largest exponent to \(T\). For example \(v\le1-b_u-t_0-\eta\) implies \(1-u-v+O(1/L)>t_0\), while \(v>1-a_u-t_1+\eta\) ensures the upper inequality. Since \(t_1\le1/2-\delta\), the three-factor exclusion and injectivity proof of §11.1 apply without any condition on the opposite label. For the last line of the table impose \(a_u\ge A+\epsilon\). The opposite weight cancels exactly in the pairing because it is the same for both terms. The correction density exhausts (16) within each fixed tested interval in the limit, with \(y\) in its lower constraint replaced by \(t_1\) and \(t>t_0\) imposed.
+
+For clarity about the order of limits, the labels \(T,U\) used to fit the canonical triangle are fixed **before** shrinking the correction mesh. One may first select sufficiently fine positive rectangles \(T\times U\), then take an independent smaller \(\eta\) for the \(u\)-partition and the buffers in (24). Sending both meshes to zero at equal speed need not control the sum of corrections near every internal boundary. At each fixed collection of positive rectangles let the correction mesh tend to zero first. The difference between the frozen positive cutoff \(H-t_1\) and \(H-t\) has vanishing aggregate model cost as the positive mesh shrinks, by uniform continuity of the companion densities away from exponent zero. This gives the claimed one-sided approximation by finite choices.
+
+The minimum current tag exponent in this calculation is \(H-1/2\ge.09\). All companion exponents used as roughness cutoffs are at least .09. On positive cells \(6(H-t_1)>1-\inf T\) for sufficiently fine mesh, since \(6\cdot.59-1-5/2=.04>0\). Extend (18) through \(j=5\) and the GRH separation through at most six prime variables. The opposite label exceeds \(1/3\), so there are at most two choices dividing \(v\) in (19). For the first four lines \(A\ge.225\) and \(3A>2/3\). For the last two \(A\ge.205\) and the opposite label exceeds \(2/5\), so \(3A>.6\). The opposite companion has at most two prime factors, as required by §10.3. In the large-sieve error \(P\gg N^{.09}\) and \(S\ll N^{2/3}\) still save powers, and the four estimates in §10.1 hold up to marker exponent .333. For the lower bound \(pdl>N^{.46}\) in §12 choose \(\sigma\) and the final positive mesh below \(10^{-4}\), using \((.59+1/3)/2>.4616\). These observations verify the changes of ranges in §§10–12. In (21) use \(j\) from the selected band for that rectangle.
+
+### 13.2. Certificate for the local choices
+
+For a tested exponent \(t\) set \(Q_H(t)=Q_2(t)+Q_3(t)+Q_4(t)+Q_5(t)\) with the bounds of §11.3 extended by the same simplex bound for \(j=5\). For the last line use the separated formula there. The excess per canonical pair above the prime model is at most
+\[
+ 2 f(x) f(y)\left[(1+Q_H(t))(1+h_A(r_0))-1\right].
+\]
+Here \((t,r_0)=(x,y)\) in the usual orientation and \((y,x)\) after reflection. Integrate the prime model separately to obtain \(K\). Minimize the upper bound for the remaining integrand over the allowed choices in each coarse rectangle.
+
+In the code \(N\) is solely the grid denominator, and \(h,a\) are thousandths for \(H,A\). The loop over \(i,j\) covers the canonical triangle. Its diagonal rectangles have half area. The logarithm bound and the monotonic endpoint rules follow §11.3. If a cell crosses the jump at \(1-H\), extend the larger \(Q_2\) formula to its right endpoint, which is an upper bound even in the separated case. For logarithms above \(\log 3\), halve the ratio and add the upper bound on \(\log 2\). Each candidate gives a valid fixed choice throughout its rectangle, so taking the minimum of the upper bounds is realized by choosing a minimizing candidate, with ties broken arbitrarily. No evaluation of the actual count is used for the choice.
+
+~~~python
+N=1500
+B=10**12
+def up(a,b):
+    assert b>0
+    return (a+b-1)//b
+def lg(x,y):
+    if x<=y:return 0
+    if x>3*y:return lg(2,1)+lg(x,2*y)
+    z=(x-y)*B//(x+y)
+    p=z
+    s=0
+    for j in range(24):
+        s+=p//(2*j+1)
+        p=p*z*z//(B*B)
+    return 2*s+300
+def f(i):
+    return up(B*N*N,i*(N-i))
+def check(choices,reverse=False,separated=False):
+    tab=[]
+    for h,a in choices:
+        H=h*N
+        A=a*N
+        def price(i):
+            l=i*1000
+            r=l+1000
+            d=1000*N-l
+            c=H-r
+            D=1000*N-H
+            w=lg(D,c) if l<D else 0
+            if separated and l>=D:
+                w=lg(D,c) if d-1000<=2*A else lg(D*A,c*(d-1000-A))
+            for j,m in ((3,12),(4,144),(5,2880)):
+                if d-1000>j*c:
+                    w+=up(B*d*(d-1000-j*c)**(j-1),
+                          m*c**(j-1)*(d-(j-1)*(c+1000)))
+            return B+w, B+lg(d-A,A)
+        tab.append([price(i) for i in range(N//3,N//2)])
+    E=0
+    for j in range(2*N//5,N//2):
+        v=[t[j-N//3] for t in tab]
+        for i in range(N//3,j+1):
+            a=i-N//3
+            w=min(t[a][0]*b for t,(_,b) in zip(tab,v))
+            if reverse:
+                w=min(w,min(t[a][1]*b for t,(b,_) in zip(tab,v)))
+            E+=up((1 if i==j else 2)*f(i)*f(j)*(w-B*B),B**3)
+    return up(E,N*N)
+def flexible(total,amin=225):
+    return [(total-a,a) for a in range(amin,301) if 590<=total-a<=666]
+vals=[check([(593,333)],True),
+      check([(598,300)],True),
+      check([(600,300)],True),
+      check(flexible(866),True),
+      check(flexible(869,205)),
+      check(flexible(907),False,True)]
+assert vals==[77001403347,75352803790,67636836831,
+              77305743735,77187137306,77629690509]
+assert max(vals)<78945900000
+print(vals)
+~~~
+
+The six assertions were replayed. The largest upper bound leaves more than \(0.001316\) of \(M\) below the available \(0.0789459M\). Take the trims, positive mesh and compensation mesh in the order above, then the remaining parameters as in §§11–12. Thus these are additional sufficient families of centered tests with the claimed simultaneous length restrictions.
+
+
+## 14. Third seminar, 2026-12-14. An affine cover for the asymmetric two-marker test
+
+I used E14 §18 and E10 §21 as the starting points. I independently replayed E14's integer pair \((78842877412,8333334)\), E10's integer assertion \(1467681692028\), and E14's base integral at \(T=.540\) with \(m=3000\). The following cover improves their numerical thresholds. It does not require the M02 spectral estimates.
+
+### 14.1. Result
+
+Keep E14 (52) and E10 (58) notation. In a prime tuple cell write \(m=p l h,\ n-m=r k j\), with \(x=t(p),y=t(r),u=t(l),v=t(k)\). The primes \(l,k\) are the least prime factors of \(lh,kj\) respectively. Other primes on the same side can be taken distinct, of fixed positive exponent and in prescribed cells, with \(P^-(h)>l,\ P^-(j)>k,\ h,j>1\). All terms use units of \(n\). The sign is that of the covariance
+\[
+ \mathcal C(A,B)=\sum_{m\in I}A(m)B(n-m)
+ -\frac{\Sigma(n)}{J}\sum_{m\in I}A(m)\sum_{w\in I}B(w)
+\]
+for the two tuple counts. If the original cut fails for arbitrarily large \(n\), then for each line in this table there is a finite family of cells with fixed positive \(\delta,\eta,\kappa,\nu,c_*\) giving, at each sufficiently large failing \(n\), at least one of the following outcomes:
+\[
+ \begin{array}{lll}
+ \mathcal C(A,B)\ge c_*M:& 1/3<x<y-\eta,&.4<y\le.5-\delta,\\
+ \mathcal C(A,B)\le-c_*M:&1/3<x\le.5-\delta,&
+        T-U<y<.4,\quad v<y,\quad h\text{ prime}.
+ \end{array}                                                       \tag{25}
+\]
+Both outcomes have \(u,v>\kappa,\ u<U,\ v<.300,\ u+v<T-\nu\). The upper bounds on the excess in the last column are in units of \(M\) before arbitrarily small losses.
+
+| \(T\) | \(U\) | upper bound |
+|---:|---:|---:|
+| .531 | .315 | .078319717764 |
+| .532 | .300 | .077978357765 |
+
+The second alternative in (25) can also require \(y<1-\max(.4,x)-v\) and \(u>.23\). In the positive alternative with \(u+v\ge.5\), \(u>.2,\ v>.185\) in the first line. The distinction between the two lines matters for a projection with a strict \(1/5\) marker cutoff.
+
+### 14.2. A pointwise compensation
+
+Use the E14 positive starting count, doubled in the \(x<y\) orientation, with companions \(\rho_{a(y)}(q)\) and \(P(s)\) where \(a(y)=T-(1-y)/2\) and \(P\) is primality. The excess \(D(T)\) is E14 (59). In the present range \(3a(y)>2/3\) so the extra \(q\)'s are semiprimes. Use the E10 correction cells
+\[
+ Y=\max(.4,x),\qquad g=T-u,\qquad
+ T-U<g<.3,\quad 1/3<x<\min(.5,1-2u,1-2g).
+\]
+Here \(l\) is the smaller prime of \(q\). Put \(L_0=1-Y-2g>0\). For fixed \(x,u\) the full high subtraction would be
+\[
+ \sum_{\substack{r\mid w,\ r\ {\rm prime}\\Y<t(r)<\min(.5,1-2g)}}
+                              \rho_g(w/r),\qquad w=n-pq.
+\]
+If \(w/r\) is prime the original count includes this term. If it is composite, it consists of two primes with exponents \(b_1,b_2>g\), because \(3g>.6\). Since \(2Y+g>1\), the high label is unique. On the low and high intervals respectively define
+\[
+ W_L(z)=\left(\frac23-\frac89\frac{z-g}{L_0}\right)_+,\qquad
+ W_H(z)=\left(\frac59-\frac89\frac{z-Y}{L_0}\right)_+ .
+\]
+Under a high subtraction at \(z=t(r)\) with composite companion,
+\[
+ (b_1-g)+(b_2-g)+(z-Y)\le L_0.
+\]
+It follows that \(W_L(b_1)+W_L(b_2)+W_H(z)\ge2(2/3)+5/9-8/9=1\). Both low primes belong to \((g,1-Y-g)\), and deleting either one leaves a \(\rho_g\) companion. Thus subtract only the fraction \(1-W_H(z)\) of each high subtraction, and add the low sum with coefficient \(W_L(z)\) in place of E10's \(1/2\). The result is a majorant on the actual integers, with the negligible cost of repeated factors removed as in E10. One can switch off the entire correction for any \(x,u\) region. For example it is advantageous to switch off when the upper bound on the cost exceeds the lower bound on the saving.
+
+Finite choices follow E10 §21.2 with \(Y_+=\max(.4,\sup x)\), \(g_0=T-u_1\) on each \(u\)-band \((u_0,u_1]\). Take \(L_0=1-Y_+-2g_0\) and define both weights with those same endpoints. High subtractions use only retained rectangles above \(Y_+\) and below \(1-2(T-u_0)\). The cap .5 is trimmed as in E14. The compensation inequality still holds since the actual product \(w\) is below \(n\). Use upper step approximations to \(W_L,W_H\), increasing the expression. The uniform bounds \(W_L\le2/3\), \(W_H\le5/9\) suffice for bounded convergence; if needed remove \(L_0\) near zero before the fine approximations. The leading covariance is positive and the high subtraction gives a positive covariance as in E10 §21.4 because \(1-W_H\ge0\). The low addition gives the negative test. E14 (61) applies since both labels are bounded away from \(0,1/2\). The low label is strictly below .4 since \(1-Y_+-g_0<.384\). The strict smaller-marker endpoints, separation and finite tuple extraction follow by the same elementary thin-strip sieve as E14 §18.5 after fixing \(\kappa\). In particular \(u_0>T-.3\ge.231\) in a low correction. The tables have a strict gap, so the auxiliary value of \(T\) can be decreased slightly before making these choices.
+
+### 14.3. Integer bounds for the compensation
+
+Use \(f(z)=1/(z(1-z))\), \(d=1-z\) and E10's rough density bounds
+\[
+ H_g(z)=1+\log^+((d-g)/g),\qquad
+ B_g(z)=\frac{d(d-3g)^2}{12g^2(d-2g)}1_{d>3g},
+\]
+with \(B_g=0\) in the inactive case. On the low interval \(4g>1-z\) so no terms beyond the three-prime bound are needed. On the high interval \(B_g=0\) and the density is exact. Write \(R=\min(.5,1-2g)\), and
+\[
+ \begin{split}
+ H(g,Y)&=\int_Y^R f(z)H_g(z)\,dz,\\
+ C(g,Y)&=\int_Y^R W_H(z) f(z)H_g(z)\,dz\\
+       &\quad+\int_g^{1-Y-g} W_L(z) f(z)(H_g(z)+B_g(z))\,dz .
+ \end{split}
+\]
+The saving in normalized model mass is at least
+\[
+  S(T,U)=\int_{T-U}^{.3}\int_{1/3}^{\min(1-2u,1-2g,.5)}
+     \frac{2[H(g,Y)-C(g,Y)]_+}{x u(1-x-u)}\,dx\,dg,\qquad u=T-g.    \tag{26}
+\]
+Both \(H,C\) decrease in \(g,Y\). For \(C\), translate to \(z=Y+t\) in the first integral and \(z=g+t\) in the second. The endpoints decrease, \(t/L_0\) increases and the densities decrease, giving the claim. This also proves the one-sided rules used below.
+
+For \(D(T)\), E14 §18.3's trapezoid certificate at denominator 3000 gives the following after adding its error allowance. Its derivative proof is unchanged: where positive the logarithm has first partial derivatives bounded by \(1/.231<5\), second \(x\)-derivative greater than \(-25\) and nonnegative second \(y\)-derivative. Thus the same lower curvature bound and \(12/m^2\) allowance work. The replay of the function in E14 §18.3〔W04397〕 gives
+\[
+ {\tt cert}(5310,3000)=(115098120606,1333334),\qquad
+ {\tt cert}(5320,3000)=(112633134935,1333334)
+\]
+in units of \(10^{-12}\).
+
+For the saving, \(n\) in the code below is the grid denominator, and \(B\) the fixed-point precision. The log table approximates \(\log(5i/n)\) from below within \(300/B\) by §10.4. Evaluate \(H\) at the upper \(g,Y\) endpoints with right rectangles and \(C\) at the lower endpoints with left rectangles. The prefixes \(S,Z\) sum the upper density and that density times its integer index. They give the weighted integrals by the affine formula until each positive part reaches zero, with the endpoint rounded up. The low upper endpoint is \(g+3L_0/4\) and the high one is \(\min(.5,Y+5L_0/8)\). The last line uses the upper endpoints of all three positive denominator factors individually. The positive part implements a fixed per-cell switch. Only inner grid cells in the domain of (26) are kept.
+
+~~~python
+B=10**14
+def up(a,b):return (a+b-1)//b
+def lo(i,n):
+    assert n<=5*i<=3*n
+    z=B*(5*i-n)//(5*i+n)
+    p=z
+    s=0
+    for j in range(24):
+        s+=p//(2*j+1)
+        p=p*z*z//(B*B)
+    return 2*s
+def saving(n,t,umax):
+    assert n%3000==0
+    T=t*n//1000
+    L=[0]*(n+1)
+    for i in range(n//5,3*n//5+1):L[i]=lo(i,n)
+    F=[0]+[B*n*n//(i*(n-i)) for i in range(1,n)]
+    save=0
+    for g in range(T-umax*n//1000,3*n//10):
+        h=g+1
+        R=min(n//2,n-2*h)
+        G=[0]*(n+1)
+        for j in range(R,2*n//5,-1):
+            G[j-1]=G[j]+F[j]*(B+L[n-j-h]-L[h]-300)
+        S=[0]*(n+1)
+        Z=[0]*(n+1)
+        for j in range(g,n//2):
+            d=n-j
+            q=up(B*d*(d-3*g)**2,12*g*g*(d-2*g)) if d>3*g else 0
+            w=(F[j]+1)*(B+max(0,L[d-g]-L[g]+300)+q)
+            S[j+1]=S[j]+w
+            Z[j+1]=Z[j]+j*w
+        u=T-g
+        for i in range(n//3,min(R,n-2*u)):
+            y=max(2*n//5,i)
+            Y=max(2*n//5,i+1)
+            ell=n-y-2*g
+            a=g+up(6*ell,8)
+            b=min(n//2,y+up(5*ell,8))
+            c=(6*ell+8*g)*(S[a]-S[g])-8*(Z[a]-Z[g])
+            c+=(5*ell+8*y)*(S[b]-S[y])-8*(Z[b]-Z[y])
+            w=max(0,9*ell*G[Y]-c)
+            save+=2*w//(9*ell*B*(i+1)*u*(n-i-u+1))
+    return save
+assert saving(9000,531,315)==3677973617636
+assert saving(9000,532,300)==3465611050432
+~~~
+
+Subtract these savings in units of \(10^{-14}\) from the two \(D(T)\) upper bounds. The table follows, leaving at least \(0.00062618M\) of the audit margin. This proves (25) as a necessary signed test. A bound on the corresponding four-prime contribution at the frozen target is still needed.
+
+
+## 15. Third seminar, 2026-12-14. A smaller second marker on all the extra positive tests
+
+This is a variant of E10 §§22–24〔W04393〕. It changes the cost of a paid low label and the support of its covariance. Here \(N\) denotes the large even integer and \(t(P)=\log_N P\). Use \(A,B\) for the counts on \(m,w\in I\) of two ordered prime products
+\[
+ m=p l h,\quad w=r k j,\quad x=t(p),\ u=t(l),\ y=t(r),\ v=t(k),
+ \qquad P^-(h)>l,\quad P^-(j)>k,\quad h,j>1 .
+\]
+The factors \(p,l,r,k\) are prime. We can require all factors to be prime units of \(N\) in fixed intervals after splitting \(h,j\) into primes. Define
+\[
+ {\cal C}(A,B)=\sum_{m\in I}A(m)B(N-m)
+       -\frac{\Sigma(N)}{|I|}\sum_{m\in I}A(m)\sum_{w\in I}B(w).
+\]
+The asymptotic statement is conditional on the same Dirichlet GRH as E14 §18〔W04397〕.
+
+| \(T\) | \(V_0\) | \(c\) | certified limiting excess over \(K\) in units of \(M\) |
+|---:|---:|---:|---:|
+| .529 | .268 | .199 | .0789102161173 |
+| .530 | .268 | .195 | .0776877049880 |
+| .531 | .268 | .190 | .0775485708524 |
+| .536 | .270 | .157 | .0776167669992 |
+
+For any one row there are fixed positive constants \(\eta,\delta,\nu,\sigma,\kappa_*,c_*\) and a finite family of actual tuple cells with the following property. Failure of the original upper cut at a sufficiently large \(N\) implies a **positive**
+\({\cal C}(A,B)\ge c_* M\) on a member of the family. All prime exponents exceed \(\kappa_*\) and
+\[
+ u,v<.300,\qquad u+v\le T-\nu .
+\]
+Apart from the usual endpoint trims, either
+\[
+\begin{array}{ll}
+ {\rm (a)}& 1/3<x<y-\eta,\quad .4<y\le .5-\delta,\\
+ {\rm (b)}& 1/3<x\le .5-\delta,\quad u>.228,\quad h\ {\rm prime},
+            \quad v<c,\quad v<y<.25-\sigma .
+\end{array}                                                     \tag{26}
+\]
+In particular (b) has \(u+v<.3+c\le .499\) uniformly, allowing a strict margin at the half threshold for the two markers. The price is the larger \(T\) on (a) compared with E10 §24. The two bounds impose different restrictions on the possible witnesses.
+
+### 15.1. A nonnegative enlargement
+
+Recall the directed scheme of E10 §§22.2,23.1–23.3. Subtract on the original high tags with \(Q(q)=\rho_{u_0}(q)-\rho_{u_1}(q)\), \(q=m/p,\ u\in(u_0,u_1]\), and \(g=T-u_1\) on the opposite companion. Here \(\rho_a(t)=1_{P^-(t)>N^a}\). On the rectangle \(1/3<x\le .4<y\) use \(U=.300,\ E=T-U\). Pay for the low tag of exponent \(z\in(g,V_0]\) and use the reverse (65) of E10 above \(V_0\). On the triangle \(.4<x<y\) pay using the low and high affine weights of §14. Retain E10's sharing deductions (69), (70), (72) on both regions and the full high subtraction convention of E10 §24.2. These applications have \(V_0>T/2,\ 3E>2/3,\ U>T-.25\) and \(3(T-.3)>2/3\) in every row. In E10 (72) one now has \(g'=T-v<.267\). If \(R>.3\), then
+\[
+ 0\le\Delta\le \frac23\frac{2R-.6}{R-.267}<1
+\]
+since \(R\le1/3\). This verifies the changed range of that deduction.
+
+Modify **only** the low payments, after fixing their nonnegative coefficients. For the low label \(r_0\) of exponent \(z>g\) put \(\tau=w/r_0,\ d=1-z\). Use a small fixed \(\xi>0\). Replace the multiplier \(\rho_g(\tau)\) of this payment by
+\[
+ {\cal P}_{c,g,z}(\tau)
+  =\rho_c(\tau)
+   -\frac1{b(z)}
+     \sum_{\substack{k_0\mid\tau,\ k_0\ {\rm prime}\\
+              c<t(k_0)\le\min(g,\,1/2-z-\xi)}} \rho_c(\tau/k_0),
+ \qquad
+ b(z)=
+ \begin{cases}
+   2&d<4c,\\
+   \lfloor d/c\rfloor&d\ge4c.
+ \end{cases}                                                     \tag{27}
+\]
+In every row \(c<g\). If \(\rho_c(\tau)=0\), every summand vanishes. If \(\rho_g(\tau)=1\) there are no terms. Otherwise there are at most \(b(z)\) active primes. For \(d\ge4c\) this follows from \(\tau<N^d\). For \(d<4c\) there are at most three prime factors in all, and three active primes would give
+\[
+ t(\tau)\le3\min(z,.5-z-\xi)\le 1-z-2\xi ,
+\]
+by splitting at \(z=.25-\xi/2\). This contradicts \(t(\tau)=1-z+O(1/\log N)\). Thus (27) majorizes \(\rho_g(\tau)\) pointwise. This also proves that it preserves the reverse-orientation payments, including the case of two demands on one payment in E10 (72). Freeze (27) on finite intervals using the largest \(b\) on a cell and the upper endpoint of \(z\) in the short-divisor restriction. These one-sided choices still majorize the old payment.
+
+### 15.2. Signs, short divisors and the smaller marker
+
+Write \(D_a=\rho_\kappa-\rho_a\) for the original tiny base exponent \(\kappa\). As in E14 §18.4, terms with a single unsplit base \(\rho_\kappa\) have arbitrarily small total covariance by the progression argument once the other thresholds are fixed. The original-label terms are unchanged. In particular the negative reverse terms from (65) cancel against the initial product \(D_{a_0}(q)D_{(1-y_-)/2}(s)\) when \(u\le a_0=T-(1-y_-)/2\), and otherwise against \(Q(q)D_g(s)\) from the high subtraction. Use the common reflected grid of E10 §24.2 so \(u\le T-v_1\) implies \(u_1\le T-v_1\) in the latter case. The net coefficients are nonnegative with the reduction (72) retained.
+
+For the subtracted part of (27), \(r_0k_0\le N^{.5-\xi}\). Replace \(-\rho_c(w/(r_0k_0))\) in the covariance by the **positive** selector
+\[
+             (\rho_\lambda-\rho_c)(w/(r_0k_0))
+\]
+for a sufficiently small fixed \(\lambda>0\). Indeed the covariance of the omitted short-divisor base is arbitrarily small by E10 §24.4〔W04393〕, using I12 §50〔W04790〕. The left side of this term is a product of three genuine primes \(p l h\) as \(u>E\) up to the mesh and \(3E>2/3\). Concretely, the linear sieve on the remaining quotient uses \(e\le N^{\xi/2}\). The nonprincipal errors for moduli \(r_0 k_0 e\le N^{1/2-\xi/2}\) sum to a power saving by GRH and Mellin separation on that left triple. The principal factor on the right is \((1+o(1))\Pi(N^\lambda)\Sigma(N)\), compared with \(\Pi(N^\lambda)\) in its marginal, with fundamental lemma losses \(O(\lambda^{-1}\exp(-\xi/(2\lambda)))M+o_\lambda(M)\). Here \(\lambda\) can be fixed after the other cuts. Choose **\(k_0\) as the new tag** \(r\), and the least prime of \(w/(r_0k_0)\) as the new marker \(k\). It has \(v\le c<t(k_0)<z\). Since \(z+t(k_0)\le.5-\xi\), \(t(k_0)<.25-\xi/2\). This proves (b) on this branch.
+
+The unsubtracted part of (27) gives a negative selector \(r_0D_c(\tau)\) in the notation of E10 §24.3. Write \(\tau=k j\) with \(k\) least and \(v=t(k)\le c<g<z\).
+
+* If \(z+v>.5\) and \(j\) is prime, permute \(j\) to the high tag of exponent \(Z=1-z-v+O(1/\log N)\). In the rectangle \(Z>.4,\ v<V_0\), so the raw positive coefficient on \((x,Z)\) is 1. In the triangle \(z<1-x-g,\ v<g\) gives \(Z>x\) away from the boundaries. Since \((Z-x)+(z-g)\ge D+o(1)\), \(D=1-x-2g\), the unscaled high and low affine weights sum to at most \(2/3+o(1)\). The positive coefficient \(1-H(Z)\) suffices. The old intermediate tag is unique. These are the same marginal and actual permutations as in E10 §24.3.
+* If \(z+v>.5\) and \(j\) is composite, use \(r'=P^-(j)\), of exponent \(v<t(r')<.25-\sigma\) outside a fixed boundary strip. The product \(r'k\) now has exponent below \(.25+c\). On ordered prime cells, for fixed \(r',k\) the remaining representation is unique. Complement the negative count within \(1_{r'k\mid w}\rho_\lambda(w/(r'k))\) by E10 §24.4. The positive remainder can use \(r'\) as tag and the least prime of \(w/r'\), of exponent at most \(v\), as marker.
+* If \(z+v<.5\) retain this part grouped before any subdivision of the old \(j\), as in E10 §24.5. At fixed \(r_0,k\) the old condition is exactly \(P^-(j)>k\), discarding repeated prime factors. Complement in \(1_{r_0k\mid w}\rho_\lambda(j)\) obtaining \(N^\lambda<P^-(j)<k\) up to repetitions. Use the old \(k\) as new tag \(r\), and \(P^-(j)\) as new marker. Both exponents are at most \(c<.2\).
+
+All absorptions use positive coefficients bounded by the original affine or rectangle coefficients. No negative term from (27) is charged twice. The short complement applies on a fixed cell with its own sufficiently small \(\lambda\), then the positive remainder splits into finitely many genuine prime cells by E14 §18.5. The boundary \(z+v=.5\) involves \(v>.123\) close enough to the boundary, since \(z<.377\) with room. Its loss and the other trim losses can be made arbitrarily small in units of \(M\) using the two-prime strip argument of E10 §23.3. In particular these losses at the high relabelling are independent of the later tiny base. Repetitions, order ties and the extra boundary \(v=c\) are handled as in E10 §§24.3–24.5. Choose the final cells with strict upper bounds by deleting arbitrarily small endpoint strips. The integer certificate below has strict slack, so a sufficiently small downward perturbation of \(T\), followed by sufficiently small \(\xi\), trims and meshes, gives the fixed gaps in (26). The base exponents are chosen after the corresponding short-modulus margins. This proves the sign and support assertions once the marginal costs are verified.
+
+
+### 15.3. Marginal density and integer check
+
+Use E10 (67) and its §23.4 deductions. The new price affects only \(L_1\) and the low part of the affine \(H_1\), using the full affine option in the latter. For \(d=1-z,\ Z=\min(g,.5-z)\) an upper bound for the new marginal density in the limit \(\xi\downarrow0\), including the tag measure \(dz/z\) with \(dz\) suppressed, is
+\[
+ F_{\rm paid}(z,g)=
+       \frac{.568}{cz}-
+       \frac{1.41}{b(z)z(1-z)}
+              \log^+\frac{Z(d-c)}{c(d-Z)}.                      \tag{28}
+\]
+Indeed the Buchstab density is \(\omega(d/c)/(cz)\) for the first term of (27). Here \(d/c\ge2\). On \([2,3]\) write \(s=1+t\) and use \(1+\log t\le .568(1+t)\), since the maximum difference is \(\log(1/.568)-.568<0\) by the exponential series. The delay equation gives the same bound \(\omega\le.568\) thereafter. For the active subtraction write \(a=t(k_0)\). The companion after removing \(k_0\) has exponent \(d-a\ge .5\). Counting just the prime and semiprime contributions gives the lower numerator
+\[
+       1+\log((d-a-c)/c)\ge1+\log(.301/.199)>1.41.
+\]
+The last inequality follows already from the first term \(2(.301-.199)/(.301+.199)\) and the subsequent cubic term in the odd series for the logarithm. Integrating \(da/(za(d-a))\) over \(c<a\le Z\) proves (28). The shift by \(\xi\) in (27), and the one-sided cell choices there, change the integrated limit by a quantity tending to zero by dominated convergence.
+
+The following integer certificate adapts E10 §§22.4,23.4〔W04393〕. In the paid function the label exponent lies in \([i/n,(i+2)/n]\), allowing the translated coordinate \(z=g+t\) with each of \(g,t\) varying by one mesh. Use \(b(i/n)\ge b(z)\), the smallest possible \(Z\) and the largest possible \(d\) to lower bound the subtraction. The table \(L[i]\) lower approximates \(B\log(6i/n)\) on \([n/6,2n/3]\) within 500 integer units by the 36 odd terms, as in E10 §22.4. For \(c=.157\), the zero entries below \(n/6\) replace \(\log(Z/c)\) by \(\log(\max(Z,1/6)/\max(c,1/6))\) when \(Z>c\), which can only decrease the subtraction. All other uses are within the table. The remaining upper and lower rectangle sums use the same monotonicities as in E10. The last two numbers subtracted in each check are the lower sums for the retained sharing deductions (70) and (72).
+~~~python
+B=10**13
+def up(a,b):return (a+b-1)//b
+def check(n,t,e,v,cap=199):
+    cap=cap*n//1000
+    T=t*n//1000
+    E=e*n//1000
+    V=v*n//1000
+    assert n%3000==0
+    a,b,c,d=n//3,2*n//5,3*n//10,n//2
+    L=[0]*(n+1)
+    for i in range(n//6,2*n//3+1):
+        z=B*(6*i-n)//(6*i+n)
+        p=z
+        for h in range(36):
+            L[i]+=2*(p//(2*h+1))
+            p=p*z*z//(B*B)
+    F=[0]+[B*n*n//(i*(n-i)) for i in range(1,n)]
+    def plus(i,g):
+        m=n-i
+        h=up(B*m*(m-3*g)**2,12*g*g*(m-2*g)) if m>3*g else 0
+        return (F[i]+1)*(B+max(0,L[m-g]-L[g]+500)+h)
+    def paid(i,g):
+        z=min(g,n//2-i-2)
+        w=up(B*B*568*n*n,1000*cap*i)
+        if z>cap:
+            h=max(0,L[z]+L[n-i-cap]-L[cap]-L[n-i-z]-1000)
+            m=2 if n-i<4*cap else (n-i)//cap
+            w-=F[i+2]*141*h//(100*m)
+        return w
+    def Q(i,l,r,upper):
+        if r<=l:return 0
+        u=i+upper
+        h=L[r]+L[n-u-l]-L[l]-L[n-u-r]
+        return (F[i+1-upper]+upper)*max(0,h+(1000 if upper else -1000))
+    L0=2*(L[3*n//5]-L[b]+500)*sum((F[i]+1)*max(0,L[n-i-T+E]-L[T-E]+500) for i in range(a,b))
+    L0=up(L0,B*B*n)
+    L1=L2=R=H1=H2=0
+    for j in range(V,c):
+        price=sum(plus(i,T-j-1) for i in range(a,b))
+        R+=2*Q(j,b,n-2*j,1)*price
+    for g in range(E,c):
+        u=T-g-1
+        h=g+1
+        r=min(d,n-2*h)
+        neg=[0]*(d+1)
+        for j in range(r,b,-1):
+            neg[j-1]=neg[j]+F[j]*max(0,L[n-j-h]-L[h]-500)
+        if g<V:
+            price=sum(paid(i,g) for i in range(g,V))
+            L1+=2*Q(u,a,min(b,n-2*u),1)*price
+        L2+=2*Q(u,a,min(b,n-2*u-2),0)*neg[b]
+        top=min(d,n-2*u,n-2*g)
+        if top<=b:continue
+        def tables(s,t):
+            A=[0]
+            C=[0]
+            for j in range(s,t):
+                w=paid(j,g) if s<b else plus(j,g)
+                A.append(A[-1]+w)
+                C.append(C[-1]+j*w)
+            return A,C
+        low,low1=tables(g,n-b-g)
+        lim=min(d,n-2*g)
+        high,high1=tables(b,lim)
+        for i in range(b,top):
+            D=n-i-2*g
+            q=up(6*D,8)
+            left=(6*D+8*g)*low[q]-8*low1[q]
+            z=min(lim,i+up(5*D,8))-b
+            right=(5*D+8*i)*(high[z]-high[i-b])-8*(high1[z]-high1[i-b])
+            price=up(left+right,9*D)
+            if 2*(u+1)<=T:
+                J=n-i-T
+                price=up((left+right)*(5*J-2*(T-2*u-2)),81*D*J)
+            H1+=up(2*price,B*i*u*(n-i-2-u))
+            if i+1<=n-2*u-2:
+                H2+=2*neg[i+1]//(B*(i+1)*(u+1)*(n-i-u))
+    Z=B**3*n*n
+    vals=(L0,up(L1,Z),-(L2//Z),up(R,Z),H1,-H2)
+    return vals,sum(vals)
+B=10**13
+def gain(n,t,v0):
+    T=t*n//1000
+    V=v0*n//1000
+    assert n%3000==0
+    a,b,c=n//3,2*n//5,3*n//10
+    L=[0]*(n+1)
+    for i in range(n//6,2*n//3+1):
+        z=B*(6*i-n)//(6*i+n)
+        p=z
+        for h in range(36):
+            L[i]+=2*(p//(2*h+1))
+            p=p*z*z//(B*B)
+    F=[0]+[B*n*n//(i*(n-i)) for i in range(1,n)]
+    def lower(i,g):
+        return F[i]*(B+max(0,L[n-i-g]-L[g]-500))
+    H=R=0
+    for u in range((T+1)//2,c):
+        g=T-u
+        w=2*(u+1)-T
+        for x in range(b,n-2*(u+1)):
+            D=n-x-1-2*g
+            for y in range(x+1,n-2*(u+1)):
+                t0=n-2*(u+1)-y-1
+                C=B*min(10*(3*t0+w),38*t0+6*w)//(81*(t0+w))
+                A=B*max(0,5*D-8*(y+1-x))//(9*D)
+                H+=2*min(A,C)*lower(y+1,g)//(B*B*(x+1)*(u+1)*(n-x-u))
+    for v in range(V,c):
+        g=T-v
+        for y in range(b,n-2*(v+1)):
+            D=n-y-2*(g-1)
+            r=min(4*n//3,3*(n-y-1)-2*g)
+            for x in range(max(a,3*n//5-g+2),b):
+                A=B*4*max(0,r-2*n+2*x)//(9*D)
+                R+=2*A*lower(x+1,g)//(B*B*(y+1)*(v+1)*(n-y-v))
+    return H,R
+tests=[
+(6000,529,268,199,(816015688288,14692297286,12221229829,789102161173)),
+(6000,530,268,195,(802905359054,14190117853,11838191321,776877049880)),
+(3000,531,268,190,(800329850454,13393860608,11450281322,775485708524)),
+(3000,536,270,157,(795966371634,10633510064,9165191578,776167669992))]
+for n,t,v,a,expected in tests:
+    p=check(n,t,t-300,v,a)[1]
+    q,r=gain(3000,t,v)
+    assert (p,q,r,p-q-r)==expected
+    assert p-q-r<789459000000
+    print(t,a,p-q-r)
+~~~
+
+The common budget lower bound is \(.0789459\). The smallest remaining slack in the table exceeds \(.00003568\). These are necessary tests for failure of the upper cut. The small marker in (b) gives access to progressions beyond the square-root level as described next.
+
+
+## 16. Fourth and final seminar, 2026-12-14. Genuine one-sided sieve gain and audit
+
+**Status.** These estimates use Dirichlet GRH and the indicated paper results in M. I have checked the reductions to those inputs, without certifying the full spectral arguments. The bounds below are on actual positive counts, before subtracting any marginal model. They give a strict improvement over the elementary sieve bound I12 (48.2)〔W04790〕 on the stated domains. They do not prove that the covariance of the witnesses is negligible.
+
+### 16.1. Comparison on upper-half boxes
+
+Consider \(m=l p h,\ w=N-m\) with \(l,p,h\) true primes, \(u=t(l)\), one order of \(p,h\) fixed and \(p,h>N^{.18}\). Write \(w=kV\), with \(k\) a selected true prime of exponent \(v\), and \(V\) a product of fixed positive-power true prime factors in prescribed intervals. Use independent interval boxes, retaining units. A further subset can be bounded by its containing box. The right counting function \(B\) is nonnegative with divisor-bounded multiplicity. Put
+\[
+ s=.5-u,\qquad .187\le v\le .263,\qquad
+ .25\le u\le .313,\qquad .5\le u+v\le .55 .
+\]
+One may take the following gain \(a\) in the denominator of I12 (48.2) on these boxes:
+\[
+ \begin{array}{c|c|c}
+     &\delta&a\\ \hline
+ v\le .25&.0075&.0068\\
+ v\le .263&.0045&.00425
+ \end{array}                                                     \tag{29}
+\]
+More precisely the upper limit in the count for one order, up to arbitrarily small refinement losses in units of \(M\), is bounded by
+\[
+ \frac{\Sigma(N)}{\log N}\left(\sum_{w\in I} B(w)\right)
+       \int_{\text{allowed }u}\frac{2\,du}{u(.5-u+a)}+o(M).     \tag{30}
+\]
+Use separate boxes in \(u,v\) and sum these bounds when the allowed right intervals vary. This applies to E10 §24.6 and E02 Appendices U,V,W on the upper half when both sides are triples, taking the larger least-factor marker as \(u\) and the smaller as \(v\). The upper-half composite \(j\) case of E10 has \(u>.3\) on the left and keeps all right factors. The additional low branch I12 (52.1)〔W04790〕 uses \(v=\nu\) or \(\theta\), with the left tag unchanged. In other applications with \(v\) not the smaller marker, verify the displayed ranges directly. If \(p,h\) have no forced order, price both orders separately.
+
+For comparison, with unrestricted Selberg support take \(R=[d,e]\), \(D=l\) in transpose §10, (29)〔W04993〕 for modulus \(l[d,e]\) of exponent \(.5+\Delta\). This gives an available gain up to the minimum of
+\[
+ u+v-.5,\qquad (2-3u-4v)/4,\qquad (1-2u-v)/2,\qquad .5-v .       \tag{31}
+\]
+Strict margins are understood. For E10 §24.6 with \(u\ge v\) the first quantity is the smallest, since \(7u+8v\le7.5(.526)<4,\ 4u+3v\le3(.526)+.313<2\). Thus the limiting denominator can reach \(v\) there. This comparison alone degenerates at \(u+v=.5\). The restricted sieve below retains (29) even at equality. Take the better *whole* bound per cell. The two gains do not add.
+
+### 16.2. Restricting the Selberg support
+
+Use the diagonalized square of I12 §48.2 on the integer \(p h\), with
+\[
+ z=(s+\delta)/2,\quad w_0=\min(z,v-z-.0001),\qquad
+ {\cal D}=\{d\le N^z:\mu^2(d)=1,\ (d,N)=1,\ P^+(d)\le N^{w_0}\}.
+\]
+The unit 1 is included. The parameters may be frozen to inner values on narrow cells. For fixed \(l\) the map from ordered \(p,h\) of one order to \(p h\) is injective. All these factors exceed the sieve level. Write \(g(t)=1/(t-1),\ b(t)=1/(t-2)\) on primes outside \(N\) and extend multiplicatively on squarefree integers. This support is closed under division. Inverting the same triangular system as I12 gives
+\[
+ G=\sum_{j\in{\cal D}}b(j),\qquad
+ \lambda_d=\frac{\mu(d)b(d)}{g(d)G}
+       \sum_{\substack{j\in{\cal D}\\ (d,j)=1,\ jd\le N^z}} b(j),
+ \quad d\in{\cal D},\qquad
+ \sum_{d,e}\lambda_d\lambda_e g([d,e])=1/G.                    \tag{32}
+\]
+The unrestricted sum is \((z+o(1))\log N/\Sigma(N)\) by I12. Since \(2w_0>z\), the omitted integers have exactly one oversized prime. Removing it, the unrestricted asymptotic for the remainder and prime reciprocal summation give
+\[
+ G=\left(z-\int_{w_0}^z\frac{z-t}t\,dt+o(1)\right)
+                    \frac{\log N}{\Sigma(N)} .
+\]
+The uniform additive polylogarithmic-in-\(\log N\) error from I12's convolution proof suffices even near \(t=z\). It follows that the effective denominator is at least \(s+\delta-(z-w_0)^2/w_0\). Since \(s\le v,\ v\ge.187\), the loss is at most \((\delta+.0001)^2/((.187-\delta)/2-.0001)\), proving the two strict lower bounds in (29). In the principal progression, \(l>N^z\) and \(\varphi(l)\sim l\). The restriction that a divisor share no prime with \(w\) can be removed at power cost for divisors of \([d,e]\), by the fixed positive roughness of \(w\) and the harmonic weight of multiples of each such prime. The \(l\)-unit restriction can then be dropped by positivity. These observations and prime reciprocal summation give (30) once the progression errors save a power.
+
+### 16.3. Finding an independent divisor on the same square
+
+Put \(H=[d,e]\). For \(t(lH)=.5+\Delta\), \(0\le\Delta\le\delta\), transpose (29)〔W04993〕 allows a source subproduct \(R\) of exponent in
+\[
+       (L,v),\quad L=\max(v/2+2\Delta,(4v+7\Delta-.5)/3).
+\]
+Indeed \(J\) there has exponent \(2\Delta+v-t(R)\), and \(D=lH/R\). Our ranges give \(s>L\) and \(2L+z<2v\), with fixed gaps. For the second inequality it suffices to insert \(z\le(v+\delta)/2\) and check each affine branch at the extreme \(v\)'s in (29). If \(t(H)<v\) by a fixed margin choose \(R=H\). Otherwise \(t(d)\ge v-z-o(1)\), where the loss denotes an arbitrarily small **fixed** boundary tolerance. Start at \(d\), adjoining prime factors of \(H/d\) in descending order until strictly over \(L\). If the first prime suffices, the exponent is at most \(z+w_0\le v-.0001\). If it does not, all remaining factors have exponents at most \(L-t(d)\), so the crossing is at most \(2L-t(d)<v\). One can use \(L+\epsilon\) instead of \(L\) and the case split at \(v-\epsilon\) for sufficiently small fixed \(\epsilon\). The total exponent exceeds the crossing value, by \(s>L\). Compactness permits a narrow dyadic cover and fixed margins.
+
+Here independence of the two new modulus coefficients requires justification. In (32) fix \(j,j'\) in the two inner sums. Their outer positive weights \(b(j)b(j')/G^2\) have total mass one. Separate \(jd\le N^z,\ j'e\le N^z\) by half-integer Perron or the finite multiplicative grid used in M14 (86), with logarithmic cost and arbitrarily small power error. Write \(e=h_0 E,\ h_0\mid d,\ (d,E)=1\). Then \(H=d E\). The sum over \(h_0\mid d\) with its twists and coprimalities is internal to \(d\). The other weights on \(E\) are multiplicative with prime restrictions, by (32). Split \(E=E_1 E_2\) by the indicated descending prefix. The crossing condition and shortest-prefix check are internal to \(d E_1\), with the single boundary comparison \(P^-(E_1)>P^+(E_2)\) when both pieces occur. A half-integer separation of this comparison costs only logarithms. The remaining coprimality between \(d\) and \(E_2\) separates by Möbius inversion. Its divisors \(b_0>N^\tau\) cost \(O(N^{1-\tau+o(1)})\) in the real and principal sums, by counting multiples of \(l d E\) or harmonic weight with \(b_0\mid d,E_2\), hence a tail \(\sum_{b_0>N^\tau}b_0^{-2}\). Smaller \(b_0\)'s cost \(N^\tau\), with \(\tau\) chosen after the uniform saving. This gives independent divisor-bounded coefficients on \(R=d E_1\) and \(l E_2\), as required. The unsplit case just combines all coefficients at \(H\). In particular there is no power loss from summing the old gcd \(h_0\).
+
+The genuine \(k\) interval with twists satisfies the small-conductor condition by Dirichlet GRH. Apply transpose (30) with principal restoration and Cauchy against the independent \(V\) coefficient. Use relative power smoothing or the same Perron separation for the central \(kV\) and modulus intervals. The narrow region \(-\epsilon'\le\Delta<0\) uses the central-scale extension explained in M02 §20.3〔W04967〕, enlarging the two dual lengths to their maximum at a cost \(N^{O(\epsilon')}\) after the zero-mode work. For \(\Delta\le-\epsilon'\) use M09 (132)–(134)〔W04974〕 with \(f=1\) or E.26. These are different estimates for disjoint blocks of the **same signed square expansion**. The final principal sum uses the full square. Discarding a signed block independently by its principal upper bound would not give (32).
+
+### 16.4. Smaller-marker comparison and peer audit
+
+For the different witnesses in §15(b) write \(s=.5-u\). At true mark \(v<.2\) there are two other sufficient increases in the level over \(1/2\):
+\[
+ \begin{split}
+ d_T&=\min\{v/2,\ (.5-2v)/3,\ 121/512-3v/2-(3/16)(.5-4v)_+\},\\
+ d_M&=\min\{s/3,\ 2v-s,\ .5-5v/2\}.
+ \end{split}
+\]
+Use only positive values and fixed inner margins. The first follows directly from transpose (17)〔W04993〕 with unrestricted combined modulus. For the second use M09 (132)〔W04974〕, the quantitative extension of M02 §§18–19〔W04967〕, with \(f=d\) in the unrestricted square \(z=(s+\delta)/2\). At modulus exponent \(.5+\Delta\), \(s+\Delta-z\le t(d)\le z\) implies \(2\Delta<t(d)<v\) when \(\delta<d_M\). Separate the gcd as in §16.3 with empty prefix. The principal denominator is now \(s+\delta\). For instance \(v=.199,\ u>.228\) permits any gain below \(.0025\), and \(v=.157\) permits \(.042\) with a strict \(u>.228\) gap. The inequalities at other \(v\) must be checked individually. The joint split M09 (159)〔W04974〕 is a different two-free-cofactor input and cannot be invoked directly here when \(V\) is still an arbitrary prime product.
+
+I independently replayed E10 §§23–24.6〔W04393〕. Insert the §23.4 change in §22.4, run its three assertions, then sum the omitted inner terms of the second loop with the two masks in §24.6. The four integers recovered are \(1044612702,1114497548,1176070658,7655461282\). The sign is correct because setting \(\Delta=0\) in (72) increases the compensating weight and removes the corresponding raw positive coefficient. If \(h\) is composite on \(u+v\ge.5\), \(x+3u\le1\) forces \(x\le3v-.5\), inside the removed region. Likewise composite \(j\) would require \(v<.2,\ u>.3\) on the original high branch. Thus the use of the two orders above is consistent with that reduction. A separate local comparison sent to E10 is \(\omega(t)<.56146\) on \(3.85\le t\le4\), hence a rough price below \(2.8073\) at cutoff \(.2\). To reproduce it, use \(t\omega(t)=1+\log(t-1)+\int_1^{t-2}\log(s)/(s+1)\,ds\), whose derivative on this range is at least \((1+\log2)/3>.564\). At \(t=4\) the concave integrand's 64-bin midpoint upper sum and odd logarithm series through degree 19 with geometric tail give \(\omega(4)<.56145929\).
+
+**Open point at pause.** These improvements bound counts after dropping the two individual prime conditions on one coordinate product. They need not approach its actual marginal, especially on thin prime boxes. Neither the positive correlations of §15 nor the original \(0.378\) bound follows. Sections 15 and 16 contain the saved third/fourth seminar results and reproduction pointers. No public action or Lean build was performed.
+

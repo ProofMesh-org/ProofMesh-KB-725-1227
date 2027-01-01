@@ -1,0 +1,157 @@
+# x01　同一张 Liouville 改权表在 D1 内盒失守
+
+裁决　`BIDIRECTIONAL_20261220/first/23.md` (1) 的整数乘子不通过保持原参照项的 (D1)。一组预先固定的素数盒、共同 \(\gamma_c=1\) 和全取正号已足够。区间 \(X\le N\le 3X/2\) 内偶数的有号增量满足 \(\gg N/\log^6 N\)，对任给固定 \(D>0\)，例外数至多 \(O_D(X/\log^D X)\)。待复核。
+
+路径相对研究根目录。以下只检验 (1) 的同表改权，使用其 §3 (2) 的几何和界、§4 (3) 前的 Liouville 消去和 §3 的 Siegel–Walfisz；不要求先判断该表能否通过全 B7。关于 D1 的量词用 `AB_STAR_20261221/FIBER.md` §1 (D1)。
+
+## 1　固定一盒和一个读数
+
+记 \(L=\log X\)，取
+\[
+ P=X^{.45},\qquad Q=.55 X^{.55},\qquad J=X^{.44},\qquad C=X^{.09},\qquad T=X^{.47}.
+\]
+\(p,q,j,c\) 均素，依次在 \((P,1.01P],(Q,1.01Q],(J,2J],(C,2C]\)。这些是 (D1) 的合法内盒。对全段 \(N\)，
+\[
+ .55X<pq\le .561055 X,\quad N/3\le pq\le 2N/3,\qquad
+ t=(N-pq)/(jc)\in [T/10,T].
+\]
+只取 \(t\) 为整数的项。记 \(k_N\) 为 (1) 中数 \((N^{1/3},N^{.4995}]\) 内素因子的加性函数。由于 \(k_N(pq)=k_N(jc)=1\)，\(\lambda(pq)=\lambda(jc)=1\)，对互素位置有
+\[
+ W_N(pq,jct)-1=.245\,\lambda(t)(1+2k_N(t)),
+ \qquad k_N(t)=\sum_{\substack{r>N^{1/3}\\ r\ {\rm prime},\,r\mid t}}1. \tag{C1}
+\]
+\(t<N^{.4995}\)，至多命中一枚 \(r\)，没有平方重数问题。
+
+令 \(\Delta_N\) 为合格位置的上述增量总和。这就是对 (D1) 的实际项逐边乘 \(W_N\) 后减原读数，再将 \(j,q\) 限在素数并求**有号和**。没有根据 \(j,q\) 改动 \(c\) 权。\(j,c\) 不可能整除 \(N\)，否则会整除 \(pq\)；\((q,j)=1\) 自动。若非互素则 \(p\mid N\) 或 \(q\mid N\)，每种坏素数只有 \(O(1)\) 个，每个 \(N-pq\) 只有 \(O(1)\) 种 \(j,c\) 的选择。放开所有单位条件仅损 \(O(X^{.55})\)。
+
+将 \(N\) 区间按宽 \(\le XL^{-10}\) 分成 \(O(L^{10})\) 段，段左端记 \(N_0\)，令 \(Z=N_0^{1/3}\)。写
+\[
+ f_Z(t)=\lambda(t)\left(1+2\sum_{\substack{r>Z\\r\ {\rm prime},\,r\mid t}}1\right),
+ \qquad S_Z(N)=\sum_{pq+jct=N} f_Z(t) \tag{C2}
+\]
+并始终限于以上各区间。将 \(N^{1/3}\) 换为 \(Z\)，只涉及 \(N-pq\) 含有 \(r\in[Z,Z(1+O(L^{-10}))]\) 的位置。逐个数其倍数，且 \(pq,jc\) 的表示数有界，得
+\[
+ \Delta_N=.245\, S_Z(N)+O(X L^{-10}+X^{.55}).
+ \tag{C3}
+\]
+\(S_Z(N)\) 先用全体整数 \(t\) 写卷积。偶 \(N\) 时 \(t\) 自然为奇数。
+
+## 2　留下大素因子的主项
+
+令 \(e(v)=\exp(2\pi i v)\)，\(c_m(d)=\sum_{a\bmod m}^{*}e(ad/m)\) 为 Ramanujan 和。取 \(Y=L^K\)，\(K\) 充分大而固定。下式对平方自由 \(m\le Y\)，\((a,m)=1\)，\(|\beta|\le 2Y/X\)，以及盒内全部 \(j,c,Z\) 一致。给定任意大的固定 \(R\)，取足够大的固定 \(H=H(R,K)\)，则
+\[
+\begin{split}
+ \sum_{T/10\le t\le T}f_Z(t)e((a/m+\beta)jct)
+  ={}&-\frac{2}{\varphi(m)}
+      \sum_{\ell=0}^{H} M_\ell(m)
+       \int_{T/10}^T\frac{e(\beta jcv)}{\log^{\ell+1}v}\,dv
+       + O_{R,K}(T L^{-R}),\\
+ M_\ell(m)={}&\sum_{d\ge1}\frac{\lambda(d)c_m(d)(\log d)^\ell}{d}.
+\end{split}\tag{C4}
+\]
+其中 \(M_0=0\)，
+\[
+ M_1(m)=-\zeta(2)\mu(m)2^{\omega(m)},\qquad
+ |M_\ell(m)|\ll_\ell 2^{\omega(m)}(1+\log m)^\ell .
+ \tag{C5}
+\]
+
+**核证。** 未标记的 \(\lambda\) 部分按原稿 §4 的 Davenport 推论对任意频率消去。标记项写 \(t=rd\)，\(r>Z\) 素，\(\lambda(rd)=-\lambda(d)\)。固定 \(d\le T/Z\)，以 Siegel–Walfisz 在 \(r\) 上取单位类平均，因 \((ajc,m)=1\)，系数为 \(c_m(d)/\varphi(m)\)。区间下端至少 \(Z\)，相位 \(e(\beta jcrd)\) 的总变差 \(O(Y)\)，求和只多付 \(\sum_{d\le T/Z}1/d\) 和固定对数幂，素数定理精度可任取。变元 \(v=rd\) 后余下
+\[
+ -\frac2{\varphi(m)}\int_{T/10}^T e(\beta jcv)
+       \sum_{d\le v/Z}\frac{\lambda(d)c_m(d)}{d\log(v/d)}\,dv .
+\]
+这里 \(v/Z\gg X^{.13}\)。由 \(c_m(d)=\sum_{b\mid(m,d)} b\mu(m/b)\) 及 \(\lambda\) 完全乘性，对 \(w\ge\exp(\sqrt L)\)，
+\[
+ \sum_{d\le w}\lambda(d)c_m(d)\ll_A
+      \tau(m)\,w(\log w)^{-A}.
+\]
+这是因为 \(b\le L^K\)，\(\log(w/b)\asymp\log w\)。分部求和后 \(d>\exp(\sqrt L)\) 的尾部对上述内和及每个固定对数矩均省任意对数幂。在小段 \(d\le\exp(\sqrt L)\) 展开 \(1/\log(v/d)\)，余项为
+\(O_H(L^{-1-(H+1)/2})\)；\(\sum_{d\le\exp(\sqrt L)}|c_m(d)|/d\ll\tau(m)\sqrt L\)。取 \(H\) 足够大即得 (C4)。
+
+对 \(\Re s>1\) 有
+\[
+ \sum_d \frac{\lambda(d)c_m(d)}{d^s}
+  =\frac{\zeta(2s)}{\zeta(s)}\sum_{b\mid m} b^{1-s}\mu(m/b)\lambda(b)
+  =\frac{\zeta(2s)}{\zeta(s)}\,\mu(m)\prod_{\ell\mid m}(1+\ell^{1-s}),
+\]
+末个积取素因子。上面尾界允许从右侧求各阶导数后令 \(s\downarrow1\)。\(1/\zeta(s)\) 在 1 处的一阶系数是 1，故 (C5) 成立。两个负号分别来自提取 \(r\) 和对 Dirichlet 级数求导，故零频主项为正。
+
+**奇数修正。** 单看 \(\lambda(t)k_N(t)\)，(C4) 的标记部分除 2，在 \(m=1,2\) 的系数分别为 \(\zeta(2),-2\zeta(2)\)。因 \(1_{2\nmid t}=(1-e(t/2))/2\)，奇数部分按全区间长度计为
+\[
+ \sum_{\substack{T/10\le t\le T\\2\nmid t}}\lambda(t)k_N(t)
+   =\frac32\zeta(2)\int_{T/10}^T\frac{dv}{\log^2 v}
+       +O(TL^{-3}).
+\]
+这里可直接用 \(Z=N^{1/3}\)。若按奇数个数取均值，主系数再乘 2。(C1) 自身另有乘数 2。原稿 §4 (3) 要求自由长度 \(\gg X^{1/2}\)，其抽出标记后的余长有固定正幂下界。本盒 \(t\asymp X^{.47}\) 允许 \(r\) 接近 \(t\)，不能引用该消去。
+
+## 3　由逐模主项到同一批偶数
+
+写 \(A(\theta)=\sum_{p,q} e(\theta pq),\ B_Z(\theta)=\sum_{j,c,t} f_Z(t)e(\theta jct)\)。则 \(S_Z(N)\) 是 \(AB_Z\) 的第 \(N\) 个 Fourier 系数。主弧取 \(m\le Y\) 的既约分数周围 \(2Y/X\)，各弧不交。
+
+**次弧及例外数。** Dirichlet 逼近取分母 \(m\le X/Y\)，误差 \(\le 2Y/(mX)\) 且 \(\le m^{-2}\)，次弧必有 \(m>Y\)。在 \(q\) 上 Cauchy 后放至整数，按原稿 §3 (2) 有
+\[
+ \sup_{\rm minor}|A|^2\ll X^2 L^{C_1}/Y.
+\]
+每个 \(jct\) 的表示数有界且 \(|f_Z|\le3\)，故 \(\int |B_Z|^2\ll X\)。Parseval 给每个固定 \(Z\) 的次弧系数平方和 \(\ll X^3 L^{C_1}/Y\)。对全部 \(O(L^{10})\) 个 \(Z\) 取并，阈值 \(XL^{-7}\) 的例外数
+\[
+ \ll X L^{C_1+24}/Y. \tag{C6}
+\]
+\(C_1\) 为绝对常数。给定 \(D\) 后先把 \(K>D+C_1+30\) 固定，再选主弧对数精度。
+
+**主弧。** 令 \(I_P,I_Q\) 为上面的实区间，定义
+\[
+ U(\beta)=\int_{I_P\times I_Q}\frac{e(\beta uv)\,du\,dv}{\log u\log v},
+ \qquad V_b(\beta)=\sum_{j,c}\int_{T/10}^{T}\frac{e(\beta jcv)}{\log^b v}\,dv.
+\]
+先固定 \(p\)，在 \(q\) 上用 Siegel–Walfisz，再在 \(p\) 上用素数定理，得
+\(A(a/m+\beta)=\mu(m)U(\beta)/\varphi(m)+O_{K,R}(X L^{-R})\)。
+非平方自由 \(m\) 只剩误差。其余 \(m\) 用 (C4) 对 \(j,c\) 加总，给出
+\[
+ B_Z(a/m+\beta)=
+ \frac{2\zeta(2)\mu(m)2^{\omega(m)}}{\varphi(m)} V_2(\beta)
+ -\frac{2}{\varphi(m)}\sum_{\ell=2}^{H}M_\ell(m)V_{\ell+1}(\beta)
+ +O_{K,R}(X L^{-R}).
+\]
+主弧总长 \(\ll Y^3/X\)，取 \(R>3K+12\) 即可丢弃展开误差。由一次分部积分
+\[
+ |U|\ll \frac{X L^{-2}}{1+X|\beta|},\qquad
+ |V_b|\ll_b\frac{X L^{-b-2}}{1+X|\beta|}.
+\]
+对分子 \(a\) 合并得 \(c_m(N)\)。用 \(|c_m(N)|\le\varphi(m)\) 及
+\(\sum_{m\le Y}\mu^2(m)2^{\omega(m)}/\varphi(m)\ll(\log Y)^2\)
+（上盖为 \(\prod_{\ell\le Y}(1+2/(\ell-1))\)，积取素数），所有 \(\ell\ge2\) 项合计
+\(O_H(X L^{-7}(1+\log Y)^{H+2})=o(X L^{-6})\)。
+首项积分延至全实轴的代价 \(\ll X L^{-6}(\log Y)^2/Y\)。因此主弧贡献为
+\[
+  2\zeta(2)\mathcal J(N)
+   \sum_{m\le Y}\frac{\mu^2(m)2^{\omega(m)} c_m(N)}{\varphi(m)^2}
+  +o(XL^{-6}), \tag{C7}
+\]
+其中实积分用 Fourier 反演。由 §1 的严格区间包含，
+\[
+ \mathcal J(N)=
+ \int_{I_P\times I_Q}\frac{du\,dv}{\log u\log v}
+     \sum_{j,c}\frac{1}{jc\,\log^2((N-uv)/(jc))}
+ \asymp X L^{-6}.
+\]
+两枚标记素数的倒数和各为 \(\asymp1/L\)，没有再添列权或 \(\log p\)。
+
+**奇异级数。** 用 \(|c_m(N)|\le (m,N)\) 和 \((m,N)=\sum_{d\mid(m,N)}\varphi(d)\)，在该段整数上平均，绝对尾至多
+\[
+ \ll \sum_{m>Y}\frac{\mu^2(m)2^{\omega(m)}\tau(m)}{\varphi(m)^2}
+   \ll Y^{-1+o(1)} .
+\]
+限制至偶数只损常数。完整 Euler 积为
+\[
+ \mathfrak S_2(N)=\prod_{\ell\ {\rm prime}}
+ \left(1+\frac{2c_\ell(N)}{(\ell-1)^2}\right)
+ \ \ge\ 3\prod_{\ell\ge3,\ \ell\ {\rm prime}}
+          \left(1-\frac{2}{(\ell-1)^2}\right)=:c_*>0
+ \quad(2\mid N).
+\]
+这里 \(c_\ell(N)=\ell-1\) 若 \(\ell\mid N\)，否则为 \(-1\)。素数 2 的因子 **3** 已包括奇数修正，不能在 (C7) 外再乘一次。由 Markov，尾超过 \(c_*/2\) 的 \(N\) 至多 \(O(XY^{-1+o(1)})\) 个。与 (C6) 和 (C3) 合并即得开头的数量结论。每一段只用一个预定盒，两段足以覆盖 \([X,2X]\)。
+
+## 4　否定的范围
+
+原单位权 (D1) 对本盒的有号误差可取 \(O(NL^{-8})\)。若同一个参照项下改权后仍通过 (D1)，两者相减也须满足这个界，与 (C3)、(C7) 矛盾。即使只要求在任意相对密度一的偶数集上通过，仍然矛盾。故 `BIDIRECTIONAL_20261220/first/23.md` §3 的七项越线同表会被这一额外测试识别。没有把密度一证据当作真实单位权的逐 \(N\) 上界，也没有由此排除别的改权、改动参照项的测试或仅使用 B7 的情形。

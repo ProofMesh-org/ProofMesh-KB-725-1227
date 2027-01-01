@@ -1,0 +1,119 @@
+"""Dagger audit. Exact comparisons only. Run with python -I -B -X utf8 cross/d03.py."""
+from fractions import Fraction as F
+from itertools import product
+from math import factorial, gcd, isqrt
+
+
+def log_bounds(r):
+    x = F(r-1, r+1)
+    assert 0 < x < F('.4')
+    lo = 2*sum(x**(2*i+1)/(2*i+1) for i in range(32))
+    return lo, lo+2*x**65/(65*(1-x*x))
+
+
+def mass(l, r):
+    return log_bounds(r*(1-l)/(l*(1-r)))
+
+
+def floorstr(x, places=12):
+    factor = 10**places
+    t = x*factor//1
+    return f"{t//factor}.{t%factor:0{places}d}"
+
+
+def between(p, N, l, r):
+    # Verify l < log_N p < r, exactly.
+    a, b = F(l), F(r)
+    return p**a.denominator > N**a.numerator and p**b.denominator < N**b.numerator
+
+
+def central(x, N):
+    return 3*x >= N and 3*x <= 2*N and gcd(x, N) == 1
+
+
+q = F(5, 11)
+half = F(1, 2)
+lo, hi = F('.16'), F(1, 3)
+assert (q-lo)/lo == F(81, 44)
+assert hi/(half-hi) == 2 > F(81, 44)
+assert log_bounds(F(81, 44))[0] * F('1.64') > 1
+assert F('.4')+q == F(47, 55)
+assert 1-F(47, 55) == F(8, 55) < F('.146') < lo
+assert F('1.64')*F('.031')*(1/F('.4')+1/lo) == F('.44485')
+assert 2*F('.931')*F('.031')/(F('.4')*q) == F('.317471')
+assert log_bounds(3*F('.454'))[1] < F('.309')
+assert F('.94')*F('.755')**2 + 2*F('.54')*F('1.309')*F('.309') == F('.97266298')
+
+
+def interaction(x, y):
+    a, d, p, u, th = x
+    b, e, r, v, sh = y
+    return (F('.75')*a*b + F('.92')*(a*(e+r)+b*(d+p)) - F('.54')*(a*v+b*u)
+            + F('.94')*((d-th)*(e-sh)+(d-th)*r+p*(e-sh)))
+
+
+# Coordinates A, D-, D+, U, Theta. Correlations are deliberately relaxed.
+Z = (0, 0, 0, 0, 0)
+A = (1, 0, 0, 0, 0)
+D = (0, 1, 0, 0, 0)
+P = (0, 0, 1, 0, 0)
+U = (0, 0, 0, 1, 0)
+DH = (0, 1, 0, 0, 1)
+simple = [Z, A, D, P, D[:4]+(F('1.64'),)]
+fold = []
+for w, i, theta in product((F(0), F('.309')), range(4), (F(0), F('.445'))):
+    fold.append(tuple(-w*int(j == i) for j in range(3)) + (1+w, theta))
+for a, b, bound in ((simple, simple, '.94'), (simple, fold, '.99114'), (fold, fold, '.97266298')):
+    value = max(abs(interaction(x, y)) for x, y in product(a, b))
+    print("vertex envelope", value, floorstr(value))
+    assert value <= F(bound)
+assert max(abs(interaction(x, y)) for x, y in product(simple+fold, repeat=2)) == F('.99114')
+assert all(interaction(x, U) == 0 for x in [Z, D, P, DH, U, simple[-1]])
+assert all(interaction(x, y) == 0 for x in (P, Z) for y in (P, U))
+assert all(interaction(DH, y) == 0 for y in (D, P, DH, U))
+assert interaction(DH, A) == F('.92')
+assert interaction(P, D) == F('.94')
+assert interaction(D, D) == F('.94')
+
+
+# Exact finite edge cases and the sufficient eventual pair threshold.
+for p in (11, 13, 17, 19, 23, 29, 47, 587, 967):
+    assert all(p % i for i in range(2, isqrt(p)+1))
+assert 8218655**69 < 3**1000 < 8218656**69
+assert central(17*29, 1024) and between(17, 1024, '.4', '.431') and between(29, 1024, q, half)
+assert 19*23+587 == 1024 and central(587, 1024)
+assert between(19, 1024, '.4', '.431') and between(23, 1024, '.431', '.454')
+assert between(587, 1024, '.908', '.931')
+assert 23*47+967 == 2048 and central(967, 2048)
+assert between(967, 2048, '.855', '.908')
+assert 13*17+11*19 == 430 and central(13*17, 430)
+assert between(13, 430, '.4', '.431') and between(17, 430, q, half)
+assert between(19, 430, q, half) and between(11, 430, '.371', '.4')
+assert F('.2')+F('.454') > 1-F('.3461')
+assert F('.5')-F('.046') == F('.454')
+print("finite examples and support bounds passed")
+
+
+# Recompute the fixed cap seven-row lower bounds.
+ln2 = log_bounds(2)
+gam_lower = sum(F(1, k) for k in range(1, 257))-8*ln2[1]-F(1, 512)
+assert 4*sum((-2*gam_lower)**i/factorial(i) for i in range(37)) < F('1.2611')
+low, high = F(1, 3), F('.4')
+a, b, g, d, h, s = map(F, ('.287682', '.405465', '.222181', '.220943', '.184522', '.693147'))
+assert mass(low, high)[0] > a and mass(high, half)[0] > b and ln2[0] > s
+assert mass(F('.3461'), high)[0]-mass(F('.369'), F('.371'))[1] > g
+assert mass(high, F('.454'))[0] > d
+assert mass(F('.454'), half)[1] < h and F('.92')*d-F('.54')*h > 0
+loss = F('.0040869641')
+assert F('.94')*mass(F('.431'), F('.454'))[1]**2/2 < loss
+assert (90*ln2[1]+72)*F('1e-6') < F('.000135')
+aa = a*a+F('.75')*g*g
+ab = a*b+g*(F('.92')*d-F('.54')*h)
+bb = (b*b+F('.94')*d*d)/2-loss
+sp = s+F('.54')*g
+raw = (aa, ab, bb, 2*(ab+bb), aa+2*(ab+bb), sp, aa+2*(ab+bb+sp))
+limits = tuple(map(F, ".08 .109 .0795 .378 .46 .64 1.75".split()))
+cost, den = F('.0002'), F('1.2611')
+assert min(r-cost-den*t for r, t in zip(raw, limits)) == bb-cost-den*limits[2] == F('.00059994935953')
+print("seven ratios", *(floorstr((r-cost)/den) for r in raw))
+print("all exact comparisons passed")

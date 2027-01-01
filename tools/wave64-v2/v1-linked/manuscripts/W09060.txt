@@ -1,0 +1,366 @@
+# frc02　单个真实粗源、普通整除与自然误差尺度
+
+## 1　比完整 D6 更弱的充分条件
+
+记号同 frc02_D6_rigidity〔W09059〕，即 \(T<N\le2T\)，N 偶，\(I=[N/3,2N/3]\cap\mathbb Z,\ L=\log N,\ M=|I|\Sigma(N)/L^2\)。在 \(x+y=N\) 的中央单位边给非负权 \(1+\Delta\)，其余 \(\Delta=0\)。本稿单向定理无须反射对称。令
+\[
+       W=(\log T)^\zeta,\quad 0<\zeta<1,\quad H=Te^{-W}.
+\]
+设 \(0\le Y(y)\le1\)，在中央窗内非零必有 \(P^-(y)>T^\gamma\)，其中 \(\gamma>0\) 固定。只假定这个源的**单向、无权、无平方自由开关**读数满足
+\[
+ \mathcal D_Y=
+ \sum_{h\le H}\sup_{J\ {\rm 区间}}
+    \left|\sum_{\substack{x\in I\cap J\\ h\mid x}}\Delta(x,N-x)Y(N-x)\right|
+       =o(M).                                                        \tag{S1}
+\]
+原 06d (D6)〔W01778〕 对每个预设 Y 足以在相应密度一集给出 (S1)。本稿不使用其它源，不要求 \(\Delta\) 有上限，不需 GRH。若直接假设 (S1)，允许 Y 依赖 N。
+
+写 \(m_{X,Y}=M^{-1}\sum \Delta(x,y)1_X(x)Y(y)\)。若 \(A\subset[1/4,1/2]\) 是固定区间，记 \(S_A^\circ\) 为半素数 \(x=pq,\ p\le q\) 且 \(u=\log p/\log x\in A\)，并记 \(\lambda(A)=\int_A du/[u(1-u)]\)。则
+\[
+ \boxed{\quad m_{P,Y}=O_\gamma(1),\qquad
+          m_{S_A^\circ,Y}=-\lambda(A)m_{P,Y}+o(1).\quad}              \tag{S2}
+\]
+允许把区间端点改动 \(o(1)\)，或把 \(\log_x p\) 换成 \(\log_N p\)。上端 \(1/2\) 可替换为题定的移动帽。阈值在 \(1/4\) 附近略向下时，以下各固定内距略减即可。
+
+**直接推论。** 在对称表上只取两份固定序列
+\[
+     Y_1=1_P,\qquad Y_2=1_{S^\circ_{(1/3,\,1/2]}} .
+\]
+二者都不读 N 和 T。若各有 (S1)，则
+\[
+ m_{SP}=-(\log2)\theta_N+o(1),\qquad
+ m_{SS}=(\log2)^2\theta_N+o(1),\qquad\theta_N=m_{PP}.                 \tag{S3}
+\]
+再加第三份固定序列 \(Y_3=1_{S^\circ_{(1/3,\,2/5]}}\)，就有 \(m_{AA}=\log^2(4/3)\theta_N+o(1)\)，\(m_{27305a}=(\log^2 2-\log^2(4/3))\theta_N+o(1)\)。所有结论均为相对于单位表的改量。终端掩码和误差阶的尖锐性在 §7 核算。
+
+## 2　单向可支付的尾部
+
+令 \(V_0=W+2,\ Z=e^{2V_0},\ D=\exp(\sqrt{V_0\log T})\)，并记
+\[
+   U(x)=\prod_{\substack{p\mid x\\p\le Z}}p,\qquad
+   E(x)=1_{U(x)>D},\qquad Q(x)=1_{\exists\,p^a\mid x,\ a\ge2,\ p^a>Z}.
+\]
+下文记 \(\sum\) 默认在中央按 x 求和，\(Y=Y(N-x)\)。以下三条均从 (S1) 推出
+\[
+ \begin{split}
+ \sum|\Delta|Y\,\tau(x) E(x)&=o(M),\\
+ \sum|\Delta|Y\,Q(x)&=o(M),\\
+ \sum|\Delta|Y\,2^{\omega(U(x))}
+    1_{\exists\,p^2\mid x,\ T^\delta<p<T^{1/2-\delta}}&=o_\delta(M)
+          \qquad(0<\delta<1/4).                                    \tag{S4}
+ \end{split}
+\]
+
+**第一条。** 对固定 \(U(x)>D\)，从全体 \(\tau(x)\) 个除数均匀抽 d。各素数的指数独立均匀，若 \(p\mid x\) 则 \(p\mid d\) 的概率至少 \(1/2\)。所以
+\[
+ \mathbb E\log U(d)\ge\tfrac12\log U(x),\qquad
+ {\rm Var}(\log U(d))\le\tfrac14\log Z\log U(x).
+\]
+Chebyshev 给 \(\Pr(U(d)\le D^{1/4})\ll\log Z/\log D=o(1)\)。至少一半除数 \(\le\sqrt x\)，故对所有充分大 T，
+\[
+     \tau(x) E(x)\le3\sum_{\substack{h\mid x,\ h\le\sqrt{2T}\\U(h)>D^{1/4}}}1 .
+\]
+取 \(\rho=1/(2V_0)\)，有
+\[
+ \sum_{\substack{h\le\sqrt{2T}\\ U(h)>D^{1/4}}}\frac1h
+ \ll L D^{-\rho/4}\prod_{p\le Z}(1+(p^\rho-1)/p)\ll_A L^{-A}.
+\]
+将 \(U(h)^\rho\) 逐素数展开，再用调和级数即可。乘积有界，因为 \(p^\rho-1\ll \rho\log p\)。由 \(|\Delta|\le2+\Delta,\ Y\ge0\) 对选中的 h 合计，得到 \(O_A(NL^{-A})+O(\mathcal D_Y)=o(M)\)。这一步不能将 \(o(M)\) 再乘一个随 T 增长的除数或对数幂。
+
+**第二条。** 若有 \(Z<p^a\le H\)，直接读 \(h=p^a\)。单位项用 \(\sum_{a\ge2,p^a>Z}p^{-a}\ll(\log Z)/\sqrt Z\)。其余只可能有 \(p>\sqrt H,\ p^2\mid x\)。确实若 \(p\le\sqrt H\) 且 \(p^2\le Z\)，第一枚大于 Z 的幂至多 \(pZ\le Z^{3/2}<H\)。对巨平方取 \(h=x/p\le2T/\sqrt H<H\)，区间取单点 x。每个 h 至多对应一个 x，因为 h 不能含两枚 \(>\sqrt H\) 的素因子。单位项 \(O(T/\sqrt H)\)，增量仍由 (S1) 支付。
+
+**第三条。** 先由第一条删去 \(U(x)>D\)。余下 \(2^{\omega(U(x))}\) 直接展开成 \(d\mid U(x),d\le D\)。对被标记的重复 p 取 \(h=p^2d\le T^{1-2\delta}D<H\)。因 \(p>Z\) 可由 h 唯一恢复。单位项至多 \(O(T^{1-\delta}\log D)\)，证毕。上述三条对单位量替代 \(|\Delta|\) 时也成立，且有任意负对数精度。
+
+## 3　系数不超过 1 的非负上筛
+
+令 \(z=T^\xi\)，\(\xi>0\) 固定且以后取小。对允许筛去的素数 \(p\le z\)，按
+\[
+               z^{2^{-j-1}}<p\le z^{2^{-j}},\quad j\ge0
+\]
+分段。在第 j 段对命中数 \(m_j\) 使用
+\(\sum_{k=0}^{2j+2}(-1)^k\binom{m_j}k\)，所有段相乘记为 \(\mathcal U_z\)。在整数 x 上，命中指 \(p\mid x\)。空段自动忽略。每段在 \(m_j=0\) 时等于 1，其余等于 \(\binom{m_j-1}{2j+2}\ge0\)。因而上筛非负，展开为平方自由模的整除和，系数属于 \(\{0,1,-1\}\)，模至多
+\(z^{\sum_j(2j+2)2^{-j}}=z^8\)。
+
+在独立局部模型中，设允许素数的命中率为 \(g_p=1/p\)，也可在任意奇素数上改为 \(1/(p-1)\)。若删去的素数来自整数 K 的素因子，意为仅对 \(p\nmid K\) 筛，则
+\[
+          \mathbb E_g\mathcal U_z
+       \ll\prod_{p\le z,\ p\nmid K}(1-g_p)
+       \ll \frac{K/\varphi(K)}{\log z}.                              \tag{S5}
+\]
+每段 \(S_j=\sum g_p\) 由 Mertens 一致有界，故段通过率至少 \(e^{-2S_j}\)。截断与通过率之差至多 \(S_j^{2j+3}/(2j+3)!\)，由下一奇数项作下盖即得。这些相对误差有界可和。
+
+对两端不同根的 CRT 概率，若某个 \(p\ge3\) 在两端都出现，实际 \(00,01,10\) 概率分别为 \(1-2/p,1/p,1/p\)，\(11\) 为零；以两份独立 \(1/(p-1)\) 的 Bernoulli 概率乘 \((p-1)^2/(p(p-2))\) 逐点上盖。所有此类乘子总积有界。单侧素数沿用率 \(1/p\)。因此任意两端非负函数可分开估上界，展开系数不必非负。在单位对 \(x+y=N\) 上先取单位概率 \(\varphi(N)/N\)，两端 \(p\mid N\) 不命中，取整额外乘 \(\tau(N)\)。在 \(p,\ N-kp\) 两线性形式上，可对第一轴用全部素数，第二轴只用 \(\ell\nmid Nk\)。此时第一轴的 (S5) 不产生 \(Nk/\varphi(Nk)\) 因子，只有第二轴产生一次。
+
+## 4　普通余项及其单端正上盖
+
+沿用 双向稿 §§三、七〔W09059〕。取实光滑紧支 a，在 \([0,1]\) 为 \(1-u\)，\(u\ge2\) 为零，\(a(u)=\int\Phi(v)e^{(-1+iv)u}\,dv\)。设
+\[
+ \begin{split}
+ A(v)&=v-V_0+V_0a(v/V_0)\quad(v\ge0),\\
+ R_*(x)&=V_0\sum_{d\mid x}\mu(x/d)a(\log d/V_0),\\
+ b_p(v)&=\min(2,(1+|v|)\log p/V_0),\\
+ F(x)&=V_0\int|\Phi(v)|\prod_{p\mid U(x)} b_p(v)\,dv .
+ \end{split}
+\]
+则对 \(t>1\) 有
+\[
+ \Lambda(t)=\sum_{d\mid t}\mu(d)A(\log(t/d))-R_*(t),\quad
+ |R_*(x)|\le F(x)=\sum_{d\mid U(x)} f_d,\quad |f_d|\ll V_0 .          \tag{S6}
+\]
+第一式来自 \(\mu*\log=\Lambda\)。第二式在 \(r_x=x/\operatorname{rad}(x)\) 下写
+\(R_*(x)=\mu(\operatorname{rad}x)V_0\sum_{u\mid\operatorname{rad}x}\mu(u)a(\log(r_xu)/V_0)\)，再逐素数 Fourier 反演并取绝对值。展开 F 时各 \(b_p-1\) 的绝对值至多 1。若 \(m\mid x\) 为 n 枚 \(>Z\) 的互异素数之积，且各只出现一次，则
+\(R_*(x/m)=(-1)^nR_*(x)\)。一般情形仍有 \(|R_*(x/m)|\le F(x)\)，因为小素数支撑相同。
+
+F 取 \(d\le D\) 为 \(F_D\)。由 (S4)，在 \((2+\Delta)Y/(M\log x)\) 下可将 F 换成 \(F_D\)，误差 \(o(1)\)，允许再乘任意一致有界量。对单位项将 Y 上盖成 \(\mathcal U_z\) 时也可作此交换，因为 \(\mathcal U_z\le\tau(y)\)，而 E 的整数质量省任意对数幂，结合固定除数矩和 Cauchy 即可。独立局部模型中同样可撤截断，按 双向稿 §四〔W09059〕 的 \(U^\rho\) 矩。对允许素数取 (S5) 的率、禁用 \(p\mid N\)，则
+\[
+              \mathbb E_g F\ll N/\varphi(N).
+ \tag{S7}
+\]
+因 \(\sum_{p\le Z,p\nmid N}(b_p(v)-1)g_p
+\le-\log V_0+\log(N/\varphi(N))+2\log(1+|v|)+O(1)\)，再用 \(\Phi\) 的快降。以下反复用 \(\Sigma(N)\asymp N/\varphi(N)\)。
+
+## 5　有任意真粗伙伴时的边界质量
+
+对有序互异素数标记仍记 \(z_i=\log_x p_i,\ r=1-\sum z_i,\ D_n=\{z_i\ge0,\ r\ge0\}\)，
+\[
+ B_n(x)=\sum_{p_1,\ldots,p_n\mid x}^{\ne}\prod_i z_i\,\delta_z,\qquad
+ B_0=1,\qquad\pi_n B_{n+1}\le r B_n .
+\]
+其中 \(\pi_n\) 保留首 n 个坐标。后一式的差逐点为
+\((1-\log_x\operatorname{rad}(x))B_n(x)\)。引入两份非负测度
+\[
+ K_n^0=\frac1M\sum_{(x,N)=1}\frac{F(x)}{\log x}Y B_n(x),\qquad
+ K_n=\frac1M\sum_{(x,N)=1}(2+\Delta)\frac{F(x)}{\log x}Y B_n(x).
+\]
+本节证明所有阶总量有界。沿任意共同收敛子列，极限满足
+\[
+ \overline K_n=2\overline K_n^0,\qquad
+ \pi_n\overline K_{n+1}=r\overline K_n,\qquad
+ \overline K_n\ll_{\gamma,n,\delta} dz\quad(z_i,r\ge\delta),
+ \qquad\overline K_n(\partial D_n)=0\quad(n\ge1).
+ \tag{S8}
+\]
+
+### 5.1　内部与零阶
+
+先考虑 \(K_n^0\)。对 \(z_i,r\ge\delta\) 的紧支光滑非负测试，令 \(m=\prod p_i\le(2T)^{1-\delta}\)，所有标记 \(>T^{\delta/2}\)。以 §3 的 \(\mathcal U_z(y)\) 上盖 Y，筛根此处记为 \(z=T^\xi\)，取 \(0<\xi<\min(\gamma,\delta/16)\)。按 (S6) 将 x 上的 F 截到 D 再作 CRT。单位概率、(S5) 及 (S7) 给未标记的 \(F(x)\mathcal U_z(y)\) 主均值
+\(\ll_{\gamma,\delta}\Sigma(N)/L\)。固定 m 互素于 N 时只额外乘 \(1/m\)，否则无项。逐 m 用有界变差分部求和，取整总费至多
+\[
+                T^{1-\delta} D\,T^{8\xi}L^{O(1)}\tau(N)=o(M).
+\]
+有序次序至多 \(n!\) 种。由 \(\sum_{p\le X}\log p/p=\log X+O(1)\)，主项乘 \(\prod z_i\) 求和即为测试在 \(D_n\) 上的 Lebesgue 积分乘有界系数的上盖。零阶同样不标记，取任意固定 \(\delta<1/2\)，得 \(K_0^0=O_\gamma(1)\)。
+
+在 \(K_n-2K_n^0\) 中保留 Y，只展开 \(F_D(x)\)。此时 \(h=md\le(2T)^{1-\delta}D<H\)。固定 h 上 m 的素数来自 h，d 由 m 决定。系数上界与总变差之和按
+\[
+       \ll_{b,n}\frac{V_0}L
+         \sum_{p_1,\ldots,p_n\mid h}^{\ne}
+             \prod_i\frac{\log p_i}{\log(T/3)}
+       \le O_{b,n}(1)
+\]
+支付，因 \(h\le T/3\) 对大 T 成立。b 是固定测试，分部求和只用 \(\partial_{\log x} z_i=-z_i/\log x\)。故 (S1) 给零阶及所有内部测试 \(K_n-2K_n^0=o(1)\)。所有阶的总质量皆由各自零阶控制。
+
+### 5.2　单位项的小位置及递推误差
+
+在 \(K_0^0\) 下 \(1-\log_x\operatorname{rad}(x)\) 的积分为 \(o(1)\)。事实上 Q 外仅小素数有重复幂，设 \(U^+(x)=\prod_{p\le Z}p^{v_p(x)}\)。取 \(\rho=1/(2V_0)\)，按整数平均
+\[
+ \frac1{2T}\sum_{x\le2T} U^+(x)^\rho
+ \le\prod_{p\le Z}\frac{1-1/p}{1-p^{\rho-1}}\ll1.
+\]
+右侧逐项用非负除数展开，极小素数也有 \(p^{\rho-1}\le 2^{-1/2}\)。因此 \(U^+>D\) 及 Q 的单位项均可连同 F 按除数矩忽略，其余重复幂总对数不超过 \(\log D=o(L)\)。故 \(\pi_n\overline K_{n+1}^0=r\overline K_n^0\)。
+
+任一标记 \(z_i\le\epsilon\) 的质量可由 \(\sum_{p\mid x,\,p\le(2T)^\epsilon}\log_x p\) 的零阶积分控制。\(p\le Z\) 的部分用 E 及 \(\log D/L\) 忽略。其上每枚 p 单独用 §5.1 的 CRT，在 y 上省去 p 的筛选，(S5) 仅多 \(p/(p-1)\)，新增模 p 主项乘 \(1/p\)。取固定 \(\xi<\min(\gamma,1/32)\)，\(\epsilon<1/8\)，总取整费 \(T^{\epsilon+8\xi+o(1)}=o(M)\)。合计 \(\ll_\gamma\epsilon+o(1)\)。故任一零坐标都无极限质量。
+
+### 5.3　单位项的长乘积
+
+还须排除 \(r=0\) 且每枚 \(z_i\ge\delta\) 的边界质量。取 \(0<\epsilon<\delta/16\)，在 \(r\le\epsilon\) 写
+\[
+ x=m' p t,\quad m'=\prod_{i<n}p_i,\quad p=p_n,\quad
+ t\le X=(2T)^\epsilon,\qquad p\ge T^{\delta/2}.
+\]
+则 \(F(x)=F(t)\)。固定 \(m',t\)，记 \(k=m't\)，\(P=N/k\gg T^{\delta/2}\)。用 §3 的两份上筛，第一轴为素数 p，第二轴为 \(y=N-kp\)，取 \(0<\xi<\min(\gamma,\delta/100)\)。第一轴用全部 \(\ell\le T^\xi\)，第二轴只用 \(\ell\nmid Nk\) 的素数。依 §3 的两根比较和 (S5)，
+\[
+ \#\{p\le P:\ p\text{ 素数},\ p>T^\xi,\ y\in I,\ P^-(y)>T^\gamma\}
+ \ll_{\gamma,\delta}\frac{P}{L^2}\frac{Nk}{\varphi(Nk)}+T^{16\xi}.
+\]
+舍入项来自两组除数，每组 \(\le T^{8\xi}\)。\(m'/\varphi(m')\) 一致有界。对 m' 的倒数以固定 n 的素数调和和控制，\(\ll_{n,\delta}1\)。又有
+\[
+                   \sum_{t\le X}\frac{F(t)}{\varphi(t)}
+                        \ll \log X .                              \tag{S9}
+\]
+取 \(\sigma=1/\log X\)，正权 \(t^{-\sigma}/\varphi(t)\) 总质量
+\(\zeta(1+\sigma)\prod_p(1+p^{-1-\sigma}/(p-1))\ll\log X\)。归一后各素数独立，整除率为
+\[
+  \frac{p^{-1-\sigma}}{1-1/p}
+       \left(1+\frac{p^{-1-\sigma}}{p-1}\right)^{-1}.
+\]
+在 \(p\le Z\) 上与 \(1/p\) 的偏差和 \(\ll1+\sigma\log Z=O(1)\)，其中 \(\epsilon\) 固定后再令 T 趋无穷。故由 (S7) 的相同乘积计算，F 的均值有界。用 \(1_{t\le X}\le e\,t^{-\sigma}\) 得 (S9)。
+
+合计 \(F(x)Y\) 的主项
+\(\ll_{\gamma,n,\delta}N\Sigma(N)\log X/L^2\)。因 \(m't\le 2T^{1-\delta/2}\)，有序分解至多 \(\tau(m't)^{O_n(1)}\)，且 \(F(t)\le T^{o(1)}\)，舍入合计 \(O(T^{1-\delta/2+16\xi+o(1)})\)。除以 \(M\log x\) 后，\(K_n^0\) 的长乘积质量为 \(O_{\gamma,n,\delta}(\epsilon)+o(1)\)。因此 \(\overline K_n^0\) 在全部边界无质量。
+
+### 5.4　回到改权
+
+取所有阶的共同弱收敛子列。零阶有 \(\overline K_0=2\overline K_0^0\)。若 n 阶已有 \(\overline K_n=2\overline K_n^0\)，则
+\[
+ \|\overline K_{n+1}\|\le\int r\,d\overline K_n
+     =2\int r\,d\overline K_n^0
+     =2\|\overline K_{n+1}^0\|.
+\]
+而内部由 §5.1 已取得右端的全部质量，故闭单纯形上也相等。归纳即得 (S8)。本段未要求粗源 Y 有任何自身的等分布，只用它的非负性、上界和粗度。
+
+## 6　残余测度唯一性
+
+令
+\[
+ H_n=\frac1M\sum\Delta Y\frac{R_*(x)}{\log x}B_n(x).
+\]
+由 (S6)，\(|H_n|\le K_n\)。由 (S8)，任何共同弱极限 \(\overline H_n\) 在边界无质量且内部局部有界密度。又因
+\[
+ \|r H_n-\pi_n H_{n+1}\|_{\rm TV}
+       \le (r K_n-\pi_n K_{n+1})[1]\ \longrightarrow\ 0 ,
+\]
+有 \(\pi_n\overline H_{n+1}=r\overline H_n\)。
+
+取内部紧支光滑 b 满足 双向稿 (9)〔W09059〕，即关于 n 枚标记和余量 r 的置换平均恒零。可先要求每个坐标及余量都离 \(1/2\) 固定正距。一般情况同乘全对称光滑截止，再由内部局部有界密度撤去。对标记 \(m=\prod p_i\mid x\)，取 \(t=x/m\)，在 (S6) 乘 \(\prod z_i\,b(z)/\log x\) 后对全部有序标记求和。
+
+* 非 Q 时，\(t>Z\)，终端 \(\Lambda(t)\) 的贡献严格为零。若 t 为素数，x 就有 \(n+1\) 枚互异素数，每种排列得到同一乘积 \(\prod z_i\cdot r\)，然后用置换平均为零。Q 上的归一终端有界，由 (S4) 第二条支付。
+* A 项取 \(h=md\)。仅 \(h\le2T e^{-V_0}<H\) 有贡献。系数 \(\mu(d) A(\log(x/h))/\log x\) 一致有界且变差有界，按 §5.1 合并同 h 上全部标记。乘 \(\Delta Y/M\) 合计由 (S1) 得 \(o(1)\)。
+* 余项 \(R_*(x/m)=(-1)^nR_*(x)\) 除非有重复标记。重复者 \(p_i^2\mid x\)，因支撑与 \(1/2\) 有内距，均满足 (S4) 第三条的范围。两边余项绝对值 \(\ll V_0 2^{\omega(U(x))}\)，除以 \(\log x\) 后可付。
+
+所以 \(\overline H_n[b]=0\)，极限关于 n 个标记和余量全对称。用 双向稿 §二〔W09059〕 的纯测度唯一性，
+\[
+              H_n[b]=H_0\int_{D_n}b(z)\,dz+o(1).                  \tag{S10}
+\]
+任意失败子列都可提取全部阶的共同弱极限，故结论对全列成立。由 (S8) 的控制还允许有界分段连续且不连续集零测的 b。
+
+## 7　终端、窄带及精度
+
+对 \(x>1\) 用 (S6) 除以 \(\log x\)。第一项由 (S1) 消去，Q 由 (S4) 第二条支付，得到 \(m_{P,Y}=-H_0+o(1)=O_\gamma(1)\)。
+
+先令 \(A\subset[1/4,1/2-\eta]\)，\(\eta>0\) 固定。对 \(p\mid x,\ \log_x p\in A\) 在 (S6) 取 \(t=x/p\)，除以 \(\log t\) 后合计。除 Q 外，\(\Lambda(t)\) 终端恰给真 \(S_A^\circ\)，因为只取较小素数。Q 的终端、重复 p 的余项分别由 (S4) 第二、三条支付。A 函数项取 \(h=pd\le H\)，每个 h 至多有固定个数 \(p\ge(T/3)^{1/4}\) 的素因子。指示 \(\log_x p\in A\) 对固定 p 只增加区间。故 (S1) 仍足够。余项为
+\[
+ m_{S_A^\circ,Y}= H_1\!\left[\frac{1_A(z)}{z(1-z)}\right]+o(1)
+              =\lambda(A)H_0+o(1).
+\]
+
+**窄带。** 对任意固定 \(A\subset[1/4,1/2]\) 有
+\[
+ \frac1M\sum_{x\in S_A^\circ}|\Delta|Y
+                       \ll_\gamma |A|+o(1).                       \tag{S11}
+\]
+取全部可能短素数 p 的外包区间，\(\log_N p\) 在 A 两端外扩 \(O(1/L)\)，\(p\le\sqrt N\)。取 \(0<\xi<\min(\gamma,1/64)\) 固定。对非负量 \((2+\Delta)Y\) 用 §3 的 \(1_{p\mid x}\mathcal U_{T^\xi}(x)\) 求和上盖。增量只读 \(h=pd\le\sqrt N\,T^{8\xi}<H\)，p 大于所有筛素数可唯一恢复，故每个 h 的系数绝对值至多 1。单位项再把 Y 上盖为 \(\mathcal U_{T^\xi}(y)\)，取整总费 \(T^{1/2+16\xi+o(1)}=o(M)\)。单位 CRT 及 (S5) 的主项至多 \(O_\gamma(M)\sum_p1/p\)，后者调和和 \(\ll|A|+o(1)\)。由此得 (S11)，同理可让 A 的左端略低于 \(1/4\)。先令 N 趋无穷，再令 \(\eta\downarrow0\)，得到全部 (S2) 及移动端点版本。这个窄带步骤避免对 \(p\approx\sqrt N\) 的重复标记余项使用过长模数。
+
+**对称表的三份固定源。** Y 依次为 \(Y_1,Y_2,Y_3\) 时，(S2) 先给
+\(m_{S^\circ,P}=-s\theta_N+o(1),\ m_{A^\circ,P}=-a\theta_N+o(1)\)，其中 \(s=\log2,\ a=\log(4/3)\)。利用反射再给
+\(m_{S^\circ S^\circ}=s^2\theta_N+o(1),\ m_{A^\circ A^\circ}=a^2\theta_N+o(1)\)。这里 \(S^\circ,A^\circ\) 分别是 \(Y_2,Y_3\) 的支撑。实际 S、A、星帽和上述窗口的差落在 \(1/3,2/5,1/2\) 的趋零带内。因为实际 \(S\subset S^\circ\)，任一侧薄带的绝对费都由 (S11) 配 \(Y_2\) 或 \(Y_1\) 及反射付清。27305a 是星帽内的 SS 减 AA。于是 §1 全部推论成立。
+
+若还要联合间隔及截顶区域，可对每个固定有理区间 \(B\subset[1/3,1/2]\) 单独取源 \(1_{S_B^\circ}\)，假定每个源都在同一列上满足 (S1)。由 (S2) 与反射给所有有理矩形
+\(m_{S_A^\circ S_B^\circ}=\theta_N\lambda(A)\lambda(B)+o(1)\)。按 双向稿 §八〔W09059〕 的单位项边界估计和 \(|\Delta|\le2+\Delta\) 延拓即可。不声称前三个固定源本身足以确定任意间隔区域。
+
+**误差阶。** 沿单位 \(PP=(1+o(1))M\) 的密度一列，取 \(\Delta=c\,1_P(x)1_P(y)\) 于单位中央边，\(c>0\) 固定。所有 \(h>1\) 对此增量都为零，因为 \(x\) 为大于 H 的素数。对 \(Y_1\) 仅有 \(h=1\) 给 \(\mathcal D_{Y_1}=(c+o(1))M\)，其余两源误差为零。这时 \(m_{SP}=0,\ m_{PP}=c+o(1)\)，故将 (S1) 的 \(o(M)\) 改成 \(O(M)\) 已不保证 (S2)、(S3)。这说明精度在该检验格式下有实质作用，并不证明单位表满足相对于任何独立模型的同等检验。
+
+## 8　排除同时越线只需一份固定源
+
+下述推论不需要对 P 作为源施加 (S1)。写
+\(S^\circ=S^\circ_{(1/3,1/2]},\ A^\circ=S^\circ_{(1/3,2/5]},\ B^\circ=S^\circ_{(2/5,1/2]}\)。
+记 \(\Omega(XY)\) 为中央单位上的实际非负加权计数。此处用实际窗口的包含关系，故给出的是上界，未对任意小薄带中的 \(\Omega(P S^\circ)\) 宣称可无损替换。
+
+**仅测 \(Y=1_{S^\circ}\)。** 令 \(d=m_{P,S^\circ}\)。由 (S2) 和反射，
+\[
+                 m_{S^\circ S^\circ}=-sd+o(1),\qquad
+                 m_{S^\circ S^\circ}+2m_{P,S^\circ}=(2-s)d+o(1).
+\]
+真实 \(S\subset S^\circ\)，因 \(\log_x p\ge\log_N p\)。若单位 \(S^\circ S^\circ/M=s^2+o(1),\ PS^\circ/M=s+o(1)\)，则
+\[
+ \Omega(SS)/M\le s^2-sd+o(1),\qquad
+ \Omega(SS+2SP)/M\le s^2+2s+(2-s)d+o(1).
+\]
+代 \(V/M\to v=4e^{-2\gamma_{\rm E}}\)，前者越 \(.46V\) 要求
+\(\Omega(PS^\circ)/M\le s-(.46v-s^2)/s+o(1)<.550\)，后者越 \(1.75V\) 要求
+\(\Omega(PS^\circ)/M\ge s+(1.75v-s^2-2s)/(2-s)+o(1)>.953\)。因此同一张表无法同时越这两条线。
+
+**仅测 \(Y=1_{B^\circ}\)。** 设 \(C^\circ\) 是两侧都属于 \(S^\circ\)，且至少一侧属于 \(B^\circ\) 的事件。因真实高段短因子 \(p>N^{2/5}\) 自动 \(p>x^{2/5}\)，真实 27305a 的单位事件包含于 \(C^\circ\)。令 \(e=m_{P,B^\circ}\)，则
+\[
+             m_{C^\circ}=2m_{A^\circ B^\circ}+m_{B^\circ B^\circ}
+                        =-(2a+b)e+o(1).
+\]
+若单位 \(C^\circ/M=2ab+b^2+o(1),\ PB^\circ/M=b+o(1)\)，则 27305a 的单位事件越 \(.378V\) 必有
+\[
+        e\le-\frac{.378v-(2ab+b^2)}{2a+b}+o(1)<-.08048,
+        \qquad \Omega(PB^\circ)/M<.325
+\]
+对充分大 N 成立。数值留有余量，可用 frc02_D6.py〔W09049〕 的对数包围及 \(v>1.2609470067\) 代入。已知真实 S、A、B 窗口的单位基线时，§7 的单位粗筛窄带界给相同的圆圈窗口基线。
+
+**只测 \(A^\circ,B^\circ\) 两份固定源。** 对两份源分别取 (S2) 的交叉切片并反射，得
+\(a m_{P,B^\circ}=b m_{P,A^\circ}+o(1)\)。于是存在有界 \(\theta'_N=-m_{P,B^\circ}/b\)，使整个圆圈窗口内 AA、AB、BB、SS、SP 改量依次为
+\((a^2,ab,b^2,s^2,-s)\theta'_N+o(1)\)。在这种只测两份真半素数源的情形，未证明 \(\theta'_N=m_{PP}+o(1)\)，也未将圆圈窗口的 SP 改量当成真实 SP 改量的精确渐近。对后一项仍有非负性给出的上界。
+
+## 9　单个高段源与真列 J 的独立交叉
+
+这一步只在同一张表上同时有两项假设时使用。首先保留 §8 的唯一源 \(Y=1_{B^\circ}\) 及 (S1)。其次令 \(J=P+S\) 为真实粗伙伴，取
+\[
+ B_\eta=\{y=pq\in I:\ p\le q\text{ 为素数},
+                    \quad 2/5+\eta\le\log_N p\le1/2-\eta\}.
+\]
+只要求对每个固定 \(0<\eta<1/20\)
+\[
+ \liminf_{N\to\infty}\frac1M
+       \sum_{x\in I}\Delta(x,y)1_{B_\eta}(y)J(x)\ \ge -d_\eta ,
+ \qquad d=\liminf_{\eta\downarrow0}d_\eta\ge0 .                  \tag{S12}
+\]
+此处没有要求对单列、单个伙伴类别或绝对值各自控制。若采用 06 的真列 (J)〔W01775〕，须有其固定紧内段的全部窗口及任意负对数精度。将 \(p,q\) 切成 \(O(L^2)\) 个倍段，固定 y 上 p 是唯一较小素数；先合计真素 q 列，带 \(\log p\) 的读数按子区间分部求和去权。因 \(B_\eta\) 严格在高段内部，所需窗口有固定内距。逐列绝对费再合计即给 (S12) 的 \(d_\eta=0\)。只掌握某一个 p 窗口的检验不能这样使用。
+
+记 \(C\) 为真实 27305a 的单位事件，\(C^0\) 为其单位计数。则
+\[
+ \boxed{\quad\limsup_{N\to\infty}\frac{\Omega(C)-C^0}{M}
+           \le \frac{2a+b}{1-s}\,d,\qquad
+               \frac{2a+b}{1-s}=3.19641597\ldots .\quad}           \tag{S13}
+\]
+这里的 (S13) 比较实际单位基线，无需对基线作密度一假设。证明如下。令 \(J^\circ=P+S^\circ\)。由 (S2) 及反射，仍记 \(e=m_{P,B^\circ}\)，有
+\[
+       m_{J^\circ,B^\circ}=(1-s)e+o(1),\qquad
+       m_{C^\circ}=-(2a+b)e+o(1).
+\]
+对大 N，\(B_\eta\subset B^\circ,\ J\subset J^\circ\)。由非负性，实际 \(\Omega(J^\circ B^\circ)\ge\Omega(J B_\eta)\)。单位计数之差至多 \(O(\eta)M+o(M)\)，因为更动只涉及 \(1/3,2/5,1/2\) 三处窄带，§7 的单位双筛上界适用。故对每个固定 \(\eta\)，
+\[
+              \liminf_N (1-s)e\ge -d_\eta-O(\eta).
+\]
+选逼近 \(d\) 的固定内距序列。再用 \(C\subset C^\circ\) 及两者单位计数之差 \(o(M)\)，得到 (S13)。这里即使 \(\Omega\) 在薄带内有额外正质量，也不会损坏下界，未假定薄带的绝对改量可略。
+
+特别地，若内段真列总量无亏损，便有 \(\Omega(C)\le C^0+o(M)\)。若还知同一好集上 \(C^0/M=2ab+b^2+o(1)\)，越过 \(.378V\) 将迫使沿越线子列的真列下界容差至少为
+\[
+               \frac{(1-s)(.378v-2ab-b^2)}{2a+b}
+                         =.02469826\ldots > .02469 .
+\]
+这解释了 06〔W01775〕 中保留真列且越 27305a 的表与完整近全长单源读数不能并用。它只给改权表间的独立排斥，尚未解决真实单位基线的逐偶数上界。
+
+### 9.1　合计亏损的精确价格
+
+若同一列上单位基线精确，\(c=2ab+b^2,\ C^0/M\to c,\ PB^\circ/M\to b\)，则对任意给定上限 \(d\ge0\)，满足 (S12) 的合计亏损不超过 d 时
+\[
+ \boxed{\quad
+    \limsup_N\frac{\Omega(C)}M
+       \le c+\min\!\left\{c,\frac{2a+b}{1-s}d\right\} .
+       \quad}                                                       \tag{S14}
+\]
+因为非负性还给 \(e\ge-b+o(1)\)，与 §9 证明合用即可。此式在该假设类中可取等。令
+\[
+          \theta=\min\{1,d/((1-s)b)\},
+\]
+采用 06d §§三、四〔W01778〕 的同一张
+\(\Omega=1+\theta\lambda_{\rm Liouville}(x)\lambda_{\rm Liouville}(y)\)
+单位反射表，沿该稿的共同密度一好集，\(Y=1_{B^\circ}\) 满足 (S1)。在每一固定内窗
+\[
+ \frac{\Omega(J B_\eta)-\#(J B_\eta)}M
+       =-(1-s)\theta\int_{2/5+\eta}^{1/2-\eta}
+                           \frac{du}{u(1-u)}+o(1).
+\]
+可先取可数有理 \(\eta\)，由有界权及单位窄带夹逼到全部固定实数内距。故 (S12) 的亏损至多 d，而 \(\Omega(C)/M\to(1+\theta)c\)，与 (S14) 相等。此处的最优性针对 (S12) 的**合计下界**。对 \(\theta>0\) 没有借此声称保留逐列绝对误差为零的 (J)。
+
+同理，将高段源换为 \(S^\circ\)，在 (S12) 中改用离 \(1/3,1/2\) 都有固定内距的真 S 列，得到
+\[
+        \limsup_N \Omega(SS)/M
+               \le s^2+\min\{s^2,\ s d/(1-s)\}
+\]
+及同类取等表。两个 d 是不同真列范围的归一亏损，不能独立取等后再相加。
+

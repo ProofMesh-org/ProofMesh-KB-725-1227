@@ -1,0 +1,342 @@
+# 11c　(S3)、(S8) 的独立核算和双向 B7 接口
+
+核对 SPLIT §2〔W01611·L30〕、§4〔W01611·L74〕。沿用其中的 \(N,I,L,\Sigma,M,X_U,m_U,A_j^U,L_j,C_j(f;h),R_h\)。下文 \(t(n)=\log_N n,\ t_i=\log_y p_i,\ y=N-x,\ \Omega=\Omega_N\)。每次固定 j，\(N\) 取遍充分大偶数。只用一张 \(0\le\Omega(x)=\Omega(N-x)\le C\) 的表。对原题取 \(\Omega=1\)。除明确写明 B7 的结论外，不假设改权具有任何分布性。
+
+**结论。** (S3)、(S8) 的常数、符号、阶乘和调和主项通过重推。下文给出三点加强。
+
+1. (S3) 对 \(U=A\) 可把 4 改为 \(4\log2\)。对 \(j=1\) 可用 \(4m_U\)。完整双向 B7 下，固定 j 的一部分区域可以去掉乘子上限 C，尤其 \(j=1,2\) 能覆盖全层。见 §§2、5。
+2. (S8) 的主项可明确写成 \(m_U L_j(f\sum_i w_\gamma'(t_i))\)，截断相对 \(2m_U L_j f\) 只差 \(O_{j,f}(\gamma^2)\)。实际项仍有 \(O_{j,f,C}(\gamma)\) 的绝对费用，未把两种误差混为一笔。见 §§3–4。
+3. 完整 B7 只在固定紧内段成立时，仍可从改权的 (S8) 删掉一个覆盖全部 \(h\le N^{1/2-\epsilon}\) 的**光滑低模部分**。所欠有号部分的支撑仍在 (S9)，过渡区系数有所改变。没有得到改权的全窗锐切逐模绝对和。见 §5。
+
+## 1　一个同时处理小因子、重素数和截断的初等上筛
+
+对 \(Z=N^\beta,\ 0<\beta\le1\)，给每个 \(p\le Z\) 一个实数 \(0\le F_p\le16\)，令
+\[
+ W_F(y)=\prod_{\substack{p\le Z\\p\mid y}}F_p,\qquad
+ D(F)=\prod_{\substack{p\le Z\\p\nmid N}}
+                \left(1+\frac{F_p-1}{p-1}\right).
+\]
+素数 2 整除 N。由 Mertens 及恒等式
+\(1+(F_p-1)/(p-1)=(1-1/(p-1))(1+F_p/(p-2))\)，有
+\[
+ D(F)\ll \frac{\Sigma}{\beta L}\exp\left(\sum_{p\le Z}F_p/p\right).
+\]
+对 \(\beta\) 固定且 N 充分大，隐常数可独立于 \(\beta\)。所用三个上界是
+\[
+\begin{aligned}
+ \sum_{x\in X_S}W_F(N-x)&\ll (N/L)D(F), \tag{1}\\
+ \sum_{\substack{x\in X_S\\p^v\mid y}}W_F(y)
+     &\ll (N/L)D(F)\, F_p/p^v,
+       &&0\le F_\ell\le1,\ p\le Z,\ p^v\le N^{.96},\ p\nmid N, \tag{2}\\
+ \sum_{\substack{x\in X_S\\P^-(x)=p}}W_F(y)
+     &\ll (N/(pL))D(F),
+       &&0\le F_\ell\le1,\ N^{1/3}<p\le\sqrt N,\ p\nmid N. \tag{3}
+\end{aligned}
+\]
+这里 \(S=A\sqcup B\)，\(P^-\) 表最小素因子。若 \(p\mid N\)，(2)、(3) 的左边均为零。
+
+**一个基本计数。** 在长度 \(X\gg N^{.04}\) 的整数段，对每个 \(\ell\le z_0=N^{.001}\) 禁止 \(r_\ell\in\{0,1,2\}\) 个剩余类，\(r_\ell<\ell\)。剩余个数
+\[
+ \ll X\prod_{\ell\le z_0}(1-r_\ell/\ell).
+\]
+为避免另引二维筛，令 \(g_\ell=r_\ell/\ell,\ h_\ell=g_\ell/(1-g_\ell)\)，省去零项，积性延拓到平方自由数。设 \(R=N^{.01}, H=\sum_{d\le R}h_d\)。取
+\(\lambda_d=\mu(d)h_d\sum_{k\le R/d,(k,d)=1}h_k/(g_d H)\)。
+对同时落入各禁类的 d 作除数平方。CRT 的主项为 \(X/H\)，由
+\(g_{[d,e]}=g_dg_e\sum_{k\mid(d,e)}1/h_k\)
+及 Möbius 反演得出。计整误差至多 \(R^2 L^{O(1)}\)，因 \(|\lambda_d|\le3^{\omega(d)}\)，每对除数的进程数至多 \(2^{\omega([d,e])}\)。在完整乘积 \(\prod(1+h_\ell)\) 下，按 h 归一后 \(\mathbb E\log d=\sum g_\ell\log\ell\le2\log z_0+O(1)<\frac12\log R\)。故 H 至少是完整乘积的一半。完整逆乘积至多 \(O(L^2)\)，上述误差也能吸收。
+
+**证明 (1)。** 写 \(a_p=(F_p-1)_+,\ b_p=(1-F_p)_+\)，令 \(a(d)=\prod_{p\mid d}a_p\) 限平方自由、素因子不超过 Z。对实际 y，增益部分 \(\prod_{p\mid y}(1+a_p)\) 展开成除数后，按 \(a(d)\) 归一的随机除数有
+\(\mathbb E\log d=\sum_{p\mid y} a_p\log p/(1+a_p)\le(15/16)L\)。
+所以只取 \(d\le N^{.96}\) 再乘 \(128/3\) 仍为上盖。这一步是逐 y 的，未假定任何均匀性。
+
+固定其中 \(a(d)>0,\ (d,N)=1\)，写 \(y=dn\)。对 \(\ell\le z_0,\ell\nmid d\) 禁去 \(N-dn\equiv0\)，因 \(x\in S\) 必避开。再对 \(\ell\le\min(z_0,Z),\ell\nmid N\) 以概率 \(b_\ell\) 独立禁去 \(n\equiv0\)。若 \(\ell\mid d\) 则 \(b_\ell=0\)。对 \(\ell\mid N\) 实际 y 互素，原本无需第二次禁类。若 \(\ell\nmid dN\)，两个禁类互异。忽略 \(\ell>z_0\) 的损失因子只会放大实和。取上项基本计数的期望，得到
+\[
+ \ll\frac{N}{\varphi(d)L}
+ \prod_{\substack{\ell\le Z\\\ell\nmid N}}(1-b_\ell/(\ell-1)).
+\]
+把乘积上端从 \(\min(z_0,Z)\) 补到 Z 只损绝对常数，因为 \(\log Z/\log z_0\le1000\)。再求 \(\sum a(d)/\varphi(d)\) 的完整 Euler 上盖。因 \(a_p b_p=0\)，两乘积正好给 \(D(F)\)。
+
+(2) 固定 \(d=p^v\)，先提取 \(F_p\)，该素数不参加两次禁类。去掉一个局部因子及把 \(\varphi(d)\) 换成 d 至多损绝对常数，因 \(p\ge3\)。(3) 对 \(x=pq\) 筛 q 为真素数的必要条件，另一式改为 \(N-pq\)，\(p>z_0\)，长度 \(\asymp N/p\)。同样取期望即可。
+
+**三项用途。** 在 (1)–(3) 取 \(Z=N,\ F_p=t(p)\)，便有 \(D(F)\ll\Sigma/L\)，由 \(\sum_{p\le N}\log p/p\ll L\)。记 \(W(y)=\prod_{p\mid y}t(p)\)，每个不同素数只出现一次。有
+\[
+ \sum_{x\in X_S}W(y)\ll M,\quad
+ \sum_{\substack{x\in X_S\\\exists p\le N^\rho,\ p\mid y}}W(y)
+          \ll (\rho+1/L)M,\quad
+ \sum_{\substack{x\in X_S\\y\ {\rm 非平方自由}}}W(y)\ll M/L.        \tag{4}
+\]
+小坐标取 \(0<\rho<1/4\)，由 (2) 对 p 求和。重素数对 \(p\le N^{.4}\) 使用 (2) 及 \(\sum\log p/p^2<\infty\)，更大的平方直接计整数，至多 \(O(N^{.6})\)。对 x 的最小因子指数落在固定个总宽 \(\eta\) 的端带，(3) 给 \(O((\eta+o(1))M)\)。这也适用于 \(x\) 为平方。
+
+## 2　(S3) 的全层证明和 A 行改价
+
+对固定 \(j\ge2\)，有
+\[
+ \boxed{\ \limsup A_j^U(f)\le C K_U L_jf,\qquad
+     K_A=4\log2,\quad K_B=K_S=4.\ }                             \tag{5}
+\]
+这里 \(f\ge0\) 有界、对称且 Riemann 可积。\(j=1\) 可用 \(4Cm_U f(1)\)。
+
+**先取紧内域。** 所有坐标下限为固定 \(\rho>0\)。先对单位权做非负上盖。无序和按全排列书写后只剩系数 \((j-1)!\)。以 \(t(p_i)\) 代替 \(t_i\) 的差为 \(O_j(1/L)\)，乘积权有共同相对误差 \(O_j(1/L)\)。测试函数用前 \(j-1\) 坐标的固定矩形上和，取稍宽邻域吸收 \(O(1/L)\) 偏差。最后一个素数只需满足 \(y\in I\)，其指数自动在余长 \(1-\sum_{i<j}t(p_i)\) 的 \(O(1/L)\) 内。对 \(d=\prod_{i<j}p_i\)，素数定理给
+\(\sum_{p_j\in I/d}t(p_j)\sim |I|/(dL)\)，一致于 \(N/d\gg N^{\rho/2}\)。其余各坐标用 \(\sum_{p\le N^v}t(p)/p\to v\)。因此未筛加权质量趋于 \((|I|/L)L_j f\)，先取固定盒上和后再取尽。重复素数可在上盖中保留，紧内域内有平方因子 \(p^2,\ p\gg N^{\rho/2}\) 的整数只占 \(O(N^{1-\rho/2})\)，主项不变。
+
+**进程误差。** 对每个固定盒及其有序权 \(a_y\)，写 \(D=N^{1/2-\epsilon}\)。需要
+\[
+ \sum_{\substack{h\le D\\(h,N)=1}}\tau(h)^B
+  \left|\sum_y a_y\left(1_{h\mid N-y}-1/\varphi(h)\right)\right|
+       \ll_{A,B,j,\epsilon,\rho}NL^{-A}.                         \tag{6}
+\]
+这是 G24 (2)〔W07375·L15〕 在每个固定秩的同一证明。取单素数轴长 P、其余乘积轴长 Q，二者 \(\gg N^{\rho/2}\)，\(PQ\asymp N\)，第二轴每个数的有序重数至多 \((j-1)!\)。切倍段后可把 P 轴细切成相对宽 \(L^{-J}\) 的小段，每段用共同 Q 区间。误差只在 I 的两条宽 \(O(NL^{-J})\) 边带，每个 y 只算有界次。对 h 先数整数的费用为 \(O((NL^{-J}/h+1)+NL^{-J}/\varphi(h))\)，事先选大 J 即够。这样不用在相耦合的尖窗上直接做大筛。
+
+去掉除数幂后按本原导子 \(f_0>1,\ h=f_0l\) 分组，权至多 \(1/(\varphi(f_0)\varphi(l))\)。两个系数中保留与 l 互素的限制，固定 l 时它们与导子无关。小导子 \(f_0\le L^H\) 用 [Siegel–Walfisz 定理 10.11](https://kskedlaya.org/ant/chap-errorbounds2.html) 对单素数轴分部求和，删掉 \(p\mid lN\) 只损 \(O(L)\) 项。大导子 \(f_0\asymp F>L^H/2\) 用 [乘法大筛定理 16.2](https://kskedlaya.org/ant/chap-largesieve2.html)，两个平方范数至多 \(O_j(P),O_j(Q)\)。每段得
+\[
+ L^{O_j(1)}\sqrt{N(P+F^2)(Q+F^2)}/F
+ \ll NL^{O_j(1)}(F^{-1}+P^{-1/2}+Q^{-1/2}+F/\sqrt N).
+\]
+\(\sum_l1/\varphi(l)\ll L^2\)，先定 J，再取 H，最后定小导子的精度。主特征漏项有 \(p\mid h,\ p\mid y,\ p\gg N^{\rho/2}\)，总量 \(O(N^{1-\rho/2}L^{O(1)})\)。加回除数幂时在误差绝对值测度上用 Cauchy，另一份用每模 \(O_j(N\tau(h)/h)\) 及调和除数矩。由此得到 (6)。
+
+**上筛。** 用 G24 (3)〔W07375·L52〕 的 Selberg 平方，局部密度在 \(\ell\nmid N\) 上为 \(1/(\ell-1)\)。平方根长度 R 的主项为
+\[
+ J_N(R)^{-1},\qquad
+ J_N(R)=\sum_{\substack{d\le R\\(d,N)=1}}\mu^2(d)\prod_{\ell\mid d}(\ell-2)^{-1}
+       =\frac{\log R}{\Sigma}+O((1+\log L)^{O(1)}).
+\]
+后一式由与 \(\mu(n)/n\) 卷积后非坏素数局部误差 \(O(\ell^{-2})\)、坏素数一次项 \(-1/\ell\) 及其对数矩得到。平方系数按最小公倍数合并后只需固定除数幂。\(U=S,B\) 筛 \(x=N-y\) 时取 \(R=\sqrt D\)。真命中上权为 1，(6) 给 4 的极限价。
+
+对 \(U=A\) 另保留 \(x=pq,\ 1/3<t(p)\le.4\) 的真标签 p。先要求 \(p\mid x\)，再对 \(x/p\) 取 \(R_p=\sqrt{D/p}\)。所有筛除数都小于 p，命中 q 处恰为 1。总模为 \(p[d,e]\le D\)，分组后仍只付固定除数幂，(6) 对全体 p 只付一次。每源主项至多
+\[
+ \sum_p\frac1{(p-1)J_N(R_p)}
+ \le(1+o(1))\frac{\Sigma}L
+           \int_{1/3}^{.4}\frac{2\,da}{a(.5-\epsilon-a)}.
+\]
+先取 \(\epsilon<.05\)，再令其趋零，积分恰为 \(4\log 2\)。同理对 A 中任意固定子段可以只取该段积分。现在恢复系数 C，按 (4) 丢掉 \(t_i<\rho\) 的尾，最后令 \(\rho\downarrow0\)。这证明 (5)。
+
+若 \(j=1\)，直接对 \(X_U\) 作 (6)，上筛 \(y=N-x\) 为素数的必要条件。直接取两素因子均在 B 的有序源除 2 得 B，取两因子均过 \(1/3\) 的有序源除 2 得 S，再相减得 A。平方修正每模 \(O(\sqrt N)\)，总计幂省。源大小 \(\#X_U\sim m_U |I|/L\)，得 \(4Cm_U f(1)\)。所以这里免用单素数 Bombieri–Vinogradov。
+
+## 3　(S8) 实际项
+
+对 \(g\) 定义
+\[
+ {\cal B}_g(y)=\sum_{h\mid y} C_j(f;h)g(1-t(h)).
+\]
+因 \((x,N)=1\)，这些 h 都与 N 互素。按定义准确换序，
+\[
+ {\cal B}_g(y)=j!\!\sum_{\substack{p_1,\ldots,p_{j-1}\ {\rm ordered\ distinct}\\
+                                  d=p_1\cdots p_{j-1}\mid y}}
+       \prod_{i<j}t(p_i)\ f(t(p_1),\ldots,t(p_{j-1}),1-t(d))
+       \sum_{e\mid y/d}\mu(e)g(1-t(de)).                         \tag{7}
+\]
+\(j=1\) 内层前为空积。注意 \(1-t(de)\ge1-t(y)>0\)，且 f 在每个和项里都在真单纯形上求值。
+
+### 3.1　不截断
+
+令 \(g(v)=v^2,\ n=y/d,\ c_y=\log(N/y)\)。最后的除数和恰为
+\[
+ L^{-2}\big(\Lambda_2(n)+2c_y\Lambda(n)+c_y^2\,1_{n=1}\big),
+ \qquad \Lambda_2=\mu*\log^2=\Lambda\log+\Lambda*\Lambda .         \tag{8}
+\]
+最后一式中 \(\Lambda\log\) 为点乘。它可由 \(\log=1*\Lambda\) 两边乘对数、再与 Möbius 卷积得到。不需要对任何渐近式求导。
+
+若 y 平方自由且恰有 j 枚素数，留一枚时系数 \(t(p)^2\)。每枚留法有 \((j-1)!\) 种标记次序。提取 \(j!(j-1)!\prod_{p\mid y}t(p)\) 后余下 \(\sum t(p)=t(y)\)。恰有 \(j+1\) 枚时，留一对的系数为 \(2t(p)t(q)\)，每对标记次序仍为 \((j-1)!\)；\(2j!(j-1)!=(j+1)!j!/\binom{j+1}2\)。两类都带 \(t(y)^{j+1}=1+O_j(1/L)\) 的换底因子，后一类 f 的最后坐标是合并对质量加 \(O(1/L)\)。故 (8) 的首项分别给 \(A_j^U(f),A_{j+1}^U(T_j f)\)。分片光滑窗不连续处用固定薄邻域夹逼再由 (5) 取尽。一般有界 Riemann 可积对称 f 也可以用有限盒上下和，合并映射下零测边界的逆像仍为零测。\(j=1\) 的单点值没有端点移动。
+
+重素数无需按幂的大小逐项分情形。若 \(n=p^v\)，则 \(\Lambda_2(n)=(2v-1)\log^2p\)；若 \(n=p^vq^w\)，则为 \(2\log p\log q\)，其余为零。因此每个不同素数至少带一份 \(t(p)\)，且 \(v t(p)\le1\)。只剩至多 \(j+1\) 个不同素数，标记元组数有界。故重素数的所有首项逐 y 至多 \(O_{j,f}(W(y))\)，由 (4) 总付 \(O_{j,f,C}(M/L)\)。(8) 的第二、三项对一切 y 也是至多 \(O_{j,f}(W(y)/L)\)，因 \(c_y=O(1)\) 且非零时不同素数个数有界。由此
+\[
+ M^{-1}\sum_{x\in X_U}\Omega(x){\cal B}_{v^2}(y)
+       = A_j^U(f)+A_{j+1}^U(T_jf)+o(1).                          \tag{9}
+\]
+
+### 3.2　截断及一般光滑读数
+
+取 \(\psi(v)=v^2\chi(v)\)，丢掉部分 \(g(v)=\gamma^2\psi(v/\gamma)\)。设 \(Z=N^{2\gamma}\)，先取 \(0<\gamma<1/4\)。固定 (7) 中的标记元组，若最后一项不为零，则 \(n/e\le N^{2\gamma}\)。所以 n 中所有 \(p>Z\) 必完整出现于 e。若有此类重因子则整项为零。否则先提出这部分的 Möbius 符号，在余下素数上作 Fourier 反演，最后的和绝对值至多
+\[
+ \gamma^3\int |\widehat\psi(\gamma\xi)|
+       \prod_{\substack{p\mid n\\p\le Z}} |1-\exp(-2\pi i\xi t(p))|\,d\xi .
+\]
+此处先对 e 合并，未在反演前逐 e 取绝对值。
+
+令
+\[
+ F_p(\xi)=\min(2,2\pi|\xi|t(p))+2t(p)\le4,\qquad p\le Z .
+\]
+若 \(p\le Z\) 被标记，则多出 \(t(p)\)，余商仍被 p 整除时再付至多 2。未标记时付第一项。因此把标记求和后，所有小素数的积由 \(W_F(y)\) 上盖。大标记全部放宽只付
+\(\prod_{p\mid y,p>Z}(1+t(p))\le e\)，排序再付 \((j-1)!\)。这一做法允许标记与余商有公共素数，不事先删重。对一般 \(Z=N^\beta\)，分界于 \(t(p)=1/(1+|\xi|)\)，由 Mertens 及素数调和和得
+\[
+ \sum_{p\le Z}F_p(\xi)/p\le 2\log(1+\beta|\xi|)+O(1).              \tag{10}
+\]
+若分界低于 2，则用 \(\sum_{p\le Z}1/p\le\log\log Z+O(1)\) 即可。代入 (1) 及 \(\beta=2\gamma\)，归一后的总绝对费用为
+\[
+ \ll_{j,f,C}\gamma^3\int |\widehat\psi(\gamma\xi)|
+                       \gamma^{-1}(1+\gamma|\xi|)^2\,d\xi
+ \ll_{j,f,C,\chi}\gamma .                                         \tag{11}
+\]
+这核实了 (S8) 所需的真实截断方向，对同一个 \(\Omega\) 以逐位置绝对值控制。
+
+另记一条会用到的结果。固定任意 \(g\in C_c^\infty(\mathbb R)\)，直接取 \(Z=N\)，无需提出大素数，原式以 \(|\widehat g(\xi)|\) 代替缩放项。由 (1)、(10)，
+\[
+ \sum_{x\in X_S}|{\cal B}_g(y)|\ll_{g,j,f} M .
+\]
+若 x 的最小因子指数限于固定个总宽 \(\eta\) 的端带 \(\mathcal E\)，则
+\[
+ \boxed{\ \sum_{x\in\mathcal E}|{\cal B}_g(y)|
+                   \ll_{g,j,f}(\sqrt\eta+o(1))M.\ }               \tag{12}
+\]
+证明设 \(F^-=\min(1,F),\,F^+=\max(1,F)\)。在 Fourier 积分内使用
+\[
+ \sum_{x\in\mathcal E}W_F(y)
+ \le\left(\sum_{x\in\mathcal E} W_{F^-}(y)\right)^{1/2}
+    \left(\sum_{x\in X_S} W_{F^-(F^+)^2}(y)\right)^{1/2}.
+\]
+第一和按 (3) 求端带内 p 的倒数和。第二和按 (1)，因为 \(F^-(F^+)^2\le 4F\le16\)。两个平方根合计至多 \(O(M\sqrt{\eta+o(1)}(1+|\xi|)^5)\)，傅里叶绝对积分有限。这个先固定 g 的界没有给趋于锐切时的一致常数。
+
+## 4　(S8) 主项的导数
+
+这里完全按 \(R_h\) 中的**未加权** \(\#X_U/\varphi(h)\) 计算，不能按 \(\Omega\) 重估 \(\#X_U\)。
+
+### 4.1　调和和的原函数
+
+令 \(P_r(X)=\sum_{n\le X}\mu(n)n^{-1}\log^r(X/n)\)，\(r=0,1,2\)。对 \(X\ge1\)，
+\[
+ P_0(X)=O(1),\qquad P_1(X)=O(1),\qquad P_2(X)=2\log X+O(1).
+\]
+第一式用 \(\sum_{n\le X}\mu(n)\lfloor X/n\rfloor=1\)。令 \(H(u)=\sum_{k\le u}1/k=\log u+\gamma_E+O(1/u)\)，则
+\[
+ B(u)=\sum_{k\le u}\log(u/k)/k
+     =\int_1^u H(v)\,\frac{dv}{v}
+     =\tfrac12\log^2u+\gamma_E\log u+c+O(1/u).
+\]
+最后常数 c 是误差的收敛积分。将 \(H(X/n),B(X/n)\) 分别乘 \(\mu(n)/n\) 求和，左边按反演恰为 1 和 \(\log X\)，右边的余项各为 \(O(1)\)。依次推出后两式。只写 \(B(u)=\frac12\log^2u+\gamma_E\log u+O(1)\) 再绝对求和会多付一份 \(\log X\)，所以此处保留常数及 \(O(1/u)\)。当 \(X<1\) 约定 \(P_2(X)=0\)。
+
+### 4.2　商的局部因子
+
+对 \((d,N)=1\) 定义
+\[
+ a_d(e)=1_{(e,N)=1}\mu(e)\frac{\varphi(d)}{\varphi(de)},\qquad
+ b_d=a_d*(n\mapsto1/n).
+\]
+此处必须允许 \(e,d\) 共享素因子。对 \(v\ge1\) 直接算得
+\[
+ b_d(p^v)=
+ \begin{cases}
+  p^{-v}&p\mid N,\\
+  0&p\mid d,\\
+  -p^{-v}/(p-1)&p\nmid Nd .
+ \end{cases}
+\]
+因而
+\[
+ \sum_l b_d(l)=\Sigma\,g(d),\qquad
+ g(d)=\prod_{p\mid d}(1-1/(p-1)^2)^{-1},\qquad
+ \sum_l|b_d(l)|(1+\log l)\ll\Sigma(1+\log L).                   \tag{13}
+\]
+绝对 Euler 乘积本身至多常数乘 \(N/\varphi(N)\ll\Sigma\)。其一阶对数矩按各素数分拆，非坏项用 \(\sum\log p/p^2\)，坏项用 \(\sum_{p\mid N}\log p/(p-1)\ll1+\log L\)，在 p 为 L 两侧分别用素数调和和及 \(\sum_{p\mid N}\log p\le L\)。这个上界与 d 无关。
+
+### 4.3　用精确 Taylor 积分代替对余项求导
+
+在 \(v\ge0\) 取 \(w=w_\gamma\)，在 \(v<0\) 置零。这样 \(\operatorname{supp}w'''\subset[\gamma,2\gamma]\)，\(\int|w'''|\ll_\chi1\)，
+\[
+ w(v)=\frac12\int w'''(s)(v-s)_+^2ds,\quad
+ w'(v)=\int w'''(s)(v-s)_+\,ds .
+\]
+只需这两条恒等式，无需另构造矩条件。由 \(a_d=b_d*(\mu(n)/n)\)，对 \(0\le u\le1\) 一致有
+\[
+\begin{aligned}
+ \sum_e a_d(e)\,w(u-t(e))
+ &=\frac1{2L^2}\int w'''(s)\sum_l b_d(l)P_2(N^{u-s}/l)\,ds\\
+ &=\frac{\Sigma g(d)}{L}w'(u)
+                 +O_\chi\left(\frac{\Sigma(1+\log L)}{L^2}\right). \tag{14}
+\end{aligned}
+\]
+第二步使用
+\(\big|((u-s)L-\log l)_+-((u-s)L)_+\big|\le\log l\)
+及 (13)。因此即便 \(u<2\gamma\) 也成立。这里求导的是已知权 w，未对 \(O(1)\) 余项求导。
+
+### 4.4　恢复原标记
+
+主项完整地写成
+\[
+ \frac{\#X_U}{M}j!
+ \sum_{\substack{p_1,\ldots,p_{j-1}\ {\rm ordered\ distinct}\\
+                     d\le N,\ (d,N)=1}}
+ \frac{\prod t(p_i)}{\varphi(d)}
+ f(t(p_1),\ldots,t(p_{j-1}),u)\sum_e a_d(e)w(u-t(e)),
+ \qquad u=1-t(d).
+\]
+代入 (14)，因 \(\#X_U/M\sim m_U L/\Sigma\)，总余项 \(O_{j,f,\chi}((1+\log L)/L)\)。标记测度 \(\sum_{p\le N}t(p)\delta_{t(p)}/(p-1)\) 弱收敛到 \([0,1]\) 的 Lebesgue 测度。其总质量有界，最大原子 \(O(1/L)\)，排除重复标签只损 \(O_j(1/L)\)。删去 \(p\mid N\) 只损 \(O((1+\log L)/L)\)。奇 d 上 \(g(d)\) 一致有界且 \(g(d)-1\ll\sum_{p\mid d}p^{-2}\)，在标记测度下改成 1 只损 \(O_j(1/L)\)。于是固定 \(\gamma\) 下主项为
+\[
+ m_U j!\int_{\sum t_i\le1} f(t_1,\ldots,t_{j-1},u) w'(u)\,d\mathbf t+o(1)
+ =m_U L_j\left(f\sum_{i=1}^j w'(t_i)\right)+o(1).                \tag{15}
+\]
+这里按对称性平均余长坐标，\(L_j\) 已含 \((j-1)!\)。\(j=1\) 按空标记理解为 \(m_U f(1)w'(1)\)。
+
+有 \(|w'(u)-2u|\ll_\chi\gamma 1_{u\le2\gamma}\)，而 \(L_j(t_i\le 2\gamma)\le2(j-1)\gamma\) 对 \(j\ge2\) 成立。故 (15) 为
+\(2m_U L_jf+O_{j,f,\chi}(\gamma^2)+o(1)\)。\(j=1\) 无此截断误差。与 (9)、(11) 合并时，实际项减主项恰对应 \(R_h\)，得 (S8) 的正号及总误差 \(O_{j,f,C,\chi}(\gamma)+o(1)\)。若需要保留精确主项，则在右端有号和外加 \(m_U L_j(f\sum_i(w'(t_i)-2t_i))\)。(11) 的一次费用仍须完整保留。
+
+## 5　同一乘子怎样接到 G24b
+
+以下增量假设 READ 的完整 B7〔W01596〕，两个方向、全体固定紧内段、原合法 \(\nu\) 和同一张改权表。用的是 G24b §3〔W07376·L91〕 型的短模误差和，改权部分为 \(\Omega-1\)。真素数列 \(q\asymp Q\) 上 \(\nu(q)=1\)。对固定最小因子指数 \(\rho>0\) 的素数乘积列，选择合法且小于 \(\rho\) 的 \(\tau\)，在 \((q,N)=1\) 上同样有 \(\nu(q)=1\)；其定义中的每个 d 都与 q 互素，归一和正好为 1。若只给了真素数列的校准，下面使用多素数列的扩展不能随之取得。
+
+### 5.1　删除覆盖所有低模的光滑部分
+
+单位权从 (6) 的 \(X_U\) 版本和 \(|C_j(f;h)|\le j!\|f\|_\infty\) 已可直接删除锐切 \(h\le N^{1/2-\epsilon}\)。改权情形，先固定 \(0<\epsilon<1/4\)。取固定光滑 \(\eta_0(t)=1\) 于 \([0,1/2-\epsilon]\)，在 \(t\ge1/2-\epsilon/2\) 时为 0，取值在 \([0,1]\)。令 \(g(v)=w_\gamma(v)\eta_0(1-v)\) 在 \([0,1]\) 上成立，外面取固定光滑紧支延拓。则
+\[
+ \boxed{\quad \frac1M\sum_{\substack{h\le N\\(h,N)=1}}
+         R_h C_j(f;h)w_\gamma(1-t(h))\eta_0(t(h))=o(1).\quad}    \tag{16}
+\]
+
+证明先减掉单位权已付的部分，只剩
+\(\sum_{x\in X_U}(\Omega(x)-1){\cal B}_g(y)\)。
+在 x 的短因子指数 \(1/3,.4,.5\) 各端留下总宽 \(O(\eta)\) 的带，固定 \(\eta>0\) 后，将其余部分分成完整倍段 \(P<p\le2P\)，至多 \(O(L)\) 段。两头不满段的部分一并放入端带。内段 \(x=pq\) 自动 \(q>p\)。在每段用 \(b(q)=1_{\mathbb P}(q)\)，只对单位 q 求和。模系数是 **外部** 的 \(C_j(f;h)g(1-t(h))\)，一致有界，支于 \(h\le N^{1/2-\epsilon/2}\)，不改变列选择器。B7 因此给每段加权 \(\log p/\log P\) 后总误差任意省对数。去掉这个因子只损 \(O(1/L)\sum|{\cal B}_g|=O(M/L)\)。端带由 (12) 收 \(O((1+C)\sqrt\eta M)+o(M)\)。先令 N 大，最后令 \(\eta\downarrow0\)，证完 (16)。
+
+所以改权的 (S8) 可以写为
+\[
+ E_j(f)=\frac1M\!
+   \sum_{\substack{N^{1/2-\epsilon}<h\le N^{1-\gamma}\\(h,N)=1}}
+ R_h C_j(f;h)w_\gamma(1-t(h))\big(1-\eta_0(t(h))\big)
+ +O_{j,f,C,\chi}(\gamma)+o(1).                                   \tag{17}
+\]
+过渡段内保留 \(1-\eta_0\) 很重要。仅凭 (12) 没有权利把它改成锐切。对任意固定有限组价单，允许逐单挑符号，甚至按实际数据挑符号后再合成模系数，所有界对这些符号一致。仍须共用每段的列选择器，不能按 h 重新挑列。也没有把每段上带 \(\log p\) 的逐模绝对和直接当成整窗去掉 \(\log p\) 后的绝对和。
+
+### 5.2　双向校准下的单纯形局部价格
+
+对固定 \(j\ge2\)，令
+\[
+ {\cal G}_j=\{t:\exists i,\ 1/3<t_i<1/2\},\qquad v=\max_i t_i .
+\]
+在非负对称 f 上可用
+\[
+ \limsup A_j^U(f)\le L_j(f\,P_U),\qquad
+ P_U(t)=\min\left\{
+ CK_U,\ K_U\ \text{若 }t\in{\cal G}_j,\ 
+ \frac{2m_Uv}{v-1/2}\ \text{若 }v>1/2
+ \right\}.                                                       \tag{18}
+\]
+不符合条件的候选项略去，成本由不同区域的固定盒分别给出。原单位权取 \(C=1\)。另有 \(A_1^U(1)\) 上极限至多 \(4m_U\)。
+
+**反向用 y 的一枚中间标签。** 在 \({\cal G}_j\) 内取紧盒，先固定能充当 \(p\) 的某个坐标，其余 \(j-1\) 枚乘成 q。对有序坐标可以按最先满足该条件的下标分片，枚举全排列后只付 \((j-1)!\)，不会按可选标签个数多算。在其余坐标上切矩形，它们决定 p 的剩余指数至 \(O(1/L)\)，故只取相关紧内段的完整 p 倍段即可。边界可由确切余长 \(1-t(q)\) 再分盒，把 \(O(1/L)\) 的误差放入固定薄邻域。列函数取满足各坐标限制的有序分解的 \(\prod t(q_i)\) 之和，至多 \((j-1)!\)，归一后合法。共同列上的 \(\nu(q)=1\) 如上，\(t(p)=\log p/L\) 与 B7 完全匹配。可先容许重复素数以作非负上盖，单位主项中的修正幂省。
+
+在目标 x 上用 §2 **同一个正平方**，A 行还带指定的 x 侧标签整除条件。因 \(\Omega\ge0\)，这一步逐位置有效。展开所得每模系数至多固定除数幂，对应误差按 B7 付一次，故筛和可换成单位权，再按 §2 求价 \(K_U\)。这里用到了 \(\Omega(y)=\Omega(x)\)。没有要求在确定了 y 的列之后再按 x 的标签重选该列。
+
+**正向用 x 端的两素数。** 当 \(v>1/2\)，唯一最大素数为余商，其余 \(j-1\) 枚有序乘积记 d。先在固定内盒要求 \(v>.5+\eta,\ \min t_i>\rho\)。取 \(0<\epsilon<\eta/3\)，\(D=N^{.5-\epsilon}\)。只对 \(d\mid y\) 求和，再用平方长度 \(R_d=(D/d)^{1/2}\) 上筛 \(y/d\)，排除整除 Nd 的筛素数。由于 d 有固定数目的 \(>N^{\rho/2}\) 素因子，
+\(J_{Nd}(R_d)=(1+o(1))\log R_d/\Sigma(N)\)
+一致成立。每个模 \(h=d[e,e']\le D\) 的合并系数只损固定除数幂。各标记乘 \(t(p_i)\)，余商的权上盖取 \(1-t(d)=v+O(1/L)\)。
+
+对 x 的紧内倍段先将正上盖乘 \(\log p/\log P\ge1\)，统一取真素数列指示。B7 将**整份**上盖换成单位权，之后每段的正上盖可放回 \(1+O(1/L)\) 倍，再扩大到完整 \(X_U\) 用 (6)。x 端带只对原始命中用 (3) 的 \(F_p=t(p)\) 并对带内 p 求和，费用随带宽趋零。主项为
+\[
+ \frac{\#X_U}{M}\cdot
+ \frac1{\varphi(d)}\frac{2\Sigma(N)}{L(v-.5-\epsilon+o(1))}.
+\]
+按 (15) 的标记测度求和，乘回余商权 v。最大坐标有 j 种指定方法，正好与 \(L_j\) 在全对称区域的积分匹配。令 \(\epsilon\downarrow0\) 得第三个候选价。\(j=1\) 用空 d 同理得 \(4m_U\)。所有切换边界都可先留带，用 (5)、(4) 回收再取极限，未对移动的临界指数使用 B7。
+
+**覆盖范围。** 当 \(j=2\) 且较小坐标 \(\le1/3\)，第三个候选价至多 \(8m_U\)；较小坐标在 \((1/3,.5)\) 已由第二项覆盖。中点为零测。因此 \(j=2\) 对 A、B 均可全层去掉 C。这里的覆盖不自动推广到所有高层，例如 \(\max_i t_i<1/3\) 的区域在 \(j\ge4\) 已有正测度。固定 j 的紧内盒及端带极限也不允许 j 随 N 增大。
+
+### 5.3　对现有终层常数的一点影响
+
+仅用 (5)，将 SPLIT (S12)〔W01611·L198〕 中 h 的跨度从 \(d_i\) 换为
+\[
+ d_i'=(\log2)d_i+(1-\log2)|c_{i,B}|.
+\]
+证明对 h 的正部，令 \(r=\max(0,c_{i,A},c_{i,B}),\ r_B=\max(0,c_{i,B})\)。逐位置上界为全 S 付 \(r_B\)，A 再付 \(r-r_B\)，即单纯形价格 \(4C(r_B+(\log2)(r-r_B))\)。对负部反号重复一次，利用均值为零，恰得上述跨度。反向估计同价。三行依次小于 \(1.563,.873,1.125\)。沿用 (S13) 前的三个已登记平均上界，单位权的最大终层误差随之小于
+\[
+ .0001770+.0098892+1.563\cdot .00002279=.01010182077<.010102.
+\]
+这里沿用其方差数值，未复审 KERNEL。改进很小，不能付清 (S9) 的剩余有号总和或 (S14) 的奇偶项。也不能把 A 行与整 S 的两份节省在同一位置重复计入。
+

@@ -1,0 +1,98 @@
+# 60d　临界矩的文献口径与已知上界复核
+
+**审阅范围。** 2026-12-19，依上级给出的目标核对 [Wren Aquila 的 Hexagon 2611.01098v1 版本页](https://hexagonmath.org/2611.01098v1) 与 [29 页原 PDF](https://hexagonmath.org/pdf/2611.01098v1) 第 1 至 11 节，精审上界所用 §§1–4，按结论与适用范围比对 §§5–11。版本页仅列 2026-11-26 的 v1，作者申报主要为 AI 生成。编号属于 Hexagon，[同号 arXiv 记录](https://arxiv.org/abs/2611.01098) 是另一篇论文。预览 Z5.md 时短文件的后续提案也随目标段一同显示，本稿只据目标段设定问题，未审其下界方案，未打开其他同伴稿。文中结果是纸面审稿，未做形式化验证。
+
+## 1　直接结论与应改的比较口径
+
+设 $N$ 偶，$L=\log N,\ Y=\min(R,N/R)\to\infty,\ y=\log Y,\ V=\log y$。记 $\beta=1/\log 2,\ a=\log_2\beta,\ s_*=2a,\ \delta=1-\beta+a$，其中 $\log_2$ 为底数 2。用 $M_R(n)=\sum_{d\mid n,\ d\le R}\mu(d)$，归一量 $E_s=(L/N)\sum_{p<N}|M_R(N-p)|^s$。
+
+* **上界通过。** [定理 1，第 1–2 页](https://hexagonmath.org/pdf/2611.01098v1#page=2) 给每个偶数、全部 $2\le R\le N$、含严格截断的上界。临界点为 $E_{s_*}\ll\mathfrak S(N)y^{-\delta}V^{-1/2}$。这里原式用 $\log(eY)$ 与 $1+\log\log(eY)$，渐近范围内可如上简写。若 $K(N)=N/\varphi(N)$，则 $\mathfrak S(N)/K(N)=\prod_{p>2,\ p\nmid N}(1-1/(p-1)^2)\asymp1$。本上界无须固定根基、无须 $N$ 平均、无须 GRH。
+* **旧下界不能只写 $y^{-\delta+o(1)}$。** [定理 4，第 8 页](https://hexagonmath.org/pdf/2611.01098v1#page=8) 已在 $\operatorname{rad}N\mid D$、$D$ 固定、$Y\le N^{1/2-\epsilon}$、$\epsilon>0$ 固定下，对同一批真实平方自由伙伴同时给 $M_Y=\pm1$（分号计）及 $|M_{N/Y}|=1$ 的数量下界。因此 $E_{s_*}\gg_{D,\epsilon}y^{-\delta}V^{-3/2}$。在这个范围匹配上界，将把已有显式下界提高因子 $V$。原文 [§11.3，第 27 页](https://hexagonmath.org/pdf/2611.01098v1#page=27) 明确保留这两个对数幂之间的缺口。[推论 6](https://hexagonmath.org/pdf/2611.01098v1#page=12) 还将符号下界拓展至 $\mathfrak S(N)\ll 1$ 且 $Y\ge(\log N)^{1+\xi}$ 的情形，或 $\omega(N)$ 有界且 $Y\to\infty$，两者仍须固定的半次幂余量。
+* **范围有独立价值。** 在 $Y\le\sqrt N$ 的全部范围统一得到新下界，会增加所有逼近平方根的序列和等号本身。旧文 [§11.4](https://hexagonmath.org/pdf/2611.01098v1#page=28) 的平方根补证用于普通整数，不能直接移到反射素数。固定 $0<s<s_*$ 时，旧文在原素数范围内已有含 $V^{-3/2}$ 的双边同阶。固定 $s_*<s<2$ 时，[式 FS1](https://hexagonmath.org/pdf/2611.01098v1#page=25) 给对数指数，未给一般常数倍双边界。$s=2$ 在原范围已有 [式 MV1](https://hexagonmath.org/pdf/2611.01098v1#page=22) 取 $z=1$ 的同阶结论，固定根基在四分之一次幂以下另有 [式 PM1](https://hexagonmath.org/pdf/2611.01098v1#page=14) 的极限常数。匹配绝对矩上界本身不提供带符号和或双素数计数改进。
+
+## 2　临界上界的独立重算
+
+下文用 $B$ 表示原文 §2 的二进频率 $U$，用 $Q=\min(B,y)$ 表示该节的 $V$，避免与目标 $V=\log y$ 相混。置 $\kappa=1-a\in(0,1)$，$W=\mathfrak S(N)N/L$。
+
+### 2.1　最后一箱的两份权
+
+[原文第 4–5 页，式 (3) 至 (5)](https://hexagonmath.org/pdf/2611.01098v1#page=5)。固定宽 $O(1/T)$ 的光滑块 $f$，取 $v_p=\log p/y$，按 $(2^{-i},2^{1-i}]$ 分到 $J=\lfloor\log_2 Q\rfloor$，余下为末箱。对一个素数列表 $\mathbf v$，以 $\mathcal C$ 表示宽度 $1/T$、接触完整平移支撑的网格并集。若每格抽样质量至多 $M/T$，一维 Sobolev 再对格子作 Hölder 得到频块 $F_B$ 的抽样 $s_*$ 次矩不超过
+\[
+ C M|\mathcal C|^\kappa
+      (\|F_B\|_2^2+T^{-2}\|F'_B\|_2^2)^a .
+\]
+先按完整差分的支撑限域，单个频块本身没有紧支撑。允许网格依赖列表，因上式右端的积分取全实线，格扩张只把初始支撑宽度改成 $O(1/T)$。
+
+当 $B\le y$，令 $\lambda_p=Bv_p$，$\Lambda=\prod_{p\text{ 在末箱}}\lambda_p$。对固定箱数向量的列表测度 $d\nu$，记前式括号内为 $Z$。精确的加权步骤是
+\[
+ \int |\mathcal C|^\kappa Z^a\,d\nu
+ \le \left(\int |\mathcal C|\Lambda\,d\nu\right)^\kappa
+      \left(\int Z\Lambda^{-\kappa/a}\,d\nu\right)^a .
+\]
+两份权在原 integrand 中相消。第一份只插进支撑积分，第二份要在 Plancherel 后与 $|1-e^{i\xi v_p}|^2$ 一起估。末箱有 $0<\lambda_p\le2$，单点质量 $b_p\ll 1/p$（含允许的有界膨胀），所以
+\[
+ \sum b_p\lambda_p\ll1,\qquad
+ \sup_{|\xi|\le 2B}\sum b_p\lambda_p^{-\kappa/a}|1-e^{i\xi v_p}|^2
+ \ll\sum b_p\lambda_p^{\,2-\kappa/a}\ll1.
+\]
+两处求和均限末箱。理由是 $2-\kappa/a=3-2/s_*>0$，且每个固定 $r>0$ 有 $(B/y)^r\sum_{p\le e^{2y/B}}(\log p)^r/p\ll_r1$。若 $B>y$，末箱仅有 $\log p<2$，两权都取 1 即可。**若忘记第一份权，则该未加权素数和可能长到 $\log(y/B)$，不能按常数支付。**
+
+普通箱的两份单点质量分别以 $\log2$ 和 $2\log2$ 为基准。对物理对数尺度 $w=y2^{-i}\gg (1+\log(2+B/y))^3$ 的箱，用带经典余项的 PNT 分部求和，余弦积分为 $O(2^i/B)$，总和有界，PNT 余项 $O((1+w)^2(1+B/y)e^{-c\sqrt w})$ 可和。其他箱只有 $O(1+\log(1+\log^+(B/y)))$ 个。限制素数集合时先用两份非负和放大到全箱。合成的基准恰为 $2^a\log2=1$，增加总量至多 $O(1+\log(1+\log^+(B/y)))$。
+
+### 2.2　为什么只留一个负半次幂
+
+[原文引理 3，第 3–4 页](https://hexagonmath.org/pdf/2611.01098v1#page=3)。计各普通箱个数 $n_i$，令 $S_j=\sum_{i\le j}n_i-j,\ m=\min_{0\le j\le J}S_j$，首次达到最小值的时刻为 $t$。固定数量向量后支撑长度有确定上界，同一界可先用于上述 Hölder 第一因子再取 $\kappa$ 次方。按 $2^{-t}$ 切平移，所得上界为常数倍
+\[
+  2^{\kappa m}(1+Q/T)^\kappa
+   \left(1+n_0+2\sum_{d=1}^{J-t}2^{-d}n_{t+d}\right).
+\]
+末箱的阶乘和连同 $n_0$ 为有界量。标记 $n_{t+d}$ 再删一个点，固定删后路径和 $d$ 考察插回。插回只抬高后缀一格，新的首次最低点若在插入前，只能是旧首次最低点或旧路径更早首次到达 $m+1$ 的点。故可能的 $t$ 至多两个，$2^{-d}$ 可求和。多出的箱质量 $e_i$ 可按独立插入求和，每点使最低高度至多加一，总成本 $\le\exp(2^\kappa\sum e_i)$。
+
+现在基准阶乘和为 $e^J\mathbb E\,2^{\kappa m}$，增量独立同分布为 $\mathrm{Pois}(1)-1$。对整数 $j\ge0$，$\Pr(m\ge-j)\ll(j+1)/\sqrt{1+J}$。可在 $(-j-1,\lceil\sqrt J\rceil)$ 停止，若 $j\ge\sqrt J$ 则平凡。向下无过冲，向上的条件过冲二阶矩由 Poisson 尾比一致有界。均值鞅给上逃概率 $O((j+1)/\sqrt J)$，平方减时间鞅给平均退出时间 $O((j+1)\sqrt J)$，再用 Markov。故
+\[
+ e^J\mathbb E\,2^{\kappa m}\ll Q^\beta(1+\log Q)^{-1/2}=:A(Q).
+\]
+临界时只要求单侧存活，不另固定终点。这个 $-1/2$ 来自上界的支撑估计，本身不给符号差分的下界。
+
+### 2.3　频率、算术尺度与尖截断
+
+[原文式 (5)–(8)，第 5–8 页](https://hexagonmath.org/pdf/2611.01098v1#page=5)。令 $P(x)=1+\log^+x$。Plancherel 后对每个频块的 $s=s_*$ 次矩有界于
+\[
+ C M(1+Q/T)^\kappa(1+B/T)^s P(B/y)^C A(Q)
+   \big[(\sqrt B/T)(1+B/T)^{-K}\big]^s ,
+\]
+$K$ 任取固定大数。把各项开 $s$ 次根再作 Minkowski。$B\le T$ 时 $A$ 递增，余下的 $(B/T)^{1/2}$ 形成几何级数。$B>T$ 时 $A(Q)/A(\min(T,y))\le(B/T)^\beta$ 且 $P(B/y)\le P(T/y)P(B/T)$，取大 $K$ 后仍为几何可和。得到
+\[
+ \ll M T^{-a}A(\min(T,y))P(T/y)^C. \tag{a}
+\]
+因而没有乘频块总数的损失。
+
+算术移植的关键检查如下。
+
+1. 乘法函数均值式 (7) 可用 [Henriot 2014 勘误 New Theorem 5，特别第 375、377 页](https://doi.org/10.1017/S0305004114000280)。取 $u-N,2N-u$、$N<u\le2N$，去掉零端点，次数 2，系数范数 $O(N^2)$，可取 $\alpha=1/2,\delta_{\rm H}=1/4$，类参数 $\epsilon_{\rm H}$ 固定充分小。第一槽函数 $F$ 有界非负素数幂值，另一槽用筛去 $\le N^{1/10}$ 素因子的强乘法指标 $h$。上界筛积为 $O(\mathfrak S(N)/L^2)$。写 $e_p=(1-1/p)\sum_{j\ge1}F(p^j)p^{-j}$，修正后的联合正赋值局部因子，$p\nmid N$ 时为 $1+e_p+h(p)/p$，$p\mid N$ 时为 $1+h(p)e_p$。原因是后者两根重合，正赋值必同时发生。$\sum_{N^{1/10}<p\le N}1/p=O(1)$，小素数伙伴另用 $F(n)\ll n^{1/10}$。合成 $(W/L)\exp(\sum_{p\le N}F(p)/p)$。故不必在 $\mathfrak S(N)$ 之外再付一个增长的局部因子。
+2. 取试验尺度 $u=1/64,1/128,\ldots,\asymp1/(K_1\log(2y))$，令 $z=Y^u,Z=N^u$。首次通过时，$n$ 中分别不超过 $z,Z$ 的不同素因子乘积至多 $Y^{1/8},N^{1/8}$。若此前 $2u$ 失败，一项 Rankin 权给 $e^{-1/(16u)}$，其局部膨胀有界且总调和增量 $O(1)$。全失败用终层 $e^{-1/(8u_{\min})}$ 和式 (7)，取足够大 $K_1$ 即可。删 $n<N/Y^{1/16}$、$n/\operatorname{rad}n>Y^{1/16}$、高于最小 $Z$ 的重复素因子、素数端 $\le\sqrt N$ 或整除 $N$ 的项。短区间用上筛，平方异常有 $d^2\mid n,\ d>Y^{1/32}$，对 $d\le N^{1/4}$ 用 Brun–Titchmarsh，以上用 $N/d^2$。式 (7) 配合 Cauchy 给每块 $O(Wy^{-30})$ 级别的容许损失。
+3. 余下 $\Delta=\log(N/\operatorname{rad}n)\le y/8$。在直接或互补截断的光滑块中，有效平方自由除数 $d\in[Y^{5/8},Y^{5/4}]$，互补除数 $\ge N/Y^{11/8}\ge N^{5/16}$。故可分别标出 $q>z$ 与 $r>Z$。写 $n=mqr$，$H=Y^{5/4}$。先对 $z<p\le H$ 的除数项作有限和 Hölder，额外代价 $2^{(s-1)\omega(n;(z,H])}$。固定 $m,q$，令 $D'=N/(mq), h=\min(1,y/T)$。按 $\log(D'/r)$ 长 $h$ 的格上筛 $r,N-mqr$，完整格长 $\asymp hD'e^{-bh}\gg Z^{1/2}$，因为 $T\ll y^{50}$。式 (8) 分母 $(uL)^2$，局部因子至多常数倍 $\mathfrak S(N)\prod_{p\mid m,p>2}(p-1)/(p-2)$。求和 $\sum_{b\ge0}he^{-bh}=O(1)$。对 $q$ 留质量 $1/q$，对数坐标格宽 $1/T$，Brun–Titchmarsh 给格质量 $O(1/(uT))$，因 $q>Y^u$ 超过 $y$ 的每个固定幂。若 $q\mid m$，互补截断的该坐标系数为 2，分开处理仍同界。
+4. $m$ 中 $z<p\le H$ 每素数含选取代价最多 $2^s$，$p>H$ 只付原权，Euler 乘积合计 $\ll u^{-C}L/y$。小素数幂求和正好回到 §2 的 $b_p$。于是 (a) 在真实行上将 $M$ 换成 $(W/y)u^{-C}$，首次尺度以外还乘 $e^{-1/(16u)}$。正是 $\sum_u u^{-C}e^{-1/(16u)}=O_C(1)$ 去掉了可能的 $(\log y)^C$，不能只取最小 $u$ 的最坏值。
+
+最后对宽度 $1/T$ 的光滑块再次取 $s$ 次根求和。$T\le y$ 时 $T^{-a}A(T)=T^{1-\delta}/\sqrt{1+\log T}$，与末项相比的对数代价至多 $\sqrt{1+\log(y/T)}$，不足以抵消几何衰减。$T>y$ 时 $A(y)$ 冻结，$T^{-a}$ 压住 $P(T/y)^C$。固定光滑余项用傅里叶反演和式 (7) 给 $O(W/y)$。于是总上界为
+\[
+ (W/y)y^{-a}A(y)+O(W/y)\ll W y^{-\delta}V^{-1/2}.
+\]
+
+[原文第 8 页的尖端原子](https://hexagonmath.org/pdf/2611.01098v1#page=8) 也有余量。停在 $T\asymp y^{50}$，物理对数残窗 $\eta\asymp y^{-49}$。直接端窗内模数在 $Y e^{\pm\eta}$ 之间，按单位进程用 Brun–Titchmarsh 总计 $O(W(\eta+1/Y)(1+\log y))$。互补端以 $\operatorname{rad}n/d$ 落在 $(N/Y)e^{\pm\eta}$，写 $n=k(\operatorname{rad}n/d)$，$k\le2Y$，余变量区间长 $\asymp\eta N/Y$，对数 $\gg L$。筛 $N-k(\operatorname{rad}n/d)$ 并用 $\sum_{k\le2Y}k/\varphi(k)\ll Y$，成本 $O(W\eta)$。用式 (7) 的粗 $2s$ 矩 $O(Wy^{15})$ 做 Cauchy，残窗 $s$ 矩为 $O(Wy^{-15})$ 以内。严格与非严格端点都包括。
+
+**另核一处易混的 Hölder。** [§9.5，第 20 页](https://hexagonmath.org/pdf/2611.01098v1#page=20) 取 $\theta=2/(4-s)$，$z=2^{-(2-s)/(4-s)}$，有 $(|M_R|^s)^\theta(2^{-K}M_R^4)^{1-\theta}=z^KM_R^2$。该插值是下界路线，带 $(1+\log y)^7$ 的四次矩并未消失，不能由此获得临界精确次幂。上面 §§1–4 的上界完全不使用此步。
+
+## 3　相邻文献及检索结论
+
+检索了题名、作者、Hexagon 编号、后续引用和 arXiv 全文关键词，覆盖 sharp/truncated Möbius divisor sum、reflected/shifted primes、critical fractional moment、dyadic interval、square-root transition 各组合。截至 2026-12-19，可查材料中未发现同一固定截断、逐偶数反射素数、临界绝对矩达 $y^{-\delta}V^{-1/2}$ 的匹配下界，亦未发现已涵盖平方根范围的同题改进。负检索不能作首创证明。
+
+| 直接核查的来源 | 不能替换本目标的原因 |
+|---|---|
+| [Ford–Gabdullin–Pratt，定理 1.1](https://arxiv.org/pdf/2611.15534#page=1) | 普通整数的无符号二倍区间除数尾数。临界无符号矩阶为 $a=s_*/2$，给同形次幂的先例。符号抵消与反射素数均需另证。 |
+| [Granville–Koukoulopoulos–Maynard，定理 1.3](https://dms.umontreal.ca/~koukoulo/documents/publications/sieveweights.pdf#page=9) | 普通整数上的正偶数次幂及筛权，临界非整数绝对矩不在定理内。 |
+| [de la Bretèche–Tenenbaum，定理 1.5](https://tenenb.perso.math.cnrs.fr/PPP/Delta%28n%2Cchi%29.pdf#page=5) | 短除数区间上确界的 $2t$ 阶及附加权，$t>1$。 |
+| [Pouly，Hexagon 2611.01195v1](https://hexagonmath.org/2611.01195v1) | 指定除数条件下 Vaughan 余项的局部补偿，使用截断和的支撑与二次矩。 |
+| [Wakid，Hexagon 2612.04274v1，第 2–4 页](https://hexagonmath.org/pdf/2612.04274v1#page=4) | 2026-12-19 的新稿处理中央除数权及对数平滑的带符号和，比较 Aquila 时取 $s=1$。题名相近，结论不含所求临界下界。 |
+
+若需要复核无符号临界先例，令 $r=y^b$，尾积分的指数为 $a b-Q_0((1+b)/\log2)$，$Q_0(t)=t\log t-t+1$。在 $b=0$ 一阶项消失，二阶项为负。定理 1.1 中的 $\log(2r)$ 给 $1+bV$，连同 $dr/r=V\,db$，宽度 $V^{-1/2}$ 上积分产生 $V$，遂把 $V^{-3/2}$ 改为 $V^{-1/2}$。超出该定理范围的尾部可在 $b_0=0.30<\log4-1$ 截住，用无符号一阶均值 $O(1)$ 得 $O(y^{-(1-a)b_0})=o(y^{-\delta}V^{-1/2})$。这一计算说明相同的对数幂本身已有先例，新的算术内容须落在带符号和的绝对值与真实反射素数上。

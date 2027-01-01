@@ -1,0 +1,684 @@
+# R12 正式数学工具研发任务书　固定大移位下的素数乘积相关
+
+**版本**　V3.0　｜　2026-12-18　｜　**文件性质**　立项与验收规范，研究尚未启动  
+**首要成果**　一条在真实素数上产生可复用估计的数学定理，附证明、失效边界与独立应用。  
+**最终验收**　27305a 家族的逐偶数命题。下文所有标为“待证”的估计均未作为已知结果使用。
+
+## 一页决策
+
+固定一个大偶数 \(n\)。同一列 \(s\) 中，分别看
+\[
+rs+amp\ell=n,\qquad r's+cmp'\ell'=n .
+\]
+\(p,\ell,p',\ell'\) 都是真素数。两次观测共享 \(s,m,n\)。将乘子 \(a\) 换成大小极近的 \(b\)，同时把 \(c\) 换成大小极近的 \(d\)。**两个替换对配对计数产生的共同影响能否比单项的自然尺度小一个趋零因子？**
+
+这是本版唯一主问题。第一步允许 \(r,r'\) 取正整数，第二步要求它们也是真素数。证明应解释真实素数在哪一步限制了两行共同偏高。候选定理见 §2，首次实验要处理的短弧与素数商见 §3.4–3.5，回到 Möbius 相消的条件证明见 §5。 §6 给出等价归约判别式及两个反例，供每轮验收前使用。
+
+| 以往结果 | 本版裁决 | 对研发的约束 |
+|---|---|---|
+| V1 的弱 B | 已有从 A 反推的证明 | 退出研发目标，保留为循环审查样例 |
+| V2 的双列 Gram 总量 C | 已知足以推出 A，真实算术上的逆向关系未定 | 只作诊断。范数变换、投影重写和加强猜想本身均不计成果 |
+| V2 的 C1 | 自由整数 \(\ell\) 让所需的 Möbius 应用可走另一条路 | 降为校准。不能由该应用已解断言 C1 已解 |
+| V2 的 \(D_1D_2-D_1\) | 会把缓慢改变的素数权误认作目标振荡 | 改用 \(D_1D_2-D_2\)，再逐短区间匹配乘子大小 |
+| 本版候选 \(P_2,P_3\) | **待证，可能过强** | 先用不区分乘子素因子个数的真实配对检验。不得以“形式更强”代替独立性证明 |
+
+**什么才算造出了工具。** 必须给出一条可单独陈述的算术估计，明确此前可证的界、获得的节省、节省所用的素数性质，以及在另一项真实观测中怎样复用。同一证明若只对最终的 Möbius 投影有效，按应用结果单独评价。严格反例可结束一项候选，不能记为正向突破。
+
+承接材料为 V1 反方报告〔W42041〕 与 V2.0 原稿〔W42042〕。V2 的后续红队结论和推导边界集中在 §4 与 §6。
+
+## 1　先固定实验对象
+
+### 1.1　量词、尺度与样本
+
+对每个充分大的偶数 \(n\)，令
+\[
+B=\sqrt n,\qquad L=\log n,\qquad H=\log L,\qquad
+\kappa(t)=t/\varphi(t),\qquad
+\Sigma(n)=2\prod_{q>2}\left(1-\frac1{(q-1)^2}\right)
+\prod_{\substack{q\mid n\\q>2}}\frac{q-1}{q-2}.
+\]
+乘积只取素数。\(P^-(u)\) 表示最小素因子，\(P^-(1)=+\infty\)。允许使用明确列出的 Dirichlet GRH。所有极限均沿全体偶数。对 \(n\) 取平均、剔除例外偶数或只对固定小移位成立的结论另列。
+
+先取一个固定正宽度的内部区域
+\[
+\mathcal S=\{s\in\mathbb N:n^{0.621}\le s\le n^{0.630},
+\ (s,n)=1,\ P^-(s)>n^{1/6}\},\qquad
+n^{0.02}<t\le n^{0.04},\quad(t,n)=1 .
+\]
+对 \(s,t\) 取
+\[
+rs+p\ell t=n,\qquad
+2B/3<pt\le3B/4,\qquad 2B/3<\ell\le3B/4 .
+\]
+\(p,\ell\) 为不整除 \(n\) 的素数。于是 \(7/16\le rs/n<5/9\)。记配置数为 \(N_{j,s}(t)\)，支撑外补零，首先使用单位权。
+
+| 层 | 对 \(r\) 的要求 | 归一化 \(M_j\) | 到达此层的意义 |
+|---|---|---|---|
+| \(j=2\) | 正整数 | \(n/L\) | 两枚大素数间的乘积结构已经保留 |
+| \(j=3\) | 不整除 \(n\) 的素数 | \(n\Sigma(n)/L^2\) | 还需处理同一列上两枚素数 \(r,r'\) 的相关 |
+
+令
+\[
+F_s(t)=\frac{Lt}{M_j}N_{j,s}(t),\qquad
+\mathcal M=[n^{0.009},n^{0.05}]\cap\mathbb N,\qquad
+Z_a(s,m)=\sqrt{s}\,F_s(am).
+\]
+下文省略 \(j\) 下标时，所有量属于同一层。\(t,m\) 都取普通正整数，**不施加平方自由限制**。乘子上界为 \(n^{o(1)}\)，故充分大时 \(\mathcal M\) 覆盖所有非零的 \(F_s(am)\)。
+
+### 1.2　真实观测和旧基线
+
+对实数组使用
+\[
+\langle U,V\rangle=\frac1L\sum_{s\in\mathcal S}\sum_{m\in\mathcal M}
+\frac{U(s,m)V(s,m)}m,\qquad
+P_j(a,c)=\langle Z_a,Z_c\rangle .
+\]
+展开后 \(P_j(a,c)\) 是同一 \(s,m\) 上两次配置数的非负加权配对。它没有列符号，也没有 Möbius 函数。附录 A 给出这个内区的上界
+\[
+0\le F_s(t)\ll\frac{\kappa(t)}s,\qquad
+\sum_{s\in\mathcal S}1/s\ll1,\qquad
+\|Z_a\|\ll 1
+\tag{1}
+\]
+（乘子范围见 §2）。由此只能直接得到 \(P_j(a,c)=O(1)\)。这是证明方法的基准，上界本身没有证明原始样本有正质量。交付时必须另报所覆盖的质量，严格下界和模型预测分栏列出。
+
+## 2　候选定理与独立性要求
+
+### 2.1　候选定理 \(P_j\)　四个乘子的混合差（待证）
+
+写 \(x=L^{1/3},\ y=L^{2/3},\ \tau=L^{-3}\)。取任意四个两两互素的正整数 \(a,b,c,d\)，满足
+\[
+e^{2x}<a,b,c,d\le e^y,\qquad
+(abcd,n)=1,\qquad P^-(abcd)>L^2,\qquad
+\log\frac{\max(a,b,c,d)}{\min(a,b,c,d)}\le\tau .
+\tag{2}
+\]
+令
+\[
+\mathcal D_j(a,b;c,d)
+=P_j(a,c)-P_j(a,d)-P_j(b,c)+P_j(b,d).
+\]
+**本层完整目标**为证明或严格否证
+\[
+\boxed{\quad \varepsilon_j(n)=
+\sup_{\text{满足 (2) 的四元组}}|\mathcal D_j(a,b;c,d)|=o(1).\quad}
+\tag{P}
+\]
+先做 \(j=2\)。目标对每组乘子成立，禁止先按素因子个数分组，平均完再声称得到 (P)。允许四个乘子全是素数、全是合数或混合。允许各配对有非零公共主项及只依赖一个乘子的项。只要求两次替换的共同影响消失。
+
+**这条陈述为什么值得受审。** 对任何满足 (2) 的有限乘子集（条件延伸为全体两两互素且同窗），取实权 \(\sum_a u_a=0,\ \sum_a|u_a|\le1\)。若 (P) 成立，则
+\[
+\left\|\sum_a u_a Z_a\right\|^2
+\ll \varepsilon_j(n)+\sum_a u_a^2 .
+\tag{3}
+\]
+本段暂用 \(A,B,C,D\) 表示四个独立样本，依 \(|u_a|/\sum|u|\) 抽样。把混合差乘以 \({\rm sgn}(u_Au_C)\) 后取期望，因零均值只剩第一项。重复抽样的损失由 (1) 和碰撞概率控制，得到 (3)。全零权单独平凡成立。
+
+据此可在**全为素数**的乘子中比较两个互不相交的大样本，例如按模 4 分组，使用两组等总量、最大原子趋零的经验分布。这里两组具有相同素因子奇偶性。交付时须构造实际非空的样本并核验质量。此推论给出独立应用的最低测试，单凭它仍不能宣称已经发明了新方法。
+
+### 2.2　区分更强的猜想与实际进展
+
+1. 必须在 §3 的真实素数配对中找到一条能单独证明的估计，给出整段有效范围。只写出 \(\mathcal D_j=\langle Z_a-Z_b,Z_c-Z_d\rangle\) 记为恒等式。
+2. 首个局部结果允许限制到固定正宽度的指数子区。必须检验归一化后的有效质量，说明为何该子区有困难，以及未覆盖部分是否仍为 \(O(1)\)。
+3. 若一致上确界被反例击穿，先找出异常的算术原因。只有给出可预先定义的异常集、独立证明其加权代价趋零，并在其余样本上证明新估计，才可改用几乎处处的版本。按“混合差很大”定义坏集再假定它很小不合格。
+4. 若只证明同类乘子间的比较，承认其独立价值，跨素因子奇偶性的比较仍为未知。若只证明最终应用，单独登记，不能倒推 (P)。
+
+## 3　算术研发从这里开始
+
+### 3.1　把两行放到同一条整数直线上
+
+先使 \(am,bm,cm,dm\) 同时在支撑内并取 \((m,n)=1\)。各项原先单独截断造成的误差为 \(o(1)\)。事实上，不一致的 \(m\) 只落在两端总对数宽 \(O(\tau)\) 的区间内。由 (1) 及 \(\kappa(m)^4\) 的有界平均值，Cauchy 给出 \(O(\sqrt{\tau+n^{-0.009}})\) 的误差。
+
+固定 \(s,m\)，写 \(K=n/(sm)\) 和 \(\mathcal I=[7/16,5/9)\)。因 \(s\) 的素因子都大于 \(m,a,b,c,d\) 中的每一个，有 \((s,mabcd)=1\)。对于 \((a,c)\) 这一项，必有
+\[
+r'-r=mk,\qquad U=p\ell,\quad V=p'\ell',\qquad aU-cV=sk .
+\tag{4}
+\]
+整数 \(k\) 带符号，\(k/K=(r'-r)s/n\)。由
+\[
+sr\equiv n\pmod{am},\qquad sr\equiv n-smk\pmod{cm}
+\]
+确定唯一的 \(r_0\bmod acm\)。这是广义中国剩余定理，两模的最大公因子恰为 \(m\)。全部候选为
+\[
+\begin{aligned}
+r&=r_0+acm h,&r'&=r_0+mk+acm h,\\
+U&=U_0-sc h,&V&=V_0-sa h,\\
+U_0&=(n-sr_0)/(am),&V_0&=(n-s(r_0+mk))/(cm).
+\end{aligned}
+\tag{5}
+\]
+\(h\) 取整数且 \(sr/n\in\mathcal I_k=\mathcal I\cap(\mathcal I-k/K)\)。实区间长度为 \(K|\mathcal I_k|/(ac)\)。四项比较使用同一 \(s,m,k\)，各自计算 \(r_0\)。
+
+**保留哪些条件。** \(U,V\) 各自必须确实分成规定区间内的两枚素数，保留全部互素约束。因 \(p,p'\) 的区间在 \(\ell,\ell'\) 之下，分拆一旦存在便唯一。第三层还要求 \(r,r'\) 为真素数。令 \(T_{a,c}(s,m,k)\) 为合格的 \(h\) 数。定义
+\[
+D_{a,c}(s,m,k)=\frac{ac}{K^2}T_{a,c}(s,m,k),\qquad
+W_j=\frac{n^2 L^2}{M_j^2}\ll L^{2j}.
+\]
+在共同支撑上，原配对恰为
+\[
+P_j(a,c)\big|_{\rm common}
+= W_j\sum_{s,m}\frac1{Lsm}\sum_k D_{a,c}(s,m,k).
+\tag{6}
+\]
+后文 \(\Delta D\) 指 \(D_{a,c}-D_{a,d}-D_{b,c}+D_{b,d}\)。不能在各项的 \(ac\) 等归一化之前作差。
+
+### 3.2　可以先排除的结构
+
+- **完全重合。** \(k=0\) 要求 \(aU=cV\)。\(a,c\) 互素且每个素因子都远小于 \(p,\ell,p',\ell'\)，不可能成立。若两侧共用一枚大素数，则由 (4) 它整除 \(k\)，但 \(0<|k|<K\le n^{0.379}\) 小于这枚素数，同样不可能。
+- **过小的行差。** 每个 \(k\) 至多有 \(1+K/(ac)\) 个候选。这里 \(K\ge n^{0.33}\)，\(ac=n^{o(1)}\)。故 \(|k|\le K/L^{10}\) 在 (6) 中的总贡献为 \(O(L^{2j-10})\)，两层都趋零。只处理这一段无法达标。
+- **整除退化。** 由 (4) 有 \((k,ac)=1\)。第三层还要求 \(k\) 为偶数，因为 \(m,r,r'\) 都是奇数。不得擅加 \((k,n)=1\) 或 \((k,s)=1\)。
+
+**任意短行差区间的质量也可控制。** 对实区间 \(J_0\) 记长度 \(\delta\le1\)。实际素数样本满足
+\[
+W_j\sum_{s,m}\frac1{Lsm}\sum_{k/K\in J_0} D_{a,c}(s,m,k)
+\ll \delta+n^{-0.004}.
+\tag{6a}
+\]
+固定左行 \(r\)，取 \(\rho=\max(\delta,n^{-0.004})\)。右侧归一化坐标 \(\xi=cmp'/B,\ \zeta=\ell'/B\) 落在 \((2/3,3/4]^2\)，且 \(\xi\zeta\in1-rs/n-J_0\)。按 \(\xi\) 分成宽至多 \(\rho\) 的小段，在每段上 \(\zeta\) 只需长 \(O(\rho)\) 的区间覆盖。得到 \(O(1/\rho)\) 个矩形，每个主项至多为附录 A 中整矩形主项的 \(O(\rho^2)\) 倍，单个余项仍为 \(n^{0.318+o(1)}\)。由 \(X_0\gg n^{0.33}\) 及 \(\rho^2\ge n^{-0.008}\)，总余项 \(O(\rho^{-1}n^{0.318+o(1)})=o(\rho X_0/L^3)\)。所以右侧 (1) 多出因子 \(O(\rho)\)，一致于左行。再按左行求和，由 (1) 得 (6a)。这只控制短段的质量，固定正长度段仍须取得额外节省。
+
+### 3.3　已知方法能走到哪里　一个可证明的对照引理
+
+把 \(U,V\) 的分解条件暂时改为没有 \(\le z=L/4\) 的素因子。在第三层也对 \(r,r'\) 作同样替换。仅保留 (5) 的区间和上述小素数条件。令 \(Q=\prod_{q\le z}q\)，由[素数定理](https://terrytao.wordpress.com/2014/12/09/254a-notes-2-complex-analytic-multiplicative-number-theory/)有 \(Q=n^{1/4+o(1)}\)。
+
+对每个 \(q\le z\)，\(q\nmid acs\)。记模 \(q\) 被排除的 \(h\) 类数为 \(\nu_q\)。
+
+* 第二层，或第三层且 \(q\mid m\) 时，\(\nu_q=1+1_{q\nmid k}\)。两根是否重合由 (4) 决定。若 \(q\mid m\)，两行都固定在非零类 \(n/s\bmod q\)。
+* 第三层且 \(q\nmid m\) 时，\(r\) 遍历模 \(q\) 各类，故 \(\nu_q\) 是集合 \(\{0,-mk,n/s,n/s-mk\}\bmod q\) 的基数，除法按模 \(q\) 取逆。
+
+因此 \(\nu_q\) **与 \(a,c\) 无关**，包括 \(q\mid n\) 和局部无解的情况。按完整周期和最后不足一个周期计数，得到
+\[
+T^{\rm rough}_{a,c}
+=\frac{K|\mathcal I_k|}{ac}\prod_{q\le z}(1-\nu_q/q)+O(Q).
+\]
+代入 (6) 后公共项精确消失。即使每个 \(s,m,k\) 各取一次绝对值，也有
+\[
+W_j\sum_{s,m}\frac1{Lsm}\sum_k |\Delta D^{\rm rough}|
+\ll L^{2j} n^{-0.08+o(1)}.
+\tag{7}
+\]
+这里使用 \(\#\{k:\mathcal I_k\ne\varnothing\}=O(K)\) 与 \(Qac/K\le n^{-0.08+o(1)}\)。这项对照故意保留原归一化。它说明只靠小素数信息便能制造看似很强的节省，恢复真实分解才是检验。
+
+**再保留一侧的全部真素数。** 只将右侧换成上面的粗筛，左侧配置任意固定。在一段给定的 \(k/K\) 区间内，\(r'\) 落在长度与 \(c\) 无关的区间，且 \(sr'\equiv n\bmod cm\)。写 \(r'=r'_0+cm h\)，则 \(V=V'_0-sh\)。每个 \(q\le z\) 排除的类数在第二层为 1，在第三层为 \(1+1_{q\nmid mn}\)。这与 \(c\) 无关。乘回右侧因子 \(c\) 后，主项在 \(c,d\) 之差中消失，误差 \(O((c+d)Q)\)。左侧至多有 \(1+K/a\) 个配置。故这一差在 (6) 中同样为 \(O(L^{2j} n^{-0.08+o(1)})\)，交换左右也成立。这里的绝对值放在该段 \(k\) 求和之后。
+
+这两条均是初等基线。它们不要求真实配对接近粗筛预测，也没有把筛到 \(L/4\) 当成素性。
+
+### 3.4　最需要防止的误判　固定两枚素数后行差并不自由
+
+现在显式选出 \(p,p'\)。取 \(0\le r_*<m\) 满足 \(sr_*\equiv n\bmod m\)，令
+\[
+G=(n-sr_*)/m,\qquad A=ap,\quad C=cp',\qquad
+r=r_*+mu,\quad r'=r_*+mv .
+\]
+有解时 \((s,AC)=1\)，由 §3.2 可限于 \((A,C)=1\)。条件变成
+\[
+u,v\in K\mathcal I-r_*/m,\qquad
+u\equiv G\bar s\pmod A,\qquad v\equiv G\bar s\pmod C,\qquad v-u=k.
+\]
+命中后仍须检验 \(\ell=(G-su)/A,\ \ell'=(G-sv)/C\) 的区间与素性。对每个 \(k\)，候选位置满足
+\[
+u\equiv G\bar s-A\overline A_{\!C}\,k\pmod{AC},
+\tag{O}
+\]
+其中第一项的逆元取模 \(AC\)，\(\overline A_{\!C}\) 表示 \(A\) 模 \(C\) 的逆元。由 \(A,C\asymp B/m\)，得到三条尺度关系
+\[
+\frac K A,\frac K C\asymp\frac{\sqrt n}{s}=o(1),\qquad
+\frac K{AC}\asymp\frac m s,\qquad
+\frac{K^2}{AC}\asymp\frac n{s^2}=o(1).
+\]
+所以给定 \(s,m,a,c,p,p'\)，整个允许区间至多各有一个 \(u,v\)，从而**至多一个 \(k\) 命中**。固定 \(k\) 的可用弧长至多 \(O(m/s)\)，在 §3.5 的固定内部行差段上为 \(\asymp m/s\)。本区 \(m/s\le n^{-0.581}\)。任何把每对 \(p,p'\) 的 \(k\) 和当成大量实际命中的平均，都失去了真实尺度。
+
+**一个严格的方法下界。** 若用次数 \(R\) 的非负三角多项式 \(T\) 在这个短弧上上盖 1，且要求其平均 \(\widehat T(0)\ll m/s\)，则
+\[
+1\le\|T\|_\infty\le (2R+1)\widehat T(0),\qquad R\gg s/m .
+\]
+因为每个 Fourier 系数的绝对值至多为平均值。此下界只针对逐弧使用非负上盖的方法，不限制带符号的联合估计。
+
+**据此确定研发方向。** 研究对象应是随 \(p,p',s,m\) 同时变化的一族短弧命中及其两个素数商。若采用互反公式，须展示保留 \(G\) 对 \(n\) 的依赖后，哪一组不同模数的相位可以共同估计。若采用组合方法，须给出能约束一批不同素数对的关联不等式。单独证明位置分布而丢掉两个商的素性，只能作为中间结果。
+
+### 3.5　真正需要创造的能力
+
+对每侧的候选行，把“符合全部真实条件”的指示记为 \(A_a(r)\)，把 §3.3 中对应的粗筛指示记为 \(B_a(r)\)，两者使用相同的区间、整除约束及 \(s,m,n\)。取
+\[
+R_a(r)=A_a(r)-\beta_j B_a(r),\qquad
+\beta_j=(\log z)^{j-1}/L^j .
+\]
+这个标量只用来使两项规模可比较，未假定它给出真实密度。事实上以下展开对任意共同的有界标量都成立。由 §3.3，任一固定行差区间内，混合差从 \(A_a A_c\) 换成 \(R_a R_c\) 只改变 \(o(1)\)。**这一步仍为归约。** 新困难集中在两侧都保留真实大素数分解时，\(R_a(r)\) 与 \(R_c(r+mk)\) 的关联。
+
+研发的第一份证明应直接面对 (5) 的 \(h,k\) 和。建议先取 \(1/40\le k/K\le1/20\) 这段有固定长度的非零行差。用 (6) 的权精确定义第一项正向测试
+\[
+\sup_{\text{满足 (2) 的四元组}}\left|
+W_j\sum_{s,m}\frac1{Lsm}\sum_{1/40\le k/K\le1/20}\Delta D(s,m,k)
+\right|=o(1).
+\tag{T}
+\]
+(6a) 目前只给 \(O(1)\)。允许先做能证明有固定正质量的子区。须说明下列三件事。
+
+1. **从哪一项得到节省。** 例如在 \(aU-cV=sk\) 中利用两个受限大素因子的分拆，构造对数尺度不同仍能比较的和。给出具体不等式以及在 \(K\ge n^{0.33},\ s\asymp n^\sigma,\ 0.621\le\sigma\le0.630\) 上的余量。若用谱估计，逐项代入真实移位 \(n\)、水平、导子、权的变差和公因子。
+2. **怎样检验复用。** 同一估计至少再处理一次不靠素因子奇偶分组的观测，例如在全素数乘子中比较两个样本，或在上述区间之外另选预先规定的行差区间。禁止把该区间的偏差当作未知主项扣掉。
+3. **怎样回到总量。** 若已得到任意固定内区间的混合差估计，仍需控制靠近零及两端的所有余量。可由 (6a) 对四项分别计费，先固定截掉的总长度 \(\delta\)，令 \(n\to\infty\) 后再令 \(\delta\downarrow0\)。单个区间通过不等于 (P)。
+
+若能将 (7) 左端的粗筛计数换为真实素数计数并证明该量为 \(o(1)\)，则允许对 \(s,m,k\) 任取共同的有界权，这是特别强的独立成果。**不强制做到逐项绝对值。** 只要保留真实算术并在求和中获得可复用的相消，就可按覆盖范围验收。
+
+## 4　两次红队审查留下的约束
+
+### 4.1　为什么 C1 只作校准
+
+在第 1 节改令 \(\ell,r\) 为普通正整数，仅 \(p\) 为素数，取任意 \(|w(p)|\le1\)。V2 的 C1 是一个双列相关命题。它原拟支持的较弱应用为
+\[
+A_1(w)=\frac1n\sum_s\left|\sum_t\mu(t)\sum_{\mathcal C^{(1)}_s(t)}w(p)\right|=o(1).
+\]
+这项应用可以用以下已有工具直接处理。为避免把它与 C1 混淆，保留一份可核对的推导。
+
+固定 \(p\)，令 \(D=B/p,\ Y=n/p,\ u=t\ell\)。给定 \(u\)，记 \(I_p(u)\) 为原来 \(t,pt,\ell=u/t\) 三个区间的交，它是 \((2D/3,3D/4]\) 的子区间。写
+\[
+Q_p(u)=\sum_{\substack{t\mid u,\ t\in I_p(u)\\ (t,n)=1}}\mu(t).
+\]
+正整数 \(n-pu\le n\) 至多有五枚按重数计的大于 \(n^{1/6}\) 的素因子，故至多对应 \(32\) 个合格的 \(s\)。先按 \(p,u\) 合并，再用三角不等式，有 \(nA_1(w)\le32\sum_p\sum_{u\le Y}|Q_p(u)|\)。
+
+非空时 \(D\asymp n^\alpha\)，\(0.02\le\alpha\le0.04\)，且 \(2D/3\le\sqrt Y\)。由 [Ford 的除数区间定理 (1.1)](https://arxiv.org/pdf/math/0607473#page=1)，可支撑 \(Q_p\) 的 \(u\) 至多 \(O(YL^{-\delta_0})\) 个，\(\delta_0=1-(1+\log\log2)/\log2=0.086071\ldots\)。
+
+二次矩可按两约数的最小公倍数展开。把区间内倍数个数换成长度除以最小公倍数，每对误差 \(O(1)\)。再用 \((t,t')=\sum_{h\mid t,t'}\varphi(h)\)，得到
+\[
+\sum_{u\le Y}|Q_p(u)|^2
+=\int_0^Y\sum_{h\le3D/4}\varphi(h)
+\left|\sum_{\substack{t\in I_p(v),\ h\mid t\\ (t,n)=1}}\frac{\mu(t)}t\right|^2\,dv+O(D^2)
+\ll Y(1+H)^4+D^2 .
+\tag{8}
+\]
+最后一步中，内和至多 \(O((1+H)^2/(h\log(2D/h)))\)。为看清一致性，置 \(t=hb\)，展开 \(\mu(b)1_{(b,nh)=1}=\mu*1_{d\mid(nh)^\infty}(b)\)，右侧表示和“素因子全整除 \(nh\)”的指示函数作 Dirichlet 卷积。对 \(d\le\sqrt{D/h}\) 用[无条件 Mertens 函数界](https://arxiv.org/pdf/2208.06141#page=1)及分部求和。更大的 \(d\) 用
+\[
+\sum_{d\mid(nh)^\infty}\frac{1+\log d}{d}
+=\kappa(nh)\left(1+\sum_{q\mid nh}\frac{\log q}{q-1}\right)
+\ll (1+H)^2 .
+\]
+这里按 \(q\le\log(nh)\) 与其余素数分开，使用 [Mertens 定理](https://terrytao.wordpress.com/2013/12/11/mertens-theorems/)及 \(\sum_{q\mid nh}\log q\le\log(nh)\)。最后 \(\sum_{h\le3D/4}(h\log^2(2D/h))^{-1}\ll1\)。
+
+由 Cauchy 和 \(\sum_pY\ll n\) 得 \(A_1(w)\ll(1+H)^2L^{-\delta_0/2}\)。这不证明 C1。恢复 \(\ell\) 为真素数后，\(u\le Y\ll n^{0.54}\) 至多有一个如此大的素因子，因而这次合并不再提供原有的约数间相消，归一化还要多付一个 \(L\)。
+
+### 4.2　为什么改变伸缩次序
+
+取不整除 \(n\) 的素数集合
+\[
+\mathcal U_1=(L^2,e^x]\cap\mathbb P,\qquad
+\mathcal U_2=(e^x,e^y]\cap\mathbb P
+\quad\text{并在两集合中删去 }q\mid n .
+\]
+令 \(\lambda_i=\sum_{q\in\mathcal U_i}q^{-1}\sim H/3\)，
+\(D_iG(m)=\lambda_i^{-1}\sum_{q\in\mathcal U_i,\,q\nmid m}G(qm)/q\)。
+V2 比较 \(um\) 和 \(uvm\)。考虑缓慢变化的权
+\[
+w_*(p)=1+\tfrac12\cos(2\sqrt{\log p}).
+\]
+因 \(pt\asymp B\)，其相位等于 \(2\sqrt{\log(B/t)}+O(L^{-1/2})\)。在远离截断的支撑内，令 \(g(t)=\exp(2i\sqrt{\log(B/t)})\)。则
+\[
+D_1g=(1+o(1))g,\qquad D_2g=(1/2+o(1))g .
+\]
+第一式用 \(x/\sqrt L=o(1)\)。第二式将素数调和和写成对 \(v=\log q\) 的积分，线性化误差 \(O(y^2/L^{3/2})=o(1)\)。记 \(A=\sqrt{\log(B/m)}\asymp\sqrt L\)，则
+\(\int_x^y e^{-iv/A}\,dv/v=\log(A/x)+O(1)=H/6+O(1)\)，在 \(A\) 以上分部积分即可。删去 \(q\mid nm\) 的代价为 \(o(1)\)。
+
+故旧差对这个纯相位的响应约为 \(-g/2\)。新差 \(D_1D_2-D_2\) 对它的响应趋零。此计算检验算子，不能据此否定单位权的 C1。下面再匹配两组乘子的大小，以免用某一个特殊相位通过测试就宣布成功。
+
+## 5　从独立比较到模型应用
+
+以下是**条件传递的证明**。§2 的算术输入仍待证。比较素数和多素因子数的思想有[Richter 命题 2.1–2.2](https://arxiv.org/pdf/2002.03255#page=4)等先例，乘法伸缩相关还应对照 [Kátai–Bourgain–Sarnak–Ziegler 判据](https://terrytao.wordpress.com/2011/11/21/the-bourgain-sarnak-ziegler-orthogonality-criterion/)。不以这些操作本身申报原创。
+
+### 5.1　使两组乘子的大小匹配
+
+单素数的概率为 \(\pi_-(v)=1/(\lambda_2v)\)，双素数的概率为 \(\pi_+(uv)=1/(\lambda_1\lambda_2uv)\)，其中 \(u\in\mathcal U_1,v\in\mathcal U_2\)。两组支撑不交，标签分别为 \(\sigma=-1,+1\)。将 \((2x,y]\) 切成长度 \(\tau\) 的左开右闭区间 \(J\)，略去末尾不足一段的部分。只比较 \(\log a\in J\) 的乘子。记
+\[
+p_{\pm,J}=\pi_\pm(\log a\in J),\quad
+\theta_J=\min(p_{+,J},p_{-,J}),\quad
+\Theta=\sum_J\theta_J,\quad
+\pi_J=\tfrac12(\pi_{+,J}+\pi_{-,J}),
+\]
+其中 \(\pi_{\pm,J}\) 是各自的条件分布，\(\theta_J=0\) 的区间略去。则
+\[
+1-\Theta=O(1/H),\qquad
+\Delta_J Z=\mathbb E_{+,J}Z_a-\mathbb E_{-,J}Z_a
+=2\mathbb E_{\pi_J}\sigma(a)Z_a .
+\tag{9}
+\]
+证明第一式时，对每个 \(u\) 有 \(J-\log u\subset(x,y]\)。[带误差的素数定理](https://terrytao.wordpress.com/2014/12/09/254a-notes-2-complex-analytic-multiplicative-number-theory/)及分部求和使每段素数调和质量等于 \(\int_J dv/v\) 加 \(o(L^{-A})\)，对任意固定 \(A\) 一致，平移后的区间同理。删去 \(q\mid n\) 在该尺度的损失至多 \(O(Le^{-x})\)。把 \(J\) 向左平移增加积分，故双素数在每段的质量至少为单素数的质量减去可求和的小误差。单素数漏掉的主要部分 \((x,2x]\) 质量为 \(O(1/H)\)。
+
+**两项检验。** 常值的差精确为零。若 \(a\mapsto G(am)\) 关于 \(\log a\) 的 Lipschitz 常数为 \(C\)，每段差至多 \(C\tau\)。对刘维尔函数 \(\lambda_{\rm L}(t)=(-1)^{\Omega(t)}\)，逐段差恰为 \(2\lambda_{\rm L}(m)\)。因此匹配能抑制光滑变化，也保留了目标奇偶方向。它没有证明算术相消。
+
+### 5.2　四元组中的公因子不能略去
+
+由 (9) 的两个独立副本，
+\[
+\|\Delta_J Z\|^2=\mathbb E\,\mathcal D_j(a,b;c,d)
+\]
+其中 \(a,c\) 独立取自双素数分布，\(b,d\) 独立取自单素数分布，四次抽样相互独立。若出现公共素因子则用 (1)。给定 \(J\)，双素数中选到指定 \(u\) 的概率 \(\ll1/(\lambda_1u)\)，因为平移积分与原积分之比至多 2 加 \(o(1)\)。给定 \(u\) 后，大素数每个原子的概率 \(\ll y\tau^{-1}e^{-x}\)，单素数同样成立。两尺度不交，故任意碰撞的总概率
+\[
+\ll\lambda_1^{-2}\sum_{u>L^2}u^{-2}+y\tau^{-1}e^{-x}=o(1).
+\]
+于是 (P) 给出
+\[
+\mathcal E_j=\sum_J\theta_J\|\Delta_J Z\|^2
+\le \varepsilon_j(n)+o(1).
+\tag{10}
+\]
+这里的 \(\mathcal E_j\) 只作传递。若改用例外集版本，须在同一抽样法和相同权重下证明坏四元组的总贡献为 \(o(1)\)。
+
+### 5.3　回到逐列 Möbius 相消
+
+定义
+\[
+A_j=\frac1{M_j}\sum_s\left|\sum_t\mu(t)N_{j,s}(t)\right|,\qquad
+F_h=\sum_s h(s)F_s,\qquad
+S_h(g)=\frac1L\sum_t\frac{\mu(t)}t F_h(t)g(t) .
+\]
+于是 \(A_j=\sup_{|h|\le1}|S_h(1)|\)，每列允许事后选一次实权。置 \(\rho_i(t)=\lambda_i^{-1}\sum_{q\in\mathcal U_i}1_{q\mid t}\)。对平方自由 \(t\) 抽掉一枚或两枚素数，严格得到
+\[
+S_h(\rho_1\rho_2)+S_h(\rho_2)
+=\frac1L\sum_{m\in\mathcal M}\frac{\mu(m)}m (D_1D_2-D_2)F_h(m).
+\tag{11}
+\]
+单素数项带负号，故左侧相加。每个二进段 \(t\asymp T\) 上，展开至四次的整除指示，所有最小公倍数均为 \(n^{o(1)}\)，以密度代替倍数个数的总平均误差为 \(n^{o(1)}/T\)。独立 Bernoulli 变量的中心四阶矩为 \(O(\lambda_i+\lambda_i^2)\)。由此 \(\mathbb E|\rho_i-1|^4\ll H^{-2}\)。结合 \(|F_h|\ll\kappa(t)\)、\(\mathbb E\kappa^2\ll1\) 和 Cauchy，(11) 左端为 \(2S_h(1)+O(H^{-1/2})\)，一致于全部列权。
+
+右端恢复匹配分布前要处理 \(q\mid m\)。每个尺度上被删的质量至多 \(\lambda_i^{-1}\sum_{q\mid m,\ q>L^2}1/q\ll1/(LH^2)\)。再由 (1)、(9)，去掉互素限制并按匹配后的权替换，合计误差 \(O(1/H)\)。于是
+\[
+2S_h(1)=\left\langle\frac{h(s)\mu(m)}{\sqrt s},
+\sum_J\theta_J\Delta_J Z\right\rangle+O(H^{-1/2}).
+\]
+第一向量的范数一致有界。Cauchy 和 (10) 给出
+\[
+\boxed{\quad A_j\ll H^{-1/2}+\sqrt{\mathcal E_j}
+\ll H^{-1/2}+\sqrt{\varepsilon_j(n)+o(1)}.\quad}
+\tag{12}
+\]
+该结论仅覆盖 §1 的对应层。证明了传递公式，没有证明 (P)。
+
+## 6　强制反向审查　识别隐藏的等价归约
+
+这一节给出一个可以直接使用的判别式。它针对有人可能用来替换 (P) 的**平均相关量**。它没有证明真实样本上 (P) 与 \(A_j\) 严格不等价。
+
+每个 \(J\) 内按 \(\pi_J\) 取期望。设
+\[
+W_a=Z_a-\mathbb E Z_a,\qquad v_J=\mathbb E[\sigma(a) W_a]=\Delta_J Z/2,
+\qquad U_a=W_a-\sigma(a)v_J,\qquad
+\bar v=\Theta^{-1}\sum_J\theta_J v_J .
+\]
+下式的 \(a,b\) 独立同分布。记
+\[
+\begin{aligned}
+X&=\sum_J\theta_J\mathbb E_{a,b}|\langle W_a,W_b\rangle|,\\
+R_1&=\sum_J\theta_J\mathbb E_{a,b}|\langle U_a,U_b\rangle|,\\
+R_2&=\sum_J\theta_J\|v_J-\bar v\|^2,\qquad
+R_3=\sum_s\|(I-\Pi_\mu)\bar v_s\|_m^2 .
+\end{aligned}
+\]
+这里 \(\langle f,g\rangle_m=L^{-1}\sum_{m\in\mathcal M}f(m)g(m)/m\)，\(\Pi_\mu\) 为此内积下到向量 \(\mu(m)\) 的正交投影。由平方自由数密度，\(\|\mu\|_m\asymp1\)。
+
+**判别式**
+\[
+\boxed{X=o(1)\quad\Longleftrightarrow\quad
+ A_j=o(1),\quad R_1=o(1),\quad R_2=o(1),\quad R_3=o(1).}
+\tag{13}
+\]
+
+**证明。** 设 \(V_*=\sum_J\theta_J\|v_J\|^2\)。把 \(v_J\) 写成带符号均值，立即有 \(V_*\le X\)。展开 \(U_a,U_b\) 并对各项取期望得 \(R_1\le4X\)。反过来
+\[
+X\le(\sqrt{R_1}+\sqrt{V_*})^2,\qquad
+V_*=R_2+\Theta\|\bar v\|^2 .
+\]
+第一式的交叉项使用
+\[
+\mathbb E_a|\langle U_a,v_J\rangle|
+\le \|v_J\|\,\big(\mathbb E_{a,b}|\langle U_a,U_b\rangle|\big)^{1/2}.
+\]
+确实，取每个内积的符号为权，先把带符号的 \(U_a\) 求平均，再展开其范数平方即可。
+
+由 (11) 后的列对偶公式，
+\[
+\left|\Theta\sum_s\frac{|\langle\bar v_s,\mu\rangle_m|}{\sqrt s}-A_j\right|
+\ll H^{-1/2}.
+\]
+(1) 给出 \(|\langle\bar v_s,\mu\rangle_m|\ll1/\sqrt s\)。故上式中的加权绝对和趋零，当且仅当 \(\sum_s\|\Pi_\mu\bar v_s\|_m^2\to0\)，反向用 \(\sum_s1/s\ll1\) 和 Cauchy。结合 \(R_3\) 即得 (13)。
+
+**如何使用。** 若三项 \(R_i\) 能由现有方法独立控制，剩下的 \(X=o(1)\) 就与原应用严格等价。若只证明这三项，也不能说已经压住 \(A_j\)。同理，(10) 的能量只有 \(4V_*\)，甚至没有 \(R_1\) 这一关。**不得把 \(X\)、\(\mathcal E_j\) 或剩余投影重新命名后立为新工具。**
+
+(P) 可以推出 \(X=o(1)\)。在 \(\langle W_a,W_b\rangle\) 中引入两个独立副本，把它写成混合差的条件期望，再用 §5.2 的碰撞估计。反推一致上确界没有这种依据。每次改写候选都要重做反向推导，特别检查是否仅把一个平均结论换成未证明的逐点加强。
+
+### 两个分离例　防止把形式加强误判为新能力
+
+以下只换掉 \(F_s\)，保留相同的伸缩、列集、支撑和范数。取 \(n=2^h\to\infty\)，令 \(I_0(t)=1_{n^{0.02}<t\le n^{0.04}}1_{2\nmid t}\)。两例均满足 (1)，且 \(\sum_s1/s\asymp1\)，下界仅取该范围的素数 \(s\) 即可。它们都**不是实际配置计数**。
+
+**例一　\(A_j=o(1)\) 而 \(X\gg1\)。** 取
+\[
+F_s(t)=\frac{I_0(t)}s
+\left(1+(-1)^{\Omega(t)}(1_{3\mid t}-1/4)\right).
+\]
+常值项的 Möbius 调和和有界。由 \(\sum_{d\le X_0}\mu(d)\lfloor X_0/d\rfloor=1\) 可先得 \(\sum_{d\le X_0}\mu(d)/d=O(1)\)，再用 2 的幂展开得到奇数版本。另一项用 \(\mu(t)(-1)^{\Omega(t)}=\mu^2(t)\)。奇平方自由数中被 3 整除的比例趋于 \(1/4\)，因为它们恰为 3 乘上与 6 互素的平方自由数，后者的密度由 \(\mu^2(u)=\sum_{d^2\mid u}\mu(d)\) 得出。分部求和即得 \(A_j=o(1)\)。
+
+对奇数 \(m\in[n^{0.025},n^{0.035}]\)，两组乘子都与 3 互素，且 \(am\) 均在支撑内。于是每段
+\[
+v_J(s,m)=s^{-1/2}(-1)^{\Omega(m)}(1_{3\mid m}-1/4).
+\]
+因此 \(X\ge V_*\gg1\)。这个例子说明 \(X\) 可能会为原应用无需控制的振荡付出代价。
+
+**例二　\(X=o(1)\) 而 (P) 失败。** 用 §5.1 的素数定理，在同一短区间中选四枚不同的素数 \(a_0,b_0,c_0,d_0\)，令
+\[
+F_s(t)=\frac{I_0(t)}s\left(1+1_{a_0\mid t\text{ 或 }c_0\mid t}\right).
+\]
+新增项对 \(A_j\) 的代价为 \(O(1/a_0+1/c_0)\)。在每段 \(J\) 内，随机乘子含 \(a_0\) 或 \(c_0\) 的概率由 §5.2 一致趋零。若不含二者，则除了支撑边界，\(Z_a\) 对本段乘子恒定。边界的对数宽为 \(O(\tau)\)。由 (1) 或直接计算有 \(\sum_J\theta_J\mathbb E\|W_a\|^2=o(1)\)，故 \(X=o(1)\)。
+
+然而在同一个内部 \(m\) 区间，对奇数且 \((m,a_0c_0)=1\) 的坐标，两个差 \(Z_{a_0}-Z_{b_0}\) 与 \(Z_{c_0}-Z_{d_0}\) 都等于 \(1/\sqrt s\)。其余共同支撑内两差的乘积非负，边界代价为 \(o(1)\)。所以 \(\mathcal D_j(a_0,b_0;c_0,d_0)\gg1\)。
+
+两例排除了仅用包络和形式代数逆推的做法。第二例还说明，证明一个更强的上确界可能只是在处理极稀少的异常。实际研发必须说明新估计作用在哪些**真实且有质量**的配置上。
+
+### 必做的破坏性测试
+
+| 输入或操作 | 应观察到的现象 | 不通过时的裁决 |
+|---|---|---|
+| 常值、光滑权、§4.2 的慢相位 | 匹配后差为零或有明确的连续性误差 | 修正比较方式，不能把权重变化算作算术信号 |
+| \(1+\lambda_{\rm L}(t)/2\) | 非负，但仍出现固定的奇偶响应 | 若证明对它同样给出无条件小量，查找丢失的素数假设 |
+| 模 \(n\) 乘法字符改权 | 在 \(rs+amp\ell=n\) 的单位位置，乘积字符可能完全同相 | 必须指出证明中排除此类改权的具体一步 |
+| 只恢复一侧真实分解 | §3.3 已经给出节省 | 归入校准，不能作为首个原创成果 |
+| \(k=0\)、共用大素数、\(q\mid kmn\)、乘子重合 | 前两种按 §3.2 排除，其余逐项计费 | 不得凭“典型互素”删项 |
+| 抽象样本满足 A、却不满足 C 或 (P) | 可排除纯形式的逆推 | 不能推出真实素数样本上的独立性 |
+| 反例只破坏一致上界 | 检验它在 §5.2 抽样中的权重 | 不能据此否定平均版本、原应用或家族 |
+
+## 7　研发顺序与成果认定
+
+| 次序 | 必须完成的工作 | 可以作出的结论 |
+|---|---|---|
+| 0　复核 | 独立复算 (1)、(4)–(8)、(11)–(13)，核查文献条件，试造反例 | 只认基线、形式归约或严格否证 |
+| 1　两侧各两枚真素数 | 在 (5) 的非退化行差上得到以前的上界没有给出的节省。解释为何需要两侧算术，复用于第二个观测 | 可以认定一项局部新能力，注明覆盖范围和前提 |
+| 2　全内区 | 证明 \(P_2\) 或经严格例外集核算的替代估计，再做 \(P_3\)。用 (12) 检验应用 | 分别报告二素数、三素数模型，不能跨层推断 |
+| 3　恢复题面 | 恢复权、边界、其余因子和真实的单侧列权。逐项给出原始计数的改进 | 有完整回填证明才计入家族收益 |
+| 4　独立审查 | 从末项反查全部依赖，复算所有数值、极限与假设，查找同强度既有定理 | 区别已有定理的新应用、独立新定理、条件结论、严格反例和未解决项 |
+
+**首份研究报告的最小内容**为一条完整的数学陈述、一份证明或精确的失败计算、一处最先获得节省的公式、一项不同观测的复用测试和一张到原计数的依赖表。若没有新估计，直接写明哪一个未证不等式承担全部难度。不得继续围绕它批量生成同义命题。
+
+**现有方法比对。** 先对照第 73 篇〔W13404〕与第 80 篇〔W13411〕的自由变量和分离条件。第 99 篇〔W13430〕转移后的带符号和仍计费。第 124 篇〔W13342〕的四变量余项保持待证状态。对其他文献必须附原定理、参数代入和达不到的范围。未完成新颖性核查前，统一称候选成果。
+
+**停止或改线的依据。** 若已知定理完全覆盖候选、严格反例将它否证、实际支撑质量趋零，或全部新增项均可消去而只剩原题投影，须停止把当前表述作为独立工具推进。若否证只针对某类权、某段尺度或某种证明手段，结论严格限于该范围。不得据此断言人类现有数学无法解决原题。
+
+## 8　回到 27305a 家族的严格边界
+
+### 8.1　从内区到原型
+
+先把第三层改为权 \(w=\log\ell/\log(n/p)\)，再扩到 V2 的
+\[
+n^{0.45}<p\le n^{0.49},\quad n^{0.34}<r\le n^{0.38},\quad
+B/2<pt,\ell\le B,\quad n/3\le rs\le2n/3,
+\quad B\le s\le n^{2/3}.
+\]
+保留各自的素性、粗糙性和互素性。此时须重新扩大 \(m\) 支撑并重证包络。附录 A 中的指数余量在外区可能消失，单位权结果不能直接代替真实权结果。
+
+第六轮原型〔W16782〕的目标为组合导子 \(\sqrt n<f=e\ell\le n\) 上的完整卷积，并要求
+\[
+\sum_s(-E_n(s))_+=o(n\Sigma(n)/L^2).
+\]
+上面扩展后的应用至多接入 \(f=pd\ell>n/4\) 的双整除展开中 \(b=1\) 的指定部分。这里 \(b\) 是原型展开时 \(d\) 的余因子，与 §2 的乘子 \(b\) 无关。必须另列 \(b\ge2\)、其余余因子范围、只有一个或没有大素数命中的项、其余导子区，以及所有重新合并产生的符号与重叠。每列只允许事后选一次权。不得把分项的绝对值收益当成合并后的正部收益。
+
+### 8.2　原型、节点和家族分开验收
+
+依家族总表〔W13433〕及各冻结声明，记 \(I=[n/3,2n/3]\cap\mathbb Z,\ M=|I|\Sigma(n)/L^2\)，故 \(M_3/M\to3\)。\(V\) 使用题面的筛体积。半素数的两个因子均大于 \(n^{1/3}\)，按较小因子是否超过 \(n^{2/5}\) 分成 \(A,B\)，星号表示另加题面截顶。此处集合 \(B\) 的用法与前文数值 \(\sqrt n\) 区分。
+
+- 32d611〔W13534〕 对任意固定 \(0<\eta<1/10,\ \delta>0\)，要求随后所有充分大的偶数满足定向上界 \(0.109V\)。起始值允许依赖二者。用完整 \(AB\) 作充分条件时，模型倍数门槛是 \(0.109\cdot4e^{-2\gamma}/(\log(4/3)\log(3/2))=1.17830317\ldots\)，使用渐近界须留严格余量。
+- 27305a〔W13542〕 要求 \(2A^*B^*+B^*B^*\le189V/500\)。还要覆盖双高部分、截顶边界及定向计数。仅有 \(AB\) 不能完成该节点。
+- \(AA,SS,SP\) 和 Farey 末段分别对照冻结命题。尤其 \(SP\) 有一侧是单素数，不能假设该侧具备两因子结构。
+
+回填表逐项记录“主项已算出、已控制至可忽略、仅转移、仍未知”。给出每项符号、覆盖、重叠、严格误差和对最终上界的净影响。没有证明的净收益写“未知”。**当前没有由本任务书推出的家族新上界。** 任务书不启动研究进程，不执行 claim、submit、release。
+
+## 附录 A　内区基线 (1) 的核算
+
+固定 \(s,t\)。放开 \(p,\ell\) 为两个整数，保留 \(tp\ell\equiv n\bmod s\)。\((t,s)=1\) 自动成立。由[模双曲线矩形估计，Shparlinski 定理 13 式 (10)](https://arxiv.org/pdf/1103.2879#page=14)，基准主项为
+\[
+X_0=\frac{n}{144t}\frac{\varphi(s)}{s^2}\asymp\frac{n}{st}\gg n^{0.33}.
+\]
+两边长都小于 \(s\)，取整误差被矩形误差吸收。\(s\) 的所有素因子大于 \(n^{1/6}\)，个数有界，故 \(\varphi(s)/s\asymp1\)。
+
+取筛余项层 \(D_0=n^{0.002}\)，筛素数到 \(z_0=n^{0.00001}\)。第二层排除 \(q\mid p\ell\)，第三层另对 \(q\nmid nt\) 排除 \(q\mid r\)。固定平方自由 \(d\le D_0\)，按坏事件的并作容斥。令 \(d_p,d_\ell,d_r\) 表示指定整除三者的模数。允许 \(d_p,d_\ell\) 重叠。若 \(q\mid d_r\)，则 \(q\nmid nt\)，因而它不能同时整除 \(p\ell\)。非空项除去 \(d_p,d_\ell\) 后是单位右端、模 \(sd_r\) 的矩形同余。相对 \(X_0\) 的主项系数是
+\[
+\frac1{d_p d_\ell}\frac{\varphi(d_r)}{d_r^2}.
+\]
+故每个素数处的存活密度分别为
+\[
+1-g(q)=
+\begin{cases}
+(1-1/q)^2,&j=2\text{ 或 }q\mid nt,\\
+(1-1/q)(1-2/q),&j=3,\ q\nmid nt .
+\end{cases}
+\]
+\(2\mid n\) 排除了第二行在 2 处的退化。每个 \(d\) 的容斥项数及筛余项权均为 \(n^{o(1)}\)。总误差
+\[
+\ll n^{o(1)}\sum_{d\le D_0}\sqrt{sd}
+\ll n^{0.318+o(1)}
+=o(X_0/L^3).
+\]
+
+使用 [Selberg 上筛，Ford 讲义定理 4.1](https://ford126.web.illinois.edu/sieve2023.pdf#page=45)。为检查截断，把完整欧拉乘积的展开归一化为独立选取素数 \(q\) 的分布，选取概率为 \(g(q)\le3/q\)。所选乘积的对数期望不超过 \(3\log z_0+O(1)\)，小于 \(\tfrac12\log\sqrt{D_0}\)。由 Markov 不等式，截断到 \(\sqrt{D_0}\) 仍保留至少一半。于是上界主项为 \(O(X_0\prod_{q\le z_0}(1-g(q)))\)。第二层乘积 \(\ll L^{-2}\)，第三层 \(\ll\Sigma(n)\kappa(t)L^{-3}\)。后一式用到
+\(\prod_{q\mid t,\ q>2}(q-1)/(q-2)\ll\kappa(t)\)，两种修正的比由收敛乘积控制。代回 \(F_s\) 得 (1) 的第一式。
+
+最后，\(\sum_s1/s\le\prod_{n^{1/6}<q\le n^{0.630}}(1-1/q)^{-1}\ll1\)。对 \(i=2,4\) 把 \(\kappa(m)^i\) 展为非负除数和，平均值至多 \(\prod_q(1+O(q^{-2}))\ll1\)。又 (2) 给 \(\log\kappa(a)\ll\sum_{q\mid a}1/q=o(1)\)。利用 \(\kappa(am)\le\kappa(a)\kappa(m)\)，即得 \(\|Z_a\|\ll1\)。本附录仅适用于所列内区。
+
+## 附录 B　可复算的有限检验
+
+以下 Python 3.9 以上代码只使用标准库。前半段以两侧真实素数乘积核对 (4)、(5) 和小素数根数，再以 \(s>\sqrt n\) 的非空样本检查 (O)。有限样本缩小了部分参数。后半段用有理数核对 (9)、(11) 中的系数、同号和异号。这些检查不验证任何渐近估计。
+
+~~~python
+from fractions import Fraction as F
+from itertools import product
+from math import gcd, isqrt
+
+def prime(v):
+    return v >= 2 and all(v % d for d in range(2, isqrt(v) + 1))
+
+n, s, m, a, c = 100000004, 101, 3, 5, 7
+assert gcd(n, s*m*a*c) == gcd(s, m*a*c) == gcd(a, c) == 1
+
+def factors(t):
+    return [p for p in range(2, isqrt(n)//t + 1)
+            if 9*(t*p)**2 > 4*n and 16*(t*p)**2 <= 9*n
+            and prime(p) and n % p]
+
+large = factors(1)
+def rows(t):
+    return [(n-t*p*l, p*l) for p in factors(t) for l in large
+            if (n-t*p*l) % s == 0]
+
+left, right = rows(a*m), rows(c*m)
+assert (len(left), len(right)) == (11, 5)
+pairs = roots = 0
+for (sr, U), (srp, V) in product(left, right):
+    r, rp = sr//s, srp//s
+    assert (rp-r) % m == 0
+    k = (rp-r)//m
+    assert k and a*U-c*V == s*k
+    step = a*c*m
+    # Solve both congruences without using the original r.
+    sol = [v for v in range(step) if (s*v-n) % (a*m) == 0
+           and (s*(v+m*k)-n) % (c*m) == 0]
+    assert len(sol) == 1
+    r0 = sol[0]
+    h = (r-r0)//step
+    U0 = (n-s*r0)//(a*m)
+    V0 = (n-s*(r0+m*k))//(c*m)
+    assert (r, rp, U, V) == (r0+step*h, r0+m*k+step*h,
+                              U0-s*c*h, V0-s*a*h)
+    for q in (2, 3, 11, 13, 17):
+        for j in (2, 3):
+            bad = 0
+            for i in range(q):
+                f = (U0-s*c*i)*(V0-s*a*i)
+                if j == 3:
+                    f *= (r0+step*i)*(r0+m*k+step*i)
+                bad += (f % q == 0)
+            u = n*pow(s, -1, q)
+            expected = (1+int(k % q != 0) if j == 2 or m % q == 0
+                        else len({v % q for v in (0, -m*k, u, u-m*k)}))
+            assert bad == expected
+            roots += 1
+    pairs += 1
+
+# A second sample has s > sqrt(n) and both sides hit the short interval.
+s = 12479
+(sr, U), = rows(a*m)
+(srp, V), = rows(c*m)
+p, = [q for q in factors(a*m) if U % q == 0]
+pp, = [q for q in factors(c*m) if V % q == 0]
+A, C = a*p, c*pp
+K = F(n, s*m)
+rstar = n*pow(s, -1, m) % m
+G = (n-s*rstar)//m
+u = (sr//s-rstar)//m
+v = (srp//s-rstar)//m
+k = v-u
+orbit = (G*pow(s, -1, A*C)-A*pow(A, -1, C)*k) % (A*C)
+assert (u, v, k, orbit) == (1280, 1268, -12, 1280)
+assert u % (A*C) == orbit and gcd(A,C) == 1
+assert (G-s*u)//A == U//p and (G-s*v)//C == V//pp
+assert F(17,144)*K < min(A,C)
+
+N = 1800
+mu = [0]+[1]*N
+for q in range(2, N+1):
+    if prime(q):
+        for t in range(q, N+1, q):
+            mu[t] *= -1
+        for t in range(q*q, N+1, q*q):
+            mu[t] = 0
+groups = ((5, 7, 11), (13, 17, 19))
+lam = [sum(F(1, q) for q in group) for group in groups]
+def D(f, i):
+    return [F(0)]+[sum((f[q*t]/q for q in groups[i]
+                       if q*t <= N and t % q), F(0))/lam[i]
+                   for t in range(1, N+1)]
+def rho(t, i):
+    return F(sum(t % q == 0 for q in groups[i]))/lam[i]
+def signed(f):
+    return sum(mu[t]*f[t]/t for t in range(1, N+1))
+
+for j in range(1, 5):
+    f = [F((t*t+j*t+3*j) % 37, 37) for t in range(N+1)]
+    single = D(f, 1)
+    double = D(single, 0)
+    assert signed(single) == -signed([f[t]*rho(t, 1) for t in range(N+1)])
+    assert signed(double) == signed([f[t]*rho(t, 0)*rho(t, 1)
+                                     for t in range(N+1)])
+
+# Synthetic windows with unequal masses. The same theta is used on both sides.
+plus = [[(65, F(1, 5)), (91, F(2, 5))], [(119, F(2, 5))]]
+minus = [[(67, F(1, 3))], [(113, F(1, 2)), (127, F(1, 6))]]
+theta = F(0)
+for pos, neg in zip(plus, minus):
+    P, M = [sum(w for v, w in row) for row in (pos, neg)]
+    theta += min(P, M)
+    law = ([(v, w/(2*P), 1) for v, w in pos]
+           + [(v, w/(2*M), -1) for v, w in neg])
+    assert sum(w for v, w, sign in law) == 1
+    assert sum(sign*w for v, w, sign in law) == 0
+    assert 2*sum(sign*w*mu[v] for v, w, sign in law) == 2
+    f = lambda v: F(v % 17, 17)
+    diff = sum(w*f(v) for v, w in pos)/P - sum(w*f(v) for v, w in neg)/M
+    assert diff == 2*sum(sign*w*f(v) for v, w, sign in law)
+assert theta == F(11, 15)
+print("pairs", pairs, "local checks", roots, "signed identities", 8, "mass", theta)
+~~~
+
+预期输出为 `pairs 55 local checks 550 signed identities 8 mass 11/15`。运行时保留 Python 的断言检查。
+
+**结案口径**　只有出现对两侧真实素数分解有效、能在第二项独立观测中复用的严格估计，才开始评定工具的新颖性。任务书完成、归约完成和家族证明完成分别记录。

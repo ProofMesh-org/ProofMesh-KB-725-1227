@@ -1,0 +1,122 @@
+# frx01　共同奇偶方向在两个 Fourier 变量中的逐 N 位置
+
+主结论见下式 (F1)–(F2)。只用同目录 `frx01.md` (3)–(4)、`AB_STAR_20261221/FIBER.md` (D1)–(D7) 的证明及 Dirichlet GRH。所有估计逐充分大偶数 \(N\)，无例外集。这里出现的 \(P,J,C,Q,T\) 均为 D1 尺度，\(x=\log_N P\)，\(T=N/(JC)\)。取原 \(p,q\) 矩形在中央窗内，\(j\sim J,c\sim C\)，\(t=(N-pq)/(jc)\) 不另截，故 \(T/12\le t\le 2T/3\)。\(p,c\) 为单位素数，\(j,q,t\) 为单位整数。允许取 \(j\) 也为真素数，\(q\) 仍遍历整数。
+
+## 1　两条交叉的频带
+
+给定 \(|b_j|,|\gamma_c|\le1\)。对 \(\alpha,\beta\in\mathbb R/\mathbb Z\)，定义
+\[
+ U(\alpha,\beta)=\sum_{pq+jct=N}b_j\gamma_c\lambda(q)\lambda(j)e(\alpha q+\beta t),\qquad
+ V(\alpha,\beta)=\sum_{pq+jct=N}b_j\gamma_c\lambda(t)e(\alpha q+\beta t).
+\]
+同表 \(W=1+\theta\lambda(pq)\lambda(jct)\) 使 \(U^W=U+\theta V,\ V^W=V+\theta U\)。令
+\(\alpha=a/l+\eta,\ \beta=h/d+\nu\) 使用既约分数，\(l<P,\ d<C\)。有
+\[
+ |V(\alpha,\beta)|\ll_\epsilon N^\epsilon
+ \left(N^{1/2+x}\sqrt{l(1+|\eta|Q)}+N T^{-1/4}\right)
+     \quad\text{对全部 }\beta .                                      \tag{F1}
+\]
+这条还可将 \(b_j\gamma_c\) 扩为任意 \(|b_{j,c}|\le1\)，加任意 \(|a_p|\le1\)。另一方面，
+\[
+ |U(\alpha,\beta)|\ll_\epsilon
+ N^{1-.000725+\epsilon}\,d^2(1+|\nu|T)
+     \quad\text{对全部 }\alpha,\quad b_j=0\ \text{若 }(j,d)>1.         \tag{F2}
+\]
+因此 \(l(1+|\eta|Q)\le N^{1-2x-\delta}\) 且 \(d^2(1+|\nu|T)\le N^{.000725-\delta}\) 时，单位权和改权后两个方向的读数均有固定幂省。相位和两套系数可在同一 \(N\) 事后挑选，仍要求 \(b_j,\gamma_c\) 分开。每个频率对的界不能不计代价地对全谱相加。与上轮 `FUSION_REDTEAM_20261226/02_更强检验与共同奇偶方向.md` §3 的区别是，那里全选择器反测用到密度一结果。这里减少选择自由度但保留真实余商上的频率，得到逐 \(N\) 上界。
+
+## 2　所用 GRH 估计
+
+对任意 \(H\) 为 \(N\) 的固定正幂尺度，\(D,|\tau|\le N^{O(1)}\)，任意模 \(D\) 特征 \(\chi\)，任意整数子区间 \(I\subset[H,2H]\)，有
+\[
+ \sum_{n\in I}\lambda(n)\chi(n)n^{i\tau}\ll_\epsilon N^\epsilon\sqrt H .
+ \tag{F3}
+\]
+这里包括主特征。给出推导以区分 \(\lambda\) 与素数的主项。对非主特征取 \(F(s)=L(s,\chi)\)，主特征取 \(F(s)=(s-1)L(s,\chi)/(s+1)\)。在 \(\Re s>1/2\) 无零，且多项式高度内有多项式上界，后者由周期部分和或主特征的 Euler 求和及有限 Euler 因子得到。以 \(2+it\) 为心，取在圆心由 Euler 乘积选值的 \(\log F\)。Borel–Carathéodory 给半径 \(3/2-\rho/2\) 上 \(O_\rho(\log N)\) 界，用稍大半径 \(3/2-\rho/4\) 控实部。在半径 \(1/2\) 内绝对有界。对 \(\log F\) 用三圆定理，半径 \(3/2-\rho\) 内得 \(O_\rho((\log N)^{1-c_\rho})\) 界。因此任意固定 \(\rho>0\) 下 \(\Re s\ge1/2+\rho\) 上 \(1/L(s,\chi)\ll N^{o(1)}\)。主特征恢复因子有界，\(s=1\) 是倒数的零点。将 \(\sum\lambda(n)\chi(n)n^{-s}=L(2s,\chi^2)/L(s,\chi)\) 扭转后作半整数端点 Perron，截高取大于所有参数的固定幂，移至 \(1/2+\rho\)，无留数；分子绝对收敛，截断余项及横边均可略。取 \(\rho\) 足够小得到 (F3)。
+
+若再乘 \(e(\xi n),\ \xi=b/r+\xi_0\)，既约 \(r\le\sqrt H\)，则
+\[
+ \left|\sum_{n\in I}\lambda(n)\chi(n)n^{i\tau}e(\xi n)\right|
+  \ll_\epsilon N^\epsilon\sqrt{Hr(1+H|\xi_0|)}.                     \tag{F4}
+\]
+按 \(g=(n,r)\) 分组，令 \(n=gm\)。相位 \(e_{r/g}(bm)\) 在单位群作乘法 Fourier 展开，系数一范数 \(\le\sqrt{r/g}\)。残余 \(e(\xi_0 gm)\) 在 \(\log(mg/H)\) 上用 `frx01.md` (4) 的平滑分离，系数一范数 \(\ll\sqrt{1+H|\xi_0|}\)，可在任意大固定多项式高度截断，取 \(|\xi_0|\le1\) 即够。(F3) 给每项 \(\sqrt{H/g}N^\epsilon\)，按 \(g\mid r\) 求和即得 (F4)。取 Dirichlet 逼近 \(r\le\sqrt H,\ |\xi_0|\le2/(r\sqrt H)\) 得全频 \(H^{3/4}N^\epsilon\) 界。下文对任何单位限制均可将它并入诱导特征。
+
+## 3　证明 (F1)
+
+令 \(m=jc\)，用 `frx01.md` (4) 于 \(d_t=\lambda(t)e(\beta t)1_{(t,N)=1}\)。这给出第一项。中心中固定 \(p,m\) 后，\(t\) 上为
+\[
+ \frac{1}{p-1}\sum_{t\in I_{p,m},\ (t,pN)=1}
+       \lambda(t)e\big((\beta-a\bar p\,m/l-\eta m/p)t\big)
+\]
+乘绝对值有界的常数相位及原系数，若 \(p\mid m\) 则中心为零。对 \(t\) 直接用 (F4) 的全频结论，按 \(p,m\) 求和得第二项。这里单位条件对应 \((pq,N)=1\iff(mt,N)=1\)，未重复删除。
+
+## 4　D1 的定量版本及 (F2)
+
+在 (D1) 中令 \(p\) 限为 \(p\equiv p_0\bmod d,\ (p_0,d)=1\)，加行权 \(w_p=p^{i\xi}\)，\(|\xi|\le N^{O(1)}\)。\(j\) 限于 \((j,d)=1\)，参照项中的 \(P_0\) 改为该区间的实际加权行和。则
+\[
+ \sum_{j,q,(q,j)=1}|R_w(j,q)|\ll_\epsilon N^{1-.000725+\epsilon}.
+ \tag{F5}
+\]
+核证如下。原 (D2) 方差中的非主零频 (D3) 只需对每个模 \(j\) 非主 \(\chi\) 估计
+\[
+ \sum_{p\equiv p_0\bmod d}p^{i\xi}\chi(p)\ll\sqrt P\,N^{o(1)}.
+\]
+在模 \(d\) 单位群展开，因 \((d,j)=1\)，每个乘积角色仍为非主，系数绝对和 1。由 `r5/v2/h01/report.md` §6 的 GRH 素数扭转估计即得；删去 \(p\mid N\) 只损 \(O(L)\) 项。于是 (D3) 左侧 \(\ll JP N^{o(1)}\)，相对 \(P^2\) 省至少 .003。实际行对角及补零频对角仍省 .003。非零频 (D4)–(D6) 中两枚行素数的系数在第二次 Cauchy 之前均已是外系数，放宽 \(p_2\) 时删掉其剩余类条件和原有 \(j\) 条件，无新增代价。(D7) 原来的两项省 .0029 和 .0093，故 (D5) 后经平方根得到相对 (D2) 的 .00145，再由 (D2) 到 (D1) 得 .000725。此处没有使用行权绝对值去替代非主零频。
+
+在 (F2) 中按 \(p_0,c_0\bmod d\) 分组，各均为单位。整除命中时
+\[
+ e_d(ht)=e_d(h\bar j\bar c_0(N-p_0q)).
+\]
+该因子可直接放入 \(j,q\) 的共同选择器。\(e(\nu t)\) 在 \(\log(t/T)\) 上作平滑 Fourier 分离，得到 \(t^{i\tau}\)；每个模式再用
+\[
+ t^{i\tau}=(jc)^{-i\tau}N^{i\tau}(1-pq/N)^{i\tau}.
+\]
+末个因子在 \(\log(pq/N)\) 上分离，代价 \(\ll\sqrt{1+|\tau|}\)。前一步 Fourier 变换在 \(|\tau|\ll B=1+|\nu|T\) 有 \(O(B^{-1/2})\) 界，再外侧任意次衰减，所以两层总绝对代价 \(\ll B\)。截到固定多项式高度足够。于是 (F5) 能对每个分离项逐个使用。参照项固定 \(j\) 后剩余的列和为 \(\lambda(q)q^{i\xi}e(\alpha' q)1_{(q,Nj)=1}\)，其中 \(\alpha'\) 可随 \(j\) 变。由 (F4) 至多 \(Q^{3/4}N^\epsilon\)，相对节省超过 .13。最后付 \(d^2\) 个分组即得 (F2)。
+
+## 5　共同异常还留在哪里
+
+取 \(j\) 为素数，在固定正比例内盒，(D1) 给
+\[
+ \Lambda_{000}\asymp \frac{\varphi(N)}N\,\frac{N}{L^3},
+\]
+因为 \(q\) 为单位整数，两枚标记 \(j,c\) 的素数倒数和各 \(\asymp1/L\)，\(p\) 的素数计数损另一对数。精确共同方向 \(\lambda(q)\lambda(j)\lambda(t)\) 的改量为 \(\theta\Lambda_{000}\)。它不能由 (F1)–(F2) 得到任意负对数幂的改量上界。
+
+还可对离散频率定量。长度 \(H\asymp Q\) 的整区间取标准正交 Fourier 基，记 \(\Pi_R\) 为 \(k/H\) 落入某个 \(r(1+H|k/H-a/r|)\le R\) 的正交频率投影。若 \(R\le\sqrt H\)，模式总数 \(\ll R^2\)，由 (F4)
+\[
+ \frac1H\|\Pi_R(\lambda\,1_{(\cdot,N)=1})\|_2^2
+     \ll_\epsilon N^\epsilon R^3/H .                            \tag{F6}
+\]
+取 (F1) 的 \(R=N^{1-2x-\delta}\)，右端指数为 \(2-5x-3\delta\le-.225-3\delta\)。每个 \(q\) 允许至多 \(O(P)\) 条边，因为固定 \(p,q\) 后 \(j,c\) 均为正幂尺度素数，组合数有界。因此将共同方向中的 \(\lambda(q)1_{(q,N)=1}\) 替换为此投影，作用在实际方程上的绝对总量也仅有 \(O_\epsilon(N^{1+\epsilon}\sqrt{R^3/H})\)。当 \(j\) 取整数时，表示重数多付 \(N^{o(1)}\)。在 \(t\) 轴同理，每个 \(t\) 的边数至多 \(JC N^{o(1)}\)，可对 (F2) 的小频率作相同删除。若依次删除两个投影，交项由 Cauchy 和两个度上界处理。故共同方向的全部主量在两端剩余的频率上仍保留，无法用这两块 Fourier 区域覆盖。该判断针对指定投影与系数，并不声称其他算术分解也必须失效。
+
+## 6　(F2) 的分母费用可由 \(d^2\) 减至 \(d\)
+
+保持 §1 的假设及 \((j,d)=1\)。在相同 Dirichlet GRH 下有
+\[
+    |U(\alpha,\beta)|
+       \ll_\epsilon N^{1-.000725+\epsilon}\,d(1+|\nu|T).
+                                                                        \tag{F7}
+\]
+所以 §1 中第二个充分条件可改成 \(d(1+|\nu|T)\le N^{.000725-\delta}\)。
+
+先说明 (F5) 中的 \(p\) 权可以改为 \(\chi(p)p^{i\xi}\)，\(\chi\) 为任一模 \(d\) 的角色。非主零频项用 \(\chi\) 乘模 \(j\) 的非主角色，因为两模互素，仍为非主，直接使用 §4 的 GRH 界。其余步骤对任意有界 \(p\) 权成立。
+
+按 \(s=(q,d)\) 分组，写 \(q=sn\)，令 \(r=d/s\)，则 \((n,r)=1\)。不要先假设 \((q,d)=1\)。对单位群
+\((\mathbb Z/r)^\times\times(\mathbb Z/d)^\times\) 定义
+\[
+      F_s(v,w)= e_d\!\left(h\bar w(N-sv)\right).
+\]
+它定义良好，因为 \(sr=d\)。在命中处恰有 \(e_d(ht)=F_s(pn,jc)\)，这是 \(p,c>d\) 且 \((j,d)=1\) 的用途。以乘法角色展开
+\[
+    F_s(v,w)=\sum_{\chi\bmod r,\ \psi\bmod d}
+              a_{\chi,\psi}\chi(v)\psi(w),\qquad
+    \sum_{\chi,\psi}|a_{\chi,\psi}|
+          \le\sqrt{\varphi(r)\varphi(d)}\le d/\sqrt s .
+\]
+最后一步用归一化 Parseval 和 \(|F_s|=1\)，模 \(1\) 取单元素群。于是每个模式的 \(p\) 权为 \(\chi(p)\)，\(c\) 权为 \(\psi(c)\)，选择器只多 \(\chi(n)\psi(j)\) 及 \(s\mid q\)。因 \(p>d\)，模 \(r\) 角色可视为诱导至模 \(d\)，没有漏掉素数。分离 \(e(\nu t)\) 与 §4 同，代价 \(1+|\nu|T\)。
+
+参照项固定 \(j\) 后的列和，若 \((s,Nj)>1\) 则为空。其余情形除去常数因子后为
+\[
+  \sum_{n\in\mathcal Q/s}
+    \lambda(n)\chi(n)n^{i\xi} e(\alpha s n)1_{(n,Nj)=1}.
+\]
+由 (F4) 至多 \(N^\epsilon(Q/s)^{3/4}\)，因为 \(s\le d<C\) 使 \(Q/s\) 仍为正幂尺度。所有选择均与 \(c\) 权分离，故 (F5) 可用。最后
+\(\sum_{s\mid d}d/\sqrt s\le d\tau(d)\ll dN^{o(1)}\)，得 (F7)。这里仅是对这条低频带的改进，双端高频剩余的判断不变。

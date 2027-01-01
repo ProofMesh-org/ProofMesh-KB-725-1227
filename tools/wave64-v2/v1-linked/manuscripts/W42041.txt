@@ -1,0 +1,413 @@
+# R12 反方审查报告　定理 B 能否独立突破奇偶性
+
+**审查对象**　《固定大移位下的乘法奇偶性与局部条件相消理论》V1.0  
+**日期**　2026-12-18　｜　**结论**　撤销 B 的主攻地位，保留 A 作为模型验收题  
+**证明状态**　下文给出逐偶数的纸面证明及所用外部定理。尚无独立同行复核或 Lean 验证。本文未证明 A、B 或 27305a。
+
+## 1　裁决
+
+| 审查问题 | 结论 | 决策 |
+|---|---|---|
+| 弱 B 能否作为 A 的独立输入 | 在草案选定的真实算术范围内，弱 B 与 A 双向等价 | 不再立项证明弱 B |
+| 强 B 是否也等价于 A | 强 B 等价于一个有明确速率的列均方界。单凭无速率的 A 推不出该速率 | 保留为可选精度指标 |
+| 新构造有没有独立内容 | 存在一条适用于任意有界权的中心化整除观测二次型上界。它控制了能量中不重复整体偏差的部分 | 可独立复查并推广，不宣称优先权 |
+| 原有放大机制是否产生矛盾 | 同一个列偏差被重复测量约 \(\log\log n\) 次。能量允许这个增长 | 必须另外找到约束列偏差的算术输入 |
+| 原型与家族的关系 | A 只处理一个端点区中两个大素数同时整除时的一项 | A 对家族的充分性和必要性都未建立 |
+
+**最强的反方证据**是下面的比较式。记 \(\mathcal P_2=\sum_{N_s>0}|T_s|^2/N_s\)。在本稿所列尺度有
+
+\[
+\boxed{\quad
+\left|\sqrt{\mathcal E}-2\sqrt{\lambda_*\mathcal P_2}\right|
+\ll \sqrt{M_0},\qquad
+\lambda_*=\sum_q\nu_q(1-\nu_q)^2\sim\lambda .
+\quad} \tag{R1}
+\]
+
+它在真实样本上成立，不依赖独立素因子的假设、Dirichlet GRH 或对 \(n\) 的平均。关键是第 5 节对中心化余项的独立估计。仅从代数分解不能推出等价。
+
+## 2　固定的模型与量词
+
+令 \(n\) 沿充分大的偶数趋于无穷，\(B=\sqrt n\)，\(L=\log n\)。所有对数为自然对数。令
+
+\[
+\Sigma(n)=2\prod_{q>2}\left(1-\frac1{(q-1)^2}\right)
+\prod_{\substack{q>2\\q\mid n}}\frac{q-1}{q-2},
+\qquad M_0=\frac{n\Sigma(n)}{L^2}.
+\]
+
+乘积只取素数。这里的 \(M_0\) 约为家族文件中 \(M\) 的三倍，不能直接互换常数。记 \(\varphi\) 为欧拉函数，\(\mu\) 为 Möbius 函数，\(P^-\) 为最小素因子，\(\omega\) 为不同素因子数。
+
+对 \(\sqrt n\le s\le n^{2/3}\)、\((s,n)=1\)、\(P^-(s)>n^{1/6}\)，令 \(\mathcal C_s\) 为满足下列条件的 \((r,p,\ell,t)\)。前三者是与 \(n\) 互素的真素数，\(t\) 为正整数。
+
+\[
+\begin{gathered}
+rs+p\ell t=n,\qquad n/3\le rs\le 2n/3,\\
+n^{0.34}<r\le n^{0.38},\quad n^{0.45}<p\le n^{0.49},\\
+B/2<\ell\le B,\qquad B/(2p)<t\le B/p.
+\end{gathered}
+\]
+
+在每个配置上取 \(w=\log\ell/\log(n/p)\)，故 \(0<w\le1\)。令
+
+\[
+N_s=\sum_{\mathcal C_s}w\mu^2(t),\quad
+T_s=\sum_{\mathcal C_s}w\mu(t),\quad N=\sum_sN_s.
+\]
+
+空列或 \(N_s=0\) 的列在所有带分母的和中略去。设 \(Z=n^{1/1000}\)，
+
+\[
+\mathcal Q=\{q\text{ 素数}:L^2<q\le Z,\ q\nmid n\},\quad
+I_q(t)=1_{q\mid t},\quad \nu_q=1/q,\quad
+\lambda=\sum_{q\in\mathcal Q}\nu_q .
+\]
+
+由 [Mertens 估计，定理 1](https://terrytao.wordpress.com/2013/12/11/mertens-theorems/)，\(\lambda\sim\log L\)。被删的 \(q\mid n,\ q>L^2\) 的倒数和至多 \(O(1/(L\log L))\)。全篇求和指标 \(q\) 在涉及 \(\lambda,D_{s,q},C_{s,q}\) 时均取自 \(\mathcal Q\)。
+
+\[
+\begin{split}
+D_{s,q}&=\sum_{\mathcal C_s}w\mu^2(t)(I_q(t)-\nu_q)(-1)^{\omega(t)-I_q(t)},\\
+\mathcal E&=\sum_{s:N_s>0}\frac1{N_s}\sum_q\frac{|D_{s,q}|^2}{\nu_q}.
+\end{split}
+\]
+
+| 记号 | 原草案目标 |
+|---|---|
+| A | \(\sum_s\lvert T_s\rvert=o(M_0)\) |
+| 弱 B | \(\mathcal E=o(\lambda M_0)\) |
+| 强 B | \(\mathcal E\ll M_0\) |
+
+A 等于对所有可事后选择的实列权 \(|h(s)|\le1\) 要求相应总和一致为 \(o(M_0)\)。只允许 \(0\le h\le1\) 且只检验一个固定符号时，是更弱的单侧问题。
+
+## 3　拆出被重复测量的偏差
+
+对任意整数 \(t\)，包括非平方自由数，有
+
+\[
+\mu^2(t)(-1)^{\omega(t)-I_q(t)}=\mu(t)(1-2I_q(t)).
+\]
+
+定义 \(C_{s,q}=\sum_{\mathcal C_s}w\mu(t)(I_q(t)-\nu_q)\)。用 \(I_q^2=I_q\) 得
+
+\[
+\boxed{D_{s,q}=-2\nu_q(1-\nu_q)T_s-(1-2\nu_q)C_{s,q}.} \tag{R2}
+\]
+
+第一项沿所有 \(q\) 指向同一向量。它的加权平方范数为 \(4\lambda_*\mathcal P_2\)。这两个部分一般并不正交，不能直接把它们的能量相加。
+
+若能独立得到
+
+\[
+N\ll M_0,\qquad
+\sum_{s:N_s>0}\frac1{N_s}\sum_q\frac{|C_{s,q}|^2}{\nu_q}\ll M_0, \tag{R3}
+\]
+
+则三角不等式及反三角不等式给出 (R1)。下一节先说明逻辑后果，第 5 节证明 (R3)。
+
+## 4　反推与强弱分界
+
+由于 \(|T_s|\le N_s\)，有
+
+\[
+\mathcal P_2\le \sum_s|T_s|\le\sqrt{N\mathcal P_2}.
+\]
+
+将 (R1)、(R3) 与 \(\lambda\to\infty\) 合用，逐项得到
+
+\[
+\boxed{\mathrm A\iff \mathcal P_2=o(M_0)\iff \text{弱 B}.} \tag{R4}
+\]
+\[
+\boxed{\text{强 B}\iff\mathcal P_2\ll M_0/\lambda
+\quad\Longrightarrow\quad
+\sum_s|T_s|\ll M_0/\sqrt\lambda.} \tag{R5}
+\]
+
+反方向的定量损失须单独看。例如列总质量为 \(M_0\)，每列 \(T_s/N_s=\lambda^{-1/4}\) 的抽象数组满足 A，却有 \(\mathcal P_2=M_0/\sqrt\lambda\)。它只说明无速率的范数信息不足，不构成真实算术强 B 的反例。
+
+**审查边界。** 等价性不排除有人将来用新证明攻克 B。它排除了“观测数量增加本身已创造额外约束”的论据。若某个方法只证明 (R3)，则它对整体偏差的控制仍为零。
+
+## 5　独立证明中心化整除观测的上界
+
+本节是本次审查的技术部分。下文只用普通的矩形模双曲线计数和一个写出全部系数的筛上界。无须把真实整数当成独立样本。
+
+### 5.1　逐列二次型估计
+
+对非空列写 \(U_s=n\Sigma(n)/(sL^2)\)。对任意复数 \(b_0,(b_q)_{q\in\mathcal Q}\)，有
+
+\[
+\boxed{
+\sum_{\mathcal C_s} w\mu^2(t)
+\left|b_0+\sum_q b_q\frac{I_q(t)-\nu_q}{\sqrt{\nu_q}}\right|^2
+\ll U_s\left(|b_0|^2+\sum_q|b_q|^2\right).
+} \tag{R6}
+\]
+
+系数允许依赖 \(s,n\) 和该列的全部数据。这个估计不测量 \(\mu(t)\) 的正负。证明中完全可以把左边的 \(w\mu^2(t)\) 换成任意逐配置属于 \([0,1]\) 的权。
+
+由 \(r\) 的范围，非空列满足
+
+\[
+n^{0.62}/3\le s\le 2n^{0.66}/3.
+\]
+
+合并 \(e=pt\)。此时 \(B/2<e\le B\)，且 \(I_q(t)=1_{q\mid e}\)。每个 \(e\) 至多含一枚允许的 \(p\)，因为两枚这样的素数之积大于 \(B\)。给定 \(s,e,\ell\)，\(r=(n-e\ell)/s\) 已定。故映射到 \((e,\ell)\) 是单射。
+
+扩大到整个矩形
+\[
+\mathcal H_s=\{(e,\ell)\in(B/2,B]^2\cap\mathbb Z^2:e\ell\equiv n\pmod s\}.
+\]
+
+记 \(r'=(n-e\ell)/s\)。对每个素数 \(v\le Z\) 设
+\[
+J_v=1_{\{v\mid\ell\}\ \cup\ \{v\nmid n,\ v\mid r'\}}.
+\]
+
+若 \(v\mid n\)，只筛 \(\ell\)，避免额外损失一份 \(n/\varphi(n)\)。真实配置上所有 \(J_v=0\)。此处 \(s\) 没有 \(\le Z\) 的素因子。以下用 \(\Psi(e)=b_0+\sum_q b_q(1_{q\mid e}-\nu_q)/\sqrt{\nu_q}\)。
+
+### 5.2　矩形计数的主项模型与余项
+
+仅为了表达主项，对每个 \(v\le Z\) 取模 \(v\) 上独立均匀的两个坐标 \((E_v,H_v)\)，不同 \(v\) 之间也独立。用 \(E_v,H_v\) 代替 \(e,\ell\)，用 \(s^{-1}(n-E_vH_v)\) 代替 \(r'\)，相应的期望记为 \(\mathbb E_0\)。设
+
+\[
+g_v=\mathbb E_0 J_v=
+\begin{cases}
+2/v-1/v^2,&v\nmid n,\\
+1/v,&v\mid n.
+\end{cases}
+\]
+
+设 \(a\) 为 1、单个 \(q\) 或两个不同的 \(q\) 的积。设 \(k\le Z^2\) 平方自由，素因子均不超过 \(Z\)。对单项 \(1_{a\mid e}\prod_{v\mid k}J_v\)，其在 \(\mathcal H_s\) 上的和等于
+
+\[
+X_s\,\mathbb E_0\!\left[1_{a\mid e}\prod_{v\mid k}J_v\right]
++O\!\left((sZ^2)^{1/2}n^{o(1)}\right),\qquad
+X_s=(B/2)^2\frac{\varphi(s)}{s^2}. \tag{R7}
+\]
+
+这里模型中的 \(1_{a\mid e}\) 表示所有 \(q\mid a\) 的坐标 \(E_q=0\)。当 \(v\nmid n\) 时，\(v\mid\ell\) 与 \(v\mid r'\) 互斥。于是把 \(k=d_1d_2\) 分成要求 \(d_1\mid\ell\) 与 \(d_2\mid r'\) 的两组，要求 \((d_2,n)=1\)。若 \((d_2,a)>1\)，相应计数与模型概率均为零。其余分组令 \(e=au,\ \ell=d_1v'\)，得到
+
+\[
+uv'\equiv n(ad_1)^{-1}\pmod {s d_2}.
+\]
+
+模数与右端互素。这里允许 \(a\) 与 \(d_1\) 有公因子。只有 \(ad_1\) 与 \(sd_2\) 的互素性用于取逆。
+
+由 [Shparlinski《Modular Hyperbolas》，第 14 页式 (10)](https://arxiv.org/pdf/1103.2879#page=14)，模数 \(c\) 上的固定矩形、单位右端有计数主项 \(\varphi(c)XY/c^2\)，误差 \(O(c^{1/2+o(1)})\)。本处 \(c=sd_2\)，两边长各为 \(B/(2a)+O(1)\)、\(B/(2d_1)+O(1)\)，均小于 \(c\)，且趋于无穷。取整的额外误差为 \(O((B+1)/s)\)。使用 \((s,d_2)=1\)，每组主项为
+
+\[
+X_s\frac{1}{a d_1}\frac{\varphi(d_2)}{d_2^2}.
+\]
+
+该系数逐素数等于模型概率。分组数至多 \(2^{\omega(k)}=n^{o(1)}\)。这就证明了 (R7)，也说明主项模型中允许 \(I_q\) 和 \(J_q\) 相关。
+
+### 5.3　构造筛上界，并控制条件分布
+
+令
+\[
+h_v=\frac{g_v}{1-g_v},\quad
+X_v=\frac{g_v-J_v}{1-g_v},\quad
+G=\sum_{d\le Z}\mu^2(d)\prod_{v\mid d}h_v,\quad
+F=\frac1G\sum_{d\le Z}\mu^2(d)\prod_{v\mid d}X_v,\quad W=F^2 .
+\]
+
+此处 \(X_v\) 是一个局部随机变量，与 (R7) 的矩形体积 \(X_s\) 通过下标区分。真实配置上 \(F=1\)，所有位置上 \(W\ge0\)。在主项模型中，\(X_v\) 独立且均值为零，二阶矩为 \(h_v\)。不同平方自由指标的乘积正交，故
+
+\[
+\mathbb E_0 W=1/G. \tag{R8}
+\]
+
+下界 \(G\gg L^2/\Sigma(n)\) 可直接验证。取 \(y=Z^{1/10}\)，只用素数 \(v\le y\)。以 \(\prod_{v\mid d}h_v\) 为质量的完整乘积为 \(\prod_{v\le y}(1-g_v)^{-1}\)。在对应的概率分布下，
+
+\[
+\mathbb E\log d=\sum_{v\le y}g_v\log v\le 2\log y+O(1).
+\]
+
+所以 \(d\le Z\) 保留至少一半质量。由 Mertens 乘积，该完整乘积为
+\(\asymp(\log y)^2\prod_{v\mid n,\ v\le y}(1-1/v)\gg L^2/\Sigma(n)\)。
+最后一步用到 \(\Sigma(n)\asymp n/\varphi(n)\)，两者的比值由收敛的素数乘积夹住。
+
+控制 \(W\) 与单个观测之间的耦合是证明的关键。条件 \(J_q=1\) 使 \(X_q=-1\)。在 \(F\) 中，每个 \(q\nmid d,\ d\le Z/q\) 的项与 \(qd\) 项恰好相消，剩下 \(Z/q<d\le Z,\ q\nmid d\)。由剩下的正交和，
+\[
+\mathbb E_0(W\mid J_q=1)
+=\frac1{G^2}\sum_{\substack{Z/q<d\le Z\\q\nmid d}}\mu^2(d)\prod_{v\mid d}h_v
+\le\frac1G,\qquad
+\mathbb E_0(WJ_q)\le g_q/G. \tag{R9}
+\]
+
+在给定全部 \(J_v\) 后，各个 \(I_q=1_{E_q=0}\) 条件独立。由于 \(q\nmid n\)，直接计数得
+\[
+\mathbb P_0(I_q=1\mid J_q=0)=\frac1{q-1},\qquad
+\mathbb P_0(I_q=1\mid J_q=1)=\frac1{2q-1}.
+\]
+令 \(U_q'=(I_q-\nu_q)/\sqrt{\nu_q}\)。其条件方差为 \(O(1)\)，且
+\[
+|\mathbb E_0(U_q'\mid (J_v)_v)|^2\ll q^{-3}+J_q/q.
+\]
+由 (R8)–(R9) 以及 \(\sum_q(q^{-3}+g_q/q)\ll1\)，可得
+\[
+\sum_q\mathbb E_0\!\left[W\,|\mathbb E_0(U_q'\mid (J_v)_v)|^2\right]\ll 1/G.
+\]
+对条件均值使用 Cauchy，对条件方差使用条件独立性，并利用 \(W\) 只依赖 \(J_v\)，得到
+\[
+\mathbb E_0(W|\Psi|^2)\ll G^{-1}\left(|b_0|^2+\sum_q|b_q|^2\right). \tag{R10}
+\]
+
+### 5.4　把主项估计送回整数，核对所有幂次
+
+令 \(\|b\|^2=|b_0|^2+\sum_q|b_q|^2\)。将 \(F\) 展为 \(\sum_{d\le Z}\xi_d\prod_{v\mid d}J_v\)。对平方自由 \(d\)，有
+\[
+|\xi_d|=\frac{1}{G}\prod_{v\mid d}(1-g_v)^{-1}
+\sum_{\substack{k\le Z/d\\ (k,d)=1}}\mu^2(k)\prod_{v\mid k}h_v
+\le (d/\varphi(d))^2=n^{o(1)} .
+\]
+
+故 \(W\) 的系数绝对和至多 \(Z^2 n^{o(1)}\)，所用的最小公倍数不超过 \(Z^2\)。又因 \(\sum_q |b_q|\sqrt q\le(\sum_q q)^{1/2}\|b\|\ll Z\|b\|\)，展开 \(|\Psi|^2\) 并用 \(I_q^2=I_q\) 后，系数绝对和为 \(O(Z^2\|b\|^2)\)。所有单项均满足 (R7) 的条件。于是
+
+\[
+\begin{split}
+\sum_{\mathcal H_s}W|\Psi|^2
+&=X_s\mathbb E_0(W|\Psi|^2)+O\!\left(s^{1/2}Z^5 n^{o(1)}\|b\|^2\right)\\
+&\ll\left(\frac{n\Sigma(n)}{sL^2}+n^{0.335+o(1)}\right)\|b\|^2.
+\end{split}
+\]
+
+| 来源 | 指数上界 |
+|---|---:|
+| 模数 \(sd_2\) 的平方根 | \(0.330+0.001\) |
+| 筛平方的两次展开 | \(0.002\) |
+| 整除观测的二次型 | \(0.002\) |
+| 余项合计 | \(0.335+o(1)\) |
+| \(n/s\) 的最小指数 | \(0.340\) |
+
+余量 \(0.005\) 足以吸收固定对数因子。回到真实配置使用单射、\(W=1\)、非负性，得到 (R6)。
+
+**适用边界。** 若 \(s\ll n^\sigma\)、筛与观测同取 \(Z=n^\xi\)，这里的充分条件是 \(3\sigma/2+5\xi<1\)，还须保证单射、区间长度和互素条件。它在 \(\sigma=2/3\) 处不成立。不能把本证明直接覆盖到原家族的一切边界。
+
+### 5.5　对偶与总量
+
+取 \(b_0=1,b_q=0\) 得 \(N_s\ll U_s\)。若写 \(d\rho_s=w\mu^2(t)\) 表示配置上的有限测度，对任意函数 \(g\)，(R6) 的对偶给出
+\[
+\sum_q\frac{\left|\int g(I_q-\nu_q)\,d\rho_s\right|^2}{\nu_q}
+\ll U_s\int|g|^2\,d\rho_s.
+\]
+取 \(g=\mu(t)\)，左边即为 \(\sum_q|C_{s,q}|^2/\nu_q\)，右边为 \(O(U_s N_s)\)。每个允许的 \(s\) 至多有三个素因子，按重数计。Mertens 估计给出
+\[
+\sum_{s}\frac1s\le
+\sum_{j=1}^3\left(\sum_{n^{1/6}<v\le n^{2/3},\ v\ {\rm prime}}\frac1v\right)^j\ll1.
+\]
+因此 \(\sum_s U_s\ll M_0\)，完成 (R3) 和 (R1)–(R5) 的证明。全程无须逐列正下界。
+
+原草案中的
+\[
+\mathcal V=\sum_s\int\left|\sum_q(1-2\nu_q)I_q-\lambda\right|^2\,d\rho_s
+\]
+也满足 \(\mathcal V\ll\lambda M_0\)。在 (R6) 取 \(b_q=(1-2\nu_q)\sqrt{\nu_q}\)，\(b_0=-2\sum_q\nu_q^2\) 即可。由此可见，基础质量和方差估计同时成立，仍未触及 \(T_s\) 的整体符号偏差。
+
+## 6　反例、失效机制和可复用部分
+
+### 6.1　独立数组上的奇偶改权
+
+取独立 Bernoulli 变量 \(I_q\)，概率为 \(\nu_q\)。令 \(\chi=\prod_q(1-2I_q)\)，改权为
+\[
+dP_\varepsilon=\frac{1+\varepsilon\chi}{1+\varepsilon b}\,dP,\qquad
+b=\prod_q(1-2\nu_q),\quad 0<|\varepsilon|<1.
+\]
+给定 \(Y_q=\prod_{v\ne q}(1-2I_v)\)，独立模型上精确有
+\[
+\mathbb E_\varepsilon\chi=\frac{b+\varepsilon}{1+\varepsilon b},\qquad
+\mathbb E_\varepsilon[(I_q-\nu_q)Y_q]
+=\frac{-2\varepsilon\nu_q(1-\nu_q)}{1+\varepsilon b}.
+\]
+所以单位总质量的能量等于 \(4\varepsilon^2\lambda_* /(1+\varepsilon b)^2\)。对任意固定个数的坐标，边际密度的改变只含未观测坐标的乘积均值，随 \(\lambda\to\infty\) 趋零。任何只依靠这类低阶近似独立性或有界密度上盖的证明，必须解释怎样排除这个样本。这个反例属于抽象概率空间，不能据此反驳真实整数上的 A。
+
+### 6.2　为何对相关量再中心化也无助于 A
+
+把 (R2) 中已知的 \(T_s\) 分量减掉，剩余能量由 (R3) 自动控制。即使把每个配置上的 \(\mu(t)\) 替换为任意有界符号，保持测度 \(w\mu^2(t)\) 不变，该界也成立。因此单独改良这部分的常数、重复切分小模数或增加观测数，都缺少对总偏差的必要输入。
+
+可以保留的独立成果是 (R6)。它允许在有模双曲线约束、两个素数筛选条件和不等列长的样本中，对任意中心化整除线性组合做统一二次型估计。其用途是排除某类虚假放大、控制筛后观测的方差。是否具有文献意义上的新颖性须另查。它没有给出 Möbius 符号相消。
+
+### 6.3　V1 与原型的连接只走了一小段
+
+在第六轮原型〔W16782〕中取当前端点，写 \(D=B/p,\ e=pd,\ D/2<d\le D\)，并取 \(B/2<\ell\le B\)。因 \(e>B/2\)，原型的 \(e\mid p'd'\le B\) 只能有 \(p'd'=e\)。允许的 \(p'\) 唯一，且从 \(pd\ell\) 去掉其他任意一枚素因子都不能留下不超过 \(B\) 的因子（\(d\gg n^{0.01}\)）。故合并后的系数确为 \(w\mu(d)\)。
+
+将 \(K_pK_\ell\) 展开并只取两个整除指示同时出现的一项，令 \(n-rs=p\ell t\)。因 \(d\le n^{0.05}\) 与 \(rs,p,\ell\) 均互素，对平方自由 \(d\) 有
+\[
+\mu(d)K_d(rs;n)=\sum_{\substack{ab=d\\a\mid t}}\frac{\mu(a)}{\varphi(b)}.
+\]
+当 \(D/2<t\le D\) 时，区间 \(D/2<d\le D\) 内的 \(b=1\) 项只可能是 \(a=t\)，给出 \(\mu(t)\)。这核对了 A 的来历。尚余 \(b\ge2\) 的配套项、其他 \(t\) 范围、单个整除指示、零个整除指示及其他导子区。带符号的不同项可以抵消。不得把 A 当作 27305a 的等价命题，也不得认为其成立已经改善了家族常数。
+
+## 7　核验记录和改版建议
+
+- **已直接检查**　(R2) 的两值代数、真实配置到矩形的单射、\(q\mid n\) 的局部修正、\(a\) 与 \(d_1\) 可重合、\(a\) 与 \(d_2\) 冲突时归零、矩形底数与幂次预算、空列与 \(N_s=0\)。
+- **有限复算**　下面的 Python 代码已用有理数与整数运行通过。检查 6 个局部素数、64 个筛状态、49 个模双曲线点及 352 种分组。它检查代数和计数分组，不检验渐近误差，也不证明 A 或 B。
+- **未完成的验证**　未开展独立多人复证、完整文献优先权审查或形式化。所有“证明”均指当前文档内的数学论证。
+- **改版决策**　撤回“B 提供另一把独立钥匙”的立项理由。改用同一 \(n\) 下不同余因子尺度之间的真实计数比较，先交付独立的相关估计，再讨论奇偶相消。详见正式研发任务书〔W42042〕。
+
+### 附录　可复算的有限检查
+
+Python 3.9 以上，无外部依赖，直接运行下面的代码。玩具参数只用于检验有限恒等式，故不要求符合渐近区间。
+
+~~~python
+from fractions import Fraction as F
+from itertools import product, combinations
+from math import prod, gcd
+P = (2, 3, 5, 7, 11, 13)
+n, s, z = 25600, 167, 13
+Q = [q for q in P if n % q]
+g = {v: F(2*v-1, v*v) if n%v else F(1, v) for v in P}
+for v in P:
+    cells = [(int(l%v==0 or (n%v!=0 and (n-e*l)%v==0)), e==0)
+             for e in range(v) for l in range(v)]
+    assert F(sum(j for j,i in cells), v*v) == g[v]
+    if v in Q:
+        for b, den in [(0,v-1), (1,2*v-1)]:
+            assert F(sum(i for j,i in cells if j==b),
+                     sum(j==b for j,i in cells)) == F(1,den)
+sets = [tuple(v for v,b in zip(P,bits) if b)
+        for bits in product((0,1), repeat=len(P))]
+G = sum(prod(g[v]/(1-g[v]) for v in A) for A in sets if prod(A)<=z)
+ew = F(0)
+ewj = {v:F(0) for v in P}
+for A in sets:
+    prob = prod(g[v] if v in A else 1-g[v] for v in P)
+    X = {v:(g[v]-int(v in A))/(1-g[v]) for v in P}
+    W = (sum(prod(X[v] for v in E) for E in sets if prod(E)<=z)/G)**2
+    if not A:
+        assert W == 1
+    ew += W*prob
+    for v in A:
+        ewj[v] += W*prob
+assert ew == 1/G
+assert all(ewj[v] <= g[v]/G for v in P)
+H = [(e,l) for e in range(81,161) for l in range(81,161)
+     if (n-e*l)%s == 0]
+count = 0
+for a in [1]+Q+[x*y for x,y in combinations(Q,2)]:
+    for A in sets:
+        if prod(A)>z*z:
+            continue
+        lhs = sum(e%a==0 and all(l%v==0 or
+                  (n%v and ((n-e*l)//s)%v==0) for v in A) for e,l in H)
+        rhs = 0
+        for E in sets:
+            if not set(E)<=set(A):
+                continue
+            d2, d1 = prod(E), prod(A)//prod(E)
+            if gcd(d2,a*n)!=1:
+                continue
+            c = s*d2
+            b = n*pow(a*d1,-1,c)%c
+            rhs += sum(u*v%c==b for u in range(80//a+1,160//a+1)
+                       for v in range(80//d1+1,160//d1+1))
+        assert lhs == rhs
+        count += 1
+for q in Q:
+    u = F(1,q)
+    for i,sign in product((0,1),(-1,1)):
+        assert sign*(i-u)*(1-2*i)==-2*u*(1-u)*sign-(1-2*u)*sign*(i-u)
+print("local primes, sieve states, rectangle points, partitions:",len(P),len(sets),len(H),count)
+~~~
+
+预期输出为 `local primes, sieve states, rectangle points, partitions: 6 64 49 352`。

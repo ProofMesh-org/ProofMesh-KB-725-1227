@@ -1,0 +1,723 @@
+# frg07　低代价奇偶表通过哪些近全级检验
+
+本地纸面推导。接 s08_density §9〔W09234〕 的截断更新核、frr06_roughflip §3〔W11667〕 的归并与 frr06_allrows〔W11654〕 的真行法。对 chair/06〔W08508〕 和 chair/07〔W08509〕 的量词作区分。下文允许 Dirichlet GRH。
+
+## 1　同一张表与两个层次
+
+固定 $0<\zeta<1,\ |\theta|\le1$，对每个 $X<N\le2X$ 的偶数用唯一二倍段 $X=2^j$。写
+\[
+ L=\log X,\quad H=\log L,\quad W_X=L^\zeta,\quad
+ W_N=(\log N)^\zeta,\quad I=[N/3,2N/3]\cap\mathbb Z,
+ \quad B_N=\frac{|I|\Sigma(N)}{W_N^2},\quad M_N=\frac{|I|\Sigma(N)}{(\log N)^2}.
+\]
+取充分大 X。存在同一张对称表 $0\le1+\Delta_N\le2$，只改中央单位边 $x+y=N,\ x\in I,\ (x,N)=1$，对每个 N 有
+\[
+ \boxed{\displaystyle
+       \sum_{x\in I}|\Delta_N(x,N-x)|
+        =(|\theta|e^{-2\gamma}+o(1))B_N
+                 \left(\frac{\log H}{\log\log H}\right)^2.}       \tag{1}
+\]
+在两端每枚素因子均超过任意固定 $N^\kappa$ 且两端均平方自由的中央单位边上，逐边 $\Delta_N=\theta\lambda(x)\lambda(y)+o(1)$，误差一致。下列两个层次同时成立。
+
+1. 原 06d 的 D6〔W01778〕 对这一个固定 $\zeta$ 及更短的模数范围按其原先**平均**量词成立，包括两向、平方自由开关和按模预列的全部菜单。推导同 s08。改变 $\zeta$ 到更长模数范围时要重新构表。§13 及 §14 恰给同表扩模会失败的例子，勿与 lead_normal〔W09965〕 的同表全 $\zeta$ 量词混用。
+2. 设
+\[
+ D_{b,e}(g;N)=\sum_{h\le Ne^{-W_N}}\tau(h)^b
+       \sup_{I'\subset I}\left|
+       \sum_{\substack{x\in I'\\h\mid x}}\Delta_N(x,N-x)
+                    \mu^2(x)^e\,g(N-x)\right|,\qquad e=0,1 ,
+\]
+其中 $I'$ 为区间。对任意固定 $b,A>0$，除至多
+\[
+   X^{1/3}L^{O_{b,A,\zeta}(1)}
+\]
+个 N，两向同时有 $D_{b,e}(g;N)\ll XL^{-A}$，可取下列全部源。
+   * $\Lambda$、$V_\alpha=\mu*n^{-\alpha}$、$|V_\alpha|$，$0\le\alpha\le1$。允许逐 N 选参数。
+   * 真素数 $P$、真半素数 $S_J$，短端指数区间 $J\subset[1/4,1/2]$ 可逐 N 选。还可取下文 §3 的固定有限阶素数权。
+   * 在第 2 层，任一预先固定的至多 $L^C$ 份共同右权，若在平方自由粗数上能解成 §3 的形式，可在各 h 分别选。对上面两个连续参数族，§7 用网格也允许逐 h 选。
+
+第 2 层的例外数只适用于列明的源类，隐常数也依赖相应菜单和变差幂。下文不把这一例外数用于每模任意预设表，更不允许看完某个 N 后按每个 y 自选子集。原单位表的真算术结论也须独立输入。证明先在 §§4–7 得较松的 $X^{1/3}\exp(O(H^3))$，§8 收紧为上述固定对数幂。§4 的采样式也可直接按 §12.2 的合并法做。
+
+## 2　阶乘截尾的常数
+
+令 D 是满足 $(D+2)/(D-1)!\le 1/(H\log^4 H)$ 的最小整数 $D\ge3$。Stirling 公式给
+\[
+   D\sim\frac{\log H}{\log\log H},\qquad
+   r=(1-1/\log H)W_X/D,\qquad z=e^r,\qquad J_*=\lceil H\log H\rceil .
+\]
+取 Dickman 函数 $\rho$，在 $[0,1]$ 上等于 1，负轴上等于 0，$u>1$ 时 $u\rho'(u)=-\rho(u-1)$。按 s08 §9.1〔W09234〕 令
+\[
+ k_0(u)=1_{u\ge1}\rho(u-1)/u,\qquad
+ k=k_0 1_{u\le D}/(1-\rho(D)),\qquad
+ a(u)=u\sum_{j\ge1}k^{*j}(u)/j .
+\]
+由 $a=uk+k*a$、完整核的解 $1_{u\ge1}$ 及每个单位区间上的更新测度至多 1，
+\[
+ \delta=\sup_{u\ge1}|a(u)-1|\ll (D+2)/(D-1)!,
+ \qquad \operatorname{Var}_{[0,t]}a\ll1+t .
+\]
+所以 $J_*\delta=o(1)$。定义
+\[
+ F(n)=\mu^2(n)1_{P^-(n)>z}\prod_{p\mid n}[-a(\log p/r)],\qquad
+ F_*(n)=F(n)1_{\omega(n)\le J_*},\qquad
+ \Delta_N(x,y)=\frac{\theta F_*(x)F_*(y)}{(1+\delta)^{2J_*}}
+                                                               \tag{2}
+\]
+于所述单位边，其余取零。由此幅度限制对 $|\theta|=1$ 同样成立。
+
+核对 s08 §§9.3–9.5〔W09234〕 需要改变的三个量。
+
+* 当 $S\gg e^{W_X}$、$S\le4X$ 时，保留
+\[
+ \sup_{\xi\in\mathbb R}\left|\sum_{n\le S}F(n)e(\xi n)\right|
+             \ll_A S L^{-A}.                                    \tag{3}
+\]
+  卷积指数恒等式 $\exp_*(-\sum_{j\ge1} k^{*j}/j)=\delta_0-k$ 给主弧主项上界 $e^{rD}=e^{W_X-W_X/\log H}$。相对 S 的节省超过任意负对数幂。其余项仍用 $\log z\ge L^{\zeta/2}$、总变差 $O(L)$ 及 $|F|\le\tau$。这里只用 $S$ 大于 $e^{W_X}$ 的固定倍数，不把旧稿较宽的下端 $e^{W_X/2}$ 照搬。
+* $2^{-J_*}L$ 仍比任意负对数幂小，截断、删非单位与粗数正平方因子时，逐 N 合并至固定除数矩再用 Cauchy 即可。故第 1 层按原 Parseval 证明成立。原 D6 跨二倍段时 $T<N\le2T,\ X<N\le2X$ 蕴含 $(\log T)^\zeta=W_X+O(1)$。
+* 双端粗数计数按 Bonferroni 至 $2J_*$，舍入总额 $\ll(2z)^{2J_*+1}=X^{o(1)}$。主项截尾由 $(C H)^{2J_*}/(2J_*)!$ 控制。Mertens 乘积为 $(e^{-2\gamma}+o(1))\Sigma(N)/r^2$，结合 $J_*\delta=o(1)$ 给 (1) 和逐边结论。
+
+下文专证第 2 层。
+
+## 3　右权的有序素因子展开
+
+固定 $w\in C_c^\infty((1/5,3/2))$，在 $[1/3,4/3]$ 恒为 1。以下 $y\asymp X$ 都在此支撑内。先处理在平方自由粗数上满足
+\[
+       F_*(y)g(y)=
+       \sum_{j=1}^{J_*}\frac{b_j}{j!}
+          \sum_{\substack{p_1\cdots p_j=y\\p_i>z}}
+                       \prod_{i=1}^j v_{j,i}(p_i)                 \tag{4}
+\]
+的右权。右端按有序元组计。假定 $|b_j|\le L^{C_0}$，各 $v_{j,i}$ 在 $(z,2X]$ 的上界为固定常数 $C_0$，总变差 $\le L^{C_0}$。将权延长至实区间时用满足此条件的任一预设延长。只需 (4) 在平方自由粗数上成立，其余位置 $F_*(y)g(y)=0$，本稿实际使用 $|g(y)|\ll L^{C_0}\tau(y)^{C_0}$。允许固定对数幂个这样的展开相加。
+
+例如 $V_\alpha$ 取 $v(p)=-a(\log p/r)(p^{-\alpha}-1)$，$|V_\alpha|$ 将末因子改为 $1-p^{-\alpha}$。真素数只保留 $j=1$，$\Lambda$ 把 $\log p/L$ 并入 v，取 $b_1=L$。真半素数指数下端阈值 $p_{\min}>t$ 把两枚素数均限于 $p>t$ 后取差，即得任意 J。固定多枚素因子的矩形权可按有序表示再作有限包含排除。每种源的变差界由 §2 给出。
+
+令 f 为 (4) 右端乘 $w(y/X)$，暂允许所有重复因子。若 $\prod p_i=\prod p^{e_p}$，该处总权至多
+\[
+ L^{C_0}\prod_{p}\frac{C_0^{e_p}}{e_p!}
+                 \ll L^{C_0}\tau(y)^{C_1}
+\]
+（$C_1$ 只依赖 $C_0$），因此 $\sum_y|f(y)|^j\ll_j XL^{C_j}$ 对每个固定 j 成立。重复记录仅出现在 $O(X/z)$ 个 y 上，由除数矩便可在最终结论中恢复原权。
+
+将 (4) 的第一枚素数换成 $dt/\log t$，其余仍为真实素数，得到密度
+\[
+ V(y)=w(y/X)\sum_{j=1}^{J_*}\frac{b_j}{j!}
+  \sum_{\substack{p_2,\ldots,p_j>z\\ d=p_2\cdots p_j}}
+   \left(\prod_{i=2}^j v_{j,i}(p_i)\right)
+ \frac{v_{j,1}(y/d)1_{z<y/d\le2X}}{d\log(y/d)} .
+\]
+这里 $j=1$ 时 $d=1$。按 $\sum_{z<p\le2X}1/p\le C H$ 与阶乘求和，$\|V\|_\infty+\operatorname{Var}V\ll L^C$。取固定非负单位质量光滑核，在 $y/X$ 上按宽 $\exp(-H^3)$ 平滑 V 得 W。其支撑仍在固定正比例窗，且
+\[
+ \|W\|_\infty+\operatorname{Var}W\ll L^C,\quad
+ \|W-V\|_1+\|W-V\|_2^2\ll XL^C e^{-H^3},
+ \qquad X^j\|W^{(j)}\|_\infty\ll_j e^{O_j(H^3)}.                   \tag{5}
+\]
+两范数取实轴测度。此处 W 不同于 $W_X,W_N$。
+
+## 4　保留多重素因子的采样式
+
+取
+\[
+ Q=e^{H^5},\quad R_Q(y)=\sum_{q\le Q}\mu(q)c_q(y)/\varphi(q),
+ \quad G(y)=f(y)-W(y)R_Q(y).
+\]
+$G$ 在整数上有固定次矩 $\ll XL^{O(1)}$，因 $|R_Q(y)|\le \tau(y)L^C$ 于正支撑。证明对 $m\ll X,\ 0<\sigma\le1/2$ 一致有
+\[
+ \int_{\|m\alpha\|\le\sigma}|\widehat G(\alpha)|^2\,d\alpha
+    \ll e^{O(H^3)}(m+X\sigma)+Xe^{-H^3/2}.                     \tag{6}
+\]
+这里及下文使用 $X$ 足够大。$z$ 大于 $\exp(H^D)$ 对每个固定 D 都成立。先删去 $(y,m)>1$ 的 f 记录。该部分只能含某个 $p>z,\ p\mid m$，总位置数 $O(XL/z)$。全圆 Parseval 的平方费用 $\ll XL^C/\sqrt z$。
+
+令 $T=1+X\sigma/m,\ q_b=m/(b,m)$。对余下的单位部分 $f_m$ 把中心 $V_m$ 定义为 V 中保留 $(d,m)=1$ 的部分。按缺一枚 $p\mid m$ 的调和和及 §3 的阶乘，
+$\|V-V_m\|_\infty+\operatorname{Var}(V-V_m)\ll L^C/z$。以下是关键估计。
+\[
+ \sum_{b\bmod m}\int_{-T}^T
+ \left|\widehat{f_m}(b/m+t/X)
+       -\frac{\mu(q_b)}{\varphi(q_b)}
+                 \widehat{V_m}_{\mathbb R}(t/X)\right|^2dt
+       \ll Xe^{O(H^3)}(mT+X/z).                                  \tag{7}
+\]
+
+按 $p_i\asymp P_i$ 作二倍段细分，只留 $2^{-j} X\ll\prod P_i\ll X$ 的盒。盒数 $\le(CL)^{J_*+1}=\exp(O(H^3))$，因 $J_*=O(H\log H)$。对与 w 相交的连续中心使用相同盒，第一枚素数的实积分同样切分。按 w12/synthesis §8 (15)〔W11959〕 的单位群 Parseval，给定角色 $\chi\bmod m$，其对数坐标 Mellin 变换在 $\xi$ 处为
+\[
+ {\cal T}_{\chi}(\xi)=X^{-i\xi}
+ \prod_{i=2}^j\left(\sum_{p_i}v_{j,i}(p_i)\chi(p_i)p_i^{i\xi}\right)
+ \left(\sum_{p_1}v_{j,1}(p_1)\chi(p_1)p_1^{i\xi}
+  -1_{\chi=\chi_0}\int v_{j,1}(v)v^{i\xi}\frac{dv}{\log v}\right).
+\]
+每笔和与积分只在相应盒内。$|\xi|\le X^{20}$ 时，按 GRH 扭曲素数定理及分部求和，末括号 $\ll\sqrt{P_1}L^C$，删去 $p_1\mid m$ 的 $O(L)$ 项亦可付。对非主角色每一枚均有此界，故
+\[
+       |{\cal T}_{\chi}(\xi)|^2\ll X e^{O(H^3)}
+                       \qquad(\chi\ne\chi_0).
+\]
+
+对主角色，把前 $j-1$ 个离散因子合并为 d 轴，长至多 $A_0\ll 2^j X/P_1$，每 d 的系数不超过 $(j-1)!C_0^{j-1}\le e^{O(H^3)}$。对 $1\le T'\le X^{20}$，均值定理或直接展开得
+\[
+ \int_{-T'}^{T'}|{\cal T}_{\chi_0}(\xi)|^2d\xi
+ \ll P_1 L^C (T'+A_0 L) A_0 e^{O(H^3)}
+ \ll X e^{O(H^3)}(T'+X/z).
+\]
+展开证明用 $|\log(d/d')|^{-1}\le A_0/|d-d'|$。主角色只有一份，因此求和至全部角色后，$X/z$ 不乘 m。再按 frg07_half §3 (5)〔W09931〕 先用对数轴 Plancherel、乘 $w$、再用实轴加法 Plancherel，$|\xi|\le C T$ 的代价如上。更高处相位非驻，按二倍层和固定高次分部积分，用相同均方，$X^{20}$ 以上直接用总质量 $\ll Xe^{O(H^3)}$。由单位群到全加法分子只乘 $m/\varphi(m)$，故得 (7)。这里末括号的主角色减项按单位群均匀分配，故在加法频率 b 上正是 (7) 的 Ramanujan 平均。
+
+由 $d\alpha=dt/X$，(7) 给 (6) 右端第一项及可忽略项。把 $V_m$ 换成 W 的全实轴平方费用由 (5) 及 $\sum_{q\mid m}\mu(q)^2/\varphi(q)=m/\varphi(m)$ 上盖。丢去 $q_b>Q$ 的中心至多损失
+\[
+ XL^C\sum_{q\mid m,\ q>Q}\frac{\mu(q)^2}{\varphi(q)}
+             \ll Xe^{-H^3}.
+\]
+确由 $\beta=1/H$ 的 Rankin，右侧乘积至多
+$Q^{-\beta}\exp(O(\sum_{p\mid m}p^{-1+\beta}))$。在 $p\le L^2$ 上括号内的和 $\ll H$，大于 $L^2$ 时用 $\omega(m)\ll L$。同样尾界适用于以下只要分母为 Q 或 $Q^{1/2}$ 的位置。最后 $q_b\le Q$ 与 $WR_Q$ 的同中心 Poisson 主项相消，异中心按 w12 (15) 后〔W11959〕 的分层计数，因 $Q^2\ll X$ 且 (5) 有任一固定阶导数，支出 $(m+X\sigma)e^{O(H^3)}$。故 (6) 成立。
+
+## 5　真素数行，只在右侧使用多轴输入
+
+对 §3 每个固定右权有，除 $X^{1/3} e^{O(H^3)}$ 个 N 外，
+\[
+ \sum_{\substack{k\le 3X/z\\ (k,N)=1}}\tau(k)^b
+   \sup_{I'\subset I}\left|
+       \sum_{\substack{p\ {\rm prime},\ p\nmid N\\kp\in I'}}
+                         f(N-kp)
+     -\frac{\Sigma(Nk)}k\int_{I'}\frac{W(N-x)}{\log(x/k)}\,dx
+                     \right|\ll_{b,A}XL^{-A}.                    \tag{8}
+\]
+逐项核对 frr06_allrows §§2–5〔W11654〕 的四个入口。下文 $Y_0=X^{1/3},\,R=e^{H^6}$，全体短素轴下限换为 R。最后真实 p 轴的下端 $\gg z$ 远大于 R。
+
+**短素数。** 对 $R\le U\ll Y_0,\ mU\ll X$，(6) 按 $\sigma\ge1/U$ 加倍求和给
+\[
+ \int |\widehat G(\alpha)|^2\min(U,\|m\alpha\|^{-1})\,d\alpha
+          \ll X(e^{O(H^3)}+Ue^{-H^3/2}).
+\]
+取任意 s 个目标 E，共同短素数权 $|c_p|\le1$。照 frr06_quasi §2〔W11666〕 用高谱阈值 $XU$，有
+\[
+ \frac1{XU}\sum_{N\in E}\sum_{j\asymp X/U}
+       \left|\sum_{p\asymp U}c_p G(N-jp)\right|^2
+            \ll \sqrt{sU}L^C+sL^{-A'} .                         \tag{9}
+\]
+p 和只取素数，$A'$ 可任意固定。高谱两笔分别为 $I_1\ll XU L^C$ 及
+\[
+ I_2\ll XL^C\{s U^2+
+             s^2(e^{O(H^3)}+Ue^{-H^3/2})\}.
+\]
+对异目标 $jp'=N-N'$ 先限 $p'$ 是素数，重数 $\ll L$，余 p 补至全整数后用上式。故取平方根后异目标支出
+$\ll s L^C(e^{O(H^3)}/\sqrt U+e^{-H^3/4})$。低谱只用 G 的二四矩与 $\|G\|_\infty\ll X^{o(1)}$，沿同稿 (5)–(6) 的非负差权，费用不变。所需任何预定对数幂下端均小于 R。区间上确界用 frg07_half §3〔W09931〕 的共同 Fourier 包络，先取较高 $A'$。
+
+**长整数。** 对 $V_0\gg Y_0,\ j\asymp K_0=X/V_0$，单位类 $b'\bmod j$ 上令 $E_j^*(b')$ 为 f 的区间等差和删去主角色后的绝对上确界。非单位类令其为零。由 (7) 证明中非主扭曲逐角色界及 frg07_1r §3〔W09920〕 的半整数 Fourier 包络，
+\[
+   \sum_{b'\bmod j} E_j^*(b')^2\ll X e^{O(H^3)},\qquad
+   \sup_{b'} E_j^*(b')\ll V_0 e^{O(H^3)} .
+\]
+后式也可直接用 $|f|\le L^{C_0}C_0^{J_*}$。主角色区间和替为 $\int W$ 的误差 $\ll Xe^{-H^3/2}$。具体先删 $p\mid j$ 的粗数记录，绝对费用由 §4 的位置数和除数矩支付。再将第一轴按素数定理换为 $\int dt/\log t$，给定 d 的误差 $\ll L^C\sqrt{X/d}$。由 $d\ll X/z$ 及 §3 的阶乘加权倒数和，总额 $\ll XL^C/\sqrt z$。最后用 (5)。除 $\varphi(j)$ 的误差 $\ll V_0 e^{-H^3/3}$。
+
+当 $1<(j,N)\le T_0=e^{C_2 H^2/\log H}$，因 $T_0<z$，有 $f(N-j\ell)=0$。对 $(j,N)\le T_0$，将 $W R_Q$ 的整数 $\ell$ 和恢复为 $1_{(j,N)=1}\int W/\varphi(j)$，$q\nmid j$ 的几何和至多 $Q L^C$，$q\mid j$ 的超出 Q 的系数由 §4 末的 Rankin 界乘 $T_0$ 支付。变差及端点取整用 (5)。因此
+\[
+ \sup_{\mathcal J}\left|\sum_{\ell\in\mathcal J}G(N-j\ell)\right|
+              \le E_j^*(N\bmod j)+O(V_0e^{-H^3/4}).
+\]
+
+同一 $j,b'$ 的目标重数平方和 $\ll K_0s+s^2X^{o(1)}$，在 j 和类上求和。用 Cauchy 与上述两界，
+\[
+ \frac1{XV_0}\sum_{N\in E}
+      \sum_{\substack{j\asymp K_0\\(j,N)\le T_0}}
+     \sup_{\mathcal J\subset [V_0,2V_0]}
+     \left|\sum_{\ell\in\mathcal J}G(N-j\ell)\right|^2
+  \ll e^{O(H^3)}\frac{\sqrt{sX}}{V_0}
+        +X^{o(1)}\frac{s}{\sqrt{V_0}}+se^{-H^3/3}.             \tag{10}
+\]
+第二项的小幂只乘 $s/\sqrt{V_0}$，第一项的损耗明确有上界。
+
+**原 p 轴长于 $Y_0$。** 按 frr06_allrows §4〔W11654〕 对 p 轴作三阶 Heath-Brown 展开。遇长于 $Y_0$ 的自由整数轴就用 (10)，先对其余乘积作 Cauchy 并同原商合为 j。支付 $\tau(j)>L^{C_3}$ 或 $(j,N)>T_0$ 的代价只用固定除数矩与 G 的矩，$C_2,C_3$ 可随任何固定对数精度调大。若无长自由轴，从第一条含素数 $\ge R$ 的轴抽其最大素因子，使用 (9)。所有轴均 R 光滑的剩余项仍可删去，因为
+\[
+ \#\{n\asymp P:P^+(n)\le R\}
+ \ll P^{1-1/H^6}\prod_{p\le R}(1-p^{-1+1/H^6})^{-1}
+ \ll P\exp(-c L/H^6),\qquad P\gg X^{1/3}.
+\]
+这里 $\log R=H^6$。变换后没有随 R 成正幂增长的权。两式给出该稿 (8) 的右侧改为
+$e^{O(H^3)}\sqrt{sY_0}+sL^{-A'}$。故任一预定负对数门槛的例外数 $\ll X^{1/3}e^{O(H^3)}$。
+
+**恢复中心。** 对 $P\gg z$ 的原 p 轴，用 frr06_allrows §5〔W11654〕 的加法大筛。固定 p 子区间后，将 $W(N-kp)$ 乘固定中心窗作 $\log(kp/X)$ 变量的 Fourier 分离，(5) 给总质量 $\le e^{O(H^3)}$。超过 $X^5$ 的频率按高次分部积分舍去。原稿用 $Q=X^{1/5}$ 支付尾项，此处不能套用 $X^{o(1)}/Q$，而用
+\[
+ \sum_{q>Q}\frac{\mu(q)^2|c_q(Nk)|}{\varphi(q)^2}
+ \le Q^{-1/H}\prod_{p}
+       \left(1+\frac{p^{1/H}(p,Nk)}{(p-1)^2}\right)
+ \ll e^{-H^4/2}.
+\]
+因 $Nk\ll X^2$，同 §4 的分割即得。归一平方费用至多
+\[
+      e^{O(H^3)}(1/P+Q^2/X)+O(e^{-H^4/3}).
+\]
+若 $p\mid N$，删去的 f 记录及 $WR_Q$ 记录分别按 $|f|\le e^{O(H^3)}$ 与 $\tau(N-kp)\le 2\tau(N/p-k)$ 支付。由 $P\gg z$，费用小于预定负对数幂。固定区间到逐 k 区间可对 $p/P$ 作宽 $L^{-D_1}$ 的网格，先对格点并集使用上述平方界。边带费即使 f 有符号也能按计数与二矩控制，详见下一节。综上得 (8)。
+
+## 6　后选边带与左侧归并
+
+对每个 k 事后所挑的 p 边带，长度 $\ll P L^{-D_1}$，共 $\ll(X/P)(1+PL^{-D_1})$ 个记录。每个 $x=kp$ 至多 $\tau(x)$ 笔。因此
+\[
+ \sum_{k\asymp X/P}\tau(k)^b
+       \sum_{\text{边带 }p}|f(N-kp)|
+   \ll X L^C (1/P+L^{-D_1})^{1/2}
+\]
+由 Cauchy 及固定除数矩成立，对 $WR_Q$ 亦然。中心积分的边带用 (5) 的上界。这里只需一次绝对和，故先在固定网格端点将平方界转成一次界，$D_1$ 与原始 $A'$ 依次选足。至此 (8) 的上确界已核实。
+
+现在把 (8) 归并。以未截断 F 替换左 $F_*$、右侧换成 f，误差由 §§2–3 付清。写 $x=hm,\ m\asymp X/h\gg e^{W_X}$。非零项中取 $p=P^+(m),\ m=np,\ k=hn$。于是 $p>z,\ (k,N)=1,\ P^-(k)>z$，且
+\[
+                       F(kp)=-F(k)a(\log p/r)
+\]
+在 $p\nmid k$ 时成立。放回 $p\mid k$ 只涉及某个 $p>z$ 的平方整除 x，付 $O(X/z)$ 个位置的固定除数矩即可。条件 $p\ge P^+(n)$ 只是区间。对 $a(\log p/r)$ 分部损失 $L^C$，每 k 至多 $\tau(k)$ 种 $(h,n)$，故 (8) 支付绝对误差。对已出现的 k 有
+$\Sigma(Nk)=\Sigma(N)(1+O(L/z))$，改回 $\Sigma(N)$ 的总费 $\ll XL^C/z$。
+
+用 PNT 将中心积分按 p 换回真实素数和，只须在每个 $(h,n)$ 上对权 $a(\log p/r)W(N-kp)$ 分部，误差
+$\ll L^C\sqrt{X/k}$，含删 $p\mid N$。合并至 $k\ll X/z$ 的全部费用 $\ll XL^C/\sqrt z$，仍可按前述论证删重复与非单位。重新合并得到每 h 只需估计
+\[
+              \Sigma(N)\sum_{hm\in I'}F(hm)W(N-hm).
+\]
+这里可先忽略非单位，因有某个 $p\mid N,\ p>z$ 整除 x 的位置共 $\ll XL/z$。若 $F(h)\ne0$，
+$F(hm)=F(h)F(m)1_{(h,m)=1}$。删互素时 $(m,h)>1$ 的 m 至多 $O((X/h)L/z)$。用 $|F|\le\tau$ 与 (3) 在零频的估计，再据 (5) 分部，可得任意负对数幂节余。若 $F(h)=0$ 和本来即零。回到 (2) 时 $\mu^2(x)^e$ 在支撑上恒一。证明第 2 层的固定右权结论。
+
+## 7　连续参数与细区间
+
+对 $V_\alpha$ 和模长，在 F 的平方自由支撑上由乘积公式
+$|\partial_\alpha V_\alpha(y)|\le\sum_{p\mid y}\log p=\log y$。
+按宽 $L^{-D_2}$ 网格，误差在合并所有 h 后 $\ll XL^{C-D_2}$，此处 C 不依赖 $D_2$。网格点的最大值用全点绝对和上界，先加精度后取并集。
+
+真半素源的两个端点在 $\log p$ 上也用宽 $\eta=L^{-D_2}$ 网格。这里不能对每个 h 的窄边带直接丢掉 h 后取并集。将任一格 $[t,t e^\eta]$ 上的**非负**上盖
+\[
+                 1_{\{y=pq,\ p,q\ {\rm prime},
+                         \ \min(p,q)\in[t,t e^\eta]\}}
+\]
+送入 (8)。具体取 §3 的 $j=2,\ b_2=1$，以两项阈值之差实现，在 $p=q$ 的记录上乘二补偿或直接按全部平方位置忽略。这是 (4) 右边形式的 f，本身不需来自某个指定 g。原表在真半素数上有 $|F_*|\le 2$，故足以作边带上盖。给定 y，V 的另一枚离散素数 d 必落在
+$[t,t e^\eta]$ 或 $[y e^{-\eta}/t,y/t]$，并有 $d>z$。用整数倒数和，故 $\|W\|_\infty\ll\eta+1/z$ 对各格一致。对 (8) 误差按所有网格付费，**只对主项取逐 k 最大值**。按 §6 的 $k=hn$ 合并，正带损失
+$\ll XL^C(\eta+1/z)+O(XL^{-A'})$。这些估计允许每个 h 分别选格点。因 $N$ 只影响实际端点，高低截口随 N 移动也已覆盖。选定 $D_2$ 后总并集仍为固定对数幂，故例外数不变。
+
+同样办法可处理有限个固定阶的素数乘积盒，若正带在第一枚连续化后仍有一致小密度。上述证明只需 $\rho$ 核的初等性质、GRH 扭曲素数和以及所引整行估计的证明；未使用 SHIFT。
+
+## 8　共同例外降为固定对数幂
+
+据 frr06 的复核建议，采用 frr06_signed §7 (10)〔W11669〕 的大导子合并。第 1 节第 2 层及 (8) 的例外均可加强为
+\[
+                     \boxed{X^{1/3}L^{O_{b,A,\zeta,C_0}(1)}} .       \tag{11}
+\]
+(6) 的指数损失在 (9) 中只乘 $s/\sqrt U$，已由 $U\ge R$ 吸收。对 $V_0>X^{.36}$，(10) 的第一项 $\ll L^C\sqrt{sY_0}$ 也有幂余度。故只需处理 $X^{1/3}\ll V_0\le X^{.36}$。此时 $K_0\gg X^{.64}$。按 §5 合并商时已有 $\tau(j)\le L^{C_3}$，以下 j 保留这项限制。
+
+先有
+\[
+         \sum_{j\asymp K_0}\sum_{b'\bmod j} E_j^*(b')^2
+                         \ll K_0 X L^C.                           \tag{12}
+\]
+共同 Fourier 包络和单位类正交后只要对每个 $|t|\le X^{12}$ 估
+\[
+ \sum_{j\asymp K_0}\frac1{\varphi(j)}
+  \sum_{\chi\bmod j,\ \chi\ne\chi_0}
+       \left|\sum_n f(n)n^{it}\chi(n)\right|^2.
+\]
+导子 $r\le X^{.4}$ 的非主角色每 j 至多 $X^{.4}\tau(j)$ 个。按 (7) 的非主界，保留 w 时用其对数 Fourier 展开，每个至多 $\sqrt X e^{O(H^3)}$，故这部分逐 j 已有幂余度。对 $r\asymp R'>X^{.4}/2$，反演与 j 互素的条件，写 $n=du,\ d\mid j$。Cauchy 只付 $L^{C_3}$。每个 r 对应 $O(K_0/R')$ 个 j，因 $\varphi(j)^{-1}\ll L^C/K_0$，放宽 d 后按乘法大筛，费用至多
+\[
+ \frac{L^C}{R'}\sum_{d\ll K_0}
+       ((R')^2+X/d)\sum_{u\asymp X/d}|f(du)|^2
+     \ll X L^{C'}(R'+X/R')\ll K_0 X L^{C'} .
+\]
+中间用 $\sum_n\tau(n)|f(n)|^2\ll XL^C$。证 (12)。
+
+还须处理逐类上界。对 (4) 中一般 $C_0$ 不能预设 $C_0^{J_*}$ 为固定对数幂。将 $E_j^*$ 在 $V_0 L^{D_3}$ 处截顶，记截顶后为 $\widetilde E_j$。主角色绝对贡献 $\ll V_0 L^C$，因为 $\sum |f|\ll XL^C$。每类至多 $C V_0$ 项，故 $D_3$ 足够大时
+\[
+ E_j^*(N\bmod j)-\widetilde E_j(N\bmod j)
+ \le \sum_{n\equiv N\bmod j}|f(n)|1_{|f(n)|> L^{D_3-1}} .
+\]
+固定 N 后，右侧的平方在 j 上合并，至多
+\[
+     O\left(V_0 K_0 |f(N)|^2+
+     V_0\sum_{\substack{n\ne N\\|f(n)|>L^{D_3-1}}}
+          \tau(|N-n|)|f(n)|^2\right)\ll_{A'} X V_0 L^{-A'}
+\]
+其中 $D_3$ 依 $A'$ 取大。用 $K_0\ll X^{2/3}$、$|f(N)|\le X^{o(1)}$ 与除数矩即可。截顶只在使用上界时做，(12) 仍以原 f 求得。由
+$\sum_{j,b'}\widetilde E_j(b')^4\ll K_0 X V_0^2L^C$ 及 §5 碰撞估计，(10) 首项改为 $L^C\sqrt{sX}/V_0$，另加 $O(sL^{-A'})$，恰得 (11)。
+
+## 9　两项移位检验的精确过渡
+
+以下两式对每个充分大偶数成立，独立于 (11) 的例外。写 $q_N=r/W_N\sim1/D$，$U_s=V_{s/W_N}$，令
+\[
+       {\cal J}(v)=\exp\left(-\int_0^v\frac{1-e^{-u}}u\,du\right)
+              =\frac{\exp(-\gamma-E_1(v))}{v},
+       \qquad E_1(v)=\int_v^\infty e^{-u}\frac{du}u .
+\]
+末等式由微分与 $E_1(v)+\log v\to-\gamma$ 得，或用 $\Gamma'(1)=-\gamma$ 分部积分。固定任意 $s_0>0$，对 $s,t\ge s_0$ 一致有
+\[
+ \boxed{\begin{aligned}
+ \frac{\sum_x\Delta_N U_s(x)U_t(y)}{s t B_N}
+       &=\theta{\cal J}(q_Ns){\cal J}(q_Nt)+o(1),\\
+ \frac{\sum_x\Delta_N U_s(x)\Lambda(y)}{s W_N B_N}
+       &=-\theta{\cal J}(q_Ns)+o(1).
+ \end{aligned}}                                                    \tag{13}
+\]
+等号中的 $\theta$ 是表参数。若 $PP/M_N\to1$，它也是实际 PP 增量的极限。第二式中只要求 Dirichlet GRH 下的短模数素数定理。
+
+在平方自由粗数上，$F_*(x)U_s(x)$ 在未被截断时等于
+\[
+                  (1+o(1))\prod_{p\mid x}(1-p^{-s/W_N}),
+\]
+误差为相对误差，故不会在稀薄主项上放大；$F_*(p)\Lambda(p)=-(1+o(1))\log p$ 对中央素数成立。删除平方、非单位和 $\omega>J_*$ 的费用如 §2。取 $Z=\exp(W_N H^2)$，超过 Z 的每一因子改为 1，单位置相对误差 $\ll L e^{-s_0 H^2}$。记
+\[
+    b_p(s)=1\quad(p\le z),\qquad
+    b_p(s)=p^{-s/W_N}\quad(z<p\le Z).
+\]
+于是剩下的 x 端正权为 $\prod_{p\le Z}(1-b_p(s)1_{p\mid x})$。
+
+第一式按 p 将两根合并成一个删根概率。$p\nmid N$ 有两个不同根，平均删根为 $(b_p(s)+b_p(t))/p$。$p\mid N$ 只有一个根，平均删根为 $(b_p(s)+b_p(t)-b_p(s)b_p(t))/p$。对这些 $[0,1]$ 内的因子用 Bonferroni 到 $2J_*$，CRT 取整总费用 $\ll(2Z)^{2J_*+1}=X^{o(1)}$，主项尾界仍为 $(C H)^{2J_*}/(2J_*)!$。故均值为
+\[
+ (1+o(1))\frac{\Sigma(N)e^{-2\gamma}}{r^2}
+     \exp\left(-\sum_{z<p\le Z}\frac{p^{-s/W_N}+p^{-t/W_N}}p\right).
+\]
+$z<p\mid N$ 的区别至多 $O(L/z)$，二次项 $\ll1/z$。按 Mertens 分部，两个和分别为 $E_1(q_N s)+o(1)$ 与 $E_1(q_N t)+o(1)$，对参数一致，因权单调且尾部 $\ll e^{-s_0 H^2}$。除以归一量得第一式。
+
+第二式只筛 x，先把 $\Lambda(y)$ 限为真素数项。$p\mid N$ 时 $p\mid x$ 在 $y>Z$ 的真素数处不可能。其余取至多 $2J_*$ 枚素数的乘积 d，其对应条件为 $y\equiv N\bmod d$ 的单位类。用 GRH 素数定理总误差 $X^{1/2+o(1)}$，Bonferroni 主项为
+\[
+ \prod_{p\le Z,\ p\nmid N}\left(1-\frac{b_p(s)}{p-1}\right)
+    =(1+o(1))\frac{\Sigma(N)e^{-\gamma}}r e^{-E_1(q_Ns)} .
+\]
+其中 $p\le z$ 的乘积等于 Mertens 乘积乘以二元奇异级数截断，$2\mid N$ 保证 p=2 处因子正确。恢复负号、$\theta$ 与 $|I|$ 得第二式。两式的无量纲主项一致有界，所用相对误差均能改成所示加性误差。
+
+## 10　任意共同标记权的多阶截断线
+
+以下引 frr06_allrows (2)〔W11654〕 的**未改权**真素余商行，故回到 (11) 量级的共同例外集。以 chair/07 §1〔W08509〕 的 $D_j$ 记改量，将右源取真 P 或固定区间的真 $S_J$。令
+\[
+  (\sigma_Y,c_Y)=
+  \begin{cases}(-1,1),&Y=P,\\
+       (1,\int_J du/(u(1-u))),&Y=S_J .
+  \end{cases}
+\]
+固定正数 $a_0,A_0,C_4,C_5$。每阶、每一枚允许事后选择任意 $0\le c_i(p)\le1$，支撑于 $a_0r\le\log p\le A_0 W_N$。要求
+\[
+      \rho_i=\sum_p c_i(p)/p\ge H^{-C_4},
+       \qquad 0\le j\le C_5 H/\log H,\qquad
+      \rho_i^+=\sum_{p>z}c_i(p)/p .
+\]
+则在同一好集上一致有
+\[
+ \boxed{D_j=(-1)^{j+1}\theta\,\sigma_Y c_Y
+                 \prod_{i=1}^j\frac{\rho_i^+}{\rho_i}+o(1).}       \tag{14}
+\]
+这里不许按每个真余素或 y 独立重选各 $c_i$。首项精度为加性，允许某个 $\rho_i^+=0$。实际无标记真数也满足 $PY/M_N=c_Y+o(1)$。
+
+证明。设标记乘积为 d。因 $d\le\exp(A_0W_Nj)=X^{o(1)}$，余素 $k\asymp X/d$ 大于所有标记。仅互异且 $p_i>z$ 时 x 端有贡献。此时 $F_*(dk)=(-1)^{j+1}(1+o(1))$ 一致，因 $j+1\le J_*$ 且 $J_*\delta=o(1)$。右侧除平方外同为 $\sigma_Y(1+o(1))$。删 $y$ 为平方的 $O(\sqrt X)$ 项时，给定 x 的标记元组系数总和只有固定对数幂，因
+\[
+       \frac{j!}{\prod_i\rho_i}
+          \le j! H^{C_4 j}\le L^{O_{C_4,C_5}(1)}
+\]
+且 k 必是唯一的最大素因子。
+
+同样上界控制每 d 的归一系数。先取真素余商行的任意所需负对数精度，事后乘系数求和后绝对误差 $o(M_N)$。主项在 $(d,N)=1$ 时为
+\[
+       \frac{\Sigma(Nd)}d\int_I
+                    \frac{\rho_Y(N-x)}{\log(x/d)}\,dx
+           =\frac{M_N}d(c_Y+o(1))
+\]
+一致成立，用 $\Sigma(Nd)=\Sigma(N)(1+O(j/z))$。在各位置归一调和权下，删掉相等的两个素数或 $p_i\mid N$ 的总费 $\ll (j^2+jL)H^{C_4}/z$，因单点概率至多 $H^{C_4}/z$。其余乘积调和质量至多 1，故早先各项的 $1+o(1)$ 倍数也只累积 $o(1)$ 加性误差。证 (14)。
+
+若去掉 $\Delta_N$，保留所有标记（包括 $p\le z$），同证未改权的 $T_j=c_Y+o(1)$。此时用 $e^{a_0r}$ 替换 z，重复标记在真行上由调和碰撞上界处理。故在改表上有
+\[
+       T'_j=c_Y\left(1+(-1)^{j+1}\theta\sigma_Y
+                  \prod_i \rho_i^+/\rho_i\right)+o(1).             \tag{15}
+\]
+在 chair/07〔W08509〕 固定 $a,A$ 的范围，$aW_N>r$ 最终成立，各比值均为 1，该稿的质量、阶数条件也落在本节范围。若允许把标记带降到 $[r/2,3r/4]$（此处坐标是 $\log p$），$D_1$ 严格为零，$D_0$ 仍可有固定偏差。因此单靠列明的近全级检验，不能保证任意低至这个新位置的标记仍交替同量。
+
+## 11　与三个前件及下界逐项比较
+
+在 $PP/M_N\to1$ 的好集上，真 PP 增量为 $\theta+o(1)$，高幂误差因有界权可忽略。取固定 $0<|\theta|\le1$。
+
+|使用的检验|同表结论|附加前件或局限|
+|---|---|---|
+|chair/06 (8)–(10)〔W08508〕 的两向源和绝对值|§§1、8 已过。由 (13) 与 $PP/M_N\to1$，当 $s=o(D)$ 时两式的无量纲残差均趋零|若 $s/D\to c>0$，(8) 取 $g=\Lambda/W_N$ 时极限为 $\theta(1-{\cal J}(c))$，(9) 的左减右为 $\theta({\cal J}(c)^2-1)$，均非零。此处谈的是扩展到该尺度的消失误差要求|
+|chair/07 (1)〔W08509〕 的 P、$S_J$，并加相应 (1R)|改量通过。未改权 (1R) 另引 frg07_1r〔W09920〕 或 frr06_source〔W11670〕，三角不等式给改表对同一中心也通过|只用所列源，未对所有后选 y 子集同时取上确界。按 (15) 保留交替偏差|
+|chair/08 (1)〔W08510〕 的独立标记真行|改表被检出。取 $b_d=1_{d=1}$，该式左边 $\ge\rho(|\theta|c_Y-o(1))$|由 (15) 对那些互异带的标记，外侧去绝对值再求和即得。要求 $c_Y>0$；未改权逐 N 输入仍依该稿的 SHIFT，改表没有这种输入|
+
+最后一行按定义是
+$\sum_{a\in{\cal A}}|R'_Y(a)|/a\ge|\sum_{a\in{\cal A}} R'_Y(a)/a|$。
+$1/a$ 在右侧抵消归一中的 a，独立基准由 chair/07 §4〔W08509〕 的同一积分给出 $\rho(c_Y+o(1))$。剔除 $p\mid N$ 的调和质量趋零。故仅测一次无商的标记平均即可检出，无需远到全表后选。
+
+记 $\log_i L$ 为 i 次迭代，$H=\log_1 L$。同一构造同时通过相应**重新预列的**伴源，故在相应整数输入成立时可以直接比较下表的增长阶。各项都已除以 $B_N$。
+
+|方向|倍率|使用条件|
+|---|---|---|
+|必要下界 chair/06 (10)〔W08508〕|$\gg_c(\log_4 L/\log_5 L)^2$|两向近全检验、正性、固定 PP 偏差和所列末项|
+|必要下界 frt02 (A21)〔W12000〕|$\gg_c\log_3 L/(\log_4 L)^2$|同类源，改变 s，依赖该稿所列整数输入|
+|必要下界 h06 (P10)〔W10553〕 与 frt02 §4〔W12002〕|$\gg_c(\log_3 L/\log_4 L)^3$|同类源，另选更大的 s，使用两稿的延拓推导|
+|可达到上界 frr06 (3)〔W11667〕|$\ll_{\theta,A,b}(\log_1 L/\log_2 L)^2$|纯粗糙 Liouville，指定精度，列明伙伴|
+|可达到上界 (1)、(11)|$(|\theta|e^{-2\gamma}+o(1))(\log_2 L/\log_3 L)^2$|截断 Dickman，列明伙伴共同例外 $X^{1/3}L^C$，并保留原平均全菜单|
+
+各行都不把一般改表的代价视为真单位计数的逐 N 预算。本文的上界同 s08_density (D19)〔W09234〕 的原平均方案同阶，新处为共同例外数、首项常数和 (13)–(15) 的逐尺度响应。没有证明一般表的最小代价达到 (1)。若欲将 chair/06 (8)–(9)〔W08508〕 的消失误差一路延拓到 $s\asymp\log_2 L/\log_3 L$，(13) 给出具体阻碍。
+
+## 12　模数上限推进至 $\log(X/h)\asymp H^2/\log H$，并可更近
+
+把 §1 的 $W_X=L^\zeta$ 换成二倍段内固定的数，满足
+\[
+       H D=o(W_X),\qquad W_X\le L^{1-\epsilon_0},
+       \qquad W_N=W_X+O(1),\qquad \epsilon_0>0\text{ 固定}.        \tag{16}
+\]
+其中 $D\sim\log H/\log\log H$ 仍按 §2。取
+\[
+              r=(1-D^{-1/2})W_X/D,\qquad z=e^r .
+\]
+于是 $\log z/H\to\infty$，但 z 可以比 $e^{H^2/\log H}$ 小得多。结论 (1)、(11)、(13)–(15) 保持，$B_N,q_N$ 使用新宽度。对 $W_X=C H^2/\log H$，任意固定 $C>0$ 即可。此时 $h\le Ne^{-W_N}$ 与 frg07_1r (1)〔W09920〕 属同一尺度，但真 (1R) 的 C 要按该稿取足。平均全菜单仍适用于每个二倍段内相同的 (16) 宽度；要用原任意外段的量词，取相交的二倍段宽度只差 $O(1)$ 的序列即可，所举具体宽度满足这一点。
+
+### 12.1　全频与原表
+
+在 §2 的主弧，实主项 $e^{rD}=e^{W_X-W_X/\sqrt D}$ 仍可付任意负 L 幂。原稿的 $\log z\ge L^{\zeta/2}$ 现不能假定。在每一个模 $q\le L^{C'}$ 用 GRH 将素数替换为实积分，固定其余乘积 d，误差至多 $\sqrt{S/d} L^{C''}\le(S/d)L^{C''}/\sqrt z$；此处 d 允许实变量的乘积。全部系数与相位总变差仍为固定对数幂，按原 $1/j!$ 与素数倒数和估计合并只损固定对数幂。次弧用 s08_comp §3〔W09233〕 的素数和及 s08_density §9.3〔W09234〕 的合数界，损失只含固定 L 幂、$1/\sqrt z$ 与可自行增大的主弧截断负幂。故 (3) 成立。其余固定除数矩稀少项只需 $z>L^C$ 对每个固定 C 终究成立。§9 的 $Z^{2J_*+1}$ 仍为 $X^{o(1)}$。§10 只需 $jW_N=o(L)$ 和标记下端 $e^{a_0 r}$ 超过一切固定对数幂，故其证明不变。
+
+### 12.2　把采样的损失换成固定对数幂
+
+给定任意固定精度 $A_4$，取 (5) 的平滑宽度 $L^{-D_4}$，令 $D_4$ 充分大，$Q=\exp(H^5)$ 不变。$D_4$ 不改变 W 上界、总变差或 G 的固定次矩幂次。证明
+\[
+ \int_{\|m\alpha\|\le\sigma}|\widehat G(\alpha)|^2d\alpha
+       \ll L^{C(D_4)}(m+X\sigma)+X L^{-A_4}.                    \tag{17}
+\]
+与 §4 的唯一本质变化为 (7) 先只分 $p_1\asymp P_1$，余下 $j-1$ 枚合成 $d\asymp A_0=X/P_1$。保留 j、$P_1$ 各自的分组，合计仅 $O(L^2)$ 组，$d=1$ 单独计。j 阶的 $b_j/j!$ 留在 d 系数 $v_d$ 中，故由 §3 有
+\[
+             \sum_{d\asymp A_0}|v_d|^2\ll A_0 L^C.
+\]
+在模 m 的单位群及 $|\xi|\le T'$ 同时用均方，
+\[
+ \sum_{\chi\bmod m}\int_{-T'}^{T'}
+      \left|\sum_{d\asymp A_0}v_d\chi(d)d^{i\xi}\right|^2d\xi
+       \ll (mT'+A_0 L)A_0 L^C.
+\]
+展开按 $d'-d=km$ 和 $A_0/(|k|m)$ 计非对角。乘第一轴的 GRH 误差平方 $P_1 L^C$，按 §4 两次 Plancherel，给 (7) 右端改为 $XL^C(mT+X/z)$。因为此前已删除 $(y,m)>1$ 的原 f，第一枚素数的单位平均在所有 $q_b\mid m$ 上都给 $\mu(q_b)V_m/\varphi(q_b)$，**无须 $z>Q$**。换 $V_m$ 为 W 及恢复被删部分时，误差只有 $XL^C(L^{-D_4}+z^{-1/2})$，此处 C 不依赖 $D_4$。异中心用平滑后的固定次导数，所得是 (17) 第一项。故 (17) 成立。
+
+### 12.3　长短轴的改动
+
+(17) 的两项在 §5 短素数的异目标费用中给出
+\[
+      s L^{C_6}\bigl(L^{C(D_4)}/\sqrt U+L^{-A_4/2}\bigr).
+\]
+这里 $C_6$ 只用固定次矩及整数重数，不依赖 $D_4$。先选 $A_4$，再选 $D_4$，最后把 R 改成 $L^{C_7}$，$C_7$ 足够大即可。原 p 轴 $\gg z>R$。HB 剩余光滑项按 $1/\log R$ 的 Rankin 更小。由此 (9) 保持。
+
+长自由整数轴继续使用 §4 的**非主角色逐轴界**，在此处无需用 (17) 取代它。它仅需 $P_i\ge z$、$\operatorname{Var}v_{j,i}\le L^{C_0}$，不需 z 超过 $e^{H^6}$。主角色连续化误差改为 $O(XL^C(z^{-1/2}+L^{-D_4}))$。当 $1<(j,N)\le T_0$ 时，若 $(j,N)$ 有某个素因子 $p\le z$，则 $f(N-j\ell)=0$。如果有某个 $p>z$，在合并商 $j=km$ 前便把该 $(k,m,\ell)$ 记录删掉。该删除只出现在 $x=km\ell$ 被某个 $p\mid N,\ p>z$ 整除的位置，共 $O(XL/z)$ 个 x。按 frr06_allrows §4 (6)〔W11654〕 同一 Cauchy、原 G 的固定矩和除数矩，逐 N 可付任意预定对数精度。因此新范围也不需要 $T_0<z$。单位类的 (12)、截顶与碰撞照旧。
+
+恢复中心时，(5) 的 Fourier 费用仅有 $L^{O(D_4)}$，乘在 $1/P+Q^2/X$ 上足以吸收，因为 $P\gg z$。若 $p\mid q,\ q\le Q$，需保留 frr06_allrows §5 第 1 项〔W11654〕 的 $1/(p-1)$ 计价。这个情形现在可以出现。其余边带费用和 §6 的左侧归并只用 W 上界及总变差，不损 $D_4$。于是 (11) 在 (16) 的新范围仍然成立。
+
+## 13　原整除检验的精确模数边界
+
+据 frr06_special §9〔W11671〕 对平方根反演的提示，以下直接算**普通整除检验**。固定 §2 或 §12 的表，不随本节 V 改表。取真 $Y=P$ 或固定正长度的 $S_J$，用 §10 的 $\sigma_Y,c_Y$。设
+\[
+ \begin{split}
+  {\cal B}_Y(V)&=\sum_{Ne^{-W_N}<h\le Ne^{-V}}\sup_{I'\subset I}
+       \left|\sum_{\substack{x\in I'\\h\mid x}}\Delta_N(x,N-x)Y(N-x)\right|,\\
+  \psi(t)&=\min(1,\max(0,3t-1)),\\
+  K(V)&=\int_1^D k(u)\psi(e^{ru-V})\,du,\qquad \log4\le V\le W_N .
+ \end{split}
+\]
+k 是 §2 的截断概率密度，D 是其末端。对每个预定 $A>0$，除 $O_A(e^{W_X}L^{C_A})$ 个偶数，一致有
+\[
+ \boxed{\displaystyle
+ {\cal B}_Y(V)
+     =\bigl(|\theta|c_Y e^{-\gamma}+o(1)\bigr)
+           \frac{|I|\Sigma(N)}{L r}K(V)+O_A(XL^{-A}).}              \tag{18}
+\]
+$o(1)$ 与 V 无关，乘在 $K(V)$ 上，尤其靠近截止处仍可用。若将求和范围改成所有 $h\le Ne^{-V}$，由前文补入原段后同式成立，例外数改为 $X^{1/3}L^{C_A}$。式 (18) 用的是 $b=0$；增大固定 $b\ge0$ 后可保留同一下界，且 $K(V)=0$ 时任意负对数精度的上界不变。
+
+### 13.1　短余商层直接恢复
+
+取 $x=hm$。本层 $1<m<e^{W_N}$，用 (8) 和 §6 的最大素数归并，但**不对最后的 m 和取零频消去**。实际 p 轴只需 $z<p<e^{W_N}$，从 (9) 的 $\sqrt{sU}$ 项知每个倍段例外 $\ll U L^{C_A}$，因为此时 $U\ll e^{W_X}\ll X^{1/3}$，无需 HB 长轴和 (10)。所以此层合计仅有 (18) 的例外数。
+
+记 $\theta_*=\theta/(1+\delta)^{2J_*}$，$\mathcal W(y)$ 为 §3 对 $F_*(y)Y(y)$ 所得的平滑密度 W。对中央 y，
+\[
+              {\cal W}(y)=\frac{\sigma_Y}{L}(c_Y+o(1)).
+\]
+单素数用 $a=1+O(\delta)$；半素数先去掉 $a$ 的相对 $O(\delta)$ 因子，在 d 上用素数定理和分部求和。两个方向的连续积分相同，与 $1/2!$ 相抵，得 §10 的密度。可取 w 在中央区间的固定邻域恒一。N 依赖的半素数端点先置于负对数宽度网格，按 §7 恢复，中心误差也同样可任意省对数。由于只取固定正长度 J，$\mathcal W$ 在整个中央区间符号固定。
+
+按 §6 的证明，在逐 h 取区间上确界、再乘 $\tau(h)^b$ 合计 $\ll_A XL^{-A}$ 的误差内，各 h 的实际和可以换成
+\[
+      \theta_* F(h)\Sigma(N)
+             \sum_{hm\in I'} F(m)\mathcal W(N-hm).                \tag{19}
+\]
+此处 $(h,m)>1$ 的平方位置、$(hm,N)>1$ 的粗因子位置及超过 $J_*$ 的尾项仍然可忽略。故可在 (19) 对全部 h 用同一个公式。$F(h)$ 在需要时换成 $F_*(h)$ 也只付上述误差。
+
+对 $1\le t\le e^{W_N}$，有
+\[
+ \sum_{1<m\le t}\frac{F(m)}m
+        =-\int_1^{\max(1,\log t/r)}k(u)\,du+O_A(L^{-A}).          \tag{20}
+\]
+利用 frr06_special (14)〔W11671〕 的逐因子替换，素数测度此处为
+$\sum_{p>z} a(\log p/r)p^{-1}\delta_{\log p/r}$，按 GRH 素数定理、一维分部及变差 $L^C$，与 $a(u)\,du/u$ 在所有初段上相差 $\ll L^C/\sqrt z$。总质量至多 $C H$。按 $1/j!$ 求和只损固定对数幂，重因子项由 $\sum_{p>z}1/p^2$ 与调和除数矩支付。连续端的卷积指数恰为 $\delta_0-k$，即 (20)。
+
+以 $m\mathcal W(N-hm)$ 分部，上界与变差 $\ll (X/h)L^C$，故在同样绝对总误差内，(19) 化为
+\[
+        -\theta_*F(h)\Sigma(N)
+          \int_{\{u:\,he^{ru}\in I'\}}
+                 k(u)e^{ru}\mathcal W(N-he^{ru})\,du .            \tag{21}
+\]
+当 $K(V)=0$ 时所有上述积分均为零，零测边界点也无影响。任意固定的 $\tau(h)^b$ 可以继续保留。
+
+### 13.2　绝对值与过渡函数
+
+因为 k 非负、$\mathcal W$ 同号，(21) 的绝对上确界由全区间 I 取得。换成密度常数时只生相对 $o(1)$。将 $|F(h)|$ 换成 $1_{P^-(h)>z}$，亦只有相对 $o(1)$ 以及累计 $O_A(XL^{-A})$ 的绝对误差。对每个 u 的取和区间，$h\asymp Xe^{-ru}\ge X^{1-o(1)}$，故 §2 的单根 Bonferroni 在任一子区间给
+\[
+   \sum_h 1_{P^-(h)>z}
+       =\left(\frac{e^{-\gamma}+o(1)}r\right)
+            {\rm length}+O_A(Xe^{-ru}L^{-A}).
+\]
+即使子区间很短，最后的绝对误差界仍按整个 h 倍段计。用于删除平方、$\omega(h)>J_*$ 的估计同样成立。
+
+在 $1\le u\le D$ 时，因 $W_N-rD\to\infty$，下端 $h>Ne^{-W_N}$ 自动成立。上端 $h\le Ne^{-V}$ 将 $he^{ru}\in[N/3,2N/3]$ 的区间截到相对长度 $\psi(e^{ru-V})$。故 $\operatorname{length}=(N/3)e^{-ru}\psi(e^{ru-V})$。乘回 $e^{ru}$ 并按 k 积分给出 (18)。
+
+### 13.3　精确末端
+
+令 $V_*=rD+\log3$。则 $V\ge V_*$ 时 $K(V)=0$。固定 $C_8>0$、$0<\xi\le C_8$ 时，
+\[
+ K(V_*-\xi)=(1+o(1))\frac{k(D)}r
+   \begin{cases}
+        e^\xi-1-\xi,& \xi\le\log2,\\
+        \xi+1-2\log2,& \xi\ge\log2.
+   \end{cases}                                                     \tag{22}
+\]
+确由 $u=D-t/r$，只需积 $0\le t\le\xi$，权为 $\min(1,e^{\xi-t}-1)$。用
+$v\rho(v)=\int_{v-1}^v\rho(u)du\ge\rho(v-1/2)/2$
+两次，得 $\rho(v-1)/\rho(v)\le4v^2$，从而 $|(\log\rho)'(v)|\le4v$。故 k 在此左短段内与 $k(D)$ 的比值一致趋 1，因 $D/r\to0$。同一半步估计还给
+$k(D)\ge (2D)^{-2D}/D\ge H^{-3}$ 于充分大 X。
+
+特别地，对固定 $|\theta|>0$，若 $V\le V_*-c$，$c>0$ 固定，则 (18) 给 $\mathcal B_Y(V)\gg_{\theta,c,Y} X/(L r^2 H^3)$。这大于 $XL^{-20}$。若 $V\ge V_*$ 则整层在同一门槛以下。即使 $\xi\ge L^{-8}$，由 $e^\xi-1-\xi\ge\xi^2/2$、$r\le L$ 仍可检出 $XL^{-20}$ 的门槛。这里 Y 未附加 $\Lambda/W_N$ 的倍数，结论直接针对真 P 或固定正宽真半素源。
+
+在 $V/r\to v\ge1$ 的固定尺度，$K(V)\to\rho(v)$，例如 $V=2r$ 时为 $1-\log2$。此项取普通整除模，和 frr06_special (11)〔W11671〕 中另乘反演系数并改变模数集合后得到的 $e^{-\gamma}$ 份额使用不同的积分测度。
+
+为避免将人为留余度 $W_N-rD$ 误解成不可越过的间隔，也可令 $r=(W_X-C_AH)/D$，$C_A$ 取足够大以支付 (3) 的指定固定精度，并保持 $r/H\to\infty$。若仍要一张表支持任意固定精度，取 $C_A$ 随 X 充分缓慢趋向无穷且 $C_AH=o(W_X)$ 即可。此时 (22) 的端点保持 $V_*=rD+\log3$，相对于所选 $W_X$ 的内距可缩小。
+
+## 14　可把通过和检出的边界选到同一个截点
+
+这里消掉 §13 末的所有人为余度。取
+\[
+                 r=(W_X-\log3)/D,\qquad V_*=W_X .               \tag{23}
+\]
+先令 $W_N\ge W_X$，适用于 §1 的幂宽，亦适用于 §12 所举的 $C H^2/\log H$ 及相应递增宽度。只要 $W_X$ 满足 (16)，此版的成本 (1)、固定菜单与例外 (11)、移位与多阶 (13)–(15)、边界 (18)、(22) 均成立。
+
+关键是原短余商估计 (3) 应换成以下实际所需的版本。
+\[
+ \sup_{\xi\in\mathbb R}
+ \left|\sum_{z^D\le n\le S}F(n)e(\xi n)\right|
+                 \ll_A S L^{-A},\qquad z^D\le S\le4X.           \tag{24}
+\]
+对 $h\le Ne^{-W_N}$，$hm\in I$ 保证 $m\ge e^{W_N}/3\ge z^D$。因此 (24) 及两次前缀相减足以支付 §6 末的所有区间。对原 D6 的 $T<N\le2T$、$h\le Te^{-W_T}$，若 $u\mapsto W_u$ 递增且对 $\log u$ 的斜率至多 1，则
+\[
+             \log(N/T)+W_T\ge W_N\ge W_X .
+\]
+故 m 的下端同样成立。先把 $m\ge z^D$ 这个与 N 无关的截口纳入每模序列，再按 §2 和 s08 §9.4〔W09234〕 取全频和及区间 Fourier 包络，仍满足预设菜单的平均量词。
+
+证明 (24)。沿 §12.1 的有理逼近，次弧保留上下两个双曲线截口，只多一个常数因子。主弧逐枚素数换连续测度，对每枚都只是额外的区间限制，所有误差不变。卷积指数给出的剩余主项为
+\[
+ -\frac{\mu(q)}{\varphi(q)}
+       \int_D^{\log S/r} e^{ru} e(\beta e^{ru}) k(u)\,du=0
+\]
+因为 k 支撑于 $[1,D]$，末端无原子。这里 $\xi=b/q+\beta$ 采用既约分母。故 (24) 成立，不需要以 $e^{rD}/S$ 估计主项。§13 的 h 下端在积分中只可能触及 $u=D,x=N/3$ 的零测端点，故 (18) 也保持。
+
+于是对同一张表，模数取至 $Ne^{-W_X}$ 时通过，改到 $Ne^{-W_X+\xi}$、$L^{-8}\le\xi\le1$ 时新增层在 (18) 的好集上已足以超过 $XL^{-20}$，这里 $|\theta|>0$ 固定。这个比较在 $W_X$ 这一**二倍段固定**坐标下成立。若换成逐 N 的幂宽 $W_N$，两个上限差 $W_N-W_X$，不应把它吞入小于该差的 $\xi$。要在逐 N 坐标实现同阶精度，可将二倍段再分为 $O(L^{10})$ 个相对宽 $L^{-10}$ 的子段，各按左端 $X'$ 定义 $W_{X'}$ 与 (23)，其余 $L,H,D$ 不动。在每个子段 $0\le W_N-W_{X'}\le L^{-10}$。菜单数、并集和所需误差仅增加固定对数幂，故同一构造规则给实际 $Ne^{-W_N}$ 上通过、$Ne^{-W_N+\xi}$ 上检出。平均全菜单仍按子段先限制 N 再放宽求和，(24) 的下端在该子段内固定。
+
+另有一个不同的同时性结论。若一开始便把整张表按固定 $W_X=C H^2/\log H$、$W_N=C(\log\log N)^2/\log\log\log N$ 构造，斜率条件最终成立。它通过**所有固定** $0<\zeta<1$ 的原 D6，因为这些幂宽均最终大于所取宽度，模数范围更短。此时 (1) 用较大的 $B_N=|I|\Sigma(N)/W_N^2$，不能把同表总费用同时按每一个幂宽各自较低的 $B_N$ 申报。
+
+## 15　带 $\tau(h)^a$ 的实际首项
+
+据 s01 复核建议，采用 s01_cutoff (C26)〔W09968〕 与 s01_true §4〔W09972〕 的粗糙整数除数矩。下文取任一固定非负整数 a，$J=2^a$，$C_z=\prod_{p\le z}(1-1/p)^{-1}$，给 §13 的每个 h 加权 $\tau(h)^a$，余项不变，记所得量为 $\mathcal B_{Y,a}(V)$。则
+\[
+ \boxed{\mathcal B_{Y,a}(V)
+   =(|\theta|c_Y+o(1))\frac{|I|\Sigma(N)}{L}
+          \frac{L^{J-1}}{(J-1)!\,C_z^J}K(V)
+               +O_A(X L^{-A}).}                                  \tag{25}
+\]
+这包括 a=32。例外数、宽度和一切上确界同 (18)，隐常数可依赖 a。特别 (22) 靠近截止处仍可用；下面特意保留相对任意短子区间的主项。
+
+令 $H_1=Xe^{-ru}$，$1\le u\le D$，$\mathcal I$ 为 $[H_1/4,2H_1]$ 内任意实区间。需证明
+\[
+ \sum_{\substack{h\in\mathcal I\\P^-(h)>z}}\tau(h)^a
+ =\frac{L^{J-1}}{(J-1)!\,C_z^J}
+               \bigl(1+o(1)\bigr)\operatorname{length}(\mathcal I)
+                       +O_A(H_1 L^{-A}).                         \tag{26}
+\]
+凡粗数 h 非平方自由皆有某个 $p^2\mid h,\ p>z$，按固定除数矩总费 $\ll H_1 L^C/\sqrt z$。因此可把 $\tau^a$ 换成 $\tau_J=1^{*J}$。记
+\[
+     P(s)=\prod_{p\le z}(1-p^{-s})^J=\sum_d p_d d^{-s}.
+\]
+
+按 Dirichlet 卷积 $R_z\tau_J=\tau_J*p_\bullet$，其中 $R_z(h)=1_{P^-(h)>z}$。在 $W_X\le L^{1-\epsilon_0}$ 下，取 $d\le D_1=\exp(L^{1-\epsilon_0/2})$。因 $\sum |p_d|d^{-1+1/r}\ll_J L^{O_J(1)}$，按半个 Rankin 位移舍去的尾可省任意 L 幂，即使另乘固定对数幂。固定 J 的除数和渐近写成
+\[
+    \sum_{n\le t}\tau_J(n)=t P_{J-1}(\log t)
+              +O_J(t^{1-1/J}(1+\log t)^{O_J(1)}),
+\]
+其中 $P_{J-1}$ 的首项系数 $1/(J-1)!$。在 $\mathcal I$ 的两个端点相减，误差费 $\ll X^{1-1/J+o(1)}$（$J=1$ 时为 $X^{o(1)}$）。主项先写成
+\[
+ \int_{\mathcal I}\sum_{d\le D_1}\frac{p_d}{d}
+     \left(P_{J-1}(\log(t/d))+P_{J-1}'(\log(t/d))\right)\,dt .
+\]
+把 d 补至全体，所需矩为 $(-1)^j P^{(j)}(1)$。按对数导数各阶展开，$\sum_{p\le z}(\log p)^j/p\ll_j r^j$，因此 $P^{(j)}(1)\ll_J C_z^{-J}r^j$ 于 $0\le j\le J-1$。由 $\log t=L+O(1+W_X)$、$r\le W_X=o(L)$，被积函数一致为
+\[
+       \frac{L^{J-1}}{(J-1)!\,C_z^J}
+               \{1+O_J((1+W_X)/L)\}.
+\]
+这证明 (26)，没有把整个倍段的 $o(H_1)$ 当成极窄子段的相对误差。
+
+在 (21) 交换 h、u 后用 (26)，$e^{ru}H_1=X$，故绝对误差仍 $O_A(XL^{-A})$。替换 $F(h)$ 及删特殊位置所需的一切固定除数矩在 $H_1$ 尺度仍可支付，得 (25)。对 $Y=\Lambda/W_N$ 同样计算，把 $c_Y/L$ 改为 $1/W_N$，因为高次素数幂位置稀少，而中央真素数上 $\log y=L+O(1)$。
+
+### 15.1　原对数门槛处的临界指数
+
+用 (23)，先以 $W_X=L^\zeta$ 为固定二倍段宽度。若只看逐 N 的 $W_N=(\log N)^\zeta$，两宽差可能大于下文的 $\xi$，所以对应版本须按 §14 末将子段相对宽再缩到 $L^{-B_0}$，$B_0>\beta+1$。给定固定 $\beta>0$，把上限由 $Ne^{-W_X}$ 扩至 $Ne^{-W_X+\xi}$，$\xi=L^{-\beta}$。对 $|\theta|>0$ 固定，定义
+\[
+     \beta_P=\frac{J(1-\zeta)+19-\zeta}{2},\qquad
+     \beta_\Lambda=\frac{J(1-\zeta)+19-2\zeta}{2}.                \tag{27}
+\]
+在 (25) 对应好集上，真 P 或固定正宽 $S_J$ 的 $NL^{-21}$ 检验当 $\beta\ge\beta_P$ 时通过，$\beta<\beta_P$ 时失败。对 $\Lambda/W_N$ 的 $NL^{-20}$ 检验，改用 $\beta_\Lambda$。这里 $S_J$ 的下标表示区间，与本节整数 $J=2^a$ 分开理解。只检新增层例外 $e^{W_X}L^{O(1)}$，检全部模数时例外 $X^{1/3}L^{O(1)}$。
+
+确由 (22)、(25)，P 项除以 $NL^{-21}$，或 $\Lambda/W_N$ 项除以 $NL^{-20}$，相应主项分别与
+\[
+                 \Sigma(N)\,D^{J+1} k(D)
+                          L^{2(\beta_i-\beta)}
+\]
+相差固定正倍数。$\Sigma(N)\gg1$ 且 $k(D)\ge H^{-3}$，故严格小于临界指数时超标。等号时需再估上界。由
+$v\rho(v)\le\rho(v-1)$ 得 $(\log\rho)'(v)\le-1$ 于 $v>1$，故 $v\ge2$ 时
+\[
+                v\rho(v)\le(1-e^{-1})\rho(v-1).
+\]
+因此 $k(D)\ll(1-e^{-1})^{D-2}/D!$。由 D 的定义，$D!\ge D(D+2)H\log^4 H$；又 $\Sigma(N)\ll H$，可按 $p\le L^2$ 和 $p>L^2$ 分开用 Mertens。于是 $\Sigma(N)D^{J+1}k(D)\to0$，即使 $J=2^{32}$ 只要它固定。故临界等号也通过。所有结论仅关于这一个构造上的各指定测试，不把 $\Lambda/W_N$ 一项的门槛视为同时支付其余移位伙伴的充分条件。
+
+## 16　补齐移位伙伴与绝对值的门槛
+
+令 $s_0>0$ 固定，$s\ge s_0$，$\alpha=s/W_N$。先取 $\alpha\le1$。记
+\[
+            g_+=V_\alpha/s,\qquad g_-=|V_\alpha|/s .
+\]
+下标描述乘 $F_*(y)$ 后的主项性质。把 (25) 中 $c_Y/L$ 换成 $\mathcal J(q_Ns)/W_N$ 即得 $g_+$ 的同一等价公式，$\mathcal J$ 见 (13)。$g_-$ 的主项为零，任意指定负对数幂结论一直适用至 $h<N/3$。两者仍按 (18) 的层或全段取相应例外。特别当 $s=o(D)$、$s\ge s_0$，例如 chair/06〔W08508〕 原伴源或 h06 (P10)〔W10553〕 的相应伴源，$\mathcal J(q_Ns)=1+o(1)$。故 (27) 的 $\beta_\Lambda$ 即两向 $\Lambda/W_N,V_\alpha/s,|V_\alpha|/s$ 三项同时满足 $NL^{-20}$ 的临界指数，含等号。它们分别与 $\Lambda/W_N$ 同阶、与 $\Lambda/W_N$ 同阶、无相应主项。
+
+### 16.1　实密度的标定
+
+在 §13.1，把 $\mathcal W$ 换成 §§3、12.2 同样定义的平滑密度。此时 (4) 中各枚素数权依次为
+\[
+      v_\pm(p)=\pm a(\log p/r)(1-p^{-\alpha}),\qquad b_j=1/s .
+\]
+只需在平方自由数上成立。实际有
+\[
+ \mathcal W_+(y)=(1+o(1))\,\mathcal J(q_Ns)/W_N,\qquad
+ \mathcal W_-(y)\ll_A L^{-A}                                   \tag{28}
+\]
+对中央 y 一致；取 $D_4$ 充分大。证明分两步。
+
+对任一中央子区间，§5 主角色的第一枚连续化误差 $\ll XL^C/\sqrt z$，另有重复因子和 $\omega>J_*$ 的任意负对数误差。故在宽度 $L^{-D_4}$ 的平滑后，$\mathcal W_\pm$ 可用相应真实整数测度的平滑计算，误差仍为任意负对数幂。取 w 在中央及其固定邻域恒一。平滑核非负且总质量 1，每次由初段误差到平滑密度只损 $O(L^{D_4}/X)$。
+
+对正向，$F_*V_\alpha$ 在平方自由粗数且 $\omega\le J_*$ 处与 $\prod_{p\mid y}(1-p^{-\alpha})$ 之比为 $1+o(1)$，其余稀少项照旧。用 §9 的单变量 Bonferroni，局部平均主项为
+\[
+    \frac1s\prod_{p\le z}(1-1/p)
+               \prod_{z<p\le Z}(1-p^{-1-\alpha})
+       =\frac{e^{-\gamma-E_1(\alpha r)}}{s r}(1+o(1)),
+       \qquad Z=\exp(W_N H^2).
+\]
+主项 $\gg 1/L^2$ 于所给 s 范围，故可吸收任意所需绝对误差。得 (28) 第一式。
+
+对有号方向，按 (20) 的逐枚素数替换，用
+$\nu(u)=1_{u\ge1}a(u)/u,\ t=\alpha r$，
+实轴调和密度（含原点）为
+\[
+ \exp_*\bigl(-\nu+e^{-t\cdot}\nu\bigr)
+  =(\delta_0-k)*\left(\delta_0+
+         e^{-t\cdot}\sum_{j\ge1}k^{*j}\right).                    \tag{29}
+\]
+符号 $e^{-t\cdot}$ 表示将密度逐点乘 $e^{-tu}$。等式由 $\exp_*(-\nu)=\delta_0-k$ 和卷积与指数扭曲可交换。
+
+具体对每个初段 $\sum_{1<y\le y_0} F_*(y)|V_\alpha(y)|/y$ 与 (29) 去掉原点后的积分之差 $\ll_A L^{-A}$。除 (20) 的固定损失外只增加因子 $1-p^{-\alpha}$ 的至多 1 的变差，且 $\omega>J_*$ 的调和费用 $\ll 2^{-J_*}\sum_{n\le 2X}\tau(n)^2/n$。在中央 $u=\log y/r$ 满足 $u>D$，而 $\sum k^{*j}(u)\ll1$，因它等于 k 乘更新测度的卷积，每单位区间后者质量至多 1，k 的单位格上确界可和。故 (29) 的密度绝对值
+\[
+               \ll e^{-t(u-D)}
+                 \ll \exp(-c s_0 L/W_N).
+\]
+这是任意负对数幂。乘回 y 作分部再平滑即证第二式。
+
+### 16.2　回收
+
+对 $g_+$ 由 (28) 的正号直接在 (21) 提出常数，(26) 即给所述等价。对 $g_-$，(19) 中的 $\mathcal W$ 已小于任意预定负对数幂，按绝对值和除数矩即够。扩大至 $h<N/3$ 时，新增各层的 $m=x/h>1$，非零项必有 $p=P^+(m)>z$，因此 §13.1 仍适用，新增 p 的上限仍 $\ll e^{W_N}$。若包含 $m=1$ 则该论证不再适用。故符号和两种不同的门槛均已核算。

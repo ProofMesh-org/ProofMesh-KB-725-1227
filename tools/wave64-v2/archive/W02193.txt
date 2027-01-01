@@ -1,0 +1,32 @@
+"""True rows of rough sums on the p3zzl grid. All numerical bounds are rational."""
+from pathlib import Path
+from fractions import Fraction as Q
+from p1zd import omega, show
+
+data = Path(__file__).with_name('p3zzl_output.txt')
+m = [int(row.split()[1]) for row in data.read_text(encoding='utf-8-sig').splitlines()]
+assert len(m)==169 and max(m)==27457920
+assert [int(row.split()[0]) for row in data.read_text(encoding='utf-8-sig').splitlines()]==list(range(169))
+V = Q('1.260946')
+M, scale = 211, 2*10**9
+D = Q(5,8)
+K = [(2+Q(x,scale))/D for x in m]
+def row(x,y):
+    cost = mass = 0
+    for i in range(len(m)):
+        a, b = max(x,D*i/M), min(y,D*(i+1)/M)
+        if b<=a: continue
+        mass += omega(a,b).hi
+        cost += K[i]*omega(a,b).hi
+    assert omega(x,y).lo<=mass<=omega(x,y).hi+Q(1,10**18)
+    return cost
+
+if __name__=='__main__':
+    a,b,c = Q(1,3), Q(2,5), Q(1,2)
+    A, B = row(a,b), row(b,c)
+    S = A+B
+    AB = Q('.583243392658')
+    for k,v in [('A',A),('B',B),('S',S),('F4',(B+AB)/V),('F56',S/V),('F7',2*S/V),
+        ('Krow',S/omega(a,c).lo)]:
+        show(k,v,'4')
+

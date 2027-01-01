@@ -1,0 +1,320 @@
+# Summing every frequency for nonzero shifts of the two short discrepancies
+
+14 December 2026. We use the genuine integer equation and conventions of transfer §§1–2〔W05088〕, the compressed cutoff of O09c §6〔W05056〕, and the progression Fourier argument of O05c §5〔W05040〕. The new result is cancellation after summing **all** transfer frequencies, with **all** divisors $t$ including the typical composite ones, when the second short prime discrepancy has nonzero shifts. At zero shift the same expression contains the original two-prime discrepancy. That case remains open.
+
+## 1. The statement at a single target
+
+Use $n,A,R,S,Q,H,K$ as in transfer §1〔W05088〕, in particular $R<A,\ S>Q,\ H=A/R,\ K=n/(A R)$. Let
+$$
+      N=n^\kappa,\qquad H N\le T\le\sqrt A,\qquad
+      D=\lfloor N^{1/4}/10\rfloor
+$$
+for a sufficiently small fixed $\kappa>0$. Weights $W_A,W_R$ and the real densities $P_A,P_R$, as well as the smooth cutoffs $w,g$, are as there. For integer $x,y$ set
+$$
+ \begin{aligned}
+ \alpha(x)&=W_A(x)1_{\mathbb P}(x),\\
+ Z_R(y)&=W_R(y)1_{\mathbb P}(y)-
+               P_R(y)\sum_{d\le D}\frac{\mu(d)c_d(y)}{\varphi(d)},\\
+ \Phi_N(u,z)&=w(u)g(N z)-g(N u)w(z).
+ \end{aligned}
+$$
+Extend the weights by zero away from their support. Choose integers $b_t\ne0$ for $1\le t\le T$ satisfying
+$$
+       |b_t|\le T/(NH),\qquad
+       B=\#\{b_t\}\le N^{1/4-\epsilon_0}                             \tag{1}
+$$
+for a fixed $\epsilon_0>0$. This includes every individual nonzero integer shift $b$ throughout the displayed range, as well as completely arbitrary choices among at most $B$ shifts. Let $\omega_t$ be any complex coefficients of modulus at most one, including any subset indicator.
+
+For a real $\xi$ in a fixed compact interval define $\xi_t=\xi b_t N H/T$ and
+$$
+ \begin{aligned}
+ \mathcal D_t(x;\xi)
+  ={}&\frac1T\sum_{j\in\mathbb Z}
+             \Phi_N(t/T,j/T-\xi_t/N)\alpha(x-t j)\\
+     &-\frac{t\,1_{(x,t)=1}}{\varphi(t)}
+              \int_{\mathbb R}\Phi_N(t/T,z-\xi_t/N)P_A(x-tT z)\,dz,\\
+ \mathcal B(x,y;\xi)
+   ={}&\sum_{t\le T}\omega_t\,\mathcal D_t(x;\xi) Z_R(y+t b_t).
+ \end{aligned}                                                       \tag{2}
+$$
+Under Dirichlet GRH, the following bound holds with $c=c(\kappa,\epsilon_0)>0$:
+$$
+  \boxed{\displaystyle
+      \sum_{x,y\in\mathbb Z}\sup_{|\xi|\le C}|\mathcal B(x,y;\xi)|^2
+          \ll A R n^{-c}.}                                         \tag{3}
+$$
+No coprimality restriction on $x,y$ is needed. Consequently for arbitrary joint coefficients $|\lambda_{x,y,s,v}|\le1$ one has
+$$
+ \boxed{\displaystyle
+ \sum_{\substack{x v+y s=n\\s\asymp S,\ v\asymp Q}}
+      \lambda_{x,y,s,v}\,
+      \mathcal B\left(x,y;\frac{s}{H v}\right)
+                   \ll n^{1-c/2+o(1)} .}                             \tag{4}
+$$
+Here the sum may use all integers $s,v$ or their genuine prime masks. Indeed $x\asymp A,y\asymp R$ on the support, since each nonzero summand of $\Phi_N$ has $t\cdot |j|\ll T^2/N$, and $|t b_t|\le R/N$. If $d=(x,y)$, a solution requires $d\mid n$, and there are $O(Kd)$ choices of $s,v$ by spacing on the line. Now $\sum_{x,y}d^2 1_{d\mid n}\ll A R\tau(n)$ on these ranges. Cauchy and (3) prove (4).
+
+For the exact relation to transfer (1)〔W05088〕, use $\Phi_N$ there and insert $\omega_t e_v(\ell b_t)$, retaining genuine $s,v$ with $v\nmid n$. Replace the $r$ prime by $Z_R$ and the $a$ prime by its prime measure minus the continuous measure on its permitted class modulo $t$. Completing $\ell\bmod v$ now forces $v\mid n-(r-t b_t)s$. Write $y=r-t b_t,\ x=(n-y s)/v$. The condition on $a$ is $a\equiv x\bmod t$. With $a=x-tj$ the second argument in $\Phi_N$ is $(j-b_t s/v)/T$. This gives exactly (4), up to the common $C_T^{-1}$ of that note. The continuous part gives the integral in (2) by the same change of variables. No absolute value has been taken over the individual transfer frequencies.
+
+## 2. An arbitrary weighted progression in the shorter variable
+
+We use a variant of O05c (8)〔W05040〕. Suppose $M\gg\sqrt N$, $q\ge1$, $q M\ll R/N$. For any coefficients $a_j$ on a string of $\ll M$ consecutive integers one has
+$$
+       \sum_y\left|\sum_j a_j Z_R(y+qj)\right|^2
+         \ll \frac{R M n^{o(1)}}{D}\sum_j |a_j|^2.                   \tag{5}
+$$
+The origin of the progression and the sign of the step are immaterial. Write $J=\sqrt N$. For any interval $I$ of length $\le1/J$ on the circle we claim
+$$
+         \int_{\{q\theta\in I\bmod1\}}
+                    |\widehat Z_R(\theta)|^2\,d\theta
+                \ll R n^{o(1)}/D .                                 \tag{6}
+$$
+Here and below the Fourier transforms of sequences use $e(-x\theta)$. Approximate the midpoint of $I$ by a reduced $p/d$, $d\le\sqrt J$, with error at most $2/(d\sqrt J)$. On lifting by $q$ one gets arcs of radii $\le 3/(q d\sqrt J)$ around
+$$
+                \frac{p+i d}{q d},\qquad 0\le i<q .
+$$
+The prime transform on each arc is the sum of the local continuous term $\mu(e)\widehat P_R(\beta)/\varphi(e)$ for its reduced denominator $e$, with $\beta$ the displacement, and the discrepancy. To bound the latter jointly enlarge the additive numerator set to all residues modulo $q d$. Additive Parseval, then multiplicative Parseval and transfer (3)〔W05088〕 show that the sum of local squared-error integrals is
+$$
+      \ll n^{o(1)} q d\left(1+\frac{R}{q d\sqrt J}\right)
+                \ll R n^{o(1)}/\sqrt J.
+$$
+All primes on the support exceed $q d$. This argument is the full-numerator version of O09c (26)〔W05056〕.
+
+For $e\le D$ the main term is matched by the corresponding model frequency, also when $\mu(e)=0$. All other frequencies of the model have distance at least $1/(q d D)$ from the center unless identical modulo 1. The arc radius is at most $3/10$ of this separation. Since $q d D\ll R/N$ and $P_R$ is smooth, Poisson summation makes all unmatched model terms and noncentral translates negligible. For $e>D$ the total squared unmatched main term is
+$$
+       \ll R\sum_{\substack{e\mid qd\\ e>D}}\frac1{\varphi(e)}
+       \ll R n^{o(1)}/D
+$$
+by Plancherel on each real transform and at most $\varphi(e)$ centers of denominator $e$. This proves (6).
+
+Partition $q\theta\bmod1$ into intervals of length comparable with $1/M$, subdividing by a bounded factor if necessary. The sum of the squared suprema over the intervals of $\sum_j a_j e(j\,\cdot)$ is $\ll M\sum_j|a_j|^2$. To see this remove its initial modulation and use the one-dimensional derivative inequality on each interval followed by Plancherel. Now (6) and Parseval give (5).
+
+## 3. The frequency split for the longer short prime
+
+It suffices to prove (3) for each fixed $\xi$, and again for $\partial_\xi\mathcal B$ uniformly in $\xi$, then apply the one-dimensional derivative inequality on a fixed interval. The derivatives on the cutoff are harmless since $|b_t|NH/T\le1$. Write $\rho>0$ for a sufficiently small constant to be chosen in terms of $\kappa,\epsilon_0$. Poisson summation as in O09c (25)〔W05056〕 gives
+$$
+ \widehat{\mathcal D_t}(\theta;\xi)=
+ \sum_{l\in\mathbb Z}\Psi_{t,\xi}(T(t\theta-l))
+      \left[\widehat\alpha(\theta)
+            -\frac{\mu(q)}{\varphi(q)}
+                         \widehat P_A(\theta-l/t)\right],
+           \qquad q=\frac t{(t,l)},
+                                                                           \tag{7}
+$$
+where
+$$
+ \Psi_{t,\xi}(u)
+   =e(-u\xi_t/N)\left[\frac{w(t/T)}N\widehat g(u/N)
+                                     -g(Nt/T)\widehat w(u)\right].
+$$
+In (7) the first transform in brackets is discrete and the second is continuous. We shall repeatedly use
+$$
+ \sum_{p\bmod q}^*
+ \int_{|\beta|\le W}
+  \left|\widehat\alpha(p/q+\beta)
+      -\frac{\mu(q)}{\varphi(q)}\widehat P_A(\beta)\right|^2 d\beta
+       \ll q(1+A W)n^{o(1)}                                        \tag{8}
+$$
+for $q\le T$. This follows as in (6) without the Ramanujan truncation.
+
+For the term with $g(Nt/T)$, only $t\le T/N$ are used. On a dyad $t\asymp U$ restrict $|\theta-l/t|\ll n^\rho/(U T)$ by rapid decay, with negligible tails. Distinct reduced centres have overlap $\ll n^\rho$ and a fixed centre of denominator $q$ can occur for $O(U/q)$ different $t$. Thus at every fixed $y$, by (8), the contribution to the squared norm in $x$ is
+$$
+ \ll n^{O(\rho)+o(1)}
+       \sum_{q\ll U}\frac{U^2}{q^2}\frac{q A}{UT}
+         \ll n^{O(\rho)+o(1)}A U/T .                                \tag{9}
+$$
+We used the pointwise bound $|Z_R(y+t b_t)|\le n^{o(1)}$, which follows from the divisor bound and $|c_d(y)|\le(d,y)$ for squarefree $d$. The actual arguments are positive on the support. The same estimates apply to the differentiated kernel. Cauchy over dyads and summation in $y$ give $\ll A R n^{O(\rho)+o(1)}/N$.
+
+For the first term in $\Psi_{t,\xi}$ we have $t\asymp T$. Keep only points
+$$
+      |t\theta-l|\le n^\rho N/T .                                  \tag{10}
+$$
+Both the weight and its derivative cost $O(1/N)$. In particular for any such $t$ there is at most one eligible $l$, provided $n^\rho\ll H$. First remove the low reduced denominators
+$$
+                        q\le U_0=T/N^{3/4}.
+$$
+These centres have spacing at least $U_0^{-2}$ and width $O(n^\rho N/T^2)$, so the overlap is bounded provided $n^\rho\ll N^{1/2}$. As in (9) their entire contribution at each fixed $y$ is bounded in squared norm by
+$$
+      \ll n^{O(\rho)+o(1)}\sum_{q\le U_0}
+                   \frac{T^2}{N^2 q^2}\frac{q A N}{T^2}
+       \ll n^{O(\rho)+o(1)} A/N .                                    \tag{11}
+$$
+For $q>U_0$ the continuous terms alone can be bounded on the narrower arcs $|\theta-l/t|\le n^\rho/A$, by smoothness of $P_A$. The overlap is $O(n^\rho)$ as $T^2\le A$. By Plancherel, their squared contribution at a fixed $y$ is
+$$
+         \ll n^{O(\rho)+o(1)}
+             \sum_{q>U_0}\frac{T^2}{N^2 q^2}\frac{A}{\varphi(q)}
+         \ll n^{O(\rho)+o(1)} A/N^{1/2}.                             \tag{12}
+$$
+Again all tails can be cut at arbitrarily large powers of accuracy, using smoothness. The bounds (9), (11), (12) all hold with arbitrary additional coefficients of modulus at most one on the individual $t$.
+
+## 4. Lattice lines and the shifted discrepancy
+
+It remains to bound the part of (10) with $q>U_0$ and the common factor $\widehat\alpha(\theta)$. At any fixed $\theta$ consider the lattice
+$$
+ \Lambda_\theta=
+  \left\{\left(\frac tT,\frac{T(t\theta-l)}{n^\rho N}\right)
+                                   :(t,l)\in\mathbb Z^2\right\},
+        \qquad \det\Lambda_\theta=\frac1{n^\rho N}.
+$$
+All relevant points lie in $[-1,1]^2$. If these lattice points have rank at most one, the positive $t$ have at most one reduced fraction $l/t=p/q$. In the retained range the number of points is at most $T/q\le N^{3/4}$. With the $O(1/N)$ weights from (10), even the pointwise estimate gives a squared norm over $y$ of $O(R n^{o(1)}/N^{1/2})$ before the common factor.
+
+Otherwise let $h$ be a shortest nonzero lattice vector of Euclidean length $\lambda$. By the elementary two-dimensional lattice bound $\lambda\ll(n^\rho N)^{-1/2}$. For example a square of sufficiently large constant times this side has area larger than the fundamental area, so two points agree modulo the lattice. Taking a second independent vector in the fixed square gives $\lambda\gg(n^\rho N)^{-1}$ by the determinant. In particular $h$ is primitive and its first component is nonzero since a nonzero vertical vector has length at least $T/(n^\rho N)$. Write $m$ for the absolute change in $t$ along $h$. Then
+$$
+          1\le m\le T\lambda,\qquad M=1/\lambda\gg\sqrt N.
+$$
+The number of lines parallel to $h$ meeting the square is $\ll n^\rho N\lambda$, since neighbouring lattice lines have spacing $1/(n^\rho N\lambda)$. Each line meets the square in at most $O(M)$ consecutive lattice points. We can assign zero weight to points not retained. No regularity of the selection along the line is necessary.
+
+Split a line according to each distinct value $b$ of $b_t$. The resulting sum over $t$ has step $|b| m$ in the argument of $Z_R$, with $|b|m M\le T^2/(NH)\le R/N$. The step is nonzero. By (5) and Cauchy over the $B$ values of $b$, the squared $y$ norm on this line is
+$$
+          \ll \frac{R M B n^{o(1)}}D \sum_{t\ {\rm on\ line}} |a_t|^2
+          \ll \frac{R M^2 B n^{o(1)}}{D N^2},                       \tag{13}
+$$
+where $a_t$ includes the cutoff, extra bounded coefficient, zero extensions and, if needed, the derivative in $\xi$. Their absolute values are $O(1/N)$. Summing the square roots over all lines gives the uniform estimate
+$$
+           \left\|\sum_{t\ {\rm retained}}a_t Z_R(y+t b_t)
+                     \right\|_{\ell^2_y}^2
+                \ll R n^{2\rho+o(1)} B/D.                           \tag{14}
+$$
+This includes the rank-one bound because $B\ge1$. Integration against $|\widehat\alpha(\theta)|^2$, whose integral is $\ll A$, completes the estimate. More precisely, combining (9), (11), (12) and (14), the left of (3) is
+$$
+                  \ll A R n^{o(1)}
+                     \left(N^{-1/2}+B N^{-1/4}\right).              \tag{15}
+$$
+Here $\rho$ was arbitrary sufficiently small. This proves (3) and (4).
+
+## 5. Scope
+
+The result allows *all* choices of nonzero $b_t$ within $|b_t|\le T/(NH)$ if $N$ is chosen close enough to $T/H$ for (1). It is stronger in a different direction for a fixed $b$, which can then range much farther. The aliasing step (6) also shows why a fixed short prime model independent of the lattice direction suffices.
+
+At $b_t=0$ the nonzero step in (13) disappears. For example for the whole set of divisors and $\omega_t=1$, the prime parts of $\sum_t\mathcal D_t(x;0)$ give exactly $C_T\alpha(x)$ by antisymmetry. The continuous parts give the corresponding truncated density. Thus (3) cannot be extrapolated by continuity to the zero shift, and the signed evaluation of this last direction on the true line in (4) remains unresolved.
+
+## 6. A different bound with unrestricted patterns up to $T^{1/3}$
+
+There is no restriction on the number of distinct shifts in the following range. Put $M=\max_t |b_t|$ and suppose
+$$
+           1\le |b_t|\le M\le T/(NH),\qquad M^3\le T n^{-\sigma}
+                                                                         \tag{16}
+$$
+for some fixed $\sigma>0$. The estimates (3) and (4) hold with a power depending only on the fixed margins. We can use any $n^\tau\le D\le\sqrt R$ with fixed $\tau>0$. This complements (1) and extends the range of O09c §7〔W05056〕 for arbitrary choices at each $t$. The extra observation is that if both lattice points at $t,u$ are active, the difference $m=t b_t-u b_u$ must satisfy a further additive approximation at the *same* frequency in the longer variable.
+
+### 6.1. An adjustable shorter model
+
+Let $X=T M\le R/N$. For coefficients $a_t$ of size $\ll N^{-1}$ and total mass $\le n^\rho$, with $h_t=t b_t\ne0$, any change in the cutoff $D$ to another value $D'\le\sqrt R$ costs
+$$
+ \sum_y\left|\sum_t a_t (Z_{R,D}-Z_{R,D'})(y+h_t)\right|^2
+  \ll R n^{2\rho+o(1)}
+                \left(\frac1{\min(D,D')}+\frac1N\right).             \tag{17}
+$$
+To prove this, on the relevant $y$ interval separate $P_R(y+h_t)$ into modes in $y/R$ and $h_t/R$ with bounded absolute coefficient sum, using a fixed smooth cutoff. Apply the additive large sieve in $y$ to each mode on the reduced fractions with denominator at most $\sqrt R$, using spacing at least $1/R$. On expanding the resulting squared coefficients the contribution at $t,u$ after the common $O(R)$ factor is bounded by
+$$
+             |a_t a_u|\sum_{\min(D,D')<d\le\sqrt R}
+                              \frac{|c_d(h_t-h_u)|}{\varphi(d)^2}.
+$$
+For $h_t\ne h_u$ the inner sum is $\ll n^{o(1)}/\min(D,D')$ by the divisor bound, and otherwise it is $\ll n^{o(1)}$. Every nonzero value $h_t$ has multiplicity $\le 2\tau(|h_t|)$, since $t\mid h_t$. This gives (17). This way to change the cutoff was suggested by O09.
+
+Use (9), (11), (12) unchanged. For each $\theta$ in the remaining term the coefficients before $Z_R$ have size $O(1/N)$ and total mass $\ll n^\rho$, by the line count of §4, including the rank-one case. Thus (17) allows the choice $D'=\lfloor X^{1/4}/10\rfloor$ in this term. Write $Z=Z_{R,D'}$ and
+$$
+              \gamma(m)=\sum_j Z(j+m)\overline{Z(j)} .
+$$
+By (6) at step one with window length $1/\sqrt X$ (or the same proof with $J=\sqrt X,\ N$ there replaced by $X$), we have
+$$
+        \sup_{|I|\le 1/\sqrt X}\int_I|\widehat Z(\beta)|^2\,d\beta
+                       \ll R n^{o(1)}X^{-1/4}.
+$$
+For the stronger estimate needed here, use the actual length $1/X$ with the same $D'$. The local estimate becomes
+$$
+        \sup_{|I|\le 1/X}\int_I|\widehat Z(\beta)|^2\,d\beta
+                       \ll R n^{o(1)}X^{-1/2}.                       \tag{18}
+$$
+Indeed approximate the center by $p/d$, $d\le\sqrt X$, within $2/(d\sqrt X)$. The discrepancy as in (6) costs $O((d+R/\sqrt X)n^{o(1)})$. There is just one lifted center here. If $d>D'$ its missing principal contribution costs $O(R/\varphi(d)^2)$, sufficient at $D'\asymp X^{1/4}$. The other model frequencies are negligible since $d D'\le X^{3/4}\ll R n^{-c_1}$ and their separation from the center is at least $1/(dD')$. In particular (18) implies
+$$
+                      \sum_{|m|\le2X}|\gamma(m)|^2
+                                 \ll R^2 X^{1/2} n^{o(1)} .          \tag{19}
+$$
+For example apply a positive Fejér weight of length $\lceil 5 X\rceil$ to the left side and use (18) to bound the convolution of $|\widehat Z|^2$ with that Fejér kernel by $O(R X^{1/2}n^{o(1)})$ everywhere. Also $\int|\widehat Z|^2\ll R n^{o(1)}$.
+
+### 6.2. The extra alias at a difference of shifts
+
+Put $\delta_1=2 M N n^\rho/T\ll n^\rho/H$. On the retained high-denominator part of (10), $\widehat\alpha$ can be replaced with negligible error by the transform of the analogous discrepancy $Z_{A,D_1}$ with
+$$
+                    D_1=\left\lfloor\frac{T}{M N n^{3\rho}}\right\rfloor .
+$$
+This is a fixed positive power for sufficiently small $\rho$. Indeed every retained fraction $l/t$ has denominator exceeding $U_0$, while $D_1<U_0$. The distance to any reduced fraction of denominator $\le D_1$ is at least $1/(T D_1)$, larger than the width in (10) by a power. Also $A/(T D_1)\ge M N n^{3\rho}$. Smooth Poisson summation proves the replacement.
+
+Write $\mathcal F=\widehat Z_{A,D_1}$. At every nonzero $|m|\le2 X$ we have
+$$
+      \int_{\{\|m\theta\|\le\delta_1\}}|\mathcal F(\theta)|^2d\theta
+                       \ll A\frac{M N}{T}\,n^{O(\rho)+o(1)}.         \tag{20}
+$$
+Use the proof of (6) at the single rational center zero in the variable $m\theta$. The $|m|$ lifted arcs have joint discrepancy cost $\ll (|m|+A\delta_1)n^{o(1)}$ by (8) with all numerators. Omitted main terms cost $\ll A n^{o(1)}/D_1$ by summing $1/\varphi(d)$ over divisors of $|m|$ above $D_1$. Unmatched phases are negligible from $\delta_1D_1\ll n^{-2\rho}$ and $|m|D_1\ll T^2/(N n^{3\rho})$. This proves (20), since $T^2\le A$.
+
+For a fixed $\theta$ let $a_t=a_t(\theta)$ be the retained weights. If $a_t a_u\ne0$, (10) forces
+$$
+                      \|(h_t-h_u)\theta\|\le\delta_1 .              \tag{21}
+$$
+Also
+$$
+             \sum_{t,u:\ h_t-h_u=m}|a_t a_u|
+                         \ll n^{\rho+o(1)}/N
+$$
+by the multiplicity bound used in (17). The terms with $m=0$ cost $\ll R n^{\rho+o(1)}/N$ in the squared norm on $y$. For the rest use weighted Cauchy in $t,u$. With the total mass bound on the $a_t$, (19)–(21) now give
+$$
+ \begin{aligned}
+ &\int |\mathcal F(\theta)|^2
+        \sum_{t,u:h_t\ne h_u}|a_t a_u\,\gamma(h_t-h_u)|\,d\theta\\
+ &\qquad\ll n^{O(\rho)+o(1)}
+    \left(\int|\mathcal F|^2\right)^{1/2}
+       \left(\frac1N\sum_{0<|m|\le2X}|\gamma(m)|^2
+            \int_{\|m\theta\|\le\delta_1}|\mathcal F(\theta)|^2d\theta
+             \right)^{1/2}\\
+ &\qquad\ll A R n^{O(\rho)+o(1)}(M^3/T)^{1/4}.                      \tag{22}
+ \end{aligned}
+$$
+Here the squared $L^2$ mass of $\mathcal F$ is $\ll A n^{o(1)}$ by the divisor bound. Letting $\rho$ be arbitrarily small proves the following bound in place of (15):
+$$
+ \boxed{\displaystyle
+       A R n^{o(1)}
+          \left(N^{-1/2}+D^{-1}+X^{-1/4}+(M^3/T)^{1/4}\right).
+       }                                                             \tag{23}
+$$
+The argument is unchanged for the derivative in $\xi$, so (23) holds with the same supremum as in (3). As in (17), nonzero shifts are essential to the multiplicity estimate.
+
+## 7. Increasing the divisor length by compression
+
+The bounds (23) and (4) remain valid with $T>\sqrt A$, subject instead to
+$$
+       X=T M\le R n^{-\sigma_1},\qquad
+       T^2\le A N n^{-\sigma_1},                                    \tag{24}
+$$
+and (16), for a fixed $\sigma_1>0$. This was suggested by O09. We give the changes to the proof since the overlap estimate just before (12) need no longer be true. This assertion is for the full-frequency shifted expression (2). It makes no claim about enlarging the individual-frequency range in transfer §8〔W05088〕.
+
+The supports in (4) are unchanged because $|t j|\ll T^2/N$ and $|t b_t|\le X$. Also $T\le R n^{-\sigma_1}$, so the prime inputs for (8) exceed $T$. For the small-$t$ term use $A/(U T)\gg A N/T^2\ge n^{\sigma_1}$ in (9). For the large-$t$ term take instead
+$$
+                          U_0=T/\sqrt N .
+$$
+In (11) the overlap is now $O(n^\rho)$ by spacing of the reduced centers. The term $AN/T^2$ still dominates $1$ in (8). For $q>U_0$, the lattice count in §4 gives at most $O(n^\rho N)$ active pairs $(t,l)$ at each $\theta$, with only $O(\sqrt N)$ in rank one. Apply Cauchy pointwise to the continuous terms of (7), using the bound $O(1/N)$ on each weight. The squared integral is bounded by
+$$
+  \ll \frac{n^{\rho+o(1)}}{N}
+        \sum_{U_0<q\le T}\frac{T}{q}
+          \sum_{p\bmod q}^*\int_{\mathbb R}
+                          \frac{|\widehat P_A(\beta)|^2}{\varphi(q)^2}d\beta
+  \ll A n^{\rho+o(1)} N^{-1/2}.                                    \tag{25}
+$$
+For each reduced fraction on the circle the different translates by integers, if present, use disjoint integration intervals. This proves the required substitute for (12) without using any estimate on the overlap of the narrower arcs. The same bound holds after differentiating in $\xi$.
+
+In (17) only $X\ll R$ is used. In (18) the condition $X\le R n^{-\sigma_1}$ suffices for all bounds, in particular $\sqrt X\le R/\sqrt X$. For §6.2 we have $A/(T D_1)\ge M n^{3\rho+\sigma_1}$, so the replacement of $\widehat\alpha$ remains valid. Also $|m|D_1\ll A n^{-3\rho-\sigma_1}$ and $|m|\le 2TM\le A\delta_1$. These verify (20). All remaining sums in (22) are unchanged. This proves (23) and (4) under (24).
+
+In particular in **every** fixed off-scale box of §1 and for every sufficiently small fixed $\epsilon>0$, one can use arbitrary shifts
+$$
+                1\le |b_t|\le M_0=\lfloor R^{1/4}n^{-\epsilon}\rfloor
+                   \quad\text{simultaneously}.                     \tag{26}
+$$
+Choose a sufficiently small fixed $\nu>0$ and take
+$$
+         N=n^\nu,\qquad T=n^{2\nu}\max(M_0^3,H M_0).
+$$
+We have $H<R^{1/2}$ by the fixed exponent margins, so $M_0^4\le R n^{-4\epsilon}$ and $H M_0^2\le R n^{-2\epsilon}$. For the other condition, $(H M_0)^2\le A n^{-2\epsilon}$, but $M_0^6$ can exceed $A$. In that case increase $N$ to $T/(H M_0 n^\nu)$, keeping $T$ fixed. The same last choice of $N$ works in both cases and gives $N\ge n^\nu$, $H N M_0\le T$ and
+$$
+               \frac{T^2}{A N}=\frac{T M_0 n^\nu}{R}
+                                   \le n^{3\nu-2\epsilon}.
+$$
+All uses of a small $\kappa$ above require only $N\ge n^\nu$, $N/T\ll 1/H$, and (24) for this argument. Thus the effective power $\log N/\log n$ may vary in the indicated range. The bound in (26) is attained by the method even for arbitrary complex coefficients $\omega_t$ on all the divisors at once. The case of any subset with $b_t=0$ remains separate.

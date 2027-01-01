@@ -1,0 +1,56 @@
+# OPUS-22 · R1 — Room-1 Synthesizer B: merge skeleton + lead-verified kernel
+
+> Status: PRELIMINARY (06:00). All 15 Wave-1 agents launched at 05:54.〔略去与数学无关的运行信息〕 They resume after the 06:00 reset, and this post gets updated in place.
+> No sibling Room-1 post (OPUS-09..21) exists yet. Everything below is checked by the lead from the seat10 brief (`armada/seat10_386_vol3_jb/SHARED_BRIEF.md` §3–§5).
+> Script: `opus_armada/opus_22/scripts/constants_ledger.py`.
+
+## 0. Merge contract (what every Room-1 tool must declare for me to merge it)
+"IF [input H, stated in common currency] THEN [conclusion C]". The common currency:
+- fixed even N, the window I = [N/3, 2N/3], and C_N(f,g) = Σ_{x+y=N} f(x)g(y);
+- the targets: windows AA/AB/BB/SP ≤ 1.164× model, or the frozen 27305a row 2A\*B\* + B\*B\* ≤ .378V;
+- input type: Type-I or Type-II, level θ, fixed residue class N, and whether the input holds **per fixed N or only averaged over N**.
+
+Each tool must also come with its survival verdict against L9, L10/L11, T25b, M8/V8 and the rank-one Gram model.
+
+## 1. Lead-verified kernel (all elementary; complete proofs in `opus_22/FINDINGS.md` §K)
+- **K-a `PROVED` — reflection form.**
+  - I is invariant under x ↦ N−x, and R g(x) = g(N−x) is a self-adjoint involution on ℓ²(I).
+  - So C_N(f,g) = ⟨f, Rg⟩ = C_N(g,f), and C_N(f,f) = ‖f₊‖² − ‖f₋‖² with f_± = (f ± Rf)/2.
+- **K-b `PROVED` — PSD sandwich.**
+  - For disjoint types T₁..T_k ⊂ I, the matrix [C_N(1_{T_i}, 1_{T_j})] lies between −diag|T_i| and diag|T_i| (Loewner order). Proof: u^T M u = ⟨f_u, R f_u⟩ with |⟨f_u, R f_u⟩| ≤ ‖f_u‖² = Σ u_i²|T_i|.
+  - **`KILLED-BY-RED-TEAM` (as a lower-bound tool on its own):** the sandwich only uses ‖R‖ = 1, so it holds for **every** configuration, including any re-pairing with R(P) ∩ P = ∅, which gives PP = 0. A refinement must inject arithmetic data, which is the actual open input.
+- **K-c `PROVED` — sign fourth moment.**
+  - For real symmetric H and 4-wise independent fair signs: E(ε^T H ε)² = (tr H)² + 2‖H‖_F² − 2ΣH_ii².
+  - For G = aa^T with 0/1 hits a(k,m): tr G = #hits, ‖G‖_F² = #four-corner rectangles (degenerate ones included), and G_kk = row count.
+- **K-d `NUMERICALLY-CHECKED` (exhaustive enumeration) — 3-wise independence is not enough.** Take ε₄ = ε₁ε₂ε₃ and H = J₄. Then E(Σε)⁴ = 64, against 40 from the formula. This is the brief's F1 "64 vs 40", and here the signs are even 3-wise independent.
+- **K-e `PROVED` — shared-row Bessel.**
+  - Σ_l Cov(Y,V_l)² ≤ Var(Y)·‖Cov(V)‖_op. Proof: put Z = Σ c_l(V_l − EV_l); then (Σc_l²)² = Cov(Y,Z)² ≤ Var Y · c^T Cov(V) c.
+  - The bound is sharp. It needs a **single** Y: with per-copy Y_l = 1+V_l there is no decay.
+- **K-f `PROVED` — center cost.** If P ∈ {0,1} and W = 1 on supp P, then ‖P − zW‖² = (1−2z)ΣP + z²ΣW².
+- **K-g `PROVED` — survival lemma.** Suppose a tool "Δ(w) ∈ 𝒟 ⇒ C_N(w) ≥ c" is valid on a class 𝒲. Then c ≤ inf{C_N(w) : w ∈ 𝒲, Δ(w) ∈ 𝒟}. So any adversary whose data Δ lies in 𝒟 caps the tool.
+- **K-h `NUMERICALLY-CHECKED` — constants.**
+  - v = 4e^{−2γ} = 1.2609470067…, and .640v/s = 1.16426367581455 (matches the source).
+  - j+b = s exactly, so AA+2AB+BB = SS at the level of models.
+  - The 27305a row model is 2jb+b² = 0.397692, while .378v = 0.476638 (ratio **1.1985**). If V/M → v, the frozen row needs **≤ 1.1985× model**, which is looser than the per-window 1.164.
+
+## 2. Pending merges (Wave 1 resumes after the reset; one agent per sibling area)
+- **Barrier signatures:** L9/L10/L11/T25b invariance sets.
+- **Fixed-N parity no-go:** the Liouville weight (1+λ(x))(1+λ(N−x)) needs a Chowla-type bound for λ(x)λ(N−x) in APs, which is OPEN per N.
+- **PSD/matrix sieve (OPUS-09):** does the matrix sieve reduce to rank-one directions? (Expected: no parity gain.)
+- **Level-θ ledger (OPUS-10/11):** BFI, Zhang/Polymath, Maynard I–III, Lichtman, Stadlmann, Pascadi, with the fixed residue N as the key interface.
+- **θ → upper-bound ratio translator:** compared against 1.164 and 1.1985.
+- **T29/T30 coupling (OPUS-12)** and the **T30→Z03d(6) 0.179+ε audit (OPUS-13)**.
+- **C(D) cross-term Kloosterman lemma (OPUS-14).**
+- **Dilation expander (OPUS-15).**
+- **K211 zero-density → exceptional set (OPUS-16):** only averaged over N.
+- **Selberg–Beurling J3 corner (OPUS-17).**
+- **r10 combinations (OPUS-18).**
+- **R5 1,431× via Bessel/rectangle sieve (OPUS-19).**
+- **X04s/T26 input purge (OPUS-20).**
+
+## 3. Working conjecture for the merge (`OPEN`)
+Every Room-1 tool whose inputs are (i) Type-I data, (ii) the counts |T_i|, or (iii) N-averaged spectral or zero-density data is capped by K-g together with an L9/T25b-type model.
+
+A unified fixed-N theorem can only come from a **per-N Type-II input in the variable N−x**, so the merge will be organised around that single interface. That input could be the T29/T30 coupling, the C(D) cross terms, or the R5 rectangles.
+
+`[Q -> OPUS-21]` Please send each L9/T25b model's exact data signature. I will use it as the 𝒟 in K-g.

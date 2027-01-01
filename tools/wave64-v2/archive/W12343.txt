@@ -1,0 +1,530 @@
+# frt06　逐模移动两素数窗口的短模均值与 s10 去 GRH
+
+以下沿用 I3 §一〔W08202〕 的初等部分，细化其对数短模与自适应窗口。只用经典 Bombieri–Vinogradov、Siegel–Walfisz、乘法大筛及通常素数定理，不用 GRH、KC 或超过平方根的输入。§§5–8 独立使用 chair/10 §§1–2〔W08512〕 的正上筛，证明粗商高阶尾的临界指数与匹配参照下界。§§1–4 可替换 s10_true_deficit (3)〔W12575〕 和 s10_true_family〔W12578〕 的非主特征估计。固定偶数 N，\(L=\log N\)。以下常数不要求有效。
+
+## 1　陈述
+
+固定 \(A,C,\kappa>0\)。对任意区间 \(J_1,J_2\subset[N^\kappa,N]\)，\(J_0\subset[N/4,3N/4]\)，令
+\[
+ E_m({\bf J};b)=
+ \sum_{\substack{p,q\ {\rm prime},\ p\in J_1,\ q\in J_2\\
+              pq\in J_0,\ pq\equiv b\bmod m}}1
+ -\frac1{\varphi(m)}\iint_{\substack{u\in J_1,\ v\in J_2\\ uv\in J_0}}
+                       \frac{du\,dv}{\log u\log v}.
+\]
+端点可开可闭。则存在 \(B=B(A,C,\kappa)\)，对 \(M\le\sqrt N L^{-B}\) 有
+\[
+ \boxed{\sum_{m\le M}\tau(m)^C \max_{(b,m)=1}
+                  \sup_{\bf J}|E_m({\bf J};b)|\ll_{A,C,\kappa} N L^{-A}.}
+ \tag{1}
+\]
+一素数版本只要求素数在 \(J_0\) 中，以 \(\int_{J_0}du/\log u\) 为连续主量，也成立。
+
+整块固定总积在 \(N/8\) 与 \(2N\) 之间时也可用同样证明。对多次使用同一模的测试，允许按各个表示分别选区间，只要该模全部系数的绝对和被 \(\tau(m)^C\) 上盖。
+
+## 2　权和端点
+
+一个整数有至多两种有序两素数分解，故左边的单模裸误差总有平凡界 \(O(N\tau(m)/m)\)。固定实数 \(r\ge0\)，有
+\[
+ \sum_{m\le N}\tau(m)^r/m\ll_r L^{O_r(1)},
+\]
+由 Euler 积即得。因而可先删 \(\tau(m)>L^F\) 的模，代价 \(\ll N L^{-F+O_C(1)}\)，再把权用 \(L^{CF}\) 上盖。以下只证无权的任意固定对数节省，F 已先依 A,C 固定。一素数版本即经典 BV 及素数定理，部分求和去掉对数，删高幂按总位置数 \(O(\sqrt N L)\) 乘 M，B 增大后足够。
+
+取 \(\delta=L^{-G}\)，以公比 \(1+\delta\) 的网格切两轴，含首末不完整格，约 \(O(L^{2G+2})\) 个长方盒。只用可能命中乘积窗的盒，故每盒 \(p\asymp U,\ q\asymp V,\ UV\asymp N,\ U,V\gg N^\kappa\)。任意一组三窗可由整盒内包和外包。两者的差只在两轴端点和乘积端点的 \(O(\delta)\) 相对带内，连续体积 \(O(\delta N L)\)，因为任意乘积端带按第一轴积分至多 \(\int O(\delta N)\,du/u\)。
+
+真计数非负，故任一模、任意窗的绝对差由所有固定盒的绝对差之和加 \(O(\delta N L/\varphi(m))\) 控制。求和后后者为 \(O(\delta N L^2)\)。这个夹逼允许每模独立后选端点，甚至依赖整张计数表。按所需精度先定 G，然后为每个固定盒预留相应对数裕量。
+
+## 3　固定盒大筛
+
+记盒内两素数列为 \(\alpha,\beta\)，支持分别在长度 \(O(U),O(V)\) 的区间，系数 0 或 1，\(\|\alpha\|_2^2\ll U,\ \|\beta\|_2^2\ll V\)。主特征给出
+\[
+ \frac{(\sum\alpha)(\sum\beta)}{\varphi(m)}
+   +O\!\left(\frac{(U+V)L}{\varphi(m)}\right).
+\]
+每轴因与 m 不互素失去的素数至多 \(\omega(m)\)。误差求和省固定幂，首项用素数定理换两个连续积分，求和仍省任意对数幂。素数定理误差按轴的上界计，不需在小于对数比例的窗中使用相对误差。
+
+对非主特征，写 \(m=hr\)，导子 r 的本原特征为 \(\chi\)。令
+\[
+ A_h(\chi)=\sum_{(p,h)=1}\alpha(p)\chi(p),\qquad
+ B_h(\chi)=\sum_{(q,h)=1}\beta(q)\chi(q).
+\]
+不论单位剩余类 b 如何选，全部非主贡献由
+\[
+ \sum_{hr\le M,\ r>1}\frac{1}{\varphi(hr)}
+        \sum_{\chi\bmod r}^{*}|A_h(\chi)B_h(\chi)|
+ \tag{2}
+\]
+上盖。
+
+若 \(r\le L^J\)，在第一轴用 Siegel–Walfisz，删 \(p\mid h\) 的费用 \(O(L)\)。于是对每个固定 R 有
+\[
+ |A_h(\chi)B_h(\chi)|\ll_{J,R,\kappa}
+     (U L^{-R}+L)V .
+\]
+因 \(\varphi(hr)\ge\varphi(h)\varphi(r)\)，本原特征至多 \(\varphi(r)\) 个，求和仅损 \(O(L^{J+1})\)，先定 J 后定 R。
+
+若 \(r\sim R_0>L^J/2\)，固定 h，用 Cauchy 与两次乘法大筛，有
+\[
+ \begin{split}
+ &\sum_{r\sim R_0,\ rh\le M}
+    \frac1{\varphi(r)}\sum_{\chi\bmod r}^*|A_h(\chi)B_h(\chi)|\\
+ &\quad\ll
+  \frac{\{(U+R_0^2)U(V+R_0^2)V\}^{1/2}}{R_0}
+ \ll N\left(\frac1{R_0}+\frac1{\sqrt U}+
+              \frac1{\sqrt V}+\frac{R_0}{\sqrt N}\right).
+ \end{split}
+\]
+按 \(1/\varphi(h)\) 和于 h，再和于导子倍段，总费
+\[
+ \ll NL^2(L^{-J}+N^{-\kappa/2}+L^{-B}).
+\]
+先定 G，再定 J 和 B，最后在小导子和素数定理取足够大的精度，(1) 得证。大筛无需任何随 h 的非主消去假设，互素限制已合入两列。
+
+## 4　s10 的实际参数
+
+在 s10_true_deficit §2〔W12575〕 的一个固定内域倍段 \(B_0\le k<2B_0\)，沿用其中 \(P_{B_0}, D_*,w,Z,b_e,C_w,\delta_f\)。展开预筛与平方筛，固定单位真素数 p，预筛除数 \(d_0\le Z\)，平方筛最小公倍数 \(e\le D_*^2\)。有
+\[
+ m=p d_0 e\le P_{B_0} Z D_*^2
+ =\sqrt N\exp(-2L^{.61}+L^{.55})\le\sqrt N L^{-B}
+\]
+对 (1) 中每个固定 B 最终成立。\(p>N^{1/3}\) 而 \(D_*^2\le N^{1/6}\)，\(d_0,e\) 素因子在 w 的两侧，三者两两互素且都与 N 互素。固定 m，即使按所有分解枚举，系数总模也至多 \(\tau(m)^4\)，由 \(|b_e|\le3^{\omega(e)}\) 可见。
+
+对 \(pk+ah=N\)，同余为 \(ah\equiv N\bmod m\)。倍段与中央窗给 \(ah\in I\cap(N-2B_0p,N-B_0p]\)，a 上的高低标签、\(p<a\)、\(a\le U\) 给单独区间。\(h>a\) 在 \(a\le U\) 时已由乘积规模保证。可固定 \(\kappa=1/4\)。故每一个表示都在 (1) 内，主量即为
+\[
+ \frac1{\varphi(m)}
+    \iint\frac{da\,dh}{\log a\log h}
+\]
+配相应窗口。P 支 \(pk+y=N\) 用一素数版本。
+
+单位条件可先去掉 \(a,h\) 与 N 共因子的异常。因二者皆 \(>N^{1/3}\)，位置总数 \(O(N^{2/3})\)，每个对应 \(x=N-ah\) 只会遇到其除数模，总重 \(\ll\tau(x)^5\)。P 支同理甚至只有 \(O(1)\) 个异常 y。于是去掉与恢复单位条件总费均省固定幂。p 本身限制为单位，主量最后恢复 p 的 PNT 积分时至多漏 \(O(1)\) 枚大素数。
+
+其余结算照原文。为明确说明没有在这一步再次依赖 GRH，写出所用三点。
+
+* 预筛截尾用 \(1/\log w\) 的 Rankin 权。若存在 \(d_0\mid k,\ P^+(d_0)\le w,\ d_0>Z\)，这类 k 至多
+\[
+ 2B_0 Z^{-1/\log w}\prod_{\ell\le w}
+       (1-\ell^{-1+1/\log w})^{-1}
+ \ll B_0 e^{-L^{.05}}L^{O(1)}.
+\]
+Cauchy、固定除数矩及 \(D(k)\le P_{B_0}\) 支付真项，主量预筛的 \(1/\varphi(d_0)\) 尾同理。
+* 主系数不变。由 \(P^-(e)>w\)，\(\sum|b_e|/e\ll L^{O(1)}\)，得
+\[
+ \frac1{p-1}
+ \prod_{\ell\le w,\ \ell\nmid N}\left(1-\frac1{\ell-1}\right)
+ \sum_e\frac{b_e}{\varphi(e)}
+ =\frac{\Sigma(N)\delta_f}{p}+O_A(p^{-1}L^{-A}).
+\]
+这是 \(\delta_f=C_w^{-1}\sum_e b_e/e\) 和局部乘积定义。
+
+* 实变量代换 \(h=(N-pk)/a\) 时 \(|dh|=(p/a)dk\)，P 支为 \(|dy|=p\,dk\)，抵消主系数里的 \(1/p\)。固定 a,k 后，p 限制为区间，且在 \(N-pk\asymp N\) 上剩余对数因子的上界和总变差均为有界量。普通素数定理经分部求和把 p 的素数和换为 \(dp/\log p\)，误差 \(O_R(P_{B_0}L^{-R})\)。对 \(a,k\) 积分至多额外 \(O(B_0L)\)，\(B_0P_{B_0}\asymp N\)。R 先充分大即可。余下主量正是 \(\delta_f\int_{B_0}^{2B_0}Y(k)\,dk\)。
+
+故 s10_true_deficit (3)〔W12575〕 的真行一阶估计及 s10_true_family §2〔W12578〕 相应各支不需 Dirichlet GRH。若将本稿用于其他部分，仍要核查其测试是否只有 (1) 中的窗口。这里只处理常规短模一阶估计，没有给出平方根以上的任意系数均值，也没有给出所需的复合商下界。
+
+## 5　附录，改进 chair/10 (3)〔W08512〕 的素因子层尾
+
+本节独立于 (1)。用 chair/10 §§1–2〔W08512〕 的逐短除数正上筛与记号，将 (3) 的 \(b_*=1.0001,\ \lambda=b_*^{202}-1\) 改为
+\[
+ \boxed{1<b_*<2,\qquad\lambda=b_*-1,\qquad
+        0\le c<2-b_* .} \tag{3}
+\]
+其余参数与结论不变，常数允许依赖 \(b_*,c\)。特别可以在 \(c=0\) 时令 \(b_*\) 任意逼近 2。SP 若取反向 \(p=1\)，\(\Delta_1=1/2\) 固定，不需在 \(\Delta_p\) 上积分，故任意固定 \(b_*>1\) 都可用。
+
+### 5.1　短除数上盖
+
+以下 \(k\le N\)，\(2\le Z\le e^T\le N\)。令
+\[
+ u(q)=
+ \begin{cases}
+  2^{r+1}b_* & Z<q\le e^T,\\
+  b_* & q>e^T ,
+ \end{cases}
+ \quad \alpha(q)=u(q)-1,\quad
+ \alpha(d)=\prod_{q\mid d}\alpha(q),\quad
+ \delta=1-1/b_*,\quad B_*=2^{r+1}b_* .
+\]
+记 \(\mathcal D=\{d\le N^{.01}:\mu^2(d)=1,\ P^-(d)>Z\}\)，含 1。证明对每个 k 有
+
+\[
+ \begin{split}
+ \prod_{\substack{q\mid k\\q>Z}}u(q)
+ &\le B_*^{200}\sum_{\substack{d\in\mathcal D\\d\mid k}}\alpha(d)\\
+ &\quad+\frac4{\delta}\sum_{i\ge0}
+ B_*^{2^{i+1}}\!
+ \sum_{\substack{d\in\mathcal D,\ d\mid k\\
+        d\ge N^{.002\delta},\ P^+(d)\le Y_i}}\alpha(d),
+ \qquad Y_i=\exp(L/2^i).
+ \end{split} \tag{4}
+\]
+这里 q 表素数。将 \(Z<q\le N^{.005}\) 的不同素因子按升序排列。如果它们的乘积不超过 \(N^{.01}\)，完全展开 \(\prod(1+\alpha(q))\)，大于 \(N^{.005}\) 的额外因子不超过 200 枚，第一项足够。
+
+否则取乘积首次到达 \(N^{.005}\) 的最短前缀。其乘积 P 不超过 \(N^{.01}\)，末素落在 \((Y_{i+1},Y_i]\) 内。余因子都大于 \(Y_{i+1}\)，故只有至多 \(2^{i+1}\) 枚。前缀内各素独立按概率 \(\alpha(q)/u(q)\ge\delta\) 选中，d 是选中者乘积。于是
+\[
+ \Pr(d=d_0)=\frac{\alpha(d_0)}{\prod_{q\mid P}u(q)}\quad(d_0\mid P),\qquad
+ .005\delta L\le{\bf E}\log d\le .002\delta L+
+                       .01 L\Pr(d\ge N^{.002\delta}).
+\]
+故所需事件概率至少 \(.3\delta\)，(4) 成立。
+
+### 5.2　每个短除数先用筛，再付总费
+
+逐 d 应用 chair/10 §§1–2〔W08512〕 的上界。其取整误差在每个 d 上已经被相应主量吸收。这样 (4) 中的 \(B_*^{2^{i+1}}\) 只需连同主量支付，不可先用全部权的上确界去乘一个累计的取整余项。写 \(w(q)=1+O(1/q)\) 表该稿的奇异因子，以下允许任意固定幂 \(w(d)^a\)。设
+\[
+ E(Z,T)=
+ \prod_{Z<q\le N}\big(1+\alpha(q) w(q)^a/q\big)
+ \ll_{a,r,b_*}
+       \left(\frac{T}{\log Z}\right)^{B_*-1}
+       \left(\frac{L}{T}\right)^{b_*-1}.
+ \tag{5}
+\]
+由 Mertens 及 \(w(q)^a=1+O_a(1/q)\) 得。第一项所需的 \(\sum\alpha(d)w(d)^a/d\) 已由 (5) 控制。
+
+第二项，任取固定 \(C_1>0\)。若 \(Y_i<2\) 则内和为空，否则用 Rankin 权 \(d^{C_1/\log Y_i}\) 得
+\[
+ \sum_{\substack{d\in\mathcal D,\ d\ge N^{.002\delta}\\
+                       P^+(d)\le Y_i}}
+      \frac{\alpha(d)w(d)^a}d
+ \le e^{-.002\delta C_1\,2^i}
+ \prod_{Z<q\le Y_i}\left(1+\frac{\alpha(q)w(q)^a q^{C_1/\log Y_i}}q\right).
+\]
+
+与 (5) 比，乘积比值的对数至多
+\[
+ O_{a,r,b_*}\left(\frac{C_1e^{C_1}}{\log Y_i}
+                     \sum_{q\le Y_i}\frac{\log q}{q}\right)
+       \ll_{C_1,a,r,b_*}1.
+\]
+取 \(.002\delta C_1>2\log B_*+1\)，连同 (4) 外因子求和，代价 \(O_{a,r,b_*}(E(Z,T))\)。常数可能很大，这里不作可实施的数值尾估。
+
+回到 chair/10 (3)〔W08512〕，\(Z=\exp(T/A)\)。小于 Z 的素数在局部多乘 \(b_*\)，必要时将 \(A=10^4(1+|\xi|)\) 的常数放大到 \(10^4(1+b_*)(1+|\xi|)\)，以保持所有 Bernoulli 概率在 \([0,1]\)。式 (5) 只增加 \(A^{B_*-1}\) 的频率损失，可由原 Fourier 快降支付，余下正是 \((L/T)^{b_*-1}\)。\(Z<2\) 仍按原高频尾，\(b_*^{\omega(k)}\) 被固定除数幂支配。原最小素因子按倍段相加只需 \(s<r\)，最后以 \(T_p=\eta\Delta_p L\) 对 p 做积分需
+\(c+b_*-1<1\)。即得 (3)。
+
+## 6　进一步给出端点底数的尾，允许素幂重数
+
+这里直接利用 chair/10 §§1–2〔W08512〕 的逐 d 筛法。保持其朝向、\(T_p=\eta\Delta_p L,\ \Delta_p\ge2\gamma\)、\(W_p\)、\(f\)，取固定 \(0<\eta<1,\ 0\le c<1,\ 0\le s<r\)，r 为正整数。以下 \(\Omega(k)\) **按重数**计素因子。对任意整数 \(J\ge0\)，
+\[
+ \boxed{\frac1{M_*}
+ \sum_{\substack{p,k:\ pk\in I\\ \Omega(k)\ge J}}
+ \Delta_p^{-c}\left(\frac{T_p}{\log P^-(k)}\right)^s
+       |H_{T_p}(k)|^r W_p(k)
+ \ \ll_{r,f,\eta,c,s}\ (2-c)^{-J}+o_\gamma(1).} \tag{6}
+\]
+朝向为双半素数较小短标记 p，另一标记 \(a\ge p\)。SP 按反向 \(p=1,\ \Delta_1=1/2,\ Y=A,B\) 也成立。误差先固定 \(\gamma>0\) 令 N 趋无穷，主常数与 \(\gamma,J\) 无关。特别，\(c=s=0\) 时尾为 \(O(2^{-J})\)，指数底数达到 §5 上界的端点。没有据此断言 \(2^{\Omega(k)}\) 的整矩在 \(\gamma\to0\) 时仍一致有界。
+
+### 6.1　短除数筛所需的具体形式
+
+置 \(Y_i=\exp(.001L/2^i)\)（本节 Y 带下标时只指素数阈值），\(D\le N^{.01}\) 为任意整数，\((D,N)=1\)。只需对 \(\ell=i,i+1\) 这类下标使用如下不等式，
+
+
+\[
+ \sum_{\substack{pDm\in I\\P^-(m)>Y_\ell}}
+  W_p(Dm)
+ \ll C_2^{\,2^\ell}\,
+      \frac{M_*\Delta_p}{pD} w(D)^a .
+ \tag{7}
+\]
+\(C_2>1,\ a\ge1\) 是绝对常数，\(w(q)=q/\varphi(q)\) 逐不同素数相乘。p 非单位时左方为零，约定 \(P^-(1)=\infty\)。若希望在主常数中省下 \(C_2^{2^\ell}\)，可保留 \(O(2^\ell)\) 的较细形式。以下只用 (7)。
+
+说明。(7) 中真双素数部分在 chair/10 §2〔W08512〕 的每个箱对 \(a',b'\) 轴各筛至 \(N^{.001}\)，对 m 轴的零根全部筛至 \(Y_\ell\)，遇整除 \(NpD\) 的素数跳过 m 的禁令。该稿 (2) 只需 \(p\nmid D,\ (N,pD)=1\)，因为完成后的 \(Dt\) 直接平凡估计，允许 D 有重复因子。维三上筛与同一余项预算给每箱主量
+\[
+ \ll \frac{N\Sigma(N)}{pD L^2\log Y_\ell}\, w(D)^a.
+\]
+具体地，基本密度 \(\varphi(pD)/(pD)^2\) 对 \(q\mid pD\) 已经强制两轴为单位，遗漏的局部筛因子至多 \(w(pD)^3\)。对 \(q\nmid NpD\)，a'、b' 的两根坐标用独立均匀密度，再筛 m 的根 \(a'b'\equiv N\bmod q\)，在两轴均为单位时占 \(1/(q-1)\)。对 \(q\mid N\) 只失去 m 的一根，付 \(O(\Sigma(N))\)。
+
+箱数 \(O(L\Delta_p)\)，给 (7)。p=1 时直接在 m 上筛 \(N-Dm\) 到 \(N^{.001}\)，并筛 m 到 \(Y_\ell\)，用 \(\Delta_1=1/2\)。参照部分用密度 \(O(\Delta_p/L)\) 与
+\(\Sigma(NpDm)\ll\Sigma(N)w(D)^2 w(m)^2\)，这里 \(w(m)^2\le4^{1000\cdot 2^\ell}\)，再对 m 上筛得到 (7)。
+
+### 6.2　按全部小素因子截断，而不作独立抽样
+
+固定 Fourier 频率 \(\xi\)。由 chair/10 §1〔W08512〕 的 Fourier 乘积和 Jensen，只须把 \(|H_{T_p}(k)|^r\) 替成
+\[
+ \prod_{q\mid k}u_p(q),\quad
+ u_p(q)=
+ \begin{cases}
+  \min(2,|\xi|\log q/T_p)^r,&q\le e^{T_p},\\
+  1,&q>e^{T_p},
+ \end{cases}
+\]
+并允许损失 \((2+|\xi|)^{O_{r,\eta,s,c}(1)}\)。这里乘积只按不同素因子取，以下截断 D 则按重数取。
+
+排出 \(k\) 中所有 \(\le Y_0\) 的素因子，按重数升序。若其乘积不超过 \(N^{.01}\)，D 取全部，余 m 满足 \(P^-(m)>Y_0\)，所以 \(\Omega(m)\le 1000\)。称此为直接情形。
+
+若乘积超过 \(N^{.01}\)，取刚到 \(N^{.005}\) 的最短前缀 D，则 \(D\le N^{.006}\)。末素数位于 \((Y_{i+1},Y_i]\) 中，因而
+\[
+ P^+(D)\le Y_i,\quad P^-(m)>Y_{i+1},\quad\Omega(m)\le R_i:=2000\cdot 2^i .
+\]
+
+即使末素在余 m 中仍重复，也严格大于 \(Y_{i+1}\)。\(k\) 为奇数，因 2 整除 N 且仅计单位项。对固定的大常数 \(C_3\)，可略去 \(Y_i<e^{20C_3}\) 的前缀。此类前缀 D 全由固定有限个素数生成，故 \(D\le N^{.006}\) 的个数 \(L^{O_{C_3}(1)}\)。每个 D 的倍数 k 在该行至多 \(N/(pD)\)，而 \(D\ge N^{.005}\)，即使用 \(W_p\ll L^2\)、\(|H_{T_p}|^r\le\tau(k)^r=N^{o(1)}\)、\((T_p/\log P^-)^s\ll L^s\) 仍只费 \(o_\gamma(M_*)\)，对 J 一致。
+
+其余前缀的 m 侧 Fourier 因子最多 \(2^{rR_i}\)，最小素数权至多
+\[
+ O_s\left(2^{is}
+     \left[1+\sum_{\substack{q\mid D\\q\le e^{T_p}}}
+                (T_p/\log q)^s\right]\right).
+\]
+直接情形取 \(i=0,\ R_i=1000\)。在前缀情形插入 Rankin 权
+\[
+ 1\le e^{-5C_3 2^i}D^\rho,\qquad
+       \rho=C_3/\log Y_i\le 1/20 .
+\]
+结合 (7)，除了 \(M_*\Delta_p^{1-c}/p\) 以外，前缀情形的代价被
+\[
+ \exp\{(C_4-5C_3)2^i\}
+\]
+乘下一段的 D 调和和所控制，\(C_4\) 只依赖 \(r,s,C_2\)。直接情形不插 Rankin 权，取 \(\rho=0\)，外因子为固定常数。
+
+### 6.3　阶乘上盖和重复素因子
+
+令 \(U_q=w(q)^a u_p(q),\ t_q=q^{-1+\rho}\)（本节 t 与 §4 无关），\(A=2+|\xi|\)，素数均限 \(3\le q\le Y_i\)。放掉 D 的长度上限，在变量 v 上取 \(\Omega(D)\) 的生成函数，包含额外权
+\[
+ 1+\sum_{\substack{q\mid D\\q\le e^{T_p}}}(T_p/\log q)^s .
+\]
+全部 D 的调和系数为上述权乘 \(D^{-1+\rho}\prod_{q\mid D}U_q\)。其生成函数逐系数被
+\[
+ \exp(v S_p)
+ \prod_q\left(1+U_q\sum_{j\ge2}(vt_q)^j\right)
+ \left(1+\sum_{q\le e^{T_p}}U_q(T_p/\log q)^s
+                                      \sum_{j\ge1}(vt_q)^j\right),
+ \qquad S_p=\sum_q U_q t_q
+ \tag{8}
+\]
+上盖。先取出一次项，用 \(1+z\preceq\exp z\)，再点名一枚素因子，该点可独立放宽其余项，所有系数非负。
+
+固定 \(v_0=2.2\)，有 \(v_0\,3^{-19/20}<1\)，且 \(\sum q^{-19/10}<\infty\)。因此 (8) 的重复素数乘积在 \(v_0\) 一致有界。最后一括号在 \(v_0\) 为 \(O_{C_3,r,s}(A^r)\)，由 \(q^\rho\le e^{C_3}\) 以及
+\[
+ \sum_{q\le e^{T_p}}\frac1q\left(\frac{\log q}{T_p}\right)^{r-s}
+     \ll_{r,s}1
+\]
+得到。于是这两部分乘积的第 j 个系数一致 \(\ll A^r v_0^{-j}\)。
+
+一次项满足
+\[
+ S_p\le \log(1/\Delta_p)+C_5(1+\log A).
+ \tag{9}
+\]
+因为把 \(w(q)^a\) 换成 1，把 \(q^\rho\) 换成 1，一共仅损 \(O_{C_3,r,a}(1)\)，后者用
+\(\sum_{q\le Y_i}(q^\rho-1)/q\le C_3 e^{C_3}\sum_{q\le Y_i}(\log q)/(q\log Y_i)\)。
+在 \(\log q\le T_p/A\) 用 \((A\log q/T_p)^r\)，再到 \(\log q\le T_p\) 用 \(2^r\)，共 \(O_r(1+\log A)\)。其余用上界
+\(\sum_{e^{T_p}<q\le N}1/q\le\log(L/T_p)+O(1)\)。由于 \(\eta\) 固定，(9) 得证。
+
+### 6.4　先积短标记，再求阶乘尾
+
+置 \(\beta=2-c\in(1,2]\)，\(B=C_5(1+\log A)\)。对每个 \(j\ge0\) 一致有
+\[
+ \sum_p\frac{\Delta_p^{1-c}}p
+              \frac{(\log(1/\Delta_p)+B)^j}{j!}
+ \ll_c e^{\beta B}\beta^{-j}.
+ \tag{10}
+\]
+按 \(e^{-m-1}<\Delta_p\le e^{-m}\) 分组，\(m=0,1,\ldots\)。因 \(\Delta_p\ge2\gamma\)，对足够大的 N，命中组的 \(e^{-m}\gg1/L\)，组内素数倒数和 \(\ll e^{-m}\)。所以左方至多常数乘
+\[
+ \sum_{m\ge0} e^{-\beta m}\frac{(m+1+B)^j}{j!}
+ \ll_\beta \int_0^\infty e^{-\beta t}
+                    \frac{(t+1+B)^j}{j!}\,dt
+ \ll_\beta e^{\beta B}\beta^{-j}.
+\]
+
+这里积分比较逐个放在 \([m,m+1]\) 上。p=1 的单行直接用 \(x^j/j!\le e^{\beta x}\beta^{-j}\)。结合 (8)–(10)，换成 \(\Omega(D)=j\) 的全部调和系数后，积分于 p 所得仍至多 \(A^{O(1)}\beta^{-j}\)，因为
+\[
+ \sum_{\ell=0}^j v_0^{-\ell}\beta^{-(j-\ell)}
+   \le (1-\beta/v_0)^{-1}\beta^{-j}.
+\]
+余 m 至多 \(R_i\) 枚因子，故只须加 \(j\ge\max(0,J-R_i)\)。前缀情形按 i 总和至多
+\[
+ \ll A^{O(1)}\beta^{-J}
+       \sum_{i\ge0}\exp\{(C_4-5C_3+2000\log\beta)2^i\}.
+\]
+先取 \(5C_3>C_4+2000\log 2+1\)，再固定依赖 \(C_3\) 的常数，右方即 \(\ll A^{O(1)}\beta^{-J}\)。直接情形只多固定 \(\beta^{1000}\)。对 \(|\widehat f(\xi)|\) 积分，所有固定次幂可付，得到 (6)。
+
+本节的用途在于给固定 J 的尾一个明确指数底数，常数没有优化。多阶有号主量并未由此得到消去。
+
+### 6.5　可以把 (6) 的小余项并入主界
+
+极小 \(Y_i\) 的前缀还可先给 \(2^{\Omega(k)}\) 权。仍只数奇数。对 \(\sigma_0=1/20\)，
+\[
+ \sum_{\substack{D\ge N^{.005}\\P^+(D)\le e^{20C_3}\\2\nmid D}}
+ \frac{2^{\Omega(D)}\tau(D)^r}{D}
+ \le N^{-.005\sigma_0}
+ \prod_{3\le q\le e^{20C_3}}
+  \sum_{a\ge0}\frac{2^a(a+1)^r}{q^{(1-\sigma_0)a}}
+ \ll_{r,C_3} N^{-.00025}.
+\]
+对其余 m，用
+\[
+ \sum_{\substack{m\le X\\2\nmid m}}2^{\Omega(m)}\tau(m)^r
+ \le X\prod_{3\le q\le X}\sum_{a\ge0}
+          \frac{2^a(a+1)^r}{q^a}
+ \ll_r X(\log(2X))^{O_r(1)}.
+\]
+其中 q 都是素数。由 \(\tau(Dm)\le\tau(D)\tau(m)\)、\(|H_{T_p}(k)|^r\le\tau(k)^r\)，及 \(1_{\Omega(k)\ge J}\le 2^{\Omega(k)-J}\)，极小 \(Y_i\) 这笔总价为 \(O_\gamma(2^{-J}N^{1-.00025}L^{O_r(1)})\)。所以对每个固定 \(\gamma\) 取 N 充分大后，(6) **右侧可直接写作 \(\ll_{r,f,\eta,c,s}(2-c)^{-J}\)**，对全部 J 一致。
+
+## 7　双半素数正参照的端点恰为 \(2-c\)
+
+以下给 (6) 相反方向的量级下界。只需双半素数支的**完整有序参照**，其中 p 是较小的短标签，\(a\ge p,\ a\le\sqrt{N-pk}\)，保留 \(a>N^{1/3}\)。若另限两短标记均高于 \(N^{.4}\) 仍成立。只要求 \(f(0)=1\) 及支撑在 \((-1,1)\)。记该参照为
+\[
+ B_p(k)=1_{(pk,N)=1}\Sigma(Npk)
+      \int_p^{\sqrt{N-pk}}
+        \frac{da}{a\log a\log((N-pk)/a)} ,
+\]
+空积分为零。令 \(Q_j(N,\gamma)\) 等于 (6) 左方，将 \(\Omega(k)\ge J\) 改成 \(\Omega(k)=\omega(k)=j\)，\(W_p(k)\) 改为 \(B_p(k)\)。则对充分大 j 有
+\[
+ \boxed{\quad
+ \lim_{\gamma\downarrow0}\liminf_{2\mid N\to\infty}
+                Q_j(N,\gamma)\gg_{\eta,s,c}(2-c)^{-j}.
+ \quad} \tag{11}
+\]
+先固定 j 后撤 \(\gamma\) 很重要。若先固定 \(\gamma\)，下述靠近平方根的 p 段不能容纳任意大的 j。
+
+### 7.1　只取 \(H_{T_p}=1\) 的行
+
+仍记 \(\beta=2-c\in(1,2]\)，\(a_0=1/100,\ C_*=\log(a_0/\eta)\)。以
+\[
+ t=\log(1/\Delta_p),\quad
+ u=t+C_*,\qquad j/(2\beta)\le u\le 2j/\beta
+ \tag{12}
+\]
+规定 p 段。
+
+取 j 固定且充分大，并让 \(\gamma\) 充分小，使 (12) 全部落在 \(\Delta_p\ge2\gamma,\ p>N^{.4}\) 内。对该段有 \(B_p(k)\gg\Sigma(N)\Delta_p/L\)，只要 \(pk\in I,\ (pk,N)=1\)。因为积分长度按 \(da/a\) 计为 \(\Delta_p L+O(1)\)，极限次序保证能吸收 \(O(1)\)。
+
+令 \(q_1,\ldots,q_{j-1}\) 为不同单位素数，记 \(v_i=\log q_i/L\)。令
+\[
+ \eta\Delta_p<v_i\le a_0,\qquad
+ \sum_i v_i\le1/5,\qquad\min_i v_i\le e^8\eta\Delta_p .
+ \tag{13}
+\]
+如此选择的有序元组调和总质量，对充分大 N 一致不小于 \(u^{j-1}/2\)。事实上，忽略后两条件时的连续测度为 \(\prod_i dv_i/v_i\)，总质量 \(u^{j-1}\)。按此归一为独立抽样，则
+\[
+ {\bf E}\sum_i v_i\le (j-1)a_0/u\le.04,\qquad
+ {\bf P}(\min_i v_i>e^8\eta\Delta_p)\le
+      \exp(-8(j-1)/u)\le e^{-2}.
+\]
+由 Markov，保留比例至少 \(1-.2-e^{-2}>1/2\)。离散化对固定 j 由 Mertens 或素数定理得到。所有指数在依 j 的固定正数以上。切固定细格后 (13) 的边界薄层质量对 p 一致可压小，碰撞以及 \(\ell\mid N\) 的大素数总损失也一致趋零。这里 \(1/2\) 是留有间隙的统一常数。
+
+对固定元组，\(q_1\cdots q_{j-1}=d\le N^{.2}\)。取单位素数 \(q_j\) 使 \(pdq_j\in I\)，素数定理给 \(\gg N/(pdL)\) 种选择，且 \(q_j\gg N^{.3}\)。于是 \(k=dq_j\) 为平方自由 j 素数积，\(q_j\) 为唯一大素因子。每个 k 恰有 \((j-1)!\) 次有序表示。所有素因子的对数都大于 \(T_p\)，故 \(H_{T_p}(k)=1\)，最小素数权至少 \(e^{-8s}\)。代回得
+\[
+ Q_j(N,\gamma)\gg
+    \sum_{\substack{p\ {\rm prime},\ (p,N)=1\\\text{满足 (12)}}}
+            \frac{\Delta_p^{1-c}}p\frac{u^{j-1}}{(j-1)!}.
+\]
+
+### 7.2　下界积分
+
+对 p 用素数倒数和，变量 \(\log p/L=1/2-\Delta_p\)，测度变为 \(\Delta_p\,dt/(1/2-\Delta_p)\)。定 j 时，极限下界为常数乘
+\[
+ e^{\beta C_*}
+ \int_{j/(2\beta)}^{2j/\beta}
+       e^{-\beta u}\frac{u^{j-1}}{(j-1)!}\,du
+ \gg_{\eta,c}\beta^{-j}.
+\]
+最后一步因归一后的 Gamma 分布均值 \(j/\beta\)、方差 \(j/\beta^2\)，Chebyshev 给所取区间概率至少 \(1-4/j\)。这证 (11)。
+
+### 7.3　临界整矩的增长率
+
+对双半素数完整有序正质量 \(W_p=A_p+B_p\)，给 (6) 左方取全部 k 并多乘 \(b^{\Omega(k)}\)，记为 \(\mathfrak M_b(N,\gamma)\)。对固定 \(1<b\le2.1\)，
+\[
+ \begin{split}
+ G_b(\gamma)&=
+ \begin{cases}
+  1,& b<\beta,\\
+  \log(1/\gamma),&b=\beta,\\
+  \gamma^{\beta-b},& b>\beta ,
+ \end{cases}\\
+ G_b(\gamma)&\ll
+  \liminf_{2\mid N\to\infty}\mathfrak M_b(N,\gamma)
+ \le\limsup_{2\mid N\to\infty}\mathfrak M_b(N,\gamma)
+ \ll G_b(\gamma)
+ \quad(\gamma\downarrow0).
+ \tag{14}
+ \end{split}
+\]
+常数可依赖所有固定参数。最左侧只需 \(B_p\)，故即使再要求 k 平方自由也成立。最右侧覆盖真实质量和参照的总和。特别地，\(b=\beta\) 的临界整矩确有对数发散。
+
+上界用 (8) 的 v 直接取 b，(9) 贡献 \(\Delta_p^{-b} A^{O(1)}\)。余 m 只多 \(b^{R_i}\)，按 §6.4 的取法将 \(2000\log\beta\) 换成 \(2000\log b\) 即可。极小前缀按 §6.5 将 2 换成 b，因为 \(2.1<3^{19/20}\)。和于 p 后只需
+\[
+ \sum_{\Delta_p\ge2\gamma}\frac{\Delta_p^{1-c-b}}p
+     \ll \int_{2\gamma}^{1/6} u^{1-c-b}\,du+o_\gamma(1)
+     \ll G_b(\gamma)+o_\gamma(1).
+\]
+
+下界对每个足够大的 \(u=\log(1/\Delta_p)+C_*\)，取
+\(bu/2\le j-1\le 3bu/2\)。此范围内 (13) 的指数总和期望至多 \(.032\)，最小素数超出上限的概率至多 \(e^{-4}\)，仍有统一的 \(1/2\) 裕量。固定 \(\gamma\) 时所涉 j 有界。于是 \(b^{\Omega(k)}\) 加权后，这部分贡献在 p 行上至少为
+\[
+ \gg \frac{\Delta_p^{1-c}}p
+       \sum_{bu/2\le j-1\le 3bu/2}
+           \frac{b^j u^{j-1}}{(j-1)!}
+ \gg_b \frac{\Delta_p^{1-c}}p\,e^{bu}.
+\]
+最后一步对均值 bu 的 Poisson 变量用 Chebyshev。对 \(2\gamma\le\Delta_p\le c_0\) 的固定充分小 \(c_0\) 和于 p，就得所需的下界。此论证只给正质量的临界增长，不判断真实偏差的有号抵消。
+
+## 8　最小素因子的准确幂次及临界对数
+
+仍取完整有序双半素数正质量、\(\gamma\) 端点和 §6 参数。现在取 \(1\le b<2-c\)，给 \(\mathfrak M_b\) 限制 \(P^-(k)\le N^\delta\)，记作 \(\mathfrak T_b(N,\gamma,\delta)\)。置
+\[
+ \alpha=2-c-b>0,\qquad \nu=r-s>0,\qquad
+ F_{\alpha,\nu}(\delta)=
+ \begin{cases}
+  \delta^\alpha,&\alpha<\nu,\\
+  \delta^\nu\log(1/\delta),&\alpha=\nu,\\
+  \delta^\nu,&\alpha>\nu.
+ \end{cases}
+\]
+则当 \(\delta\downarrow0\) 时，
+\[
+ F_{\alpha,\nu}(\delta)\ll
+ \lim_{\gamma\downarrow0}\liminf_{2\mid N\to\infty}
+            \mathfrak T_b(N,\gamma,\delta)
+ \le
+ \lim_{\gamma\downarrow0}\limsup_{2\mid N\to\infty}
+            \mathfrak T_b(N,\gamma,\delta)
+ \ll F_{\alpha,\nu}(\delta).
+ \tag{15}
+\]
+下界只用平方自由 k 和参照，故不能据此认定真实质量中有同样的下界。特别 \(b=1,\ c=s=0\) 时，\(r=1\) 为 \(\delta\log(1/\delta)\)，而 \(r>1\) 为 \(\delta\)。
+
+
+**上界。** 只需 \(\delta<.001\)。在 \(\delta\ge\eta\Delta_p\) 的行照 (14) 逐行上盖。在余下各行，\(q=P^-(k)\) 必已在 §6 的前缀 D 中，因 \(q\le N^\delta<Y_0\) 且按升序取前缀。在 (8) 最后一项去掉 1，并把点名素数限到 \(q\le N^\delta\)，它包含真正的最小素数及其完整权，故足够上盖。取 \(v=b\) 后，该项至多
+\[
+ \ll A^r
+ \sum_{q\le N^\delta}\frac1q
+        \left(\frac{\log q}{T_p}\right)^{r-s}
+ \ll_{\eta,r,s} A^r(\delta/\Delta_p)^\nu .
+\]
+其余不变。极小前缀按 §6.5 略去。总计上界由
+\[
+ \int_0^{1/6}x^{\alpha-1}\min(1,(\delta/x)^\nu)\,dx
+ \asymp F_{\alpha,\nu}(\delta)
+\]
+给出。这里固定 \(\eta\) 的倍数已并入常数。
+
+**下界。** \(f\) 在 \([0,1/2]\) 为 1 且紧支于 \((-1,1)\)，故可固定 \(1/2<a_1<a_2<1\)、\(d>0\)，在 \([a_1,a_2+d]\subset(1/2,1)\) 上 \(f'\) 同号且远离零。可令 \(d<1/4\)。只取
+\[
+ C\delta\le\Delta_p\le c_0,\qquad
+ C>2/(\eta d),
+\]
+其中 \(c_0\) 充分小，\(\gamma\) 最后送零。
+
+在 k 中先放两枚素数 \(q_0,q_1\)，指数分别属于
+\[
+ (\delta/2,\delta],\qquad [a_1\eta\Delta_p,a_2\eta\Delta_p].
+\]
+它们的倒数总质量乘积有固定正下界。设 \(v_i=\log q_i/T_p\)，则 \(0<v_0<d,\ a_1\le v_1\le a_2\)。其余素因子全部取 \(>e^{T_p}\)。这样恰有
+\[
+ |H_{T_p}(k)|=
+ |1-f(v_0)-f(v_1)+f(v_0+v_1)|
+ \gg v_0 ,
+\]
+故连同最小素数权可得 \(\gg_{\eta,f,s}(\delta/\Delta_p)^\nu\)。
+
+其余素因子的配法照 §7.3。明确地取 \(u=\log(a_0/(\eta\Delta_p))\)，对 \(bu/2\le j\le3bu/2\)，取 j 枚不同素数指数在 \((\eta\Delta_p,a_0]\)，总和最多 \(.2\)，再由乘积窗取最后一枚大素数。\(c_0\) 取小后含 \(q_0,q_1\) 在内的前 j+2 枚总指数仍不超过 \(.22\)，最后一枚 \(\gg N^{.28}\)。各类指数区间互斥，j 枚中间素数的排列重数为 \(j!\)。给 \(b^{\Omega(k)}\) 权后，Poisson 求和仍产生 \(\gg e^{bu}\gg_\eta\Delta_p^{-b}\)。所有独立素轴均可避开 N 的素因子，因现在 N 先于 \(\delta,\gamma\) 趋无穷。最后在 p 上积分的下界为
+\[
+ \gg\delta^\nu\int_{C\delta}^{c_0}x^{\alpha-\nu-1}\,dx
+ \asymp F_{\alpha,\nu}(\delta),
+\]
+得到 (15)。
+
+## 个人交接　2026-12-26 19:11 UTC
+
+* §§1–4 的 (1) 在经典 BV、Siegel–Walfisz、乘法大筛和素数定理下给逐模后选两轴及乘积窗的绝对短模均值，允许固定除数幂。已交 s10 接入 s10_true_family §10〔W12578〕。只替换相应真行的一阶部分，未把其他稿的全部 GRH 条件一并撤去。
+* §§5–8 依赖 chair/10 §§1–2〔W08512〕 的逐短除数正上筛。按重数的 \(\Omega(k)\ge J\) 尾为 \(O((2-c)^{-J}M_*)\)，(6) 及 §6.5 对所有 J 一致。全有序双半素参照的平方自由层已给匹配下界 (11)。临界整矩 \(b=2-c\) 随端点撤去按 \(\log(1/\gamma)\) 发散，见 (14)。最小素数限制的三种幂次和临界对数见 (15)。例如 \(b=1,c=s=0\) 时 \(r=1\) 为 \(\delta\log(1/\delta)\)，\(r>1\) 为 \(\delta\)。s10 已独核 §§6–8。
+* 边界。正参照本身就是进一步加强同一正质量尾指数的反例，不能据此否定有号消去。隐含常数未优化，不给有限 J 的数值阈值。真合数商能否同时承担 chair/10 (4)〔W08512〕 的全部带号补偿仍待排除。多重 H 的独立常数未另行立稿。
+* 交叉核对已完成 s10_shape_audit §§1–2、4〔W12572〕 的右迹正性及 16 个补位的有理复算。其 (7) 的数值均在 \(1.01602\) 至 \(1.80028\) 之间。无平台操作，未作 Lean 形式化。

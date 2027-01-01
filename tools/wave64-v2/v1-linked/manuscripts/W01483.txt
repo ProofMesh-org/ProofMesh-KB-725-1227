@@ -1,0 +1,133 @@
+# 同时保留 \(j,q\) 两个位置的超平方根分布估计
+
+这里重推旧 P1 §§2–3〔W08225·L35〕 的一段。利用这次的尺度，把最后一段谱估计换成对两个不同素模的经典 Weil 界。输出保留对 \((j,q)\) 联合选择方向的自由度。下面自足推导所用的特例，用到的外部定理为乘法大筛、Siegel–Walfisz 和素模 Weil 界。未使用 GRH。该特例与旧稿共享最初的色散变形，未主张优先权。
+
+## 1　命题
+
+固定充分大的正整数 \(N\)，\(L=\log N\)。大小量 \(P,Q,J,C\) 满足 \(PQ\asymp N\)，并允许各有常数倍伸缩。以 \(x,u,s\) 表示 \(P,J,C\) 的 \(N\) 指数，要求
+\[
+ .445\le x\le .452,\qquad .422\le u\le .442,\qquad .085\le s\le .093.
+\]
+取实轴区间 \(\mathcal I\subset [P,2P]\)，\(\mathcal Q\subset [Q,2Q]\)，使所有位置 \(pq\) 都在 \([N/4,3N/4]\)。记 \(\mathcal P\) 为 \(\mathcal I\) 中不整除 \(N\) 的素数集，\(P_0=\#\mathcal P\)。\(j\sim J\) 代表 \(J<j\le2J,(j,N)=1\)，\(c\sim C\) 只取不整除 \(N\) 的素数。给定与 \(j,q,p\) 无关的任意 \(|\gamma_c|\le1\)，设
+\[
+ T_0=\sum_{c\sim C}\frac{\gamma_c}{c},\qquad
+ R(j,q)=\sum_{c\sim C}\gamma_c\sum_{p\in\mathcal P}1_{jc\mid N-pq}
+                              -\frac{P_0T_0}{\varphi(j)} .
+\]
+则对任意固定 \(A>0\)，
+\[
+ \boxed{\quad\sum_{j\sim J}\;\sum_{\substack{q\in\mathcal Q\\(q,j)=1}}
+              |R(j,q)|\ll_A N L^{-A}.\quad}                         \tag{D1}
+\]
+这里 \(q\) 可遍历整数，因而可只留真素数。\(j\) 可含小因子，\(c\mid j\) 也允许。\(jc\) 的指数最小为 .507，最大为 .535。在取 \((j,q)\) 的绝对值前，**必须保留整个 \(c\) 和**。这里无法对 \((j,c,q)\) 逐个取绝对值。应用时 \(j\) 将是同一枚 A 标签、短余商和筛除数的积。
+
+## 2　长变量上的平方
+
+取非负光滑大函数 \(w(q/Q)\) 覆盖 \(\mathcal Q\)，使扩大后的支撑与 \(\mathcal P\) 之积仍在 \([N/8,7N/8]\)。可取各阶导数界一致。记 \(e(t)=\exp(2\pi it)\)，\(\widehat w(t)=\int w(x)e(-tx)dx\)。由 Cauchy，证 (D1) 只需对任意固定 \(A>0\) 证明
+\[
+ V=\sum_{j\sim J}\sum_{(q,j)=1}w(q/Q)|R(j,q)|^2
+               \ll_A \frac{QP^2}{J}L^{-A}.                          \tag{D2}
+\]
+\(P\) 是未除对数的尺度。若 \(\mathcal P\) 很短也按同一尺度付费。
+
+对于固定 \(p,j,c\)，\(p>j,c\)，同余给出模 \(jc\) 的一个单位类。因为 \(JC/Q\ll N^{-.013}\)，Poisson 的一次和只剩零频，代价为任意负幂。常数平方中的 \((q,j)=1\) 用 Möbius 展开，亦然。于是交叉项与常数项合计为
+\[
+         -Q\widehat w(0)|P_0T_0|^2
+                   \sum_{j\sim J}\frac1{j\varphi(j)}
+\]
+加可忽略误差。这里的参照系数自然给出 \(1/c\)，即使 \(c\mid j\) 也成立。
+
+实际项平方先删 \(p_1=p_2\)。对固定 \(p,q\)，\(y=N-pq>0\)，可选的 \(j,c_1,c_2\) 不超过 \(\tau(y)^3\)，故至多 \(N^{1+o(1)}\)。相对于 (D2) 的幂次尺度有 \(J/P\ll N^{-.003}\)。若 \(c_1=c_2\)，则 \(jc_1\mid p_1-p_2\)，迫使两素数相等，故也已处理。
+
+其余项满足 \(p_1\equiv p_2\bmod j,\ c_1\ne c_2\)。反之此时恰有一个模 \(jc_1c_2\) 的解类，因 \((jc_1,jc_2)=j\)。零频给
+\(Q\widehat w(0)/(jc_1c_2)\)。在零频补回对角，代价相对 (D2) 的幂次尺度为 \(O(J/P+1/C)\)，理由是每个 \(j\) 有 \(O(P^2/j)\) 个同余对，等素数对至多 \(P\)，相等 \(c\) 的倒数平方和为 \(O(1/C)\)。
+
+补全后按模 \(j\) 特征展开，主特征抵消上式。非主项要用
+\[
+ \sum_{j\sim J}\frac{1}{\varphi(j)}
+       \sum_{\chi\bmod j,\ \chi\ne\chi_0}
+           \left|\sum_{p\in\mathcal P}\chi(p)\right|^2
+        \ll_A P^2 L^{-A}.                                           \tag{D3}
+\]
+本原导子 \(f\mid j\) 的倍数系数 \(\ll L^2/f\)，因为所有 \(p>j\)，没有补回诱导特征零点的费用。对 \(1<f\le L^B\) 用 [Siegel–Walfisz](https://mathworld.wolfram.com/Siegel-WalfiszTheorem.html)，删除整除 \(N\) 的素数仅付 \(O(L)\)。对 \(f\asymp F>L^B/2\) 用[乘法大筛](https://ford126.web.illinois.edu/sieve_notes_large_sieve.pdf#page=12)，每段至多 \(O(L^2(P+F^2)P/F)\)。因 \(F\ll J\ll PN^{-.003}\)，按 \(A\) 取 \(B\) 即可。实际乘在 (D3) 外的还有 \(O(Q/J)\)，满足 (D2)。
+
+## 3　保留第二种乘法分组
+
+记 \(f=(p_1-p_2)/j\ne0\)，\(d=p_1c_2\)，\(u_0=\overline{p_2c_1}\bmod d\)。由
+\[
+         q_0=\frac{N(1+jfc_1u_0)}{p_1}\in\mathbb Z,\qquad
+         p_2q_0-N=\frac{Njf(p_2c_1u_0-1)}{p_1}
+\]
+可见 \(q_0\) 就是两同余的解。由此非零频的相位为
+\[
+ e\!\left(\frac{hN}{p_1jc_1c_2}\right)
+ e_d\!\left(Nfh\overline{p_2c_1}\right),\qquad e_d(t)=e(t/d).
+                                                                     \tag{D4}
+\]
+这里没有把第一项近似成 1。令
+\[
+ F=4P/J,\quad H=N^{\epsilon}JC^2/Q,\qquad \epsilon=10^{-4}.
+\]
+可限制 \(0<|f|\le F,\ 0<|h|\le H\)，频率尾按光滑性小于任意负幂。\(H/C\ll N^{-.0129}\)，\(F<C\)，\(HC\ll N^{.174}\)。在本区域 \(H\gg1\)。
+
+对 \(h\) 分正负。把
+\[
+     \widehat w(\pm e^v)e\big(\pm N e^v/(p_1Q)\big),\qquad
+                  v=\log\frac{|h|Q}{jc_1c_2},
+\]
+乘一个支撑宽度 \(O(L)\)、在所需区间上为 1 的光滑截断，在 \(v\) 上作 Fourier 反演。函数及二阶导数的一范数为 \(O(L)\)，因为 \(N/(p_1Q)=O(1)\)，故反演系数以 \(O(L/(1+t^2))\) 统一控制。这样内和中只留下 \((|h|/c_1)^{it}\)，其余依赖 \(j,p_1,c_2\) 的系数均可放在外面。
+
+对固定 \(t\)，用 \(f,p_1,p_2,c_2\) 作外变量。\(f\ne0\) 唯一确定 \(j=(p_1-p_2)/f\)，非零差的除数界使外层项数至多 \(P^2 C N^{o(1)}\)。在这里作一次 Cauchy 后，第二因子的平方中用任意整数 \(b\in[P,2P]\) 且 \((b,d)=1\) 放宽 \(p_2\)，丢掉 \(j\) 限制。此时被平方的内和已与 \(j\) 无关，\(c_1\) 的额外限制仅为 \(c_1\ne c_2\)。非零频总费用至多
+\[
+       N^{o(1)}\frac{Q}{JC^2}P\sqrt C\,\sup_{\eta}\mathcal W^{1/2},
+\quad
+ \mathcal W=
+  \sum_{\substack{0<|f|\le F,\ p_1\in\mathcal P\\ c_2\sim C}}
+  \ \sum_{\substack{P\le b\le2P\\(b,d)=1}}
+   \left|\sum_{\substack{c\sim C,\ c\ne c_2\\0<|h|\le H}}
+            \eta_{c,h} e_d(Nfh\overline{bc})\right|^2 .            \tag{D5}
+\]
+上确界只对与 \(b\) 无关的 \(|\eta_{c,h}|\le1\) 取。因子 \(C/c\) 已并入 \(\eta\)。与 \(QP^2/J\) 比较，目标为
+\(\mathcal W\ll P^2 C^3 N^{-\eta_0}\)，其中 \(\eta_0>0\)。
+
+## 4　只用素模 Weil 界的非零频估计
+
+展开 (D5)，令 \(k=h\tilde c-\tilde h c\)。若 \(k=0\)，因 \(c,\tilde c\) 为素数且 \(|h|,|\tilde h|\le H<C\)，只能 \(c=\tilde c,h=\tilde h\)。对角费用
+\[
+              \ll F P^2 C^2 H .
+\]
+若 \(k\ne0\)，对 \(b\) 的相位变为 \(e_d(B\bar b)\)，其中 \(B=Nfk\overline{c\tilde c}\bmod d\)。因 \(p_1,c_2\nmid N\)，\(|f|<C\)，\(|k|\ll HC<p_1\)，所以
+\[
+                        (B,d)=(k,c_2).
+\]
+对区间指示作有限 Fourier 展开，用 [Harcos，定理 1 的素模 Weil 界](https://www.renyi.hu/~gharcos/weil.pdf#page=1) 得
+\[
+ \left|\sum_{P\le b\le2P,\ (b,d)=1}e_d(B\bar b)\right|
+                 \ll L\sqrt{PC}\sqrt{(k,c_2)} .                    \tag{D6}
+\]
+具体地，\(d=p_1c_2\) 是两个不同的奇素数乘积。完备和按 CRT 为两份素模 Kloosterman 和的积。两个系数均非零时用 \(2\sqrt\ell\)，一者为零时绝对值 1，均为零时至多 \(\ell\)。最后一种只可能在 \(c_2\mid k\) 时发生在 \(c_2\) 上。区间长小于 \(d\)，归一化 Fourier 系数一范数 \(O(\log d)\)。
+
+固定 \(h,\tilde h,c,\tilde c\) 后，\(k\ne0\) 与外层 \(c_2\) 无关，故
+\[
+                 \sum_{c_2\sim C}\sqrt{(k,c_2)}\ll C+\tau(|k|)\sqrt{2C}\ll C .
+\]
+从而非对角费用
+\[
+                       \ll L F P C (C H)^2\sqrt{PC}.
+\]
+把两项除以 \(P^2 C^3\)，分别得到
+\[
+  \begin{aligned}
+   FH/C &\ll N^{2x+s-1+\epsilon}\le N^{-.0029},\\
+   LFH^2\sqrt{C/P}
+        &\ll L N^{(5/2)x+u+(9/2)s-2+2\epsilon}
+               \le L N^{-.0093}.
+  \end{aligned}                                                     \tag{D7}
+\]
+这里最后的不等号按指数上端 \((.452,.442,.093)\) 代入。允许常数倍伸缩时右边隐含绝对常数。故 (D5) 有幂省。零频的 (D3) 只索取任意固定对数精度，合并即得 (D2)、(D1)。
+
+这解释了相消的具体来源。先用 \(p_1-p_2=j f\) 回收第一次平方产生的共同标签，再将自由度转到模 \(p_1 c_2\) 的逆元和。\(p_2\) 的整数放宽只发生在保留 \(c,h\) 总和的第二次平方后。不能由 (D7) 宣称整个 (D1) 或真实家族常数都有幂省。
+
+## 5　分组使用限制
+
+同一个 \(j,q\) 的所有质数 \(c\) 必须保持一套共同的 \(\gamma_c\)。可以先按 \(c\) 的固定指数区间切成 \(O(L)\) 个倍段，每段独立调用。若 \(j=amd_0\)，\(a\) 为一枚素数，\(m\) 为一枚素数或两个不同素底数的幂积，\(d_0\) 为平方自由筛除数，则在后文的应用中可要求 \(P^+(d_0)<N^{.001}\)。\(j\le N^{.442}\) 中不小于 \(N^{.001}\) 的素因子个数有固定上界。即使 \(m\) 含极小素因子，表示数也只需固定对数幂。确实 \(a\) 的候选数有界，\(m\) 的底数至多从 \(O(L)\) 个素因子中选两个，幂次各 \(O(L)\)，余下 \(d_0\) 唯一确定。这个理由也适用于不要求上述 \(P^+(d_0)\) 限制的情形。故合并 \(j\) 的代价可由 (D1) 允许的任意负对数幂支付。

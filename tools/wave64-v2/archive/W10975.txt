@@ -1,0 +1,783 @@
+# w09/s05　独审 lead 附录 R.5 原有理证书
+
+审查对象为 lead.md 附录 R.1–R.6〔W10928〕 中 $t=.123478,\ T=.12348,\ b=.123$、使用 31 倍和式 (R7) 的原版 R.5。记录原代码块以 LF 统一换行并首尾去空白后的 SHA-256 为
+~~~text
+192476864b6573f4f4e43decc430f72c78b3b1be731649a36e4c55bed96533ff
+~~~
+结论限这一版。没有检查后续另立的按 A 盒有号积分程序，也没有重建旧开放室、历史积分行或外部解析输入。
+
+**结果。** 在 Python 3.13.5 下以标准库、启用断言、禁写字节码，直接抽取原 R.5 运行，得到
+~~~text
+496689481
+497971447
+~~~
+两项都是乘 $10^6$ 后下取整，不能将下取整数本身当作上界。按独立的逐顶点准入与按位置枚举程序复算，分数精确相等。原始表三个文件的散列均通过；505 个 L、CL 键的最优二分余量在 T、t 两档逐个相同，7 列的六类移动费用、七个递推上端、33 个 s 段的 462 个标量上下端、两带宽度、(R7) 七项及两项最终有理数均逐一核对。未见会使原 R.5 低估损失的实现差异。
+
+## 1　输入与准入
+
+只用 weights.json〔原引〕、last66c.json〔原引〕 和 last66c-marks.json〔原引〕 三个原数据文件，读取而不导入 verify.py〔原引〕、check_admissions.py〔原引〕 与 w_pricecheck.py〔W01715〕 中的规则。权尺度 $S=10^7$。七表并集 1691 个键，其中普通标记 43 个 I、208 个 I0、829 个 I1、302 个 L、203 个 CL，短标记为五族各 21 个，另有一个常数。L 与 CL 无相同后缀。所有格号在 0–43 且已经非降排列。普通标记最多四坐标，短标记最多两坐标。
+
+verify.py 第 35–145 行〔原引〕 先用原始表去掉 7 个未使用键形成准入集合，在拟合权表上多出 15 个；其中新加长标记是 L.4.8.10。因此其内部计数 $301+203=504$ 与实际需复核的 $302+203=505$ 相容。新加单元另按该文件第 158–170 行检查。其盒上端总和 $56183/100000<.8$，T 和 t 两档均超过 h，最佳余量均为 $3917/50000=.07834$。新加的四个 I0/I1 和两组各五个短标记，均按 verify.py 第 350–366 行〔原引〕 的旧格或可截短格规则。新短双标只要求格下端和严格小于 y，超出 y 的部分另作裁剪，不能对每个拟合新增键强求格上端和不超过 y。
+
+**网格。** 原始格分母 $228000000$，共 45 个端点。逐个确认两档只换索引 $0,1,18,33,43$，对应 $t,y/2,y,d,h$ 或其 T 版，严格递增。t 档同乘 $L_0=5700000000$ 后全为整数。$T_0=tL_0$、$dL_0,hL_0,yL_0$ 无截断。原程序将 $Z_i$ 向 int 转换后再断言原值相等是有效保护。R.4 的 $20000/L_0$ 同时大于 $.501\delta$ 和 $.080\delta$，且下端 $.123477<a$ 于整段 $0<\delta\le1.01\cdot10^{-7}$。
+
+**LM-3。** 令两组总和为 u、v，$s=u+v$。四个不等式的可用差为
+$$
+ 1-2u-v,\quad 2-7(1-x)/32-2u-5v,\quad
+ 2-(78u+146v)/32,\quad 3-4u-5v .
+$$
+负号后的线性式系数均正，故最大值在总长为有效帽的面上。若面上 $v\in[l,r]$，第一差取 l 最小，其余三差取 r 最小，正是原 margin 函数。独立验证另取未排序的带帽盒所有可行顶点，包括被帽面切断的每条坐标棱，再对所有非空真分拆逐个最小化四差。每个固定二分先取最坏顶点，最后才在各二分间寻优，不能对不同顶点另选分派。原程序在两处特殊帽使用的是比实际帽更低的值，单凭对低帽验过余量不能直接推出更大实际帽准入。这里已另外复现验证器的二分规则，对**实际格点帽**重验如下。
+
+|参数|键|原帽|最大可用格点帽|该帽最小余量|下一格余量|
+|---|---|---:|---:|---:|---:|
+|T|CL.0.13.17|.58583|11714801/20000000|1/1000000|379/380000000|
+|t|CL.0.13.17|.58583|34778239/59375000|1523/1520000000|1519/1520000000|
+|T|CL.2.14.14|.57333|11466491/20000000|1/1000000|59/60000000|
+|t|CL.2.14.14|.57333|28666223/50000000|81/80000000|239/240000000|
+
+其余 503 个长键无须另收窄。原低帽在两档都恰落格上，故 R.2 用每帽总移动长度 $\le.0001$ 是合法放宽。t 档全部 505 个键的最小余量为 $1523/1520000000>10^{-6}$，移到 a 时只有第二差减 $7\delta/32$，仍为正。T 档最小余量恰为 $10^{-6}$，不可声称严格大于此数。两档全部有效帽均 $\le.60033$，故 R.6 需要的 $<.75$ 支撑成立。
+
+## 2　原 R.2 六笔账与 (R4)
+
+1. $A_i$ 逐标签取最大模，$N_i$ 先形成有号 $2w_F+w_{J0}+w_{V0j'}$ 再取最大模。每个短后缀共三种较长余组编号，遗漏系数作零。按 verify.py 第 227–253 行〔原引〕，余项有 $r$ 个位置时 F 计 $2^r-2$ 次，J0 和对应 V 每个无序拆分各一次，与 $2^{r-1}-1$ 份上述合并系数相符。短标记中每个坐标 $>t$，所以较小一组确实小于 $d(t)$。两组等长也只计一个无序拆分。
+2. 对 $u=0$，每 i 标记乘 $\binom{k}{i}$。对 $u=1$，指定坐标参与的份数是总份数的 $i/k$，等价于代码的 $\binom{k-1}{i-1}$。这也独立验证了带内移动不再按常数项收费。逐层 $L_{k,0}$ 的七列最大值分别是 $860.9556858,\ 709.4389789,\ 1169.7113876,\ 993.5480098,\ 1198.45266,\ .2443065,\ 17.698557$，全部小于 2500。
+3. (R3) 来自总和为 x 的 j 个坐标各 $\ge b$ 时最小乘积 $b^{j-1}(x-(j-1)b)$ 及单纯形体积，另除 $j!$。对 $j\ge2$，$B_j$ 单调递增，$j=1$ 为 $1/x$，所以 bb 在余组为单枚时取左端，在其余时取右端。原程序若给一段整个低于 b 的单轴区间会给多余的正上界，实际调用中没有低估。
+4. 新坐标按 $[.123,.124]$ 上盖。内部坐标端点的四个移动系数为 $3/76,3/38,1/2,1/2$，各乘两份指定坐标的账。普通标记穿 d、h 各为两份 $A_i$ 乘半宽 e，即 ordinary 各一次。两处帽用 $2(.0001/e)=100$。在格号不变的情况下，格上端收窄本身不能改变仍位于该格中的标记是否满足总格上界。格号变化已单独付费。
+5. 短标记通过 y 时只开关一次，故每份按 $N_i$，余组无序二分密度上盖来自对总长的有序卷积再除 2，每个密度 $\le1/b$。余组穿 d 或 h 时，点名发生穿越的那一组，使用 $2N_i$，总宽 e。单短标的质量 $\le\log(.260/.123)<.76$；双短标 $\le(.260-2b)^2/(2b^2)<.008$。这分别对应 nativeY 与 nativeCut。
+6. 起始矩按 18_王小步 (2)〔W02120〕 输入。$R_0$ 为素数原子，在两档都保留质量 1。$R_1=(D_1-P)_+$ 与 $R_i=(R_{i-2}-D_i)_+$ 的正部为 1-Lipschitz，因此以 $\Delta_j$ 记第 j 列变动上界，W 的第 $j+1$ 列修正递推为 $\Delta_j$ 加 W 的第 $j-1$ 列修正。独立程序按此递推，原稿用隔项从上到下的和，分数相同。
+
+## 3　(R5)–(R7) 与总数
+
+**(R5)。** $h(t)-H=.501\delta$，$y(t)-Y'=(3/38+.001)\delta<.08\delta$。穿 h 时单标仅 I 或 I1 有效，I0 只能到 d。穿 y 只涉及短标记。对每列分别汇总包含零的有号系数最小和最大，列翻号后区间宽度不变。原稿用 31 为无序二分数上限是有效的保守放宽。事实上 $1-Y'<.7403<6a$，本参数内至多五枚，15 也有效。以下复核值仍取原 31。两侧总长皆超过 $2a$，故双密度上界确为 $(.6/b)^2$。
+
+**(R6)。** 在一个新坐标 p 已固定时，余下每个非空真子集 A 对应一个有序拆分 $(A,B)$。低段 $s<H-p$ 可再点名 A。对短标记 M，每个无序余组划分只对应一份不含 p 的 B，其余为 $\{p\}\cup(A\setminus M)$，即使 $M=A$ 也不遗漏。重复格号以位置选 M，不能按格号集合去重。高段 $s\ge H-p$ 的覆盖从 $d(t)-20000/L_0$ 延伸至 $1-2\cdot.123477$；若 $\# A\ge7$ 则总长至少 $7t$，已越上界。独立程序按固定 n 从 1 到 6 分别递归，若剩下 n 个格都取允许的最小格下端已越顶才终止，按整数下上端二分定位 s 段。与原程序得到下列相同集计数。
+
+|A 中位置数|1|2|3|4|5|6|合计|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|候选串|12|550|2693|3587|731|3|7576|
+
+共 2915 串含重复格号，候选串与 33 个总长区间的非空交集计 26636 份。对每份交集 $(l,r)$，独立程序直接按 M 的位置及 $A\setminus M$ 的位置求各自格长范围 $[m_0,m_1],[v_0,v_1]$。其投影 $[\max(m_0,l-v_1),\min(m_1,r-v_0)]$ 正是原 $z_0,z_1$。较大余组为 $\max(p+s-s_M,1-p-s)$，分别以 $p\in[.123477,t]$ 及此投影上下包络。不同 M 的极值未必同时达到，采用逐个最坏之和只会放宽。若 $z_1>y(t)-20000/L_0$ 把零加入候选，覆盖 $Y'$ 截断。普通长标记忽略帽并附零也只是放宽。格交集为零宽或恰在有理切面上的点与 R.6 排除的等号相同，在连续积分上无质量，实际平方自由坐标中由有理壁论证排除。
+
+**(R7)。** 每个 s 段用原右端 $r_I$，不用某个具体 A 的截后右端。固定 p 的余组 B 密度在 $1-p-s\ge2a$ 时 $\le.6/b$，否则以 $1/(1-t-r_I)$ 上盖。最低分母出现在末段，$1-t-(1-2\cdot.123477)=.123476>0$。A 的总长 $>.4382>2a$，故连同 $dp/p$ 给 $.6/b^2$。代码中的 $L_0/(L_0-T_0-r)$ 为精确 Fraction。独立计算 462 个上下端均一致，最大绝对端点 $11.099015<12$。Uj,Lj 末尾一行未使用，初值零不影响任何界。
+
+以下小数仅供核对，接受断言采用精确分数。
+
+|列|W 积分上端|(R5) 单价|(R7) 单价|两项乘 W 上端|
+|---:|---:|---:|---:|---:|
+|1|1.000000000|65.449019|179.212943|244.661961|
+|2|.898255180|35.800057|155.080214|171.459192|
+|3|.158550781|61.236897|199.517921|41.342880|
+|4|.077907151|56.872292|176.491022|18.180671|
+|5|.059881372|158.342684|189.990832|20.858689|
+|6|.099292572|.023488|.048569|.007155|
+|7|.059909053|.762992|2.223753|.178933|
+
+**总账。** $\sum\mu_tW_j$ 的上端为 $2.3537961089239\ldots<2.36$。多新时 $m\ge2$，$2500(1+m)+1512m+7500\binom m2$ 除以 $\binom m2$ 最坏在 $m=2$，为 $18024<20000$。指定两枚新位置的总价有 $1/2!$，剩下的密度 $\le1/b$，故乘 $2.36\cdot20000\delta^2/(2b^3)$。旧终项是非负整列乘 U 的有限和，旧空间总质量 $\ge1$，常数 U 新增一端的质量 $\le\delta/b^2$，故用旧终项的上界 $.000016$ 足够。R.5 的 e 在结尾改指 $\delta_{\max}=.000000101$，与前段 $T-t=.000002$ 是两个量。
+
+$$
+ \text{price}=496.6894811561\ldots,\qquad
+ \text{loss}=497.9714470354\ldots<500.
+$$
+
+因 $.00007366168790-500\cdot.000000101=.00002316168790>.0000231$，再留 $10^{-7}$ 的薄壁费及 $1\%$ 窗损仍大于 $.000022$。这仅核对原 R.1 的有限核增量和数值余量。历史 WANG_KERNEL §4〔W01624〕 的旧价包围及 X04s〔W06626〕 的解析输入沿用其原假设，未在本审计重证。没有把该 PP 条件异常集上界转成七项逐 N 结论。
+
+## 4　复核程序
+
+下列代码从已核版本抽取 R.5，先对代码归一化散列作断言，再运行原块。独立部分重建网格、枚举帽面顶点与二分格点、按固定长度和位置子集枚举候选串，并精确比较所有中间值。标准库即可，以正常断言模式运行，不加载旧积分行或验证器。如果组稿替换 R.5，散列保护会停在原块执行前。
+
+~~~python
+from pathlib import Path
+from fractions import Fraction as Q
+import json, math, hashlib, collections
+from itertools import combinations, product
+src=Path('〔W10928〕')
+code=src.read_text('utf-8-sig').split('### R.5',1)[1].split('~'*3+'python\n',1)[1].split('~'*3,1)[0].strip()
+print("Extracted LF strip",hashlib.sha256(code.encode()).hexdigest())
+assert __debug__
+assert hashlib.sha256(code.encode()).hexdigest()=="192476864b6573f4f4e43decc430f72c78b3b1be731649a36e4c55bed96533ff"
+g={}
+exec(code,g)
+P=Path('〔本机位置已略〕')
+W,V,M=[json.loads((P/f).read_bytes()) for f in ("weights.json","last66c.json","last66c-marks.json")]
+keys=set().union(*W)
+orig=set().union(*V['weights'])
+for k in keys:
+    z,*ids=k.split('.')
+    assert ids==sorted(ids,key=int) and all(0<=int(i)<=43 for i in ids)
+def my_grid(a):
+    edges=[Q(j,228000000) for j in V['cell_knots']]
+    edges[0]=a
+    edges[1]=Q(1,8)+3*a/76
+    edges[18]=2*edges[1]
+    edges[33]=(1-a)/2
+    edges[43]=(1+a)/2
+    assert all(x<y for x,y in zip(edges,edges[1:]))
+    return edges
+def cells(k):
+    return tuple(int(x) for x in k.split('.')[1:])
+t=Q('.123478');T=Q('.12348');b=Q('.123')
+S=10**7
+
+def vertices(box,cap):
+    for c in product(*box):
+        if sum(c)<=cap:yield c
+    for i,interval in enumerate(box):
+        for rest in product(*[ab for j,ab in enumerate(box) if i!=j]):
+            mid=cap-sum(rest)
+            if interval[0]<mid<interval[1]:
+                yield rest[:i]+(mid,)+rest[i:]
+def slack(box,a,cap):
+    pts=tuple(vertices(box,cap))
+    assert pts
+    best=-100
+    for i in range(1,len(box)):
+        for group in combinations(range(len(box)),i):
+            cur=100
+            for pt in pts:
+                v=sum(pt[j] for j in group)
+                u=sum(pt)-v
+                cur=min(cur,1-2*u-v,2-7*(1-a)/32-2*u-5*v,2-(78*u+146*v)/32,3-4*u-5*v)
+            best=max(best,cur)
+    return best
+for a in (t,T):
+    z=my_grid(a)
+    assert z==g['grid'](a)
+    failed=[]
+    checked=[]
+    for k in sorted(keys):
+        if k.split('.')[0] not in ('L','CL'):continue
+        box=[(z[i],z[i+1]) for i in cells(k)]
+        hi=sum(v for u,v in box);lo=sum(u for u,v in box)
+        cap=min(hi,Q(M[k]['cap']) if k.startswith('CL.') else 1)
+        assert cap>max(lo,(1+a)/2)
+        assert cap < Q('.75')
+        m=slack(box,a,cap)
+        assert m==g['margin'](k,a,cap)
+        if k=='L.4.8.10':print("new L",k,cap,m,float(m))
+        if m<Q('0.000001'):
+            failed.append(k)
+            mesh=math.lcm(10**8,cap.denominator,((1+a)/2).denominator,*[x.denominator for ij in box for x in ij])
+            ll=int(max(lo,(1+a)/2)*mesh)+1
+            rr=int(cap*mesh)
+            assert slack(box,a,Q(ll,mesh))>=Q('0.000001')
+            while rr-ll>1:
+                md=(ll+rr)//2
+                if slack(box,a,Q(md,mesh))>=Q('0.000001'):ll=md
+                else: rr=md
+            cap0=Q(ll,mesh); origcap=Q(M[k]['cap'])
+            assert origcap-Q('.0001')<=cap0<=origcap
+            assert (origcap-Q('.0001'))*mesh%1==0
+            assert slack(box,a,origcap-Q('.0001'))>=Q('.000001')
+            print('cap',a,k,'oldcap',origcap,'newcap',cap0,float(cap0),'slack',slack(box,a,cap0),float(slack(box,a,cap0)),"next",slack(box,a,Q(rr,mesh)))
+            m=slack(box,a,cap0)
+            cap=cap0
+        checked.append((m,k,cap))
+    print('LM3',a,len(checked),'failed',failed,'min',min(checked),'max_cap',max(c for m,k,c in checked))
+
+from bisect import bisect_right, bisect_left
+ZERO=(0,)*7
+Z=my_grid(t)
+D=57*10**8
+z=tuple(int(v*D) for v in Z)
+assert all(k==v*D for k,v in zip(z,Z))
+d=z[33];h=z[43];y=z[18];low=D*123477//10**6;T0=z[0];top=D-2*low
+assert T0==t*D and d+h==D and 2*y==4*z[1] and (1+t)*D==2*h
+fam={};K={}
+for label in keys:
+    tokens=label.split('.')
+    tag=tokens[0]; ids=tuple(map(int,tokens[1:]))
+    fam[(tag,ids)]=tuple(w.get(label,0) for w in W)
+for tag,ids in fam:
+    if tag in ('F','J0','V0x0','V0x1','V0x2') and ids not in K:
+        K[ids]=tuple(tuple(2*f+j+v for f,j,v in zip(fam.get(('F',ids),ZERO),fam.get(('J0',ids),ZERO),fam.get(('V0x'+str(i),ids),ZERO))) for i in range(3))
+assert len(K)==21
+assert len(keys-orig)==15 and len(orig-keys)==7
+A=[[max([0]+[abs(w[j]) for (tag,c),w in fam.items() if tag in ('I','I0','I1','L','CL','1') and len(c)==i]) for i in range(8)] for j in range(7)]
+NN=[[max([0]+[abs(v[j]) for c,vs in K.items() for v in vs if len(c)==i]) for i in range(8)] for j in range(7)]
+for j,w in enumerate(W):
+    a,n=g['val'](w)
+    assert [q*S for q in a]==A[j] and [q*S for q in n]==NN[j]
+def simplex(i,u,v,B):
+    if v<i*B:return 0
+    if i==1:return 1/max(u,B)
+    return ((v-i*B)/B)**(i-1)/((v-(i-1)*B)*math.factorial(i)*math.factorial(i-1))
+def prices(j,B=b):
+    a=A[j];n=NN[j]
+    def layer(k):
+        vals=[a[0]]+[math.comb(k,i)*(a[i]+((1<<(k-i-1))-1)*n[i]) for i in range(1,k)]
+        return Q(sum(vals),S),sum(Q(i*v,k*S) for i,v in enumerate(vals))
+    def band(u,v,fixed):
+        return sum(simplex(k-1,1-v,1-u,B)*layer(k)[fixed] for k in range(2,9))/u
+    def wall(start):
+        return sum(a[i]*simplex(i,Q(start,1000),Q(start+1,1000),B) for i in range(1,8))/(B*S)
+    assert max(layer(k)[0] for k in range(2,9))<2500
+    new=band(B,Q('.124'),0)
+    knots=Q(3,38)*band(Q('.129'),Q('.131'),1)+Q(3,19)*band(Q('.259'),Q('.261'),1)+band(Q('.438'),Q('.439'),1)+band(Q('.561'),Q('.562'),1)
+    walls=wall(438)+wall(561)
+    caps=2*Q('.0001')/(T-t)*(wall(573)+wall(585))
+    nom=Q(3,38)*sum(n[i]*simplex(i,Q('.259'),Q('.261'),B) for i in (1,2))/(2*B**2*S)
+    nat=Q(2,S)*(Q(19,25)*n[1]+Q(1,125)*n[2])/B**2
+    return (new,knots,walls,caps,nom,nat)
+co=[prices(j) for j in range(7)]
+assert co==g['costs']
+up=[Q(x) for x in ('1','.86202','.12762','.005082','.005492','.005192','.005515')]
+initial=up.copy()
+for j in range(1,7):
+    up[j]+=sum(co[j-1])*(T-t)
+    if j>=2:up[j]+=up[j-2]-initial[j-2]
+assert up==g['upper']
+def bounds(rows):
+    return [min(p) for p in zip(*rows)], [max(p) for p in zip(*rows)]
+def bandprices(j,part=31,B=b,coef=Q('.6')):
+    wallvals=[0];shvals=[0]
+    for (tag,cc),w in fam.items():
+        if tag in ('I','I1') and sum(z[i] for i in cc)<h and sum(z[i+1] for i in cc)>h-20000:wallvals.append(w[j])
+    for cc,w in K.items():
+        if sum(z[i] for i in cc)<y and sum(z[i+1] for i in cc)>y-20000:shvals.extend(v[j] for v in w)
+    return (coef/B)**2*(501*(max(wallvals)-min(wallvals))+80*part*(max(shvals)-min(shvals)))/(S*1000)
+assert all(g['bands'](j)==bandprices(j) for j in range(7))
+cuts=[d-20000]+list(range(44*D//100,76*D//100,D//100))+[top]
+def descend(n,c=(),L=0,H=0):
+    if not n:
+        if H>cuts[0] and L<top:yield c,L,H
+        return
+    for i in range(c[-1] if c else 0,len(z)-1):
+        if L+n*z[i]>=top:break
+        yield from descend(n-1,c+(i,),L+z[i],H+z[i+1])
+def calc2():
+    lower=[[0]*7 for _ in cuts[:-1]];upper=[[0]*7 for _ in cuts[:-1]]
+    freq=collections.Counter();repeats=0;acc=0
+    for n in range(1,7):
+        for c,cl,ch in descend(n):
+            freq[n]+=1
+            if len(set(c))<n:repeats+=1
+            opts=[]
+            for k in (1,2):
+                for sub in combinations(range(n),k):
+                    subids=tuple(c[o] for o in sub)
+                    if subids not in K:continue
+                    rest=[c[o] for o in range(n) if o not in sub]
+                    opts.append((sum(z[i] for i in subids),sum(z[i+1] for i in subids),sum(z[i] for i in rest),sum(z[i+1] for i in rest),K[subids]))
+            for ix in range(max(0,bisect_right(cuts,cl)-1),min(len(cuts)-1,bisect_left(cuts,ch))):
+                l=max(cuts[ix],cl);r=min(cuts[ix+1],ch)
+                assert l<r
+                acc+=1
+                sel=[ZERO]
+                for typ,lb,ub in (('I' if n==1 else 'I0',0,h if n==1 else d),('I1',d,h),('L',h,D),('CL',h,D)):
+                    if max(lb,l)<min(ub,r):sel.append(fam.get((typ,c),ZERO))
+                ll,uu=bounds(sel)
+                for ml,mr,rl,rr,ts in opts:
+                    z0=max(ml,l-rr);z1=min(mr,r-rl)
+                    if z0>=y:continue
+                    assert z0<z1
+                    possible=[]
+                    lo=max(low+l-z1,D-T0-r);hi=max(T0+r-z0,D-low-l)
+                    for vi in range(3):
+                        if lo<=(d,h,D)[vi] and hi>=(0,d,h)[vi]:possible.append(ts[vi])
+                    if z1>y-20000:possible.append(ZERO)
+                    assert possible
+                    mlst,mhst=bounds(possible)
+                    for j in range(7):ll[j]+=mlst[j];uu[j]+=mhst[j]
+                for j in range(7):
+                    lower[ix][j]=min(lower[ix][j],ll[j]);upper[ix][j]=max(upper[ix][j],uu[j])
+    return lower,upper,freq,repeats,acc
+mins,maxs,freq,repeat,count=calc2()
+print('frequency',freq,'repeated',repeat,'total',sum(freq.values()),'sum cell ranges',count)
+print("diff",[(i,j) for i in range(33) for j in range(7) if mins[i][j]!=g['Lj'][i][j] or maxs[i][j]!=g['Uj'][i][j]][:5])
+assert mins==g['Lj'][:-1] and maxs==g['Uj'][:-1]
+def R7(j,B=b,coef=Q('.6')):
+    return sum(Q((maxs[i][j]-mins[i][j])*(cuts[i+1]-cuts[i]),D*S)*max(coef/B,1/(1-t-Q(cuts[i+1],D)))*coef/(B*B) for i in range(len(cuts)-1))
+P0=sum(u*(R7(j)+bandprices(j)) for j,u in enumerate(up))
+assert P0==g['price']
+total=P0+10000*Q('2.36')*Q('.000000101')/b**3+Q('.000016')/b**2
+assert total==g['loss']
+print('confirmed.',max(abs(x) for row in mins+maxs for x in row), float(P0),float(total))
+
+~~~
+
+## 5　R.11–14 所用底档与生成链
+
+本次另审 lead.md R.11–14〔W10928〕 的 \(t=.123478=61739/500000\)。**同意把旧签名包围显列为输入。** s06_R §§1、7、10〔W10982〕 从这批区间导出的三组数字，在有理数向外取整下都可复得。原核验器所附 rows.gz 取 \(T=.12348\)，不能用它给这批 t 包围背书。此次没有重开室、重建积分大表或重跑 R.14 的 103349 行新格，另用一维正项级数直接核对七层真积分。
+
+**来源。** w0.py〔W01713·L12〕 先对原版 verify.py 及包内各输入核散列，再调 certificate_inputs(BASE,target,True)，取的是拟合七表。当前 w0.py 的 SHA-256 为
+~~~text
+93c17ac126ae8db198137e37df3c63318f3c4177898e7d0a6d781013944e56d0
+~~~
+沿用 s06_R §2〔W10982〕 对大原档的散列核实，另读 verify.py 头部固定摘要，重核除 rows.gz 外全部小输入。核实 t 档〔原引〕 的 2–8.json.gz 各文件摘要与 s06_R §5〔W10982〕 相同，元数据的 t、层号、开室数、单纯形数、有理体积逐一核对。层数合计 46861 个开室、5025742 个单纯形、83505 条非素签名，另加单位质量素点。此处室数与单纯形数是**元数据**。w0.py 第 46 行会跳过既有文件，末尾复读仅检查目标、层号及体积。输入散列和现有七份缓存的散列分别证明版本同一性，均不能单独证明从前者生成了后者。
+
+### 按源文件逐步查证
+
+1. verify.py 第 35–145 行〔原引〕 对格点 0、1、18、33、43 作替换，令 \(h=(1+t)/2,\ d=1-h,\ y=1/4+3t/38\)，旧 h 也取本档 h。504 个原长键及新增 L.4.8.10 的截帽问题见本文 §1。实际两个独立截帽为 \(34778239/59375000,\ 28666223/50000000\)。w0.py 第 32–63 行〔W01713·L32〕 调生成器沿单点格界和 d、h 子集和墙切分，再逐室调 batch，核对 \((1-kt)^{k-1}/(k!(k-1)!)\) 的无权总体积。
+2. verify.py 第 174–308 行〔原引〕 用齐次顶点和取严格正权内点，并核实每个顶点在同侧。每个位置的非空真子集按位掩码取一次，和小于 h 的 I、I0、I1 一律计数，**先不筛拟合键**。据此 §7 的 \(Z_2,Z_3\) 要用完整 I0 次数。裁切的 L、CL 和跨 y 的短双标再分别细分。短标点名 j 个位置后，F 次数为 \(2^{k-j}-2\)，其余非空两组无序各出一个 J0 和一个 V，含格号相同的位置仍按实际重数。batch 在单纯形累加前已建立签名条目，非空开室即便某下界为零也不会按该下界被筛走。各切片对每个裁切条件重查顶点，另查切前切后无权体积相等。
+3. recompute_nets.py 第 60–183 行〔原引〕 的起始多面体为有序单纯形。新增截点用一正一负的边端点作齐次整数插值。两端共面掩码所定最小面若无第三顶点即为边，真边至少有 \(k-2\) 个共用面约束。冗余约束仍为支撑面，不能丢失真边。递归拉锥取不含锥顶的极大面，每面恰一次。Bareiss 行列式用前 \(k-1\) 个坐标，除以 \((k-1)!\) 及齐次格分母，已使用有序域，不能另除 \(k!\)。
+4. 同文件第 194–271 行〔原引 recompute_nets.py〕 的对称求积按每个单项式轨道核验至 \(2s+1\) 次，归一化真矩是 \((k-1)!\prod_i e_i!/(k-1+\sum e_i)!\)。设各坐标上下端为 \(l_i,u_i\)，记 \(p_i=(u_i-l_i)/(u_i+l_i)\)，\(h_j=\sum_{|\alpha|=j}p^\alpha\)。相对中点展开倒数乘积，余项逐阶绝对值由 \(h_j\) 控制。代码按升次 \(h_j\gets h_j+p_i h_{j-1}\) 加入各变量。由
+\[
+ (j+1)h_{j+1}=\sum_{|\alpha|=j}p^\alpha\sum_i(\alpha_i+1)p_i
+ \le(j+k)\max_i p_i\,h_j
+\]
+得 \(m=2s+2,\ q=(m+k)\max_i p_i/(m+1)<1\) 时尾项不超过 \(h_m/(1-q)\)。乘 \((1+\|\omega\|_1)Q\prod_i 2/(u_i+l_i)\)，再加 \(\|\omega\|_1\) 支付各节点下取整，覆盖带负权的求积误差。最后乘正体积向外取整。s=5 仅放宽精度目标，仍要求 \(q<1\) 且保留实际误差。故按此程序产生的区间在开室上可作上下界，墙上的应用另依解析输入。
+
+## 6　不使用签名的整层真积分复核
+
+定义
+\[
+ \rho_k(s)=\frac1{k!}\int_{x_i>t,\ \sum x_i=s}
+       \frac{dx_1\cdots dx_{k-1}}{x_1\cdots x_k},\qquad
+ F_k(v)=(kt+v)\rho_k(kt+v).
+\]
+由 \(s=\sum x_i\) 消掉一枚分母并对称，\(F_1=1\)，
+\[
+ F_k(v)=\int_0^v\frac{F_{k-1}(u)}{(k-1)t+u}\,du.
+\]
+令 \(U_k(z)=F_k(tz/(1-z))\)，则
+\[
+ U_k'(z)=\frac{U_{k-1}(z)}{(1-z)(k-1-(k-2)z)},\qquad
+ \rho_k(1)=U_k\left(\frac{1-kt}{1-(k-1)t}\right).
+\]
+导数右侧乘子第 n 项系数为 \(1-((k-2)/(k-1))^{n+1}\)，介于 0、1。故从 \(U_1=1\) 逐阶卷积再除以 \(n+1\)，每个 \(U_k\) 的系数仍介于 0、1。以 \(10^{60}\) 为分母向外舍入到 440 阶，Horner 求值后上端加 \(z^{441}/(1-z)\)。下表中旧列是各层全签名整数端点之和，末列为真值下界向下截至 \(10^{-20}\) 的整数，加一即给上界。程序直接以 60 位分母检查包含关系，尤其第 8 层不能只看末列的 20 位数。
+
+|k|签名数|旧下端 × \(10^{26}\)|旧上端 × \(10^{26}\)|真值向下 × \(10^{20}\)|
+|---|---:|---:|---:|---:|
+|2|38|195989684201406178579652987|195990067244096800691444676|195989880132734456655|
+|3|867|124430541073021573149999998|124430713725407071455103381|124430627810720029296|
+|4|6909|31290128026710744580477886|31290151531666169994557193|31290139788203356506|
+|5|24754|2921286262595212872023960|2921289421523397405459391|2921287842154853992|
+|6|34466|71979902398582945823594|71980073003274382528782|71979987701693059|
+|7|16468|147927113229746055161|147927525297684234829|147927319264261|
+|8|3|327717554489|327717613515|327717|
+
+**七层均包含真值。** 这是独立的归一化校验，逐层任意交换两行质量仍可能通过，因而保留逐签名输入。
+
+## 7　R.11–14 付费方向与最后三项
+
+取 \(Q=10^{26},S=10^7\)。逐签名以 \(r_0=S1_P,\ r_1=(d_1-r_0)_+,\ r_j=(r_{j-2}-d_j)_+\) 求整数正部，\(d_j\) 是未翻转的第 j 个拟合列。流读见到 1686 个权键，普通上盖可选 824 个键。上下端以 \(10^{-12}\) 单位向外取整独得
+~~~text
+R0..R7 lo   1000000000000 862022224206 127622196338 5082629136 5491873951 5191791738 5514905942 1179477599
+R0..R7 hi   1000000000000 862023074661 127622412400 5082637696 5491886710 5191797437 5514918723 1179479099
+D1..D7 hi   1725602978982 1739560537937 1750608938678 430930399281 57497538692 2216255 8729587358
+~~~
+\(W_i=R_{i-1}\) 取前七列。D 每行按符号选质量端点，D1 取下价，D2 至 D7 上价均非负，故 \(\underline\mu D_1-\sum_{j=2}^7\overline\mu D_j\,\overline\mu W_j>.00008946579746\)。\(S(B-R_6)\) 的最小值正是 12288。终项取 \(c=.0003632,\ B=.39+.70Z_2+.36Z_3\)，实得费用小于 .00000950154874，另留 \(10^{-12}\) 后净下界仍大于 .0000799642477365。新域只延长 U、B，s06_R §8〔W10982〕 的单个新增位置上界给增价 \(\le .00000950154874\,\delta/.123^2<.0011\delta\)。
+
+s06_R §10〔W10982〕 的七个普通上盖积分上端分子逐一相同。按每行最高阶**出现次数**分摊，逐键取最大，故全体签名同时满足上盖，无须逐行分配不同函数。I0 点名长小于 d，其余入选键格上端总和小于 .56，延长因子 \(1+\delta/.123^2<1.001\)。按 R.12 的 \(D'_j\) 构造总付数上限在 \(\delta=5.4\cdot10^{-6}\) 是 .000658476016402，小于 .001。该数用所列各分项上界，未重建这些分项的大表。由 \(R_{j-2}\le D_j+R_j\) 得 \(H_i\) 支配。减旧 \(W_i\) 应减其**下端**，七项 \(\nu_i-(\overline\mu_a H_i-\underline\mu_t W_i)\) 均为正，保守下界依次为
+\[
+ (.02387,.01334,.01206,.01077,.01186,.00661,.01185).
+\]
+上列采用原读数，若改用 R.12 的六位小数，仍可核 (R13)。
+
+R.14 中 \(u\) 的分位点条件为累积质量首次达到 \(\nu/(\lambda+\nu)\)。交点是 \((\lambda a+\nu b)/(\lambda+\nu)\)，向下取整后用该整数重新逐项定价，所以无需把离散点当连续最优。多新项两端按 \(u^-\) 增正部、\(u^+\) 增负部，分别乘 \(\nu,\lambda\)。前置 R.10 已导入 factorial。采用单新价 \(<14.739\)、多新 \(<12000\) 及 Q、LM-3 等其余旧分项，R.18 的 14.741、28050 有余量。按 R.14 末段精确有理数代入，\(\delta\cdot10^9=4501,5001,5251\)，扣 \(10^{-7}\) 再乘 .99 后，乘 \(10^{13}\) 向下取整分别为 128172743、53885464、16689757。末项余值 .0000016689757015305 严格大于 .0000015，\(t-\delta+10^{-9}=.12347275\)。结论须保留 R.11 的 Dirichlet GRH、X04s 和 X00d 范围及旧逐签名包围，且只是中央有序真素数配对的条件例外集，不给逐 N 的七项上界。
+
+## 8　单坐标分格复核及第 2、8 层逐行包围
+
+记 \(J_k(l,r)\) 为所有落在格 \((l,r)\) 的单坐标选择次数的积分，只计 \(r\le h\)。去掉所点坐标后有
+\[
+ J_k(l,r)=\int_l^{\min(r,A)}\rho_{k-1}(1-x)\frac{dx}x,\quad
+ A=1-(k-1)t,\quad B=A+t.
+\]
+若 \(l\ge A\) 则为零。取 \(b=A/B,\ w=(A-x)/(b(B-x)),\ q=b(k-2)/(k-1)\)。代入 §6 即得从 x 到 A 的原函数
+\[
+ \frac1{B(k-1)}\int_0^{w(x)}
+        \frac{U_{k-1}(b v)}{(1-v)(1-qv)}\,dv .
+\]
+乘子展开后全为非负系数。先卷积 \(1/(1-qv)\)，再作系数前缀和。第 n 项不超过 \(\sum_{j\ge0}(j+1)b^j<66\)。把 \(U\) 的第 440 阶之后各系数用 0 和 1 夹住，外层卷积取到 4400 阶，\(w<.981\)，故尚余积分在除 \(B(k-1)\) 前小于 \(66\cdot.981^{4402}/.019<10^{-32}\)。取端点差，逐层逐格和所存 I 单标记次数乘区间比对，7 层各 43 个格全过，非零格数为 43、43、43、39、26、18、3。另逐条核对单坐标 F 次数。
+
+* \(k=2\) 的小坐标格号为 0 至 37。前 33 格对侧 \(\ge h\)，其余对侧格号为 75 减去本格号。无其它标签领域，38 个区间均由上面的小坐标积分直接给出。
+* \(k=8\) 时 \(e=1-8t=.012176<2(g_1-t)\)，\(g_i\) 是格点。至多一个位置落在 0 格以外，且 \(g_2<t+e<g_3\)。两枚总长 \(<y\)，三枚 \(<d\)，四枚在 \((d,h)\)，五枚及以上 \(>h\)。LM 的前两不等式合起来要求 \(8s<5-7(1-t)/32\)，五枚以上不满足。故三条签名可按二项式次数直接列全，V 标签由两组大小决定。1、2 格所对应行各由 \(J_8\) 单独给出；全 0 格一行由 \(\rho_8(1)\) 减去有一枚不小于 \(g_1\) 的质量。三条均独立包含。
+
+## 9　第 3 层 867 行的独立包围
+
+利用总和固定，双坐标帽 \(x_i+x_j<c\) 等价于余下坐标 \(x_k>1-c\)。由 I 标签恢复单格多重集，若只有两枚 I，则第 3 枚在 43 格。对于被留出的坐标，格号 \(<33\)、33 到 42、43 分别使其余对进入长标记、I1、I0 的判定。长标记如有 CL 截帽，按该标签次数把同格的留出坐标拆成两段，另一段的个数由同格总数相减。不同留出格号产生不同的双格后缀。F、J、V 此时只有单个短坐标，余下两枚所在格完全确定标签。由此直接从每行倒推一个区间多重集并正向复核完整标签。不同多重集的有序区域内点互斥，同格内跨帽区间不相交。逐盒无权体积总和为
+\[
+ 99088337089/3000000000000=(1-3t)^2/12.
+\]
+精确体积相同且各盒非空互斥，漏掉任何开区域均不可能。
+
+**真积分。** 对固定标号盒 \(\prod_i(l_i,u_i)\)，按上限作容斥。令 \(A=(a_i)\) 为某组所选端点，\(n=|A|,\ s_A=\sum a_i\)。在坐标全大于指定下限、总和 \(s_A+v\) 的域上，将 \(\prod_i x_i^{-1}\) 的投影积分乘 \((s_A+v)/n!\) 记为 \(F_A(v)\)。对 \(v>0\) 有
+\[
+ F_{\{a\}}(v)=1,\qquad
+ F_A(v)=\frac1n\sum_{i=1}^n\int_0^v
+       \frac{F_{A\setminus i}(u)}{s_{A\setminus i}+u}\,du .
+\]
+这是把 \(s_A+v\) 写成各坐标之和逐个消去分母，无须坐标下限相同。沿用 §6 的变换，每个求导乘子的第 j 项为 \(1-(1-t/s_{A\setminus i})^{j+1}\)，仍在 0 和 1 之间。卷积可用一次递推，若输入为 \(c_j,\ q=1-t/s_{A\setminus i}\)，则 \(b_{-1}=0,\ b_j=q b_{j-1}+(1-q)\sum_{i=0}^j c_i\)。取 \(v=1-s_A\)，若非正则该项为零，否则截到 \(z^{N+1}/(1-z)\le10^{-35}\)，\(z=v/(v+t)\)，全程以 \(10^{50}\) 为分母向外舍入。容斥后乘 \(n!/\prod m_j!\)，其中 \(m_j\) 为相同区间的重复次数，即恢复有序真积分。无权体积在每项用 \(v^{n-1}/((n-1)!\prod m_j!)\)。
+
+独立得到 867 条包围，**每条均包含在旧区间中**。全层新上下端之差小于 \(2\cdot10^{-31}\)，单条离原有同向端点的最小距离大于 \(5\cdot10^{-23}\)。本步只用本层 35 KB 的压缩签名和格点、截帽、权表，无须原三角剖分。
+
+## 10　交接边界与复算代码
+
+**断点。** 直接证明了素点以及 \(k=2,3,8\) 的 908 条非素签名。其余 \(k=4,5,6,7\) 共 82597 条，有整层及各单格的独立积分、标签读数和生成程序审查，仍缺直接的逐签名证明。此时双坐标条件一般不能只靠一个补坐标改写，单格统计也不确定同格内的联合质量。故本次独审不取消这四层的底档输入，也未核准外部解析定理或重跑新格定价。
+
+下面合并各段轻量标准库复算，分段跑过，断言须开启。只在内存中逐流读取，无分室程序调用。正文 §5 的层数来自档头，§6、8、9 的真积分不使用这些层数。
+
+~~~python
+from pathlib import Path
+from fractions import Fraction as F
+from hashlib import sha256
+from math import factorial
+from collections import Counter
+import json,gzip
+R=Path('〔本机位置已略〕')
+w=R/'WANG_20261221'
+r=R/'SS_SP_256_20261226'/'w09'
+def digest(path):
+    h=sha256()
+    with path.open('rb') as f:
+        while data:=f.read(65536): h.update(data)
+    return h.hexdigest()
+with (w/'verify.py').open(encoding='utf-8') as f:
+    c=''.join(next(f) for _ in range(454))
+pinned=json.loads(c.split('INPUT_DIGESTS = ',1)[1])
+for name,expected in pinned.items():
+    if name=='rows.gz':continue
+    assert digest(w/name)==expected
+print('w0.py', digest(R/'BIDIRECTIONAL_20261220'/'checks'/'w0.py'))
+W,geo=[json.loads((w/name).read_bytes()) for name in ['weights.json','last66c.json']]
+V0=set().union(*W)
+V={tag:tuple(tab.get(tag,0) for tab in W) for tag in V0}
+t=F(61739,500000)
+S=10**7;Q=10**26;Z=Q*S
+assert W[0]['1']==S==geo['scale']
+grid=[F(x,geo['grid']['H']) for x in geo['cell_knots']]
+y=F(1,4)+3*t/38
+grid[0],grid[1],grid[18],grid[33],grid[43]=t,y/2,y,(1-t)/2,(1+t)/2
+tiers={}
+for label in V:
+    a,*ids=label.split('.')
+    if a in ('I','I0','I1'):
+        maxsum=sum(grid[int(i)+1] for i in ids)
+        if a=='I0' or maxsum<F('.56'):tiers[label]=len(ids)
+expected=(r/'s06_R.md').read_text(encoding='utf-8-sig').split('## 5',1)[1].split('~~~text',1)[1].split('~~~',1)[0].split()
+assert len(expected)==7
+chambers=[38,844,6044,15906,16181,7845,3]
+simps=[38,1691,38205,463058,2210002,2312733,15]
+numbers=[38,867,6909,24754,34466,16468,3]
+def stream(k):
+    file=w/'r61739-500000'/(str(k)+'.json.gz')
+    assert digest(file)==expected[k-2]
+    dec=json.JSONDecoder()
+    with gzip.open(file,'rt',encoding='ascii') as f:
+        buf=f.read(65536)
+        meta,i=dec.raw_decode(buf,1)
+        assert meta[:4]==[str(t),k,chambers[k-2],simps[k-2]]
+        assert F(meta[4])==(1-k*t)**(k-1)/(factorial(k)*factorial(k-1))
+        assert buf[0]=='[' and buf[i:i+2]==',['
+        pos=i+2
+        while True:
+            if pos+2>=len(buf):
+                buf=buf[pos:]+f.read(65536);pos=0
+            if buf[pos:pos+2]==']]':
+                assert not (buf[pos+2:]+f.read()).strip()
+                break
+            if buf[pos]==',':pos+=1
+            try:item,pos=dec.raw_decode(buf,pos)
+            except json.JSONDecodeError:
+                oldbuf=buf[pos:];buf=oldbuf+f.read(65536);pos=0
+                assert len(buf)>len(oldbuf)
+                continue
+            yield item
+
+C=10**60;D=440
+def ceil(n,d):return -((-n)//d)
+def layers():
+    lo=[C]+[0]*D;hi=lo[:]
+    for k in range(2,9):
+        prevlo,prevhi=lo,hi
+        a=F(k-2,k-1)
+        z=(1-k*t)/(1-(k-1)*t)
+        coeffs=[(a.numerator**n,a.denominator**n) for n in range(1,D+1)]
+        wl=[C*(q-p)//q for p,q in coeffs]
+        wh=[ceil(C*(q-p),q) for p,q in coeffs]
+        lo=[0]+[sum(lo[j]*wl[n-1-j] for j in range(n))//(C*n) for n in range(1,D+1)]
+        hi=[0]+[ceil(sum(hi[j]*wh[n-1-j] for j in range(n)),C*n) for n in range(1,D+1)]
+        p=q=0
+        for j in range(D,-1,-1):
+            p=lo[j]+p*z.numerator//z.denominator
+            q=hi[j]+ceil(q*z.numerator,z.denominator)
+        tail=C*z**(D+1)/(1-z)
+        q+=ceil(tail.numerator,tail.denominator)
+        yield k,F(p,C),F(q,C),prevlo,prevhi
+
+Btop=Counter()
+Dlo=[0]*7;Dhi=[0]*7;Rlo=[0]*8;Rhi=[0]*8
+c0=(0,39,0,0,3088,27,3632)
+Bs=[{'1':n} for n in c0]
+mass=M2=M3=tail=term=0
+guard=S
+seen=set()
+def record(k,row,l,u):
+    global mass,M2,M3,tail,guard,term
+    assert 0<=l<=u and u>0
+    d=[0]*7
+    n2=n3=0
+    tier=0; labels=[];howmany=0
+    assert row==sorted(row) and len(dict(row))==len(row) and row[0]==['1',1]
+    for key,m in row:
+        assert type(m)==int and m>0
+        if key.startswith('I0.'):
+            if key.count('.')==2:n2+=m
+            if key.count('.')==3:n3+=m
+        vec=V.get(key)
+        if vec is None:continue
+        seen.add(key)
+        for j,x in enumerate(vec):d[j]+=m*x
+        n=tiers.get(key)
+        if n:
+            Btop[key]+=m*u
+            if n>tier:tier=n;labels=[];howmany=0
+            if n==tier:labels.append(key);howmany+=m
+    rr=[S if k==1 else 0]
+    for j,x in enumerate(d):
+        rr.append(max(0,x-rr[0] if j==0 else rr[j-1]-x))
+        Dlo[j]+=min(x*l,x*u);Dhi[j]+=max(x*l,x*u)
+    for j,x in enumerate(rr):
+        Rlo[j]+=x*l;Rhi[j]+=x*u
+    if k==1:assert tuple(rr[1:])==c0
+    else:
+        assert howmany>0
+        for j,b in enumerate(Bs):
+            need=ceil(max(rr[j+1]-c0[j],0),howmany)
+            if need:
+                for tag in labels:b[tag]=max(need,b.get(tag,0))
+    mass+=u;Btop['1']+=u;M2+=n2*u;M3+=n3*u
+    ext=3900000+7000000*n2+3600000*n3
+    guard=min(guard,ext-rr[6])
+    term+=ext*u
+    tail+=max(rr[7]-3632,0)*u
+record(1,[['1',1]],Q,Q)
+for k,tl,th,_,_ in layers():
+    totl=toth=0;n=0
+    for sig,x,y0 in stream(k):
+        record(k,sig,x,y0)
+        totl+=x;toth+=y0;n+=1
+    print('k',k,n,totl,toth, 'analytic',int(tl*10**20),ceil(th.numerator*10**20,th.denominator),'gap',float(th-tl),flush=True)
+    assert n==numbers[k-2] and F(totl,Q)<=tl<=th<=F(toth,Q)
+top=[sum(wt*Btop[tag] for tag,wt in b.items()) for b in Bs]
+print('B',top)
+print('rows',sum(numbers)+1,'keys',len(seen),'tiers',len(tiers))
+print('Rhi ceil',[ceil(x*10**12,Z) for x in Rhi],'Rlo floor',[x*10**12//Z for x in Rlo])
+print('D ceil',[ceil(x*10**12,Z) for x in Dhi])
+print('R6',Rhi[6],'guard',guard,'mass',mass,'M2',M2,'M3',M3,'term',term,'tail',tail)
+assert all(x>=0 for x in Dhi)
+before=F(Dlo[0],Z)-sum(F(Dhi[j]*Rhi[j],Z**2) for j in range(1,7))
+cost=F(3632*mass*Rhi[6]+term*tail,Z**2)
+net=before-cost-F('1e-12')
+print('price',float(before),float(cost),float(net),'net floor',net*10**16//1)
+assert guard==12288 and before>F('.00008946579746') and cost<F('.00000950154874') and net>F('.00007996424772')
+assert top==[2572757326996024286222987756525772,1895780284843663637277669312440214,373935994503227066697292095293423,413216196890758090834098622561667,138434623164420438320919162907483,413244103516617482975318446979574,105509795685478778639064294871685]
+lam=[F(x,10**6) for x in (1000000,862024,127623,5083,5492,5192,5515)]
+nu=[F(x,10**6) for x in (1610000,1100000,730000,380000,420000,140000,420000)]
+assert all(F(x,Z)<=(y) for x,y in zip(Rhi[:7],lam))
+U=[F(x,Z)*F('1.001') for x in top]
+d2,d3,d4,d5=[F(x,Z)+F('.001') for x in Dhi[1:5]]
+budget=[d2+d4+U[3],d3+d5+U[4],d4+U[3],*U[2:6]]
+slack=[x-y+F(z,Z) for x,y,z in zip(nu,budget,Rlo)]
+print("slack", [float(s) for s in slack]);assert all(x>0 for x in slack)
+delta=F('.0000054'); e=delta+F('1e-9')
+assert 92*delta+11*e+2000*e**2+(3505000+30)*delta**2 < F('.001')
+assert 1+delta/F('.123')**2<F('1.001')
+assert F('.00000950154874')/F('.123')**2<F('.0011')
+print("R15",float(92*delta+11*e+2000*e**2+(3505000+30)*delta**2))
+for i,gamma,expo in zip((4501,5001,5251),('.000012','.000005','.0000015'),('.1234735','.123473','.12347275')):
+    d=F(i,10**9)
+    assert t-d+F('1e-9')==F(expo)
+    n=F('.00007996424772')-F('14.741')*d-28050*d*d-F('1e-7')
+    n*=F('.99')
+    print(n*10**13//1,float(n))
+    assert n>F(gamma)
+
+# singleton integral J = integral rho_{k-1}(1-x) dx/x
+def singbound(k,lo,hi):
+    A=1-(k-1)*t; B=A+t
+    b=A/B; q=F(k-2,k-1)*b
+    D2=4400
+    vl=[0];vh=[0];jl=jh=0;bl=bh=C
+    for j in range(D2+1):
+        xl=lo[j] if j<=D else 0
+        xh=hi[j] if j<=D else C
+        jl=(jl*q.numerator)//q.denominator+xl*bl//C
+        jh=ceil(jh*q.numerator,q.denominator)+ceil(xh*bh,C)
+        bl=bl*b.numerator//b.denominator;bh=ceil(bh*b.numerator,b.denominator)
+        vl.append(vl[-1]+jl)
+        vh.append(vh[-1]+jh)
+    # integrate cumulative coefficient, outward Horner
+    assert F(66)*F(981,1000)**(D2+2)*F(1000,19)<F('1e-32')
+    def ant(x):
+        if x>=A: return (F(0),F(0))
+        w=(A-x)/((B-x)*b)
+        p=r=0
+        for j in range(D2+1,0,-1):
+            p=(vl[j]//j+p)*w.numerator//w.denominator
+            r=ceil((ceil(vh[j],j)+r)*w.numerator,w.denominator)
+        # w <= 981/1000, D2=4400, d_n <= (1-b)^(-2)<66
+        assert w<F(981,1000) and (1-b)**(-2)<66
+        return F(p,C)/(B*(k-1)),(F(r,C)+F('1e-32'))/(B*(k-1))
+    return [ant(x) for x in grid]
+def singleton_report():
+    for k,tl,th,lo,hi in layers():
+        L=[0]*43;U=[0]*43; n=0;wits=Counter()
+        for sig,l,h in stream(k):
+            n+=1
+            ns=0
+            short={}
+            for key,m in sig:
+                if key.startswith('I.'):
+                    i=int(key[2:])
+                    ns+=m
+                    L[i]+=m*l;U[i]+=m*h
+                    if i<18 and k>=3:short[i]=m*((1<<(k-1))-2)
+                if key.startswith('F.') and key.count('.')==1:wits[key]+=m
+            assert ns in (k,k-1)
+            assert all(wits['F.'+str(i)]==m for i,m in short.items())
+            assert len(wits)==len(short)
+            wits.clear()
+        assert n==numbers[k-2]
+        ant=singbound(k,lo,hi)
+        good=0
+        for j in range(43):
+            p=ant[j][0]-ant[j+1][1]
+            q=ant[j][1]-ant[j+1][0]
+            assert F(L[j],Q)<=p<=q<=F(U[j],Q),(k,j,p,q,L[j],U[j])
+            if U[j]:good+=1
+        if k==8:
+            assert good==3
+            exact0=(tl-ant[1][1],th-ant[1][0])
+            sig0,x0,y0=next(stream(8))
+            assert dict(sig0)['I.0']==8
+            assert F(x0,Q)<=exact0[0]<=exact0[1]<=F(y0,Q)
+        print('singletons verified',k,n,good,flush=True)
+singleton_report()
+
+from math import comb
+def edges():
+    assert grid[38]==F(1,2) and all(grid[i]+grid[76-i]==1 for i in range(33,39))
+    for i,(sig,x,y0) in enumerate(stream(2)):
+        desired={'1':1,'I.'+str(i):1}
+        if i>=33:desired['I.'+str(75-i)]=1
+        assert dict(sig)==desired
+    assert i==37
+    e=1-8*t
+    assert e<2*(grid[1]-t) and grid[2]<t+e<grid[3]
+    assert 2*t+e<y and 3*t+e<grid[33]<4*t<4*t+e<grid[43]<5*t
+    assert 8*5*t>5-7*(1-t)/32
+    for i,(sig,x,y0) in enumerate(stream(8)):
+        assert i<=2
+        desired=Counter({'1':1})
+        for j,name in enumerate(('', 'I', 'I0','I0','I1')):
+            if not j:continue
+            for pick in (0,1):
+                n=comb(7,j-pick)
+                suff='.0'*(j-pick)+('.'+str(i))*pick
+                desired[name+suff]+=n
+                if j>2:continue
+                m=8-j
+                desired['F'+suff]+=n*(2**m-2)
+                desired['J0'+suff]+=n*(2**(m-1)-1)
+                for h in range(1,m//2+1):
+                    v=int(m-h>=4)+int(m-h>=5)
+                    desired[f'V0x{v}'+suff]+=n*(comb(m,h)//(1+(2*h==m)))
+        assert desired==dict(sig)
+    assert i==2
+    print('edges labels verified')
+edges()
+
+from math import prod
+from itertools import product
+from functools import lru_cache
+marks=json.loads((w/'last66c-marks.json').read_bytes())
+orig=set().union(*geo['weights'])
+caps={x:min(F(marks[x]['cap']),sum(grid[int(i)+1] for i in x.split('.')[1:]))
+      for x in orig if x.startswith('CL.')}
+assert len(caps)==203
+caps['CL.0.13.17']=F(34778239,59375000)
+caps['CL.2.14.14']=F(28666223,50000000)
+assert not any(x.startswith('L.') and 'C'+x in caps for x in orig)
+def whole(i,j):
+    u,v=grid[i+1],grid[j+1];s=u+v
+    return grid[43]<s<=F('.8') and any(
+        2*s-p<1 and 32*(2*s+3*p)+7*(1-t)<64 and 78*s+68*p<64 and 4*s+p<3
+        for p in (u,v))
+def bins3(sig):
+    counts=dict(sig)
+    bins=sorted(int(name[2:]) for name,m in sig if name.startswith('I.') for _ in range(m))
+    assert 2<=len(bins)<=3
+    bins+=[43]*(3-len(bins))
+    tags=Counter({'1':1}); rect=[]
+    for i,n in Counter(bins).items():
+        rem=bins[:];rem.remove(i)
+        a,b=rem
+        suff=f'.{a}.{b}'
+        l,r=grid[i:i+2]
+        if i<43:tags['I.'+str(i)]+=n
+        if i<18:
+            assert a<33
+            v=int(b>=33)+int(b>=43)
+            tags['F.'+str(i)]+=2*n;tags['J0.'+str(i)]+=n
+            tags[f'V0x{v}.'+str(i)]+=n
+        if i>=33:tags[('I0' if i==43 else 'I1')+suff]+=n
+        elif 'CL'+suff in caps:
+            key='CL'+suff
+            high=counts.get(key,0)
+            cut=1-caps[key]
+            assert 0<=high<=n
+            if high:tags[key]+=high
+            rect+=[(l,min(r,cut))]*(n-high)+[(max(l,cut),r)]*high
+            continue
+        elif 'L'+suff in orig or whole(a,b):
+            tags['L'+suff]+=n
+        rect+=[(l,r)]*n
+    assert all(a<b for a,b in rect) and sum(x[0] for x in rect)<1<sum(x[1] for x in rect)
+    assert tags==counts,(bins,tags,counts)
+    return tuple(rect)
+E=10**50
+@lru_cache(2048)
+def coeff(A,n,upper):
+    if len(A)==1:return [E]+[0]*n
+    H=[0]*(n+1)
+    div=ceil if upper else lambda a,b:a//b
+    for i in range(len(A)):
+        J=A[:i]+A[i+1:]
+        q=1-t/sum(J)
+        a,b=q.numerator,q.denominator
+        cur=part=0
+        for j,c in enumerate(coeff(J,n-1,upper) if n else []):
+            part+=c
+            cur=div(a*cur+(b-a)*part,b)
+            H[j+1]+=cur
+    return [0]+[div(H[j],j*len(A)) for j in range(1,n+1)]
+def shifted(A):
+    v=1-sum(A)
+    if v<=0:return 0,0,F(0)
+    z=v/(t+v)
+    assert z<F('.62')
+    n=16
+    while z**(n+1)/(1-z)>F('1e-35'):n+=16
+    p=r=0
+    for c in reversed(coeff(A,n,False)):p=c+p*z.numerator//z.denominator
+    for c in reversed(coeff(A,n,True)):r=c+ceil(r*z.numerator,z.denominator)
+    return p,r+10**15,v**(len(A)-1)
+def box(rect):
+    k=len(rect); fac=prod(factorial(x) for x in Counter(rect).values())
+    l=h=vol=0
+    for sides in product(range(2),repeat=k):
+        A=tuple(sorted(b[i] for b,i in zip(rect,sides)))
+        x,y,area=shifted(A)
+        if sum(sides)%2:l-=y;h-=x;vol-=area
+        else:l+=x;h+=y;vol+=area
+    weight=F(factorial(k),fac*E)
+    return l*weight,h*weight,vol/(factorial(k-1)*fac)
+def layer3():
+    seen=set()
+    vol=F(0);p=r=F(0);g=1
+    for sig,x,y in stream(3):
+        rect=bins3(sig)
+        assert rect not in seen
+        seen.add(rect)
+        l,h,v=box(rect)
+        assert v>0 and F(x,Q)<=l<=h<=F(y,Q),(rect,x,y,l,h)
+        g=min(g,l-F(x,Q),F(y,Q)-h)
+        vol+=v;p+=l;r+=h
+    assert len(seen)==867 and vol==(1-3*t)**2/12
+    assert g>F('5e-23') and r-p<F('2e-31')
+    print(len(seen),vol,float(r-p),float(g),float(p),coeff.cache_info())
+layer3()
+
+~~~
+

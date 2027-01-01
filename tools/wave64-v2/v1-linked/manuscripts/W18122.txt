@@ -1,0 +1,93 @@
+# 哪些工具能用于固定大移位
+
+核对对象为 第六轮原型〔W16782〕。允许 Dirichlet GRH。以下判断根据论文、定理原文和独立代数检查作出，没有把来源标注、仓库收录或文件名当成 Lean 验证。
+
+## 一　最接近的三组材料
+
+### 固定反射与带符号的除数权
+
+SignedTitchmarshGrhClosure 第 14050 行〔原引 SignedTitchmarshGrhClosure.lean〕 写的是在 Dirichlet GRH 下，对固定整数 \(k\ge1\)、固定 \(0<\varepsilon<1\) 和每个充分大偶数 \(H\)，对 \(g=\mu,\lambda\) 都有
+
+\[
+ \left|\sum_{1<p<H,\ p\ {\rm prime}}g(H-p)\tau_k(H-p)\right|
+ \ll_{k,\varepsilon} H(\log H)^{k/2-2+\varepsilon}.
+\]
+
+FordDivisorParityGrhClosure 第 15760 行〔原引 FordDivisorParityGrhClosure.lean〕 用 \(\mu(H-p)\) 乘 \(H-p\) 在 \([\sqrt H,2\sqrt H]\) 的除数个数，界为 \(\#\{p<H\}/(\log H)^{1-\varepsilon}\)。两者都有逐目标性质。前者 \(k=1\) 的右端为 \(H/(\log H)^{3/2-\varepsilon}\)，后者约为 \(H/(\log H)^{2-\varepsilon}\)。这些上界均未给出原型所需的统一小量，所估的和也不同。
+
+**值得研究的是证明内部的系数量词。** 第 12508–12523 行〔原引 SignedTitchmarshGrhClosure.lean〕 的私有 Type II 引理允许一个有界至对数幂的任意系数，另一侧保留粗糙数上的 Möbius 权。固定命中图案后取得任意对数幂节省。它需要特定权与图案，不能把第一侧直接换成单素数支撑，也不能省掉反射侧条件。
+
+**可严格排除的直接代入。** 第 3278–3287 行〔原引 SignedTitchmarshGrhClosure.lean〕 令 \(L=\log H\)，取
+\(0\le j<B_0=\lfloor(1/2-\varepsilon/4)\log_2 L\rfloor\)。
+每个命中素数 \(v\) 满足
+\(\log v\le2^{j+1}L^{\varepsilon/8}\le L^{1/2-\varepsilon/8}\)。
+典型项需要命中至少 \(3K\) 个带，\(K\ge1\)。当 \(H=n\) 充分大，这些 \(v\) 全小于 \(n^{1/6}\)。真实 \(pq\) 的两个因子都大于 \(n^{1/3}\)，而 \(rs\) 即使只要求原型的粗糙 \(s\)，也没有这种因子。目标命中全部落在该分类的例外部分。即使固定大移位完全解决，直接代入典型项得到的只是空支撑。对更大集合的有符号估计也不能限定任意子集。
+
+### 二元反射论文的格
+
+Goldbach-Proofs 的二元相关附录〔原引 typical.tex〕 以反射关系建立共同余因子，先使行列式被 \(H\) 整除，再在商上分主弧与次弧。原论文中的 \(H\) 不是固定小截距。其第 16–25 行给出统一无零区假设，Dirichlet GRH 是其中一个充分条件。
+
+可直接移植的步骤已经在 行列式笔记〔W18117〕 中验证。第 334–365 行的主弧论证还有一条有用原则，先得到稀疏的例外特征族，再用非主商特征的抵消控制 Gram 矩阵的非对角行和。若族大小 \(M\)，条目界 \(N_1H^{-\eta}\)，这一步的误差量级是 \(MN_1H^{-\eta}\)。没有 \(M\) 的独立估计就不能套用。第 407–451 行次弧的格基补全还用到原始向量的本原性、辅助素数表、大小关系与余数分布。仅有格分块不会提供这些性质。
+
+### OpenAI 011c 与 Green64
+
+011c 的带标记 Type II 定理第 8–58 行〔原引 03-determinant.tex〕 的结构很接近。一个输入是素数与归一化粗糙数之差，另一个输入允许粗糙数上任意对数幂有界权。关键条件如下。
+
+1. 反射位置在论文中是 \(mn-1\)，定理没有给出 \(n-rs\) 的结论。
+2. 乘上任一标记素数时，函数 \(F\) 的值必须保持不变。素性指示本身不满足。
+3. 每组必须命中小素因子，否则 \(\mathcal W=0\)。素数带满足 \(\log v\le2(\log x)^{a_i},\,a_i<0.2\)，仍然覆盖不到真实双半素数。取消权重需要额外论证。
+
+建议借用 第 4 节〔原引 04-memory.tex〕 的做法。在一个素数最后一次参与之前，保留它的首个位置与所有回访的符号。若改用外加标记，须证明删去辅助变量后原权精确恢复，并量化非对角项。对同一列不能逐回访重选 \(h\)。
+
+Green64 证明概述〔原引 proof-idea.md〕 把类似结构用在固定移位 \(2\)，构造支撑于 \(\lambda(u)=-1\) 的非负权。其第 39–61 行的长处是先固定精度，再对全部伴随权统一估计。第 95–110 行通过单独的合数上界完成扣除。目标集合、移位、权的总质量和因子分布都专门设计过，不能由该存在性结论推出逐偶数上界。
+
+## 二　两个可以直接淘汰的强推断
+
+### 007 的有限分布比较不能覆盖任意大素数坐标
+
+有限剩余类比较第 24–36 行〔原引 02-finite-law.tex〕 的输入素数不超过 \(\exp(L_0)\)，区间长度至少 \(\exp(L_0^A/2)\)，其中 \(A\) 为足够大常数。它容许素数总乘积超过区间长度，但对每个素数大小以及所测事件的复杂度都有约束。若某枚素数超过 \(n^{2/5}\)，\(L_0\ge(2/5)\log n\)，所需长度最终超过 \(n\)。
+
+而且存在极短的反例说明不能任意延伸这一比较。取不同的 \(p_1,p_2\in\mathcal P\)，固定 \(r\)，观察 \(s\le n^{2/3}\) 的两项余数。令事件为“这对余数由某个 \(1\le s_0\le n^{2/3}\) 同时产生”。这是至多 \(n^{2/3}\) 个双等式的析取，深度为二。真实测度为一，独立均匀测度至多为
+
+\[
+ \frac{n^{2/3}}{p_1p_2}\le n^{-2/15}.
+\]
+
+在两个单位群上取独立均匀时，分母换成 \((p_1-1)(p_2-1)\)，结论同阶。这个反例只排除了不加限制的独立替代，不能否定给定 \(\Gamma_f\) 的特殊带符号组合。007 的 秩与见证〔原引 05-rank-witness.tex〕 和 重复路径的森林编码〔原引 06-forest.tex〕 仍可作为分类方法。
+
+### 秩迹证书不能单靠支撑给出上界
+
+资料包的 Solution.lean〔原引〕 导入了未打包的 Zeta23 模块。另行核对 [Anthropic 源码 RankTrace.lean 第 163 行](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6/zeta23/Zeta23/LinAlg/RankTrace.lean#L163)。设 \(P\succeq0,\ Q=Q^*\)，且 \({\rm rank}\,P\le r,\ i_+(Q)\le b\)。该引理给出每个 \(c>0\) 上的界
+
+\[
+ c\,{\rm tr}(P+2Q)-c^2(r/4+b)\le \|P+Q\|_F^2.
+\]
+
+当 \(r+4b>0\) 时优化 \(c\) 得
+\(({\rm tr}(P+2Q))_+^2\le(r+4b)\|P+Q\|_F^2\)。
+取 \(P=t I_r,\ Q=0,\ t>0,\ b=0\) 即等号。若要控制列正部，须先把目标嵌入左侧，独立证明右侧能量与正惯性指数足够小。特征的阶数没有自动赋予这种信息。q06〔W17043〕 与 q14〔W17346〕 正好可用于测试丢掉系数的候选推理。
+
+## 三　看似突破平方根的定理各自要求什么
+
+| 来源 | 已核对的范围 | 对本题的判断 |
+|---|---|---|
+| BFI 第 1149 行起〔原引 Bfi1986WellFactorable4over7AndShiftedConvolution.lean〕 | 先固定非零 \(a\)，再取 \(C_{\rm bfi}\)，对任意比分解都要可因式分解的权，水平 \(4/7-\varepsilon\) | 不能令 \(a=n\) 后忽略常数依赖。两因子写法也不等于对每个比例都能分解 |
+| Stadlmann 第 8 行起〔原引 Stadlmann2023SmoothModuli21over40AndMeanSquareGaps.lean〕 | 常数先于 \(a\) 选取，水平 \(21/40-\varepsilon\)，只对平方自由且所有素因子小于 \(x^\delta\) 的模数 | 移位一致是优点。但存在某个 \(\delta>0\) 不保证允许 \(n^{2/5}\) 级素因子，也没有任意列权 |
+| 模双曲线第 1012 行〔原引 ModularHyperbola.lean〕 | 对两边长至多为模数的盒，主项为 \(\varphi(p)\,{\rm area}/p^2\)，误差界 \(42\tau(p)^2\sqrt p(1+\log p)^2\) | 配对第 4 节〔W18117〕 中 \(q'>p\) 为素数，平移 \(j\) 得 \(r(j-s_0\overline{q'})\equiv-n\overline{q'}\pmod p\)。每盒面积 \(O(p)\)，主项仅 \(O(1)\)，该误差界太大 |
+| 复合模 BV 第 1205 行〔原引 CompositeConductorBV.lean〕 | 模数至多 \(\sqrt x/(\log x)^B\) | 适合低模数对照，原型保留的导子正好跨过这一端点 |
+| MarscarponeOriginBv35 第 5 行〔原引 MarscarponeOriginBv35UniformPrimeCount.lean〕 | 假设 \(3/5\) 水平的 \(\Lambda\) 误差，再推局部素数计数误差 | 是蕴含式，不能引作无条件的 \(3/5\) 水平 |
+
+资料包中的 DeepMind 说明〔原引 README.md〕 另行说明外部大定理的审计机制。不能单凭文件中出现或没有出现 megatheorem 标签判定传递依赖。这里仅核对定理语句。
+
+## 四　带符号筛法与其他材料
+
+- 压缩窗归约第 550–576 行〔原引 SynthTwf5over8CompressedWindowParityReduction.lean〕 的最终陈述需要先给出指定粗合数集的上界，才推出反射素数对下界。内部 第 139 行〔原引 SynthTwf5over8CompressedWindowParityReduction.lean〕 和 ClosePairs〔原引 ClosePairs.lean〕 有单独价值。可借用精确分拆与重叠扣除的方法，不能把前提从引用中删除。
+- 有符号扣除上界〔原引 Completion.lean〕 的范围藏在 DebitUpper 定义〔原引 MidpointRows.lean〕 和 eligible 定义〔原引 MidpointWindow.lean〕。要求素数 \(7\le q\le(\log N)^B\)、\(q\equiv3\bmod4,\ q\nmid N\)，样本池还规定平方自由、反射素数、窗口与余数。它对指定算术权处理行上界与扣回，未给出任意选择列后的结论。配套 Timofeev 定义〔原引 MidpointTimofeev.lean〕 限制 \(Q\le y/(\sqrt x(\log x)^{A+64})\)，其中 \(y\le x\)。
+- 全移位 Liouville 相关〔原引 README.md〕 的 \(m,m+h\) 允许 \(1\le h\le N\)。\(m,n-m\) 的斜率一正一负，故不能选出一个固定的 \(h\) 同时实现所有反射。另见 全部阶数定理〔原引 ChowlaLiouvilleAllOrders.lean〕，其次数和移位先选定再取极限。
+- 四进区间例外集〔原引 BuchstabFouradicExceptionalShellGrh.lean〕 约束例外数目。Anon01Shift〔原引 Anon01Shift.lean〕 处理归一化 Ramanujan 系数与 Liouville 的正移位。两者目标各异。
+- TwinPrimes 同名半素数消去〔原引 SemiprimeCancellation.lean〕 是单个异素数乘积的 Möbius–对数除数恒等式。可以学习有限符号合并，不包含双半素数和的误差估计。
+- PcParityFiberConditionalBound〔原引 PcParityFiberConditionalBound.lean〕 带有底数、步长和数位结构。含有“纤维”一词不能给一般模 \(n\) 反射格提供正部上界。
+
+## 五　目前可复用的最短组合
+
+先按 011c 的习惯保留同一素数的全体带符号贡献，做 整数除数反演〔W18116〕。再把同一 \(s\) 的全部行放在一起，沿二元反射论文的共同商建立 格内配对〔W18117〕。任何进一步的估计都需说明节省来自哪一条真实系数条件。若仍然只使用支撑、次数或任意列的绝对上界，应先通过本页第二节及第六轮红队检验。

@@ -1,0 +1,161 @@
+# 04　式 (4)–(8) 的复算
+
+题面〔W04585·L462〕 · 09〔W04637〕 · 10〔W04638〕 · 11〔W04639〕 · 12〔W04640〕 · 无条件均方〔W04614〕 · 隐藏带上筛〔W04615〕 · 整列二范数〔W04616〕
+
+## 1　截断与逐整数恒等式
+
+沿用 01〔W04576〕 符号。固定 \(1/3+\eta\le\alpha\le1/2-\eta\)，\(0<\varepsilon<\min(\eta,1/10)\)，\(z=N^{1/3}, D=N^{1/2-\varepsilon}\)。给定非空或空的共同标签集 \(\mathcal P_J\subset(z,D]\)（素数）。\(X_{\mathbb P}\) 是素数指示，\(X_J\) 是小素因子在此集的半素数指示。用
+\[
+ c_{\mathbb P}(d)=\mu_{\rm M}(d),\quad
+ c_J(d)=\sum_{u\in\mathcal P_J,\ u\mid d}\mu_{\rm M}(d/u),\quad
+ \Psi_X(y)=\sum_{d\mid y,\ d\le D} c_X(d).
+\]
+当 \(d\le D\) 时，最多一枚大标签且没有它的平方，故 \(c_J(d)=-\mu_{\rm M}(d)1_{\{\exists u\in\mathcal P_J,\ u\mid d\}}\)。
+
+若 \(r=P^-(y)\le z\)，写 \(y=r^at,\ (r,t)=1\)。此 r 不可能是标签，令 \(d\mid t\)，则 \(c_X(rd)=-c_X(d)\)，\(c_X(r^jd)=0\) 对所有 \(j\ge2\) 成立。因此
+\[
+ \Psi_X(y)=\sum_{d\mid t}c_X(d)(1_{d\le D}-1_{rd\le D})
+ =\sum_{d\mid y/r,\,(d,r)=1,\,D/r<d\le D}c_X(d).                 \tag{4}
+\]
+记
+\[
+ g_r(v)=1_{P^-(v)\ge r}\sum_{d\mid v,\,(d,r)=1,\,D/r<d\le D}c_X(d),\qquad
+ F_r(y)=1_{r\mid y}\,g_r(y/r).
+\]
+非整除点直接置 \(F_r=0\)。只可能最小素因子贡献，外和按素数值求和而非按重数求和。若 \(P^-(y)>z\)，因 \(y<N\)，只可能是素数或两素数乘积。对充分大的 N 有 \(D^2<N/3\)，故两素数中至多一枚不超过 D。记 \(H_D(y)\) 为两枚均大于 D 的素数乘积指示，允许平方。于是
+\[
+ X(y)+e_XH_D(y)=\Psi_X(y)-\sum_{r\le z,\ r\ {\rm prime}}F_r(y),
+ \quad e_X=1_{X=\mathbb P}.                                     \tag{5}
+\]
+注意 \(X_B\) 表示截止 D 的部分。若取完整 B 带，右式还须 **加回** \(H_D\)。若目标是 B 带内任意一段，令 \(Y_J\) 为该段未在 D 截断的半素数指标，\(X_J=Y_J(1-H_D)\)，须在取得 \(X_J\) 后加回 \(Y_J H_D\)。例如 \(N=2t^2+2,\ y=t^2\)（t 为大素数）既在中央窗又属于全 B，短标签没有命中。这是逐整数辨错，不要求 \(N-y\) 同时为半素数。现在的 \(N^{1/2-2L^{-1/3}}\) 最终大于任何固定 D，故移动截顶也不可不加说明就代入。
+
+(4) 非零和项有 \(y=rdk,\ rd>D,\ k\asymp N/(rd)>1,\ d>1\)，按重数至少三素因子。\(H_D\) 是单列的两因子例外。半素数配对是 R6 P1〔W16799·L7〕 的特例。素数版已有 G07 式 (100)〔W04556·L1939〕 和 G03〔W04552·L2322〕 的先例。合并后统一了余项的系数和符号。未获得处理余项的新估计。
+
+## 2　参照、端点与精确补偿符号
+
+设 \(K=Nq,\ I'_q=N-q U_q\)，长度 \(q\omega(q)\)。对偶数 K 记
+\[
+ \Sigma(K)=\frac{K}{\varphi(K)}\prod_{\ell\nmid K}\left(1-\frac1{(\ell-1)^2}\right).
+\]
+先在 \((y,K)>1\) 处置 \(\lambda_K(y)=0\)。其它点令
+\(\lambda_K(y)=\Sigma(K)\prod_{\ell\mid y}(\ell-1)/(\ell-2)\)，两积均按素数。先置零避免在偶数 y 上出现未定义的因子。定义
+\[
+ \mathcal A_q(f)=\sum_p(\log p) f(N-pq),\quad
+ \mathcal B_q(f)=q^{-1}\sum_{y\in I'_q}\lambda_K(y) f(y),\quad
+ \mathcal L_q=\mathcal A_q-\mathcal B_q.
+\]
+
+给定 \((m,K)=1\)，在 \(y=mt\) 上展开未被 m 吸收的因子。平方自由奇数 d 的系数为 \(a(d)=\prod_{\ell\mid d}(\ell-2)^{-1}\)，且 \((d,mK)=1\)。由 \(a(d)\le\tau_3(d)/d\)，求和到 \(N/m\) 只付对数幂，\(\sum_{d>N/m}a(d)/d\ll (m/N)\log^3(2N)\)。用 \(t\) 与 K 互素的容斥计整，误差除 q 前 \(O(N^{o(1)})\)。Euler 乘积对 \(\ell\mid m\) 留
+\[
+ \frac{\ell-1}{\ell-2}\left(1-\frac1{(\ell-1)^2}\right)
+ =\frac{\ell}{\ell-1}.
+\]
+故
+\[
+ \mathcal B_q(1_{m\mid y})=1_{(m,Nq)=1}
+ \left(\frac{\omega(q)}{\varphi(m)}+O(N^{o(1)}/q)\right).
+\]
+包括素数幂。非互素时两端精确为零。所有 m、q 加权计整误差至多 \(D N^{o(1)}\)。
+
+取 \(a_{rq}=\omega(q)/(r-1),\ b_{rq}=\mathcal B_q(F_r)/(1+a_{rq})\)，只在 \(r\nmid Nq\) 上使用。非法位置的 \(b,R,x,Z\) 均置零。\(\lambda_K\ll L\) 可由把素因子从小到大排列并用 \(\prod_{j\le k}(1+1/j)=k+1\) 得出。忽略粗糙限制估每个 \(rd\mid y\) 的整数数目，有
+\[
+ |\mathcal B_q(F_r)|\ll L\big(\omega(q)\log(2r)/r+D/q\big),\qquad
+ |b_{rq}|\ll L^2.
+\]
+这里 \(D/q\ll1\)。短端窗允许 \(\omega(q)=0\)，分母中加 1 很重要。
+
+选一个 \(p_0\) 满足 \(p_0 q\equiv N\bmod r\)，令 \(v_0=(N-p_0q)/r\)，则全部整数解为
+\(p=p_0+rj,\ v=v_0-qj\)。按实际窗置零，长度**上界**为 \(1+P/r\)，不保证每列都有这么多解，更不保证每列有素数解。定义
+\[
+ M_*=\frac{\Sigma(N)}{L}\sum_{q\in\mathcal P}\omega(q),\quad
+ m_*=M_*/|\mathcal P|,\quad
+ x_{rq}(j)=\frac{\log p}{m_*}1_{p\ {\rm 合格}}\,[b_{rq}-g_r(v)],
+ \qquad Z_{X,r}(q)=\sum_j x_{rq}(j).
+\]
+\(\mathcal P\) 是真素数列集合。取这个 \(m_*\) 才能确定 (8) 的系数，仅写 \(\asymp\) 不够。直接代入 \(R_r=\mathcal A_q(1_{r\mid y})-a_{rq}\) 得
+\[
+ m_* Z_{X,r}=-\mathcal L_q(F_r)+b_{rq}(R_r-1).
+\]
+故有无需任何估计的逐列等式
+\[
+ \boxed{\quad
+ \frac{\mathcal L_q(X+e_X H_D)}{m_*}-\sum_r Z_{X,r}(q)=
+ \frac{\mathcal L_q(\Psi_X)-\sum_r b_{rq}(R_r-1)}{m_*}.
+ \quad}                                                        \tag{C}
+\]
+这处的 \(-1\) 正是分母加 1 的代价。精确补偿的是已定价的局部主项。右侧没有出现可免费消去的未知真素数偏差。
+
+## 3　式 (6) 的强弱版本
+
+对 \(r\le N^{1/3},\ r\nmid N\)，把 q 轴截成连续 r 个整数的块。冻结块中一列的 p 区间。两端各移 \(O(Pr/Q)\)，每类只付 \(O(L)\)。块中 \(N\bar q\bmod r\) 在所有可用列上**至多**各一次，因删 \((q,N)>1\) 和尾块会有漏类。整块放大到全部单位类作上界合法。
+
+真素数 \(p>r\)。固定区间的单位类平方误差和在 Dirichlet GRH 下为 \(\ll PL^{O(1)}\)。用[特征和估计，定理 13.7](https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/17.0_pp_419_451_Conditional_estimates.pdf#page=7) 对每个非主特征及主特征减去主项后取平方，再用乘法 Parseval。删 \(p\mid N\) 及高次素数幂在此误差内。结合 \(\max_q\mu_Q(q)\le Q^{-1}N^{o(1)}\) 得
+\[
+ \|R_r\|_{\mu_Q}^2\ll(P/r)N^{o(1)},\qquad
+ \sum_{r\le N^{1/3}}r\|R_r/P\|_{\mu_Q}^2
+ \ll N^{1/3-\alpha+o(1)} .                                      \tag{6}
+\]
+平均对象没有 N。相同计算可用于单位条件下的整数 \(m\le U<P\)，块长 m，特征组用 \(\varphi(m)\) 归一，合计 \(O((U/P)N^{o(1)})\)。它能控制随 q,r 联合变化的有界或对数幂校正，仍未覆盖 \(rd>D>P\)。
+
+**无条件替代足够证明 (8)。** 写 \(\rho=\pi\) 或 \(\mu_Q\)。小素数模 \(r\le L^B\) 及 \(m=1\)，由 (B) 分别选列，配合 \(|R_r|\ll PL/r\) 得任意固定负对数精度。不同小模逐次使用，只耗一个固定对数幂。大素数模 \(R<r\le2R\) 先减去 \(R_1/(r-1)\)，记 \(\widetilde R_r\)，非互素处仍为零。按 \(\lfloor R\rfloor\) 个连续 q 共用 p 窗 J，\(S_J(t)=\sum_{p\in J,p\nmid N}\log p\,e(pt)\) 只取素数。单位类平方偏差可由补入零类的全体平方偏差上盖，故每块有
+\[
+ \sum_q|\widetilde R_r(q)|^2
+ \ll r^{-1}\sum_{a=1}^{r-1}|S_J(a/r)|^2+rL^2 .
+\]
+不同频率间距 \(\gg R^{-2}\)。用[加法大筛](https://kskedlaya.org/ant/chap-largesieve.html) 合计，再乘 \(r/P^2\)，得
+\[
+ Q^{-1}\sum_q\sum_{r\sim R} r|\widetilde R_r(q)/P|^2
+ \ll L^2\big(R^{-1}+R/P+(R/P)^2\big).
+\]
+将 \(R\ge L^B\) 求和，大模平方量逐列 \(\ll L^3\)，换成 \(\rho\) 的期望用 Cauchy 和 \(\sum_q\nu^2\ll QL^{O(1)}\)。再补回 \(R_1/(r-1)\)，对任何给定 A 先取 B 再取 (B) 的精度，得
+\[
+ \mathbb E_\rho\sum_r r|R_r/P|^2\ll_A L^{-A}.
+\]
+这不是 (6) 的无条件幂省。逐步换测度〔W04614〕
+
+## 4　归约究竟多接近原题
+
+首先 01 的 (B)〔W04576〕 与参照替换误差给 \(\|\mathcal L_q(\Psi_X)/m_*\|_{1,\rho}\ll_A L^{-A}\)。再用 \(\sum_{r\le z}1/r\ll\log L\)、\(|b_{rq}|\ll L^2\)、§3 的无条件均方及 \(z/P\ll N^{-\eta}\)，知式 (C) 右边整个一范数有同样的界。还可把它提升到
+\[
+ \boxed{\left\|
+ \frac{\mathcal L_q(X+e_XH_D)}{m_*}-\sum_r Z_{X,r}(q)
+ \right\|_{2,\rho}\ll_A L^{-A}.}                                 \tag{D}
+\]
+原因是校正项逐点至多对数幂，参照项计整数也至多对数幂，实际项用 \(|\Psi_X(y)|\le\tau_0(y)\) 得
+\[
+ \mathbb E_\rho|\mathcal A_q(\Psi_X)/m_*|^4
+ \ll\frac{L^{O(1)}}{PQ}\sum_{q,p}\nu(q)\tau_0(N-pq)^4
+ \ll L^{O(1)} .
+\]
+末步 Cauchy 后用 \(\sum\nu^2\ll QL^{O(1)}\)，且 \(N-y\) 至多有两枚 \(p>N^{1/3}\)，\(\sum_{y\le N}\tau_0(y)^8\ll NL^{255}\)。一范数与四范数插值即证，见独立复算〔W04616〕。保留的是精确参照和 \(H_D\)，换成常数主项后不得沿用任意对数精度。
+
+令 \(C_Y=\sum_{q\in\mathcal P}\mathcal A_q(Y)\)，\(B_Y=M_*^{-1}\sum_{q\in\mathcal P}\mathcal B_q(Y)\)。参照主项在真素数列上为 \(B_X=v_X+O(1/L)\)，\(v_{\mathbb P}=1,\ v_J=\int_J dt/[t(1-t)]\)。\(B_{H_D}=\log((.5+\varepsilon)/(.5-\varepsilon))+O(1/L)\)。这里 J 取固定有限个区间的并，限在所声明的标签范围。证明用 \(K=Nq\) 的大因子剔除至多 \(O(N^{2/3})\) 个 y，剩余乘积因子 \(1+O(N^{-1/3})\)。按小素因子先定再对大素因子用素数定理。短端区间用统一绝对误差，平方根附近 \(u\le\sqrt y\) 与 \(u\le\sqrt N\) 之间的常数倍区间只付 \(O(1/L)\)。详见 10 §3〔W04638〕。
+
+对真素数列平均 (C) 给
+\[
+ \frac{C_X}{M_*}=B_X+\mathbb E_\pi\sum_r Z_{X,r}
+ + e_X\left(B_{H_D}-\frac{C_{H_D}}{M_*}\right)+O_A(L^{-A}).      \tag{E}
+\]
+舍去非正实际隐藏项即原 (8)。若声称“超标必然导致同量超额”，须先付隐藏项费用。全 B 目标的隐藏修正恰好反号。具体地，\(T_J=Y_JH_D\)，则
+\[
+ C_{Y_J}/M_*=B_{Y_J}+\mathbb E_\pi\sum_r Z_{X_J,r}
+ +C_{T_J}/M_*-B_{T_J}+O_A(L^{-A}).
+\]
+不能重复使用一个方向的舍项。
+
+反推也可核查。固定 \(p,u\)，\(D<u\le\sqrt{2N/3}\) 是隐藏半素数较小的素因子。因与 N 互素，\(p\ne u\)，方程 \(pq+us=N\) 在
+\[
+ q=q_0+uj,\qquad s=s_0-pj
+\]
+上，外包长度 \(N/(pu)\gg N^\eta\)。对小素数 \(\ell\) 同时筛 q,s，\(\ell\mid N\) 时禁一类，否则两类。两线性式的根碰撞只看 \(pq_0+us_0=N\)。11 换手 §2〔W04615〕 用加法大筛推出存活数 \(\ll_\eta \Sigma(N)N/(puL^2)\)，隐常数独立于固定 \(\varepsilon\)。乘 \(\log p\) 求和，用 Chebyshev 上界得
+\[
+ C_{H_D}/M_*
+ \ll_\eta\sum_{D<u\le\sqrt{2N/3},\ u\ {\rm prime}}1/u
+ \ll_\eta\varepsilon+1/L.
+\]
+故逐 N 有
+\[
+ \frac{C_X}{M_*}=v_X+\mathbb E_\pi\sum_r Z_{X,r}
+ +O_\eta(\varepsilon+1/L)+O_{A,\eta,\varepsilon}(L^{-A}).
+\]
+对已截止的半素数不需 \(\varepsilon\) 一项。需要取尽时先固定参数令 N 趋于无穷，再取 \(\varepsilon\downarrow0\)。由此可以明确判定，直接索取**同一标量**的目标常数是渐近等价归约。这里没有循环证明，前提也没有独立完成。新的证明责任在于从别的算术信息得到严格单侧界。

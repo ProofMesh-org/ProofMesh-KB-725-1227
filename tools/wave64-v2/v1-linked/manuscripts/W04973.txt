@@ -1,0 +1,2128 @@
+# M08. Keeping the smooth reciprocity phase at the natural Poisson length
+
+## Result and limitations
+
+I obtain the following partial distribution statement by modifying the argument in [Pascadi, Sums of Kloosterman fractions and applications, §§3–4](https://arxiv.org/pdf/2611.34917). The modification is my deduction from the proof, not the printed Theorem 4.7. It uses the paper's spectral estimates, including Corollary 4.5. I have not independently proved those inputs. The result allows arbitrary coefficients on two folded entries. M14's prime-factor argument has a larger range for the particular two-prime sieve application.
+
+Take integer \(n>0,\ M=n^v,\ N=n^u\), with \(1/3\le v\le u\), and let \(m\sim M,\ k\sim N\) mean dyadic ranges. Let \(\alpha_m,\beta_k\ll n^{o(1)}\) be any complex sequences, with \(\beta_k=0\) unless \((k,n)=1\). Write \(h=u+v-1\). For fixed positive margins in
+
+\[
+h\ge0,\qquad 13u+10v<12,\qquad 9u+6v<8,                                      \tag{1}
+\]
+
+where equality in \(h\ge0\) is allowed, and any interval \(I\subset[1/4,3/4]\), my estimate is
+
+\[
+\sum_{(m,k)=1}\alpha_m\beta_k
+\left(\sum_{mx+ky=n,\ x,y\ge1}1_I(mx/n)-\frac{n|I|}{mk}\right)
+\ll n^{1-c}                                                        \tag{2}
+\]
+
+for \(c>0\) depending on the margins. Constant factors on the scales can be absorbed throughout. The balanced endpoint is \(u=v<12/23\). In comparison, the direct [Bettin–Chandee Theorem 1](https://arxiv.org/pdf/1502.00769#page=2) calculation gives \(19u+14v<17,\ 8u+7v<8\), with balanced endpoint \(17/33\). Only the region with both exponents at least \(1/2\) is interesting for comparison with elementary large-sieve arguments.
+
+Here \(m,k\) could be \(pd,re\) respectively, with both small prime labels and two independent divisibility weights absorbed into \(\alpha,\beta\) by the divisor bound. Or one may choose both large companions as \(m,k\). In neither instance does (2) allow arbitrary weights on the remaining variables \(x,y\). In particular, the result does not prove the target about four primes.
+
+## Why a residue replacement is dangerous
+
+For fixed \(j\ne0\) of polynomial size, replacing \(jn\) by its least residue modulo each \(k\) produces almost as many different multipliers as moduli. For any proposed residue \(a\) with \(|a|<|jn|\), the number of possible \(k\) is bounded by \(\tau(|jn-a|)=n^{o(1)}\). Thus for a block of \(N^{1-o(1)}\) eligible moduli with \(N=o(n)\), any exact partition using residues of size \(O(N)\) needs \(N^{1-o(1)}\) parts. Applying an \(\ell^2\)-norm bound separately on the parts by the triangle inequality loses essentially \(\sqrt N\) for unit coefficients. This rules out one tempting direct use of a small-numerator theorem.
+
+The way around that loss here is to keep \(n\) intact and separate the real reciprocity phase. In the proof of Pascadi's Proposition 3.3, the term producing \(|\vartheta|A^2\) in (4.11) is the replacement of a smooth exponential by 1 in (3.13)–(3.16). At the Poisson length \(|\vartheta|A\asymp MN\) this destroys the bound. The following modification keeps that exponential.
+
+## Modified estimate for the trilinear sum
+
+Use auxiliary parameters \(\varepsilon>0\) sufficiently small and \(L\) polynomial in \(n\) satisfying (3.2) of Pascadi. In this note \(L\) is the amplifier length. Let \(\vartheta=n\) or \(-n\), \(A\ge1/2\), \(A\le L\), and
+\[
+|\vartheta|A\le MN n^{2\varepsilon},\qquad L^2\le N,\qquad
+A\sqrt{NL}\le M,\qquad
+\beta_k=0\ \text{unless } (k,\vartheta)=1,\ k/\operatorname{rad}(k)\le L .
+\]
+The same argument allows implicit absolute constants in these restrictions. For arbitrary \(\nu_a\) supported on \(a\sim A\), define
+\[
+\mathcal S=\sum_{(m,k)=1}\alpha_m\beta_k\sum_{a\sim A}\nu_a
+ e(\vartheta a\overline m/k).
+\]
+I obtain
+\[
+\frac{|\mathcal S|^2}{\|\alpha\|_2^2\|\beta\|_2^2\|\nu\|_2^2}
+\ll_\varepsilon n^{O(\varepsilon)+o(1)}
+\left[\frac{MN}{L}+
+ AN^{3/2}L^2
+ \left(1+\frac{|\vartheta|A M^3}{N^3L^8}
+        +\frac{M^6}{N^4L^{14}}\right)^{1/8}\right].                    \tag{3}
+\]
+Zero norms give a zero sum by convention.
+
+### The reciprocity step
+
+Use [Pascadi Proposition 3.2 and (3.13)](https://arxiv.org/pdf/2611.34917#page=17) with its variables \(G,G_2,D,g,g_2,d,u_i,\ell_i,a_i\) and \(C=L\). No assumption \(M\ge N\) occurs in that proposition. We have \(G_2\ll L\), \(g\sim G\), \(|d|\sim D\ll NL/(GM)\), \(gu_1\sim N,\ gg_2u_2\sim N,\ \ell_i\sim L\). The smooth factor to retain on each sign of \(d\) is
+\[
+e\left(-\frac{\vartheta d a_1}{gg_2u_1u_2\ell_2}\right)
+=e(-Tz),\qquad
+T=\frac{\operatorname{sgn}(d)\vartheta DAG}{N^2L},
+\quad
+z=\frac{|d|}{D}\frac{a_1}{A}\frac gG
+\frac{N}{gu_1}\frac{N}{gg_2u_2}\frac{L}{\ell_2}.
+\]
+Thus \(1/8\le z\le8,\ |T|\ll n^{2\varepsilon}\). Choose a fixed smooth compactly supported cutoff equal to one for \(|y|\le\log 8\) and multiply it by \(e(-T\exp y)\). Its Fourier transform has \(L^1\) norm \(O((1+|T|)^{1/2})\), by Plancherel and Cauchy–Schwarz with weight \(1+|\xi|^2/(1+|T|)^2\). Fourier inversion at \(y=\log z\) separates all factors into imaginary powers, at cost \(O(n^\varepsilon)\).
+
+In the proof of Proposition 3.4, the factors in \(g,g_2,u_1,u_2\) disappear under the exterior triangle inequality in (3.20)–(3.24). Those in \(d,\ell_2\), including the sign restriction, multiply \(\gamma\) in (3.19). They are independent of \(u_1,u_2,a_1,a_2\), preserve the bound on \(\gamma\), and preserve the support condition that \(dg\) have a divisor in \(\mathcal E\). These are the properties of \(\gamma\) used in Proposition 3.5, including step (iii) of its proof. The last twist multiplies only \(\nu_{a_1}\). For this asymmetric pair one can polarize the inner sesquilinear expression in (3.18) before taking its absolute value, using the four sequences \(\nu'+i^j\nu\), \(0\le j<4\), where \(\nu'\) is the twist of \(\nu\). Their norms are at most \(2\|\nu\|_2\). This justifies carrying out Propositions 3.5 and 3.7 with their original norm bounds. Alternatively, the diagonal bound takes absolute values in the four \(a\)'s and the off-diagonal does so in (3.37).
+
+Consequently Proposition 3.3 can here be used without its first summand, with an \(O(n^\varepsilon)\) cost for the subsequent bound on \(\mathcal S_2\). No Taylor expansion with an exponentially growing loss in \(n^\varepsilon\) is used.
+
+### Spectral estimate and orientation
+
+Apply the argument of [Pascadi Proposition 4.6, pp. 37–40](https://arxiv.org/pdf/2611.34917#page=37) to the resulting sum \(\mathcal S_6\) of (3.31). Its printed assumptions \(M\ge N,\ |\vartheta|A\le MN\) require care. In our orientation \(M\le N\). The following changes give the same conclusion, with \(n^{O(\varepsilon)}\) loss.
+
+* The length of \(h\) in that proof obeys \(H\ll n^{O(\varepsilon)}GD^2L^2/(D_0G_2)\). The first two dimensionless bounds used before (4.7) are \(H/(RS)\ll n^{O(\varepsilon)}\) and \(M_1H/(RS^2C^2)\ll n^{O(\varepsilon)}|\vartheta|AGD/(N^2L)\ll n^{O(\varepsilon)}\), since \(GD\ll NL/M\). Here \(C=N/(GG_2)\) is the local variable of Proposition 4.6. Empty \(u_2\) ranges may be omitted, so \(C\gg1\) on a contributing block. These bounds enter polynomially in Corollary 4.5, equation (4.6).
+* The comparison \(G_2\ll NL/M\ll L\) in the definition of \(X_0\) and the prime count in (4.8) is replaced by the direct \(G_2\ll L\), ensured by the support restriction on \(\beta\) in Proposition 3.2. In particular \(X_0\asymp L^4D^2/(D_0G_2)\), and \(1+L(a_j,g_2)/g_2\ll L(a_j,g_2)/G_2\) as needed.
+* The counting in (4.7), (4.9), the selection of \(X\), and the final bounds for \(D_0,G_0,G_1\) otherwise use the dyadic constraints, polynomial sizes and the stated coprimalities. They do not use the relative order of \(M,N\). Taking both exponents \(1/4-\theta,\theta\) on the larger common bracket in Proposition 4.6 gives
+\[
+\mathcal S_6\ll n^{O(\varepsilon)+o(1)}
+\frac{G^3D^4L^8}{G_2D_0}A^2\|\nu\|_2^4
+\left(1+\frac{|\vartheta|A}{(GD)^3L^5}
+        +\frac{N^2}{(GD)^6L^8}\right)^{1/4}.
+\]
+
+To assemble (3), use the line preceding (3.38), omitting the discarded large-squarefactor term \((M+N)(N+A)/C\) since the support is already restricted. The \(|\vartheta|A^2\) term is absent by the reciprocity step. The nonspectral terms are
+\[
+\frac{M(M+N)}{L}\left(1+\frac{A^2}{N}+\frac{\sqrt{NL}A}{M}\right)
++\frac M{L^2}\left(N\sqrt{(L+A)L}+\sqrt{LNL^2(L+A)A}\right)
+\ll \frac{MN}{L}.
+\]
+The spectral term is
+\[
+\frac{M\sqrt N}{L^3\|\nu\|_2^2}
+\sup\left(\frac{G_2D_0\mathcal S_6}{GD^2}\right)^{1/2}.
+\]
+After substitution it is bounded by the second term of (3) because \(t(1+c_1/t^3+c_2/t^6)^{1/8}\) is increasing for positive \(t\) and \(GD\ll NL/M\).
+
+## Applying the estimate to a fixed determinant
+
+Set \(H=MN/n=n^h,\ L=H n^\lambda\) for small fixed \(\lambda>0\), chosen before the smaller \(\varepsilon>0\). The restriction \(k/\operatorname{rad}(k)\le L\) costs at most \(n^{1+o(1)}/L\) in (2). Indeed the exceptional \(k\)'s have radical \(\ll N/L\) and each radical \(r\) accounts for \(n^{o(1)}\) integers \(k\le 2N\) supported on its primes, by [Pascadi Lemma 2.2](https://arxiv.org/pdf/2611.34917#page=8). For each such \(k\) there are \(O(n/N)\) choices of \(y\) and \(\tau(n-ky)\) choices of \(m,x\) on the support. The main term obeys the same bound.
+
+Smooth \(1_I\) by convolution at width \(n^{-\varepsilon}\) to obtain \(W\) supported inside \((0,1)\). The cost of reverting to the original interval is \(n^{1-\varepsilon+o(1)}\), by counting factorizations of each integer in the boundary layers and its complement. For each coprime \(m,k\) apply Poisson on \(x\equiv n\overline m\bmod k\) to get the main term and
+\[
+\frac{n}{mk}\sum_{a\ne0}\widehat W\left(\frac{na}{mk}\right)
+e\left(\frac{na\overline m}{k}\right).
+\]
+The tail \(|a|>H n^{2\varepsilon}\) is negligible by rapid decay of the mollifier. Separate the smooth weight on each signed dyadic \(a\)-block by the same logarithmic Fourier inversion as above, applied to \(\widehat W(\pm(A/H)z)\) with \(z=(|a|/A)(M/m)(N/k)\). Its transform costs \(n^{O(\varepsilon)}\) since \(\|\widehat W\|_\infty,\|\widehat W'\|_\infty\ll1\). The factor \(n/(mk)\) costs \(O(1/H)\). The three squared sequence norms have product at most \(MNA n^{o(1)}\).
+
+After dividing the resulting bound by \(n\) and squaring, the trivial norm factor is \(A/(MN)\), at most \(n^{-1+2\varepsilon}\). Thus each exponent on the right side of (3) must be strictly below 1. At \(A=H,\ L=H\), the second term gives three exponents
+\[
+\frac92u+3v-3,\qquad \frac{13}4u+\frac52v-2,\qquad
+\frac94u+2v-\frac54.
+\]
+The last is at most the second since \(u+v/2\ge3/4\). The first two are below 1 by (1). The conditions \(L^2<N,\ A\sqrt{NL}<M\) at the same point are \(u+2v<2,\ 4u+v<3\). Both follow strictly from (1) and \(v\le u\) by applying \(3u+2v<8/3\), which also yields \(u<2/3\) when \(u+v\ge1\). The second term and the support conditions retain a fixed margin for all sufficiently small \(\lambda\), then \(\varepsilon\). Finally \(MN/L=n^{1-\lambda}\), so choosing \(\varepsilon\) sufficiently small compared with \(\lambda\) proves (2).
+
+## Remaining gap
+
+For \(p\asymp n^a,r\asymp n^b,\ a,b\to1/2\), balancing the two folded entries in (2) permits total cofactor divisor exponent below \(1/23\). M14 reaches \(1/15\) with extra prime support. A square-root primality test on even one remaining companion would already involve exponent close to \(1/4\). The arguments above leave unrestricted cofactor weights out of the simultaneous correlation and therefore do not establish the eventual pointwise constant \(189/500\).
+
+---
+
+# Joint averaging after the second completion
+
+This separate refinement uses M14〔W04979〕 and the group lead's trace argument〔W04992〕, rather than (3). It improves the marked determinant range for \(1/2\le x\le y\) to
+\[
+                   x+y<89/82                                            \tag{4}
+\]
+with a fixed power margin. Like those results it concerns one prime factor in the shorter folded label, arbitrary coefficients on the larger label and two smooth cofactor variables. The original simultaneous primality condition remains untreated.
+
+## Notation after completion
+
+Use the notation of §§2–3 of the trace argument throughout this part. Write \(X=LM=n^x,\ Y=n^y,\ L=n^{x-\mu},\ M=n^\mu,\ \mu\le1/4+o(1)\) and \(J=n^{\nu+2\rho},\ \nu=x+y-1\ge0\). The smoothed second completion sums over \(l\asymp L,\ m=ga,\ m'=gb\asymp M,\ (a,b)=1,\ C=lgab,\ k=jb-j'a\), and dual frequencies \(h\) with \(1\le |h|\ll T\), where
+\[
+ B=M/g,\qquad Z=XM/Y,\qquad T=Z n^{4\rho}/g.
+\]
+Thus \(a,b\asymp B\). We use the squarefull pruning, zero-frequency estimates and vector bounds of the trace argument. Its remaining contribution to the **squared normalized error** is bounded, for any fixed integer \(k_*\ge 3\), by
+\[
+ n^{O(\rho)+o(1)}
+ \frac{\sqrt{XM}}{Y}J^2
+ \left(J^{-(k_*-1)/(2k_*)}+L^{-1/(4k_*)}\right)
+ \left(1+\frac{L^{5/2}Y}{XM^3}\right)^{1/(2k_*)}.                      \tag{5}
+\]
+The last factor measures the loss from completing a cubic congruence. The proof below includes primes where the first dual frequency is noninvertible.
+
+## Complete trace at fixed ratio
+
+Let \(c\) be squarefree. For each prime \(p\mid c\) take nonzero residues \(A_p,B_p\), and form the real matrix on the integers \([-J,J]\)
+\[
+ K_t(j,j')=\prod_{p\mid c}{\rm Kl}_p(t(A_pj-B_pj')),
+\]
+using the trace note's normalization. For \(r=k_*\) put \(F_t=\operatorname{tr}((K_tK_t^*)^r)\ge\|K_t\|_{\rm op}^{2r}\). I use
+\[
+\sum_{t\in(\mathbb Z/c)^\times} F_t
+\ll n^{o(1)}c J^{2r}\left(J^{1-r}+c^{-1/2}\right).                     \tag{6}
+\]
+To verify it, expand the trace as a cyclic product over \(r\) row variables \(j_i\) and \(r\) column variables \(b_i\). The \(2r\) local scalar arguments are \(A_pj_i-B_pb_i,\ A_pj_{i+1}-B_pb_i\) with cyclic indices. By [Fouvry–Kowalski–Michel, Corollary 3.3](https://arxiv.org/pdf/1405.2293#page=18), the local complete sum costs \(O_r(\sqrt p)\) unless all entries are paired into equal values, in which case it costs \(O_r(p)\). A zero scalar implies the former bound trivially by \({\rm Kl}_p(0)=-p^{-1/2}\), and restricting to nonzero \(t\) changes the complete sum by a bounded term.
+
+For any given pairing modulo \(p\), the constraints have rank at least \(r-1\) in the \(2r\) variables. Indeed the map from vertices to edge values has one-dimensional kernel, as the cycle is connected and \(A_p,B_p\) are units. The paired values form a subspace of dimension \(r\). For any \(d\mid c\), the number of integer tuples satisfying some such pairing modulo every \(p\mid d\) is therefore
+\[
+ \ll n^{o(1)} J^{r+1}(1+J/d)^{r-1}.
+\]
+Fix the pairings separately at each prime, costing \(O_r(1)^{\omega(d)}=n^{o(1)}\). Choose \(r-1\) independent rows per prime and put them in echelon form using the same coordinate order. Assign the variables from right to left. If \(D_i\) is the product of the primes with pivot at coordinate \(i\), that coordinate has at most \(1+2J/D_i\) choices by CRT. The product satisfies \(\prod_iD_i=d^{r-1},\ 1\le D_i\le d\). Convexity of \(s\mapsto\log(1+2J e^{-s})\) gives the stated bound by moving all but \(r-1\) coordinates to \(D_i=1\), the rest to \(D_i=d\). Summing \(\sqrt c\sqrt d\) times this bound over \(d\mid c\) gives (6), since \(\sqrt d(1+J/d)^{r-1}\ll_r\sqrt c+J^{r-1}\).
+
+## Cubic counting lemma
+
+Let \(\mathcal A,\mathcal B,\mathcal T\) be integer intervals of lengths \(A_1,B_1,U\gg1\). Let \(u,z\) be invertible residues modulo the squarefree \(c\). The multiplicity
+\[
+ \mathcal N(u,z)=\#\{a'\in\mathcal A,\ b'\in\mathcal B,\ t\in\mathcal T:
+ (a'b't,c)=1,\ b'\equiv ua',\ t\equiv z(a')^3\bmod c\}
+\]
+satisfies
+\[
+\mathcal N(u,z)
+=\frac{\#\mathcal T}{c}P_u+
+O\!\left(n^{o(1)}\sqrt c(1+A_1/c)(1+B_1/c)\right),\quad
+ \sum_{u} P_u\ll A_1 B_1,                                               \tag{7}
+\]
+where \(P_u\) counts the admissible pairs without the condition on \(t\). Here all intervals and moduli have polynomial size in \(n\).
+
+Expand the three interval residue counts with normalized finite Fourier coefficients. The zero frequency on \(t\) gives the main term exactly. A nonzero frequency \(w\) on \(t\) produces a complete additive sum over unit \(a'\) with phase \(w z(a')^3+v a'\bmod c\) for some \(v\). It costs \(n^{o(1)}\sqrt{c(c,w)}\) by CRT and the [Weil bound for a polynomial of degree prime to the characteristic](https://www.math.univ-paris13.fr/~carlet/book-fcts-Bool-vect-crypt-codes.pdf#page=211), using a trivial constant at \(p=2,3\). Removing \(a'=0\) locally costs at most 1. For the first two intervals the Fourier \(\ell^1\) norms are \(O(A_1/c+\log(2c))\) and \(O(B_1/c+\log(2c))\). For the third, the sum of nonzero coefficient magnitudes weighted by \(\sqrt{(c,w)}\) is \(n^{o(1)}\), by summing \(\sqrt{(c,w)}/w\) over \(1\le w\le c/2\) via divisors. This proves (7). The case \(c=1\) is immediate.
+
+For any family of matrices in (6) with the local units depending on \(u\) but independent of \(z\), (6), (7) and Hölder imply
+\[
+\begin{split}
+\sum_{u,z}\mathcal N(u,z)\|K_z(u)\|_{\rm op}
+\ll {}& n^{o(1)}A_1B_1UJ
+  (J^{-(r-1)/(2r)}+c^{-1/(4r)})\\
+ &\times
+ \left(1+\frac{c^{5/2}(1+A_1/c)(1+B_1/c)}{A_1B_1U}\right)^{1/(2r)}.
+\end{split}                                                            \tag{8}
+\]
+In particular the cubic error appears **inside** the \(2r\)-th root. Indeed the total multiplicity is \(\ll A_1 B_1 U\), and the positive trace permits the pointwise upper bound (7) before summing over \(z\). The main-term multiplicity need not be uniform in \(u\).
+
+## Matching the CRT factors and summing the divisors
+
+Fix \(l,g\). Let \(c_0\mid lg\) be the product of common primes of exponent exactly one in \(C\), so \(lg/n^{2\rho}\le c_0\le lg\) by the pruning. We can sum over the \(n^{o(1)}\) possibilities for \(c_0\). Split
+\[
+d_0=(h,\operatorname{rad}_1(C))=d_c\,r_1r_2,\qquad
+d_c\mid c_0,\quad r_1\mid a,\quad r_2\mid b,
+\qquad c=c_0/d_c.
+\]
+Here only the primes with exponent exactly one in \(C\) enter \(d_0\). Put \(a=r_1a',\ b=r_2b',\ h=d_0t\). For every \(p\mid c\), all of \(a',b',r_1,r_2,n,t\) are units. The CRT factor at \(p\) is
+\[
+{\rm Kl}_p\left(-n h (jb-j'a)\overline{(C/p)^2}\right)
+={\rm Kl}_p\left(z\,\xi_p(u)(r_2u j-r_1j')\right),
+\quad
+u=b'/a',\qquad z=t/(a')^3\bmod c,
+\]
+where \(\xi_p(u)=-n d_0\overline{(lg/p)^2 r_1^2r_2^2u^2}\) is a unit depending only on the indicated ratio and the fixed parameters. This cubic scaling follows from the power four of \(a'\) in \((ab)^2\) and power one in \(jb-j'a\). It is essential to include both CRT multipliers.
+
+The other local factors can be absorbed into the two vectors in the operator-norm estimate exactly as in the trace argument, at cost \(n^{O(\rho)+o(1)}\sqrt{d_0}\) and an additional \(J\) from their two norms. Take absolute values after this step. Then discard the remaining restrictions on \(a',b',t\) except their ranges and unit conditions modulo \(c\), applying (8) with
+\[
+A_1\asymp B/r_1,\qquad B_1\asymp B/r_2,\qquad U\asymp T/(d_c r_1r_2).
+\]
+Empty intervals are omitted. Each sign of \(h\) is treated separately. The factor \(Y/\sqrt C\) is bounded by a fixed multiple of \(Y/\sqrt{XM/g}\).
+
+Since \(M\ll L n^{o(1)}\), we have \(1+B/c\ll n^{2\rho+o(1)}d_c\). Consequently the extra quotient inside (8) is
+\[
+\ll n^{O(\rho)+o(1)}
+ \frac{L^{5/2}Y}{XM^3}\,g^{11/2} d_c^{1/2}(r_1r_2)^2.
+\]
+In the main prefactor \(\sqrt{d_0}A_1B_1U\ll B^2T\,d_c^{-1/2}(r_1r_2)^{-3/2}\). The complete-trace gain \(c^{-1/(4r)}\) costs at most \(n^{O(\rho)}L^{-1/(4r)}d_c^{1/(4r)}\). Thus all \(d_c\) powers combine to at most \(d_c^{-1/2+1/(2r)}\), and summing \(r_1,r_2\) costs at most
+\(\sum (r_1r_2)^{-3/2+1/r}=O_r(1)\) for \(r>2\). Finally
+\[
+\frac{Y}{\sqrt{XM/g}} B^2T
+=n^{4\rho}M^2\sqrt{XM}\,g^{-5/2}.
+\]
+Including the cubic error, the \(g\)-sum converges because \(-5/2+11/(4r)<-1\). Summing \(l\asymp L\) and using \(1/(LM^2Y)\) from Cauchy proves (5).
+
+## Exponent envelope
+
+For \(\nu\le7/82-\epsilon\), write
+\[
+x=(1+\nu)/2-d,\qquad y=(1+\nu)/2+d,\qquad \mu=1/4-w.
+\]
+Here \(d,w\ge0\) up to harmless \(o(1)\). Suppress the \(O(\rho)\) in exponents until all fixed margins are chosen. Let
+\[
+\begin{split}
+ Q&=\log_n(\sqrt{XM}J^2/Y)=-1/8+7\nu/4-3d/2-w/2,\\
+ l_0&=\log_n L=1/4+\nu/2-d+w,\qquad z_0=\log_n Z=1/4-w-2d,\\
+ e_0&=\log_n(L^{5/2}Y/(XM^3))=-1/8+5\nu/4-d/2+11w/2 .
+\end{split}
+\]
+If \(w+3d\ge1/164\), use the direct fourth moment in the trace note. Its three exponents relative to the target are
+\[
+ Q-\nu/4=-1/8+3\nu/2-(w+3d)/2,\quad
+ Q-l_0/8=-5/32+27\nu/16-11d/8-5w/8,\quad
+ Q-(z_0-l_0/2)/4=-5/32+29\nu/16-9d/8-w/8 .
+\]
+They are all strictly negative. If \(w+3d<1/164\), use (5) with \(r=3\). We need
+\[
+ Q+\max(e_0,0)/6<\min(\nu/3,l_0/12).
+\]
+The four differences on expanding this condition are
+\[
+\begin{aligned}
+ Q-\nu/3 &=-1/8+17\nu/12-3d/2-w/2,\\
+ Q-\nu/3+e_0/6 &=-7/48+13\nu/8-19d/12+5w/12,\\
+ Q-l_0/12 &=-7/48+41\nu/24-17d/12-7w/12,\\
+ Q-l_0/12+e_0/6 &=-1/6+23\nu/12-3d/2+w/3 .
+\end{aligned}
+\]
+All are strictly negative by \(w\le1/164,\ d\ge0,\ \nu\le7/82-\epsilon\). The third inequality gives the endpoint in (4).
+
+For the Vaughan splitting of \(pd\), take \(U=n^{\nu+\sigma}\) with \(\sigma\) sufficiently small relative to \(\epsilon\). In the term with two factors exceeding \(U\), choose the smaller factor of \(p\) alone as \(m\), placing \(d\) on the other factor. Then \(m\le\sqrt p\le n^{1/4+o(1)}\). In the two terms \(p=st\) with \(s\le U^2\) and \(t\) free, take \(m=d\) if \(d\ge U\), \(m=s\) if \(s\ge U\), or \(m=ds\) if \(d,s<U\le ds\). These sizes are all at most \(n^{1/4+o(1)}\) since \(x-1/3\le89/164-1/3<1/4\) and \(2\nu<1/4\). The remaining \(ds<U\) case uses M14's free-variable inverse sum, with \(x-y/2-2\nu\ge1/4-5\nu/2>0\) since \(x\ge1/2\). The \(h=0\) terms are negligible because \(\mu\ge\nu+\sigma-o(1)\). Prime powers are negligible by the same count as in M14, as \(\nu<1/6\). Choose \(\rho>0\) last. This proves (4) with the same conventions as the marked determinant note.
+
+---
+
+# A two-variable complete trace for the six-cycle
+
+A further refinement gives \(x+y<25/23\) with a fixed margin, for the same marked determinant problem as in (4). This part is independent of the Pascadi argument. It uses the arithmetic of a particular surface for the third trace moment.
+
+## Finite-field bound
+
+For a prime \(p\), three row variables \(a_1,a_2,a_3\) and three column variables \(b_1,b_2,b_3\), form the six linear forms
+\[
+ f_{2i-1}=a_i X-b_iY,\qquad f_{2i}=a_{i+1}X-b_iY\quad(i\bmod 3).
+\]
+I claim there is a fixed nonzero integral polynomial \(P(a,b)\) such that if \(P(a,b)\ne0\bmod p\), then
+\[
+\left|\sum_{X,Y\in\mathbb F_p^\times}\prod_{j=1}^6{\rm Kl}_p(f_j(X,Y))\right|
+\ll p .                                                                 \tag{9}
+\]
+Finitely many small primes may be absorbed in the absolute constant. For all \(a,b\), the same sum is \(O(p^{3/2})\) unless the six vectors of coefficients of the forms can be paired into identical vectors. To see this second bound, fix \(Y/X\) and use (6)'s local argument. If there is no identical-vector pairing, each of the finitely many pairings imposes at least one nontrivial linear equation on \(Y/X\), hence at most one exceptional ratio.
+
+Here is a proof of (9). Extend the sum to all \(X,Y\), costing \(O(p)\) by Weil. Let \(D\) be the \(2\times 6\) matrix of the column vectors defining the \(f_j\). We will require all \(2\times2\) minors of \(D\) to be nonzero. Opening the six Kloosterman sums using \({\rm Kl}_p(t)=p^{-1/2}\sum_{r\ne0}e_p(r^{-1}+tr)\) and summing \(X,Y\) gives
+\[
+p^{-1}\!\sum_{\substack{Dr=0\\r_1\cdots r_6\ne0}}
+        e_p\!\left(\sum_j1/r_j\right)
+=\#V(\mathbb F_p)-p^{-1}\#U(\mathbb F_p).
+\]
+Here \(U\) is the open part of \(\mathbb P(\ker D)\simeq\mathbb P^3\) away from the six coordinate hyperplanes, and \(V\subset U\) is cut out by
+\[
+ F(r)=\sum_j\prod_{i\ne j}r_i=0 .
+\]
+The equality follows by summing over the nonzero scalar multiples of each projective point. We have \(\#U=p^3+O(p^2)\), so it suffices that \(\#V=p^2+O(p)\).
+
+### An explicit open condition
+
+Consider the binary form
+\[
+ R(X,Y)=\prod_{s_2,\ldots,s_6\in\{\pm1\}}
+ \left(\sqrt{f_1}+\sum_{j=2}^6 s_j\sqrt{f_j}\right).
+\]
+It is an integer polynomial in the \(f_j\) by sign invariance, homogeneous of degree 16 in \(X,Y\). It is divisible over the integral polynomial ring by \(X^4Y^4\). For example at \(X=0\) the six arguments have three equal pairs. Over the function field in the coefficients in characteristic zero choose formal square roots near \(X=0,Y=1\) with matching signs for these pairs. Four of the 32 factors vanish, by opposite signs in the pairs. This proves the divisibility by \(X^4\), and the other axis is identical. Write \(R=X^4Y^4Q\).
+
+Require \(Q(1,0)Q(0,1)\ne0\) and \(Q\) to have nonzero binary discriminant. Together with the minor conditions this defines the polynomial \(P\) as a product. For nonvanishing one can check \(a=(2,3,5),\ b=(7,11,13)\) modulo \(1009\). In ascending powers of \(X\), \(Q(X,1)\) has coefficients
+\[
+   189,\ 240,\ 612,\ 738,\ 886,\ 204,\ 996,\ 449,\ 754 .
+\]
+Its gcd with its derivative is constant, and the six roots of the linear forms in \(X\) are \(508,675,340,204,608,511\), all distinct. These coefficients can be reproduced by evaluating the product in the ring with six formal generators \(z_j^2=f_j\) at \(X=0,\ldots,16,\ Y=1\) and interpolating. An equivalent polynomial-only check is to successively multiply the 32 factors as polynomials in the \(z_j\), reducing each square after multiplication.
+
+Under these conditions there is no singular point in \(V\) over the algebraic closure for odd \(p\). Indeed any such point would satisfy \((1/r_j^2)_j=D^\top(X,Y)^\top\) for some \((X,Y)\ne(0,0)\), by differentiating \(\sum_j1/r_j\) along \(\ker D\). At that point choose each \(\sqrt{f_j}=1/r_j\) locally as a formal power series in a projective parameter. The sum of these square roots vanishes, and its first derivative vanishes too because \(Dr=0\). Thus the corresponding factor in \(R\) has a multiple root. Off the axes this contradicts the discriminant condition. On either axis at least four factors already vanish by the equal-pair property, so a double zero in any vanishing factor would give multiplicity at least five, contradicting \(Q(1,0)Q(0,1)\ne0\).
+
+### Resolution and uniform count
+
+The projective surface \(F=0\) has no points with exactly one zero coordinate. Points with two zero coordinates are smooth since the two coordinates are independent on \(\ker D\), and the linear term is a nonzero multiple of their sum. Every triple of zero coordinates gives exactly one point with the remaining coordinates nonzero, by the minor conditions. Four zeros are impossible. At any of the 20 triple-zero points the quadratic term in the three local coordinates is a nonzero multiple of \(uv+uw+vw\), nondegenerate for odd \(p\).
+
+Write
+\[
+ B(r)=\operatorname{diag}(r_1,\ldots,r_5)+r_6\mathbf 1\mathbf 1^\top,\qquad
+ \det B(r)=F(r).
+\]
+Let \(\mathcal Z\subset\mathbb P^3\times\mathbb P^4\) be defined by the five bilinear equations \(B(r)v=0\). The matrix has rank four on the smooth part of the surface and rank three at the 20 triple-zero points, as follows directly from the diagonal and rank-one formula. Hence \(\mathcal Z\) agrees with the original surface away from those points and places a projective line over each. The omitted boundary is contained in a fixed number of projective lines and points, so \(\#V=\#\mathcal Z+O(p)\).
+
+For clarity, \(\mathcal Z\) is smooth of dimension two. At rank four, variation in \(v\) gives four independent directions and the remaining direction is supplied by the nonzero differential of the determinant on \(\mathbb P^3\). At rank three put \(K=\ker B(r)\). The first-order map from the three-dimensional tangent space of \(\mathbb P^3\) to \({\rm Sym}^2(K^\vee)\) given by restriction of \(B(\delta r)\) is an isomorphism. Indeed the quadratic part of the determinant is a nonzero scalar times the two-by-two determinant of this map, by writing the matrix in blocks with the nonsingular three-by-three block first. A nontrivial kernel would make the quadratic form degenerate. Evaluating the full symmetric space on \(0\ne v\in K\) surjects onto \(K^\vee\), giving both missing directions of the Jacobian of the five equations.
+
+Here are details of the cohomological inputs to the point count. Work with geometric étale cohomology and \(\mathbb Q_2\) coefficients for odd \(p\). The complement of \(\mathcal Z\) in \(\mathcal X=\mathbb P^3\times\mathbb P^4\) is covered by five affine opens, as the equations are hyperplanes after the Segre embedding. Intersections are also affine. By [affine vanishing, Stacks 59.95.6](https://stacks.math.columbia.edu/tag/0F0V) and the Čech spectral sequence, the complement has cohomology zero in degrees above \(7+4=11\). By [Poincaré duality, Milne Theorem 24.1](https://www.jmilne.org/math/CourseNotes/LEC.pdf#page=144), its compactly supported cohomology vanishes in degrees \(0,1,2\). Excision gives \(H^i(\mathcal Z)=H^i(\mathcal X)\) for \(i=0,1\). Thus \(\mathcal Z\) is geometrically connected and \(b_1=b_3=0\).
+
+The second Betti number is bounded uniformly, for example by [proper smooth base change, Milne Theorem 20.2](https://www.jmilne.org/math/CourseNotes/LEC.pdf#page=127) applied to the universal smooth family of five \((1,1)\) equations. Its parameter space is the open subset of affine 100-space over \(\mathbb Z[1/2]\) excluding fibers with any Jacobian rank drop. This is open by proper projection, and the universal family there is smooth by the relative Jacobian criterion. The base is connected. Thus the finite-coefficient Betti numbers for \(\mathbb Z/2^k\) are independent of the fiber, giving a common bound on the rational rank. The [trace formula and Deligne's weight theorem, Milne §27, Theorem 27.15](https://www.jmilne.org/math/CourseNotes/LEC.pdf#page=159) give \(\#\mathcal Z=p^2+O(p)\), proving (9).
+
+## The composite-modulus moment
+
+For \(r=3\) let \(K(X,Y)\) have entries \(\prod_{p\mid c}{\rm Kl}_p(Xj-Yj')\), with \(X,Y\) units mod squarefree \(c\). Then
+\[
+\sum_{X,Y\bmod c}^{*}\operatorname{tr}((K K^*)^3)
+\ll n^{o(1)}c^2 J^6(J^{-2}+c^{-1}).                                     \tag{10}
+\]
+Indeed at each prime use (9), the \(O(p^{3/2})\) bound for non-paired vectors, and \(O(p^2)\) for paired vectors. Classify the primes by two disjoint products \(d,e\) with \(de\mid c\). Those in \(d\) have a vector pairing, and those in \(e\) are exceptional for \(P\). The bounded set of primes where \(P\) is identically zero or the characteristic is excluded costs an absolute constant.
+
+The pairing gives at least two independent linear conditions, by the rank argument for (6) after applying any linear functional with nonzero coefficients to the vectors. Each polynomial constraint at \(p\mid e\) gives one pivot with \(O(1)\) choices modulo \(p\) after later variables are fixed. To see this, write the nonzero polynomial in the first variable on which it depends. If its leading coefficient does not vanish, that variable is a pivot. If the coefficient vanishes, recurse on that nonzero coefficient polynomial in the remaining variables. Choosing the branch at each prime costs \(n^{o(1)}\).
+
+Now the pivot moduli satisfy \(\prod_i D_i=d^2e,\ D_i\le de\). Convexity as for (6) bounds the number of tuples by \(n^{o(1)}J^4(1+J/(de))(1+J/d)\). Multiply by \(c d\sqrt e\) from CRT and sum over the divisors to prove (10), using
+\[
+ d\sqrt e\, (1+J/(de))(1+J/d)\ll c+J^2 .
+\]
+
+## Transport and exponents
+
+In (7) one can bound \(P_u\le (\#\mathcal A)(\#\mathcal B)/c+E_u\), where \(E_u\ge0\) and \(\sum_u E_u\ll c n^{o(1)}\). To see this, drop the unit restrictions on \(a',b'\) before counting \(b'\equiv u a'\). Expand using the normalized interval Fourier coefficients. For each nonzero frequency \(w\), the sum over \(u\) of the absolute coefficient of \(\mathcal B\) at \(uw\) is \(O(\log(2c))\), by grouping residues with gcd \((c,w)\) and noting that each has multiplicity at most \((c,w)\). The sum of the remaining nonzero coefficients for \(\mathcal A\) is logarithmic as well.
+
+In the CRT application after (8), the map \((u,z)\mapsto(X,Y)=(z\xi(u)r_2u,z\xi(u)r_1)\) is a permutation of the two unit coordinates since the ratio determines \(u\). Thus the constant main bound on \(P_u\) and the uniform cubic error both permit (10). For the \(E_u\) term use only \(F_t\ll n^{o(1)}J^6\) by Weil. Consequently the gain in (8) can be replaced by
+\[
+ (J^{-1/3}+c^{-1/6})
+ \left(1+\frac{c^{5/2}(1+A_1/c)(1+B_1/c)}{A_1B_1U}\right)^{1/6}
++\left(\frac c{A_1B_1}\right)^{1/6}.
+\]
+The earlier divisor summations remain valid since the extra factor \(d_c^{1/6}\) replacing \(d_c^{1/12}\) still leaves a negative total power of \(d_c\). For the last term \(c/(A_1B_1)\ll Lg^3 r_1r_2/M^2\), which also gives convergent \(g,r_1,r_2\) sums. In (5) the new bracket, including the cubic factor, becomes
+\[
+ (J^{-1/3}+L^{-1/6})\left(1+\frac{L^{5/2}Y}{XM^3}\right)^{1/6}
++ (L/M^2)^{1/6}.                                                        \tag{11}
+\]
+
+Take \(\nu\le2/23-\epsilon\). If \(w+3d\ge1/92\), the three direct fourth-moment inequalities above still hold by substitution. Otherwise \(w\le1/92\), and \(l_0>2\nu\) since \(x\ge1/2,\ \mu\le1/4\). In (11) the two needed inequalities for the first term are \(Q-\nu/3<0\) and
+\[
+ Q-\nu/3+e_0/6=-7/48+13\nu/8-19d/12+5w/12<0 .
+\]
+For the last term \(Q+(l_0-2\mu)/6=-1/6+11\nu/6-5d/3<0\). The previous Vaughan splitting fits unchanged since \(x\le25/46,\ 2\nu<1/4,\ 1/4-5\nu/2>0\). This proves the stated \(25/23\) range. The gain in total divisor level above the raw progression count is still only \(2/23\).
+
+## Combining the two-variable trace with M14's character count
+
+The independent count in M14, (10)–(12)〔W04979〕 improves this to
+\[
+                   x+y\le37/34-\epsilon
+\]
+under the same hypotheses. Indeed (10) here bounds the average sixth power in M14's (9) by \(n^{o(1)}(J^4+J^6/c)\). This replaces \(L^{-1/12}\) by \(L^{-1/6}\) in M14's (12). To track the divisor \(d_0\) from that note explicitly, retain \(c=(c_0/d_0)\ll Lg/d_0\) in \(T_0=c+A+U\), with \(A=M/g,\ U\asymp XM n^{4\rho}/(gY d_0)\). M14's rough bound \(T_0\ll Lg n^{O(\rho)}\) already suffices: the combined \(d_0\)-power is at most \(-1/2+1/6+1/3=0\), and there are \(n^{o(1)}\) divisors. The power of \(g\) is still bounded above by \(-5/2+7/6=-4/3\).
+
+Use the direct fourth moment for \(\mu\le15/68\), equivalently \(w\ge1/34\). Its three displayed exponents are strictly negative with \(\nu\le3/34-\epsilon\). For \(\mu\ge15/68\), the improved M14 estimate requires only
+\[
+ Q-\nu/3<0,\qquad Q-\nu/3+(x+2y-7\mu)/6<0,
+\]
+as \(l_0\ge1/4\ge2\nu\). The first difference is at most \(-1/8+17\nu/12\), and the second is \(5\nu/3+2(x-y-\mu)/3\). Both are strictly negative. All other conditions on the Vaughan splitting remain as above.
+
+## Joint splitting using ABL Theorem 2.4
+
+There is a complementary strengthening of M06 §1.5〔W04971〕 using the same individual spectral estimate and weighted norm argument as spectral §§2–3〔W04988〕. This version also allows the split factors to have small gcd with \(n\). The gain is the freedom to collect one or more factors from **each** folded label.
+
+Use dyadic variables \(a,d,v,e\) of lengths \(A,D,V,E\) with \(n^{o(1)}\)-bounded separate coefficients. Assume \((ad,ve)=1\), \((d,n),(e,n)\le n^{O(\rho)}\), and set
+\[
+ X=VE\le Y=AD,\qquad B=DE,\qquad H=XY/n\ge1,\qquad J=Hn^{2\rho}\le B.
+\]
+Take \(A,V\) to be at least small fixed positive powers of \(n\). Write \(\mathscr E\) for the weighted sum, divided by \(n\), of the discrepancy
+\[
+ \sum_{adz+vet=n}W(adz/n)-\frac n{adve}\int_{\mathbb R}W(u)\,du,
+\]
+where \(W\) is a mollified interval as in spectral §3〔W04988〕. Then
+\[
+ |\mathscr E|^2\ll n^{O(\rho)+o(1)}
+ \left(
+ \frac JB+\frac{J^2}X+
+ \frac{J^{3/2}B^{3/2}}Y+
+ \frac{JB^{3/2}}{\sqrt{XY}}+
+ \frac{J^{5/4}X^{1/4}\sqrt B}{Y^{3/4}}+
+ \frac{J^{1/2}B^{3/4}}{(XY)^{1/4}}\right).
+ \tag{12}
+\]
+As before, sharp restoration costs \(n^{-\rho+o(1)}\) in the unsquared normalized discrepancy. The divisor count remains valid for two factors on each side.
+
+Color all primes red or blue independently and uniformly as in M06. Multiply the coefficient at \(d\) by \(2^{\omega(d)}\) if every prime dividing \(d\) is red, using zero otherwise. Use blue for \(e\). The expectation of the product of these multipliers is \(1_{(d,e)=1}\), and each multiplier is \(n^{o(1)}\). A uniform bound on each colored piece suffices. Poisson on \(z\) gives the nonzero frequencies \(0<|j|\le J\) with phase \(e_{ve}(nj\overline{ad})\) up to negligible tails. Cauchy on \((a,v)\) gives a squared sum with prefactor \(n^{o(1)}/(AVB^2)\), dropping their coefficients and enclosing their ranges by smooth majorants. In the expansion, \((dd',ee')=1\) holds by coloring. The two original coprimalities therefore give exactly \((add',vee')=1\). Set
+\[
+ r=dd',\quad s=ee',\quad c=v,\quad C=V,\quad k=jd'e'-j'de.
+\]
+The phase is \(e_{sc}(nk\overline{ar})\) even if \(e,e'\) share factors. Counting the two factorizations of \(jd'e'=j'de\) yields the first term in (12). For \(k\ne0\) complete in \(a\), producing the Kloosterman sums \(S(nk\bar r,\pm h;sc)\) with prefactor \(A/(sc)\), and \(|h|\le Z n^{4\rho}\), \(Z=sV/A\asymp XB/Y\).
+
+At \(h=0\) use \((nk,sv)\le(n,s)(nk,v)(k,s)\) and \(\sum_{v\asymp V}(nk,v)/v\ll n^{o(1)}\). With \(g_0=(e,e')\), coloring gives
+\[
+ (k,s)\le(k,e)(k,e')=g_0^2(j,e/g_0)(j',e'/g_0).
+\]
+Summing over \(e,e'\) for fixed nonzero \(j,j'\) costs \(O(E^3 n^{o(1)})\) by the divisor bound on each gcd sum after fixing \(g_0\). Since \(s\asymp E^2\) and \((n,s)\le n^{O(\rho)}\), the total is \(O(n^{O(\rho)+o(1)}J^2/(VE))\), giving the second term.
+
+For \(h\ne0\) set
+\[
+ g=(de,d'e'),\qquad K=1+Jg/B,\qquad W_0=JBZ.
+\]
+Then \((r,s)=1,\ (n,rs)\le n^{O(\rho)}\) and \(W_0 n/(s^2 r C^2)\asymp J/H\). To apply [Assing, Blomer and Li, Theorem 2.4](https://arxiv.org/pdf/2005.13915#page=5), take the two Selberg divisors in spectral §3.3〔W04988〕 to be \(\alpha,\beta\). Thus
+\[
+ \alpha\mid(nk,h,sc),\quad \delta=(\alpha,n),\quad f=\alpha/\delta,\quad
+ \beta\mid(n/\delta,(k/f)(h/\alpha),sc/\alpha).
+\]
+With \(q=(\alpha\beta,s),\ t=\alpha\beta/q,\ s'=s/q,\ c'=c/t\) the new kernel is
+\[
+ S(w\bar r,\pm n/(\delta\beta);s'c'),\qquad w=|kh|/(f\alpha\beta),
+\]
+up to sign and conjugation, and the prefactor \(\alpha\beta/(sc)\) becomes \(1/(s'c')\). The Fourier separation in \(c/C\) from that proof applies unchanged. For each fixed \(d,d',e,e',\beta\) and dyad \(w\asymp W_1\) we have
+\[
+ \|\gamma_{\alpha,\beta}\|_\infty\ll n^{o(1)}K,\qquad
+ \sum_\alpha \alpha\|\gamma_{\alpha,\beta}\|_2^2
+ \ll n^{O(\rho)+o(1)}KJ^2Z .
+\]
+Indeed each factorization for \(kh\) allows \(O(K)\) choices of \(j,j'\) by the progression steps \(de/g,d'e'/g\). For the second estimate count the \(h\ne0\) divisible by \(\alpha\) and use \(\alpha\mid nk\). The weighted norm, the ratios \(q\le f(n,s)\), \(t\ge\alpha/(s,\alpha)\), and the Hölder argument of spectral §3.3 are valid simultaneously for nontrivial \(r,s\). In particular the term with \(r^{1/4}\) in the numerator uses
+\[
+ W_1^{-1/4}\|\gamma_{\alpha,\beta}\|_2
+ \ll n^{o(1)}K^{1/2}\|\gamma_{\alpha,\beta}\|_2^{1/2},
+ \qquad
+ \sum_{\alpha\le n^{O(1)}}t^{-2/3}\alpha^{-1/3}
+ \ll\sum_{\alpha\le n^{O(1)}}(s,\alpha)^{2/3}/\alpha\ll n^{o(1)} .
+\]
+Consequently the remaining bound is \(n^{O(\rho)+o(1)}B^{-2}\sum_{d,d',e,e'}\) of
+\[
+ \frac{K^{1/2}J\sqrt Z}C
+ \left(\sqrt{W_0/s}+\sqrt r+
+       \frac{W_0^{1/4}\sqrt C}{r^{1/4}\sqrt s}\right)
+ +K^{3/4}(J^2Z)^{1/4}\frac{r^{1/4}}{\sqrt C}.
+\]
+Grouping \(de,d'e'\asymp B\) costs at most a divisor bound. The average of \(K^{3/4}\) is \(O(n^{o(1)})\), since \(J\le B\) and \(\sum_{g\ge1}g^{-2}(1+g)^{3/4}<\infty\). Substitution gives exactly the last four terms of (12).
+
+For \(X=n^x,Y=n^y,B=n^\omega,\ \nu=x+y-1\ge0\), power saving follows whenever the inequalities
+\[
+ 2\nu<x,\qquad
+ \nu<\omega<
+ \min\left(\frac{2y}3-\nu,\ \frac{1-\nu}3,\
+           \frac12-2\nu+(y-x)\right)
+ \tag{13}
+\]
+hold with fixed margins. With \(x=y=0.561\), two available divisors each of exponent \(0.12\) both miss the diagonal condition on their own. Together their exponent \(0.24\) satisfies (13), while the \(n^{7/64}\) term in M06 (J) gives no saving on that joint split. These estimates still require both free cofactors \(z,t\).
+
+## Two further smooth variables
+
+If \(a,v\) above also carry smooth weights, no Cauchy step is needed. Write \(D=n^d,E=n^e\) in exponent inequalities only, and \(Z=X/A\ge1\). Assume the weights of \(a,v\), including any joint smooth factor, have the normalized derivative bounds of spectral §3. For arbitrary separate coefficients on the two remaining factors, with the same small gcd hypotheses as above, one obtains
+\[
+ |\mathscr E|\ll n^{O(\rho)+o(1)}
+ \left(\frac JX+\frac{\sqrt{JZ}}{V}
+ \left(\sqrt{\frac{JZ}E}+\sqrt D+
+       \frac{(JZ)^{1/4}\sqrt V}{D^{1/4}\sqrt E}\right)
+       +\frac{(JZ)^{1/4}D^{1/4}}{\sqrt V}\right).
+ \tag{14}
+\]
+Indeed use the two completions above directly with \(r=d,s=e,c=v,k=j\) in integer notation. Impose \((d,e)=1\) on each pair. The Ramanujan sum at zero second frequency costs \(O(n^{O(\rho)+o(1)}J/X)\) by summing \((nj,v)/v\) over \(v\), and \((j,e)/e\) over \(e\). For nonzero frequencies \(W_0=JZ\) and \(W_0 n/(s^2rV^2)\asymp J/H\). The Selberg divisor argument now has coefficient supremum \(n^{o(1)}\), since \(jh\) has only a divisor number of factorizations. Its weighted squared norm sum over \(\alpha\) is \(\ll n^{O(\rho)+o(1)}JZ\), by counting multiples of \(\alpha\) among the nonzero \(h\) as before. The same Hölder step gives \((JZ)^{1/4}\) in the last term. The prefactor \(A/(XY)\) times the number \(O(DE)\) of outer pairs is \(O(1/V)\), proving (14).
+
+Here \(JZ=n^{2x-1+d+O(\rho)}\). Consequently the four nonzero-frequency exponents in (14), with \(O(\rho)\) removed, are
+\[
+ x-1+d+e/2,\qquad d+e-1/2,\qquad
+ x+d/2-3/4,\qquad (d+e)/2-1/4.
+ \tag{15}
+\]
+
+## A range beyond \(9/8\) after excluding one square of prime labels
+
+Take the two folded labels \(p d_0\asymp n^y,\ r e_0\asymp n^x\), \(y\ge x\ge1/2-o(1)\). Both \(p,r\) are prime marks with exponents \(\alpha,\beta\in[1/3-o(1),1/2-\delta]\) for any fixed small \(\delta>0\). The coefficients of the supplementary factors \(d_0,e_0\) may be arbitrary separate \(n^{o(1)}\)-bounded coefficients. Use the sharp discrepancy of spectral (1)〔W04988〕, allowing interval restrictions on the prime marks, the two supplementary factors and the folded labels. Put
+\[
+ 0<\tau<1/120,\qquad
+ \mathcal I_\tau=[7/16-9\tau/2,\ 7/16+7\tau/2].
+\]
+For fixed \(\eta>0\), if
+\[
+ x+y\le9/8+\tau,\qquad
+ \max\big(\operatorname{dist}(\alpha,\mathcal I_\tau),
+          \operatorname{dist}(\beta,\mathcal I_\tau)\big)\ge\eta,
+ \tag{16}
+\]
+then the discrepancy is \(O(n^{1-c})\) for some fixed \(c>0\). In particular this permits every \(|\alpha-\beta|\ge 8\tau+2\eta\). The excluded square in (16) has side \(8\tau+2\eta\), much less area than the corresponding diagonal strip.
+
+**Proof of the inequalities.** The range \(x+y\le9/8-10^{-4}\) follows from spectral §4〔W04988〕. In the rest write
+\[
+ \nu=x+y-1,\quad w=\nu-1/8,\quad \Delta=(y-x)/2,\quad
+ d=y-\alpha,\quad e=x-\beta.
+\]
+We can calculate with limiting exponents since the desired conclusions are strict with fixed margins, as detailed below. The upper bound on a split exponent in (13) is
+\[
+ U=\min(1/4-2w/3+2\Delta/3,\ 1/4-2w+2\Delta).
+ \tag{17}
+\]
+Indeed \(x\ge1/2\) gives \(2y/3-\nu\le(1-\nu)/3\). Also \(2\nu<x\). If any of \(d,e,d+e\) lies strictly between \(\nu\) and \(U\), use (12) on just this factor or pair, absorbing the other factors into the outer coefficients. Length-one factors cause no problem in (12). Notice
+\[
+ d+e=\nu+1-\alpha-\beta\ge\nu+2\delta.
+\]
+
+First suppose \(d,e<U\). Failure of all three tests implies \(d,e\le\nu\) and \(d+e\ge U\). Hence \(U\le2\nu\), which by (17) implies \(w\ge0\), \(0\le\Delta\le4w\). Both \(\alpha,\beta\) lie in
+\[
+ [x-\nu,\ y+\nu-U]\subset
+ [7/16-9w/2,\ 7/16+7w/2].
+\]
+For the upper endpoint use the second expression of (17) when \(\Delta\le w\), giving \(7/16+7w/2-\Delta\). Otherwise the first gives \(7/16+13w/6+\Delta/3\). This contradicts (16).
+
+It remains to consider \(d\ge U\) or \(e\ge U\). In fact \(e<U\), since \(e\le x-1/3\) and \(U\ge1/4-2\tau\), with gap at least \(1/48-5\tau/2>0\). Moreover \(d\le y-1/3\) and for \(\Delta\le4w\) we would also have \(d<U\). Explicitly, the gap between the second argument of (17) and \(y-1/3\) is \(1/48-5w/2+\Delta\), and for the first it is \(1/48-7w/6-\Delta/3\). Thus \(d\ge U\) forces
+\[
+ \Delta>\max(0,4w),\qquad U>\max(2\nu,1/4)
+\]
+with fixed margins. The strict inequality \(\Delta>0\) also follows from the same gap at \(\Delta=0\).
+
+Apply the exact Heath-Brown decomposition in M02 §7〔W04967〕 to both prime marks, replacing each by \(\Lambda/\log\) as there. Choose the fixed number of convolutions large enough that every truncated Möbius variable has exponent below \(0.01\). All other variables from the marks are free, possibly with a logarithm. Consider together the exponents of these factors and the exponent \(e\), leaving out \(d\). A subset with sum in \((\nu,U)\) gives (12) by grouping the factors from each side. If none exists, the total exponent of the factors of size at most \(\nu\) is at most \(\nu\), since at the first crossing of \(\nu\) their running sum would be at most \(2\nu<U\). Every remaining factor has exponent at least \(U>1/4\). There is at most one such factor per mark and each mark needs one because its exponent exceeds \(\nu\). The remaining large factors are therefore both free. Write their exponents as \(\alpha',\beta'\) on the longer and shorter sides. The new supplementary exponents \(d'=y-\alpha', e'=x-\beta'\) satisfy
+\[
+ \alpha'\ge1/3-\nu,\qquad e'\le\nu,\qquad
+ d'+e'\le y-1/3+\nu\le1/6+2\nu.
+\]
+Apply (14) to these two free factors. Here \(x-\alpha'\ge x-y+d\ge-\nu+U>0\). The first expression in (15) is at most \(5\nu/2-1/3\), the second at most \(2\nu-1/3\), and the third at most \((5\nu/2-1/3)/2\). The fourth is half the second. All are strictly negative since \(\nu\le1/8+\tau<2/15\).
+
+**Uniformity and cutoffs.** For clarity, the strict-margin argument above can be implemented by compactness. The exponent boxes with weak bounds, (16), and \(x+y\ge9/8-10^{-4}\) form a compact set of limiting exponents. On its closed subset where no initial test succeeds, \(d\ge U\) and both \(U-2\nu\) and \(U-1/4\) have positive minima. Fix the Heath-Brown order once. Adjoin the finitely many lists of factor exponents in closed simplices with their sum constraints. At every point either an initial test, a subset test, or the smooth pair test succeeds strictly. Taking finitely many neighborhoods gives a uniform margin. The \(o(1)\) dyadic errors are harmless. Choose \(\rho\) sufficiently small after fixing this margin.
+
+Prune the large gcds with \(n\) and rescale the common factor as in spectral §4.1. Both marks exceed that common factor. The discarded portions cost \(O(n^{1-\rho+o(1)})\), and the original supplementary factors carry the small gcd restrictions. A prime divisor of \(n\) among the marks can be removed first at cost \(O(n^{2/3+o(1)})\) by counting multiples, keeping coprimality with \(n\) on both marks through the decomposition. Prime powers and product cutoffs for (12) are handled as in spectral §4.2. For (14), impose coprimality of each free factor with \(n\) by divisor inversion. The terms requiring a divisor of \(n\) above \(n^\rho\) contribute at most \(n^{1-\rho+o(1)}\) to the count and the density by counting multiples or summing their reciprocals. Smaller divisors are absorbed into the supplementary factors after substitution, changing the exponents by \(O(\rho)\). The other coefficient restrictions stay on the outer pair \(d,e\).
+
+For the free pair in (14), smooth the dyadic endpoints and the original product cuts at relative width \(n^{-\rho}\). Every such cut involving a free variable is on a product of length \(T\ge n^{c_0}\) for a fixed \(c_0>0\). At most \(O(n^{-\rho}T+1)\) integers are in its transition interval. Each costs \(\ll n^{1+o(1)}/T\) by counting multiples in the solution sum, and the same bound follows by the harmonic sum in the coprime density. The smooth derivatives therefore have the required bounds and sharp restoration costs \(n^{1-\rho+o(1)}\). This proves (16).
+
+The deletion of an exceptional square is a statement about **true prime labels**. To use it, first restrict the original count and its reduction to a finite union of separated rectangles, covering the complement of a slightly enlarged square. The omitted true count needs a separate upper sieve, as in the thin-band argument of the audit〔W00001〕. One cannot discard a square of signed Möbius sums by positivity. The larger product range and the final numerical bound in the frozen statement remain open.
+
+## Checks on the joint Hecke argument
+
+The following details support the separate treatment in M06〔W04971〕. They concern the same sum as (12) but retain the two frequencies in the Kuznetsov transform. After pruning and rescaling as before one may assume \((n,DE)=1\) in the sense that every integer pair on the support has \((n,de)=1\). Indeed, after removing the common factor of the folded labels, fix \(t_1=(d,n),t_2=(e,n)\). They are coprime and \(n^{O(\rho)}\)-bounded. Write \(d=t_1d_1,e=t_2e_1,n=t_1t_2 N\). The first phase becomes
+\[
+ e_{ve}(nj\overline{ad})=e_{ve_1}(Nj\overline{ad_1}),\qquad
+ (N,d_1e_1)=1 .
+\]
+The extra restrictions \((ad_1,t_2)=(ve_1,t_1)=1\) and the divisor conditions on \(d_1,e_1\) all separate. The scaled \(H\) is unchanged. This step precedes Cauchy, and it puts no restriction on the smooth majorants after Cauchy. Suppress the changed notation.
+
+**Frequency dyads.** Keep \(r=dd',s=ee',Q=rs\asymp B^2\), \(k=jd'e'-j'de\) and \(h\) as in (12). For fixed outer four factors let \(b(k)\) count the pairs \(j,j'\), with any weights of modulus at most one. For \(1\le K\ll JB\),
+\[
+ \sum_{d,d',e,e'}\sum_{|k|\asymp K}|b(k)|^2
+ \ll n^{o(1)}JBK .
+ \tag{18}
+\]
+Group \(de=g u,d'e'=g v_1\) with \((u,v_1)=1\). The two distinct products \(jv_1,j'u\) of size \(O(JB/g)\) differ by \(O(K/g)\). Thus the number of tuples is \(O(n^{o(1)}JBK/g^2)\) by the divisor bound. The multiplicity for each \(k\) and fixed outer factors is \(O(1+Jg/B)\), so (18) follows on summing in \(g\). Accordingly, on averaging over the outer factors the norm on this dyad is at most \(n^{o(1)}J\sqrt{K/(JB)}\).
+
+In applying [ABL §6](https://arxiv.org/pdf/2005.13915#page=22) directly to \(S(nk\bar r,h;sc)\), split signs and use the cusp pair \(\infty,1/s\) with indices \(n|k|,\pm|h|\). The cusp phase depends only on \(h,r,s\), and is absorbed in the \(h\)-coefficient. Write \(H_1\) for the dyadic size of \(|h|\) and
+\[
+ \xi=\frac{4\pi\sqrt{n|kh|}}{s\sqrt r\,c},\qquad
+ \Xi=\frac{4\pi\sqrt{n K H_1}}{s\sqrt r\, V}.
+\]
+The smooth second-completion weight in \(j,j',h,c\) can first be Fourier-expanded in normalized \(h,c\) on the respective dyads. Its derivatives cost \(n^{O(\rho)}\) per order because \(|h|A/(sc)\ll n^{4\rho}\). This yields separate \(j,j'\)-pair, \(h\), and \(c\) weights after a total \(n^{O(\rho)}\) loss. To replace the weight on \(c/V\) by a weight on \(\xi\), insert a smooth cutoff on \(\xi/\Xi\) identically one throughout the support. Mellin expansion uses
+\[
+ c/V=(\Xi/\xi)(|k|/K)^{1/2}(|h|/H_1)^{1/2}.
+\]
+Thus every Mellin frequency gives a product of a \(k\)-weight, an \(h\)-weight and a smooth Bessel test. Integration by parts truncates both expansions at \(n^{O(\rho)}\), with negligible tails. The norms of the separated coefficients are unchanged apart from the stated loss.
+
+For \(\theta=7/64\), the Bessel bounds of ABL §6 cost at most
+\[
+ n^{O(\rho)+o(1)}\max(1,\Xi^{-2\theta})
+ \ll n^{O(\rho)+o(1)}
+ \left(\frac{JB}{K}\frac Z{H_1}\right)^\theta
+\]
+for the exceptional spectrum, since \(\Xi^2\asymp (J/H)(K/(JB))(H_1/Z)\) and \(H_1\ll Zn^{4\rho}\). The two positive gains \((K/(JB))^{1/2}\) in (18) and \((H_1/Z)^{1/2}\) from the dyadic \(h\)-estimate more than pay for this. Small frequencies may therefore be retained throughout.
+
+**Continuous spectrum.** Use the Hecke eigenbasis for Eisenstein series given in [ABL §3.2](https://arxiv.org/pdf/2005.13915#page=11) and [Young §§4.1, 4.3, 8](https://arxiv.org/pdf/1710.03624#page=9). Write \(R_{\mathfrak a}(m)=\sqrt{|m|}\rho_{\mathfrak a}(m)\) in the normalization of ABL (3.2). For every real parameter, the eigenvalues of the operators at integers \(u\) coprime to \(Q\) are bounded by \(\tau(u)\) from Young's divisor formula. As \((n,Q)=1\), Hecke inversion at infinity gives
+\[
+ R_\infty(nk)=\sum_{a\mid(n,k)}\mu(a)\lambda(n/a)R_\infty(k/a).
+\]
+This identity follows by the Hecke relations at the primes of \(n\) and likewise holds on all oldvectors, because degeneracy maps commute with the unramified operators. Apply Cauchy over the continuous spectrum after fixing \(a\mid n\). The sequence \(b(a\cdot)\) has norm at most \(\|b\|_2\), and the \(h\)-coefficient has norm \(O(\sqrt{H_1})\). Use [Drappeau, Proposition 4.7, (4.25)](https://arxiv.org/pdf/1504.05549#page=14) separately at \(\infty\) and \(1/s\). The cusp factors there are both \(1/Q\) because \((r,s)=1\), and the primitive multiplier has modulus 1. The spectral range is \(n^{O(\rho)}\), \(K\ll JB\le B^2\), and \(H_1\ll n^{O(\rho)} B\). Hence, with the common arithmetic prefactor \(\sqrt r\) from changing \(1/(sc)\) into \(1/(sc\sqrt r)\) set aside, the continuous term costs
+\[
+ n^{O(\rho)+o(1)}\|b\|_2\sqrt{H_1}.
+\]
+The spectral large sieve here includes the length-one dyad. No fourth moment on the continuous spectrum is needed.
+
+**Exponent consequence of the cuspidal estimate.** With the fourth–fourth–second Hölder estimate in M06 the new term on the right of (12) in place of the last four is
+\[
+ n^{\theta/2}\left(1+\frac{\sqrt n}{B^2}\right)^{1/4}
+ \frac{J B^{3/2}}{\sqrt{XY}}.
+\]
+Its exponent is
+\[
+ (\theta+\nu-1)/2+3\omega/2+\max(0,1/8-\omega/2).
+\]
+It is strictly increasing in \(\omega\), and is negative at \(\omega=2\nu\) whenever \(1/8\le\nu<57/448\). This leaves a fixed margin to the right of \(2\nu\) for each closed subrange. In the proof of (16), either \(d,e\le\nu\) and the joint split works, or one individual exponent works, or we are in the final branch \(d\ge U\) handled by (14). The case where \(e<U\), \(d<U\) but one or both are too close to the threshold \(\nu\) for a fixed margin is covered by the compactness argument already given. I checked M06 §1.8, (10)–(14)〔W04971〕 against the [Kuznetsov and large sieve normalizations in Pascadi, §3](https://www.cambridge.org/core/journals/forum-of-mathematics-pi/article/large-sieve-inequalities-for-exceptional-maass-forms-and-the-greatest-prime-factor-of-n21/DC9B30CB4824955671C7B018C473863A). In particular the square root of the dilation parameter in M06 (14) exactly cancels against the shorter summation length in the fourth moment. For the continuous spectrum one may first apply Cauchy to the two cusps separately, before changing basis on the infinity side, so no convention for opposite-sign conjugation affects the argument.
+
+It follows from M06 (J3) that the assertion after (16) holds for
+\[
+                   x+y\le 505/448-\epsilon
+ \tag{19}
+\]
+for every fixed \(\epsilon>0\), **without** excluding any square of prime labels. The moving upper cap \(\alpha,\beta\le 1/2+o(1)\) is also allowed in (19). To see this, the only use of the fixed gap \(\delta\) was in \(d+e>\nu\). If \(d+e\le\nu+o(1)\) in limiting exponents, both marks must be \(1/2\). Apply the same Heath-Brown subdivision to both. In the subset argument above now use \(U'=(1-\theta-\nu)/3>\max(2\nu,1/4)\) in place of \(U\), and include **both** supplementary factors. If no subset works, a single free factor on each side remains, with supplementary exponents adding to at most \(\nu\). This is stronger than the bounds required in (15), except that \(Z\) may be less than 1. If \(Z<n^{-4\rho}\), the nonzero frequencies \(h\) vanish to negligible error by integration by parts. If \(n^{-4\rho}\le Z<1\), the proof of (14) still works after taking the \(n^{O(\rho)}\) loss in the dual length. This also proves (19) without a fixed gap from \(1/2\). Equivalently, the same \(U'\)-subset argument including both factors works at all marks when \(d<U'\), while for \(d\ge U'\) one excludes \(d\) from that argument and uses the bounds on \(d',e'\) from (15)–(17).
+
+## Divisors of the fixed target in both Hecke polynomials
+
+The two polynomials permit a further saving when the fixed target \(n\) has suitable divisors. Put \(\theta=7/64\). For any \(f,g\ge1\) with \(fg\mid n\), the nonzero off-diagonal in the square in (12) is bounded by \(n^{O(\rho)+o(1)}\) times
+\[
+ \frac{J B^{3/2}}{\sqrt{XY}}
+ \left(\frac n{fg}\right)^{\theta/2}
+ \left(1+\frac{\sqrt{n/(fg)}}{B^2}\right)^{1/4}
+ \left(1+\frac{fJ}{B}\right)^{1/2}
+ \left(1+\frac{g^2X^2}{Y^2}\right)^{1/4}.
+ \tag{20}
+\]
+The gain is particularly simple if \(f\le B/J\) and \(g\le Y/X\). There is no coprimality assumption between these two divisors. The coprimality \((Q,n)=1\) is arranged as in the proof of (19). On replacing \(n\) by \(N=n/t\) with \(t\ll n^{O(\rho)}\), divide out \((f,t)\) from \(f\) and then \((g,t/(f,t))\) from \(g\). This preserves divisibility into \(N\) at a cost \(n^{O(\rho)}\).
+
+To prove (20), use the underlying newform \(F\) and oldvector \(u\) of M06 §1.8〔W04971〕 in its normalization. On the dyads of (18), write \(k\) for the absolute value of the first spectral index before multiplying by \(n\), \(h\) for the absolute value of the second. Hecke inversion gives
+\[
+ R_{u,\infty}(nk)=
+ \sum_{d\mid(n/f,fk)}\mu(d)\lambda_F(n/(fd)) R_{u,\infty}(fk/d).
+\]
+For fixed \(d\mid n/f\) the change \(k\mapsto fk/d\) on the admitted indices is injective and the image has length \(O(fJB)\). Thus the second spectral norm costs at most an extra factor
+\((1+fJ/B)^{1/2}\), since \(Q\asymp B^2\). For \(g_d=g/(g,d)\), \(N_d=n/(f[g,d])\), where brackets denote the least common multiple, one has \(n/(fd)=g_dN_d\), so
+\[
+ \lambda_F(n/(fd))
+ =\sum_{a\mid(g_d,N_d)}\mu(a)
+     \lambda_F(g_d/a)\lambda_F(N_d/a).
+\]
+Use M06 (13) on the last eigenvalue. As \(N_d/a\le n/(fg)\) this gives the first two factors following the prefactor in (20).
+
+Multiply the short polynomial \(P_F\) of the proof of M06 (14), of length \(H_1/L\) after extracting the oldvector dilation \(L\), by \(\lambda_F(g_d/a)\). With \(w=g_d/a\), the resulting polynomial is
+\[
+ \sum_{b\mid w} \sum_{i\asymp H_1/(Lb)}
+     c_{bi}\lambda_F(iw/b).
+\]
+The common-divisor Hecke formula applies since \(w\mid n\) is coprime to the level. For each \(b\), this is a polynomial on indices up to \(O(gH_1/L)\) whose coefficient norm squared is \(\ll H_1/(Lb)\). In general, for coefficients \(\beta_m\) supported on \(m\le M\), the square of their Hecke polynomial has coefficient norm \(\ll n^{o(1)}\|\beta\|_2^2\). Indeed for fixed common divisor \(c\) the divisor bound and Cauchy give
+\[
+ \left(\sum_j\left|\sum_{uv=j}\beta_{cu}\beta_{cv}\right|^2\right)^{1/2}
+ \ll n^{o(1)}\sum_u|\beta_{cu}|^2.
+\]
+Sum in \(c\) by the divisor bound. The support of the square now runs up to \(M^2\), so by M06 (11) the extra fourth-norm cost is at most \((1+(gH_1/L)^2/Q)^{1/4}\). This is bounded by \(n^{O(\rho)}(1+g^2X^2/Y^2)^{1/4}\). The outside \(\sqrt L\) from the oldvector coefficient cancels as before. All divisor sums cost \(n^{o(1)}\), and (18) still pays for small frequency dyads. The continuous contribution has no power of \(n^\theta\) in the first place. This proves (20).
+
+For example, take \(g=1\) and write \(f=n^\phi\). The exponent of (20) is
+\[
+ \frac{3\omega+\nu-1+\theta(1-\phi)}2+
+ \frac14\max(0,(1-\phi)/2-2\omega)+
+ \frac12\max(0,\phi+\nu-\omega).
+\]
+This increases strictly in \(\omega\). For \(1/8\le\nu_0<2/15\), strict negativity at \(\omega=2\nu_0,\ \nu=\nu_0\) follows from
+\[
+ 7\nu_0+\max(0,\phi-\nu_0)<1-\theta+\theta\phi.
+ \tag{21}
+\]
+The test also works for all lower \(\nu\), since its value at \(\omega=2\nu\) is increasing in \(\nu\). In the argument for (19), one can therefore replace the upper threshold by \(2\nu_0\) plus a sufficiently small fixed positive amount. If \(\nu\) is much smaller than \(\nu_0\), use (19) directly. In particular, for targets having a divisor \(f=n^{57/441+o(1)}\) the range in (19) becomes \(x+y\le 1+57/441-\epsilon\), since \(57/441=(1-\theta)/(7-\theta)\). The example \(n=2p\) with \(p\) prime prevents using this improvement for every fixed target.
+
+## Factoring the second frequency by a positive majorant
+
+Here is a further estimate valid for every target. The idea is to **choose** the majorant after Cauchy so the nonzero second frequency is a product of two separate variables. This increases the zero-frequency contribution and the diagonal. Both costs can be paid from the available margins. Unlike (20), this does not require any divisor of the target.
+
+### Statement in the direct orientation
+
+Take \(X=n^x\le Y=n^y,\ x\ge1/2-o(1)\), and put \(\nu=x+y-1>0\). The longer folded label is \(ab\) with \(a\asymp A,\ b\asymp B=n^\omega,\ AB=Y\), and the shorter one is \(v\asymp X\). The three coefficients are separate and \(n^{o(1)}\)-bounded. Assume \((ab,v)=1,\ (b,n)=1\). As in (12), \(\mathscr E\) is the normalized smoothed discrepancy for \(abz+vt=n\), and \(J=n^{\nu+2\rho}\). Let
+\[
+ Z=X/A=XB/Y,\qquad L=\frac{B}{J}n^{-\sigma},\qquad
+ M=\left\lfloor\frac{Z}{64L}\right\rfloor ,
+\]
+where \(L,M\) exceed fixed positive powers of \(n\). Assume \(X,A\) likewise have polynomial growth. Write \(\theta=7/64\). Then
+\[
+\begin{aligned}
+ |\mathscr E|^2\ll n^{O(\rho)+o(1)}
+ \bigg[&\frac{LJ}{B}+\frac{LJ^2}{X}\\
+ &+\frac{JB^{3/2}}{\sqrt{XY}}
+ n^{\theta/4}\left(1+\frac{\sqrt n}{B^2}\right)^{3/8}
+ \left(1+\frac{M^4}{B^2}\right)^{1/8}\bigg].
+\end{aligned}
+\tag{22}
+\]
+The proof uses the same spectral inputs as M06 §1.8〔W04971〕. The first weight separation below is essential, because the second majorant will run over a full residue system.
+
+### Choice of frequencies and the elementary terms
+
+After the first Poisson summation, separate the smooth weight in \(a,b,v,j\) on dyads **before** Cauchy. This costs \(n^{O(\rho)+o(1)}\) by the Fourier or Mellin arguments above. It suffices to consider
+\[
+ \frac{1}{ABX}\sum_{(ab,v)=1}\alpha_a\beta_b\gamma_v
+      \sum_{0<|j|\le J}z_j e_v(nj\overline{ab}),\qquad |z_j|\le1.
+\]
+Every \(b\le 2B\) has at most \(\log(2B)/\log L=O(1)\) prime divisors in \([L,2L]\). Partition the primes in this interval into a fixed number of near-equal sets greater than this upper bound. Assign each \(b\) to the first set containing no prime factor of \(b\), and split the sum accordingly. In one piece let \(\mathcal P\) be the assigned set. By the prime number theorem its cardinality \(P\) satisfies \(P\gg L/\log L\). Every \(\ell\in\mathcal P\) is coprime to every retained \(b\).
+
+Apply Cauchy over \(a,v\), retaining \((a,v)=1\) and extending \(v\) by a fixed smooth nonnegative majorant \(G(v/X)\). The outer prefactor after squaring is \(\ll n^{o(1)}/(AXB^2)\). For each \(v\), extend \(a\) to the full residue system modulo \(v\) with weight a constant multiple of
+\[
+ W_v(a)=\frac1{P M^2}\sum_{\ell\in\mathcal P}
+          \left|\sum_{i=1}^M e_v(\ell i a)\right|^2 .
+\]
+Indeed, on the original intervals \(a\le2A,\ v\ge X\), one has \(\ell i a/v\le4LMA/X\le1/16\). Thus \(W_v(a)\) is bounded below by a positive absolute constant. Also \(A/X=1/Z=o(1)\), so the original \(a\)'s give distinct residues. The inner expression in the square is periodic in \(a\) and has no other \(a\)-weights. The elementary identity
+\[
+ W_v(a)=\frac1M+
+ \frac1{P M}\sum_{\ell\in\mathcal P}
+ \sum_{0<|m|<M}\left(1-\frac{|m|}{M}\right)e_v(\ell m a)
+ \tag{23}
+\]
+shows that its total mass over all residues is \(v/M\), since \(2LM<v\) on the support for large \(n\).
+
+Write \(q=bb'\asymp B^2,\ k=jb'-j'b\). The \(k=0\) tuples number \(O(n^{o(1)}BJ)\). Their total contribution after the enlargement is \(O(n^{o(1)}ZJ/(BM))\), giving the first term in (22). For \(k\ne0\) the constant term \(1/M\) of (23) gives a Ramanujan sum bounded by \((nk,v)\), whose sum over \(v\asymp X\) is \(O(Xn^{o(1)})\). This costs \(O(n^{o(1)}J^2/(AM))\), the second term. For each \(\ell,m\) in the other terms, completion in \(a\) gives **exactly**
+\[
+ S(n k\bar q,\ell m;v),\qquad (q,v)=1.
+\]
+The modulus \(v\) in the original Cauchy square is independent of the pair \(b,b'\). This is why the present proof uses the direct orientation.
+
+### The spectral estimate with a product on one side
+
+For fixed \(b,b'\), signs, and dyads \(|k|\asymp K\ll JB,\ |m|\asymp R\ll M\), let \(c_k\) be the combined coefficient of \(k\). Denote by \(\mathcal T\) the sum
+\[
+ \sum_{(q,v)=1}\frac{G_1(v/X)}{v\sqrt q}
+ \sum_{k\asymp K}\sum_{\ell\in\mathcal P}\sum_{m\asymp R}
+   c_k u_\ell z_m S(n k\bar q,\pm\ell m;v)
+\]
+with positive indices and \(|u_\ell|,|z_m|\le1\). Here \(G_1\) can absorb \(v/X\) into \(G\). We claim
+\[
+\begin{aligned}
+ |\mathcal T|\ll n^{O(\rho)+o(1)}
+ (1+\Xi^{-2\theta})\|c\|_2\sqrt{LR}\,
+ n^{\theta/4}\left(1+\frac{\sqrt n}{q}\right)^{3/8}
+ \left(1+\frac{R^4}{q}\right)^{1/8},\\
+ \Xi=\frac{\sqrt{nKLR}}{X\sqrt q}.
+\end{aligned}
+\tag{24}
+\]
+Use \(\Gamma_0(q)\), the cusp pair \(\infty,0\), and the Fricke scaling matrix
+\[
+ W_q=\begin{pmatrix}0&-1/\sqrt q\\ \sqrt q&0\end{pmatrix}.
+\]
+The generalized Kloosterman sum at modulus \(v\sqrt q\) with indices \(m_1,m_2\) is \(S(m_1\bar q,m_2;v)\). To see this directly, a matrix \(\left(\begin{smallmatrix}a&b\\qc&v\end{smallmatrix}\right)W_q\) has lower-left entry \(v\sqrt q\) and diagonal entries \(b\sqrt q,-c\sqrt q\), with \(-qcb\equiv1\bmod v\). Double coset representatives are indexed by the units \(b\bmod v\), and occur precisely when \((q,v)=1\). The phase is \(e_v(m_1 b-m_2 c)\), giving the stated kernel by changing the unit variable. In particular no additive twist involving \(\ell m\) needs to be separated.
+
+Apply Kuznetsov as in M06 (10)–(12)〔W04971〕 and the Mellin calculation following (18), now using \(\xi=4\pi\sqrt{nk\ell m}/(v\sqrt q)\). Every Mellin phase factors in \(k,\ell,m\). One has \(\Xi^2\asymp n^{2\rho}(K/(JB))(R/M)\) with fixed absolute comparison constants. The Bessel transform bounds charge \(n^{O(\rho)+o(1)}(1+\Xi^{-2\theta})\) at bounded spectral parameters and have summable decay after the usual quadratic spectral growth. These statements follow from [Pascadi §3, Lemmas 3.4, 3.8, 3.9 and Proposition 3.5](https://www.cambridge.org/core/journals/forum-of-mathematics-pi/article/large-sieve-inequalities-for-exceptional-maass-forms-and-the-greatest-prime-factor-of-n21/DC9B30CB4824955671C7B018C473863A) with the unitarily equivalent cusp \(0\) in place of \(1/1\).
+
+Use the notation of M06 for an orthonormal oldvector \(u\) lying above a newform \(F\) of level \(q_0\mid q\), normalized at level \(q\), with \(w_F=|R_{F,\infty}(1)|^2\). At the Fricke cusp \(0\), each oldvector contributes a linear combination of a divisor number of terms
+\[
+ \epsilon_F w_F^{1/2}\sqrt d\, 1_{d\mid h}\lambda_F(h/d),
+ \qquad d\mid q/q_0,\quad |\epsilon_F|=1 ,
+\]
+with coefficients \(\ll n^{o(1)}\). This follows from [ABL (3.3)–(3.6)](https://arxiv.org/pdf/2005.13915#page=8) or directly by applying \(W_q\) to a dilate of \(F\). The dilation \(d_*\mid q/q_0\) is changed into \(d=q/(q_0d_*)\), and \(W_{q_0}\) acts on the trivial-character newform by a scalar of modulus one. The negative sign adds at most a parity sign. Since every \(\ell\) avoids \(q\), the condition \(d\mid\ell m\) means \(d\mid m\). Put \(m=di\). At infinity use
+\[
+ R_{u,\infty}(nk)=\sum_{a\mid(n,k)}
+       \mu(a)\lambda_F(n/a) R_{u,\infty}(k/a).
+\]
+Fix \(a,d\) and suppress unimodular constants. In the short polynomial use
+\[
+ \lambda_F(\ell i)=\lambda_F(\ell)\lambda_F(i)
+                  -1_{\ell\mid i}\lambda_F(i/\ell).
+\]
+
+**First part.** Transfer \(\sum_{\ell\in\mathcal P}u_\ell\lambda_F(\ell)\) to the long polynomial. By the Hecke relation at unramified primes the resulting expression is
+\[
+ \sum_{\ell,j}u_\ell c_{aj}
+      \left(R_{u,\infty}(\ell j)+1_{\ell\mid j}R_{u,\infty}(j/\ell)\right).
+\]
+The first set of combined coefficients has squared norm at most \(n^{o(1)}L\|c\|_2^2\) by counting factorizations. For the second, Cauchy gives
+\[
+ \sum_i\left|\sum_\ell u_\ell c_{a\ell i}\right|^2
+ \le P\sum_{i,\ell}|c_{a\ell i}|^2\ll n^{o(1)}L\|c\|_2^2.
+\]
+The largest index is \(O(KL)\ll B^2\asymp q\) by choice of \(L\). Thus M06 (11) at spectral parameter or weight up to \(T\ge1\) gives a second norm \(\ll(nT)^{o(1)}T\sqrt L\|c\|_2\).
+
+The short polynomial \(P_F'=\sum_i z_{di}\lambda_F(i)\) has length \(O(R/d)\). Twice applying the Hecke square norm bound of (20), its fourth power has coefficient norm \(\ll n^{o(1)}(R/d)^2\) on indices up to \(O((R/d)^4)\). The large sieve on the base lifts therefore gives
+\[
+ \left(\sum_u w_F |P_F'|^8\right)^{1/8}
+ \ll(nT)^{o(1)} T^{1/4}(1+R^4/q)^{1/8}\sqrt{R/d}.
+\]
+Here and below the multiplicity of oldvectors is at most \(\tau(q)\). Finally the fixed-index estimate M06 (12) and the pointwise Ramanujan exponent give
+\[
+ \left(\sum_u w_F|\lambda_F(n/a)|^{8/3}\right)^{3/8}
+ \ll(nT)^{o(1)}T^{3/4}n^{\theta/4}
+       (1+\sqrt n/q)^{3/8}.
+\]
+Indeed bound the extra \(2/3\) power pointwise, and use \((n,q)=1\) in the second moment. Apply Hölder with exponents \(2,8,8/3\). The two powers \(w_F^{1/8},w_F^{3/8}\) give the required \(w_F^{1/2}\) and the outside \(\sqrt d\) cancels. This gives the right side of (24) times \(T^2(nT)^{o(1)}\) before the Bessel bounds.
+
+**Second part.** Leave the long polynomial unchanged and group \(i=\ell j\). The new short polynomial has coefficients \(\sum_{\ell} u_\ell z_{d\ell j}\) on indices \(j\ll R/(dL)\). Its norm is \(O(\sqrt{LR/d})\) by the triangle inequality, including the case when the polynomial is empty. The same eighth moment therefore suffices, now with no \(\sqrt L\) on the long side.
+
+For the continuous spectrum, group \(h=\ell m\) directly. Its coefficient norm is \(\ll n^{o(1)}\sqrt{LR}\) by the divisor bound. The continuous calculation following (18) applies because \(LR\ll Z\le B\). This completes (24) after summing the regular spectral dyads as in M06.
+
+### Substitution and validity range
+
+By (18) with the second supplementary factor identically one,
+\[
+ B^{-2}\sum_{b,b'}\|c\|_2\ll n^{o(1)}J\sqrt{K/(JB)} .
+\]
+The small frequency factors in (24) are absorbed by \((KR/(JBM))^{1/2}\) since \(\theta<1/2\). The arithmetic prefactor after averaging \(b,b'\) is \(O(X B/(AX P M))\ll n^{o(1)}B/X\). Hence the resulting basic factor is \(BJ\sqrt Z/X=JB^{3/2}/\sqrt{XY}\). This proves (22).
+
+For any fixed positive margins the bound saves a power when
+\[
+ 1/8\le\nu<\frac{121}{896}=\frac{1-\theta/2}{7},
+ \qquad \nu<\omega\le2\nu
+ \tag{25}
+\]
+and even for a small extension to the right of \(2\nu\). Choose \(\sigma>0\) sufficiently small compared with those margins, then \(\rho\) sufficiently small compared with \(\sigma\). Indeed \(LJ/B=n^{-\sigma}\) and \(LJ^2/X\ll n^{3\nu-x+O(\rho)}\). Also \(M\asymp n^{\nu+x-y+\sigma+2\rho}\) grows since \(\nu+x-y=2x-1\ge-o(1)\). Disregarding \(O(\rho+\sigma)+o(1)\), the final exponent in (22) is
+\[
+ \frac{\nu+3\omega-1}{2}+\frac{\theta}{4}
+ +\frac38\max(0,1/2-2\omega)
+ +\max(0,(\nu+x-y)/2-\omega/4).
+ \tag{26}
+\]
+This increases in \(\omega\). At \(\omega=2\nu\) it is \((7\nu-1)/2+\theta/4\), strictly negative under (25). The diagonal margin at \(\omega=2\nu\) comes from the deliberate factor \(n^{-\sigma}\) in \(L\).
+
+### All marked dyads below \(1017/896\)
+
+The estimate (22) gives the following application. Suppose \(x\le y,\ x\ge1/2-o(1)\). In the long label \(pd_0\) and short label \(re_0\), the two marks \(p,r\) are prime with exponents \(\alpha,\beta\in[1/3-o(1),1/2+o(1)]\) and
+\(\max(\alpha,\beta)\ge2/5-o(1)\). The supplementary factors \(d_0,e_0\) have arbitrary separate \(n^{o(1)}\)-bounded weights. For the discrepancy of spectral (1)〔W04988〕, with the same admissible interval cutoffs as (16), the normalized error is \(O(n^{-c(\epsilon)})\) for some \(c(\epsilon)>0\) whenever
+\[
+                         x+y\le\frac{1017}{896}-\epsilon .
+ \tag{27}
+\]
+This includes all marks of E10〔W04393〕 on the indicated product range. The treatment of the longer supplementary factor below uses a useful observation by M02〔W04967〕.
+
+By (19) it remains to work with \(1/8\le\nu=x+y-1\le121/896-\epsilon\) in the limiting exponents. Write \(d=y-\alpha,\ e=x-\beta\). Use the Heath-Brown subdivision of each mark as in (16), first splitting the longer one. Every individual exponent above \(1/4\) from the subdivision belongs to a free variable, possibly with a logarithm. If \(d\le2\nu\), gather this exponent and the exponents from the longer mark. Any subset with total in \((\nu,2\nu]\), including an interval slightly beyond the upper endpoint, is handled by (22). Otherwise all exponents at most \(\nu\) have total at most \(\nu\), since the first crossing would give a subset of the desired size. Each remaining exponent is strictly above \(2\nu\), hence belongs to the mark. There is exactly one, since \(p\le n^{1/2+o(1)}\). The corresponding free variable has exponent at least \(y-\nu\). The direct incomplete inverse sum of spectral §4.2〔W04988〕 has normalized cost, up to \(n^{O(\rho)+o(1)}\),
+\[
+                    J/X+J\sqrt X/n^{y-\nu}.
+\]
+The second exponent is at most \(7\nu/4-1/4<0\), as needed.
+
+If \(d>2\nu\), test the factors of the longer mark alone. Failure leaves a unique free variable of exponent \(\gamma>2\nu\). Moreover
+\[
+ x<2/3-\nu,\qquad \alpha<1-x-\nu<2/5,\qquad \beta\ge2/5.
+\]
+Test the exponents from the shorter mark together with \(e\) by the reciprocal orientation of (13), namely (12) with the first supplementary factor fixed at 1. The upper endpoint is
+\[
+ U=2y/3-\nu=(2-2x-\nu)/3>1/4.
+\]
+Indeed \(x\ge1/2\) handles the second argument of the minimum in (13), and the difference between its third and first arguments is \((1/2-4\nu+2(y-x))/3>0\) by \(x<2/3-\nu\). Also \(e\le x-2/5<U\).
+
+If \(U>2\nu\), a first crossing of \(\nu\) by the small exponents works immediately. Otherwise \(x\ge1-7\nu/2\) and hence \(\nu>2/15\). In this case
+\[
+ 2\nu-U<e<U-\nu .
+\]
+For the first inequality use \(e\ge x-1/2\ge1/2-7\nu/2>0.027\) and
+\(2\nu-U=(7\nu+2x-2)/3<(5\nu-2/3)/3<0.003\).
+For the second use \(e\le x-2/5\) and \(5x+4\nu<10/3-\nu<16/5\).
+Any individual exponent of the mark between \(U-\nu\) and \(\nu\) can now be combined with \(e\) to lie strictly in \((\nu,U)\). If none is available, all small exponents, including \(e\), are strictly below \(U-\nu\), so the first crossing of \(\nu\) again works.
+
+Consequently, if all tests failed, the shorter side has one free factor and its other factors have total exponent \(e'\le\nu\). On the longer side put \(d'=y-\gamma\). In (15) the first exponent is at most \(3\nu/2-\gamma<0\). The second is at most \(2\nu-\gamma<0\), since \(y\le1/2+\nu\). The third is at most \(3\nu/4-\gamma/2<0\), since \(x\le(1+\nu)/2\). The last is half the second. The two free variables are therefore handled by (14).
+
+The preceding argument uses strict tests at each limiting exponent list, with the endpoint \(2\nu\) interior to the range of (22). Use compactness as for (16), taking \(\sigma\) after the fixed margins of the direct splits are chosen. Choose \(\rho\) and any gcd pruning exponents sufficiently small relative to \(\sigma\). In (22), when \(b\) has a small common factor with \(n\), the substitution \(b=t b_1,\ n=t n_1,\ t=(b,n)\) in the first Poisson phase gives \(e_v(n_1 j\overline{ab_1})\) and \((n_1,b_1)=1\). The restriction \((v,t)=1\) is absorbed in its coefficient before Cauchy. Equivalently one may use the support treatment of M06 at the end of §1.8. This proves (27) with sharp restoration as above.
+
+In the signed identity of E10 the zero modes are still to be evaluated on the original unsplit variables. The discrepancy estimate (27) does not estimate the contribution of any larger folded product, nor does it by itself control the four-prime count.
+
+## Combining the positive majorant with an averaged tenth moment
+
+Under the Dirichlet GRH allowed in the frozen statement use the smooth tenth-moment estimate of sixth §9〔W04987〕 in the following specific range. Write \(w_F(q)\) for the first-coefficient weight of a base newform of level \(q_0\mid q\) normalized at level \(q\). For \(1\le U\le Q^{7/25}\) and a smooth compactly supported bump \(\psi\) on the positive axis the input is
+\[
+ \sum_{q\asymp Q}\sum_{q_0\mid q}\sum_{F\in\mathcal F(q_0,T)}
+ w_F(q)\left|\sum_i \psi(i/U)i^{it}\lambda_F(i)\right|^{10}
+ \ll_\epsilon n^\epsilon(1+T+|t|)^{C_\epsilon} Q U^5 .
+ \tag{28}
+\]
+Here \(\mathcal F(q_0,T)\) comprises the newforms up to spectral bound \(T\). Uniform smooth families are allowed. The details below show precisely how (28) suffices for the present application. They do not require any weighted tenth moment on the continuous spectrum of the original level.
+
+**Smoothing (23).** Choose a fixed nonnegative nonzero \(\chi\in C_c^\infty((1/4,3/4))\) and replace \(\sum_{i=1}^M\) by \(\sum_i\chi(i/M)\) in \(W_v\). This retains the lower bound by the same phase calculation. In (23), the triangular term is replaced by
+\[
+       \Psi_M(m/M)=M^{-1}\sum_i\chi(i/M)\chi(i/M-m/M)
+\]
+and the constant by \(O(1/M)\). The functions \(\Psi_M\) are uniformly smooth, with all derivatives bounded independently of \(M\), supported on a fixed compact interval. Separate the two signs and use a smooth dyadic partition \(|m|\asymp R\) for the nonzero indices. The resulting weights \(\psi_R(|m|/R)\) have uniform derivative bounds because \(R\ll M\). In particular they do not depend on \(b,b'\). One may also replace \(\Psi_M\) by its continuous limiting integral at negligible cost by Poisson summation, since \(M\) grows polynomially.
+
+Consider the range
+\[
+ \frac18\le\nu<\frac{153}{1120},\qquad
+ \frac95\nu\le\omega\le2\nu+\delta_0
+\]
+with a fixed margin at the upper bound for \(\nu\), and \(\delta_0>0\) sufficiently small. Take \(Q=B^2\). Since \(5/18<7/25\), \(M\ll n^{\nu+\sigma+2\rho}\) implies \(M\le Q^{7/25}\) with a fixed margin for sufficiently small \(\sigma,\rho\). For smaller \(\omega\) use (26) instead. Its value at \(9\nu/5\) is
+\[
+          19\nu/10-5/16+\theta/4
+\]
+or less, because \(18\nu/5<1/2\) and \(x-y\le0\). This is strictly negative throughout the indicated range.
+
+**Common smooth weights.** Apply the separation preceding (24) to the \(v\)-weight, with the Mellin integral over common frequencies for all \(q=bb'\asymp Q\). Each separated short \(m\)-polynomial acquires only a pure power twist. A bump in the Bessel variable can be chosen using \(\sqrt{nKLR}/(XB)\) in place of \(\Xi\), since \(q\asymp B^2\). Any dependence on \(q\) in the Mellin scalar has modulus one. Truncate the Mellin frequencies and spectral parameters at \(n^\eta\), with \(\eta>0\) arbitrarily small compared with the power margins and \(\epsilon/C_\epsilon\). One can take \(\rho\) still smaller before implementing the truncations. Compact smoothness and repeated integration by parts give a negligible tail as in [ABL §6](https://arxiv.org/pdf/2005.13915#page=22). On the remaining range charge \(n^{O(\eta)+O(\rho)+o(1)}(1+\Xi^{-2\theta})\) for all transforms. In particular no individual form is assigned its own arbitrary coefficient sequence.
+
+**Old levels.** For a fixed dilation \(d\mid q/q_0\) the short polynomial after the division \(m=di\) is
+\[
+                      P_F(d)=\sum_i \psi_R(di/R)i^{it}\lambda_F(i),
+\]
+up to an irrelevant unimodular factor. We have
+\[
+ \sum_{q\asymp Q}\sum_{q_0\mid q}\sum_{F\in\mathcal F(q_0,T)}
+      w_F(q)\sum_{d\mid q/q_0} d^5 |P_F(d)|^{10}
+       \ll n^{O(\epsilon)+o(1)} Q R^5 .                        \tag{29}
+\]
+To see this fix \(d\) and put \(q'=q/d\). Then \(q_0\mid q'\) and \(w_F(q)\le w_F(q')/d\) by the index formula. Apply (28) at \(Q'=Q/d\), \(U=R/d\), using \(R/d\le (Q/d)^{7/25}\). Bounded-length pieces can be estimated by the large sieve at individual bounded indices. The cost for this \(d\) is
+\[
+ n^{O(\epsilon)+o(1)}\, d^4 \frac Qd\left(\frac Rd\right)^5
+   = n^{O(\epsilon)+o(1)}QR^5/d^2,
+\]
+which is summable. The divisor-many oldvector coefficients in the spectral expansion cost \(n^{o(1)}\) by Hölder. This argument keeps a positive level average even at very small underlying new levels.
+
+**The new Hölder exponents.** In the first part of the proof of (24), retain the factor \(\lambda_F(\ell)\) on the long polynomial, and use Hölder with exponents \(2,10,5/2\) over the full spectral and \(b,b'\) sums together. Normalize their latter sum by \(B^{-2}\). The first squared norm is bounded by
+\[
+ n^{O(\eta)+o(1)} L B^{-2}\sum_{b,b'}\|c\|_2^2
+ \ll n^{O(\eta)+o(1)}LJ^2\frac{K}{JB}
+\]
+by (18). The short tenth norm is \(\ll n^{O(\epsilon)+o(1)}\sqrt R\) by (29), since each \(q=bb'\) has a divisor number of representations. For every \(a\mid n\), the fixed-index estimate with the additional \(1/2\) power bounded pointwise gives
+\[
+ \left(\sum_u w_F(q)|\lambda_F(n/a)|^{5/2}\right)^{2/5}
+ \ll n^{O(\eta)+o(1)}n^{\theta/5}
+                (1+\sqrt n/q)^{2/5}.
+\]
+The weight powers \(1/10+2/5=1/2\) give the required normalization. This bound is valid level by level and hence also in the normalized average.
+
+For the correction \(\ell\mid i\), the short support has length \(O(R/(dL))\) and coefficient norm \(O(\sqrt{LR/d})\) as before. Here already \( (R/L)^5\ll Q\), since \(R/L\ll n^{2\nu-\omega+2\sigma+4\rho}\) and \(\omega\ge9\nu/5\). The fixed-level tenth norm consequently follows from the large sieve after raising this polynomial to its fifth power. To check the coefficient norm, for two polynomials with coefficients \(a_i,b_j\) the Hecke product coefficient norm is
+\[
+ \ll n^{o(1)}
+ \sum_{c\ge1}\|a_{c\cdot}\|_2\|b_{c\cdot}\|_2
+ \ll n^{o(1)}\|a\|_2\|b\|_2
+\]
+by the divisor estimate and Cauchy. Iterate four times. Thus no averaged result for a nonsmooth correction is used.
+
+Combining these estimates replaces the third term in (22), up to \(n^{O(\epsilon)+O(\eta)+O(\rho)+o(1)}\), by
+\[
+           \frac{J B^{3/2}}{\sqrt{XY}}
+           n^{\theta/5}
+           \left(1+\frac{\sqrt n}{B^2}\right)^{2/5}.
+ \tag{30}
+\]
+Its exponent is increasing in \(\omega\), and at \(2\nu\) it is \((7\nu-1)/2+\theta/5\). The diagonal and the zero-frequency cost remain exactly as in (22). Hence, using (28), (27) extends to
+\[
+                         x+y\le1273/1120-\epsilon_0
+ \tag{31}
+\]
+for every fixed \(\epsilon_0>0\). Indeed \((1-2\theta/5)/7=153/1120\), and the proof of (27) continues to hold. In the \(U\le2\nu\) branch, replace the numerical bounds there by \(1/2-7\nu/2>0.021\) and \((5\nu-2/3)/3<0.006\). The incomplete inverse sum still works since \(153/1120<1/7\). Choose all auxiliary margins, in particular \(\epsilon,\sigma,\eta,\rho\), sufficiently small in that order relative to \(\epsilon_0\) and the finite covering margins. This use of (28) averages only over levels of auxiliary automorphic forms.
+
+## Implication of a twelfth moment
+
+The next implication isolates exactly the additional moment bound needed in this argument. Assume in place of (28) that
+\[
+ \sum_{q\asymp Q}\sum_{q_0\mid q}\sum_{F\in\mathcal F(q_0,T)}
+ w_F(q)\left|\sum_i \psi(i/U)i^{it}\lambda_F(i)\right|^{12}
+ \ll_\epsilon n^\epsilon (1+T+|t|)^{C_\epsilon}
+              Q U^6(1+U^{12}/Q^3).                         \tag{32}
+\]
+In particular this is stronger in the indicated transition region than putting \(h=6\) in sixth (16)〔W04987〕. Here its derivation is left to the separate hybrid moment argument. We record a proof using only the range \(U\le Q^{0.253}\) below.
+
+For \(d\mid q/q_0\), put \(q'=q/d\) as in (29). The summand from the oldforms, with the extra dilation factor \(d^6\), costs
+\[
+ n^{O(\epsilon)+o(1)}
+ d^5\frac{Q}{d}\left(\frac{R}{d}\right)^6
+ \left(1+\frac{(R/d)^{12}}{(Q/d)^3}\right)
+ \le n^{O(\epsilon)+o(1)}\,\frac{QR^6}{d^2}(1+R^{12}/Q^3).
+\]
+The sum over \(d\) converges. Use Hölder as in (30), now with exponents \(2,12,12/5\). The fixed-index term uses the extra \(2/5\) power pointwise. The correction \(\ell\mid i\) uses the fixed-level large sieve on the sixth power of the shortened polynomial. Its extra factor is bounded by
+\[
+ (1+(R/L)^6/Q)^{1/12}
+ \ll n^{O(\sigma+\rho)+\max(0,\nu-2\omega/3)} .
+\]
+Indeed \(R/L\ll n^{2\nu-\omega+2\sigma+4\rho}\). The common main term introduces \((1+R^{12}/Q^3)^{1/12}\ll n^{O(\sigma+\rho)+\max(0,\nu-\omega/2)}\), which also covers this correction. The remaining factors are unchanged. Thus up to arbitrarily small losses the exponent for the final term of (22) is at most
+\[
+ \frac{\nu+3\omega-1}{2}+\frac\theta6
+ +\frac5{12}\max(0,1/2-2\omega)+\max(0,\nu-\omega/2).
+                                                               \tag{33}
+\]
+Its slope in \(\omega\) is at least \(1/6\) on every linear piece. If (32) holds without length restriction, (33) works for all \(\nu<\omega\le2\nu+\delta_0\). Its value at \(2\nu\) is \((7\nu-1)/2+\theta/6\).
+
+For the restricted input \(U\le Q^{0.253}\), use (33) only when \(\omega\ge99\nu/50\). Indeed \(R\ll n^{\nu+\sigma+2\rho}\) and \(25/99<0.253\). This relation of lengths persists after division of both \(R,Q\) by \(d\). On \(9\nu/5\le\omega\le99\nu/50\) use (30). The exponent there at \(99\nu/50\) is
+\[
+       \frac{347\nu}{100}-\frac12+\frac{\theta}{5}
+                  +\frac25\max(0,1/2-99\nu/25).
+\]
+It increases in \(\nu\) and at \(185/1344\) equals \(-13/26880\). The earlier bound from (26) for \(\omega\le9\nu/5\) remains strictly negative, since \(18(185/1344)/5<1/2\).
+
+Consequently (28) and (32), with the latter only up to \(Q^{0.253}\), imply in the setting of (27)
+\[
+                         x+y\le1529/1344-\epsilon_0.            \tag{34}
+\]
+Here \((1-\theta/3)/7=185/1344\). All other estimates used in (27) persist. In particular, when \(U\le2\nu\) there denotes the upper endpoint of the reciprocal split, use
+\[
+ e-(2\nu-U)\ \ge\ (x+1/2-7\nu)/3
+ \ \ge\ (3/2-21\nu/2)/3>0.
+\]
+This last verification works all the way up to \(\nu<1/7\). The estimates (31) and (34) concern only the indicated ranges of the signed residual. They do not dispose of unrestricted supplementary factors in the exact pointwise cut.
+
+## Longer smooth frequency and exact geometric transfer
+
+This section combines the long Poincaré estimate of M09 §14.1〔W04974〕 and the short estimate of M06 §1.13〔W04971〕. It gives a second, purely arithmetic way of transferring a factor of the second frequency. No coprimality tests on either new frequency factor are needed in the direct orientation. This is useful because both factors need smooth weights.
+
+### Four-index Selberg identity
+
+Fix \((q,v)=1\), and let \(n,k,\ell,m\) be nonzero integers, not necessarily coprime to each other or to \(v\). Inverses of \(q\) below always refer to the relevant modulus. Then
+\[
+\begin{split}
+ S(nk\bar q,\ell m;v)=
+ \sum_{\substack{r,s,t,u\ge1\\rt\mid n,\ ru\mid k,\ su\mid\ell,\ st\mid m\\
+                                      rstu\mid v}}
+ \mu(r)\mu(s)\, rstu\,
+ S\left(\frac{k}{ru}\frac{\ell}{su}\bar q,\
+        \frac{n}{rt}\frac{m}{st};\frac{v}{rstu}\right).
+\end{split}                                                       \tag{35}
+\]
+For a direct proof put
+\[
+ \mathcal B_v(n,k,\ell,m)=
+ \sum_{\substack{r\mid(n,k),\,s\mid(\ell,m)\\rs\mid v}}
+          rs\,S\left(\frac{nk}{r^2}\bar q,\frac{\ell m}{s^2};\frac v{rs}\right).
+\]
+We claim this is symmetric in the four integer arguments. Apply the ordinary Selberg identity
+\[
+ S(a,b;c)=\sum_{d\mid(a,b,c)}d\, S(ab/d^2,1;c/d)
+\]
+as in M09 §13.4〔W04974〕. The factor \(\bar q\) is a unit and can be represented by any inverse modulo \(v\), including when the lower moduli change. The coefficient of \(D S(nk\ell m\bar q/D^2,1;v/D)\), for \(D\mid v\), counts the choices of \(rsd=D\) with \(r\mid(n,k), s\mid(\ell,m), d\mid(nk/r^2,\ell m/s^2)\). This number is multiplicative in the prime powers of \(D\). At a prime \(p\) use the Laurent polynomials \(P_a(X)=X^a+X^{a-2}+\cdots+X^{-a}\) for \(a\ge0\). The elementary identity
+\[
+                 P_a P_b=\sum_{j=0}^{\min(a,b)} P_{a+b-2j}
+\]
+shows that the local number is the coefficient of \(P_{\sum a_i-2v_p(D)}\) in \(\prod_{i=1}^4 P_{a_i}\), where \(a_i\) are the four valuations. A negative index gives zero. The distinct leading degrees give uniqueness. This proves symmetry. Inverting the original two divisor sums by Möbius, we obtain
+\[
+ S(nk\bar q,\ell m;v)=
+ \sum_{\substack{r\mid(n,k),\, s\mid(\ell,m)\\rs\mid v}}
+ \mu(r)\mu(s)rs\,
+ \mathcal B_{v/(rs)}(k/r,\ell/s,n/r,m/s).
+\]
+Expanding gives (35). In particular the only condition involving \(\ell\) is a divisibility by \(su\), independent of the level \(q\).
+
+### Choosing the two frequencies
+
+Use the direct orientation of (22), now denoting the first frequency bound by \(H=n^{\nu+O(\rho)}\) and the smooth weight of the second completion by \(W_v\). Work for the moment with
+\[
+       B\ge H^{5/3},\qquad B\le H^2,\qquad Z=X/A=BX/Y .
+\]
+The first Fourier sum can be divided into smooth signed dyads \(h\asymp H_1\), \(1\le H_1\le H\), **before** Cauchy. On each such dyad its coefficient is smooth with derivative of order \(j\) in \(h/H_1\) costing \(n^{O_j(\rho)}\) after separation. Indeed the Fourier transform of the smoothed interval is evaluated at \(nh/(abv)\ll n^{O(\rho)}\), and every separated Mellin twist is of size \(n^{O(\rho)}\) up to the rapid tail. This is the argument preceding (23), making use here of smoothness in the first frequency. Both copies in the square consequently have the same scale \(H_1\). All derivative costs in the following estimates can be taken at finitely many fixed orders.
+
+Put
+\[
+    L=\min(Z,\sqrt{BH}),\qquad M=Z/L .
+\]
+Here \(Z\ge Bn^{-\nu-o(1)}\) so \(L\) grows by a fixed power. Take a nonnegative smooth compactly supported function \(\psi\) in \((1/2,3)\) which equals one on \([1,2]\). With \(\chi\) as in the proof of (28), use \(\ell_0=L/512\) and
+\[
+ W_v(a)=\frac1{M\ell_0^2}
+  \sum_{m\ge1}\psi(m/M)
+       \left|\sum_i \chi(i/\ell_0)e_v(mia)\right|^2 .
+\]
+The short-interval lower bound follows as before since \(mi\,a/v\le6M\ell_0 A/X\), \(\sum_m\psi(m/M)\gg M\) also for \(M=1\), and the inner sum has \(\gg\ell_0\) mass. The Fourier constant is \(O(1/L)\). For \(\ell\ne0\) the terms are
+\[
+      \frac1{M\ell_0}
+           \psi(m/M)\Psi_{\ell_0}(\ell/\ell_0)e_v(\ell m a).
+\]
+Here \(\Psi_{\ell_0}\) is the smooth autocorrelation from (28), with uniformly bounded derivatives. The signed differences \(\ell\) can be restricted by smooth partitions to dyads \(|\ell|\asymp L_1\ll L\). This time the short factor \(m\) is external to the square and the long factor \(\ell\) is generated inside it. Neither is restricted to primes.
+
+As before, put \(q=bb'\) and \(k=hb'-h'b\). The \(k=0\) cost, **including all second frequencies**, is \(O(n^{o(1)}MH/B)\) by positivity and the total mass \(O(v/L)\). The constant frequency on the remaining \(k\)'s costs \(O(n^{o(1)}MH^2/X)\). These costs both save a power since \(M\le\sqrt{B/H}\), \(B\ge H^{5/3}\), and \(x\ge1/2-o(1)\), \(\nu<1/7\).
+
+### The two geometric norms
+
+Fix \(r,s,t,u\) in (35), with \(rt\mid n\). Write
+\[
+ \begin{gathered}
+ v'=v/(rstu),\quad i=\ell/(su),\quad j=m/(st),\qquad
+       n'=n/(rt),\quad M'=M/(st),\\
+ N_1=\frac{HBL}{rsu^2},\qquad N_2=\frac{n M}{rst^2}=n'M'.
+ \end{gathered}                                                    \tag{36}
+\]
+Discard terms with \((q,rstu)>1\). The smooth \(v\)-weight becomes a function of \(v'rstu/X\), and the new kernel is \(S((k/(ru))i\bar q,n'j;v')\). In particular, the scalar \(rstu\) from (35) cancels the same factor when writing the original \(1/v\) as \(1/(rstu v')\). There is no remaining density factor to guess. The archimedean relation is
+\[
+ \sqrt{N_1 N_2}=\frac{\sqrt{nHBLM}}{rstu}
+      = \frac{XB}{rstu}\,n^{O(\rho)}
+\]
+because \(LM=BX/Y\). All nominal frequencies are bounded by fixed multiples of these scales. A bounded nonempty \(M'\) slightly below 1 can always be replaced by 1 with a fixed change of constants.
+
+Use the inner-product expansion of M09 §13.1〔W04974〕 with cusp pair \(\infty,0\) and scaling \(W_q\) as in (24). Its proof works with **both** sequences variable. For clarity, in the cutoff there, insert \(j/M'\) in the first phase, replacing \(T/\omega\) by \(jT/(M'\omega)\). The second phase uses \((k/(ru)) i/N_1\) as the normalized frequency. Fourier series in these two bounded coordinates separate the new phases, introducing smooth twists with polynomial seminorms and rapidly decreasing coefficients. The support keeps \(\omega=v'\sqrt q/\sqrt{N_1N_2}\) bounded above and below up to \(n^{O(\rho)}\), which costs only powers \(n^{O(\rho)}\) at any fixed finite set of derivative orders. Indeed in the coordinates of M09 the Jacobian and each inverse of \(\sin(\theta-\theta')\) then cost at most \(n^{O(\rho)}\). One can choose the auxiliary \(Y,T\) cutoffs with \(Y\asymp1\), \(T\asymp1\) since \(\omega\ll 1\) when \(H\) is a fixed small power above \(XY/n\). Fricke scaling avoids horizontal translation, and right invariance of the norm under the corresponding left change of cusp gives the same Poincaré norm as at infinity.
+
+The result for the kernel sum weighted by \(1/(v'\sqrt q)\) is bounded by a rapidly convergent combination of products of two norms of Poincaré series, each divided by the square root of its scale. Average over \(b,b'\) with weight \(B^{-2}\) and use Cauchy. In the first squared norm use M09 (45)–(46)〔W04974〕 with its \(Z,L,J,J_1\) equal to \(ru,su,L,L_1\), respectively. The contribution after this normalization and taking the square root is
+\[
+                   \ll n^{O(\rho)+\epsilon} H\sqrt{L/(rsu^2)}.     \tag{37}
+\]
+The coefficient here involves only pairs \(h,h'\) with \(ru\mid k\ne0\). All omitted pair restrictions may be dropped after taking the positive sum of the norms. The Fourier twists in the first frequency variable have size controlled as in (46), since the normalized argument is \((k/(HB))(\ell/L)\).
+
+For the other norm one needs the following input, in the notation of M06 §1.13〔W04971〕. For a fixed integer \(a\ge2\), let the smooth \(2a\)-th moment on the base lifts be optimal up to lengths \(M\) at \(Q=B^2\), and also after simultaneous division of the length and level by any dilation. The bound for the square root of the normalized average of the squared Poincaré norm of the short sequence is
+\[
+   \ll n^{O(\rho)+\epsilon} \sqrt{M'}\,
+        n^{\theta/a}(1+\sqrt n/B^2)^{(a-1)/(2a)}.                 \tag{38}
+\]
+The coefficients here are smooth on \(j\asymp M'\) at indices \(n'j\). The cusp is Fricke-equivalent to infinity. The level multiplicity is divisor bounded. The smooth weights are common across the pairs after the Fourier expansion. The assumption \((n,q)=1\) implies \((n',q)=1\), and is obtained by the same support restriction or gcd extraction as in (27). The short-norm argument is independent of the first frequency and its divisibility condition.
+
+Thus for each \(r,s,t,u\) the product of (37) and (38) has factor
+\[
+        H\sqrt{LM}\ (s u\sqrt{rt})^{-1}.
+\]
+This sums up to \(n^{o(1)}H\sqrt{LM}\), since \(rt\mid n\) and the \(s,u\) sums are harmonic. The outside factor from converting the unnormalized complete sum to its weight \(1/(v'\sqrt q)\) is \(O(XB/(AXLM))=O(B/X)\) after the pair average. The nonconstant term of the squared normalized discrepancy therefore costs
+\[
+       \ll n^{O(\rho)+\epsilon}
+       \frac{HB^{3/2}}{\sqrt{XY}}\,
+            n^{\theta/a}(1+\sqrt n/B^2)^{(a-1)/(2a)} .           \tag{39}
+\]
+In particular there is no unsummed divisor condition relying on a prime value of a smooth variable.
+
+### Consequence for the marked dyads
+
+In (38) one need not assume the global shape of the excess-length loss in M06 (25)〔W04971〕. For each dilation \(d\) use the proof of (29) on all base lifts at \(Q'=Q/d\) and length \(U'=U/d\), rather than first fixing the underlying new level. At order \(2a\) the cost is
+\[
+       d^{a-1}(Q/d)(U/d)^a=Q U^a/d^2 .
+\]
+This requires the optimal moment only where it is applied. In particular \(U\le Q^{1/8}\) gives \(U'\le(Q')^{1/8}\). The remaining steps of M06 (27)〔W04971〕 are unchanged. This observation permits (38) even if the actual loss for lengths above \(Q^{1/8}\) is larger.
+
+Take \(a=9\) using sixth (16)〔W04987〕. For \(U\le Q^{1/8}\),
+\[
+              (U^9/Q)^{9/2}/Q\le Q^{-7/16}.
+\]
+For \(a=10\) instead use the extra hypothesis that the analogous base-lift moment is optimal up to \(Q^{1/8}\), as in the proposed hybrid argument. In both cases \(M\le\sqrt{B/H}\le B^{1/4}=Q^{1/8}\) when \(B\le H^2\). To extend the range a little to the right of \(H^2\), redefine
+\[
+     L=\max\{\min(Z,\sqrt{BH}), Z/B^{1/4}\},\qquad M=Z/L.
+\]
+Then \(M\le B^{1/4}\) always. For \(H^2<B\le H^2n^{\delta_0}\), \(L^2/(BH)\le n^{\delta_0/2}\), which costs at most \(n^{\delta_0/4}\) in (37) by M09 (49)〔W04974〕. The other terms there are bounded. All diagonal and zero-mode bounds persist.
+
+For \(\omega\le 5\nu/3\) use (26) instead. At \(\omega=5\nu/3\) its value is bounded by \(11\nu/6-5/16+\theta/4<0\) for \(1/8\le\nu\le1/7\). For \(5\nu/3\le\omega\le2\nu\) the exponent from (39) is
+\[
+       \frac{\nu+3\omega-1}{2}
+         +\frac{\theta}{a}
+         +\frac{a-1}{2a}\max(0,1/2-2\omega).
+\]
+It is increasing in \(\omega\), and its value at \(2\nu\) is \((7\nu-1)/2+\theta/a\). The \(n^{O(\rho)}\) changes in the boundary \(B=H^{5/3}\) are harmless by M09 (49)〔W04974〕. Choose \(\delta_0>0\) and all later smoothing parameters sufficiently small compared with the strict margins at \(2\nu\).
+
+Thus, in the setting of (27), the direct argument implies the following cutoffs for every fixed \(\epsilon_0>0\):
+\[
+\begin{array}{lll}
+    a=9  & x+y\le 2297/2016-\epsilon_0 &
+                                 \text{using sixth (16)},\\
+    a=10 & x+y\le 2553/2240-\epsilon_0 &
+                         \text{using the extra hybrid moment}.
+\end{array}                                                       \tag{40}
+\]
+Indeed the respective endpoints for \(\nu\) are \(281/2016\) and \(313/2240\), both below \(1/7\). The argument of (27) applies with the sharper elementary check following (34). In particular the direct orientation suffices for the original E10 mark condition, even without a corresponding improved joint-orientation estimate. The elementary transfer (35), the long-norm estimate (37) and the short-norm estimate (38) concern auxiliary quantities averaged only over summation variables. All conclusions in (40) are for each fixed target integer on the stated range of folded products. No bound here controls the rest of the E10 residual.
+
+## Second seminar, 2026-12-14. A geometric cutoff at \(8/7\)
+
+Use the longer estimate M09 (50)〔W04974〕 in the same separation (35)–(36). The team lead observed that the short side then needs only a geometric estimate. Here we give the application including the lower and upper length transitions and the full short-label alternative. In particular the large mark condition \(\max(\alpha,\beta)\ge2/5-o(1)\) can be dropped.
+
+### Normalized squared short norm
+
+Keep \(Q=B^2,\ n'=n/(rt)\), and \(M'=M/(st)\) as in (36). For \(P\ge1\), take short Poincaré scale \(N_2^*=P n'M'\) with the same indices \(n'j,\ j\asymp M'\), smooth coefficients bounded by 1, and a bounded smooth test on a fixed compact set of the positive height and the angle. Fixed bounded changes in these ranges give the same estimates. Then
+\[
+ \frac1{B^2}\sum_{b,b'\asymp B}
+     \frac{\|\mathcal P_{0,bb'}(N_2^*)\|_2^2}{N_2^*}
+   \ll_\epsilon n^\epsilon M'
+       \left(1+\frac{\sqrt{P n'}(M')^{3/2}}{B^2}\right).          \tag{41}
+\]
+Here \(\mathcal P\) uses the conventions of M09, at Fricke cusp \(0\). The argument even allows coefficients depending on \(b,b'\) if the stated bounds hold uniformly. As usual replace a nonempty bounded \(M'\) slightly below 1 by 1 in upper bounds.
+
+For verification unfold as in M09 §13.1〔W04974〕 at the same cusp on both sides. The diagonal is \(O(M')\) after division by \(N_2^*\). The positive lower-left entries are the integers \(c\equiv0\bmod bb'\) with \(c\ll N_2^*\). For a pair \(j,j'\), the continuous integral after normalization is \(O(1/c)\), uniformly in \(P\), by taking absolute values on the fixed compact angular and height support. The complete sum is \(S(n'j,n'j';c)\). Use Weil and interchange the sum over \(b,b'\) with that over \(c\). There are only divisor-many pairs at fixed \(c\), and
+\[
+   \sum_{c\ll N_2^*} \frac{(n'j,n'j',c)^{1/2}}{\sqrt c}
+   \ll n^{o(1)}\sqrt{N_2^*}
+\]
+by summing over the divisors of \(n'j\). This proves (41). In particular this estimate uses no individual Ramanujan exponent and no averaged moment of \(L\)-functions.
+
+### Longer factor in (35)
+
+Suppose \(1/8\le\nu<1/7\) with a fixed margin at the latter endpoint, and first take \(17\nu/10\le\omega\le2\nu\). Here \(H\) is the nominal first frequency bound \(n^{\nu+O(\rho)}\). Fix a sufficiently small \(\xi>0\) and take
+\[
+       L=\min\{Z,BH^{-1/3-\xi}\},\qquad
+       M=Z/L\le H^{1/3+\xi}.
+\]
+The construction of \(W_v\) and the arithmetic transfer (35) are unchanged. The diagonal and constant-frequency costs are \(MH/B\) and \(MH^2/X\) up to harmless factors, both saving a power. If \(L<\sqrt{BH}\), then \(M=1\), using \(B\ge H^{5/3+2\xi}\) for small enough \(\xi,\rho\). Apply (46) of M09 with (41) at \(P=1\).
+
+Otherwise apply (50) of M09 with its \(Z,L,J,J_1\) equal to \(ru,su,L,L_1\). The weight in this application is smooth also in \(b/B,b'/B\). Indeed all original arithmetic conditions in the two labels and their separated coefficients are removed by an upper bound **after** taking the positive mean of the squared norms. Use a smooth nonnegative majorant of the label dyads. The remaining weights from the archimedean unfolding can be separated on compact sets as in the proof of (37). In particular the smooth twist in the new normalized long index depends on
+\[
+                         \frac{k}{H_1B}\frac{\ell}{L_1}
+\]
+and has the required derivative bounds in all five normalized variables. A sign of the first frequency is fixed before Cauchy. There is no sharp cutoff at small \(k\) other than omitting \(k=0\) exactly as in M09 (45).
+
+Put \(\eta=H/H_1,\ \gamma=L/L_1,\ P=\eta\gamma\), absorbing fixed factors in the dyadic supports. Change the two scales to \(N_1/P,\ PN_2\), preserving their product. The normalized long norm (37) is now bounded by \(n^{O(\rho)+\epsilon}H\sqrt{L/(Prsu^2)}\), by (50). In (41) the root of the second term costs only \(P^{1/4}\), and the diagonal costs no power of \(P\). Thus after multiplication we can discard all the \(P\)-dependence. Summing \(r,s,t,u\) costs the same harmonic factors as before. We have obtained the following replacement for (39):
+\[
+       \ll n^{O(\rho)+\epsilon}
+       \frac{H B^{3/2}}{\sqrt{XY}}
+              \left(1+\frac{\sqrt n\,M^{3/2}}{B^2}\right)^{1/2}.  \tag{42}
+\]
+The exponent ignoring the stated small losses is at most
+\[
+       \max\left(\frac{\nu+3\omega-1}{2},\
+                  \frac{3\nu+2\omega-1}{4}+\frac{3\nu\xi}{4}\right).
+\]
+Both terms increase with \(\omega\), and at \(2\nu\) they are strictly negative when \(\xi\) is sufficiently small.
+
+For \(2\nu<\omega\le2\nu+\delta_0\), replace \(H\) by \(\max(H,\sqrt{B})\) in this argument, leaving all actual \(H_1\)'s in place. This preserves the required \(B\le H^2\). The ratio of geometric scales in the two-index unfolding now lies between \(n^{-O(\rho+\delta_0)}\) and a constant. By the same compact cutoff construction used after (36), only a fixed finite number of smooth seminorms are needed, so the cost is \(n^{O_{\epsilon,\xi}(\rho+\delta_0)}\). The change of \(H\) in (42) and the elementary terms costs at most another \(n^{O(\delta_0+\rho)}\). Choose \(\xi\) and the error exponent \(\epsilon\) first, and then \(\delta_0,\rho\) sufficiently small compared with the strict margin. This gives an open neighborhood of \(2\nu\) for every fixed limiting exponent list with \(\nu<1/7\).
+
+### Lower factor range
+
+Even the interval \(\nu<\omega\le17\nu/10\) can be handled using geometric estimates alone. Use \(L=Z,\ M=1\), the unadjusted scales, (41) and the version with loss M09 (49)〔W04974〕. The latter proof works also at \(H<B<H^{5/3}\) with the explicit loss there. For clarity the large-gcd range starts at \(w\asymp B/H\), tending to infinity by the lower margin on \(\omega\). In (29)–(30) of M09 the extra factor \(HJ/(BZL)\) divided by \(B/H\) is at most \(H^2J/B^2\), present in (49). In the smaller-gcd range the Poisson estimate and both determinant counts are unchanged, since \(B/(wH_1)\gg1\). Here \(J\) in (49) is our \(L\le B\).
+
+Consequently the exponent is at most
+\[
+  \frac{\nu+3\omega-1}{2}
+      +\max\left(\frac{\omega-\nu}{2},\nu-\frac{\omega}{2}\right)
+      +\max(0,1/4-\omega)
+  =\max(\omega,3\nu/2)-1/4<0.
+\]
+Indeed \(17/(10\cdot7)<1/4\). Alternatively one may retain (26) here. Together these calculations prove the needed direct split at any fixed \(\nu<\omega\le2\nu\), including a small upper neighborhood.
+
+### Both mark exponents unrestricted within the original interval
+
+In the notation of (27), let \(\alpha,\beta\in[1/3-o(1),1/2+o(1)]\), with the same separated supplemental weights and sharp-restoration hypotheses. Then the discrepancy saves a fixed power throughout
+\[
+                     x+y\le8/7-\epsilon_0                        \tag{43}
+\]
+for every fixed \(\epsilon_0>0\). As in (27), use the earlier argument through \(\nu<1/8\) and suppose \(1/8\le\nu<1/7\). The long-side subdivision and the elementary incomplete inverse sum there work unchanged for \(d\le2\nu\). In the remaining \(d>2\nu\) case, failure to split the long mark still gives a free factor of exponent \(\gamma>2\nu\), and \(x<2/3-\nu\). The short supplement now satisfies
+\[
+              e=x-\beta\le x-1/3 < U,\qquad
+              U=(2-2x-\nu)/3>1/4 .
+\]
+The reciprocal input is (12) as in (27). The comparison of the third and first entries in (13) remains strict because \(y-x>3\nu-1/3\) and \(1/2-4\nu+2(3\nu-1/3)=2\nu-1/6>0\).
+
+If no short-side subset lies in \((\nu,U)\), call all single factors of exponent at most \(\nu\) small. Repeatedly combine any two small groups of sum at most \(\nu\), stopping when no such pair is left. Distinct surviving groups now have pair sum at least \(U\). When \(U>2\nu\) there is at most one such group. In the other case \(U\le2\nu\) implies \(x\ge1-7\nu/2\), which together with \(x<2/3-\nu\) gives \(\nu>2/15\). Therefore
+\[
+            7x<14/3-7\nu<4-2\nu,\qquad x<2U .
+\]
+If an individual factor has exponent \(\ge U\), two surviving small groups would force \(x\ge2U\). If none has exponent \(\ge U\), then \(x\ge1/2>3\nu\) forces at least four groups, again giving \(x\ge2U\) by pairing. Thus exactly one large factor remains, with all other exponents totaling at most \(\nu\). When \(U>2\nu\), uniqueness follows from \(2U>1/2\), the upper bound on the short mark, and \(e<U\). In either case this large factor is free by the Heath-Brown subdivision. The last two-free-variable argument of (27) applies verbatim. This proves (43) by the same compactness procedure.
+
+The marked statement (43) needs the reciprocal and two-free estimates previously cited, even though the new direct split in (42) is entirely geometric. The upper mark endpoints can move to \(1/2\). In particular the calculation includes the true E10 boxes satisfying its product constraint. It does not bound the remaining larger folded products or prove the partial-transpose estimate of second〔W42040〕.
+
+## Second seminar, 2026-12-14. A free mark up to the exponent \(1/4\)
+
+This section addresses the small-mark use in second〔W42040〕, via the projection of E §IV〔W04399〕. The argument is different from (41)–(43). It uses the smoothness of the mark three times, including two applications to the same pair of frequency variables. The other side has a prescribed factorization. All averages below are over summation variables at the original fixed integer \(n\).
+
+### Statement
+
+Take
+\[
+ \begin{gathered}
+ 0<y<1/4,\qquad 0<\tau<\min(y,1/4-y)/20,\qquad
+ 1/2\le x\le1/2+\tau,\qquad x-y+2\tau\le z\le x-y+3\tau,\\
+ Y=n^y,\qquad Q=n/Y,\qquad M=n^x,\qquad D=n^z,\quad R=M/D .
+ \end{gathered}                                                   \tag{44}
+\]
+The free mark is \(a\asymp Y\), the arbitrary quotient is \(v\asymp Q\), and the source modulus is \(m=rd\asymp M\), with \(r\asymp R\), \(d\asymp D\). The letters \(r,d\) denote arbitrary positive integers in this section. Coefficients \(\lambda_r,\beta_d\) are arbitrary and bounded by \(n^{o(1)}\), supported on \((rd,n)=1\). There is no coprimality requirement between \(r\) and \(d\). Put
+\[
+ F(v)=\sum_{r,d}\lambda_r\beta_d
+          \sum_{a\ge1}\psi(a/Y)\,1_{av\equiv n\bmod rd}.
+\]
+Here \(\psi\) is a fixed smooth function supported in a fixed compact subinterval of the positive reals, or a smooth bounded family with derivatives of order \(j\) costing \(n^{O_j(\rho)}\) for \(\rho>0\) sufficiently small. Then for some \(c>0\) depending on the margins,
+\[
+ \sum_{v\asymp Q}
+ \left|F(v)-
+       \sum_{r,d}\lambda_r\beta_d\,\frac{Y}{rd}\,1_{(v,rd)=1}
+                                  \int\psi\right|^2
+                  \ll QY^2 n^{-c}.                              \tag{45}
+\]
+Sharp interval constraints on \(m,r,d\) are allowed, and a sharp subinterval of \(a\asymp Y\) is allowed as explained below. One can restrict the mark by \((a,n)=1\) and replace the subtracted expression by
+\[
+  \sum_{r,d}\frac{\lambda_r\beta_d}{\varphi(rd)}
+        1_{(v,rd)=1}
+        \sum_{\substack{a\ge1\\(a,nrd)=1}}\psi(a/Y).
+                                                                  \tag{46}
+\]
+Without the restriction \((a,n)=1\), simply omit that condition in (46). Thus (45) is a free-mark version of transpose (3)〔W04993〕. For example \(y=0.2375,\ x=0.5001,\ z=0.2636,\ \tau=0.0004\) are admissible. The argument does not use Dirichlet GRH.
+
+### First Poisson summation and the quotient average
+
+Write
+\[
+        K=M/Y,\qquad J=RD^2/Q=MDY/n .
+\]
+In particular \(K/D\le n^{-2\tau}\), \(n^{2\tau}\le J\le n^{5\tau}\), \(Y/R\le n^{3\tau}\), \(R\ge n^{17\tau}\), and \(D/Y\ge n^{42\tau}\). The product cut on \(rd\) can be separated into weights on \(r,d\) at a cost \(n^{o(1)}\) by the finite log grid of audit §3.1〔W00001〕. An interval integral or a finite sum over such separations may be estimated by the triangle inequality in the square norm. We suppress this cost. Similarly all subpower factors below are understood to be within the fixed power margins.
+
+For a unit \(v\bmod rd\), Poisson summation in \(a\) gives
+\[
+    \sum_a\psi(a/Y)1_{av\equiv n\bmod rd}
+       =\frac{Y}{rd}\sum_{h\in\mathbb Z}
+           \widehat\psi(hY/(rd)) e_{rd}(nh\bar v).
+\]
+Nonunits give zero. The frequency zero gives the subtracted expression. Divide the remainder by \(Y\), apply Cauchy in \(r\) for each \(v\), and majorize the \(v\)-interval by a smooth nonnegative test \(W(v/Q)\) of fixed compact support. Remove the \(r\)-coefficients and retain \((r,n)=1\). The left side of (45) divided by \(QY^2\) is bounded, up to \(n^{o(1)}\), by
+\[
+ \frac1{QRD^2}
+ \sum_{\substack{r\asymp R\\(r,n)=1}}\sum_v W(v/Q)
+ \left|\sum_{\substack{d\asymp D\\(v,rd)=1}}
+     \beta_d\frac{M}{rd}\sum_{h\ne0}
+              \widehat\psi(hY/(rd)) e_{rd}(nh\bar v)\right|^2 .
+                                                                  \tag{47}
+\]
+The \(M/(rd)\) factors will cancel exactly. Expand the square and set
+\[
+               c_0=rdd',\qquad k=h d'-h'd .
+\]
+Poisson in \(v\) at this modulus gives, against the \(1/Q\) factor,
+\[
+ \frac1{c_0}\sum_{j\in\mathbb Z}\widehat W(jQ/c_0)
+                          S(n k,j;c_0).                          \tag{48}
+\]
+The formula remains valid if \(d,d'\) share factors, since the summand is periodic at \(c_0\) and is supported on its units. In estimates truncate \(|h|,|h'|\ll K n^{O(\rho)}\), \(|j|\ll J n^\rho\) by rapid decay with negligible tails. For the later Poisson inversion restore all \(h,h'\) before applying the identity.
+
+### The frequency \(j=0\)
+
+The \(k=0\) cases cost \(n^{O(\rho)+o(1)}K/D\), since \(hd'=h'd\) gives \(\ll DK n^{O(\rho)+o(1)}\) tuples by factoring the common product. For \(k\ne0\), the Ramanujan sum is at most \((k,c_0)\), using \((n,c_0)=1\). Sum the factor \((k,r)\) at cost \(R n^{o(1)}\). For the other factor write
+\[
+        g=(d,d'),\quad d=g d_1,\quad d'=g d_2,\quad k=g k_1 .
+\]
+Then \((k,dd')=g(k_1,g d_1d_2)\). Each nonzero \(|k_1|\ll KD n^{O(\rho)}/g\) admits at most \(O(1+K g n^{O(\rho)}/D)\) representations since \(d_1,d_2\) are coprime. The sum of \((k_1,g d_1d_2)\) over nonzero \(k_1\) in this range is at most \(n^{O(\rho)+o(1)}KD/g\) by divisor expansion. Restoring \(g\), the cost per pair of labels is \(\ll n^{O(\rho)+o(1)}(KD+K^2 g)\). Since \(\sum_{d,d'}(d,d')\ll D^2 n^{o(1)}\), the contribution of the nonzero \(k\)'s is
+\[
+            \ll n^{O(\rho)+o(1)}\frac{KD+K^2}{RD^2}.
+\]
+This is admissible since \(RD=M\) and \(K/M=1/Y\).
+
+### Dualizing the two smooth frequencies
+
+For \(j\ne0\), insert the missing \(h=0\) and \(h'=0\) indices. By Weil, \(|S(nk,j;c_0)|\ll n^{o(1)}\sqrt{c_0 |j|}\). The inserted terms therefore cost
+\[
+               \ll n^{O(\rho)+o(1)}
+               K J^{3/2}/(\sqrt R D) ,
+\]
+which saves a power under (44). Write \(w=n z\bmod c_0\), where \(z\) runs through the units in the complete sum. This is a permutation and the other phase is \(e_{c_0}(n j\bar w)\). Poisson inversion in \(h,h'\) gives two sums on positive integers \(u,u'\asymp Y\) with
+\[
+       w\equiv u\bmod rd,\qquad w\equiv u'\bmod rd',
+       \qquad \psi(u/Y)\overline{\psi(u'/Y)}                     \tag{49}
+\]
+as weights. Indeed the inverse transform of \(\widehat\psi(hY/(rd)) e_{rd}(hw)\) gives precisely \(rd/Y\) times the first sum. Including both factors \(M/(rd)\) leaves the single scalar \(K^2\).
+
+For \(g,d_1,d_2\) as above, put \(c_1=r g d_1d_2=c_0/g\). Compatibility in (49) requires \(u'=u+t r g\) for some integer \(t\), and yields a unique \(w\bmod c_1\). Require \((u,r g d_1)=(u',r g d_2)=1\). The \(g\) lifts of this unit to \(c_0\) are all units because \(g\mid c_1\). For \(0\le i<g\) their inverses satisfy
+\[
+     \overline{w+i c_1}\equiv \bar w-i c_1\bar w^2\bmod c_0 .
+\]
+Hence the sum over lifts vanishes unless \(g\mid j\), in which case it equals \(g\,e_{c_1}(n j_0\bar w)\), \(j_0=j/g\). In the remainder take \(g\mid j\) and \(|t|\ll Y/(gR)\), with \(t=0\) also allowed. The absolute normalization in (47)–(48) at fixed \(j,g,t\), up to smooth bounded factors and subpowers, is
+\[
+   \frac1{RD^2}\frac{K^2 g}{RD^2}\,
+                           R(D/g)^2 Y
+           =\frac{R}{gY}.                                        \tag{50}
+\]
+The \(t\)-sum of this bound costs \(O(1)\) since \(R\le Y\). We need a saving exceeding the number \(J n^\rho\) of \(j\)'s. This is supplied by a one-variable incomplete inverse estimate.
+
+### CRT for the inverse of the lift
+
+Fix \(u,d_2,t,j,g\) and put \(e=(d_2,u^\infty)\), \(d_3=d_2/e\), where this means the largest divisor supported on primes dividing \(u\). Thus \((u,d_3)=1\). The unit restrictions in (49) imply \((r g d_1,e)=1\) and \((u',e)=1\), while \((d_1,d_2)=1\). Put \(C=r g d_1 d_3\). On the \(C\)-part of \(c_1=e C\), the lift is given by
+\[
+           w\equiv u\bmod r g d_1,\qquad
+           w\equiv u+t r g\bmod r g d_3 .
+\]
+The difference \(w-u\) equals \(r g d_1 z_1\) for \(z_1\equiv t\bar d_1\bmod d_3\). Thus CRT followed by reciprocity gives exactly
+\[
+\begin{split}
+ e_{c_1}(n j_0\bar w)
+   &=e_e(nj_0\overline{C u'})
+      e_C(nj_0\overline{e u})
+      e_{d_3}(-nj_0 t\overline{e d_1 u u'})\\
+   &= e\left(\frac{n j_0}{C e u}\right)
+      e_{eu}(A_r\bar d_1)\ e_{d_3}(B_r\bar d_1),\\
+ A_r &\equiv n j_0(u\overline{u'}_{e}-1)\overline{r g d_3}
+                                                    \pmod{eu},\\
+ B_r &\equiv -n j_0 t\overline{e u u'} \pmod{d_3}.
+\end{split}                                                       \tag{51}
+\]
+Inverses modulo one are understood as zero. The notation \(e(\cdot)\) in the second line is the exponential, distinguished from the integer \(e\) by its argument. For the first line use \(\bar w-\bar u\equiv-(w-u)\overline{wu}\bmod C\) and \(w\equiv u'\bmod d_3\). There is no assumption that \(r\) is coprime to \(d_1 d_2\).
+
+### Last Cauchy and estimates
+
+At fixed \(u,d_2,t,j,g\), remove the \(d_1\)-coefficient by Cauchy in \(d_1\) and expand in \(r,r'\). All restrictions involving \(u'=u+t r g\) are on \(r\) alone. Keep the common restriction \((d_1,u d_2)=1\), which includes \((d_1,d_2)=1\), and drop the other individual restrictions on \(d_1\). The exponential with real argument in (51) has normalized \(d_1\)-derivatives of order \(i\) bounded by \(n^{O_i(\rho)}\) since \(n|j|/(rdd'u)\ll n^{O(\rho)}\). The weight \(\widehat W(jQ/c_0)\) and the normalized \(c_0^{-1}\) have the same property. Thus on the \(d_1\)-interval of length \(O(D/g)\) the total variation after normalization is \(n^{O(\rho)}\).
+
+The diagonal \(r=r'\) contributes a relative \(O(1/R)\) to the squared bound. If \(t\ne0\) use modulus \(m_*=eu d_3=u d_2\asymp YD/g\). The two modular phases in (51) combine since \((eu,d_3)=1\). The gcd of the combined difference with this modulus is at most
+\[
+   e\,(n j_0,u)\,|j_0|\, t^2 g\, (r-r',u d_3).                  \tag{52}
+\]
+Indeed reduce \(A_r-A_{r'}\) modulo \(u\) and use \((r r' g d_3,u)=1\). For the other factor use \(u'-u''=t g(r-r')\), \(u''=u+t r' g\), and \((n,d_3)=1\). The extra \(e\) covers the part of the modulus not tested by these two reductions. By [Irving, Lemma 2.1](https://arxiv.org/pdf/1301.6372#page=4), or by completing the interval and using Weil and Ramanujan sums, the inverse sum on \(d_1\) is bounded by \(n^{O(\rho)+o(1)}\) times \(\sqrt{m_*}\) plus the gcd in (52), because \(D/g\ll m_*\).
+
+The mean of \((r-r',u d_3)\) over **distinct** \(r,r'\asymp R\) is \(n^{o(1)}\) by divisors. We also have
+\[
+ \frac1Y\sum_{u\asymp Y}(n j_0,u)
+      \frac{g}{D}\sum_{d_2\asymp D/g}(d_2,u^\infty)
+                       \ll n^{o(1)}.
+\]
+In fact \(\sum_{l\le T}(l,u^\infty)\le T\sum_{a\mid u^\infty,\ a\le T}1\), and the latter divisor count is \(n^{o(1)}\) uniformly for polynomial \(u,T\), by Rankin's inequality with any small fixed positive exponent. The outer gcd average is elementary. Averaging the squared bound before taking its root is legitimate by Cauchy in \(u,d_2\). Relative to (50) the saving factor for \(t\ne0\) is at most
+\[
+  n^{O(\rho)+o(1)}
+  \left(R^{-1/2}+(Yg/D)^{1/4}
+              +(|j_0|\, t^2 g^2/D)^{1/2}\right).                \tag{53}
+\]
+For \(t=0\) one has \((u,d_2)=1\), \(e=1\), and the \(d_3\)-phase disappears. Expand \(1_{(d_1,d_2)=1}\) by Möbius and use the same incomplete bound at modulus \(u\). The gcd now is at most \((n j_0,u)(r-r',u)\), of mean \(n^{o(1)}\) over \(u,r,r'\) with \(r\ne r'\). The multiplier \(1+D/(g u)\) in the incomplete bound is allowed. The relative saving factor is therefore
+\[
+  \ll n^{O(\rho)+o(1)}
+       \left(R^{-1/2}+(g\sqrt{Y}/D)^{1/2}
+                               +(g/D+1/Y)^{1/2}\right).          \tag{54}
+\]
+
+Both (53) and (54) save a fixed power after summing \(j\), the divisors \(g\mid j\), and \(t\) with (50). Explicitly \(J\le n^{5\tau}\), \(R\ge n^{17\tau}\), \(D/Y\ge n^{42\tau}\), \(g\le Jn^\rho\) and \(t g\ll n^{3\tau}\). Thus the second term of (53) costs at most \(n^{-(37/4)\tau+O(\rho)}\), and the third at most \(n^{(11\tau-z)/2+O(\rho)}\). Here \(z\ge1/4\), \(21\tau<1/4\). For (54) also use \(Y\ge n^{20\tau}\). Choosing \(\rho\) sufficiently small proves (45).
+
+### Endpoints and model
+
+To impose \((a,n)=1\), expand by Möbius on the divisors \(b\mid n\). Terms \(b>n^\rho\) cost \(O(Y n^{-\rho+o(1)})\) at fixed \(v\) by counting \(b\mid a\) and then the divisors \(rd\mid n-av\), except when \(av=n\). This exceptional case has only \(n^{o(1)}\) possible pairs, costs at most \(M n^{o(1)}\) for each pair, and contributes \(O(M^2 n^{o(1)})=o(QY^2 n^{-c})\) for sufficiently small \(c\). The model terms obey the same ordinary bound directly. For smaller \(b\), replace \(n,Y\) in the phase and mark length by \(n/b,Y/b\), retaining the original \(Q\). Then \((n/b)/(Y/b)=Q\); all comparisons above change only by \(n^{O(\rho)}\), and the square-root normalization of the original sum includes the factor \(1/b\). A sharp subinterval of \(a\) is treated by smoothing its ends over \(Y n^{-\rho}\) and the same pointwise divisor argument. Finally the usual elementary inclusion-exclusion on \(rd\) gives
+\[
+ \sum_{(a,rd)=1}\psi(a/Y)
+     =Y\frac{\varphi(rd)}{rd}\int\psi+O(n^{O(\rho)+o(1)})
+\]
+and the analogous expression after excluding the primes of \(n\). This justifies (46), since \(\sum_{r,d}1/\varphi(rd)\ll n^{o(1)}\). The estimates hold jointly with arbitrary bounded weights of \(v\) after Cauchy. They require a free mark and the independent source split (44). They do not estimate all prime-mark tests in (PT).
+
+## Second seminar, 2026-12-14. A wider source split by rational additive energy
+
+The near equality \(D\asymp K\) in exponents can be substantially relaxed. Retain \(Y,Q,M,D,R,K,J\) from (44)–(48), and write \(T=Y/R=D/K\). Keep \(0<y<1/4,\ x\ge1/2,\ x+y<1\), but replace the other exponent bounds of (44) by the following three strict tests with fixed power margins:
+\[
+              T>1,\qquad J<D^{1/4},\qquad J^2<Y .                \tag{55}
+\]
+Equivalently
+\[
+   x-y<z<\min\{4(1-x-y)/3,\ 1-x-y/2\}.
+\]
+Then (45)–(46) hold with all the coefficients and cuts stated there. At \(x=1/2,\ y=19/80=0.2375\), this permits
+\[
+                 21/80<z<7/20 ,
+\]
+including the prime exponent \(1/3\) with room to spare. Every compact subinterval works also for \(x\) slightly larger than \(1/2\). This is a free-mark estimate. It still requires a split of the source modulus.
+
+### A rational energy lemma
+
+All multiset sizes and denominator heights below are polynomial in \(n\). Write \(E_4\) for the number of ordered solutions to \(a_1+a_2=a_3+a_4\), counted with multiplicities. We use [Bloom and Maynard, Theorem 2](〔未附外部地址〕) at order four. For a set in \([0,1]\) with reduced denominators at most \(B_0\) and at most \(L_0\) elements at any one denominator, their bound is \(n^{o(1)}(B_0L_0)^2\). Suppose a multiset in \([-1,1]\) has denominators at most \(B_0\), at most \(n^{o(1)}L_0\) **entries counting multiplicity** at each denominator, and multiplicity at most \(n^{o(1)}B_0/b\) for each fraction of reduced denominator \(b\). Then
+\[
+                         E_4\ll n^{o(1)}(B_0 L_0)^2 .            \tag{56}
+\]
+Indeed split by sign, dyadic denominator \(b\asymp B_1\), and dyadic multiplicity \(m_1\). The distinct fractions on this piece, negating the negative ones, have at most \(n^{o(1)}L_0/m_1\) at each denominator. The weighted energy is at most
+\[
+ n^{o(1)}m_1^4 (B_1 L_0/m_1)^2
+       \le n^{o(1)}(B_0 L_0)^2.
+\]
+Combine pieces by the triangle inequality on the fourth root of energy, which is the fourth norm of the exponential polynomial with all rationals multiplied by a common denominator. The logarithmic number of pieces is harmless. Singletons or bounded denominators give the same estimate directly.
+
+Fix \(g\ge1\), \(u\asymp Y\), and use
+\[
+ 0<|j_0|\ll J n^\rho/g,\qquad 0<|t|\ll T/g,\qquad
+ r\asymp R,\qquad v_*=u+g r t\asymp Y
+\]
+with \(v_*>0\). The use of \(v_*\) here is local to the lemma, distinct from the quotient \(v\). Write \(J_g=J/g,\ T_g=T/g\), with \(n^{O(\rho)}\) allowed in the bounds. Since \(T\le J\) and \(J^2<Y\), both \(j_0/r\) and \(j_0t/v_*\) lie in \([-1,1]\) for large \(n\). We obtain
+\[
+\begin{split}
+ E_4(\{j_0/r\}_{r,j_0})&\ll n^{O(\rho)+o(1)}(RJ_g)^2,\\
+ E_4(\{j_0t/(u+g r t)\}_{r,j_0,t})&
+              \ll n^{O(\rho)+o(1)}(YJ_g)^2.                    \tag{57}
+\end{split}
+\]
+For the first estimate at fixed reduced denominator \(b\), choose \(j_0\), then \((r,j_0)\) among its divisors, determining \(r\). At a fixed fraction \(r\) is a multiple of \(b\) and \(j_0\) is forced. These give the two hypotheses of (56).
+
+For the second estimate fix a reduced denominator \(b\). Given \(j_0\), the common factor \((v_*,j_0t)\) divides \(|j_0|u\), since \((v_*,t)=(u,t)\). Its choice determines \(v_*=b(v_*,j_0t)\). As \(t\ne0\), we have \(v_*\ne u\), so \(t\mid v_*-u\) and then \(r\) is determined. This gives at most \(n^{O(\rho)+o(1)}J_g\) entries at \(b\). For a fixed nonzero reduced fraction \(a/b\), its equality to \(j_0t/v_*\) gives \(t\mid a u\). There are only divisor-many choices for \(t\), and \(O(Y/b)\) choices for \(v_*\) as a multiple of \(b\). They determine \(r,j_0\). This proves (57), uniformly also for highly composite \(u\).
+
+### The fourth moment in the inverse variable
+
+Return to the proof of (45). The zero \(j\)-term is unchanged. When restoring \(h=0\) or \(h'=0\) for \(j\ne0\), use the sharper version of the Weil calculation there, summing \((j,c_0)^{1/2}\) over \(j\ne0\) by divisors. The cost is \(n^{O(\rho)+o(1)}KJ/(\sqrt R D)\), saving a power since \(K/D=1/T\) and \(J/(T\sqrt R)=(J/\sqrt Y)/\sqrt T\). This leaves (49)–(51). The \(t=0\) terms can still be treated by (54). Their total outside measure is at most \(n^{O(\rho)+o(1)}J/(T g^2)\) for each \(g\), by (50) and \(g\mid j\). The powers of \(\sqrt g\) in (54) are summable against \(g^{-2}\). The factors \(J/(T\sqrt R)\) and \(J/(T\sqrt Y)\) save powers by (55). The other factors are covered by \(J/D^{1/4}\), since \(D>Y\).
+
+It remains to handle \(t\ne0\). Keep \(g\) fixed and sum **jointly** over \(r,j_0,t\) at fixed \(u,d_2\). Put
+\[
+        \mathcal N_g=R J_g T_g=YJ/g^2,\qquad m_*=u d_2 .
+\]
+The two modular factors of (51) combine into \(e_{m_*}(\mathcal A\bar d_1)\), with
+\[
+             \mathcal A=d_3 A_r+e u B_r\pmod {m_*}.
+\]
+All multiplicities are retained over the triples. The only restriction on \(d_1\) for these phases is being a unit modulo \(m_*\). The remaining coefficient on \(d_1\) may be arbitrary of subpower size. The smooth weight depending also on \(d_1/(D/g)\) can be separated by Fourier series on a fixed compact interval, with coefficient mass \(n^{O(\rho)}\), by the same derivative bound as after (51). The separated Fourier coefficient on the triples may depend on \(u,d_2\). Its modulus has a uniform rapidly summable majorant, so the following fourth-moment calculation applies separately before summation of the Fourier series.
+
+Let \(\mathcal E_g(u,d_2)\) count ordered quadruples of these triples giving \(\mathcal A_1+\mathcal A_2=\mathcal A_3+\mathcal A_4\bmod m_*\), allowing the unit conditions from (51). Hölder with exponent four in \(d_1\), followed by extending \(\bar d_1\) to the whole residue system, gives the following fourth power of the cost relative to the trivial length \((D/g)\mathcal N_g\):
+\[
+               \ll n^{O(\rho)+o(1)}
+                 \frac{Y\mathcal E_g(u,d_2)}{\mathcal N_g^4}.
+                                                                  \tag{58}
+\]
+In fact \(d_1\asymp D/g\) injects modulo \(m_*\) for large \(n\), and the complete fourth power is bounded by \(m_*\mathcal E_g\) times the fourth power of the coefficient bound. The extension only uses positivity of this fourth power. All restrictions on \(r,t,j_0\) needed to apply (51) are independent of \(d_1\).
+
+### Averaging the energy
+
+From (51), reducing the collision modulo \(u\) and modulo \(d_3\) gives the necessary congruences
+\[
+      n\sum_{\pm} j_i\bar r_i\equiv0\bmod u,\qquad
+      n\sum_{\pm} j_i t_i\overline{u+g r_i t_i}
+                                                 \equiv0\bmod d_3 .
+                                                                  \tag{59}
+\]
+Here the first two signs are positive, the last two negative, and \(j_i\) are the four values of \(j_0\). The extra factors \(d_3\) in the first reduction and \(eu\) in the second are units at the relevant moduli. In the first reduction \(u\overline{u'}_e-1\) is simply \(-1\) modulo \(u\). We do not assume \((u,n)=1\).
+
+For a quadruple of triples consider the two rational expressions
+\[
+         A=\sum_{\pm}\frac{j_i}{r_i},\qquad
+         B(u)=\sum_{\pm}\frac{j_i t_i}{u+g r_i t_i}.
+\]
+When \(A\ne0\), the first congruence forces \(u\) to divide a fixed nonzero integer of polynomial size, obtained by clearing denominators. Thus there are \(n^{o(1)}\) choices. At fixed \(u\), if \(B(u)\ne0\), the second congruence forces \(d_3\) to divide a nonzero integer of polynomial size. Furthermore \(d_2=e d_3\), with \(e\mid u^\infty\) of polynomial size. Such \(e\)'s number \(n^{o(1)}\) by Rankin as before. Consequently the **whole** \(d_2\) has only subpower multiplicity in this case. The factors of \(n\) in (59) do not change either conclusion.
+
+If \(A=0\) but \(B(u)\ne0\), use the first estimate in (57) and allow all the \(t_i\)'s. If \(B(u)=0\), ignore the first congruence and use the second estimate in (57), allowing every \(d_2\). These alternatives and the nonzero case prove
+\[
+\begin{split}
+ \frac{g}{YD}\sum_{u\asymp Y,\ d_2\asymp D/g}
+       \frac{\mathcal E_g(u,d_2)}{\mathcal N_g^4}
+ &\ll n^{O(\rho)+o(1)}
+ \left(\frac{g}{YD}+\frac{g}{D(RJ_g)^2}
+               +\frac{(YJ_g)^2}{\mathcal N_g^4}\right)\\
+ &\ll n^{O(\rho)+o(1)}
+      \left(\frac{g}{YD}+\frac{g^6}{Y^2 J^2}\right).             \tag{60}
+\end{split}
+\]
+For the second line use \(RJ\ge Y\) and \(g\ll T\le J<\sqrt Y\) on the nonzero \(t\)-terms. This step uses the **joint** variation of the physical mark \(u\) and the second label \(d_2\), not an average in the fixed shift.
+
+The total outside factor for a fixed \(g\), by (50), is
+\[
+             \frac{R}{gY}\cdot\frac Jg\cdot\frac Tg
+                         =\frac{J}{g^3}
+\]
+up to \(n^{O(\rho)+o(1)}\). Apply Hölder in \(u,d_2\) to (58) and use (60). The whole part with \(j t\ne0\) is bounded by
+\[
+\begin{split}
+ n^{O(\rho)+o(1)}\sum_{g\ge1}
+ \frac{J}{g^3}
+  \left((g/D)^{1/4}+\frac{g^{3/2}}{Y^{1/4}\sqrt J}\right)
+ &\ll n^{O(\rho)+o(1)}
+    \left(\frac{J}{D^{1/4}}+\frac{\sqrt J}{Y^{1/4}}\right).
+\end{split}                                                       \tag{61}
+\]
+This saves a power under (55). The sharp and unit restrictions are treated exactly as after (54), with small perturbations allowed by the fixed margins. This proves the claimed wider split.
+
+## Second seminar. Full first-frequency interval in the retained-mark norm
+
+This section supplies two reductions for the arithmetic estimate in M09 §§19, 22–23〔W04974〕. They let one keep the original smooth Fourier weights at their full scale, including the zero indices in the **long Poincaré norm only**. The variance still starts with its zero term removed. No singular weight on a small frequency is introduced.
+
+Use transpose (4)–(7)〔W04993〕 in the regime
+\[
+   Y=n^y,\qquad 0.19<y<1/5,\qquad
+   M=n^{1/2+O(\sigma)},\quad 1\le D\le n^\sigma,\qquad
+   H=M^2Y/n,\quad B=YD .
+\]
+Here \(\sigma>0\) is arbitrarily small, chosen after the fixed margin at \(1/5\). In this section \(\lesssim\) permits \(n^{O(\sigma)+O(\rho)+o(1)}\). All truncations and small divisor removals of the cited argument have already been carried out. The two copies of the second Cauchy sum have labels \(a,a',b\asymp Y\), auxiliary factors \(d,d'\lesssim1\), and
+\[
+ A=ad,\quad A'=a'd',\quad
+ k=j t_a A'-j't_{a'} A,\qquad t_a=(a-b)/g,\quad t_{a'}=(a'-b)/g .
+\]
+We have \(a,a'\ne b\), \(g,(a,b),(a',b)\lesssim1\), as well as \((n,bAA')=1\). All individual archimedean weights on the first frequencies \(j,j'\) are smooth on \(|j|,|j'|\lesssim H\) at scale \(H\), apart from periodic factors of period \(\lesssim1\). This follows directly by differentiating \(\widehat W(j Q/(g c\ell d))\) and the real phase in (4) of that note. In particular one need not split by sign or dyadic size of \(j\) to separate the coefficients of \(c,\ell\). The nonzero condition on \(j,j'\) remains until the insertion below.
+
+Use ordinary smooth completion on \(\ell\), with second frequency \(i_0\), \(0<|i_0|\lesssim I=B\). Use (35) with \(m=1,\ \ell=i_0\), denoting its last divisor by \(z\). The new parameters in M09 (79)〔W04974〕 are
+\[
+  s=t=1,\quad r\mid n,\quad Z=rz,\quad \Lambda=z,\quad
+  q_0=(z,S),\quad S=b/H_b,\quad q'=b A A'/q_0 .
+\]
+Here \(Z\mid k,\ i_0=zi,\ i\ne0\). The long sequence has indices \(i k/Z\) and scale \(N_1=H Y B I/(r z^2)\), and the short sequence has one index \(n/r\) and scale \(N_2=n/r\), up to small smooth inflations. In the geometric separation the smooth cutoffs can be kept at nominal scale including \(k=0\), as in M09 §13.1〔W04974〕, since \(S'c'\sqrt{H_b A A'}\) is comparable to \(\sqrt{N_1N_2}\) up to the allowed powers. This statement uses the smooth test on the nominal indices, without any Mellin factor singular at zero.
+
+For each tuple and divisors, write \(\|\alpha\|_2\) for the long coefficient norm. We need only the elementary bound
+\[
+ \text{product of normalized Poincaré norms}
+    \ \lesssim\
+     \|\alpha\|_2 \sqrt{1+\frac{Y q_0}{r z^2}}\sqrt{q_0}.
+                                                               \tag{62}
+\]
+This follows from M09 (29)〔W04974〕 and geometric (1a)〔W04984〕, using \((n,q')=1\), \(\sqrt n<Y^3\), \(q'\asymp Y^3/q_0\) up to small powers. The elementary norm bound remains true for an index zero, by the same positive unfolding or by Cauchy over translates. At each \(b,S\),
+\[
+ \sum_{1\le z\lesssim Y}\sqrt{(z,S)/z}\lesssim\sqrt Y,
+ \qquad
+ \sum_{z\ge1}\frac{(z,S)}{z^{3/2}}\lesssim1,
+                                                               \tag{63}
+\]
+by expanding over divisors of \(S\). The \(r\)-sum is over divisors of \(n\). The desired size for the product of norms after averaging with normalized tuple measure and summing the corrections is \(H\sqrt I\), comparable with \(Y^{3/2}\) in this notation.
+
+### Pairs admitting an exact zero
+
+Call a tuple exceptional if \(k=0\) is possible at some nonzero \(j,j'\) with \(|j|,|j'|\lesssim H\), without imposing the smooth support further. Then
+\[
+           \frac{\#\{\text{exceptional tuples}\}}{Y B^2}
+                        \lesssim \frac1Y .                     \tag{64}
+\]
+The pairs \(a=a'\) already satisfy this. Otherwise put
+\[
+  w=(a,a'),\quad e=(a-b,a'-b),\quad
+             T=\max\{|a-b|,|a'-b|\}.
+\]
+The gcd of \((a-b)A'\) and \((a'-b)A\) is \(\lesssim we\), by the restrictions on \(d,d',(a,b),(a',b)\) and the elementary bound for the gcd of products by pairwise gcds. The maximum absolute size of those two integers is \(\gg TY\). Therefore any such relation implies \(T\lesssim we\) by the primitive relation between the two integers. At fixed distinct \(a,a'\), one has \(e\mid a-a'\), giving only divisor-many choices. For each choice \(a-b\) is a nonzero multiple of \(e\) with \(|a-b|\lesssim we\), allowing \(\lesssim w\) choices of \(b\). Finally \(\sum_{a,a'\asymp Y}(a,a')\lesssim Y^2\), proving (64). The averaging here includes \(b\).
+
+On exceptional tuples use (62) on the **original** sequence with \(k\ne0\). Each nonzero index determines \(i,k\) up to divisor multiplicity, and for each \(k\) there are \(\lesssim H\) choices of \(j,j'\), since \(t_{a'}\ne0\). The number of triples is \(\lesssim H^2 I/z\), so \(\|\alpha\|_2\lesssim Y^2/\sqrt z\). By (62)–(64), their entire averaged contribution is
+\[
+    \lesssim Y^{-1}Y^2(\sqrt Y+\sqrt Y)\lesssim Y^{3/2}.
+\]
+The \(k=0\) term of the original square is still bounded separately by the usual diagonal estimate, without these enlargements.
+
+### Extending both signed first frequencies through zero
+
+On all remaining tuples there is no exact zero for nonzero \(j,j'\). Extend the sequence at the nominal scale to **all** \(j,j'\) using the same smooth formulas, including any periodic phase, and bound the extensions by the triangle inequality for the long norm. For \(j=0,j'\ne0\), each index is a fixed nonzero rational multiple of \(i j'\). Thus \(\|\alpha\|_2\lesssim Y/\sqrt z\) by divisor multiplicity, and likewise if \(j'=0,j\ne0\). For \(j=j'=0\) the single index zero has coefficient \(\lesssim I/z\lesssim Y/\sqrt z\). All three extensions together cost
+\[
+     \lesssim Y(\sqrt Y+\sqrt Y)\lesssim Y^{3/2}
+\]
+by (62) and (63). Consequently it suffices to estimate the fully smooth signed \(j,j'\) sequence on the remaining tuples. In particular all four first-frequency Poisson intervals in M09 (79)〔W04974〕 have lengths \(\lesssim Z Q_0 B/H\). No factor \(H/H_1\) from shortening a first-frequency dyad is needed. These reductions address only the indicated auxiliary norm, leaving its smooth geometric count and the rest of the progression estimate as separate inputs.
+
+## Second seminar. From the prime projection to free marks below \(1/5\)
+
+The prime restriction of M09 §24〔W04974〕 suffices to address **free integer marks** of exponent \(y<1/5\) in E14 §16〔W04397〕. The key is to reassemble the projection *before* restoring the principal character. No distribution theorem for numbers with only small prime factors is needed. This implication uses (116) of M09 for arbitrary coefficients supported on primes, not just its principal-character corollary.
+
+### Statement
+
+Take \(Y=n^y,\ Q=n/Y,\ M=n^x,\ D=n^u\) as in transpose §1〔W04993〕. Fix a compact subinterval of \(0<y<1/5\), take \(0<u\le u_0\) with \(u_0\) sufficiently small in terms of this interval, and suppose \(u\) has a fixed positive lower bound and \(|x-1/2|\le u/8\). Use the source coefficients
+\[
+ \alpha_m=1_{(m,n)=1}\!\!\sum_{d\ell=m,\ d\asymp D,\ \ell\asymp M/D}
+                       \beta_d\lambda_\ell,\qquad m\asymp M ,
+\]
+with the size and sharp interval conventions of that note. Use a mark \(b\asymp Y\) coprime to \(n\), with weight \(\psi_b\) equal to an interval indicator, possibly multiplied by \(\log b\). With sufficiently small fixed \(\rho>0\), put
+\[
+ {\cal R}_m(w)=1_{w\equiv n\bmod m}
+          -\frac1m\sum_{l\mid m,\ l\le n^\rho}c_l(w-n).
+\]
+Then for some \(c>0\),
+\[
+ \sum_{v\asymp Q}
+  \left|\sum_{b,m:\,(b,m)=1}\psi_b\alpha_m {\cal R}_m(bv)\right|^2
+                              \ll QY^2 n^{-c}.                    \tag{65}
+\]
+The projection in \({\cal R}_m\) may then be replaced by \(1_{(bv,m)=1}/\varphi(m)\). Smooth weights on \(b/Y\) of bounded variation, also with variation \(n^{\rho_1}\) for sufficiently small \(\rho_1>0\), follow by partial summation after establishing the interval version. The estimate permits arbitrary bounded weights on the remaining opposite product \(v\) for the signed first moment, by Cauchy.
+
+### Separating a descending prime prefix
+
+For \(y\le 0.18\), (65) is already transpose (2)〔W04993〕. Indeed its three strict tests hold uniformly here for \(u_0\) small, since the first has gap \(u-(2x-1)\ge3u/4\). The other two have strict margins at \(x=1/2,\ u=0\). For larger \(y\), list the prime factors of \(b\) in descending order, with multiplicities. Let \(a\) be the shortest prefix product at least \(n^{1/25}\), and write \(b=a h\). This decomposition is unique, including at tied primes. More explicitly it is characterized by
+\[
+  a\ge n^{1/25},\qquad a/P^-(a)<n^{1/25},
+        \qquad P^+(h)\le P^-(a),\qquad P^+(1)=1,                 \tag{66}
+\]
+where \(P^\pm\) denote the largest and smallest prime factors respectively. Either \(a\) is prime or \(n^{1/25}\le a<n^{2/25}\). In the latter case the first factor was already smaller than \(n^{1/25}\), so the last factor cannot exceed that threshold.
+
+Split \(a,h\) into dyads of scales \(A,H\), with \(A H\asymp Y\). Separate \(P^+(h)\le P^-(a)\) by finite Fourier expansion of the nonnegative-difference indicator on a cyclic group of order greater than twice the range of possible differences. Its coefficient mass is \(O(\log n)\) by the geometric sum. The product interval on \(b\) separates at the same cost by the finite logarithmic grid of audit §3.1〔W00001〕. Split \(\log b=\log a+\log h\) if needed. The remaining conditions of (66) and coprimality with \(n\) are separate. Thus the individual weights in \(a,h\) are subpower bounded but may have no character cancellation. For every \(l\mid m\) and \((a,m)=1\),
+\[
+                c_l(hv-n\bar a)=c_l(a h v-n),                  \tag{67}
+\]
+by multiplication by the unit \(a\). The right side depends only on the original product \(b\). This is why the same cutoff \(n^\rho\) can be used in every piece.
+
+### The extra unit restriction
+
+Expand \(1_{(h,m)=1}=\sum_{e\mid(h,m)}\mu(e)\). Fix a sufficiently small \(\eta>0\) to be chosen after the projection estimates. For each \(e\le n^\eta\) keep \(e\mid h\) in the outer weight and \(e\mid m\) in the source. The latter condition preserves the split up to divisor multiplicity: fix \(e_1=(e,d)\), so \(e\mid d\ell\) is equivalent to \(e/e_1\mid\ell\) in that piece. No change of lengths is needed.
+
+Apply M09 (116)〔W04974〕 if \(a\) is prime, and transpose (2)〔W04993〕 in the other case, to the mark \(a\), source \(m\), and quotient \(w=h v\). In both cases the weights on \(a\) may be arbitrary with the displayed supports. Use a common sufficiently small \(\rho\) for the compact mark ranges and the fixed lower bound on \(u\). With (67), the resulting inner expression \(G(w)\) has
+\[
+                 \sum_{w\asymp H Q}|G(w)|^2
+                      \ll H Q A^2 n^{-c_0}
+\]
+for some uniform \(c_0>0\), since \(H Q\asymp n/A\). For a separated outer coefficient \(\gamma_h\) Cauchy and the divisor bound give
+\[
+ \sum_{v\asymp Q}\left|\sum_{h\asymp H}\gamma_h G(hv)\right|^2
+       \ll H n^{o(1)}\sum_{w\asymp H Q}|G(w)|^2
+       \ll Q Y^2 n^{-c_0+o(1)} .                               \tag{68}
+\]
+This includes \(H\asymp1\). Summing the roots over the dyads, separations and small divisors costs \(n^{\eta+o(1)}\); take \(0<\eta<c_0/4\).
+
+For \(e>n^\eta\) in the expansion, \(e\mid(h,m)\) makes the true congruence impossible since \((n,m)=1\). Only the projection needs a bound. We give both a first moment and a pointwise bound in \(v\), for absolute values. The pair \(a,h\) can be replaced by \(b\) up to divisor multiplicity, keeping \(e\mid b\) and \((b,n)=1\). For \(l\mid m\) the divisor expansion of \((l,bv-n)\) gives
+\[
+ \sum_{v\asymp Q}|c_l(bv-n)|
+       \le\sum_{j\mid l} j\#\{v\asymp Q: bv\equiv n\bmod j\}
+       \ll n^{o(1)}(Q+l).
+\]
+Indeed there is at most one residue class modulo \(j\), since any common factor of \(j,b\) must divide \(n\) and \((m,n)=1\). Since \(l\le n^\rho\ll Q\), summing first over \(e\mid m\) and the \(O(Y/e)\) available \(b\)'s bounds the total first moment by \(QY n^{-\eta+o(1)}\), using \(\sum_{m\asymp M}1/m\ll1\). At fixed \(v\) and \(b\) the integer \(bv-n\ne0\) by \((b,n)=1,\ b>1\). After discarding the \(e\)-condition at a divisor loss one has
+\[
+   \sum_{m\asymp M}\frac1m\sum_{l\mid m}|c_l(bv-n)|
+           \ll \sum_{l\ll M}\frac{(l,bv-n)}l
+           \ll n^{o(1)} .
+\]
+This gives \(Y n^{o(1)}\) pointwise, so the tail square costs \(QY^2 n^{-\eta+o(1)}\). Together with (68) this proves (65).
+
+### Principal restoration and use
+
+Apply transpose §1〔W04993〕 to the **original** mark \(b\) in (65). Its hypothesis E (E.31)〔W04399〕 holds for this free interval, including its unit conditions, by E09 §9.4〔W04392〕 under Dirichlet GRH, or by the elementary periodic bound for nonprincipal characters and divisor inversion. The logarithm costs only a partial summation. This restores the indicated principal expression with a power saving. In particular (65) gives the missing \(y\le1/5-\delta_0/20\) input of E14 §16.4〔W04397〕 for its free factors, upon taking the short independent exponent sufficiently small after \(\delta_0\). This is an implication of the cited prime projection and the previous small-mark estimate. It does not establish the remaining covariance or the frozen numerical inequality.
+
+### Quantitative independent divisor
+
+Combining the preceding argument with quant §§1–6〔W04986〕 gives (65) and its principal restoration whenever
+\[
+ \boxed{\qquad
+       y>0,\quad u>0,\quad \frac52y+2u<\frac12,\quad
+                         \frac98 y+\frac32 u<\frac14 .
+       \qquad}                                                 \tag{69}
+\]
+Here \(x=1/2+\Delta\) with \(|\Delta|\) sufficiently small after fixing strict margins in (69). This covers the full range of (1) in that note and allows smaller free marks throughout the same divisor range. We use exactly its quantitative long-norm input M09 (130)〔W04974〕.
+
+For clarity, first consider a prime mark at any exponent \(t\le y\) bounded below by a fixed positive constant. Suppose \(2u<t\) with a fixed margin. In quant〔W04986〕 the comparison \(11t/4+u>1/2\) is used to suppress a loss on the short side. Keep that loss instead. Write \(T=n^t\) and
+\[
+                       {\cal W}=1+\frac{\sqrt n}{T^{11/4}D}.
+\]
+When \(q_0=1,\ m\le\sqrt T\) in the notation of that proof, its (4) bounds the short **squared** norm by \(\ll_*{\cal W}\). At \(q_0=b\), the exceptional estimate following its (6) is
+\[
+              \frac1{Tm}+\frac{\sqrt n}{T^3D\sqrt m}
+                         \ll{\cal W}.
+\]
+For \(q_0=1,\ m>\sqrt T\), the next estimate there is already \(\ll{\cal W}\). The long norm in (5), including §§4–6, is unaffected: it uses \(D<\sqrt T\) with a margin, the coprimalities and the scales \(H\asymp_* T,\ B=I=TD\). In particular its lattice and divisor counts do not require \(11t/4+u>1/2\). The resulting bound after the outside multiplier for distinct prime marks is therefore
+\[
+           \ll_* \frac{T^{5/2}D^2}{\sqrt n}{\cal W}^{1/2}
+             \ll_* \frac{T^{5/2}D^2}{\sqrt n}
+                        +\frac{T^{9/8}D^{3/2}}{n^{1/4}} .
+                                                               \tag{70}
+\]
+Both terms decrease as the mark is shortened. The possibly repeated prime in quant §3 costs at most the four monomials with exponents
+\[
+ 2t+3u/2-1/2,\quad t+u/2-1/4,\quad
+ t+3u/2-1/2,\quad t/2+u/2-1/4 .
+\]
+They are strictly negative by (69), as are the zero-frequency exponents \(2\Delta-u\) and \(2t+3\Delta-1/2\) for \(|\Delta|\) small. Thus (116) of M09 holds for this prime exponent with the same source split.
+
+For \(t\le 2u\) one may apply transpose (1)–(2)〔W04993〕 directly, including arbitrary marks. At \(\Delta=0\) its final two linear tests are
+\[
+                 \frac52 t+\frac85u<\frac{153}{320},
+          \qquad \frac{13}{10}t+\frac45u<\frac{89}{320}.
+\]
+Indeed \(u<1/6-3t/4\) from (69), so \(t\le2u\) implies \(t<2/15\). The left sides are then below \(11/25\) and \(17/75\), respectively. The same tests hold for every \(t\le 2/25\) by the same substitution, even if \(t>2u\). This covers the composite prefix in (66) as well as the entire original mark if \(y\le2/25\). The strict margins also include a neighborhood of \(t=2u\).
+
+Consequently each prime prefix in (66) satisfies either the new prime projection (70) or the direct small-mark test, while every composite prefix satisfies the latter. Use finite covering on the compact ranges of prefix exponents to choose a common projection cutoff and saving, then apply (67)–(68) without change. This proves (69). The extra inequality on \(9y/8+3u/2\) in (69) follows automatically from quant (1), since that note assumes \(11y/4+u>1/2\) in addition to \(5y/2+2u<1/2\).
+
+## Third seminar, 2026-12-14. A signed estimate beyond a fifth
+
+This section addresses a different range of the centered sum in M14 (93)–(95)〔W04979〕. The prime on the source side now has its genuine interval weight. The method permits marks of exponent **larger than \(1/5\)** at a modulus of exponent \(1/2+\Delta\), for an open region of supplemental divisor sizes. It estimates a signed sum with arbitrary separate weights on the supplemental divisor and the opposite quotient. The estimate of M02 (41)〔W04967〕, when available, is stronger because it permits a joint weight on these two variables.
+
+### Statement
+
+Let \(x=1/2+\Delta,\ Y=n^y,\ F=n^u,\ Q=n/Y,\ P=n^{x-u}\). Suppose
+\[
+ \begin{gathered}
+ \Delta\ge0,\qquad 1/5<y,\qquad y+3\Delta/2<1/4,\qquad
+ L=\frac{4y}{3}-\frac16+\frac{7\Delta}{3},\\
+       \boxed{\quad\max(x-2y,L-y/2)<u<y-L .\quad}               \tag{71}
+ \end{gathered}
+\]
+Take fixed margins at strict inequalities. Let \(p\asymp P\) be prime, \(f\asymp F\) an integer with arbitrary coefficients \(\beta_f\ll n^{o(1)}\), and \((pf,n)=1\). Put \({\cal D}_m(w)=1_{w\equiv n\bmod m}-1_{(w,m)=1}/\varphi(m)\). For marks \(a\asymp Y\) with \((a,n)=1\) take \(\omega_a\ll n^{o(1)}\) satisfying the character bound (24) of transpose §9〔W04993〕 on all relevant moduli. In particular an interval of genuine prime marks satisfies this under Dirichlet GRH, and free marks are permitted as well. Then
+\[
+  \sum_{v\asymp Q}
+   \left|\sum_{p,f,a}\beta_f\omega_a {\cal D}_{pf}(a v)\right|^2
+                                \ll QY^2 n^{-c}                  \tag{72}
+\]
+for some fixed \(c>0\). Thus for \(\gamma_v\ll n^{o(1)}\) the signed sum with coefficient \(\beta_f\omega_a\gamma_v\) is \(O(n^{1-c/2+o(1)})\). Individual subintervals for \(p,f\) and one for the product \(p f\) are allowed, as are logarithms on the source prime. In the scalar conclusion a further interval on \(a v\), such as the central window of the cut, may be imposed when the mark character hypothesis is stable under subintervals. One can see this by a relative grid of width \(n^{-\xi}\) on \(a,v\), with \(\xi>0\) sufficiently small after the power saving. For boundary pairs, the divisor bound on \(n-av\ne0\) and the harmonic sum over the moduli give a power saving.
+
+At \(\Delta=0\) the interval on \(u\) becomes
+\[
+           \max(1/2-2y,\,5y/6-1/6)<u<1/6-y/3 .
+\]
+It is nonempty for **every** \(1/5<y<1/4\). For example, \((y,u,\Delta)=(.23,.06,.002)\) lies strictly in (71), with \(p\) of exponent \(.442\). Here \(L=.144666\ldots,\ y-L=.085333\ldots\). None of these examples requires any averaging of the target \(n\).
+
+### Two overlapping subset tests
+
+Expand the prime \(p\) only, by E14 (50)〔W04397〕 with fixed order large enough that every restricted Möbius variable has exponent below \(y/2\). Substitute \(\Lambda(p)/\log p\), allowing an additional logarithm if desired. The higher prime powers cause a power-small error in (72). To see this, the absolute first moment in \(v\) is
+\[
+       \ll n^{o(1)} P^{1/2} F Y Q/(PF)=QY P^{-1/2}n^{o(1)}
+\]
+since \(PF=n^x<Q\) by a power and each admissible class has \(O(Q/(PF))\) points. At each \(v\) the divisor bound on \(n-av\ne0\) and the principal harmonic sum give \(Y n^{o(1)}\). The product of the two bounds suffices. The input \((p,n)=1\) transfers to all the factors in the expansion. In its bounded list of exponents \(c_i\) the sum is \(x-u+o(1)\). All the factors of exponent at least \(y\) are free integers, possibly with a logarithm.
+
+At a limiting exponent list, transpose (29)–(30)〔W04993〕 permits a selected source subset of exponent \(w\) in
+\[
+       \max\{y/2+2\Delta,\,(4y-1/2+7\Delta)/3\}<w<y .
+\]
+Indeed the frequency exponent there is \(2\Delta+y-w\), and its fourth power is required to have exponent below \(x-w\). The left endpoint equals \(L\) by \(y>1/5\). The remaining conditions \(x+y<1,\ x\ge1/2\) hold. A subset of the \(p\)-factors of exponent \(w_0\) therefore gives (72) if either \(w_0\) or \(w_0+u\) belongs to \((L,y)\). In one use the entire \(f\)-variable is on the selected side of the split, in the other on its complement. The coefficients remain independent of \(v\). Because \(u<y-L\), the two open intervals for \(w_0\) overlap, and their union is exactly
+\[
+                              (L-u,y).                            \tag{73}
+\]
+For a successful test, group the source products into the two coefficients of that result, and apply Cauchy in the selected side to pass from its variance to (72).
+
+Suppose there is no subset in (73). Every individual exponent is at most \(L-u\) or at least \(y\). All exponents of the former type total at most \(L-u\), since the first crossing of that threshold would be at most \(2(L-u)<y\) by (71). Their total cannot account for the whole prime, since \(x>L\). On the other hand \(x-u<2y\) by (71), so there is exactly one remaining factor. It is free, and its complementary product in the **whole modulus**, including \(f\), has exponent at most \(L<y\). Apply transpose (22)–(25)〔W04993〕, which allows an arbitrary coefficient on this complementary product. Its last requirement is precisely \(y+3\Delta/2<1/4\). Summing the resulting estimates at fixed complementary product by the triangle inequality in the \(v\)-norm proves (72).
+
+For the subset test, original and dyadic product cuts separate by the exact finite logarithmic grid with subpower coefficient mass. For the large free source factor, at any fixed representation of the complementary product the interval restrictions on the original prime argument and on \(pf\) restrict the free integer to an interval. The sharp version of transpose §9.5〔W04993〕 is uniform for these intervals. The original logarithms and their reciprocals are restored by partial summation. One may sum the representations by the divisor bound. Thus no high twist is put onto a free variable in that branch. Finally, the exponent simplices at fixed Heath-Brown order are compact, and the successful tests are strict, with a finite number of choices. A finite cover supplies uniform margins for all dyads, including those within \(o(1)\) of a transition. This proves the claim.
+
+The source prime cannot be replaced in this argument by an arbitrary coefficient indexed by primes. In particular a twist of unrestricted polynomial height on \(p\) would require a different treatment of the single free factor. Also, (72) by itself does not bound the variance summed over \(f\) **outside** the square as in (94) of M14. That stronger form matters when the weight of \(v\) depends on \(f\).
+
+## Third seminar. Exact centering with one sign choice
+
+The identity M13 (160)〔W04978〕 uses signed interpolation between two prime cutoffs. In this section one cutoff suffices, and the only remaining average uses positive probabilities. The new parameter is a band **below** \(1/10\) with sign \(-1\) on the primes. Consequently the marked divisor sum in M13 (155)〔W04978〕 acquires a nonzero main term, which we set equal to that of the true semiprimes. M13 suggested using continuity to fix the band after I located the two opposite signs. A second construction below centers each high prime interval simultaneously.
+
+Use the trimmed sets \(\mathcal L,\mathcal H,\mathcal A\), counts \(C_{\rm in},P_{\mathcal X}\), product pairing, normalization \(M\), and \(J_{\mathcal X}\) of M13 §§22,29〔W04978〕. Take the omitted fixed strips sufficiently narrow. In particular \(\mathcal H\subset(.4,.5-\delta]\) for some \(\delta>0\), and it can approach all of \((.4,.5)\). Write \(L=\log n,\ z_d=\log d/L,\ K_{\rm in}=J_{\mathcal A}^2-J_{\mathcal L}^2\). Take a smooth nonincreasing \(\Phi\) as in M13 (80) with \(\kappa_h=-\Phi'\) an even probability density supported in \([-h,h]\), for fixed \(h>0\) sufficiently small. For example the density can be obtained by rescaling a fixed smooth even bump.
+
+Use M13 (154) with its \(\tau=.13\), fixed \(0<\eta<.0005\), and its fair signs on
+\[
+ J_1=(.13,.25-\eta),\quad
+ J_2=(.25+\eta,1]\setminus\mathcal H,\quad
+ J_0=[.25-\eta,.25+\eta].
+\]
+Thus one common fair sign is used on each of \(J_1,J_2\), and a separate independent fair sign for every prime of \(J_0\). The sign on \(\mathcal H\) is \(+1\) for \(L\) and \(-1\) for \(A\). Modify the sign below or at \(.13\) by putting
+\[
+        \rho_L(p)=\rho_A(p)=-1
+                     \quad\text{for }t<z_p\le .13,
+        \qquad .08\le t\le .099 .
+                                                               \tag{74}
+\]
+All primes of exponent at most \(t\) keep sign \(+1\). For any choice \(\sigma\) write
+\[
+\begin{split}
+  H_X^\sigma(m)&=\sum_{d\mid m}\mu(d)\prod_{p\mid d}\rho_X(p)
+                       \Phi(z_d-z_m/2),\\
+  F_X^\sigma(m)&=P_{\mathcal X}(m)-H_X^\sigma(m)/2,\qquad
+  B_t=\mathbb E_\sigma
+     \big(\langle F_A^\sigma,F_A^\sigma\rangle
+                        -\langle F_L^\sigma,F_L^\sigma\rangle\big).
+\end{split}                                                     \tag{75}
+\]
+There exists \(t\in(.08,.099)\), fixed independently of \(n\), such that
+\[
+        \boxed{\qquad C_{\rm in}-K_{\rm in} M=B_t+o(M).\qquad} \tag{76}
+\]
+In particular this gives an upper-bound test on a **single** signed sum, with all the pointwise parity cancellations below. No unknown mixed shell is added to (76).
+
+### The marked part
+
+Let \(\alpha_t(u)=-1\) on \((t,.13]\) and \(+1\) on \([0,t]\). A divisor in the support containing \(p\) with \(z_p\in\mathcal H\) has cofactor of exponent below \(.1+2h<.13\), which is strictly smaller than \(p\). For every \(\sigma\),
+\[
+\begin{split}
+    H_A^\sigma-H_L^\sigma&=2D_t,\qquad
+    F_A^\sigma-F_L^\sigma=W_t=P_{\mathcal H}-D_t,\\
+    D_t(m)&=\sum_{\substack{p\mid m\\z_p\in\mathcal H}}
+       \sum_{d\mid m/p}\mu(d)\prod_{\ell\mid d}\alpha_t(z_\ell)
+                               \Phi(z_{pd}-z_m/2).
+\end{split}                                                     \tag{77}
+\]
+Here and below \(p,\ell\) in the products are prime. In particular \(D_t\) is deterministic. On a genuine high semiprime both \(F\)'s vanish individually. Indeed the only possible divisors in (75) are \(1,p\), with the profile equal to one on both. On a product without a high prime the two \(F\)'s agree.
+
+Write \(H_E=\mathbb E H_L^\sigma\). The estimates needed for (76) are
+\[
+\begin{aligned}
+ \langle D_t,P_{\mathcal X}\rangle&=(d_t J_{\mathcal X}+o(1))M,
+                       && X=L,A,\\
+ \langle H_E,P_{\mathcal H}\rangle&=(c_t J_{\mathcal H}+o(1))M,\\
+ \langle D_t,H_E\rangle&=(d_t c_t+o(1))M,\qquad
+ \langle D_t,D_t\rangle=(d_t^2+o(1))M ,
+\end{aligned}                                                   \tag{78}
+\]
+for some finite \(c_t\). Only \(d_t\) will be needed explicitly. We justify the main terms including the double one, since the original vanishing in M13 (156) no longer applies.
+
+### Reduction to density sums
+
+In the first two lines of (78) the argument of M13 §29.2〔W04978〕 is unchanged. For moduli below \(n^{.5-\xi}\) use the GRH estimate there. Near the transition, a modulus \(pd\) with \(p\) high has an independent \(d\) in a compact exponent interval inside \((0,1/6)\). The weight on \(d\) is an arbitrary separate bounded coefficient. For \(H_E\), averaging still keeps only divisors avoiding \(J_0\) with even counts of primes in \(J_1,J_2\). Outside the high case a transition divisor thus has only primes up to \(n^{.13}\), or also two \(J_1\) primes. Its small-prime part has exponent at least \(2\eta-\xi\). The descending prime groups of M13 supply an independent factor below \(1/6\) with positive margins. In this decomposition each group's weight simply acquires the product of the modified signs on its own primes. This verifies atoms §7〔W04982〕 with the same choices of \(\xi,h\) for every \(t\) in (74), and the same proof allows any bounded separate multiplicative weight on these small squarefree divisors. No smoothness on that arithmetic weight is needed. In particular one may choose \(h\) before \(t\). The principal divisor density is \(1/\varphi(d)\) on \((d,n)=1\), for the entire modulus \(d\). The further unit restrictions on the true primes are negligible by their exponent lower bounds.
+
+For the last line use M13 (89)〔W04978〕 on the two divisor expansions. Their lengths are at most \(n^{.5+2h}\), and the smooth central-coordinate dependence is separated as for M13 (102). At fixed central coordinates the density for divisors \(d,e\) is
+\[
+          \frac{\varphi(n)}n
+                  \frac{1_{(d,e)=1}}{de},\qquad(de,n)=1 .
+\]
+One must keep this coprimality when calculating the main term.
+
+### The arithmetic constants
+
+Here is a general calculation for both kinds of sums. Suppose a squarefree divisor \(d\) has coefficient \(\mu(d)\prod_{p\mid d}\rho(z_p)\), where \(\rho=1\) below a fixed \(a>0\) and \(|\rho|\le1\), piecewise continuous with finitely many pieces. Put
+\[
+    \lambda_\rho(du)=(1-\rho(u))\,du/u,\qquad
+    \nu_\rho=\sum_{j\ge0}\lambda_\rho^{*j}/j!,\qquad
+    C(\rho)=\int\kappa_h(v-1/2)\,\nu_\rho(dv).                   \tag{79}
+\]
+The \(j=0\) term is unit mass at zero. Only finitely many convolution powers are used on every bounded interval. Linear combinations of divisor weights use the corresponding linear combinations of the constants. For the gap \(J_0\), averaging over the signs prime by prime sets \(\rho=0\) there. The two other signs can then be averaged over their four values. In particular \(c_t\) is the average of \(C(\rho_L)\) in this convention, and \(d_t\) is the corresponding half-difference for \(A,L\).
+
+For the single divisor sum against \(\Phi(z_d-z_m/2)\) the principal value is
+\[
+                     \frac{\Sigma(n)}{L}(C(\rho)+o(1)).
+\]
+Indeed expand each prime coefficient as \(-1+(1-\rho)\). The terms selected from the second summands give distinct primes above \(n^a\), with weight \((1-\rho)/(\ell-1)\), and translate the cutoff for the original Möbius coefficient by the sum of their exponents. Their number is bounded. Repetitions or intersections with the remaining divisor cost \(O(n^{-a+o(1)})\) by the reciprocal square sum and harmonic summation. The translated unrestricted sum uses the uniform derivative formula in M13 (157)〔W04978〕. Reciprocal prime sums over the bounded ranges converge to the integrals in (79), and the central displacement \(z_m-1=O(1/L)\) is harmless. This proves the single formula.
+
+For the double sum with profiles \(\rho,\rho'\), including the preceding factor \(\varphi(n)/n\), the principal value is
+\[
+                   \frac{\Sigma(n)}{L^2}
+                            \big(C(\rho)C(\rho')+o(1)\big).
+                                                               \tag{80}
+\]
+Expand the large prime perturbations independently on the two sides, now with \(1/\ell\) in place of \(1/(\ell-1)\). All collisions with any other selected prime or divisor again have power-small total cost. At fixed translations the unperturbed double Dirichlet series is
+\[
+ \prod_{\ell\nmid n}(1-\ell^{-1-s}-\ell^{-1-w})
+   =\frac{G_n(s,w)}{\zeta(1+s)\zeta(1+w)},\qquad
+          G_n(0,0)=\frac n{\varphi(n)}\Sigma(n).
+\]
+The coefficient absolute sum of \(G_n\) at zero, with any fixed number of logarithmic moments, is \(O((1+\log L)^C)\). For \(\ell\nmid n\) the local factor is
+\[
+           1-\frac{\ell^{-2-s-w}}
+              {(1-\ell^{-1-s})(1-\ell^{-1-w})};
+\]
+at \(\ell\mid n\) it is the product of the two inverse factors. Splitting these last primes at \(L^2\) gives the asserted bounds by the usual prime harmonic estimates. Apply the one-variable Taylor formula of M13 (157) to each of the reciprocal zeta factors separately, with error \(O_h(L^{-2})\) for each and main term of size \(O_h(L^{-1})\). The product error is \(O_h(L^{-3})\) before the sum over \(G_n\). Removing the two translations caused by \(G_n\) from the main derivatives costs the same order times a first logarithmic moment. This proves (80), including the factor \(\varphi(n)/n\). Consequently the central integral and the genuine opposite-prime count give precisely (78) with the normalization of M13.
+
+### Choosing the cutoff
+
+In the half-difference in (79), changing a high-prime sign contributes one high prime weighted by \(du/u\). No second high prime can appear. The other exponent in the convolution is at most \(.1+h\), so at most one further prime in the perturbation can occur, and the high prime alone misses the support since \(h<\delta\). Thus
+\[
+        d_t=2\int_{\mathcal H}\frac{du}{u}
+                       \int_t^{.13}\kappa_h(u+v-.5)\frac{dv}{v}.
+                                                               \tag{81}
+\]
+This is continuous in \(t\). With vanishing strips and \(h\downarrow0\), at fixed \(t\) its limit is
+\[
+              2\int_{.4}^{.5-t}\frac{du}{u(.5-u)}
+                   =4\log\frac{.5-t}{4t}.
+\]
+At \(t=.08\) this exceeds \(\log(3/2)\), and at \(t=.099\) it is smaller. The two strict comparisons with \(J_{\mathcal H}\) persist for sufficiently narrow fixed strips and sufficiently small fixed \(h\). Hence some \(t\) in (74) satisfies \(d_t=J_{\mathcal H}\) **at the actual fixed profile**. Its limiting location is \(.5/(1+4(3/2)^{1/4})\).
+
+Expanding (75) using (77) and (78) gives
+\[
+ B_t=C_{\rm in}-
+ \big[\,2d_t J_{\mathcal A}-d_t^2+
+                  c_t(J_{\mathcal H}-d_t)\,\big]M+o(M).
+\]
+The bracket equals \(K_{\rm in}\) at the selected cutoff, proving (76). In particular \(c_t\) cancels, so no tuning of an unmarked shell is needed. On squarefree products the parity restrictions at the end of M13 §29 hold with the additional fixed band in (74) assigned sign \(-1\). For instance, suppose each of the two products has a prime of exponent \(\le t\), exactly one high mark, and no \(J_0\) prime. If their \(J_1\) and \(J_2\) counts match modulo two, and their counts of primes of exponent \(\le t\) have opposite parity, both products of \(F\)'s vanish for every realization. In this case the counts of positive-sign prime factors for \(L\) are positive with opposite parity, and changing the single high sign reverses both parities while preserving positivity. Complementary divisors cancel the cut sum whenever that count is positive and even. This argument uses \(\Phi(v)+\Phi(-v)=1\), including the center of the transition.
+
+## Centering simultaneously on each high interval
+
+There is a variant of (76) that uses one family of positive probabilities for **every** fixed subinterval of the high marks. It has a less restrictive parity test in the small-prime band. Let \(U,V\) be any fixed finite unions of intervals inside \(\mathcal H\). For \(U\), flip the high signs on \(U\) only, replacing \(\mathcal A\) by \(\mathcal L\cup U\). In (77) write \(D_U\) for the resulting high part and \(W_U=P_U-D_U\). Use the same sign choices for \(U,V\). We construct the weights to give
+\[
+\begin{aligned}
+ \mathbb E\langle W_U,W_V\rangle
+       &=\langle P_U,P_V\rangle-J_U J_V M+o(M),\\
+ \mathbb E\langle W_U,F_L\rangle
+       &=\langle P_U,P_{\mathcal L}\rangle-J_U J_{\mathcal L}M+o(M).
+\end{aligned}                                                   \tag{82}
+\]
+Taking \(U=V=\mathcal H\) and adding twice the second identity recovers the one-target test (76). Neither (82) nor (76) averages over \(n\).
+
+### The small-prime weights
+
+Suppose \(0<\delta\le .01,\ 0<h<\min(.001,\delta/4)\), with the same smallness conditions as before. Set \(a=\delta/3,\ b=.11\), and put
+\[
+ \begin{split}
+       K_h(s)&=\int_{\mathbb R}\kappa_h(v)e^{-sv}\,dv,\\
+       g(u)&=1_{[a,b]}(u)
+              \int_0^\infty\frac{e^{-(1/2+u)s}}{K_h(s)}\,ds .
+ \end{split}                                                     \tag{83}
+\]
+Since \(1\le K_h(s)\le e^{hs}\) for \(s\ge0\), on \([a,b]\) one has \(1/(.5+u+h)\le g(u)\le1/(.5+u)\). For every \(x\in\mathcal H\) the support of \(\kappa_h(x+u-.5)\) lies entirely in \([a,b]\). Inserting (83) and integrating first in \(u\) gives the exact identity
+\[
+             \int \kappa_h(x+u-.5)g(u)\,du=\frac1{1-x}.          \tag{84}
+\]
+Take the convolution logarithm on \([0,b]\),
+\[
+ f(u)=\sum_{j\ge1}\frac{(-1)^{j+1}}j g^{*j}(u)
+                \quad(0\le u\le b),\qquad f(u)=0\quad(u>b).
+\]
+This is a finite sum since the support starts at \(a>0\). On \([0,b]\) the nonconstant density of the convolution exponential of \(f(u)\,du\) is exactly \(g(u)\), by the formal power series identity for \(\exp(\log(1+X))\) truncated above degree \(b/a\). Moreover,
+\[
+  |f(u)-g(u)|
+  \le\sum_{j\ge2}\frac{2^j u^{j-1}}{j!}
+  \le 2u e^{2u}<.28\qquad(0\le u\le b).
+\]
+Thus \(0\le f(u)\le2.28\) and \(0\le u f(u)<.26\). Give each prime \(\ell\) in \([a,b]\) an independent sign of mean
+\[
+                       \alpha(z_\ell)=1-z_\ell f(z_\ell) .       \tag{85}
+\]
+The probability of the negative sign is \(z_\ell f(z_\ell)/2\). Use sign \(+1\) on the other primes below or at \(.13\), and leave the signs above \(.13\) exactly as in (75). In particular \(\alpha=1\) at every sufficiently small exponent. Both the real mean multipliers and the random binary representation may be used.
+
+### Verification
+
+Every term of the pairing is on \((m,n)=1\), hence \((m,n-m)=1\). Consequently no prime carrying one of the independent individual signs can occur on both sides of that term. The pairings in (82) are therefore unchanged on replacing these signs by their means, as squarefree divisors contain each sign at most once. The \(J_1,J_2\) signs may still be common to both sides. After the individual averaging, \(D_U,D_V\) involve no random signs at all, because the complementary divisors to high primes have exponent \(<.1+2h\). The numerical value of the remaining \(c\) is again irrelevant.
+
+The arguments for (78) apply to these weights and the specified prime intervals, taking the new fixed \(a\) in (79). In the high part of (79), only \(u<.1+2h<b\) can be paired with the high exponent. On that range the other prime perturbations have measure \(f(u)\,du\). Their full convolution exponential has density \(g(u)\) besides its mass at zero, which misses the cutoff derivative. The half-difference constant for \(D_U\) is therefore
+\[
+           d_U=\int_U\frac{dx}{x}\int\kappa_h(x+u-.5)g(u)\,du
+                       =J_U                                    \tag{86}
+\]
+by (84). Likewise \(d_V=J_V\). In particular
+\(\mathbb E\langle W_U,H_L\rangle=(J_U-d_U)c M+o(M)=o(M)\).
+Expanding the two products in (82) now proves the stated comparisons.
+
+The real mean version makes the support transparent for a high mark \(p\) with \(m=pq\). Put \(v=z_m/2-z_p\). If \(q\) is prime the residual contribution at \(p\) vanishes. If \(q\) is composite and all its prime factors have exponent \(>v+h\), only the unit divisor contributes and the residual equals \(-1\). If the product of all distinct primes of \(q\) of exponent \(\le v+h\) has exponent \(\le v-h\), the residual on a composite \(q\) is exactly
+\[
+              -\prod_{\substack{\ell\mid q\\z_\ell\le v+h}}
+                                         (1-\alpha(z_\ell)).
+\]
+Every factor in this product lies in \([0,.26)\) and a prime below \(n^a\) makes it zero. With several prime divisors near or across the transition this factorization does not apply. The signs on those remaining composites, and the necessary quantitative bound on their correlation, are still open.
+
+## Two strictly capped companions and a correction away from bounded factor counts
+
+This variant of (82) does not require signs on unmarked primes. It uses the true original labels on both sides, including every pair of trimmed intervals with the smaller mark in \((1/3,1/2)\) away from \(2/5\). It combines the transition-prime idea of E14 (43)〔W04397〕 with atoms §7〔W04982〕 and the two-divisor comparison M13 (89)〔W04978〕. In a second version only one side is centered, and its correction can be **nonnegative**, supported on companions with arbitrarily many prime factors. The latter uses the square in M13 (162)〔W04978〕 inside a narrow exponent interval above the half-power modulus.
+
+Fix the trimmed label sets as above. Choose \(\Delta>0\) sufficiently small that atoms §7〔W04982〕 applies on \(1/2-\Delta\le x\le1/2+2\Delta\), with all original label exponents in \(\mathcal A\). More precisely, at the central modulus exponent the independent factor has exponent \(1/2-z_p\), in a fixed compact subinterval of \((0,1/6)\). Choose a slightly larger such subinterval and then \(0<\Delta<10^{-4}\) small enough to preserve the gaps and the conclusion of that result. Write
+\[
+        t_p=.5+\Delta-z_p,\qquad
+        t_-=\inf_{z_p\in\mathcal A} t_p,\quad
+        t_+=\sup_{z_p\in\mathcal A} t_p,\qquad
+        0<t_-\le t_+<1/6 .
+\]
+Here \(t_\pm\) are taken over all real exponents in the indicated intervals. Take \(h>0\) sufficiently small after \(\Delta\), in particular \(10h<\Delta\). Use (80) of M13 again to define a smooth \(\Phi\), now at the shifted center \(t_p\). Put
+\[
+ B_p(q)=\sum_{d\mid q}\mu(d)\Phi(z_d-t_p),\qquad
+ B_U(m)=\sum_{\substack{p\mid m\\ z_p\in U}} B_p(m/p),\qquad
+ W_U^0=P_U-B_U
+                                                               \tag{87}
+\]
+for any fixed finite union of intervals \(U\subset\mathcal A\). For a correction \(G_p\) write \(G_U\) for the same marked sum on \(m\), and \(W_U^*=W_U^0-G_U\). We will construct \(G\) such that for \(U,V\subset\mathcal A\)
+\[
+ \boxed{\qquad
+       \langle W_U^*,W_V^0\rangle
+          =\langle P_U,P_V\rangle-J_U J_V M+o(M).
+       \qquad}                                                 \tag{88}
+\]
+Consequently
+\[
+ \boxed{\qquad
+      C_{\rm in}-K_{\rm in}M
+          =\langle W_{\mathcal H}^*,
+                    W_{\mathcal A}^0+W_{\mathcal L}^0\rangle+o(M).
+       \qquad}                                                 \tag{89}
+\]
+The error notation in these formulas is for each fixed choice of auxiliary constants. The order of the two labels within their ranges is unrestricted. Both residuals vanish on a prime companion, and all remaining companion primes have exponent bounded away from \(1/2\) on the lower side. Thus the right side of (89) uses the **raw** pairing of two weights on actual composites. The benchmark has already been removed.
+
+### Common comparison
+
+For \(B_U\) one has
+\[
+           \langle B_U,P_V\rangle=o(M),\qquad
+           \langle B_U,B_V\rangle=o(M).
+\]
+The first estimate uses the GRH comparison up to \(n^{1/2-\Delta}\) and atoms §7 above it as in (78). For the second use M13 (89). For clarity, all divisors \(p d\) have \(d<p\). The mixed principal term over \(d\) has the flat cutoff \(\Phi(z_d-t_p)\), so its derivative at zero vanishes. In the double term at fixed opposite divisor \(e\), one has the sum
+\[
+          \sum_{(d,ne)=1}\frac{\mu(d)}d\,\Phi(z_d-t_p).
+\]
+It saves every logarithmic power uniformly, by the Mertens argument of M13 (81)〔W04978〕, since the cutoff is constant one through \(t_-/2\). Thus for either correction below we also have \(\langle G_U,B_V\rangle=o(M)\). In that use the opposite correction only needs to be a bounded divisor-power coefficient on moduli of exponent \(\le.5+2\Delta\), so harmonic summation absorbs the Mertens error. The only remaining requirement for (88) is
+\[
+                    \langle G_U,P_V\rangle
+                                =(J_U J_V+o(1))M .              \tag{90}
+\]
+The two constructions verify this condition by the true prime progression comparison. A smooth dependence of an arithmetic coefficient on \(z_p\) with bounded derivatives times divisor powers is harmless here. For each fixed divisor argument write the coefficient as its initial value plus the integral of its derivative over the exponents below \(z_p\). At each integration point the prime \(p\) is restricted to a subinterval and the other coefficient is independent of \(p\). One first localizes by dyads of \(p\) and the cofactor of the modulus, retaining only the original possible size ranges. All derivative constants can depend on the fixed cutoffs.
+
+### An explicit correction with one prime
+
+Take \(b_0\in C_c^\infty((-2,2))\) with \(0\le b_0\le1\) equal to one on \([-1,1]\). Define
+\[
+  G_p(q)=
+   \sum_{\substack{\ell\mid q\\\ell\ {\rm prime}}}
+       \frac{z_\ell}{1-z_p}\,
+       b_0\left(\frac{z_\ell-t_p}{h}\right)
+      \sum_{d\mid q/\ell}\mu(d)\Phi(z_{\ell d}-t_p).
+                                                               \tag{91}
+\]
+On this support \(d\le n^{3h}<\ell\). Thus \(B_p+G_p\) is the original Möbius cutoff multiplied on each divisor by a prime-product weight with
+\[
+       \rho_p(\ell)=
+                 1-\frac{z_\ell}{1-z_p} b_0((z_\ell-t_p)/h).
+\]
+There is at most one modified prime in a supported divisor. This is also a version of the triangular correction in E14 (43), with the weight depending directly on the prime exponent.
+
+For (90), use atoms §7 on the full moduli \(p\ell d\), in which \(\ell d\) is the independent factor. The weighted sum over \(\ell d\) at fixed \(p\) is as in (79), now with a translation by \(z_p\) and the center at \(.5+\Delta\). Only one perturbing prime can occur. In detail, after replacing the progression counts by the principal density, the sum over \(d\) with the shifted cutoff gives \(\Sigma(n)\kappa_h(z_\ell-t_p)/L+o(\Sigma(n)/L)\) uniformly by the derivative formula. The omission of factors of \(n\) is included in this formula, and \(d<\ell<p\). The integral over \(z_\ell\), apart from that common normalization, is
+\[
+       \int\frac{v}{1-z_p} b_0((v-t_p)/h)\,
+                    \kappa_h(v-t_p)\frac{dv}{v}
+                        =\frac1{1-z_p}.
+\]
+Finally summing the reciprocal weights of \(p\) gives \(J_U\), proving (90). In this version one can also use \(W_V^*\) in place of \(W_V^0\) in (88). Indeed (80) with both marked perturbations gives
+\(\langle G_U,G_V\rangle=(J_UJ_V+o(1))M\). The coefficient sums for the extra marked primes are reciprocal-prime integrals, and any collision involving one of them has power-small cost, exactly as in (80).
+
+If \(q\) is prime, only \(d=1\) contributes to \(B_p\), and \(G_p=0\). If \(q=P k\) with \(P\) prime, \(k>1\), \(z_P>.5-\Delta+3h\), then \(z_k\le t_p-3h\), using \(m=pq\le n\). All supported divisors of \(q\) divide \(k\), since \(P\) exceeds \(n^{t_p+h}\). All divisors of \(k\) enter with weight one before the Möbius sign, and none has a modified prime. The sum is therefore zero. This proves the claimed support, with cap \(.5-\Delta+3h\).
+
+### A nonnegative correction away from any prescribed bounded number of factors
+
+Fix any positive integer \(k\). Choose \(0<\epsilon<1/10\) such that \(\epsilon t_+<\Delta/4\), then \(s>0\) so small that
+\[
+   2s<\min\{\epsilon t_-/2,\ (1-\epsilon)t_-/k\}.
+\]
+Take a nonzero nonnegative smooth function \(b\) supported inside
+\(((1-\epsilon)/k,(1-\epsilon/2)/k)\), and a real smooth function \(f\) with \(f(0)=1\), zero above \(s\). Define
+\[
+ \begin{split}
+     I_b&=\int_0^\infty b(v)\frac{dv}v,\qquad
+     I_f=\int_0^\infty |f'(v)|^2\,dv,\\
+  G_p(q)&=
+   \frac{1}{(1-z_p) I_b^k I_f}
+   \sum_{\substack{\ell_1,\ldots,\ell_k\ {\rm distinct\ primes}\\
+                           B=\ell_1\cdots\ell_k\mid q}}
+          \prod_{i=1}^k b(z_{\ell_i}/t_p)
+              \left(\sum_{d\mid q}\mu(d)f(z_d)\right)^2 .
+ \end{split}                                                     \tag{92}
+\]
+Tuples are ordered. This is pointwise nonnegative. Every selected prime has exponent \(>2s\), so expansion of the square gives a divisor \(B[d,d']\) with no common factor between \(B\) and \([d,d']\). We have
+\[
+          .5+3\Delta/4 < z_{pB}
+                \le z_{pB[d,d']}<.5+\Delta .
+\]
+The independent factor \(B[d,d']\) again lies strictly inside \((0,1/6)\) in exponent. The direct comparison in atoms §7 is applicable after the separation described following (90). All multiplicities are divisor powers.
+
+For the principal term the factors \(p,B\) are disjoint from both divisors in the square. The Selberg derivative calculation M13 (126), (162)〔W04978〕 gives
+\[
+     \sum_{(dd',n)=1}
+           \frac{\mu(d)\mu(d')}{\varphi([d,d'])}f(z_d)f(z_{d'})
+                  =\frac{\Sigma(n)}L(I_f+o(1)).
+\]
+For each \(i\) the reciprocal prime integral for the chosen factor is
+\(\int b(v/t_p)\,dv/v=I_b\), uniformly in \(p\). The uniformity follows by partial summation on a fixed exponent interval away from zero, with bounded derivatives. Removing repeated primes or primes of \(n\) is negligible by the positive lower bound on their exponents. Thus after division by \(I_b^k I_f\) the density in \(p\) is again \(1/(1-z_p)\), proving (90) for (92).
+
+For this version \(B<q\) by a fixed power since \(z_{pB}<.5+\Delta\) and \(pq\) is central. Hence \(G_p(q)\ne0\) requires \(\Omega(q)\ge k+1\), with \(\Omega\) counting prime factors with multiplicity. Any prime not in \(B\) divides \(q/B\), whose exponent is at most \(.5-3\Delta/4\). The primes of \(B\) are themselves smaller. The support result for (87) follows as in (91), so (88)–(89) hold with both residuals supported on composites capped by \(.5-\Delta/2\). Given a fixed \(\lambda>0\), one may also choose \(k>t_+/\lambda\) to make the correction zero on all \(n^\lambda\)-rough companions. The cost is a potentially large coefficient depending on \(k,s,b,f\).
+
+This last observation is a support statement. It would be invalid to discard the high-factor-count region of (92) as negligible on the basis of the size of that set. Indeed its pairing with a genuine product in (90) has a nonzero main term. The remaining requirement for the frozen upper bound is a quantitative upper estimate on the signed pairing in (89), with the original strip costs included.
+
+## Fourth seminar. A second choice of the opposite prime in the six-prime count
+
+Use exactly the orientation, units, central interval and prime sextuples of M14 (116),(118)〔W04979〕. Thus
+\[
+ abq+ruv=n,\quad x=z_a\in(.360,.390),\quad t=z_{ab}\in(.505,.525),
+ \quad y=z_r\in(.405,.420),\quad U=z_u\in(.210,.260).
+\]
+In particular \(z_b\in(.115,.165)\). In the notation there I get
+\[
+             \limsup \mathcal N_6/M_{\rm main}
+                    \le .01317280701674.                         \tag{93}
+\]
+This estimate uses the eighth moment M/hybrid (H)〔W04985〕 through M05 (68),(78)〔W04970〕, with the hypotheses there. It improves the estimate of this positive term in M14 (111)〔W04979〕. Any use after the signed deletion in M14 (114) would need separate accounting for its compensating term.
+
+As in M14 (120), majorize primality of \(q\) by
+\((\sum_{d\mid q}\mu(d)F(z_d))^2\), \(F(0)=1\), supported strictly below \(\lambda\) on the nonnegative axis. Put
+\[
+    w=z_{b[d,d']},\qquad w_0=.375-(x+y)/4,\qquad W_0=x+w_0-t .
+\]
+The principal rule of M14 (115),(119)〔W04979〕, using \(r\) opposite the modulus \(ab[d,d']\), gives the range \(w<w_0\). On cells contained with fixed margin in
+\[
+                    8U+9x+y<11/2,                              \tag{94}
+\]
+we can increase the range to \(w<U\). In fact on \(w_0\le w<U\) use \(u\) as the opposite prime, with the arbitrary separated coefficient on \(rv\). Use \(C\) of exponent \(x\) for the prime \(a\), the independent factor \(f=b[d,d']\) of exponent \(w\), and \(Y\) of exponent \(U\) in M05 §19. The source exponent is \(x+w\), with \(x+w\ge .540\), \(0<w<U<\min(x,1-x-w)\). In (68) put
+\[
+        h=U-w,\qquad j=2x+w+U-1 .
+\]
+The diagonal test reads \(2h+j-U=2x+2U-1-w<0\) by (94). Since \(U<.232\), the second test and the third with \(A_4\) in (78) have exponents
+\[
+  3x+2.5U-1.75+.25h,\qquad
+  x+1.75U-.78515625+.21484375h
+\]
+respectively. Both are strictly negative, the first below \(-.07\), the second below \(-.009\). Indeed after substituting \(h\le U-w_0\) and \(U\le(5.5-9x-y)/8\), each upper bound is largest at \(x=.360,y=.405\). Thus these tests even overlap the first range by a fixed interval below \(w_0\). The prime \(u\) is a genuine interval weight in the restoration of the principal term of M05 §19. It is larger than the factors of \(f\), and distinct from \(a\). The product \(rv\) has bounded divisor multiplicity. Any nonunit at \(a\) requires \(v=a\) and is treated exactly as in M14 (119).
+
+For precision one can break the two estimates apart at an internal fixed value of \(w\) in each sufficiently small box in \(x,t,y,U\), using the overlap. The restrictions \(t=z_{ab}\) separate between \(a\) and the factorization of \(f\) by the integer cutoff separation of M14 (86). The sharp dyadic ranges and the central product window use the same smoothing and restoration as in M05 and M14. Neither application needs a twist on the prime chosen for its principal restoration. The coefficients on the factorizations of \(f\) have only divisor multiplicity. The two principal terms coincide, with the unit density \(1/\varphi(ab[d,d'])\), so recombination precedes the square limit. This step allows \(2\lambda<\inf (x+U-t)\) on the improved boxes. Everywhere under consideration \(\lambda<.0725<z_b\), so the factors \(a,b\) are disjoint from the two divisors in the square.
+
+With \(W=x+U-t\) on the improved boxes and \(W=W_0\) elsewhere, (120)–(121) of M14 therefore give the upper integral with integrand
+\[
+                  \frac{2}{x(t-x)yU(1-y-U)W}.
+\]
+In passing to that integral, refine the fixed boxes on each of the two regions, letting \(2\lambda\) tend up to the local infimum of \(W\) and using smooth approximations to the linear minimizing profile. The large-\(n\) limit is taken before refinement.
+
+Here is an integer certificate. Set \(m_*=40,D=1000m_*,S=10^{14}\). For \(0\le i,j,k,l<m_*\) put
+\[
+\begin{aligned}
+ X&=360m_*+30i,\qquad T=505m_*+20j,\qquad
+ Y=405m_*+15k,\qquad Z=210m_*+50l,\\
+ V&=
+ \begin{cases}
+ 4(X+Z-T-20), &8(Z+50)+9(X+30)+(Y+15)<5500m_*,\\
+ 1500m_*+3X-(Y+15)-4(T+20),&\text{otherwise},
+ \end{cases}\\
+ B_*&=X(T-X-30)YZ(D-Y-15-Z-50)V .
+\end{aligned}
+\]
+These are lower bounds for each positive denominator at scales \(D\) and \(4D\), the latter for \(W\). In the second branch one may simply keep the original estimate on the entire cell. There are \(299080\) improved cells. Exact summation gives
+\[
+ \sum_{i,j,k,l}
+ \left\lceil\frac{8\cdot30\cdot20\cdot15\cdot50\,D^2 S}{B_*}\right\rceil
+        =1317280701674 .
+\]
+On the same grid keeping the second branch throughout increases the sum by \(109753777612\). The certified improvement therefore comes in part from the change of prime and in part from the finer grid compared to M14 (118).
+
+## Final seminar and pause, 2026-12-14
+
+The numerical result (93) is conditional on the local analytic inputs specified above. The corrected uniform lower bound on \(x+w\) is \(.540\), attained on the closure at \(x=.360,y=.420,w=w_0\). The larger value \(.54375\) would only use \(y=.405\). The integer certificate was evaluated by nested loops over all \(40^4\) cells with positive integer division \((N+B_*-1)\mathbin{\mathrm{div}} B_*\) for the ceiling. M14 (118) and (93) estimate the same oriented count and must not be added.
+
+I independently obtained the same individual-supplement enlargements as G06 (231)〔W04555〕. I checked (230)–(238) there against (184),(186), G/radical (3)〔W04570〕 and I/third §7〔W04796〕. With \(g=1-\alpha-\beta,\ k=u+w-g\), the second region gives \(k<w<(1-k)/3\) and the third gives the interchanged test. The union remains downward closed, so the harmonic Möbius tail is still valid in the principal term. The sign and unit restoration checks pass under those research inputs. In particular the example \((\alpha,\beta;u,w)=(.36,.44;.18,.22)\) really is deleted. The example \((.36,.44;.24,.23)\) remains. No extra gain is available by counting these overlapping deletions twice.
+
+Outstanding work is to bound the full signed total at the fixed even target, including high multiplicities in (92) and the uncovered positive atoms. None of the partial estimates here proves or disproves the frozen scalar. No Lean build, public action or official mutation was performed.

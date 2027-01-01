@@ -1,0 +1,257 @@
+# 06　用有限步逆元近似求出合法补偿的增长因子
+
+主持人新推导。起点为 w03 §14〔W09139〕 和 s08 §13〔W09234〕。两稿用固定参数极限给出超过任意固定倍的代价。这里尝试在有误差时得到随 N 的显式函数。以下为待审稿，尚非冻结结论。
+
+## 1　核心操作
+
+交换复 Banach 代数 \({\cal A}\) 中 \(\|1\|=1\)。半范数 \(p\le\|\cdot\|\) 满足 \(p(ab)\le\|a\|p(b)\)。称 \(A\) 增生若对每一 \(v\ge0\)，\(\|\exp(-vA)\|\le1\)。若 \(A\) 增生、\(B\) 任意，则
+\[
+ p(e^{-A}-e^{-B})\le e^{\|B\|}p(A-B).
+\tag{1}
+\]
+沿 \(e^{-tA-(1-t)B}\) 积分即可。关键是没有 \(\|A\|\)。下面同时保留两份对数导数的代表，一份增生，一份范数小。它们只需在 p 下相近。每次移动中心后，用增生的那份造收缩逆元，用范数小的那份付所有泰勒误差。即使增生代表的全局范数极大也不进入误差。
+
+## 2　带误差的正实延拓引理
+
+\(H(z)\) 在 \([0,T]\) 的单位邻域解析，\(T\ge2\)，\(\|H\|,\|H'\|\le M_0\)，\(M_0\ge2\)。取整数 \(d=\lceil128M_0T\rceil,\ \delta=T/d,\ R=1/(4M_0)\)。
+\(x_i=i\delta,\ m_i=\lfloor m/2^i\rfloor\)，要求 \(m_d\ge100\)。在每个中心使用下面的局部逆元及对数导数
+\[
+ Z_i(u)=(1+J_i(H(x_i+u)-H(x_i)))^{-1}J_i,\qquad
+ B_i(u)=H'(x_i+u)Z_i(u)=\sum b_{ij}u^j,\qquad J_0=1 .
+\]
+一旦 \(\|J_i\|\le1\)，在 \(|u|\le R\) 内 \(\|Z_i\|\le2,\|B_i\|\le2M_0\)。
+
+初值要求有增生 \(A_{0j},\ 0\le j\le m\)，使
+\[
+ p(H(0)-1)\le e^{-m},\quad p(A_{0j}-b_{0j})R^j\le e^{-m}.
+\tag{2}
+\]
+以下各式保留原 Banach 代数的乘法，无需假设半范数 p 本身次乘。
+
+递推
+\[
+ C_i=\sum_{j\le m_i}\frac{\delta^{j+1}}{j+1}A_{ij},\quad
+ J_{i+1}=J_i e^{-C_i},\qquad
+ A_{i+1,k}=\sum_{k\le j\le m_i}\binom jk\delta^{j-k} A_{ij}\quad(k\le m_{i+1}).
+\]
+所有 \(A_{ij},C_i\) 增生，所有 J 收缩。结论是
+\[
+ p(H(x_i)J_i-1)\le e^{-m_i},\quad
+ p(A_{ij}-b_{ij})R^j\le 2M_0 e^{-m_i}.
+\tag{3}
+\]
+
+证。加设 \(m_d\ge100\log(2M_0)\)。归纳取 \(m'=m_i\)。由 \(Z_i'=-Z_i B_i\) 和级数尾界，
+\[
+ Z_i(\delta)=J_i\exp(-\int_0^\delta B_i),\qquad
+ p(C_i-\int_0^\delta B_i)\le 5M_0\delta e^{-m'}.
+\]
+故 (1) 给 \(p(J_{i+1}-Z_i(\delta))\le e^{-m'}\)。又 \(H(x_{i+1})Z_i(\delta)-1\) 为 \(H(x_i)J_i-1\) 乘范数至多 2 的因子。这就给出 (3) 第一式。
+
+把同一个中心平移两次时 \(J\mapsto J/(1+J\Delta H)\) 的增量相加。在 \(|u|\le R/2\) 上两次平移的差恰为 \(J_{i+1}-Z_i(\delta)\) 乘两个逆因子，各范数至多 2。故 \(p(B_{i+1}(u)-B_i(\delta+u))\le4M_0 e^{-m'}\)。取第 \(k\le m'/2\) 个系数并乘 \(R^k/(2M_0)\)，Cauchy 公式付 \(2^{k+1}e^{-m'}\)。平移后前 \(m'\) 阶的旧误差与尾部再分别付
+\[
+ e^{-m'}(1-1/32)^{-k-1},\qquad
+ \sum_{j>m'}2^j 32^{k-j}\le (2/\sqrt{32})^{m'}.
+\]
+因 \(m'\ge100\)，三者合计小于 \(e^{-m'/2}\)，证毕。
+
+## 3　怎样获得带代价的方向估计
+
+在增生元的锥序下，
+\[
+ \sum_{i<d}C_i \succeq
+ \sum_{j\le m_d}\frac{T^{j+1}}{j+1}A_{0j}.
+\tag{4}
+\]
+这是因为只保留原次数 \(\le m_d\) 时每次平移完全精确，删去的各项非负倍乘增生元。若右侧支配 \(vD,\ D=1-U,\ \|U\|\le1\)，则
+\[
+ p(D^r)\le M_0(r/v)^{r/2}+2^r e^{-m_d}.
+\tag{5}
+\]
+确实先由 (3) 插入 \(H(T)J_d\)，再把 \(e^{-vD}\) 的时间分成 r 段。由 Poisson 系数的一次差分，
+\(\|D e^{-sD}\|\le\mathbb E|1-Y/s|\le1/\sqrt{s},\ Y\sim{\rm Pois}(s)\)。
+
+还可用初等插值
+\[
+ p(D)\le 20 r\,p(D^r)^{1/r},\qquad r\ge2 .
+\tag{6}
+\]
+取任意被 p 控制的线性泛函 f，对 \(f(e^{-xD})\) 在 \(0\le x\le h\) 用 r 阶 Taylor 余项，绝对值至多 \(h^r p(D^r)/r!\)。令 \(h=(r/e)p(D^r)^{-1/r}\)，则余项至多 1，零值时任取 h。Taylor 多项式上界为 2，端点导数至多 \(4r^2/h\)。这里的 Markov 界也可直接在 \(\cos(j\pi/(r-1))\) 节点插值，端点处拉格朗日基的导数交错，绝对值和等于 Chebyshev 多项式的端点导数 \((r-1)^2\)，再伸缩区间即可。用 Hahn–Banach 取 f 即得。
+
+## 4　算术版与尺度
+
+\(N\) 为充分大偶数，\(I=[N/3,2N/3]\cap\mathbb Z,\ x+y=N,\ L=\log N,\ W=L^\zeta\)，其中 \(0<\zeta<1\) 固定。令
+\[
+ B=|I|\Sigma(N)/W^2,\quad M_*=|I|\Sigma(N)/L^2,\quad
+ V_s=\mu* n^{-s/W},\quad u(n)=\log(n)/W.
+\]
+在中央单位边给 \(1+\Delta\ge0\)，其余 \(\Delta=0\)。无需表高。记 \(l=\log L\)，
+\[
+ J=l^{1/3},\quad \eta=l^{-1/8},\quad m=\lfloor(\log l)/1000\rfloor,\quad
+ T=10^{-3}\log\log m,\quad b=100\log T/T.
+\tag{7}
+\]
+这些量仅在充分大 N 定义有效。以下 \(d_0>0\) 为任意小的固定常数，\(s=d_0/b\)。两向适用时要用这一个预列的 s。
+
+对两个方向所需的伙伴取 \(g=\Lambda/W\) 和 \(g=V_s/s\)，另列 \(|g|\)。定义
+\[
+ {\cal D}(g)=\sum_{h\le Ne^{-W}}\tau(h)^{32}
+  \sup_{I'\subset I}\left|\sum_{x\in I',\,h\mid x}\Delta(x,y)g(y)\right|.
+\]
+\(I'\) 为区间。分别要求 \({\cal D}(g),{\cal D}(|g|)\le N L^{-20}\)。结论
+\[
+ \frac1B\sum_x\Delta(x,y)\left(\frac{V_s(x)}s+
+ \frac{\Lambda(x)}W\right)g(y)=O(d_0)+o(1).
+ \tag{8}
+\]
+常数不依赖 \(0<d_0\le1\)。只用 \(g=\Lambda/W\) 在第一方向、\(g=V_s/s\) 在交换后的第二方向，即得
+\[
+ \frac{1}{s^2 B}\sum_x\Delta(x,y)V_s(x)V_s(y)=
+ \frac1B\sum_x\Delta(x,y)\frac{\Lambda(x)\Lambda(y)}{W^2}
+ +O(d_0)+o(1).
+\tag{9}
+\]
+
+若另知大素幂项可忽略且 \(\sum|\Delta|1_P(x)1_P(y)\ll M_*\)，令 \(\theta=\sum\Delta1_P(x)1_P(y)/M_*\)，则 (9) 右首项为 \(\theta+o(1)\)。例如 w03 §13〔W09139〕 的相应假设即可。若 \(|\theta|\ge c>0\)，事前依 c 取足够小 \(d_0>0\)，由 \(|V_s|\le1\)
+\[
+ \sum|\Delta|\gg_c B(T/\log T)^2 .
+\tag{10}
+\]
+下文证明 (8)。这里的增长至少达到 \((\log_4 L/\log_5 L)^2\)，下标指迭代次数。该式是条件性检验对改量的限制，不是单位表关于独立中心的逐 N 定价。
+
+## 5　整数代数
+
+\(w(n)=\prod_{p\mid n,\,p>2}(p-1)/(p-2)\)。在 \(u(n)\le J\)、每枚素因子 \(u(p)\ge\eta\) 的整数上作截断 Dirichlet 卷积。向量 \(a\) 只支撑于这些整数中的素数幂时称字母，取范数
+\[
+ |a|_*=\sum_n\frac{|a(n)|w(n)}n e^{\eta u(n)}+
+ \eta^2\max_{p^j}\frac{|a(p^j)|}{u(p)}.
+\]
+
+一般元素 P 以有限个字母乘积的线性组合表示，空积为单位，对各项取系数绝对值乘各字母范数的积，和的下确界为范数 \(\|P\|\)。截断是按除数封闭的商，乘法结合。此范数次乘且由 w 的次乘性支配第一项，有限维完备。每个范数一以下元素满足
+\[
+ \sum_n |P(n)|w(n)e^{\eta u(n)}/n\le1,\qquad
+ |P(n)|\le(1+J\eta^{-2})^{J/\eta}=L^{o(1)} .
+\tag{11}
+\]
+事实上至多有 \(J/\eta\) 个字母。对固定 n，每一位置可用的全部字母值绝对和至多 \(\eta^{-2}\sum_{p^j\mid n}u(p)\le J\eta^{-2}\)。这里未把同一素数幂误当成不同素数。
+
+置 \(\lambda(P)=B^{-1}\sum_x\Delta(x,y)g(y)(P*V_1)(x)\)，括号还原普通整数卷积。若 \(c_n\ge0\) 支撑于 \(u(n)\le 2l^2\)，且 \(c_n\ll L^{o(1)}\tau(n)^4\)，则
+\[
+ \frac1B\sum_x |\Delta|\,|g(y)|\sum_{n\mid x} c_n |V_1(x/n)|
+ \ll \sum_n\frac{c_n w(n)}n+L^{-10}.
+\tag{12}
+\]
+
+证明。对 \(t=x/n\)，用 \(\prod_{p\mid t,\,p\le e^W}u(p)\) 上盖 \(|V_1(t)|\)。每个质数以概率 \(1-u(p)\) 纳入筛根，应用 frc02 的分段 Bonferroni〔W09060〕 §3 并取期望。第 j 段 \(2^{-j-1}<u(p)\le2^{-j}\)，命中数 z 用 \(\sum_{i=0}^{2j+2}(-1)^i\binom zi\) 上盖不命中指示，再逐段相乘。全多项式非负，每个模的系数模长至多 1，支撑 \(d\le e^{8W}\)。
+
+用 \(2+\Delta\) 代 \(|\Delta|\)，合并至 \(h=nd\le Ne^{-W}\) 后，模系数至多 \(L^{o(1)}\tau(h)^5\)，增量由 \({\cal D}(|g|)\) 支付。单位项中 \(g=V_s/s\) 在 y 侧用同样上筛，改 W 为 \(W/s\) 后再除 s。对 \(g=\Lambda/W\) 可删大素幂 \(O(N^{1/2+o(1)})\) 笔，再以筛限 \(N^{1/100}\) 的同类素数上筛乘 \(L/W\) 代替。
+
+在 t 的坐标上要求 \((t,N)=1\)，并令 \((n,N)=1\)。两根不同且 \(p\nmid nN\) 时的联合 CRT 概率逐格至多为相互独立的 \(1/(p-1)\) Bernoulli 概率的 \((p-1)^2/(p(p-2))\) 倍。\(p\mid n\) 时 y 避根免费，t 仍付普通 \(1/p\)。\(p\mid N\) 先留单位率 \(\varphi(N)/N\)，免两次筛。各段整筛相对代价 \(1+O(C^{2j+3}/(2j+3)!)\) 由下一项 Bonferroni 界得，因为段内命中率和绝对有界。
+
+由 \(\sum_{p\le e^W}u(p)/p\ll1\) 及 Mertens，两个通过率含 g 的比例常数后分别为至多 \(O((N/\varphi(N))/W)\)、\(O(w(n)(N/\varphi(N))/W)\)。故单位主项 \(O(Bw(n)/n)\)，CRT 取整总费 \(O(N^{.08+o(1)})\)，证成 (12)。因此 \(p(P)=C^{-1}\sup_{\|Q\|\le1}|\lambda(PQ)|\) 在常数 C 足够大时满足 §1 假设。
+
+另有 \(\sum_x|\Delta||g(y)|\tau(x)^3\ll N L^{O(1)}\)。对均匀随机 \(d\mid x\)，\(\mathbb E(1/\tau(d))\le\tau(x)^{-1/4}\)，因为调和和 \(\sum_{j\le k}1/j\le k^{3/4}\)，可由 \(k=1,2\) 后积分递推。故对 \(\tau(x)\) 足够大，至少四分之一除数同时 \(d\le\sqrt x,\ \tau(d)\ge\tau(x)^{1/8}\)。于是 \(\tau(x)^3\ll\sum_{d\mid x,d\le\sqrt x}\tau(d)^{24}\)。用 \(2+\Delta\)、\({\cal D}(|g|)\) 及固定除数矩即得。
+
+## 6　整形与原始乘法的比较
+
+\(\Pi\) 只取 §5 的整数，作从普通卷积到上述代数的商映射。令
+\[
+ Y_\psi=(\mu \exp(-u))*\psi(u),\qquad
+ M_z=\Pi Y_{\exp(-z\,\cdot)},\qquad
+ H(t)=\Pi Y_{\chi(v)(e^{-(1-t)v}-1)/(1-t)}.
+\]
+\(\chi\) 为实光滑紧支，支撑 \([-1,3]\)，在 \([0,2]\) 为 1。
+
+\(H(1)= -\Pi Y_{\chi v}\)。逐点精确
+\[
+ Y_\psi*V_1=\mu*\psi(u),\qquad
+ M_z=\exp_*\left(\left[\frac{e^{-zu(p^a)}-e^{-u(p^a)}}a\right]_{p^a}\right).
+\tag{13}
+\]
+后一式取商中允许的素数幂作字母，由形式幂级数得出。特别 \(M_1=1\)。
+
+对 \(z=1+i\xi\)，(13) 的字母范数至多 \(C+2\log(2+|\xi|)\)。一阶的和由 \(\sum_p p^{-1} e^{-(1-\eta)u(p)}\min(2,|\xi|u(p))\) 加 \(O(1)\) 上盖，在 \(u(p)=1/(2+|\xi|),1\) 切开，用 Mertens 即可。幂 \(\ge2\) 的总和有界，最大值项至多 \(2\eta\)。故 \(\|M_z\|\ll(2+|\xi|)^2\)。在全整数带权和范数 \(\sum |a(n)| w(n)e^{\eta u(n)}/n\) 下，不取 \(\Pi\) 的同式也成立。只留含 \(u(p)<\eta\) 的项，范数再乘 \(O((1+|\xi|)\eta)\)。确实在指数级数中点名一枚这样的字母，其质量至多 \(C|\xi|\sum_{u(p)<\eta} u(p)/p\ll|\xi|\eta\)，含该 p 的所有高次幂也由同一和控制。
+
+于是对固定支撑 \([-1,3]\) 的光滑 \(\psi\)，写 \(e^v\psi(v)\) 的 Fourier 反演，以上三界依次为 \(O(\|\psi\|_{C^6}), O(\|\psi\|_{C^6}), O(\eta\|\psi\|_{C^6})\)。特别对全复平面有 \(\|H(t)\|+\|H'(t)\|\ll e^{6|t|}\)，可取 \(M_0=e^{10T}\)。对 \(\psi(v)=e^{-zv}\)，若 \(|z-1|\le1/2\) 或 \(z\in[\epsilon,s]\) 为实数、\(\epsilon>0\) 固定，用 (13) 的全整数版本。三界为 \(O_\epsilon((1+s)^C),O_\epsilon((1+s)^C),O_\epsilon(\eta(1+s)^C)\)，因一阶和用 \(\min(2,(1+s)u)e^{-\min(\epsilon,1/2)u}\) 上盖。
+
+所以上述 \(\psi\)（紧支者的 \(C^6\) 范数暂取有界）及 \(\|P\|\le1\) 有
+\[
+ \lambda(P\,\Pi Y_\psi)=
+  \frac1B\sum_x\Delta(x,y)g(y)(P*\mu*\psi(u))(x)+O_\epsilon(\eta^{1/2}).
+ \tag{14}
+\]
+确实把 \(Y_\psi\) 展开作全卷积，将因投影丢失的 \(P*Y_\psi\) 系数取绝对值。在 \(u(n)\le2l^2\) 内由 (11) 逐点至多 \(L^{o(1)}\tau(n)^2\)，有 \(u(n)>J\) 或存在小素数，故 (12) 及上述全整数估计给 \(O_\epsilon((e^{-\eta J}+\eta)(1+s)^C+L^{-10})\)。在其外 \(Y_\psi(n/d)\ll_\epsilon\tau(n)e^{-c_\epsilon l^2}\) 对 \(u(d)\le J\) 成立，故 §5 末的三次矩足够。
+
+在 (14) 右侧可撤去 \(\chi\)。差只支撑于 \(x/h\ge e^{2W}\)，合并到 \(h\mid x\) 的系数 \((P*\mu)(h)\) 至多 \(L^{o(1)}\tau(h)\)，核总变差连上界至多 \(O(L)\)，由 \({\cal D}(g)\) 支付。常数核 1 的卷积为 \(P(x)=0\)。由此
+\[
+ \sup_{|t|\le1/2}p(H(t)-M_{1-t}/(1-t))\ll\eta^{1/2}.
+\tag{15}
+\]
+
+对 \(t=1-\epsilon,\ 0<\epsilon<1/2\) 固定也有同界，常数可依赖 \(\epsilon\)。另外
+\[
+ \lambda(H(1))=-B^{-1}\sum_x\Delta g(y)\Lambda(x)/W+o(1),\quad
+ \lambda(M_s)=B^{-1}\sum_x\Delta g(y)V_s(x)+o(1).
+\]
+后式直接用 (14)，不引入增长的负实轴截断。
+
+## 7　把正半轴系数交给有限步引理
+
+记 \(v=u(p^a)\)。由 (13)，\(Q(t)=M_{1-t}/(1-t)\) 的对数导数 \(Q'(t)Q(t)^{-1}\) 在零点的 j 次系数是 \(1+G_j\)，其中
+\[
+ G_j(p^a)=u(p)e^{-v}v^j/j!,\qquad 0\le j\le m.
+\]
+这些是正字母。注意加号。取 \(\alpha_j=|G_j|_*\)。统一有
+\[
+ |\alpha_j-1|\ll(m+1)\eta,\qquad A_{0j}=\alpha_j\,1+G_j\ \text{增生}.
+\tag{16}
+\]
+后者因为 \(\|G_j\|\le\alpha_j\)。
+
+为使下文拆字母后仍有足够的纯标量，统一将 \(\alpha_j\) 改为范数第一项再加 \(4\eta^2\)。因 \(e^{-v}v^j/j!\le1\)，仍得增生。第一项中 \(a\ge2\) 及 \(w(p)-1\) 均可付 \(O(1/W)\)。用 \(\sum_{p\le e^{h W}}\log p/p=hW+O(1)\) 分部即得
+\[
+ \int_\eta^J e^{-(1-\eta)v}v^j\,dv/j!+O(1/W)
+ =(1-\eta)^{-j-1}+O(\eta+e^{-J/3}+1/W).
+\]
+求积函数单峰且一致有界，故 (16) 成立。
+
+在 \(|t|\le1/2\)，\(\|Q(t)\|\) 和 \(\|Q(t)^{-1}\|\) 都有绝对上界，由 (13) 的正负两种指数。故 Cauchy 取导和 (15) 在 \(|t|\le R\) 给出
+\[
+ p(B_0(t)-Q'(t)Q(t)^{-1})\ll\eta^{1/2}.
+\]
+具体将 \(Z_0-Q^{-1}\) 写为 \(Z_0(Q-1-H+H(0))Q^{-1}\)。这只用了 p 的模性质。再用 Cauchy 取系数，\(\eta^{1/2}+O((m+1)\eta)=o(e^{-m})\)，所以 (2) 成立。由于 \(d\ll T e^{10T}=o(\log m)\)，\(m_d\ge\sqrt m\)，(3)–(6) 可用。
+
+## 8　定价与回收
+
+对任意固定 \(0<\epsilon<1/2\)，令 \(\epsilon\le q\le s=d_0/b\)。在允许的素数幂上置
+\[
+ G(q)=[u(p)e^{-qv}],\quad D(q)=q^{-1}1+G(q),\quad
+ C(q)=G(q)1_{b\le v\le T},\quad \beta=|C(q)|_* .
+\]
+有 \(T^{-2}\le\beta\ll_\epsilon1\)，下界用 \([b,2b]\) 的素数和 \(e^{-2bs}\ge e^{-2}\)。且 (4) 的右侧在锥序下支配
+\[
+ T^{40}(\beta\,1+C(q)).
+\tag{17}
+\]
+
+事实上对应字母和除以 \(u(p)\) 为
+\[
+ e^{-v}\sum_{j\le m_d}\frac{T^{j+1}v^j}{(j+1)!}
+ \ge \frac{e^{(T-1)v}}{2v}\ge T^{40}\qquad (b\le v\le T),
+\]
+因 \(m_d\gg T^3\)，指数级数的余尾小于一半。故逐点减去后仍非负。范数的第一项完全可加，最大项的额外预算 \(4\eta^2\sum T^{j+1}/(j+1)\) 至少覆盖原字母和的最大项以及 \(T^{40}\eta^2\)。这就严格给出 (17)。取 \(U=-C(q)/\beta,\ r=\lceil T\rceil\)。由 (5)–(6)、\(v_0=\beta T^{40}\ge T^{38}\)、\(M_0^{1/r}\le e^{10}\)，
+\[
+ p(\beta\,1+C(q))\ll_\epsilon T^{-15}.
+\]
+
+用 (16) 的分部法，完整 \(\|G(q)\|\le |G(q)|_*\le(q-\eta)^{-1}+O(1/W+\eta^2)\)，
+\[
+ |\beta-1/q|+\|G(q)-C(q)\|\ll_\epsilon b .
+\]
+两段遗漏用 \(\int_0^b1\,dv+\int_T^\infty e^{-\epsilon v/2}dv\) 支付。故 \(p(D(q))\ll_\epsilon b\)。当 \(q\ge1\) 时所有常数可取 \(\epsilon=1/2\) 一致。
+
+最后 \(K(q)=M_q/q,\ K(1)=1,\ K'(q)=-D(q)K(q)\)。在 \([\epsilon,1]\) 有 \(\|K\|\ll_\epsilon1\)，在 \([1,s]\) 上
+\[
+ \|K(q)\|\le\exp\int_1^q(|G(v)|_* -1/v)\,dv\le 2
+\]
+对充分大 N 成立，因 \(\eta+\eta^2s+s/W=o(1)\)。故 \(p(K(s)-1)\ll s b=d_0,\ p(K(\epsilon)-1)\ll_\epsilon b\)。用 (15) 和 \(\|H(1)-H(1-\epsilon)\|\ll\epsilon\)，先固定 \(\epsilon\) 令 N 趋于无穷，再令 \(\epsilon\downarrow0\)，得 \(p(H(1)-1)=o(1)\)。由 \(|\lambda|\le C p\)，代回 §6 末即为 (8)。证毕。

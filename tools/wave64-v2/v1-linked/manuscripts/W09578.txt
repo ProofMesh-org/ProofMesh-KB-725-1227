@@ -1,0 +1,111 @@
+# frg01 补篇　标准交叉代价下的最省共同波动和真实联合判据
+
+以下沿用 `frg01.md` §§2–4 的记号。真实输入是 R5 截顶较小短标签的 SS、相同商区间的 SP 和各自的 \(g,Y_i,W_i,I_i\)。\(X=D_S/Y_S,\ Z=D_P/Y_P\)，\(d\nu=fv\,dx,\ r=1/v,\ t=\log((1-\max(x,.4))/\max(x,.4)),\ s=\sqrt t\)。先取固定内距，最后取尽。写
+\[
+ J=\int s\,d\nu,\quad
+ E_N=I_S B_S+I_P B_P,\quad
+ M_N^\times=\frac1M\sum_{k:g>0}
+ \frac{g(D_S-Y_S)(D_P-Y_P)}{\sqrt{W_SW_P}} .
+\]
+端点不丢质量。确实 (5) 的正部选择器界乘 \(D_i/W_i\ll L^{O(1)}\) 后可忽略。其余 \(D_i^2\) 用 \(4Y_PD_i\) 控制（先保留 \(C_\epsilon\)），再用混合一阶，除去 \(M\) 后相应积分由常数乘 \(fv\) 支配，因 \(Y_i/(Y_i+Y_0/L)\le1\)。中心平方同理，交叉尾用柯西。故弱极限上
+\[
+ E=\int E_x[t(X-1)^2+(Z-1)^2]\,d\nu,\quad
+ M^\times=\int sE_x[(X-1)(Z-1)]\,d\nu . \tag{J1}
+\]
+
+## 1　四点反测在实际两支权下的最小费用
+
+本节给定一项**额外的模型条件**。令每个 \(x\) 上标记 \(L_0=\pm1\) 等概率，规定 \(E[X\mid x,L_0]=1-\theta L_0,\ E[Z\mid x,L_0]=1+\theta L_0\)，\(|\theta|\le.4\)，且只给 \(M^\times=0\)。允许非负行质量在三角形 \(tX+Z\le4\) 内细分。则
+\[
+ \boxed{\min E=\theta^2(I_S+I_P+2J).} \tag{J2}
+\]
+证明。设去掉条件均值的残差为 \(R,S\)，则 \(\int s E_x(RS)d\nu=\theta^2J\)。由 \(tR^2+S^2\ge2sRS\) 得下界。反向在每层取 \(S=sR,\ E R^2=\theta^2/s\)，此时每层交叉均被补齐。记均值 \(u,v'\)，余量 \(H=4-tu-v'\)。`frg01.md` §2 给该直线上的最大正协方差
+\[
+ H\min(su,v')/(t+s)\ge
+ (4-1.4(1+.406))\frac{.6}{1+\sqrt{.406}}>.74>.16.
+\]
+故每层两点分布可行。这样 \(t\) 很小时允许 \(R\) 变大，代价仍可积。这是放宽表的可达性，未声称极值由单位权素数表示达到。
+
+原来的等幅四点构造耗费 \(2\theta^2(I_S+I_P)\)，比 (J2) 多 \(\theta^2\int(1-s)^2d\nu\)。数值 \(J\simeq1.37016,\ I_S\simeq.69760,\ I_P\simeq3.43651\)，最优值约为原值的 .8314，节省约 16.85%。点对点的等号方向已经改变。给定 \(m\ge0\) 且只要求 \(M^\times\ge-m\) 时，把 \(\theta^2J\) 换成 \((\theta^2J-m)_+\) 即得额外代价的一半，每层同比缩小方差实现。`frg01_table.md` 和 `frg01_simple.md` 的真实改权表不强制这对等幅条件均值，不能生搬 (J2)。
+
+## 2　真素商联合响应，不假设 Liouville 均值
+
+仍记 \(a,b'\) 为两支在素商上的相对偏差，令 \(u=rs a,\ w=rb'\)。由原一阶估计，素商概率 \(\pi=1/(1+v^2)\)，其余行的偏差为 \(-r^2 a,-r^2 b'\)。于是 \(\int su\,d\nu=\Delta_S,\ \int w\,d\nu=\Delta_P\)。根据两类条件均值的非负性和共同上界，必有
+\[
+ -rs\le u\le s/r,\qquad -r\le w\le1/r,\qquad
+ -(3-t)/r\le su+w\le r(3-t).
+\]
+以 \(\mathcal K_x\) 记该多边形。取 \(|l|<1\)，\(Q=1-l^2\)，\(q_l(u,w)=u^2+w^2+2luw\)。条件 Jensen 给
+\[
+ E+2lM^\times\ge\int q_l(u,w)d\nu .
+\]
+条件均值分层后恰付 \(r^2=\pi/(1-\pi)\)，上式没有再用一次三角不等式。对任意对偶系数 \(A,B\)，令 \(z=(z_1,z_2)=((As-lB)/Q,(B-lAs)/Q)\)，有
+\[
+ E+2l M^\times\ge
+ 2A\Delta_S+2B\Delta_P-
+ \frac{A^2 I_S+B^2 I_P-2lABJ}{Q}
+ +\int\operatorname{dist}_{q_l}^2(z,\mathcal K_x)\,d\nu . \tag{J3}
+\]
+这是在每个 \(x\) 配方。若将 \(z\) 对该度量投影到 \(\mathcal K_x\) 得到的两响应恰等于指定值，则投影给精确最小值。令两类行在各自条件均值处恒等即达，适用范围仅是该一阶与三角形放宽模型。若另给出逐 \(x\) 的混合矩，则还需按主稿 (6) 计入类内费用。
+
+### 2.1　同一偶数上两项同时失败的明确成本
+
+若 27305a 和 SP 在同一无穷偶数列上都失败，则
+\[
+ \Delta_S\ge(.378v_0-K)/2,\qquad \Delta_P\ge.64v_0-\log 2,\qquad v_0=4e^{-2\gamma}.
+\]
+取 \(A=.09,\ B=.0457,\ l=.73,\ h=.11,\ c_0=2.02\)。在 \(0\le r\le h\) 有 \(s\le c_0r\)，因为 \(t=2\operatorname{atanh}(2r^2/(1-r^2))\) 在该小段上成立且 \(\operatorname{atanh}y\le y/(1-y^2)\)。令 \(p(r)=lB-Ac_0r-Qc_0r^2\)，则 \(p(h)=.0019461418>0\)。用半平面 \(u\ge-rs\)，并把 \(q_l\) 写成 \(Q u^2+(w+lu)^2\)，在该段得平方距离至少 \(p(r)^2/Q\)。
+
+在更短的段 \(0\le r\le B/3\)，再用 \(w\le3r\)。矩形 \(u\ge-rs,\ w\le3r\) 上的最近点是 \((-rs,3r)\)。确实在该顶点，\(q_l((u,w)-z)/2\) 对第一变量导数为 \(3lr-(A+r)s\ge0\)，对第二变量为 \(3r-lrs-B\le0\)，故凸性给最小。平方距离在原 \(Q(-rs-z_1)^2\) 之外至少再付 \((B-3r)^2\)，没有重复使用同一项。由 \(d\nu/dr\ge8\) 得
+\[
+ \int\operatorname{dist}_{q_l}^2(z,\mathcal K_x)d\nu
+ \ge \frac{8}{Q}\int_0^h p(r)^2dr +\frac{8B^3}9 .
+\]
+合并 (J3) 即
+\[
+ \boxed{\liminf_{\rm 同失守列}
+ \big(I_S B_S+I_P B_P+1.46M_N^\times\big)>.0086246 .} \tag{J4}
+\]
+这是**两项在同一 \(N\) 失守**的成本，不能把分别失守的不同子列拼起来。若另有 \(M_N^\times\le0+o(1)\)，总能量本身须超过 .0086246；各自直接柯西相加只得约 .006006。若不给任何混合信息，(J4) 仍是独立的联合正二矩判据。由 \(X,Z\ge0,\ tX+Z\le4\)，
+\[
+ (sX)^2+Z^2+2l sXZ\le4(X+Z)
+\]
+可由凸函数在三角形三个顶点的仿射上盖得到。中心化后给
+\[
+ \limsup(E_N+1.46M_N^\times)\le7I_P-I_S-1.46J<21.359.
+\]
+因此有独立算术上价，但与 (J4) 相距极远。它尚不能证明两项不同时失守，更不能据此得到两个单项结论。
+
+### 2.2　数值核验
+
+取主稿 §4.1 的有理夹逼，另用 \(\log(4/3)>.287682\)，由 \(2\operatorname{atanh}(1/7)\) 截至第 9 次即可。下列夹界足够。
+\[
+  .69758<I_S<.69761,\quad 1.3701<J,\quad I_P<3.436511 .
+\]
+配方中除距离之外的三项合计 \(>.0076630171\)，\(8\int_0^h p^2/Q>.0008768297\)，\(8B^3/9>.0000848390\)，故有 (J4)。以 `frg01_tail.md` 的整数代码为底，仅将 \(T\) 第一行改为
+
+~~~python
+h=min(2*r*r*c//(c*c-r*r),c//5)
+~~~
+
+取 \(n=65536\)，沿用同一 \(lo,hi,c\)。用以下代码夹住积分，递增性和误差同补篇，开方用整数下取整。
+
+~~~python
+from math import isqrt
+def W(r,z):
+    return 8*z*c**4//((c*c+r*r)*(c*c-3*r*r))
+r0=[i*lo//n for i in range(n)]
+r1=[(i*hi+n-1)//n for i in range(1,n+1)]
+Jlo=F(lo*sum(W(r,isqrt(c*T(r))) for r in r0),n*c*c)
+Slo=F(lo*sum(W(r,T(r)) for r in r0),n*c*c)
+Shi=F(hi*sum(W(r,T(r)+100)+1 for r in r1),n*c*c)
+assert F('.69758')<Slo<Shi<F('.69761') and F('1.3701')<Jlo
+A,B,l,h,c0,v0,two,t43,I_S,I_P,J=map(F,'.09 .0457 .73 .11 2.02 1.260946 .6931472 .287682 .69761 3.436511 1.3701'.split())
+Q=1-l*l
+base=A*(F('.378')*v0-two**2+t43**2)+2*B*(F('.64')*v0-two)-(A*A*I_S+B*B*I_P-2*l*A*B*J)/Q
+p=[l*B,-A*c0,-Q*c0]
+d=8/Q*sum(a*b*h**(i+j+1)/(i+j+1) for i,a in enumerate(p) for j,b in enumerate(p))
+assert sum(a*h**i for i,a in enumerate(p))>0
+assert base+d+8*B**3/9>F('.0086246')
+assert 7*I_P-F('.69758')-2*l*J<F('21.359')
+~~~

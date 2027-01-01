@@ -1,0 +1,104 @@
+"""Finite examples in the parity reader. Python 3.11+, standard library only.
+This checks arithmetic and finite cases. No asymptotic statement is tested.
+"""
+from fractions import Fraction as F
+from math import isqrt
+import hashlib
+
+
+def require(ok, title):
+    if not ok:
+        raise ValueError(title)
+
+
+def prime_table(end):
+    is_prime = [False, False] + [True] * (end - 1)
+    for n in range(2, isqrt(end)+1):
+        if is_prime[n]:
+            for v in range(n*n, end+1, n):
+                is_prime[v] = False
+    return is_prime
+
+
+def rough_table():
+    """Independent check by crossing off multiples in the central interval."""
+    prime = prime_table(4000)
+    rows = []
+    for n in range(200, 4001, 2):
+        lo, hi = (n+2)//3, (2*n)//3
+        allowed = set(range(lo, hi+1))
+        for p in range(2, 17):
+            if p**3 <= n and prime[p]:
+                allowed.difference_update(range(p, hi+1, p))
+        result = [0, 0, 0, 0]
+        for a in allowed:
+            b = n-a
+            if b in allowed:
+                result[2*int(not prime[a])+int(not prime[b])] += 1
+        require(result[1] == result[2], "reflection")
+        if n == 1000:
+            require(result == [18,6,6,2], "central count")
+            require(19*23 == 437 and 437+563 == 443+557 == n, "two examples")
+            require(all(prime[x] for x in (19,23,443,557,563)), "prime factors")
+        rows.append([n] + result)
+    return rows
+
+
+def main():
+    rows = rough_table()
+    serial = "".join(",".join(map(str, row))+"\n" for row in rows).encode()
+    print("1   Even N from 200 to 4000:", len(rows), "cases. N=1000:", rows[400][1:])
+    print("    CSV SHA-256", hashlib.sha256(serial).hexdigest())
+
+    limits = [80000,109000,79500,378000,460000,640000,1750000]
+    lower = [94825,110592,79975,381612,476596,644615,1766145]
+    gaps = [b-a for a,b in zip(limits, lower)]
+    require(gaps == [14825,1592,475,3612,16596,4615,16145], "scaled gaps")
+    require(all(x>0 for x in gaps), "model gaps")
+    print("2   Weighted model only. Gaps in millionths:", gaps)
+
+    for a in range(-100,101,5):
+        t = F(a,100)
+        w = 1-t, 1+t
+        D, J1, J2 = abs(sum(w)-2), abs(w[0]-w[1])/2, (w[0]-w[1])**2/2
+        change = w[1]-1
+        require(D == 0 and J1 == abs(change) and 2*J2 == (2*change)**2, "two cells")
+    print("3   Two cells: 41 shifts. Both bounds attained.")
+
+    checks = 0
+    for x in range(50,101,5):
+        for y in range(0,31,5):
+            f,e = F(x,100), F(y,100)
+            a,b = f+e,f-e
+            require((a+b)/2 == f and (a-b)/2 == e and b>=0, "layers")
+            checks += 1
+    print("4   Paired layers:", checks, "cases.")
+
+    count = 0
+    for i in range(1,61):
+        for j in range(50,101):
+            b,h = F(i,100), F(j,100)
+            bound = (max(F(0), h-1+b)**2)/h
+            require(bound == F(max(i+j-100,0)**2,100*j), "bound")
+            require(0<=bound<=h and (h<=1-b) == (bound==0), "threshold")
+            if (i,j)==(25,95):
+                require(bound==F(4,95), "example 4/95")
+            count+=1
+    print("5   Necessary lower bound:", count, "input pairs. Example: 4/95.")
+
+    for x in range(11):
+        pairs = [(10-x,x),(x,10-x)]
+        A = sum((a+b)**2 for a,b in pairs)
+        B = sum((a-b)**2 for a,b in pairs)
+        product = sum(a*b for a,b in pairs)
+        require(A == 200 and A-B == 4*product and B == 2*(10-2*x)**2, "overlap")
+    print("6   Row overlap: all 11 allocations. A-B = 4 sum(d1*d2).")
+
+    J,A,D = F(381,1000), F(404,1000), F(187,1000)
+    require(J+D==F(568,1000) and 2*A+D==F(995,1000)
+            and F(7,32)+J+A+5*D==F(193875,100000), "parameter box")
+    print("    Parameter arithmetic matched. No pointwise prime estimate verified.")
+
+
+if __name__ == "__main__":
+    main()

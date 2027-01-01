@@ -1,0 +1,116 @@
+# FABLE Seat #5 — 386 Vol-III tools for fixed-even-N Goldbach / `27305a`
+
+> **STATUS: PRELIMINARY (coordinator-only draft, written while the six subagents are still running).**
+> This version contains only material the coordinator derived and checked directly from the dossiers.
+> It will be replaced by the full verified report once S1–S6 return. Nothing here is a claim about `27305a` itself:
+> the per-even-N proof count remains **0/7**, exactly as in the dossiers.
+
+Inputs read (read-only): the five `386深度研习_20261220` chapters 00–04, the three `BSD386_20261220` chapters 00–02,
+`r5/SUMMARY.md`, `STALLED_OR_OPEN_LEADS.md`, plus the cited sources `校订/S22.md`, `对读校订/C01.md`, `史料复核/Y03.md`,
+V3 `proofs/L9.md`, `L10.md`, `L11.md`, `T25b.md`, and KB entries K211 / O114.
+
+---
+
+## 0. One-paragraph bottom line (preliminary)
+
+The three Vol-III mechanisms (pre-priced perturbation family `J_b`, shared-row conditional mean, doubling with quadratic
+deficit) are all *abstractly* portable — each has a short, fully rigorous abstract form (Lemmas A–D below). What does
+**not** port is the one input that makes each of them bite in Vol III: an inequality with independently computed cost that
+holds for a *complete* family of tests living on the same sample space as the unknown. In the fixed-N setting the family of
+tests whose cost is computable in advance is a proper closed subspace `T` (tests whose correlation with true prime counts is
+known), the unknown excess lives in `T^⊥`, and each adapted tool collapses to a statement already in the dossiers:
+`J_b` → Cauchy–Schwarz in `T^⊥` (the R5 centre selection is already the exact optimum, Lemma B); shared row → the trivial
+identity for a deterministic row, or a self-referential bound (Lemma C); lossy doubling on K211 → sits *exactly* on the
+critical line `λ = 2κ` for every value of the excess (Lemma D′). The R5 `~1,431×` gap factorises exactly as
+`2.97194 × (1−t)/t × γ^{-2}` and the first factor is the two-dimensional upper-sieve (parity) constant `4 − 2 + 1`.
+
+---
+
+## 1. PROVED (coordinator-verified; elementary, complete proofs)
+
+### Lemma A — complete-family elimination (abstract form of Vol III (10.89))
+Let `μ` be a finite measure, `s ∈ L²(μ)`, `β > 0`, `𝒯 ⊂ L²(μ)` any set of "tests", and `X, L_* ∈ ℝ`. If
+`X + β‖s + b‖² ≥ L_*` for every `b ∈ 𝒯`, then `X ≥ L_* − β·dist(−s, 𝒯)²`. This is sharp: for the same `s, 𝒯, L_*` the value
+`X := L_* − β·dist(−s,𝒯)²` satisfies every hypothesis. In particular `X ≥ L_*` follows **iff** `−s ∈ closure(𝒯)` (as far
+as this family of inequalities is concerned).
+
+*Proof.* Take the infimum over `b ∈ 𝒯` of the left side. Sharpness: `‖s+b‖² ≥ dist(−s,𝒯)²` for all `b ∈ 𝒯`. ∎
+
+*Vol III instance.* `μ = R dP`, `s = s_12`, `𝒯` = all bounded simple functions (dense), realised by
+`J_b = [[|b|, b],[b, |b|]] ⪰ 0` (eigenvalues `0, 2|b|`; it is the minimal-trace PSD matrix with off-diagonal `b`, since
+`d_1 d_2 ≥ b²` forces `d_1 + d_2 ≥ 2|b|`). The diagonal cost cancels exactly between the two sides of (2), so the family
+of inequalities depends on `J'` only through `b`, and `b` is unconstrained. That *completeness* is the whole content.
+
+### Lemma B — a pre-priced family can never beat projection (optimality of the R5 centre selection)
+Let `ℋ` be a real Hilbert space, `T ⊂ ℋ` a closed subspace ("priced tests": `⟨P,t⟩` and `⟨D,t⟩` are known for `t ∈ T`),
+and `P, D ∈ ℋ`. For all centres `z, φ ∈ T`,
+`⟨P,D⟩ = ⟨z,D⟩ + ⟨P,φ⟩ − ⟨z,φ⟩ + ⟨P−z, D−φ⟩ ≤ ⟨z,D⟩ + ⟨P,φ⟩ − ⟨z,φ⟩ + ‖P−z‖·‖D−φ‖`,
+and the right side is minimised exactly at `z = P_T`, `φ = D_T`, with minimum `⟨P_T,D_T⟩ + ‖P_⊥‖·‖D_⊥‖`.
+Moreover this value is the exact supremum of `⟨P′,D′⟩` over all pairs with the same priced data
+(`P′_T = P_T`, `D′_T = D_T`, `‖P′‖ = ‖P‖`, `‖D′‖ ≤ ‖D‖`) whenever `T^⊥ ≠ 0`.
+
+*Proof.* Put `a = P_T − z`, `b = D_T − φ` (both in `T`). The right side equals
+`⟨P_T,D_T⟩ − ⟨a,b⟩ + √(‖P_⊥‖²+‖a‖²)·√(‖D_⊥‖²+‖b‖²) ≥ ⟨P_T,D_T⟩ − ⟨a,b⟩ + ‖P_⊥‖‖D_⊥‖ + ‖a‖‖b‖ ≥ ⟨P_T,D_T⟩ + ‖P_⊥‖‖D_⊥‖`
+(Cauchy–Schwarz in `ℝ²`, then in `T`), with equality at `a = b = 0`. For sharpness pick a unit `e ∈ T^⊥` and
+`P′ = P_T + ‖P_⊥‖e`, `D′ = D_T + ‖D_⊥‖e`. ∎
+
+*Reading for R5 (`对读校订/C01.md` §2).* With `ℋ = L²(g_I)`, the first factor `Σ W g (P − z)²` is computable for every priced
+`z` because `P² = P` and `g P = P`; `(1−2z)/log k + δz² = δ(z − 1/c)² + (1 − 1/c)/log k` with `c = δ log k` is the pointwise
+form of `‖P − z‖² = ‖P_⊥‖² + ‖P_T − z‖²` for `T ∋` constants, and `z = 1/c` is the projection. Lemma B says the remaining
+factor `‖D_⊥‖² = Q′ − P′` (the same-column double-hit overlap) cannot be reduced by *any* further choice of centre or of
+priced perturbation: re-choosing the centre "cannot be deducted a second time" is a theorem, not just an observation.
+
+### Lemma C — shared-row decorrelation, and what it cannot do
+(i) Let `X ∈ L²` and `V_1,…,V_k ∈ L²` be pairwise uncorrelated with common mean `m` and variance `σ²`, and suppose
+`E[X V_j] = c` for all `j`. Then `|c − m·E X| ≤ ‖X‖₂ · σ/√k`. (Vol III: `X = ĥU`; this is the displayed bound
+`‖ĥU‖₂ √(Var(V)/k)`. Pairwise uncorrelatedness of the `V_j` is all that is used.)
+(ii) If `X` is deterministic given the fixed even `N`, (i) is the tautology `c = m·X`: it carries no information about `m`.
+In K211 the corrected mean `m = E Y` *is* the unknown excess (boxed identity in `03_固定偶数下的判别.md` §3), so (i) can only
+return `E|k^{-1}ΣY_j|² = δ_N² + Var(Y)/k` (`BSD386/02` §2).
+(iii) If instead the rows are the true rows `p` of a fixed column weight `ν` (R5/BE: `X = I_p`, `V_j = I_{p_j} − E_ν I_{p_j}`),
+the hypothesis "the `V_j` are pairwise uncorrelated" is the unknown itself; dropping it, Cauchy–Schwarz for the PSD covariance
+form gives only `sd_ν(F) ≤ Σ_p sd_ν(I_p)` (Minkowski), i.e. the trivial bound.
+
+*Proof.* (i) `c − m E X = E[X·k^{-1}Σ_j (V_j − m)]`, Cauchy–Schwarz, and `‖k^{-1}Σ(V_j−m)‖₂² = σ²/k`.
+(iii) `Var F = Σ_p Cov(I_p, F) ≤ Σ_p sd(I_p)·sd(F)`. ∎
+
+### Lemma D — lossy doubling: exact criterion, finite-chain form (re-derivation of `盲测勘正/B.md` B3)
+Let `x_j = −S_{2^j m}/(2^j m)²`. The hypotheses `S_{2m} ≥ 2S_m − λ_j m²` and `S_m ≤ −κ m²` at scales `m, 2m, …, 2^J m` are
+`κ ≤ x_{j+1} ≤ x_j/2 + λ_j/4`. A chain of length `J` exists iff `Σ_{i<j} 2^{i−1}(2κ − λ_i) ≤ x_0 − κ` for all `j ≤ J`.
+For constant `λ < 2κ` and any a-priori bound `x_0 ≤ X_0`, a contradiction is reached within
+`J = ⌊log₂(1 + (X_0 − κ)/(κ − λ/2))⌋ + 1` doublings; for `λ ≥ 2κ` no number of doublings gives a contradiction
+(`λ = 2κ` admits the constant chain `x_j ≡ κ`).
+
+*Proof.* Unrolling, `x_j ≤ 2^{-j}x_0 + Σ_{i<j} 2^{i−j−1}λ_i`; require `≥ κ`, multiply by `2^j`, and use
+`Σ_{i<j} 2^{i−1}·2κ = (2^j−1)κ`. ∎
+So a fixed-N problem does **not** need infinitely many scales: `O(log(X_0/(κ−λ/2)))` doublings suffice. The finiteness of
+the available auxiliary scales is not the obstruction.
+
+### Lemma D′ — doubling over independent auxiliary draws is exactly critical (K211)
+Fix `N`. Let `Y_1, Y_2, …` be i.i.d. auxiliary readings with mean `δ` and variance `σ² < ∞` (K211: independent draws of
+`(q, χ)`), `G_m = Σ_{j≤m} Y_j`, `S_m := −E[G_m²]`. Then exactly
+`S_{2m} = 2S_m − 2δ² m²` and `sup{κ : S_m ≤ −κm² ∀m} = δ²`, i.e. `λ = 2κ` **for every value of `δ`**.
+Hence the lossy-doubling test is silent on K211, whatever the size of the excess; a contradiction would need either a
+cross-block inequality `E[G_m G′_m] ≤ (δ² − ε)m²` (impossible for independent blocks, where it equals `δ²m²`) or a second
+estimate of `E[G_m²]` not involving `δ` — which is the "independent upper bound for the same average" recorded as missing
+in O114.
+
+*Proof.* `E[G_m²] = mσ² + m²δ²`. ∎
+
+### Fact E — exact factorisation of the R5/BE `1,431×` gap (`史料复核/Y03.md`, C07 block)
+With `γ = .16`, `t = n/Σν → 3/40`, and the G24b bound `Σν[(A−M)² + AB] ≤ (4 − 4(.007015) − 2 + 1 + o(1))D_2`:
+`2.97194·(1−t)/(.0256·t) = 2.97194 × 12.3333… × 39.0625 = 1431.7940104…`.
+The three factors are: the available same-column second moment (`4` = two-dimensional upper-sieve constant, minus the mixed
+term `2`, plus the centre `1`); the sieve-density factor `(1−t)/t = c − 1` that survives centre selection; and the required
+precision `γ^{-2}`. Equivalently, in units where `D_2 = M_1²/(tn)`: the sufficient line is
+`Σν A² ≤ (1 + γ² t/(1−t)) D_2 = 1.0020757 D_2`, while what is proved is `Σν A² ≤ 3.97194 D_2`.
+
+---
+
+## 2. NUMERICALLY-SUPPORTED — pending S5
+
+## 3. KILLED-BY-RED-TEAM — pending S4
+
+## 4. OPEN — pending S1–S3, S6
+
+*(Sections 2–4 and the transfer matrix are filled in from the subagent reports after independent re-verification.)*

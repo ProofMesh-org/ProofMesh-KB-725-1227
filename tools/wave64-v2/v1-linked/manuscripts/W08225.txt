@@ -1,0 +1,147 @@
+# P1　同阶移位下的三组模数估计
+本篇给出我用于最终裁决的证明。原案、反方追查和替代推导分别见 36p〔W05809〕、53p〔W06008〕、34p〔W05801〕。所有误差均对单个 \(X\) 一致。这里直接以 Assing、Blomer、Li 的 [定理 2.3，页 4–5](https://arxiv.org/pdf/2005.13915#page=4) 为谱输入，以下记为 ABL。该论文发表于 [Advances in Mathematics 393 (2021)](https://doi.org/10.1016/j.aim.2021.108076)。不需要假设 Dirichlet GRH 或更强的零点估计。本文未重证 ABL。
+
+## 一　实际要用的命题
+
+令 \(X\) 为充分大的正整数，\(L=\log X\)，\(X/L^{C_0}\ll x=UM\le X\)。区间 \(t\sim T\) 指 \(T<t\le2T\)，容许固定倍数的等价分段。设 \(n\sim U,m\sim M\) 上有模至多 1 的系数 \(\alpha_n,\beta_m\)。短系数支撑于最小素因子超过 \(z_0=X^{1/(\log\log X)^3}\) 的整数。它满足小模的 Siegel–Walfisz 条件，即任意固定 \(A,K\) 及非主特征 \(\chi\bmod d,\ d\le L^K\)，有 \(\sum_n\alpha_n\chi(n)\ll_{A,K}UL^{-A}\)。可把 \(z_0\) 的底换成 \(x\)。取光滑函数 \(w\in C_c^\infty((0,\infty))\)，支撑在固定正紧区间， \(w\ge0\)，在 \(\beta\) 支撑上 \(w(m/M)\ge1\)，且每阶导数均至多为固定对数幂。要求对 \(\alpha_n w(m/M)\ne0\) 都有 \(nm<X\)。
+
+模数 \(j\sim Q,r\sim R,s\sim S\) 各自带独立系数 \(\gamma_j,\lambda_r,\nu_s\)，模至多 1。三组可能的素因子集合互不相交，且各模与 \(X\) 互素。要求 \(rs\) 的素因子均 \(\ge X^\delta\)，\(S\gg X^\delta\)，其中 \(\delta>0\) 固定。首组可含小因子，\(j=1\) 或 \(r=1\) 允许。令 \(\theta=7/32\)。若存在固定 \(\chi_0>0\) 使
+\[
+ A=\frac QU,\qquad D_1=\frac{U^2R^2S}{x},\qquad
+ D_2=X^\theta\frac{UQR^2S^5}{x^2}
+ \quad\text{均}\ll X^{-\chi_0},                                      \tag{1}
+\]
+则对每个固定 \(T>0\) 有
+\[
+ \sum_{j,r,s}\gamma_j\lambda_r\nu_s
+ \sum_{n,m}\alpha_n\beta_m
+ \left({\bf1}_{nm\equiv X\bmod jrs}
+     -\frac{{\bf1}_{(nm,jrs)=1}}{\varphi(jrs)}\right)
+ \ll_T XL^{-T}.                                                    \tag{2}
+\]
+常数允许依赖各固定余量、光滑性常数及所用有限项 Siegel–Walfisz 常数。结论保留三组间的符号，不能把误差绝对值移到每个模数内。
+
+**三个代数检验。** 可取单位组的尺度 1，忽略下式中的固定倍数。由 \(x=UM\)，直接相乘得到
+\[
+ \frac{M}{QRS}=\frac R{A D_1},\qquad
+ QRS=x^{5/8}X^{-\theta/8}A^{7/8}D_1^{3/8}D_2^{1/8},
+\]
+\[
+ \frac{UR}{S}\frac{UQR^2S^5}{x^2}
+ =x^{1/8}X^{-5\theta/8}A^{3/8}D_1^{7/8}D_2^{5/8}.                 \tag{3}
+\]
+故 \(M/(QRS)\) 有固定幂余量，总模数 \(\ll X^{153/256}\)，最后一项还多省 \(X^{-3/256}\)。第三式将吸收 ABL 比另一谱估计多出的因子。本证明并不要求 \(U\le X^{1/3}\)。
+
+## 二　第一次平方和零频
+
+合并 \(l=rs\sim RS\)，记权 \(\kappa_l=\lambda_r\nu_s\)，因子支撑不交所以唯一。置 \(P=\sum\alpha_n,\ T_0=\sum\kappa_l/l\)。在 (2) 主项中保留 \((m,j)=1\)，去掉 \((n,jl)=(m,l)=1\)，以 \(1/l\) 换 \(1/\varphi(l)\)。固定模时，被去掉的短、长变量的数目至多为 \(O(UL/z_0)\)、\(O(MLX^{-\delta})\)，且 \(l/\varphi(l)=1+O(LX^{-\delta})\)。求和后仍为任意负对数幂。对 \(j,m\) 用 Cauchy，外因子的平方 \(O(QM)\)。只需证任意 \(T\) 下
+\[
+ \mathcal D=\sum_{j\in{\rm supp}\,\gamma}\ \sum_{(m,j)=1}w(m/M)
+ \left|\sum_{l,n}\kappa_l\alpha_n{\bf1}_{nm\equiv X\bmod jl}
+          -\frac{PT_0}{\varphi(j)}\right|^2
+ \ll_T \frac{MU^2}{Q} L^{-T}.                                      \tag{4}
+\]
+对交叉项，\((n,jl)>1\) 时无解，其余情形模 \(jl\) 只有一个单位类。零频中将 \(\sum_{(n,jl)=1}\alpha_n\) 恢复为 \(P\)，误差同上。由 (3) 对 \(m\) 作 Poisson 后仅主频有贡献。对常数平方以 Möbius 展开 \((m,j)=1\)。故这两项之和为
+\(-M\widehat w(0)|PT_0|^2\sum_{j\in{\rm supp}\,\gamma}1/(j\varphi(j))\)
+加容许误差。这里 \(\widehat w(v)=\int w(t)e(-vt)\,dt,\ e(t)=e^{2\pi i t}\)。
+
+在原项的平方内，先去掉 \(n_1=n_2\)、\((n_1,n_2)>1\) 或 \((l_1,l_2)>1\) 的实际解。记 \(v_i=X-n_i m>0\)。必有 \(j\mid n_1-n_2\)。非对角坏对另有素数 \(p>z_0\)，满足 \(p\mid n_1v_1,\ (p,j)=1,\ jp\mid n_1-n_2\)。若来自公因子 \(l_1,l_2\)，用 \((p,m)=1\) 和组间不交即可。在固定 \(m,n_1,j\) 后，包括对角在内的 \(n_2\) 至多 \(O(L(1+U/(Qz_0)))\) 个。先以 \(\tau(v_1)^2\tau(v_2)^2\) 上盖见证 \(j,l_1,l_2\) 的数目，用对称性和平方均值换成 \(\tau(v_1)^4\)，再枚举 \(j\mid v_1\)。由
+\[
+ \sum_{m,n_1}\tau(X-mn_1)^5
+ \le \sum_{v<X}\tau(v)^5\tau(X-v)\ll XL^{O(1)}
+\]
+得坏对总量 \(\ll XL^{O(1)}(1+U/(Qz_0))\)，由 (1) 足够。这里只用固定阶除数矩，不能对 \(z_0^{-1}\) 随意乘 \(X^{o(1)}\)。
+
+其余项中 \(m\) 占模 \(jl_1l_2\) 的一个类。Poisson 零频为 \(M\widehat w(0)/(jl_1l_2)\)。在该零频的形式和中补回对角、非互素项，保留 \(n_1\equiv n_2\bmod j\)。每个 \(j\) 同余对至多 \(O(U^2/j)\)，对角至多 \(O(U)\)。公因子 \(l_1,l_2\) 对相对于完整尺度的调和质量 \(\ll LX^{-\delta}\)，因为固定 \(l_1\) 后能用 \(\sum_{p\mid l_1}\sum_{l_2\sim RS,p\mid l_2}1/l_2\ll\sum_{p\mid l_1}1/p\) 上盖。若 \((n_i,jl_i)>1\)，固定模后只有 \(O(UL/z_0)\) 个 \(n_i\) 和每个 \(O(U/j)\) 个伙伴。其余共素因子 \(p\mid(n_1,n_2)\) 时 \((p,j)=1\)，仍用上述同余伴随计数。合计皆可忽略。
+
+先保留 \((n_i,j)=1\)，在主特征中 \(P_j=\sum_{(n,j)=1}\alpha_n=P+O(UL/z_0)\)，主特征抵消到容许误差。合并交叉与常数项，用字符正交并由非负性扩大 \(j\) 支撑，只须
+\[
+ \sum_{j\sim Q}\frac1{\varphi(j)}
+ \sum_{\psi\bmod j,\ \psi\ne\psi_0}
+ \left|\sum_n\alpha_n\psi(n)\right|^2\ll_T U^2L^{-T}.
+\]
+对本原导子 \(d\le L^K\) 用假设和 \(O(UL/z_0)\) 的附加互素误差，固定 \(d\) 的总权 \(\ll L^{O(1)}/d\)。对 \(d\sim D_0>L^K\) 写 \(j=hd\)，先定 \(h\)，序列乘 \({\bf1}_{(n,h)=1}\) 后用乘法大筛，整带至多
+\(\ll L^{O(1)} Q^{-1}(Q/D_0)(U+D_0^2)U\)。
+取 \(K\) 充分大及 (1) 的 \(Q/U\) 余量即得。
+
+## 三　非零频。大移位因子必须留下
+
+写 \(f=(n_1-n_2)/j\ne0,\ b=n_2r_1,\ c=n_1r_2s_2\)。设 \(m_0\) 是 CRT 给出的类。逐项求逆得
+\[
+ \frac{m_0}{jl_1l_2}\equiv
+ \frac{X\overline{n_1l_2}}{jl_1}+\frac{X\overline{n_2jl_1}}{l_2}
+ \equiv\frac{X}{n_1jl_1l_2}+\frac{Xf\overline{b s_1}}c\pmod1.             \tag{5}
+\]
+可直接把第二式乘 \(jl_1l_2\) 复核。置 \(u=\overline{n_2l_1}\bmod n_1l_2\)，则 \(m_0=X(1+jfl_1u)/n_1\) 是整数，因为 \(jf=n_1-n_2\)。此式直接给出 \(n_1m_0\equiv X\bmod jl_1\)，并且 \(n_2m_0-X=Xjf(n_2l_1u-1)/n_1\) 是 \(jl_2\) 的倍数。这也覆盖 \((n_1,l_2)>1\)。以上逆元在各自分母下取。特别有 \((b,c)=1\)，而内层 \(s_1\) 除自身支撑外仅须 \((s_1,c)=1\)。这里使用了 \(r,s\) 的素因子表不相交。
+
+令 \(\epsilon'>0\) 远小于 (1) 的固定余量，定义
+\[
+ F_*=2U/Q,\quad H_*=X^{\epsilon'} QR^2S^2/M,\quad
+ B=UR,\quad C=URS,\quad Z=S^2,\quad Y\asymp F_*H_*S,\quad V=CBZ.
+\]
+\(Y\) 取足够大的常数倍。Poisson 的非零频可截在 \(1\le |h|\le H_*\)，尾为任意负幂。若 \(H_*<1\) 已结束，否则 \(H_*/S=X^{\epsilon'}A D_1\ll1,\ Y/Z\ll X^{\epsilon'}D_1\ll1,\ xY\asymp X^{\epsilon'}V\)。
+
+**我的复算。** 第一项相位 \(e(hX/(n_1jl_1l_2))\) 在主频带可与 1 相距常量。[Lichtman 引理 4.6，页 12–13](https://arxiv.org/pdf/2309.08522#page=12) 的逐项舍弃不足以给本题需要的余量，见 34p §1〔W05801〕。保留它的办法也可与 [R. Zhang §3.7](https://rz.edu.pl/html/shifted-primes-linear-sieve-level-distribution/) 比较。按 \(h\) 的正负分别对
+\[
+  \widehat w(\pm e^u)e(\pm Xe^u/(n_1M))
+\]
+作 \(u\) 的 Fourier 反演，先乘支撑长度 \(O(L)\)、在全部 \(u=\log(|h|M/(jl_1l_2))\) 上等于 1 的光滑截断。因 \(X/(n_1M)\ll L^{C_0}\)，函数和其二阶导数的积分至多为对数幂。反演系数有公共上盖 \(L^{O(1)}/(1+t^2)\)，依赖 \(n_1\) 的系数仍在外层。内层留下模至多 1 的系数 \(\eta_{s,h}=\nu_s(S/s)(|h|/s)^{it}\) 和相位 \(e(Xfh\overline{bs}/c)\)。
+
+对外层 \(f,n_1,n_2,r_1,r_2,s_2\) 作 Cauchy。因 \(f\mid n_1-n_2\)，其个数 \(O(U^2R^2S L)\)，\(j\) 由它们确定。平方后再放宽，\(b,c\) 的分解重数为 \(X^{o(1)}\)。从素数表中选奇素数 \(p_0\ll L,\ p_0\nmid X\)，其存在由 Chebyshev 下界。原 \(b\) 与 \(s\) 的素因子均大于 \(p_0\)。放宽时保留 \((b,p_0)=1\)。取 \(g\ge0\) 为覆盖 \(b\asymp B,c\asymp C\) 的光滑大函数。非零频总量至多
+\[
+ X^{o(1)}\frac{M}{QR^2S^2}\,UR\sqrt S\,\sup_{\eta}\mathcal W^{1/2},
+\quad
+ \mathcal W=\sum_{0<|f|\le F_*}\sum_{(b,p_0c)=1}g(b,c)
+ \left|\sum_{\substack{s\sim S,\ (s,c)=1\\0<|h|\le H_*}}
+ \eta_{s,h}e(Xfh\overline{bs}/c)\right|^2 .
+\]
+上确界只取原有 \(s\) 支撑内的系数。将其与 (4) 右边比较，所需正好是 \(\mathcal W\ll V X^{-\chi'}\) 对某个 \(\chi'>0\)。
+
+## 四　系数二次矩与谱界
+
+展开平方，令 \(k=hs'-h's,\ y'=fk,\ z'=ss'\)。\(k=0\) 固定 \(h,s'\) 后只需分解 \(hs'\)，贡献至多
+\(X^{o(1)}H_*S F_* B C\ll X^{\epsilon'+o(1)}D_1 V\)。
+其余项保留复系数，按 \(y',z'\) 合并为 \(a(y',z')\)。对每个 \(d\ge1\)，
+\[
+ \sum_{z'}\sum_{y'\ne0,\ d\mid y'}|a(y',z')|^2
+ \ll X^{o(1)}F_*(H_*S)^2/d.                                           \tag{6}
+\]
+证明中可按表示数上盖。固定 \(y',z'\) 后 \(f,k,s,s'\) 的分拆至多 \(X^{o(1)}\) 种。用 Cauchy 后只数同一分拆的两对频率。设 \(g_0=(s,s'),\ e=(f,d)\)。有 \(O(F_*/e)\) 个 \(f\)，非零的 \(k/g_0\) 为 \((d/e)/(g_0,d/e)\) 的倍数，至多 \(O((H_*S/g_0)(g_0,d/e)e/d)\) 种。对每个值先选 \(h,s'/g_0\)，再分解非零的 \(h's/g_0\)，共有 \(O(X^{o(1)}H_*S/g_0)\) 种。第二对频率至多 \(O(1+H_*g_0/S)\) 种。由
+\[
+ \sum_{e\mid d}\sum_{g_0\le2S}\frac{(g_0,d/e)}{g_0^2}
+          \left(1+H_*g_0/S\right)\ll X^{o(1)}
+\]
+得 (6)，末式按公因子展开并用 \(H_*\le S\)。超过最大 \(|y'|\) 的 \(d\) 对左侧贡献为零。
+
+**谱输入的逐项对应。** 用 [ABL 定理 2.3](https://arxiv.org/pdf/2005.13915#page=4)，令其 \(a=X,\ q=c_0=d_0=1\)，其 \(C_A,D_A\) 对应 \(C,B\)，\(N_A=p_0Y,\ R_A\asymp Z,\ S_A=p_0-1\)，整数指标 \(n_A=p_0|y'|,\ r_A=z',\ s_A=p_0\)。按正负号和 \(z'\) 的常数个二进段分开。此时
+\[
+ (a,r_As_A)=1,\qquad
+ (z'b,p_0c)=1\ \Longleftrightarrow\
+ (b,p_0c)=1,\ (ss',c)=1,
+\qquad e\left(Xp_0|y'|\frac{\overline{z'b}}{p_0c}\right)
+       = e\left(X|y'|\frac{\overline{z'b}}c\right).
+\]
+这是放宽后实际的互素限制和相位。负号共轭处理。选有限个开二进盒光滑分解以符合 \(g(c,b,\ldots)\) 支撑，另外三实变量乘等于 1 的光滑截断，导数分别按各尺度反比控制。\(n_A\) 可从 1 起，截断在下端用固定尺度，在上端按 \(N_A\) 缩放。ABL 的实变量 \(S_A\ge1\)，避免误令 \(s_A=1\) 落出左开区间。若 \(d\mid X^\infty\)，则 \(d\mid p_0y'\) 等价于 \(d\mid y'\)。
+
+把 ABL 的 Ramanujan 指数取 \(7/64\)，其平方代价指数是 \(\theta=7/32\)。检查定理第一个括号，忽略 \(p_0\) 的固定幂后是
+\[
+ X^\theta\sum_{d\mid X^\infty,\ d\le 2p_0Y}
+ d^\theta\big[C(Z+Y/d)(C+ZB)+XYZ\big]\|\widetilde a(d)\|_2^2 .
+\]
+第二个括号为
+\([C^2B\sqrt{Z(Z+Y)}+B^2YZ]\|a\|_2^2\)。
+用 (6)、\(Y\ll Z,\ C\ll BZ,\ B^2\ll x\) 和
+\(\sum_{d\mid X^\infty}d^{\theta-1}=X^{o(1)}\)，后二者括号的合计至多
+\[
+ X^{\epsilon'+o(1)}
+ [X^\theta+UR/S]\,VZ F_*(H_*S)^2 .
+\]
+无穷和的估计由 Euler 乘积，取定任意小 \(\epsilon\)，大素数的单因子至多 \(p^\epsilon\)。主因子外的 \((a q C_A D_A N_A R_A S_A)^{\epsilon+O(\epsilon_0)}\) 可先取到小于 \(X^{\epsilon'}\)。故
+\[
+ \frac{|\mathcal W_{k\ne0}|^2}{V^2}
+ \ll X^{5\epsilon'+o(1)}
+ [X^\theta+UR/S]\frac{UQR^2S^5}{x^2}.
+\]
+由 (1)、(3) 取 \(5\epsilon'<\chi_0/2\) 即有固定幂节省。合并零频、坏对和第一次平方，得 (2)。
+
+**结论边界。** 取平方发生在保留 \(X\) 相位之后，谱估计只承接 \(k\ne0\)。这一证明使用 ABL 原定理，未验收所有关于大移位的更一般估计。若另有加强 Ramanujan 损失的建议，须独立审查，不能在本篇内未经证明调低 \(\theta\)。

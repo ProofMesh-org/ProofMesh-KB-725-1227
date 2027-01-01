@@ -1,0 +1,415 @@
+# 双半素数配对的逐偶数上界
+
+**任务**　[L-goldbach-cut-27305a17163572cfdaf1ad79](〔未附外部地址〕)　·　2026-12-14　·　纸面可证性审计
+
+## 1　裁决与题面
+
+**HARD_OPEN_WALL。** 在把 Dirichlet GRH 作为可用输入后，仍缺一条对每个固定偶数成立、保留两个大素因子权重的消去估计。当前检索没有给出足够的已证定理，也没有产生反例。这里的裁决限于所审查的路线，不能用来断言不存在其他证明。下文给出一个独立可检验的充分条件，明确标出未证明处。没有把该条件计入已知工具。
+
+| 结论 | 状态 |
+|---|---|
+| 原移动截点的主弧，三项混合计数，每个充分大偶数 | 下文在允许的 GRH 下推导 |
+| 原移动截点的归一化计数在偶数二进区间内按平均绝对误差收敛 | 可由官方固定矩形定理推出 |
+| 固定截点、粗糙整数系数的二次矩为 $O_\delta(M(n)^2)$ | 下文给出证明，常数不足 |
+| 同一二次矩的上极限不超过 $M(n)^2/40$ | **[待核查外部输入]**，未找到，此处需要新估计 |
+| 原题对所有充分大偶数成立 | **未证** |
+
+### 1.1　计数与方向
+
+令 $L=\log n$，$I=[\lceil n/3\rceil,\lfloor2n/3\rfloor]\cap\mathbb Z$，$J=|I|$。对偶数 $n$ 定义
+
+$$
+\Sigma(n)=2C_2\prod_{\substack{\ell\mid n\\\ell>2}}\frac{\ell-1}{\ell-2},\qquad
+C_2=\prod_{\ell>2}\left(1-\frac1{(\ell-1)^2}\right),\qquad
+M(n)=\frac{J\Sigma(n)}{L^2},\qquad v=4e^{-2\gamma}.
+$$
+
+字母 $\ell$ 在素数乘积中只取素数。用 $\Sigma(n)$ 包含整个奇异级数，避免把 $2C_2$ 乘两次。对偶数 $\Sigma(n)\ge 2C_2>0$。令 $b_n=1/2-2L^{-1/3}$。用 $C_b(n)$ 表示题面计数，其中两侧最小素因子的共同上限改为 $n^b$。原计数 $C=C_{b_n}$。对整数因子，实数上界与取下整完全一致。只需考虑 $b_n>2/5$ 的最终区间。
+
+对于 $b=b_n$ 或固定的 $b=1/2-\delta\in(2/5,1/2)$，充分大时 $n^b<\sqrt{n/3}$。设 $p,r$ 为两侧小素因子，$q,s$ 为各自的伴随因子。则 $pq+rs=n$，$pq\in I$ 自动给出 $rs\in I$，且 $q,s>\max(p,r)$。因此计数无分解重数，$u$ 与 $n-u$ 按题面分别计。如果 $\gcd(u,n)>1$，有某个 $\ell\mid n$ 满足 $\ell>n^{1/3}$ 且 $\ell\mid u$。这样的不同 $\ell$ 至多两个，故这部分 $\le 2n^{2/3}=o(M)$。仅去掉 $p\mid n$ 或 $r\mid n$ 的项就已经足够，余下必有 $p\ne r$。以下保留其余所有解，包括可能有大伴随因子与 $n$ 不互素的解。
+
+[薄带定理的最终 Lean 声明](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/2e235fe1682eebc2b1591cf820c4ac72cc8db4a5/lean/Conjectures/Cuts/Taskb3d1bc1b78ae4a9632051af5.lean#L2335) 给出某组 $0<\delta<1/10,\ \eta>0$，在全部中央双半素数上，任一标签越过 $n^{1/2-\delta}$ 或两标签之比在 $[n^{-\eta},n^\eta]$ 的并集至多为 $0.001V$。所以只切掉上端也有
+
+$$
+C(n)\le C_{1/2-\delta}(n)+0.001 V(n).
+$$
+
+这里 $b_n$ 最终大于 $1/2-\delta$。此式允许完全保留近对角，便于使用矩形与大筛。[混合子题](〔未附外部地址〕) 和 [双高子题](〔未附外部地址〕) 分别要求对每个允许的 $\delta,\eta$，在 $p>n^{2/5},\ p>r n^\eta$、两侧均 $\le n^{1/2-\delta}$ 的方向上，按 $r\le n^{2/5}$ 或 $r>n^{2/5}$ 上界为 $0.109V$ 或 $0.0795V$。二者合取推出原题，因为 $2(0.109+0.0795)+0.001=0.378$。这只是充分条件。另一个[半窗分支](〔未附外部地址〕) 通过 $2(3/16)+0.003=0.378$ 组装，不能把两种费用同时扣在同一预算上。
+
+### 1.2　归一化与已知平均结果
+
+置 $\nu_\ell=1$ 若 $\ell\mid n$，否则 $\nu_\ell=2$，并置
+$\Sigma_y(n)=\prod_{\ell\le y}(1-\nu_\ell/\ell)(1-1/\ell)^{-2}$。
+当 $y\ge L^2$ 时，$\Sigma_y/\Sigma=1+o(1)$ 一致成立。未整除 $n$ 的素数对应的对数尾为 $O(1/y)$，整除者的尾为 $O(L/(y\log y))$。对 $V(n)$ 取 $y=\sqrt n$，还要乘上 $\prod_{\ell\mid n,\ell>y}(1-1/\ell)=1+O(n^{-1/2})$。由 [Mertens 乘积公式](https://arxiv.org/abs/2002.03361) $\prod_{\ell\le y}(1-1/\ell)\sim e^{-\gamma}/\log y$，故 $V=(v+o(1))M$。同理把乘积上限换成立方根时，$V_1=(9e^{-2\gamma}+o(1))M$，二者相差 $9/4$。
+
+记
+$$
+A=\int_{1/3}^{2/5}\frac{dt}{t(1-t)}=\log(4/3),\quad
+B_b=\int_{2/5}^b\frac{dt}{t(1-t)}=\log\frac{3b}{2(1-b)},\quad
+K_b=2AB_b+B_b^2.
+$$
+写 $B=B_{1/2}=\log(3/2)$，$K=2AB+B^2=(\log 2)^2-\log^2(4/3)$。
+
+[官方 FareySemiprimeFactorRectangle](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/2e235fe1682eebc2b1591cf820c4ac72cc8db4a5/lean/Conjectures/Goldbach/FareySemiprimeFactorRectangle.lean#L21842-L21854) 断言，对两固定指数区间 $(a,b],(c,d]\subset(1/3,1/2]$，在 $[X,2X]$ 的偶数上，互素矩形计数 $R(n)$ 满足
+
+$$
+\operatorname{Avg}\left|\frac{R(n)}{V_1(n)}
+-\frac{e^{2\gamma}}9 w(a,b)w(c,d)\right|\longrightarrow 0,\qquad
+w(a,b)=\log\frac{b(1-a)}{a(1-b)} .
+$$
+
+把两种混合矩形与双高矩形相加，换用 $V$，且恢复非互素项。对任意固定小 $\delta>0$，最终 $C_{1/2-\delta}\le C\le C_{1/2}$。对上下包络分别用上述平均结果，再令 $\delta\downarrow0$，得
+$\operatorname{Avg}|C/V-K/v|\to0$。这里 $b=1/2$ 的包络按最小素因子定义，包含可能的平方。由此推出例外数为 $o(X)$，没有推出例外数最终为零。该推理不依赖早期研究笔记中更强的纸面例外集宣称。
+
+
+## 2　核心机制与公开结果核对
+
+### 2.1　圆法真正需要的估计
+
+设 $\mathcal P_L=(n^{1/3},n^{2/5}]\cap\mathbb P$，$\mathcal P_H=(n^{2/5},n^{b_n}]\cap\mathbb P$。本节暂不删去整除 $n$ 的素数。置
+$$
+F_i(\alpha)=\sum_{p\in\mathcal P_i}\ \sum_{\substack{q\ {\rm prime}\\pq\in I}} e(\alpha pq),\quad
+e(t)=\exp(2\pi i t),\qquad
+G=F_H(F_H+2F_L).
+$$
+正交性给出 $C(n)=\int_{\mathbb T}G(\alpha)e(-n\alpha)\,d\alpha$。有四个素数变量，但相位只有两个乘积形成的和，一个二次型分解成两个双线性和。不能从变量数为四直接套用四个独立线性素数和的次弧余量。
+
+**主弧命题。** 在允许的 GRH 下，令 $Q=\exp(L^{1/3})$，主弧为 $d\le Q$ 的既约 $a/d$ 周围半径 $Q/n$ 的圆周区间，记其并为 $\mathfrak M$，余集为 $\mathfrak m$。则对每个充分大偶数一致有
+
+$$
+\int_{\mathfrak M}G(\alpha)e(-n\alpha)\,d\alpha=(K_{b_n}+o(1))M(n).
+$$
+
+证明如下。主弧因 $2Q^3<n$ 不交。使用 [Ernvall-Hytönen–Palojärvi，定理 1](https://arxiv.org/pdf/2003.01925) 的弱化推论，在 GRH 下，$x\ge d\ge3$、$(a,d)=1$ 时，
+$\pi(x;d,a)=\mathrm{li}(x)/\varphi(d)+O(\sqrt{x}\log^2(2x))$，常数绝对。$d=1,2$ 也有同阶估计，可把 $d=3$ 的两个既约类相加并处理 $2,3$。GRH 按题设使用，[主库入口](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/2e235fe1682eebc2b1591cf820c4ac72cc8db4a5/lean/ResearchSupport/GRHSource/Main.lean#L8-L13) 与上面的解析推论是不同陈述。
+
+令 $J_{\mathbb R}=[n/3,2n/3]$，
+$$
+f_i(t)=\sum_{p\in\mathcal P_i}\frac1{p\log(t/p)},\qquad
+U_i(\beta)=\int_{J_{\mathbb R}} f_i(t)e(\beta t)\,dt .
+$$
+对每个 $p$ 展开 $q$ 的既约剩余类，用分部求和，逐类误差 $\ll(1+n|\beta|)\sqrt{n/p}\,L^2$。因 $p,q>d$，对 $q$ 的主项求和产生 Ramanujan 和 $c_d(ap)=\mu(d)$。再用 $\sum_{p\le\sqrt n}p^{-1/2}\ll n^{1/4}$，得到
+$$
+F_i(a/d+\beta)=\frac{\mu(d)}{\varphi(d)}U_i(\beta)+O(n^{3/4}Q^2L^2).
+$$
+端点计入此误差。弧总长 $\ll Q^3/n$，代入两因子后误差 $O(n^{3/4+o(1)})$。素数定理分部求和给出 $Lf_L=A+o(1),\ Lf_H=B_{b_n}+o(1)$，对 $t\in J_{\mathbb R}$ 一致。这里和下文都用
+$$
+\sum_{n^\alpha<p\le n^\beta}\frac1{p\log(n/p)}
+=\frac{1}{L}\left(\int_\alpha^\beta\frac{dx}{x(1-x)}+o(1)\right),
+\quad 1/3\le\alpha\le\beta\le1/2 .
+$$
+把 $\log(t/p)$ 换成 $\log(n/p)$ 有一致相对误差 $O(1/L)$。由单调性和分部积分，$|U_i|\ll n/(L(1+n|\beta|))$。因此延长 $\beta$ 积分到实线每项仅损失 $O(n/(QL^2))$；也可直接将相同的 $\beta$ 积分提出再延长。
+
+分母和为 $\sum_{d\le Q}\mu^2(d)c_d(-n)/\varphi(d)^2$。全级数由欧拉乘积等于 $\Sigma(n)$。为了覆盖有许多小素因子的 $n$，取 $\sigma=1/\log L$，绝对尾有一致界
+$$
+Q^{-\sigma}
+\prod_{\ell\mid n}\left(1+\frac{\ell^\sigma}{\ell-1}\right)
+\prod_{\ell\nmid n}\left(1+\frac{\ell^\sigma}{(\ell-1)^2}\right)=o(1).
+$$
+第二积有界。第一积中 $\ell\le L^2$ 的部分为 $(\log L)^{O(1)}$，其余部分用至多 $L/\log 2$ 个素因子及 $\ell^{\sigma-1}\ll L^{-2}$。故此处不需要错误地假定固定对数幂截断对所有 $n$ 都有任意小的绝对尾。实线上的 Fourier 卷积给出 $\int_{J_{\mathbb R}} f_i(t)f_j(n-t)\,dt$，这便证明主弧命题。
+
+**绝对值障碍。** 由互斥性和每个乘积表示唯一，
+$\int_{\mathbb T}F_H\overline{(F_H+2F_L)}=\#\{pq\in I:p\in\mathcal P_H,\ q\text{ 为素数}\}\sim BJ/L$。
+上面的主弧近似和 $\sum_{d\le Q}1/\varphi(d)\ll(\log Q)^2$ 给出
+$\int_{\mathfrak M}|F_i|^2\ll n(\log Q)^2/L^2+O(n^{3/4+o(1)})=o(n/L)$。
+于是
+$$
+\int_{\mathfrak m}|G|
+\ge\left|\int_{\mathfrak m}F_H\overline{(F_H+2F_L)}\right|
+\ge (B+o(1))J/L .
+$$
+反向 $O(n/L)$ 由 Parseval 与 Cauchy 得到。因 $\Sigma(n)\ll\log L$（在 $L^2$ 处分割欧拉积），绝对积分甚至比允许的误差尺度大无界倍。删去 $e(-n\alpha)$ 后取绝对值必然失败，即使先合并两类计数。这个下界不排除有相位的估计。
+
+主弧命题给出次弧的精确数值要求。只要实部除以 $M$ 的逐偶数上极限严格小于
+$$
+0.378v-K=0.0789459294429867\ldots
+$$
+就可过线。若有 $o(M)$ 的双侧界，则得逐点渐近式。直接要求这个单一 Fourier 系数小，与原问题非常接近，因此不把它当外部定理。第 3 节给出不同的充分条件。
+
+### 2.2　分布水平和交换变量
+
+写 $p\asymp n^a,\ r\asymp n^b$，把较高标签放在 $r$ 一侧，允许两个标签都高。若固定 $p,r$，需要 $q\equiv n\bar p\bmod r$ 且 $(n-pq)/r$ 同时为素数。在 $q$ 的长度 $x\asymp n^{1-a}$ 下，直接估计第一件事的模数指数为 $b/(1-a)$。
+
+* 混合区的指数从 $3/5$ 附近到 $5/6$ 附近。$5/8$ 即便可无条件用于这些权重，也只会在这个方向覆盖 $b<(5/8)(1-a)$，故必须 $a<0.36$。
+* 双高区的指数 $>2/3$，可任意接近 $1$。交换两侧后是 $a/(1-b)$，双高下界不变。混合区交换后部分块确会变容易。
+* 即使得到单个素数在该级数上的渐近式，也未保留商的素性。取模 $r$ 的常规分布水平能处理一个边缘分布。下文用更长的 $pq$ 卷积，确实能处理这一步。两素数同时出现仍单独需要估计。
+
+以下列出核对过的精确版本或明确写出的特例，均只作适用性比较。它们没有被列为第 3 节缺口的证明。
+
+1. 记 $\Delta(x;d,a)=\pi(x;d,a)-\pi(x)/\varphi(d)$。三重良分解权是对每一分解 $Q=Q_1Q_2Q_3,\ Q_i\ge1$ 都可写成三个分别支撑在 $[1,Q_i]$ 的 1 有界序列的 Dirichlet 卷积的权。[Pascadi 2025，定理 1.3(i)](https://arxiv.org/pdf/2505.00653#page=2) 给出对固定 $a\ne0$、任意 $A,\epsilon>0$，当 $Q\le x^{5/8-\epsilon}$ 时，$|\sum_{d\le Q,(d,a)=1}\lambda_d\Delta(x;d,a)|\ll_{a,A,\epsilon}x/\log^A x$。[主库的 von Mangoldt 版本](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/2e235fe1682eebc2b1591cf820c4ac72cc8db4a5/lean/Conjectures/Goldbach/Pascadi2025TriplyWellFactorable5over8.lean#L16) 也把 $a$ 放在常数之前。素模数集中在 $Q$ 附近的非零权不满足上述分解，取 $Q_i=Q^{1/3}$ 即可见。
+2. 不可把整个 BFI、Fouvry–Iwaniec、Deshouillers–Iwaniec、Maynard、Drappeau 的色散路线概括为固定余类。[Lichtman，定理 1.7 式 (1.7)](https://arxiv.org/pdf/2309.08522#page=4) 对三重良分解权在 $Q=x^{153/256-\epsilon}$ 提供上述加权界，允许对 $0<|a|<x^{1+\epsilon}$ 取上确界，使用该文的谱参数 $7/32$。[Maynard，定理 1.1](https://arxiv.org/pdf/2006.08250#page=3) 对 $C$ 充分大、$\epsilon>0$，$Q_1\le x^{1/10-3\epsilon}(\log x)^{-C},\ Q_2\le x^{4/10+4\epsilon}(\log x)^C$ 给出
+   $\sum_{q_i\asymp Q_i}\max_{(a,q_1q_2)=1}|\Delta(x;q_1q_2,a)|\ll_C \epsilon\pi(x)+x(\log\log x)^2/\log^2 x$，这里两区间为 $[Q_i,2Q_i]$。它们都没有商上的素数权。
+3. [Runbo Li，2026-12 修订预印本，定理 1.1(IV)](https://arxiv.org/pdf/2611.29075#page=3) 陈述对固定非零 $a$，$Q_2\le x^{1/4-\epsilon},\ Q_1^6Q_2\le x^{2-\epsilon}$，$|\lambda_i(d)|\le\tau(d)^{B_0}$，有 $|\sum_{q_i\le Q_i,(q_1q_2,a)=1}\lambda_1(q_1)\lambda_2(q_2)\Delta(x;q_1q_2,a)|\ll_{a,A,\epsilon,B_0} x/\log^A x$。这里仅核对了论文陈述。放宽到双线性模数权也没有给出所需的相关。
+
+
+### 2.3　Kloosterman、行列式与谱方法
+
+* [Blomer–Pascadi 2026，定理 1.1 与注 1.2](https://arxiv.org/pdf/2607.24311#page=2) 的临界特例是任意 $c\ge1$，两个长度至多 $\lfloor\sqrt c\rfloor$ 的整数区间，$(a,c)=1$，对任意复序列有
+$$
+\left|\sum_{(m,k,c)=1}\alpha_m\beta_k S(am,k;c)\right|
+\ll_\epsilon c^{31/32+\epsilon}\|\alpha\|_2\|\beta\|_2,\qquad
+S(x,y;c)=\sum_{u\bmod c}^{*}e((xu+y\bar u)/c).
+$$
+[对应 Lean 特例](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/2e235fe1682eebc2b1591cf820c4ac72cc8db4a5/lean/Conjectures/Goldbach/BlomerPascadi2026BilinearKloostermanExceptional.lean#L3) 在起始区间、两变量各自与 $c$ 互素、系数 1 有界时给 $c^{47/32+\epsilon}$。这里的 $c^{-1/32}$ 是在完整 Kloosterman 核已出现以后相对于 Weil 逐项估计的节省。原式只有 $q\equiv n\bar p\bmod r$ 以及两个稀疏权。还需要证明把权变换到完整核时的范数、模数和频率损失足够小。
+* [Pascadi 2026，定理 1.1–1.2](https://arxiv.org/pdf/2611.34917#page=2) 对 $1\le m,k\le T,(m,k)=1$，给出 $\sum\alpha_m\beta_k e(h\bar m/k)\ll\|\alpha\|_2\|\beta\|_2T^{11/12+o(1)}$，要求 $0<|h|\ll T^{4/3}$。若把 $h=1,\ldots,H$ 以权 $\nu_h$ 再求和，$H\ll T^{1/14}$ 时右端再乘 $\|\nu\|_2H^{1/6}$。用 $q\equiv n\bar p\bmod r$ 做 Fourier 完备化时，最直接的逆元相位为 $e(jn\bar p/r)$，第一非零频率的原始乘子就是 $n$。不能逐模取 $n\bmod r$ 后当成同一个小乘子，也不能把定理 1.2 的短频率平均当成允许任意大的乘子。该文更一般的推论 4.9 上界为
+$\|\alpha\|_2\|\beta\|_2 T^{1+o(1)}(T^{-1/12}+|h|^{1/32}T^{-1/8}+|h|^{1/2}/T)$，对 $T\le\sqrt n,\ h=n$ 最后一项至少为 1。这仅诊断本次代入，不排斥别的互反变换。
+* 同文[推论 1.4](https://arxiv.org/pdf/2611.34917#page=4) 对 $m\asymp M_0,k\asymp N_0,x<mk\le2x$，$M_0N_0/2\le x\le4M_0N_0$，系数受固定阶除数函数控制且短序列满足文中 §5.2 的 Siegel–Walfisz 条件，$N_0\ge\exp((\log x)^\epsilon)$，$1\le |a|\le x^{175/389}$，给出模数 $d\asymp Q$、$(d,a)=1$ 的绝对误差和 $\ll_{k_0,\epsilon,B}x/\log^B x$。误差是 $mk\equiv a\bmod d$ 上的卷积减去 $(mk,d)=1$ 的卷积除以 $\varphi(d)$，$k_0$ 为固定除数阶数。要求 $Q\le x^{207/389-\epsilon}N_0^{-468/389}$。即使先忽略余类，$N_0\ge x^{1/3}$ 时最大指数仅 $51/389$。该文定理 5.2 对余类另有扩展，仍是卷积的同余分布。
+* 最容易被误读的是同文[定理 5.3](https://arxiv.org/pdf/2611.34917#page=49)。对任意非零整数 $\Delta$，$u,v\in(T,2T]$ 带任意序列 $\alpha,\beta$，$f,g\in C_c^\infty((1,2))$ 固定。按 $mv-ku=\Delta$ 对 $\alpha_u\beta_v f(m/T)g(k/T)$ 求和，其主项为
+$$
+\sum_{u,v:\,(u,v)\mid\Delta}
+\frac{(u,v)}{uv}\alpha_u\beta_v
+\int_{\mathbb R} f\left(\frac{x+\Delta}{Tv}\right)g\left(\frac{x}{Tu}\right)dx .
+$$
+误差
+$$
+\ll_{f,g}\|\alpha\|_2\|\beta\|_2 T^{o(1)}
+\min(T^{19/20},T^{11/12}+T^{7/8}|\Delta|^{1/32}+|\Delta|^{1/2}).
+$$
+这表明大行列式本身没有封死方法。原题经一项改号后有相应代数形状，但有四个素数权、不同的尺度和加法符号。即使解决符号及尺度，也仍要处理另外两个非光滑权。以随 $T$ 剧烈变化的插值函数拟合素数会失去常数一致性。
+* Estermann 函数或除数 Voronoĭ 公式可重排无素性限制的双变量级数。比如在 $\Re s>1$，$\sum_{m,k}(mk)^{-s}e(amk/c)=\sum_j\tau(j)e(aj/c)j^{-s}$。限定 $m,k$ 为本题的素因子后，系数已经改变。有限模 Fourier 展开仍合法，直接沿用 $\tau$ 的函数方程或变换后余项没有依据。
+
+### 2.4　2026 年乘性函数与 Lean 结果
+
+1. [OpenAI 研究目录，007 与 012](https://github.com/openai/math/blob/main/overview.tex) 中，007 给出对固定、非比例、正向整系数仿射形式的 Liouville 相关 $\ll X/\log^c X$，某个绝对 $c>0$，另有带非伪装性假设的 Elliott 结果。012 给出连续整数最大素因子的对数尺度在自然密度下渐近独立。前者不能令系数或截距随 $n$ 变化并改成负斜率反射，后者的固定尺度密度收敛不控制本题的稀疏集合。
+2. [Lü–Wang–Wu，定理 1](https://arxiv.org/pdf/2610.20242#page=3) 陈述 $\sum_{p\le x}\mu(p+2)=o(\pi(x))$。该文注 3 提及大移位，未将其作为该定理的结论。[Hughes，2026-12-09，定理 3](https://arxiv.org/pdf/2612.15815#page=2) 陈述固定整数 $a\ge1,\nu\ne0$，$0<\eta<1/2$，某个绝对 $B_0$，当 $(\log x)^{B_0}\le w\le\exp(\sqrt{\log x})$ 时，对任意 1 有界乘性函数 $f$，
+$$
+\sum_{p\le x}(\log p)f(ap+\nu)
+=\sum_{m\le x}\Lambda_w(m)f(am+\nu)
++O_{\eta,a,\nu}(x(\log x)^{-1/2+\eta}),
+$$
+其中 $\Lambda_w$ 为筛去小素数后按密度归一的 Cramér 权。固定形式、误差尺度和 $f$ 的要求都不能直接套到本题的双素数行。这里仅采用论文陈述作比较。
+3. [Goldbach-Proofs 的反射型 Chowla](https://github.com/Goldbach-Proofs/binary-goldbach-chowla) 和 [主库 Lean 声明](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/2e235fe1682eebc2b1591cf820c4ac72cc8db4a5/lean/Conjectures/Goldbach/BinaryChowlaLiouville.lean#L209-L218) 已经直接控制偶数 $n$，对 $0<\epsilon<1$ 有
+$|\sum_{1\le u<n}\lambda(u)\lambda(n-u)|\ll_\epsilon n/L^{1-\epsilon}$。此处 $\lambda$ 是 Liouville 函数。该定理确实允许反射和大目标。但在原题支撑上 $\lambda(u)\lambda(n-u)=1$，控制全和不能控制这一子和，误差也超过所需尺度。
+4. [OurGoldbachProofs 全移位版本](https://github.com/OurGoldbachProofs/liouville-uniform-shifts) 给
+$\max_{1\le h\le X}|\sum_{u\le X}\lambda(u)\lambda(u+h)|=o(X)$。[双粗数版本的具体证明](https://github.com/OurGoldbachProofs/anon-manuscript/blob/main/00-all-scales-eps-elliott/lean/AllScalesEPSElliott/Stage2Elliott/RoughNumberElliott.lean#L172-L198) 在所列输入下给出某些正 $c_z,\theta_h,\theta_l,c$，对 $2\le z\le e^{(\log X)^{c_z}},\ 1\le h\le(\log X)^{\theta_h},\ 1\le l\le(\log X)^{\theta_l}$，任意剩余类 $u\equiv b\bmod l$ 及 1 有界乘性 $g$，双粗糙条件下的 $\lambda(u)g(u+h)$ 和 $\mu(u)g(u+h)$ 两个和的绝对值之和 $\ll X/(l(\log z)^2(\log X)^c)$。证明取 $c_z\le1/256$。[总入口](https://github.com/OurGoldbachProofs/anon-manuscript/tree/main/00-all-scales-eps-elliott) 记录输入的组装。两份结果的范围不能拼成 $z=n^{1/3}$ 且 $n-u$ 的结论。尤其不能简单外推同一归一化消去界到所有幂次截点，越过平方根时粗数的素性会固定符号。
+5. [主库 KcTargetThm26BilinearV2](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/2e235fe1682eebc2b1591cf820c4ac72cc8db4a5/lean/Conjectures/Goldbach/KcTargetThm26BilinearV2.lean#L8-L43) 的关键因子是 $G_c(u)=V_*^{-1}\sum_{a\mid u,\,a\in\mathcal A} c(u/a)$，其中每个 $a$ 必须含有 $k\ge1$ 个指定分带中的素数，全部至多 $\exp(2L^{\theta_2})$，$0<\theta_2<1/2$。[ChowlaMinorArcDeterminantForm](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/2e235fe1682eebc2b1591cf820c4ac72cc8db4a5/lean/Conjectures/Goldbach/ChowlaMinorArcDeterminantForm.lean#L7848-L7908) 同样使用分带乘子。这里只用其定义检查支撑，不调用其余强假设下的估计。若 $u$ 是本题任一侧，则 $G_c(u)=0$。把 $k$ 强制置零会超出声明。
+6. 检索到的 [Claude Code 参与的第三方核查](https://github.com/AndrewHoSMU/Goldbach) 审查的是 Li–Liu 条件证明。[Google DeepMind 的 Cryptids](https://github.com/google-deepmind/cryptids/tree/main/Cryptids/Semantics#1-goldbachs-conjecture-goldbachlean) 证明指定机器停机当且仅当哥德巴赫断言为假。没有把项目参与者、模型名称或编码等价当作新的数论估计。所查 Anthropic、Gemini 及其公开项目中没有核到第 3 节的输入。搜索有索引与发表时间限制，未收录材料不在此判断中。
+
+
+## 3　逐步证明蓝图与数值门槛
+
+### 3.1　先按两个大因子的素性中心化
+
+以下 $b$ 仍允许取 $b_n$ 或固定的 $1/2-\delta$。令 $\mathcal L,\mathcal H$ 为前述低、高素数区间，统一删去整除 $n$ 的素数，高区上端为 $n^b$。令 $\mathcal P=\mathcal L\cup\mathcal H$，$c_p=2$ 在低区，$c_p=1$ 在高区。用 $r\in\mathcal H$ 表示右边的高标签。这种取法使混合区只需算一次再乘二，双高区照原题计数，毋须再乘二。
+
+设 $w=L^2$，$W=\prod_{\ell\le w}\ell$，$\rho=W/\varphi(W)$。在 $m\ge2$ 定义
+$$
+P(m)=1_{\mathbb P}(m),\qquad B_0(m)=\frac{\rho}{\log m}1_{(m,W)=1},\qquad E(m)=P(m)-B_0(m).
+$$
+这里 $B_0$ 是模型，和积分常数 $B$ 分开。对任意两个实权定义
+$$
+T(U,V)=\sum_{r\in\mathcal H}\sum_{\substack{p\in\mathcal P\\p\ne r}}c_p
+\sum_{\substack{q,s\ge 2\\pq+rs=n,\ pq\in I}} U(q)V(s).
+$$
+由两侧交换及第 1 节，
+$$
+C_b=T(P,P)+O(n^{2/3})
+=T(P,B_0)+T(B_0,P)-T(B_0,B_0)+T(E,E)+O(n^{2/3}).
+$$
+
+**混合计数命题。** 在允许的 GRH 下，对这两类 $b$ 和逐个偶数 $n$，
+$$
+T(P,B_0),\quad T(B_0,P),\quad T(B_0,B_0)
+\quad\text{各自为}\quad (K_b+o(1))M(n).
+$$
+所以
+$$
+\boxed{C_b(n)=K_b M(n)+T(E,E)+o(M(n)).} \tag{1}
+$$
+
+**证明第一步，行长度与双模型。** 固定不同的 $p,r$，整数解沿 $(q,s)=(q_0+rt,s_0-pt)$ 变化，$t$ 的区间长度为 $H_{pr}+O(1)$，$H_{pr}=J/(pr)$。原移动截点有 $H_{pr}\gg\exp(4L^{2/3})$，固定截点有 $H_{pr}\gg n^{2\delta}$。所有小素数 $\ell\le w$ 均不整除 $pr$，因此对 $t$ 排除的类数正好为 $\nu_\ell$。取相邻奇偶两阶、阶数在 $(\log L)^2+O(1)$ 的 Bonferroni 不等式，记较大阶为 $k$。任意固定 $D>0$，归一化主项截断误差
+$$
+\ll \sum_{j\ge k-1}\frac{(\sum_{\ell\le w}2/\ell)^j}{j!}\ll_D L^{-D},
+$$
+端点总误差 $\ll(2w)^{k+1}=\exp(O((\log L)^3))$，可吸收进 $H_{pr}L^{-D}$。只需处理 $d\mid W,\omega(d)\le k$，故 $d\le Y=w^k=\exp(O((\log L)^3))$。没有用到模 $W$ 的素数定理。
+
+由于 $\log q=\log(n/p)+O(1),\ \log s=\log(n/r)+O(1)$，在非负计数中一致冻结分母只引入 $O(1/L)$ 相对误差。双模型对该行的贡献因此等于
+$$
+(1+o(1))\frac{J\Sigma_w(n)}{pr\log(n/p)\log(n/r)} .
+$$
+乘以 $c_p$ 后求和，用第 2 节的素数倒数积分，得到所需结果。对角 $p=r$ 的假想主项由 $\sum_{p>n^{1/3}}p^{-2}=o(1)$ 控制；删除 $n$ 的大素因子只会改动 $o(1)$ 的标签质量。
+
+**第二步，一个素数和一个模型。** 对 $T(P,B_0)$，先冻结 $1/\log s$，再对 $(s,W)=1$ 做同样的上下 Bonferroni 截断。条件 $d\mid s$ 等价于
+$$
+pq\equiv n\pmod{rd}.
+$$
+若 $(d,n)>1$，因 $p,q>w$ 且均为素数而无解。否则可按模 $r$ 和模 $d$ 分离字符。原计数中 $p=r$ 自动无解，$q>r$。模 $r$ 的主特征部分精确为
+$$
+\frac1{r-1}\sum_{\substack{p\in\mathcal P\\p\ne r}}c_p
+\sum_{\substack{q\in I/p\ {\rm prime}\\q\equiv n\bar p\bmod d}}1 .
+$$
+由第 2 节的 GRH 算术级数估计，内和为
+$$
+\frac{1}{\varphi(d)}\int_{n/(3p)}^{2n/(3p)}\frac{du}{\log u}
++O(\sqrt{n/p}\,L^2).
+$$
+所有 $p,r,d$ 的此类误差合计至多 $n^{3/4+o(1)}$，因为 $\sum_{p\le\sqrt n}\sqrt{n/p}\ll n^{3/4}$、$\sum_r1/(r-1)\ll1$ 且 $Y=n^{o(1)}$。主项的 $d$ 和以 $\sum_{\ell\le w}1/(\ell-1)=O(\log\log w)$ 控制截断尾。关键恒等式是
+$$
+\rho\prod_{\substack{\ell\le w\\\ell\nmid n}}\left(1-\frac1{\ell-1}\right)=\Sigma_w(n).
+$$
+因此 $1/(r-1)=(1+o(1))/r$ 后，得到与双模型相同的总主项。
+
+**第三步，真正使用大筛的位置。** 固定 $d$ 与一个模 $d$ 的字符，先将 $p,q,r$ 分在二进区间 $p\asymp U,\ q\asymp V_0,\ r\asymp R$。有 $UV_0\asymp n$ 且 $U,V_0\ll R^2$，因为两个标签均大于 $n^{1/3}$，而伴随因子至多 $n^{2/3}$。模 $r$ 的非主特征 $\chi$ 全为本原。模 $d$ 的字符可吸收到两个序列中，不依赖 $r$。用[乘法大筛，ANT.0392 的版本](https://andrewodesky.com/rh/lean/GlobalTheory.T.sum_norm_sq_primitive_char_sum_le/)，对任意长 $N$ 的连续整数区间有
+$$
+\sum_{m\le Z}\sum_{\chi\bmod m}^{*}\left|\sum_j a_j\chi(j)\right|^2
+\le (Z^2+2\pi N)\sum_j|a_j|^2 .
+$$
+去掉乘积窗口后，两个序列分别为 $O(1)$ 有界，Cauchy 和大筛给每块模 $r$ 非主部分的上界
+$$
+\frac{O(1)}R
+\sqrt{(U+R^2)(V_0+R^2)UV_0}
+\ll R\sqrt n.
+$$
+这里 $1/R$ 来自 $1/(r-1)$；模 $d$ 各字符取绝对值后的个数由 $1/\varphi(d)$ 抵消。模 $r$ 非主部分的 $p=r$ 项因 $\chi(r)=0$ 自动消失。交换混合项方向时，外层权 $c_p$ 仍有界且只依赖外层变量。
+
+为严格处理 $pq\in I$，把 $j\mapsto\lfloor n^3\log j\rfloor$ 用于 $p,q$，在阶数为 $\lceil 10n^3 L\rceil$ 的循环群上按二者之和取区间指示。上下端点用 $\min I-1/2,\ \max I+1/2$ 的对数乘 $n^3$。半整数边界产生 $\gg n^2$ 的格点间隔，远大于两次取整的误差；各块没有回绕。区间指示的归一化 Fourier 系数由几何级数界按频率 $j\ne0$ 至多 $\ll1/\min(j,\text{群阶}-j)$，故总绝对和 $O(L)$。逐频率分离后沿用上式，所得乘子模长均为 1。
+
+计入块数、截断 $d$ 的总数和 $\rho$，非主项
+$$
+\ll L^{O(1)}Y\sqrt n\,n^b=o(nL^{-D})\qquad(\text{每个固定 }D>0).
+$$
+移动上端使用的是 $\sqrt n\,n^{b_n}=n e^{-2L^{2/3}}$。这样两条 Bonferroni 界具有同一主项。交换 $p,q$ 所在的一侧与 $r,s$ 所在的一侧可得 $T(B_0,P)$。这完成混合计数命题。此论证从未对余下的 $T(E,E)$ 使用大筛结论。
+
+
+### 3.2　把未知项转成固定目标的整数系数二次矩
+
+定义不涉及 $r$ 素性的函数
+$$
+A_n(m)=\sum_{\substack{p\in\mathcal P\\p\mid m}}c_p E(m/p),\quad
+D_r(n)=\sum_{s:\,rs\in I} E(s) A_n(n-rs).
+$$
+这里 $r$ 取 $(n^{2/5},n^b]$ 内与 $n$ 互素的任意整数。$p\mid r$ 时 $p\mid n-rs$ 不可能，因为标签已与 $n$ 互素。于是
+$T(E,E)=\sum_{r\in\mathcal H}D_r(n)$。
+
+令
+$$
+\mathcal R_b(n)=\{r\in\mathbb Z:n^{2/5}<r\le n^b,\ (r,n)=1,\ P^-(r)>n^{1/100}\},
+\qquad
+\mathcal E_b(n)=\sum_{r\in\mathcal R_b(n)}r\,|D_r(n)|^2.
+$$
+$P^-$ 表示最小素因子。这个集合包括全部所需的高素数标签及许多合数，$1/100$ 是这里为方便选定的辅助截点。Cauchy 先在真正的素数上做，再扩大非负平方和，得到
+$$
+|T(E,E)|^2\le\Big(\sum_{r\in\mathcal H}\frac1r\Big)\mathcal E_b(n)
+=\big(\log(b/(2/5))+o(1)\big)\mathcal E_b(n)
+\le(h+o(1))\mathcal E_b(n),\quad h=\log(5/4).
+\tag{2}
+$$
+
+**[待核查外部输入]，首选的一个明确缺口。** 对薄带定理允许的某个固定 $\delta$ 和 $b=1/2-\delta$，证明
+$$
+\limsup_{\substack{n\to\infty\\2\mid n}}\frac{\mathcal E_b(n)}{M(n)^2}\le\frac1{40}.
+\tag{3}
+$$
+只要求一组这样的参数，不要求全部 $\delta$。也可以在 $b=b_n$ 上证同式，省掉薄带输入。要求的是先固定 $n$ 再平方并对 $r$ 求和。不能用对 $n$ 的平均代换。它控制许多合数行、符号的两侧以及逐行变化，原题只给高素数行之和的单侧上界。式 (3) 是一条更强的研究目标，不把重新命名的原结论作为已知输入。
+
+**等价的非对角检查。** 在 (3) 中展开平方，记 $F_r(s)=E(s)A_n(n-rs)$。对角
+$$
+\sum_{r\in\mathcal R_b}r\sum_{rs\in I}|F_r(s)|^2\ll n^{1+b}=o(M^2).
+$$
+理由是 $n-rs<n$ 至多有两个不同的 $>n^{1/3}$ 的素因子，各相关 $E$ 为 $O(1)$。所以 (3) 内只需估计下式的**带符号上界**。逐个 $j$ 取绝对值可能丢掉所需的消去。
+$$
+2\sum_{r\in\mathcal R_b} r
+\sum_{j\ge1}\ \sum_{rs,\,r(s+j)\in I}
+E(s)E(s+j)\, A_n(n-rs) A_n(n-rs-rj).
+\tag{4}
+$$
+若展开两个 $A_n$，出现 $pq-p'q'=rj$ 与 $pq+rs=n$ 两个同时约束。也可用 $r$ 同时整除 $n-pq,n-p'q'$ 表示。只估计差分方程会丢失指定的 $n$，或丢失商的两个 $E$ 权重。这是建议检查 Kloosterman 或谱方法的具体位置。
+
+### 3.3　能无额外假设证明的二次矩量级
+
+对每个固定 $0<\delta<1/10$，有
+$$
+\mathcal E_{1/2-\delta}(n)\ll_\delta M(n)^2 . \tag{5}
+$$
+这一步只给量级，不给 (3) 的常数。为说明差距，下面给出证明。
+
+**一个初等上筛引理。** 在长 $H$ 的整数区间，每个素数 $\ell\le z\le H^{1/64}$ 排除 $\nu_\ell\in\{1,2\},\ \nu_\ell<\ell$ 个类。余数个数
+$$
+\ll H\prod_{\ell\le z}(1-\nu_\ell/\ell)+H^{1/2}.
+$$
+置 $D=H^{1/8}$，在 $P_z=\prod_{\ell\le z}\ell$ 的因子上乘法延拓 $g(\ell)=\nu_\ell/\ell,\ h_0(\ell)=g(\ell)/(1-g(\ell))$，取 $G_D=\sum_{d\mid P_z,d\le D}h_0(d)$。若 $d$ 被标记表示其每个素因子都落在被排除类，使用平方权 $(\sum_{d\ \text{被标记}}\lambda_d)^2$，令
+$$
+\lambda_d=\frac{\mu(d)}{G_D}\prod_{\ell\mid d}(1-g(\ell))^{-1}
+\sum_{\substack{k\mid P_z,\ k\le D/d\\(k,d)=1}}h_0(k),\quad d\mid P_z,\ d\le D,
+$$
+其余为零。$\lambda_1=1$，且 $|\lambda_d|\le1$，因为分子去掉符号展开的 $jk$（$j\mid d$）是 $G_D$ 的子和。中国剩余定理给误差 $\ll\sum_{d,e\le D} de\ll D^4$。主项二次型等于
+$$
+\sum_t\frac{1}{h_0(t)}
+\left(\sum_{d:\,t\mid d}\lambda_d g(d)\right)^2=\frac1{G_D}.
+$$
+第一步用 $1/g((d,e))=\sum_{t\mid(d,e)}1/h_0(t)$，第二步把权代入，内和由 Möbius 反演等于 $\mu(t)h_0(t)/G_D$（$t\mid P_z,t\le D$）。按独立概率 $g(\ell)$ 取素因子时，所得平方自由数的对数期望为 $\le2\sum_{\ell\le z}(\log\ell)/\ell\le(2+o(1))\log z$（或 $z$ 有界时为 $O(1)$）。由 Markov 不等式，落在 $D$ 内的概率最终至少 $1/2$。故 $G_D\ge\frac12\prod_{\ell\le z}(1-g(\ell))^{-1}$。引理得证。
+
+**应用。** 对固定 $r\in\mathcal R_b$，再固定 $p$。若 $p\mid r$ 则无解。否则沿第 3.1 节的直线，$H=J/(pr)\gg n^{2\delta}$。取 $z=H^{1/64}>w$。用 $|E|\le P+B_0$ 展开。
+
+* $PP$ 项筛掉两侧 $\ell\le z$。根数为 $1$ 当 $\ell\mid npr$，否则为 $2$。因为 $(pr,n)=1$，$\ell\mid pr$ 时一条线为非零常数，另一条线有唯一根。$p>z$，$r$ 的素因子全大于 $n^{1/100}$，个数有界。这些额外局部因子的积是 $1+o(1)$。于是该行 $\ll H\Sigma(n)/\log^2 z+\sqrt H$。
+* 混合项筛掉两侧 $\ell\le w$，仅在素数一侧继续筛 $w<\ell\le z$。若 $\ell\mid r$ 导致零个禁类，则跳过该素数，损失的乘积有界。筛后上界 $\ll H\Sigma(n)/(\log w\log z)+\sqrt H$，再乘模型权 $\ll\log w/L$。
+* 双模型项只筛到 $w$，上界 $\ll(H\Sigma(n)/\log^2 w+\sqrt H)(\log w/L)^2$。
+
+因为 $\log z\gg_\delta L$，三者均 $\ll_\delta H\Sigma(n)/L^2$。求和用 $\sum_{p\in\mathcal P}1/p\ll1$，得 $|D_r|\ll_\delta M/r$。对 $R<r\le2R$，用一维的同一引理筛到 $R^{1/64}< n^{1/100}$，可得 $\#\{r\in\mathcal R_b:R<r\le2R\}\ll R/L$。这里 $R$ 与 $n^{2/5}$ 至 $n^{1/2}$ 之间的尺度相当。共有 $O(L)$ 块，故 $\sum_{\mathcal R_b}1/r\ll1$，式 (5) 成立。
+
+这也解释了选取粗糙整数 $r$ 的作用。若无条件放大到全部互素整数，仅靠绝对值行估计求和会多出一个 $\log n$。粗糙条件省掉了这项损失，但再改善到 $1/40$ 需要实质的新消去。固定 $\delta$ 的常数可能很大，不能把 (5) 称作距目标只差一点。这里不把 (5) 直接套到 $\delta=2L^{-1/3}$。
+
+### 3.4　精确门槛、可复用的参数和数值证明
+
+令 $c_*=0$ 对应原移动截点，$c_*=0.001$ 对应固定截点分支。若 $\limsup\mathcal E_b/M^2\le\kappa$，则 (1)、(2) 与薄带定理给出
+$$
+\limsup_{2\mid n}\frac{C(n)}{V(n)}
+\le c_*+\frac{K+\sqrt{h\kappa}}{v} .
+\tag{6}
+$$
+固定 $b$ 若已知具体值，还可以把 $K,h$ 各自换为 $K_b,\log(b/(2/5))$。使用保守的 $K,h$，严格过线的充分门槛是
+$$
+\kappa < \frac{((0.378-c_*)v-K)^2}{h}.
+$$
+
+| 分支 | 门槛近似值 | 假设 $\kappa\le 1/40$ 后的上极限上界，向上舍入 | 最终可取 |
+|---|---:|---:|---:|
+| 原移动截点 | 0.0279302706213592 | 0.3746247761375744 | $0.375$ |
+| 固定截点，已计薄带 | 0.0270451754512983 | 0.3756247761375744 | $0.376$ |
+
+若对原移动截点 $\mathcal E_{b_n}=o(M^2)$，则 $C/V=0.3153915564885308\ldots+o(1)$。若只证明某一个固定截点的 $o(M^2)$，不能据此宣称原移动截点的精确渐近式。另一种足够的输入是对一列趋零的固定 $\delta$分别证明小量，并另外控制上端遗漏随 $\delta\downarrow0$ 趋零；单个 $0.001$ 界不能解决后一问题。
+
+**给外部定理检索者的指数形式。** 只需证明对所有二进块 $R<r\le 2R$ 及任意指定的充分大偶数 $n$，在上述截点之一，
+$$
+\sum_{\substack{r\in\mathcal R_b\\R<r\le2R}}\! |D_r(n)|^2
+\ll \frac{\Sigma(n)^2 n^2}{R\,L^{5+\epsilon}}
+\quad\text{某个固定 }\epsilon>0 .
+\tag{7}
+$$
+证明是乘以 $2R$ 后对 $O(L)$ 块求和。式 (5) 的证明已给出固定截点下的指数 $5$，但没有小常数。在此分块方案中任意额外正对数幂或一致的 $o(1)$ 因子都足够。指数 $5$ 时可以直接按 (3) 对全区预算；这不是所有可能路线的必要指数。若用带 Von Mangoldt 对数权的定理代入，必须先用对各截断区间一致的分部求和消去权重，不能把 $\log q,\log s$ 均写成 $L$。
+
+**单个矩形的检索条件。** 若论文只给 $p$ 的二进块，记 $D_{r,U}$ 为 $D_r$ 限制在 $U<p\le2U$ 的部分，块端点与两标签区间取交。要求对这些块一致有
+$$
+\sum_{\substack{r\in\mathcal R_b\\R<r\le2R}}|D_{r,U}|^2
+\ll_{\delta,\epsilon}\frac{\Sigma(n)^2n^2}{R L^{7+\epsilon}}.
+$$
+取平方根，用三角不等式对 $O(L)$ 个 $p$ 块求和再平方，就得到 (7)。在固定截点时，上一节由 $\sum_{U<p\le2U}1/p\ll1/L$ 直接得到指数 $7$，所以这里也只要求额外任意正对数幂。一个固定矩形的局部进展和覆盖全区的上述一致估计应明确区分。
+
+**有理数值证书。** 同目录 verify_constants.py〔W00003〕 只用 Python 标准库的有理数和整数平方根。对 $x\in(1,2]$ 用 $z=(x-1)/(x+1)$ 展开 $2\operatorname{atanh}z$，从编号 $m$ 开始的尾（首项编号为零）至多 $2z^{2m+1}/((2m+1)(1-z^2))$。对 Euler 常数，置 $f_4(t)=t/2-t^2/12+t^4/120,\ f_6(t)=f_4(t)-t^6/252$。定义
+$g_f(t)=\log(1+t)-t/(1+t)-f(t)+f(t/(1+t))$。直接求导得
+$$
+g'_{f_4}=-\frac{t^6(t^2+5t+5)}{30(1+t)^5},\qquad
+g'_{f_6}=\frac{t^8(5t^4+35t^3+98t^2+126t+63)}{210(1+t)^7}.
+$$
+两函数在零处为零。取 $t=1/k$ 从 $k=N$ 至无穷相加，得 $f_6(1/N)<H_N-\log N-\gamma<f_4(1/N)$。脚本取 $N=1024$，再用交错级数夹住 $e^{-2\gamma}$。可复算 $K/v\in[0.3153915564885308,0.3153915564885309]$，允许主项倍率在 $[1.1985102080998351,1.1985102080998352]$。这些是数值及条件推论的检验，不检验 (3)。
+
+
+## 4　红队检查与研究顺序
+
+**量词。** 一个二进区间留下一个坏偶数，就与所有平均陈述相容。即便每个长 $X^{0.55}$ 的区间有正比例好偶数也不解决此问题。所有式 (1) 至 (7) 的外层目标都是逐个偶数。只有 (1)、(2)、(5) 和从明确假设推出的数值蕴含在本文得到论证。式 (4) 是展开恒等式。式 (3)、(7) 保持未证。
+
+**奇偶性。** 固定 $\Omega(u)+\Omega(n-u)=4$ 说明最终支撑上的 Liouville 乘积符号一致，不单独推出“任何纯筛在 $\theta=1$ 时均有精确二倍下限”。下限须指定可观测的除数数据、模数族、误差范数、允许的权，以及不可区分的对照序列。例如若给出所有 $d\le n$ 的精确整除和 $\sum_{m\le n,\ d\mid m}a_m$，就可从大到小反演出 $a_m$。这种数据与通常的分布水平假设有本质差别。[Ford–Maynard 的最优筛框架](https://arxiv.org/abs/2407.14368) 也以具体 Type I、Type II 区间及序列类为前提。本文没有把题给二倍断言当作不可能性定理。粗上筛仅用于说明 (5) 的尺度。
+
+**不能任意放开四个系数。** 若试图对四个独立有界序列仅凭长度得到逐目标消去，取模 $n$ 的字符 $\chi$，权分别取 $\chi(p),\chi(q),\overline{\chi(r)},\overline{\chi(s)}$。在 $(pqrs,n)=1,\ pq+rs=n$ 上它们的乘积恒为 $\overline{\chi(-1)}$。所以各单和看似振荡也不保证该约束上的振荡。这个例子只检验方法，不反驳真实素数权。等价地，在单位群上，任意两个支撑于 $I$ 的函数的互素反射卷积为
+$$
+\sum_{\substack{m\in I\\(m,n)=1}} f(m)\overline{g(n-m)}
+=\frac1{\varphi(n)}\sum_{\chi\bmod n}\chi(-1)\widehat f(\chi)\overline{\widehat g(\chi)},\qquad
+\widehat f(\chi)=\sum_{m\in I}f(m)\chi(m).
+$$
+GRH 给出线性素数和的控制。对右端绝对值用两次 Parseval 仍回到 $n/L$ 的能量规模，尚需控制奇偶字符之间的差。分离 $pq$ 的窗口后出现的是带符号的四因子矩。
+
+**常数与边界。** 原题最终存在性不被有限个反例否定。$L\le8000$ 时 $b_n\le2/5$，所计集合为空；该区的穷举不能验证非空区的极限断言。反证必须给出无界的坏偶数序列。混合与双高的单方向极限模型分别为 $AB/v=0.09250590388\ldots$ 与 $B^2/(2v)=0.06518987436\ldots$，两个分预算的相对余量不同。不能把全区 $1.19851$ 的倍率按同一个数用于两个子题。双向换算不能漏乘二，薄带与互素费不应混扣。
+
+**建议顺序。** 首先固定薄带给出的 $\delta$，保留近对角，直接研究式 (4)。把 $r$ 在长度 $R$ 的区间上分块，对 $p,p'$ 分别设定尺度。若 $p\ne p'$，则 $s$ 需同时满足 $s\equiv n\bar r\bmod p,\ s\equiv n\bar r-j\bmod p'$。自然模数 $pp'>n^{2/3}$，而 $s$ 的长度至多 $n^{3/5}$，所以单独在 $s$ 上数满周期不可行。可先对 $j,r$ 保留联合求和，再试互反、Poisson 或谱大筛。即使 $p=p'$ 也应保留 $p\mid j$ 的限制。第一项有意义的进展是针对真实中心化权，在某个固定的正宽指数矩形上，把 (7) 中的 $L^{-5}$ 改成 $o(L^{-5})$，同时给出可加的交叉项控制。孤立的矩形结果不足以完成全题。若候选工具要求先在 $n$ 上平均、删去两个大因子权、引入必需的小素因子，或只留下行列式差分，应在这一步排除。
+
+**核查边界。** 检索包含 arXiv 论文与预印本、OpenAI 目录、Claude 和 Gemini 相关公开项目、Goldbach-Proofs、OurGoldbachProofs 及官方主库。主库链接固定于 [2e235fe](https://github.com/CGandGameEngineLearner/goldbach-proofs/tree/2e235fe1682eebc2b1591cf820c4ac72cc8db4a5)，并核对到 [fd71953](https://github.com/CGandGameEngineLearner/goldbach-proofs/tree/fd71953e0e551b00faae88cc2fae4b6e34bec7a7) 的新增文件。仅比较了相关定理声明、部分证明和参数，未逐篇复审或重放 Lean 内核。本文与数值脚本均未向外发布。本文没有调用任何待核查估计来声称原题已证。

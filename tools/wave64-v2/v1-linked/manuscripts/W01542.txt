@@ -1,0 +1,198 @@
+# 固定层素数乘积在任意等差数列上的配对
+
+主持人推导，2026 年 12 月 20 日。假设 Dirichlet GRH（含 ζ）。在 in4 的任意公差方法〔W03264〕和 j5 的能量方法〔W03610〕上改造主项。与原稿的重要差别是**项数 H 无短轴限制**。所用新步骤是先保留每个分母自己的混合密度，再把模数整除的所有轴直接算进同一主项。下文给出可单读的证明。尚未主张文献首创或形式化通过。
+
+## 1. 定义和两个不同精度的命题
+
+取 \(L=\log(3X)\)，\(\mathcal A=\{N_0+\ell j:1\le j\le H\}\subset[X,2X]\)，\(\ell\ge1\) 为整数。每侧固定正整数层数 r 或 s，取有序真素数组，允许重复。左边第 i 轴预定 \(P_i\le p_i\le 2P_i\)，\(P_i\ge2,\ \prod_iP_i\asymp X\)。左右端各有自己的固定参数，右端的量加撇。每轴权为
+\[
+ A_i=\sum_p (\log p)\gamma_i(p)1_{U_i}(p)\delta_p,\qquad
+ M_i=\gamma_i(t)1_{U_i}(t)\,dt .
+\]
+\(\gamma_i\) 在预定倍段上上确界和总变差有界，端点外作零延拓，事前固定。倍段端点和可动子窗 \(U_i\) 取半整数，可放宽原倍段端点半单位以容纳整数。记 \(\Pi(t)=\prod_i t_i\)，\(A=\Pi_*\prod_i A_i\)。真计数为
+\[
+ C(N)=\sum_{x\in I} A(\{x\})A'(\{N-x\}).
+\]
+I 是任意实区间，各个 \(U_i,U'_j,I\) 都允许按 N 后选。令 \(r_k(v)=\mu(k/(k,v))/\phi(k/(k,v))\)，\(c_k(x)=\sum_{b\bmod k}^*e(bx/k)\)。用至少一条连续轴定义密度
+\[
+ h_k(x)\,dx=
+ \sum_{T\subsetneq[r]}(-1)^{r-1-|T|}\,
+ \Pi_*\left[r_k(P_T)\prod_{i\in T} A_i\prod_{i\notin T} M_i\right],
+ \qquad P_T=\prod_{i\in T}p_i.                              \tag{1}
+\]
+取 BV 代表，端点值不影响积分。定义主项
+\[
+ C_\star(N)=\sum_{k\ge1}c_k(N)\int_I h_k(x)h'_k(N-x)\,dx.
+\]
+**命题 A**　固定层数及预定权范数，
+\[
+ \sum_{N\in\mathcal A}\sup_{I,U,U'}|C(N)-C_\star(N)|^2
+       \ll X^2\sqrt H\, L^C .                                 \tag{2}
+\]
+对数指数和隐常数不含公差或最短轴的倒数。允许固定对数幂个预设测试取并。若有短到常数长的轴，应保留 (1)。例如左端只取 \(p_1=2\)，它会改变奇偶类。
+
+**命题 B**　给定 \(A_0>0\)。若所有轴 \(P_i,P'_j\ge L^{C_0}\)，其中 \(C_0\) 随 \(A_0\) 和固定参数充分大，则 (2) 允许在误差阈值 \(XL^{-A_0}\) 上改用通常主项
+\[
+ C_{\rm cl}(N)=\Sigma(N)\int_I h(x)h'(N-x)\,dx,\qquad
+ \Sigma(N)=\sum_{k\ge1}\frac{\mu^2(k)c_k(N)}{\phi(k)^2},
+ \quad h\,dx=\Pi_*\prod_iM_i .                                \tag{3}
+\]
+具体地，在任意上述数列中，超出该阈值的 N 至多 \(O(\sqrt H L^{C(A_0)})\) 个，且满足 §7 的高阶能量约束。**没有**声称对 (3) 也有 (2) 的均方尺度。该区分在多条短轴时重要。
+
+## 2. 基本大小和单轴输入
+
+证明中允许轴上再乘 \(t^{i\tau_i}\)，\(|\tau_i|\le X^2\)，实积分也乘。记 \(B_\tau=1+\max_i|\tau_i|\)。逐项以一条连续轴换元，余轴积分各带 \(1/t_i\)，故
+\[
+ \|h_k\|_\infty+B_\tau^{-1}\operatorname{Var}(h_k)
+ \ll \frac{\log^C(3kX)}k.                                      \tag{4}
+\]
+这里利用 \(|r_k(P_T)|\ll(k,P_T)\log(2k)/k\)，
+\((k,P_T)\le\prod_{i\in T}(k,p_i)\)，每条离散轴付
+\(\sum_{p\asymp P_i}(k,p)\log p/p\ll L+\log(2k)\)。另有
+\(\sum_{k\ge1}(k,N)\log^C(3kX)/k^2\ll L^{C'}\)，用 \((k,N)=\sum_{a\mid k,N}\phi(a)\) 即知。因此上述级数绝对收敛。H 有界时可直接以此和 \(\|A\|_\infty\ll r! L^r\) 得 (2)，下取 \(H\ge256,\ Y=\ell H\le 2X\)。
+
+对 \(m\ll X,\ |w|\le 2X^5\) 和任意模 m 特征，
+\[
+ \left|\int t^{iw}\chi(t)dA_i(t)
+ -1_{\chi=\chi_0}\int t^{iw}dM_i(t)\right|\ll\sqrt{P_i}L^C . \tag{5}
+\]
+式中 \(\chi\) 只作用在离散轴上。简述依据，以免把分部积分带来的频率代价漏掉。用 [Montgomery–Vaughan 定理 12.12，式 (12.14)–(12.17)](https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/16.0_pp_397_418_Explicit_formulae.pdf#page=11)，截断 \(T=X^9\)。先取纯幂扭转，逐前缀处理。每个零点付 \(\ll\sqrt{P_i}/(1+|\Im\rho+w+\tau_i|)\)，按单位条带的 \(O(\log(m(T+2)))\) 个零点相加。第一余项取总变差，第二余项端点取 (12.16)，导数项用 (12.17) 付 \(O((1+|w+\tau_i|)P_i L^2/T)\)。去高次素数幂，再对固定 BV 权分部求和。主角色用 in4 §2 的半跳分配〔W03260〕，第一余项的跳跃差取两份半跳版本，第二余项只恢复一次右连续值，Lebesgue 积分不受影响。此处需要全部 Dirichlet 特征的 GRH。
+
+## 3. 合并所有公差频率
+
+取 \(Z=\lfloor H^{1/4}\rfloor\)，\(\mathcal D=\{k:k/(k,\ell)\le Z\}\)，
+\(A^0(x)=\sum_{k\in\mathcal D}h_k(x)c_k(x)\) 只取正整数 x，\(E=A-A^0\)。设 \(K=1+B_\tau H^{-1/4}\)。关键是对所有 \(\lambda\in\mathbb R\) 有
+\[
+ \boxed{\quad\sum_{j\bmod\ell}\int_{|\xi|\le1/(2Y)}
+ |\widehat E((j+\lambda)/\ell+\xi)|^2d\xi
+ \ll K^2X H^{-1/2}L^C.\quad}                                    \tag{6}
+\]
+帽表示正号加性 Fourier 变换。取 \(\lambda=b/d+\beta\) 模 1，既约 \(d\le\lfloor\sqrt H\rfloor,\ |\beta|\le1/(d\lfloor\sqrt H\rfloor)\)。设
+\[
+ m=\ell d,\quad a_j=jd+b,\quad k_j=m/(a_j,m),\quad
+ B=1+X(|\beta|/\ell+1/Y),\quad \alpha=\beta/\ell+\xi .
+\]
+于是 \(mB\ll X/\sqrt H\)。
+
+先把真和换为 \(\int h_{k_j}(x)e(\alpha x)\,dx\)。在真素数组中固定所有整除 m 的轴和其实际素数，积记 V，余轴在模 m 的单位群内。至多 \(L^{O_r(1)}\) 种指定，包括不固定和全固定。吸收固定轴的对数权。展开
+\[
+ e(a_jVu/m)=\sum_{\chi\bmod m}c_{j\chi}\chi(u),\quad
+ \sum_j|\sum_\chi c_{j\chi}z_\chi|^2
+ \le\frac{m(V,m)}{\phi(m)}\sum_\chi|z_\chi|^2.                    \tag{7}
+\]
+因 \(a_j\) 两两不同，乘 V 后频率重数至多 \((V,m)\)，补全加性频率并作两次正交即可。主特征系数是 \(r_{k_j}(V)\)。
+
+对每个特征在每条余轴上保留 \(\chi A_i-1_{\chi=\chi_0}M_i\)，取这些测度的乘积，按 \(x=V\prod t_i\) 推前。全固定时空积给 \(\delta_V\)。真实项减去这份余项所剩的全是主特征，至少一轴连续。按最后的离散轴集合 T 合并，T 内整除 m 的那些素数唯一决定 V，其他离散素数都与 \(k_j\) 互素，所以 \(r_{k_j}(V)=r_{k_j}(P_T)\)。每个 T 的符号正是 (1)。这说明对任何未必既约的 \(a_j/m\)，得到的同一密度只依赖 \(k_j\)。**无须对不互素标签作短轴长度假设。**
+
+给出余项的局部积分细节。令 \(\nu\) 为上述推前余项在 \(s=\log(x/X)\) 坐标上的测度。支撑在固定紧集，变差 \(\ll (X/V)L^C\)，由 (5)
+\[
+ |\widehat\nu(t)|\ll\sqrt{X/V}\,L^C\quad(|t|\le X^5),
+ \qquad
+ \int_{|\xi|\le 1/(2Y)}
+  \left|\int e(\alpha Xe^s)\,d\nu(s)\right|^2d\xi
+ \ll (B/V)L^C.                                                    \tag{8}
+\]
+第一式用角频率。为证第二式，在内层乘一个在支撑上等于 1 的固定光滑紧支撑函数 \(\psi(s)\)。取 \(|t|\le C_1 B\) 的低频部分，经 Plancherel 在 s 中的平方积分 \(\ll BX L^C/V\)。乘 \(\psi\)，换回 x 带 \(ds=dx/x\)，再对全加性频率作 Plancherel，恰多 \(O(X^{-1})\)。当 \(|t|>C_1 B\) 且 \(C_1\) 足够大时，\(\psi(s)e(\alpha Xe^s)\) 的频率 t 系数为 \(O_J((1+|t|)^{-J})\)，因一阶相位导数远离零，其余各阶导数 \(O_J(B)\)。到 \(X^5\) 用第一式，再高用变差。所得积分至多 \(O(XL^C/(VY))\)，由 B 定义即足够。最后以 (7) 合并特征，单份费用
+\(m(V,m)B L^C/V\le mB L^C\)，全部指定只增加固定对数幂。
+
+## 4. 截断序列的相同主项
+
+模型展开负频率，按
+\[
+ (v+c/t)/\ell,\quad v\bmod\ell,\quad 0\le c<t,\quad (c,t)=1,\quad
+ t\le Z
+\]
+无重无漏，原最简分母 \(k=\ell t/(vt+c,\ell)=et\)。每个 \(e\mid\ell\) 至多 e 个 v，故 (4) 给
+\[
+ \left\|\,\|h_k\|_\infty+B_\tau^{-1}\operatorname{Var}(h_k)\right\|_{\ell^2_v}
+     \ll L^C/t .                                                 \tag{9}
+\]
+当 \(t=d,c=b,v=j\) 匹配，离散和到实积分误差的 \(\ell^2_j\) 范数 \(\ll B_\tau L^C/d\)。对 \(|\alpha|\le1/2\) 的几何和与相应积分之差在每个区间一致为 \(O(1)\)，然后作分部求和，无须付 \(X|\alpha|\)。若 \(d>Z\)，漏掉的实积分直接对全频率作 Plancherel，以 (9) 取 \(t=d\)，得 \(XL^C/d^2\ll XL^C/\sqrt H\)。
+
+其余按圆周距离处理。固定 \(c/t\) 的非重合项是有界变差函数的离散和。用 (9) 与模 \(\ell\) 的 \(\ell^2*\ell^1\) 不等式，\(\ell^2_j\) 范数
+\[
+ \ll \frac{B_\tau L^C}{t}\,\ell\big(L+D(c/t)\big),\quad
+ D(c/t)=\begin{cases}\|b/d-c/t\|^{-1},&c/t\ne b/d,\\0,&c/t=b/d.\end{cases}
+\]
+具体地，对每 v 取 BV 范数乘一个仅依赖 \(j-v\) 的几何和上盖。最近格用倒距，其余格用调和和。非重合时距离至少 \(1/(dt)\)，\(|\beta+\ell\xi|\le 1/(d\lfloor\sqrt H\rfloor)+1/(2H)\le 3/(4dt)\)，重合时已经删去最近格。按 \(t\asymp U\) 用既约分数间距 \(\gg U^{-2}\)，总倒距和 \(\ll dU+U^2 L\)。合计 \(\ll B_\tau\ell(d+Z)L^C\)，平方后乘 \(1/Y\) 即 \(\ll K^2X L^C/\sqrt H\)。与 §3 合并证得 (6)。
+
+## 5. 卷积、计整和非平方自由尾
+
+由 (4) 与 \(|c_k(x)|\le(k,x)\) 有 \(|A^0(x)|\ll\tau(x)L^C\)，故真列和模型列平方和均 \(\ll XL^C\)。给数列指标上的单位二范数权 \(\lambda_j\)，置 \(P(v)=\sum\lambda_j e(jv)\)。圆周划成 H 等格，各格 \(\sup |P|^2\) 之和 \(\ll H\)，由均值加变差及 \(\|P'\|_2\le2\pi H\) 可得。每格经 \(\ell\alpha=v\) 的原像正好归 (6) 管；对任意固定旋转 u，
+\[
+ \int_{\mathbb T}|\widehat E(\alpha+u)|^2|P(\ell\alpha)|^2d\alpha
+ \ll K^2 X\sqrt H L^C.
+\]
+以 Cauchy 配另一端真列或模型列，展开
+\((1_I E)*A'+(1_I A^0)*(A'-A'^0)\)。
+I 的逐 N 选择可用长度 \(\asymp X\) 的充分大整数循环群 Fourier 展开，绝对系数有共同 \(O(1/(1+|b|))\) 上盖（取居中频标）。每频只旋转一次，系数相位和小于上盖的比例吸收到对偶权。故真计数到双模型的平方和 \(\ll (K+K')^2 X^2\sqrt H L^C\)。
+
+模型内 \(c_k(x)=\sum_{a\mid(k,x)}a\mu(k/a)\)。逐 \(k,k'\) 作 CRT，连续主项的乘数为 \(1_{k=k'}c_k(N)\)，由两份既约分数在完整周期上正交即可。计整误差由被积函数上确界和总变差支付。因
+\(\sum_{k\in\mathcal D}\sigma(k)/k\ll Z\tau(\ell)L^C\)，用乘积变差所得逐 N 误差
+\[
+ \ll (B_\tau+B'_\tau)Z^2\tau(\ell)^2 L^C
+ \ll (K+K')XH^{-1/4}L^C ,
+\]
+其中 \(\tau(\ell)^2\le4\ell\)。注意变差相加。
+
+处理遗漏 \(k\notin\mathcal D\)。先把 \(k>X^4\) 的尾用 \((k,N)\le 2X\) 绝对付掉。对其余写 \(k=gt,\ g=(k,\ell),\ (t,\ell/g)=1,\ t>Z\)。令 \(f=(g,N)=(g,N_0)\)。这时
+\[
+ (k,N)=f(t,N/f),\qquad
+ a\mid(t,N/f)\ \Longrightarrow\ (a,\ell/f)=1 .                 \tag{10}
+\]
+最后一条用 \((g/f,N/f)=1\)。故以 X 为单位的尾价至多
+\[
+ L^C\sum_{g\mid\ell}\frac{f}{g^2}
+ \sum_{\substack{a\mid N/f\\ (a,\ell/f)=1}}\frac{1}{\max(a,Z)}
+ +O(X^{-2}).
+\]
+这里对 \(a\mid t\) 的 \(a/t^2\) 直接求和。外权和 \(\le\sum_{g\mid\ell}1/g\ll L\)。内和在整条数列上的四次幂和为 \(O(L^C)\)，因为同命中四个 \(a_i\) 的指标至多 \(1+H/[a_1,a_2,a_3,a_4]\)，
+\[
+ \sum_{a_i\le2X}\frac1{[a_1,a_2,a_3,a_4]}
+ \le\prod_{p\le2X}\left(1+\sum_{j\ge1}
+           \frac{(j+1)^4-j^4}{p^j}\right)\ll L^C,\qquad H/Z^4\ll1 .
+\]
+四次矩步骤来自 j5e §3〔W03610〕，(10) 则允许任意重幂。用 Minkowski 合并，尾价四次幂和 \(\ll L^C\)，二次幂和 \(\ll\sqrt H L^C\)。
+
+## 6. 所有轴逐 N 选窗以及主项的简化
+
+前面的 (6) 对固定列成立，因此要在最终结果中取上确界，还需以下统一分离。设 \(\Delta=H^{-1/4}\)。在每个对数轴上将区间指示与支撑 \([-\Delta/20,\Delta/20]\) 的固定缩放光滑概率核卷积。预设大窗仍由 \(\gamma_i\) 控制。每个改动带的长度 \(O(\Delta P_i)\)，因端点为半整数，所含整数至多 \(O(\Delta P_i)\)，很短时根本没有整数。真计数逐 N 改动 \(O(X\Delta L^C)\)，固定该轴后其余乘积选择至多 \(O(X/P_i)\)，对面每整数有界重。
+
+主项也有相同的逐 N 稳定性。若改动轴是连续轴，对该端按全 x 取一范数，用该轴的 \(O(\Delta)\) 相对长度。若是离散轴 p，其余轴按 (4) 估计；在 \(p\nmid k\) 部分该轴付 \(\sum_{\rm 带}\log p/p\ll\Delta L\)，在 \(p\mid k\) 部分付每 p 的 \(\log p\)，再用
+\[
+ \sum_{k\ge1:\,p\mid k}\frac{(k,N)\log^C(3kX)}{k^2}
+       \ll L^{C'}\frac{(p,N)}{p^2}.                               \tag{11}
+\]
+左式固定 p 对 k 求和，写 \(k=pu\) 即得。每 p 最坏为 \(L^{C'}/P_i\)，故仍合计 \(O(\Delta L^{C''})\)。以上可逐轴望远镜。
+
+平滑区间的 Fourier 系数以 \(C_J(1+|\tau|)^{-1}(1+\Delta|\tau|)^{-J}\) 统一上盖。截到 \(X^2\) 的尾可压到任意负幂，带 \(1+\Delta|\tau|\) 的上盖一范数 \(\ll L\)。固定频率组合时每个轴只增加 \(t^{i\tau}\)。在计整之前无需对不同 N 的窗求共同极值，逐频率在 §5 的对偶权吸收各 N 自己的系数即可。积分 Minkowski，得到 (2)。
+
+为证命题 B，先比较 \(h_k\) 和 \(r_k(1)h_1\)。差别须有一枚离散素数 \(p\mid k\)，用 (11) 合计对配对主项的代价
+\[
+ \ll XL^C\sum_i\sum_{p\asymp P_i}
+               \frac{(p,N)\log p}{p^2}
+ \ll XL^{C'}\sum_i P_i^{-1},
+\]
+右端也同理。对 \(h_1\) 的每个真子集，选一条连续轴作密度，逐条将离散轴换为实轴。固定 x 与余变量时该轴权含 \(1/p\) 及连续轴上 \(\gamma(x/(p\cdots))\) 的限制，BV 范数 \(O(1/P_i)\)。以 (5) 的无扭版本付 \(O(P_i^{-1/2}L^C)\)。全部实轴的系数和为 1，故 \(h_1=h+O(L^C\sum_iP_i^{-1/2})\)。这里按原始未扭的窗操作。由 (4) 和绝对收敛得命题 B。无权素数取 \(\gamma_i=1/\log t\)。任意固定正幂下限时，轴重复、跨端共同素因子可逐 N 删除到任意负对数精度，分别用 \(\sum_{p\ge P}p^{-2}\ll1/P\) 和 \(\sum_{p\mid N,\ p\ge P}1/p\ll L/P\)。
+
+## 7. 坏点的高阶能量与精确应用边界
+
+令 D 为任意坏指标子集，坏指相对于 (1) 主项的绝对误差超过 \(XL^{-A_0}\)，命题 B 下也可相对 (3)。对每个固定整数 \(v\ge1\)，记 \({\sf E}_v(D)\) 为 D 的两个有序 v 元组同和的配对数。则
+\[
+           |D|^{2v}\ll L^{C_v}\sqrt H\,{\sf E}_v(D).          \tag{12}
+\]
+取任意 \(|\lambda_j|\le1\) 支在 D 上，§5 对 \(P^v\) 使用，给
+\(\int|\widehat E(\alpha+u)|^2 |P(\ell\alpha)|^{2v}d\alpha
+\ll_v K^2 X\sqrt H L^C{\sf E}_v(D)\)。
+再以 Hölder 配 \((\int|\widehat E|^2)^{(v-1)/(2v)}\) 和另一列二范数，得一阶对偶和
+\(\ll_v K X L^C(\sqrt H\,{\sf E}_v(D))^{1/(2v)}\)。同法恢复端点。§5 的尾四矩只损失对数幂个指标，计整与平滑代价在 H 大于充分大固定对数幂时均小于阈值的 \(1/8\)。在剩余指标逐点选对偶相位，若余下不足 D 的一半或 H 太小则直接用 \({\sf E}_v(D)\ge |D|^v\)。这证明 (12)。
+
+例如取每个充分大的偶 N，令 \(M=\lfloor(\log N)^B\rfloor\)。对任意整数公差 \(1\le\ell\le N/(8M^2)\)，在 \(N-2\ell p^2\)（p 为不超过 M 的素数）中坏者至多
+\[
+                 O(M^{3/4}\log^C N).
+\]
+取指标盒长 \(H=M^2\)，坏平方指标的二阶能量至多 \(O(M^2\log^3(2M))\)，因为非零平方差表示数不超过除数个数，零差单独付 \(M^2\)。代入 (12)。B 足够大即为素数中的小比例。各固定粗层全窗可并，七项和中央素数配对的适用口径见 j5e §§6–7〔W03610〕。对任何给定公差各自计例外，未声称所有公差有相同例外名单。移位为零没有保证。
+
+## 8. 证据地位
+
+这是可复核的纸面推导。相对 in4 原公差稿 §7〔W03264〕 的增益在多条短轴、允许重复因子、小素因子和项数无关。它不改变家族所需的逐 N 上界。与 in4 粗层稿〔W03265〕 的分母主项和 j5e〔W03610〕 的组合方法有重合。证明 (1)–(12) 不依赖外部关于稀有异常集的近期预印本。

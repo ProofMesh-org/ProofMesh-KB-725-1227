@@ -1,0 +1,3143 @@
+# 27305a 的四角素数计数、仿射参数化与加性一致性
+
+
+## 结论
+
+冻结声明见 statement.txt〔W42052〕。**正面结果见第 9 至 13 节**。在幂次分离的每个块内，固定 $p$ 和 $r\bmod p$ 后，$q=(n-rs)/p$ 在一个二维直积网格上变化。只需对四个角的 $q$ 同时为素数给出一个纯正权上界，其他坐标都用显式的筛权。本文算出该四角计数的下界、同阶上界以及对应上界对原题的充分性。满足预算的上界常数仍待证明。
+
+另有两个可证明的限制。第一，行列式固定非零时，所有有界系数仿射参数化能覆盖的点总数很小。第二，即使使用与真素数在每个固定阶 Gowers 范数中相差任意负对数幂的 0/1 集合，保留产品唯一分解、互素条件和原来移动的截点，其模拟计数也可以高出预算任意固定倍。第二条的构造有一个大的乘法特征偏差，真素数在题设 GRH 下没有这种偏差。两条限制均不否定原题。
+
+### 1. 行列式曲面上的仿射直线
+
+令 $A=\left(\begin{smallmatrix}p&r\\-s&q\end{smallmatrix}\right)$，$\det A=n>0$，$\|A\|_\infty\le M$。若有理仿射子空间 $A+V$ 上的行列式恒为 $n$，则对 $T\in A^{-1}V$ 有 $\operatorname{tr}T=\det T=0$。若 $A^{-1}V$ 含某个非零元，整体共轭后可令这个元为 $E_{12}$。由 $\det(T+t E_{12})=0$ 得 $T_{21}=0$，再由其迹与行列式为零得两对角元为零。故 $\dim V\le1$。在每个坐标至少有三个不同取值的直积网格上，行列式等式也会延拓成多项式恒等式。
+
+更定量地，考虑所有非零整方向，其约成原始方向后的范数至多 $T\ge1$。落在任意一条这种直线上的整矩阵总数满足
+
+$$
+\#\{A\}\ll \tau(n)(T^2+MT)\log(2T).
+\tag{1}
+$$
+
+事实上，原始方向 $D$ 必为秩一，写为 $uv^\top$，$u,v$ 均为原始整向量。由 Bézout 恒等式可找整幺模矩阵 $U,V$ 使 $UDV=E_{11}$。在 $B=UAV$ 坐标中，直线条件给出 $B_{22}=0,\ B_{12}B_{21}=\pm n$，符号由 $U,V$ 决定。故每个 $D$ 对应至多 $2\tau(n)$ 条直线。每条在原坐标中相邻整点之差为 $D$，至多 $1+2M/\|D\|_\infty$ 个点。范数不超过 $T$ 的原始方向数至多
+
+$$
+\sum_{m\le T}8m\,(2\lfloor T/m\rfloor+1)^2\ll T^2\log(2T)
+$$
+
+因为 $\|D\|_\infty=\|u\|_\infty\|v\|_\infty$。按二进范数求和得到 (1)。
+
+本题 $M\le n^{2/3}$。即使允许任意多非常值仿射图表、任意平移和 $T=n^{1/3-\epsilon}$ 的系数，(1) 仍给出 $o_\epsilon(n/\log^A n)$，对任意固定 $A$ 都成立。沿真正长直线可以有很大的系数，但它的所有非常数坐标都是同一个参数的仿射函数，线性部彼此成比例。这个论证只涉及直接在曲面上建立仿射图表的尝试。
+
+### 2. 更强的模拟集合
+
+以下 $X\to\infty,\ L=\log X$。对每个固定整数 $J\ge2$，存在集合
+
+$$
+\mathcal A_X\subset [X^{0.32},X^{0.70}]\cap\mathbb N
+$$
+
+具有以下性质。构造和证明使用题设允许的 Dirichlet GRH。
+
+* $\mathcal A_X$ 的每个元素的最小素因子超过 $D^3$，其中 $D=\exp((\log L)^2)$。
+* 记 $F_X(m)=(1_{\mathcal A_X}(m)-1_{\mathbb P}(m))\log m$。对固定 $k\ge2,\epsilon>0,A>0$，在上述范围内的任意区间 $I=(Y,Y+H]$，只要 $Y^{5/8+\epsilon}\le H\le Y$，就有
+
+$$
+\|F_X\|_{U^k(I)}\ll_{k,\epsilon,A,J} L^{-A}.
+\tag{2}
+$$
+
+  范数以全体顶点落在 $I$ 内的整数立方体数归一化。对任意固定 $B$，限制到 $I$ 内模 $m\le L^B$ 的任意一个剩余类、重新按等差数列编号，结论也成立。
+* 用 $\widetilde C_X(n)$ 表示把四个素数变量替换成 $\mathcal A_X$ 成员后的计数，要求
+
+$$
+\begin{gathered}
+n^{1/3}<p,r\le n^{b_n},\quad \max(p,r)>n^{2/5},\qquad
+b_n=\tfrac12-2(\log n)^{-1/3},\\
+u=pq,\quad n-u=rs,\quad n/3\le u\le 2n/3,\quad (u,n)=1.
+\end{gathered}
+$$
+
+  每个可行 $u$ 恰好计一次。设 $V(n)$ 为冻结声明中的 $x4$，沿某些 $n\in[X,2X]$ 的偶数有
+
+$$
+\frac{\widetilde C_X(n)}{V(n)}
+\ge \frac{J K}{v}-o(1),\qquad
+K=\log^2 2-\log^2(4/3),\qquad v=4e^{-2\gamma}.
+\tag{3}
+$$
+
+  $J=2$ 时右端趋于 $0.6307831\ldots$。任取更大的固定 $J$ 还可提高倍数。
+
+这里按标签 $p,r$ 重新定义模拟计数。它们是合数，不能充当真题的 Nat.minFac。结论 (3) 对原题没有直接反例含义。
+
+### 3. 构造及唯一分解
+
+取素数 $\ell\in[D,2D]$ 满足 $\ell\equiv1\bmod 2J$，由固定模数素数定理存在。记 $G\le\mathbb F_\ell^\times$ 为指数 $J$ 的子群，$-1\in G$。取两个不相交的素数带
+
+$$
+\mathcal D_i=(D^{a_i}, D^{b_i}]\cap\mathbb P,\quad
+a_1=3,\quad b_i/a_i=e^{J+1},\quad a_2=b_1+1 .
+$$
+
+每带的素数倒数和为 $J+1+o(1)$。对实数 $x$，在 $x<\sqrt X$ 时使用第一带，其余时候使用第二带。由小到大选该带的素数，至首次达到
+
+$$
+J\le\sum_{d\in\mathcal D(x)}\frac{\log x}{d\log(x/d)}
+\le J+O(D^{-3}).
+\tag{4}
+$$
+
+在各自带内，每一项对 $x$ 递减，所以每个 $d$ 被选中的 $x$ 组成一个区间。定义 $c_d(x)=1_{d\in\mathcal D(x)}\log x/\log(x/d)$，则其上界及总变差均为 $O(1)$。
+
+定义 $x\in\mathcal A_X$ 当且仅当 $x\bmod\ell\in G$ 且 $x=dt$，其中 $d\in\mathcal D(x)$，$t$ 是素数。这种表示唯一，因为 $d\le D^{b_2}=X^{o(1)}$，$t\ge X^{0.31}$。对于 (3) 的乘积 $pq$，$p$ 小于 $\sqrt X$，$q$ 大于 $\sqrt X$，且 $p$ 的大素因子小于 $\sqrt X$，$q$ 的大素因子大于 $\sqrt X$。这是由于移动截点留下的因子 $\exp(2(\log n)^{2/3})$ 比 $D^{b_2}$ 大得多。故可按两条互不相交的小素数带和两个大素数范围从 $pq$ 唯一恢复 $p,q$。对 $rs$ 相同。
+
+### 4. 验证加性一致性
+
+取 $z=\exp(L^{1/20})$，$Z=\prod_{b\le z,\ b\in\mathbb P} b$，
+$B(x)=(Z/\varphi(Z))1_{(x,Z)=1}$。定义
+
+$$
+B_*(x)=1_{x\bmod\ell\in G}\sum_{d\in\mathcal D_1\cup\mathcal D_2}
+c_d(x)1_{d\mid x} B(x/d).
+$$
+
+先把真素数与模拟集合分别换成 $B,B_*$。使用 [Teräväinen 2026 定理 1.1](https://arxiv.org/pdf/2610.03707#page=2) 的短区间估计。在 GRH 下该定理的 Siegel 校正消失。在 $I/d$ 上以 $\epsilon/2$ 代替 $\epsilon$，$d\le D^{b_2}$，有 $H/d\ge(Y/d)^{5/8+\epsilon/2}$ 且 $z\le\exp((\log(Y/d))^{1/10})$。于是对某个固定 $c=c(k,\epsilon)>0$，
+
+$$
+\|\Lambda-B\|_{U^k(I/d)}\ll_{k,\epsilon} e^{-L^c}.
+$$
+
+这也可用于 $d=1$。用素数指示乘对数替换 $\Lambda$ 的代价为 $O_k(L(Y^{1/2}\log Y/H\cdot d)^{1/2^k})$，由计数任一顶点为真素数幂的立方体即得。对 $x\mapsto1_{d\mid x}h(x/d)$，有贡献的立方体的底点和所有步长都被 $d$ 整除，故从 $I/d$ 拉回 $I$ 的范数只会减小。乘以 $c_d$ 的损失至多 $O(\log X)$，由大于 $2(k+1)|I|$ 的可比阶循环群上的有界变差 Fourier 展开得到。乘以模 $\ell$ 的指示损失至多 $\ell$。此处用到 $k\ge2$ 时乘以加性相位保持 $U^k$。总损失至多 $D^{O_J(1)}L$，被上述指数节省吸收。由构造中的唯一性，
+
+$$
+\|F_X-(B_*-B)\|_{U^k(I)}\ll_{k,\epsilon,A,J} L^{-A}.
+\tag{5}
+$$
+
+下面核算 $B_*-B$ 的范数。写 $m=2^k$，以 $\psi_i=x+\omega_i\cdot h$ 表示 $m$ 个顶点。对每个顶点任选 $B$ 或 $B_*$，令 $S$ 为选第二者的顶点集。断言混合乘积在整数立方体中的平均，等于全选 $B$ 时的平均加 $O_{k,A,J}(L^{-A})$。这使 $U^k$ 的有符号展开完全抵消主项，把 $A$ 取得足够大即得 (2)。
+
+先固定 $S$ 上的素数指派 $d_i$，记
+
+$$
+\alpha_b=(1-1/b)^{-m}
+\mathbb P_{x,h\bmod b}(\psi_i\ne0\bmod b\text{ 对所有 }i).
+$$
+
+任两不同顶点模任意素数都独立均匀，故 $\alpha_b=1+O_k(b^{-2})$，且取 $x=1,h=0$ 知 $\alpha_b>0$。设基准乘积 $\mathfrak S_z=\prod_{b\le z,\ b\in\mathbb P}\alpha_b\asymp_k1$。在此基准上的局部改变为
+
+1. 对每个被指派的 $d$，被指派的顶点须满足 $d\Vert\psi_i$，其余顶点仍须 $d\nmid\psi_i$。只有一个顶点被指派 $d$ 时，局部因子与 $\alpha_d$ 的比为 $d^{-1}(1+O_k(d^{-1}))$。至少两个顶点被指派时，此比为 $O_k(d^{-2})$。两式由模 $d^2$ 均匀性和模 $d$ 的两两独立性推出。
+2. 在 $\ell$ 处，所有顶点须非零且 $S$ 内的顶点须属于 $G$。此因子与 $\alpha_\ell$ 的比为 $J^{-|S|}+O_{k,J}(\ell^{-1/2})$。以阶 $J$ 的乘法特征展开子群指示。除了 $O_k(\ell^{k-1})$ 组 $h$，关于 $x$ 的各线性因子根互异。每一非主项的乘积多项式至少有一个根的重数在 $1$ 至 $J-1$ 之间，故可用 [Weil 乘法特征和界，定理 3.7](https://people.cs.uchicago.edu/~laci/papers/span1.pdf#page=14)。另外排除至多 $m$ 个零点只需 $O_k(1)$。
+
+为说明这些局部概率能相乘，保留 $\ell$ 和全部被指派的 $d^2$ 条件，在其余素数上对“至少一个顶点为零”作 Bonferroni 截断，取相邻奇偶两阶 $L^{1/10}+O(1)$。截断的项数、每项的联合模数都至多 $\exp(O_{k,J}(L^{3/20}))$。对每项，用这个模数边长的立方格铺底点与步长的凸多面体。边界格给出归一化误差 $O_k(\text{模数}/H)$。乘子 $\prod_{i\in S} c_{d_i}(\psi_i)$ 由有界变差表示成对附加半空间限制的积分，总变差常数为 $O_k(1)$，故误差不变阶。主项由中国剩余定理给出局部概率之积，乘以立方体上的几何权平均。截断尾由
+
+$$
+\sum_{j\ge L^{1/10}-2}\frac{(m\sum_{b\le z,\ b\in\mathbb P}1/b)^j}{j!}
+\le \exp(-c_k L^{1/10}\log L)
+$$
+
+控制。所有误差在乘以 $(Z/\varphi(Z))^m\ll_k L^m$ 并求和至多 $D^{O_{k,J}(1)}$ 个指派后，仍然小于任意负对数幂。
+
+指派中有重复素数的总贡献为 $O_{k,J}(D^{-3})$，将相同素数的顶点分组，非单点组使用 $\sum_{d>D^3}d^{-2}\ll D^{-3}$，单点组使用 $\sum_{d\in\mathcal D_1\cup\mathcal D_2}d^{-1}=O_J(1)$。互异指派的主项中可以以同样误差补齐重复指派。故对每个几何立方体，全部权重与局部主项相加为
+
+$$
+\mathfrak S_z\big(J^{-|S|}+O_{k,J}(\ell^{-1/2})\big)
+\prod_{i\in S}\left(\sum_d c_d(\psi_i)/d\right)+O_{k,J}(D^{-3})
+=\mathfrak S_z+O_{k,J}(D^{-1/2})
+$$
+
+其中使用了 (4)。这证明了混合乘积断言。若再限制模 $m_0\le L^B$ 的剩余类，指示的 Fourier 系数绝对值之和为 1，重新编号并归一化至多损失 $O_k(m_0^{(k+1)/2^k})$，仍有 (2)。
+
+同理，(2) 允许在固定个数、固定维数、线性部非零且两两不成比例、线性系数至多 $L^B$ 的仿射系统中逐个替换素数权。精确地，令变量在边长 $N\ge X^{0.3}$ 的整数直积盒中变化，输出均落在某个 $[Y,2Y]\subset[X^{0.32},X^{0.70}]$，各输出可用不同的 $Y\ll NL^B$。则对数权乘积的盒平均误差为 $O_{A,B}(L^{-A})$，隐常数还依赖于系统的维数、项数和 $J$。证明时嵌入阶为 $\asymp NL^{B+1}$ 的素数循环群，延拓各输出函数为零，盒指示用 Fourier 分离，损失至多对数幂。逐项替换时，欲保留第一个因子，对每个其他因子取其线性部为零、第一个线性部为 1 的方向，在该方向施 Cauchy–Schwarz 消去该因子。这样的方向存在，因为任两个线性部的某个非零二阶子式的绝对值小于群阶。迭代给出第一个因子的固定阶 Gowers 范数乘以其余因子的上确界。盒 Fourier 展开产生的线性相位在第一次平方后成为只含已引入步长的相位，必要时再作一次 Cauchy–Schwarz。单个因子的情形直接用 Fourier 系数受 $U^2$ 控制。每个上确界为 $O(L)$，所以 (2) 可吸收全部损失。
+
+### 5. 验证计数
+
+对任意 $a\in G$ 和 $K'\subset[Y,2Y]\subset[X^{0.32},X^{0.70}]$ 的实区间，均有
+
+$$
+\#\{x\in K'\cap\mathcal A_X:x\equiv a\bmod\ell\}
+=\frac{J}{\ell-1}\int_{K'}\frac{dx}{\log x}
++O_J\left(\frac{YD^{-3}}{\ell L}+Y^{0.51}\right).
+\tag{6}
+$$
+
+确实，每个 $d$ 只在一个子区间被选择，$t=x/d$ 须为模 $\ell$ 的剩余类 $a/d$ 中的素数。用 [Ernvall-Hytönen–Palojärvi 定理 1](https://arxiv.org/pdf/2003.01925#page=2) 的 GRH 推论，误差合计 $O(D^{b_2}\sqrt Y L^2)\ll Y^{0.51}$。积分主项由 (4) 得出。集合元素均为奇数，因此只需考虑模 $\ell$ 的约束。
+
+记 $\mathcal N=\{n\in[X,2X]\cap\mathbb N:2\ell\mid n\}$，$I_X=\int_X^{2X}\tau/(3\log^2\tau)\,d\tau$。先不加互素条件。将 $\widetilde C_X(n)$ 在 $\mathcal N$ 中求和，得到四个独立变量位于 §2 几何区域内且 $pq+rs\equiv0\bmod\ell$ 的个数。对 $G^4$ 中的前三个剩余类可任选，最后一个必然在 $G$ 中且唯一，这是因为 $-1\in G$。由 (6)，离散计数为
+
+$$
+\frac{J}{\ell-1}\int_{\text{几何区域}}
+\frac{dp\,dq\,dr\,ds}{\log p\log q\log r\log s}
++o(I_X/\ell).
+\tag{7}
+$$
+
+严格作法是用相邻比 $1+L^{-10}$ 的格子从内外包围区域。各轴在范围端点截断，乘积窗口使每个相交格子的四个尺度乘积 $\asymp X^2$。格子数为 $O(L^{44})$。在每个格子上求和 $|G|^3$ 个类，(6) 的误差总计至多 $O_J(L^{44} X^2 D^{-3}/\ell)+O(X^{2-c})$，某个固定 $c>0$。边界格的加权连续积分为 $o(I_X)$。为看清这一点，改用 $\tau=pq+rs,\ u=pq,\ \log p,\ \log r$ 四个坐标，体积元就是 $d\tau\,du\,d\log p\,d\log r$。在同一格内前两坐标的变化为 $O(X L^{-10})$，后两坐标为 $O(L^{-10})$。移动截点的对数对 $\log\tau$ 的导数有界，所有边界均落在相应厚度的薄层内。四个对数分母乘积 $\asymp L^4$，故上述薄层代价可忽略。
+
+在这些新坐标中 $\tau\in[X,2X]$，$u\in[\tau/3,2\tau/3]$，而 $x=\log p/\log\tau,y=\log r/\log\tau$ 位于 $(1/3,b_\tau]^2$ 中除去 $(1/3,2/5]^2$ 的区域。因 $\log q=(1-x)\log\tau+O(1)$ 及 $\log s=(1-y)\log\tau+O(1)$，积分为
+
+$$
+(K+o(1)) I_X,\qquad
+K=\int_{(1/3,1/2]^2\setminus(1/3,2/5]^2}
+\frac{dx\,dy}{x(1-x)y(1-y)}.
+$$
+
+若 $(u,n)>1$，则两个乘积有某个共同素因子 $h>D^3$。因乘积表示唯一，其总数至多 $\sum_{h>D^3}(2X/h)^2\ll X^2D^{-3}=o(I_X/\ell)$。所以 (7) 对保留互素条件的计数亦成立。
+
+最后用 audit.md §1.2〔W00001〕 的一致归一化，$V(n)=(v+o(1))\Sigma(n)n/(3\log^2 n)$。在 $2\ell$ 的倍数上 $\Sigma$ 的平均为
+
+$$
+2C_2\frac{\ell-1}{\ell-2}
+\prod_{\substack{b>2\text{ 素数}\\b\ne\ell}}
+\left(1+\frac1{b(b-2)}\right)
++o(1)=\frac{2\ell}{\ell-1}+o(1).
+$$
+
+展开乘积后，奇平方自由 $d$ 的权 $g(d)=\prod_{b\mid d}(b-2)^{-1}\ll_\epsilon d^{-1+\epsilon}$，所以 $\sum_d g(d)/d$ 绝对收敛，整除计数取整误差在平均后为 $O_\epsilon((X/\ell)^{-1+\epsilon})$。同样结论对 $n/(3\log^2n)$ 加权平均成立。因而
+
+$$
+\sum_{n\in\mathcal N}V(n)=(v+o(1)) I_X/(\ell-1).
+$$
+
+与 (7) 对比，至少有一个 $n\in\mathcal N$ 满足 (3)。此处的平均只用于证明模拟反例存在，未将任何关于原题的平均结果推成逐点结论。
+
+### 6. 何处仍需新输入
+
+取一个阶 $J$ 的模 $\ell$ 特征 $\chi$，使 $\ker\chi=G$。则 $\chi(x)=1$ 在整个 $\mathcal A_X$ 上成立，而真素数的同样加权和在 GRH 下有消去。因而 (2) 连同粗糙性和产品唯一性，仍没有包含这一条重要的真素数信息。本文不排除使用大模数乘法特征、素数分解恒等式或其他条件的证明。
+
+## 7. 长仿射直线的完整分类，允许任意系数
+
+使用 slope_reduction.md §2〔W00002〕 的幂次分离。以一块内的尺度记
+
+$$
+p\asymp P,\quad r\asymp R=\lambda P,\quad s\asymp S=HP,\quad
+q\asymp Q=H\lambda P,\qquad n=P^2H\lambda.
+$$
+
+这里 $\lambda,H$ 均以 $n$ 的正幂增长。以下点数均包含所有整矩阵，不要求坐标为素数。标准的两族直线是固定 $p,s$ 的第一列，或者固定 $p,r$ 的第一行。对任何 $T\ge2$，块内经过至少 $T$ 个格点、又不属于这两族的曲面直线，合计经过的格点至多
+
+$$
+O(n\tau(n)/T).
+\tag{8}
+$$
+
+为证此式，写原始方向为 $u(w_2,-w_1)$，其中 $u,w$ 为原始列向量。行列式不变等价于 $A w=g u$，其中 $g$ 为非零整数，可取正号，且 $g\mid n$。最后一步可由左乘 $\operatorname{adj} A$ 并利用 $w$ 原始看出。反过来，给定 $g,u,w$ 后这条直线唯一。确实，选 $w'$ 使 $(w,w')$ 幺模，则 $A w'$ 的选择只差 $u$ 的整数倍。
+
+记 $U=\max(|u_1|,|u_2|/H)$，$W=\max(|w_1|,\lambda |w_2|)$。矩阵
+
+$$
+P^{-1}\operatorname{diag}(1,H^{-1})\,A\,\operatorname{diag}(1,\lambda^{-1})
+$$
+
+行列式为 1，条目及逆矩阵均有界，故 $U\asymp PW/g$。同一归一化下，方向矩阵的最大条目恰为 $U W/(P\lambda)$。所以直线在块内至多有 $1+O(g\lambda/W^2)$ 个整点。若 $w_2=0$ 或 $u_1=0$ 得到标准直线，余下的情形满足 $U\ge1,\ W\ge\lambda$。
+
+固定 $g$ 后将 $W$ 按二进尺度 $W_0$ 分块。要有 $T$ 个格点须 $W_0^2\ll g\lambda/T$。$u,w$ 的个数分别至多 $O(H P^2 W_0^2/g^2)$ 与 $O(W_0^2/\lambda)$。相乘再乘直线容量 $O(g\lambda/W_0^2)$ 得 $O(H P^2 W_0^2/g)$。几何级数求和得每个 $g$ 至多 $O(n/T)$，即 (8)。特别地，任意固定正幂长度的第三族直线，只能涉及可忽略的总质量。
+
+还有一个逐点推论。非标准直线若通过两个格点，就须 $g\gg\lambda$ 且 $n/g\gg H$。前者用 $W\ge\lambda$，后者用 $U\ge1$ 和 $W^2\ll g\lambda$。因此若 $n=2\ell$，$\ell$ 为素数，充分大时这种线根本不存在。
+
+## 8. 多项式与有理参数化
+
+**命题。** 固定变量个数、次数上界以及 $0<\epsilon<1/3$。令 $\delta,\eta>0$ 为幂次分离参数，取 $\sigma=\min(\epsilon,\delta,\eta,1/12)/100$，$B=n^\sigma$。考虑任何非常值有理矩阵函数
+
+$$
+\mathcal M(t)=\frac{A_0+C(t)}{D(t)},\quad
+C(t)=\sum_{\alpha\ne0} C_\alpha t^\alpha,\qquad
+\det(A_0+C(t))=n D(t)^2.
+$$
+
+所有系数为整数，$D$ 与所有 $C_\alpha$ 的系数绝对值至多 $B$，$A_0$ 不受限。若在整数参数 $t_*$ 处命中幂次分离的解 $A=\mathcal M(t_*)$，则
+
+$$
+|D(t_*)|> n^{1/3-\epsilon}
+\tag{9}
+$$
+
+对所有充分大的 $n$ 成立。特别地，固定次数、小系数而允许任意常数项的非常值多项式图表完全不能命中这些解。分母尺度可与直接参数化 $q=(n-rs)/p$ 比较。
+
+**证明。** 以 $[X,Y]=\det(X+Y)-\det X-\det Y$ 记非退化对称配对。对任何非零整数矩阵 $E$ 且 $\|E\|_\infty\ll B^9$，幂次分离给出
+
+$$
+|[A,E]|\gg n^{1/3},\qquad
+|[A,E]|\ll B^9 n^{1/2-\delta}
+\quad\text{或}\quad
+|[A,E]|\gg n^{1/2+\delta}.
+\tag{10}
+$$
+
+这是因为 $[A,E]$ 是 $p,r,s,q$ 的非平凡整线性组合，各相邻尺度至少相隔 $\gg n^{\min(\eta,2\delta)}$ 倍，从最大非零项往下求和即可。
+
+设 $0<|d|=|D(t_*)|\le n^{1/3-\epsilon}$。由行列式恒等式，对一切非零多重指标 $\alpha$，包括对应 $C_\alpha=0$ 的项，
+
+$$
+[A_0,C_\alpha]=n e_\alpha+f_\alpha,\qquad
+e_\alpha=[t^\alpha]D^2,\quad f_\alpha=-[t^\alpha]\det C(t).
+\tag{11}
+$$
+
+其中 $|e_\alpha|+|f_\alpha|\ll B^2$。在 $V=\operatorname{span}_{\mathbb Q}\{C_\alpha\}$ 中选系数矩阵基 $C_1,\ldots,C_r$，$1\le r\le4$。若 $V=0$，则 $D$ 亦常值，已由假设排除。记 $G=([C_i,C_j])$。
+
+若 $G$ 奇异，则 $r\le3$，由非零极大子式有整数核向量 $v\ne0$，$\|v\|_\infty\ll B^{2(r-1)}$。取 $E=\sum v_i C_i\in V\cap V^\perp$。由 (11)，
+
+$$
+d[A,E]=[A_0,E]\in n\mathbb Z+[-O(B^6),O(B^6)] .
+$$
+
+左侧为 $O(|d|B^5n^{2/3})=o(n)$，故 $|[A,E]|\ll B^6$，与 (10) 矛盾。
+
+若 $G$ 非奇异且 $D$ 非常值，令 $\Delta=\det G$。把 $e_i,f_i$ 视为与所选基对应的列向量 $e,f$ 的分量。令 $v=\operatorname{adj}(G)e$，$E=\sum v_i C_i$，则 $|\Delta|\ll B^8,\ \|v\|_\infty\ll B^8,\ \|E\|_\infty\ll B^9$。对任一 $\alpha$，写
+
+$$
+\Delta C_\alpha=\sum_i w_i C_i,\qquad
+w=\operatorname{adj}(G)([C_i,C_\alpha])_i,\qquad
+\|w\|_\infty\ll B^8.
+$$
+
+将 (11) 代入得 $n(\Delta e_\alpha-w^\top e)=O(B^{10})$，整性迫使 $\Delta e_\alpha=w^\top e=[E,C_\alpha]$。因 $D^2$ 非常值，故 $E\ne0$。从而
+
+$$
+d[A,E]= n v^\top e + v^\top f + \Delta(d^2-D(0)^2).
+$$
+
+左侧为 $O(|d|B^9 n^{2/3})=o(n)$，后两项合计 $O(B^{10}+B^8d^2)=o(n)$。所以 $v^\top e=0$，得 $|[A,E]|\ll B^{10}+B^8|d|=o(n^{1/3})$，仍矛盾。
+
+剩下 $G$ 非奇异且 $D=d$ 常值。正交分解 $A_0=A_V+A_\perp$，有
+
+$$
+\det A_V=\tfrac12 f^\top G^{-1}f=O(B^{2r+2}),\qquad
+\det(A_V+C(t))=\det A_V.
+$$
+
+若 $r=4$，则 $\det A_0=O(B^{10})$ 与 $nd^2$ 矛盾。若 $r=1$，非退化一元二次型取常值只给常值图表。若 $r=2$，在复数上将非退化二元二次型分解成独立的两个线性因子。乘积为非零常数时两个因子都为常数，乘积为零时其中一个恒为零，均违背非常数系数张成二维空间。
+
+若 $r=3$，取 $V^\perp$ 中由三阶子式给出的非零整矩阵 $E$，有 $\|E\|_\infty\ll B^3,\ \det E\ne0$。因 $A_\perp$ 与 $E$ 成比例，
+
+$$
+[A,E]^2=4\det E\,(n-\det A_V/d^2).
+$$
+
+故 $|[A,E]|$ 在 $\gg \sqrt n$ 与 $\ll B^3\sqrt n$ 之间，与 (10) 的两种情况都不相容。证毕。
+
+**另一条不依赖分离的切空间计数。** 若只要求图表在原点取到被测矩阵且含某个小系数的首个非零 Taylor 项，则该项给出 $ap+br+cs+dq=0$，系数绝对值至多 $T$。假定 $p,r$ 为不同素数、均与 $n$ 互素、$T<n^{1/3}$。当 $d\ne0$ 时，
+
+$$
+(dr-cp)(ds-bp)=d^2n+(ad+bc)p^2.
+$$
+
+右侧模 $p$ 非零，故每个 $p\le\sqrt n$ 至多有 $n^{o(1)}$ 个解。若 $c\ne0$ 可交换两侧，而 $c=d=0$ 会迫使 $a=b=0$。合计覆盖的点数至多 $T^4 n^{1/2+o(1)}$，故对 $T\le n^{1/8-\epsilon}$ 也是可忽略的。此处小系数在被测点处计算，命题 (9) 则允许任意取值参数。
+
+## 9. 正面归约到四个角的素数计数
+
+从此处起 $L=\log n$，$n$ 一直取给定的大偶数，所有小量对该偶数和以下块一致。记 $\Sigma=\Sigma(n)$，$M=|I|\Sigma/L^2$，$I=[n/3,2n/3]\cap\mathbb Z$。沿用 slope_reduction.md §2〔W00002〕 的 $\delta,\eta>0$，幂次分离的丢失至多 $0.001 V(n)$。令
+
+$$
+u=1.01,\qquad P=2^i,\quad R=u^j,\quad Q=n/P,\quad S=n/R,
+\quad\lambda=R/P,\quad H=S/P .
+$$
+
+取所有与 $n^{1/3}<p,\ n^{2/5}<r\le n^{1/2-\delta},\ r>n^\eta p$ 相交的矩形 $[P,2P)\times[R,uR)$，记作 $\mathcal C$。块数为 $O(L^2)$。在每块内设
+
+$$
+\mathcal R=[R,uR),\quad
+\mathcal S=[S/(3u),2S/3],\quad
+m_R=(u-1)R,\quad m_S=(2-1/u)S/3,\quad
+b=L/\log Q.
+$$
+
+对每个整数 $p\in[P,2P)$，$(p,n)=1$，每个 $a\in(\mathbb Z/p\mathbb Z)^\times$，取网格
+
+$$
+\mathcal R_a=\{r\in\mathcal R\cap\mathbb Z:r\equiv a\bmod p\},\quad
+\mathcal S_a=\{s\in\mathcal S\cap\mathbb Z:s\equiv n\bar a\bmod p\}.
+$$
+
+网格上 $q(r,s)=(n-rs)/p$ 自动为正整数且 $\asymp Q$。取
+$\beta=\min(\delta,\eta,1/12)$，$\xi=\beta/100$，$\kappa=\xi/1000$。$P,\lambda,H\gg n^\beta$。固定如下筛权，以下 $\ell$ 均为素数。
+
+$$
+\begin{gathered}
+w=L^2,\qquad z=n^\kappa,\qquad W=\prod_{\ell\le w}\ell,\qquad
+\rho_y=\prod_{\ell\le y}(1-1/\ell)^{-1},\\
+\mathcal P_j=\{\ell>w:\ell\nmid n,\quad z^{2^{-j-1}}<\ell\le z^{2^{-j}}\},\qquad j\ge0,\\
+K_j=2(100+j),\qquad N_j(x)=\sum_{\ell\in\mathcal P_j}1_{\ell\mid x},\qquad
+U_j(x)=\sum_{k=0}^{K_j}(-1)^k\binom{N_j(x)}{k},\\
+\nu(x)=L1_{(x,W)=1}\prod_j U_j(x).
+\end{gathered}
+$$
+
+只有 $O(\log L)$ 个带非空。$U_j\ge0$ 由偶阶 Bonferroni 不等式得到，且大于 $z$ 的素数上 $\nu(x)=L$。$\nu(x)\le L\tau(x)$。用互相独立、各自概率为 $1/\ell$ 的随机标记替换 $1_{\ell\mid x}$ 后，记 $U_j$ 的期望为 $a_j$。定义
+
+$$
+c=\frac{L}{\rho_w}\prod_j a_j,\qquad
+\mathfrak C(n)=\Sigma(n)^4 \prod_{\ell\nmid n}\left(1+\frac1{(\ell-2)^3}\right).
+$$
+
+后积不含 2。$c\asymp 1/\kappa$，$\mathfrak C(n)\asymp\Sigma(n)^4$。所有因子均已指定，没有需要另作分布假设的参数。
+
+对任意实矩阵值 $G=G_{p,a}(r,s)$，定义
+
+$$
+\Phi(G)=
+\sum_p\nu(p)\sum_{a\bmod p}^{*}
+\sum_{r_1,r_2\in\mathcal R_a}
+\sum_{s_1,s_2\in\mathcal S_a}
+\nu(r_1)\nu(r_2)\nu(s_1)\nu(s_2)
+\prod_{i,j\in\{1,2\}}G_{p,a}(r_i,s_j).
+\tag{12}
+$$
+
+这里及下文 $p$ 按上述块和互素条件取整，省去块下标。取两个矩阵
+
+$$
+F=L1_{\mathbb P}(q(r,s)),\qquad
+B=b\rho_w1_{(q(r,s),W)=1}.
+$$
+
+记
+
+$$
+\mathcal M_{P,R}
+=\frac38\,b^4 c^5\left(\frac{m_R m_S}{P}\right)^2\mathfrak C(n)
+\asymp_{\delta,\eta} Q^2\Sigma(n)^4 .
+\tag{13}
+$$
+
+**已证的量级及常数下界。** 在 Dirichlet GRH 下，
+
+$$
+1-o(1)\le\frac{\Phi(F)}{\mathcal M_{P,R}}
+\le (1+o(1))(c/b)^4 .
+\tag{14}
+$$
+
+**尚未证明的充分条件。** 若能证明
+
+$$
+\limsup_{n\to\infty,\ 2\mid n}
+\frac1{L^2}\sum_{(P,R)\in\mathcal C}
+\left(\frac{\Phi(F)}{\mathcal M_{P,R}}-1\right)\le0,
+\tag{15}
+$$
+
+则原题成立，且 $\limsup C(n)/V(n)\le0.321105$。式 (15) 中每块的 $\Phi(F)$ 是全正权计数，只有四个 $q$ 要求为素数。允许 $p,r_i,s_j$ 为合数，均以预先给定的筛权计入。这里的平均只跨指数块。
+
+## 10. 筛权及模型的直接计算
+
+### 10.1 有限展开
+
+对各带，$\sum_{\ell\in\mathcal P_j}1/\ell\ll1$ 由 Mertens 公式成立。故 $a_j\ge\prod_{\ell\in\mathcal P_j}(1-1/\ell)\gg1$，两者之差由绝对常数 $C$ 给出的 $C^{K_j+1}/(K_j+1)!$ 控制。又 $\sum_{\ell\mid n,\ell>w}1/\ell\ll L/(w\log w)=o(1)$。于是
+
+$$
+\prod_j a_j\asymp\rho_w/\rho_z,\qquad c\asymp L/\log z.
+$$
+
+每个 $\prod_j U_j(x)$ 展开成 $1_{d\mid x}$ 的和，系数至多 1，且 $d\le z^{\sum_j 2^{-j}K_j}=z^{404}$。对 $\ell\le w$ 处的全部小素数条件同时作相邻奇偶两阶 $(\log L)^2+O(1)$ 的 Bonferroni 截断。这里每个素数的坏事件为任一应当非零的坐标为零。所用坐标为 $r_i,s_j,q_{ij}$ 中至多八个，局部概率 $\ll1/\ell$。即使固定了一个允许的角，也通过对余下两变量取均匀单位或整数得到同一上界。截断主项的误差由
+
+$$
+\sum_{j\ge(\log L)^2-2}\frac{(C\sum_{\ell\le w}1/\ell)^j}{j!}
+$$
+
+控制，小于任意负对数幂。小素数部分的联合模数为 $n^{o(1)}$。与各带相乘后，每个变量的展开长度和除数上界均可用 $n^\xi$ 控制。
+
+在固定 $p,a$ 的网格上把 $r_i=a+pt_i$，$s_j=a'+ph_j$，$a'\equiv n\bar a\bmod p$。当 $\nu(p)>0$ 时，$p$ 与 $W$ 互素。若 $\ell>w$ 且 $\ell\nmid p$，模 $\ell$ 各自由坐标 $r_i,s_j$ 独立均匀，$q_{ij}=(n-r_i s_j)/p$ 在该域中确定。若 $\ell\mid p$，$r_i,s_j$ 都自动不被 $\ell$ 整除，$q_{ij}$ 关于 $t_i,h_j$ 是一条非常值仿射形式，因为两个线性系数模 $\ell$ 非零。此时 $\ell$ 处的标记概率均为 $O(1/\ell)$。
+
+任一展开项模数不超过 $n^{8\xi}$，项数不超过 $n^{8\xi}$。在直积网格上以完整周期铺砌，归一化总误差 $O(L^{O(1)}n^{16\xi-\beta})$。因此可在每一项中按中国剩余定理取独立局部期望。小素数截断的主项与大带部分独立，故小素数尾只需在完成带内求和后计入。这个论证也适用于单个等差列或单个整数区间。
+
+### 10.2 大带的局部期望
+
+对所有需要 $\nu$ 的变量，先暂时忽略 $\ell\le w$。在一带内，设有至多八个变量需要标记。在 $\ell\nmid p$ 时，若使用四角全部变量，$\ell\nmid n$ 保证任意两个不同变量同时被标记的概率为 $O(1/\ell^2)$。例如 $r_i s_j=n$ 与 $r_i s_{j'}=n$ 同时要求 $r_i\ne0$ 且给定两个 $s$。每个标记概率为 $1/\ell+O(1/\ell^2)$。所以整个标记向量的分布，与独立的参数 $1/\ell$ 的 Bernoulli 标记在总变差距离中相差 $O(1/\ell^2)$，由逐项比较空集、单点和多点事件即得。若只在 $r_i,s_j$ 上使用 $\nu$，则 $\ell\nmid p$ 时这些标记本身独立。对 $\ell\mid p$ 容许 $O(1/\ell)$ 的总变差误差。
+
+设 $D_j$ 为该带内上述总变差上界之和。由于 $\sum_{\ell\mid p,\ell>w}1/\ell\ll L/(w\log w)$，有 $\sum_jD_j\ll L/(w\log w)+1/w$。每带内各 $U_j$ 的乘积被 $2^{\#\text{标记}}$ 控制，它在两种分布下的二阶矩均为 $O(1)$，因为各素数独立，单素数贡献 $1+O(1/\ell)$。故对含 $k$ 个变量的带，用 Cauchy 控制分布变化后，其期望为 $a_j^k+O(\sqrt{D_j})$。再用 $\sum_j\sqrt{D_j}=o(1)$ 及 $a_j\gg1$，得到所有带乘积的期望为 $(1+o(1))(\prod_j a_j)^k$。
+
+于是 $\sum_{r\in\mathcal R_a}\nu(r)=(1+o(1)) c\,m_R/p$，对 $s$ 同理，且
+
+$$
+\sum_p\nu(p)\varphi(p)(m_Rm_S/p^2)^2
+=(1+o(1))\frac38 c(m_Rm_S/P)^2.
+\tag{16}
+$$
+
+这里用 $\varphi(p)/p=1+o(1)$ 于 $\nu(p)>0$ 的支撑，以及 $\int_P^{2P}t^{-3}dt=3/(8P^2)$。对 $p$ 的互素条件，删去 $\ell\mid n,\ell>w$ 的倍数只损失 $o(P)$ 总权。确实这些 $\ell$ 不在任何带内，展开每项后额外模 $\ell$ 的零类将主项乘 $1/\ell$，每项取整至多损失 1。对小素数部分若按单变量展开为 $1_{d\mid p}$，该取整界仍成立。对 $\mathcal R_a$ 额外要求 $(r,n)=1$ 也同样只损失 $o(m_R/p)$，使用 $(p,n)=1$。
+
+### 10.3 小素数因子
+
+在 $\ell\le w$ 上先要求四个 $r_i,s_j$ 全为单位。若 $\ell\mid n$，其余角条件自动成立。若 $\ell\nmid n$，令 $d_0=\ell-1$，把 $s_j$ 换为 $n/s_j$。每个角的条件变为两端不同，单角通过率与四角通过率分别为
+
+$$
+\theta_{1,\ell}=\frac{d_0-1}{d_0},\qquad
+\theta_{4,\ell}=\frac{(d_0-1)^4+(d_0-1)}{d_0^4}.
+$$
+
+后一式可按两个 $r_i$ 是否相等分类核算。对 $\ell\mid n$ 令两者均为 1。于是
+
+$$
+\rho_w\prod_{\ell\le w}\theta_{1,\ell}=(1+o(1))\Sigma(n),\qquad
+\rho_w^4\prod_{\ell\le w}\theta_{4,\ell}=(1+o(1))\mathfrak C(n).
+$$
+
+由 (16) 及独立的带内计算，
+
+$$
+\Phi(B)=(1+o(1))\mathcal M_{P,R},\qquad
+\Phi(\nu(q))=(1+o(1))(c/b)^4\mathcal M_{P,R}.
+\tag{17}
+$$
+
+后者在 $q$ 上也使用全部带。因 $q\asymp Q>z$，有 $0\le F\le\nu(q)$，所以 (17) 已给出 (14) 的右侧。
+
+## 11. 只有一个角取真素数时的渐近式
+
+令 $\Psi(G,B,B,B)$ 为 (12) 中第一角使用 $G$，另三角使用 $B$ 的四线性式。将证明
+
+$$
+\Psi(F,B,B,B)=(1+o(1))\mathcal M_{P,R}.
+\tag{18}
+$$
+
+固定 $p,a,r_1,s_1$ 且 $\nu(p)\nu(r_1)\nu(s_1)F(r_1,s_1)>0$。在 $\ell\le w$ 处已经给定一个通过测试的角。剩下三个角对自由的两个单位坐标的通过率为 $\theta_{4,\ell}/\theta_{1,\ell}$，因为同时置换两个端点的单位标签在不等的有序对上传递。$\ell\mid n$ 时仍成立。大带只给剩余的 $r_2,s_2$ 计权。故按 §10 的均匀计算，令 $u_p=m_Rm_S/p^2$，有
+
+$$
+\begin{aligned}
+\Psi(F,B,B,B)
+&=(1+o(1))c^2b^3\frac{\mathfrak C(n)}{\Sigma(n)}\,\mathcal U,\\
+\mathcal U&=\sum_p\nu(p) u_p \sum_a^*
+\sum_{r\in\mathcal R_a,\ s\in\mathcal S_a}
+\nu(r)\nu(s)F(r,s).
+\end{aligned}
+\tag{19}
+$$
+
+现在对 $\mathcal U$ 使用一次 GRH。若 $(r,n)>1$，则 $q$ 被 $r$ 的某个素因子整除，而 $q>r$，故无贡献。固定其余 $p,r$。在 $\nu(s)/L$ 中把小素数部分作 §10 的上下截断，乘以非负的带权，得两个线性组合 $\sum_{d\mid s}\lambda_d^\pm$，$d\le n^\xi$，$|\lambda_d^\pm|\le1$，$d$ 平方自由。若 $(d,pn)>1$ 则 $d\mid s$ 与该网格和 $q$ 为素数不相容。否则等价的素数条件是
+
+$$
+q\in J_{p,r}=(n-r\mathcal S)/p,\qquad q\equiv n\bar p\bmod rd.
+$$
+
+由 [显式公式的 GRH 推论 (6.1)](https://kokunoyumeto.github.io/open-math-courses-public/courses/NT-DIRL/NT-DIRL-08.html)，去素数幂并分部求和后，对模 $m=rd$ 的任意特征和任意固定区间 $J\subset[c_1Q,c_2Q]$，
+
+$$
+\sum_{q\in J\cap\mathbb P}\chi(q)
+=1_{\chi=\chi_0}\int_J\frac{dt}{\log t}+O(\sqrt Q L^2).
+$$
+
+这里 $c_1,c_2$ 是包围所有 $J_{p,r}$ 的固定正数。由特征正交性，
+
+$$
+\sum_{v\bmod m}^{*}
+\left|\pi(J;m,v)-\frac1{\varphi(m)}\int_J\frac{dt}{\log t}\right|^2
+\ll Q L^4 .
+\tag{20}
+$$
+
+对固定 $r,d$，当 $p$ 变化时 $n\bar p$ 模 $rd$ 互异，因为 $(rd,n)=1$ 且 $2P<r$。将 $[P,2P)$ 划成 $\lceil n^{2\xi}\rceil$ 个等长小段，段内用公共区间代替 $J_{p,r}$。每个端点移动 $O(Q n^{-2\xi})$。每个 $p,r,d$ 对实计数的影响至多 $O(Hn^{-2\xi}+1)$，对预期主项的影响至多 $n^{o(1)}$ 倍此量，使用 $m/\varphi(m)\le n^{o(1)}$。因 $\nu(x)\le n^{o(1)}$，总误差
+
+$$
+\ll n^{o(1)}\frac n{P^2} PR\, n^\xi (Hn^{-2\xi}+1)
+=o(Q^2).
+$$
+
+公共区间上每段、每个 $r,d$，(20) 和 Cauchy 使 $p$ 的绝对误差和至多 $O(\sqrt{P Q} L^2)$。计入权和段数，误差为
+
+$$
+\ll n^{o(1)}\frac n{P^2}\,R n^{3\xi}\sqrt n=o(Q^2),
+$$
+
+这里用 $R\le n^{1/2-\delta}$。由此可以在总和中换入主项。没有断言单个 $p,r$ 的素数对渐近式。
+
+对固定 $p,r$，已换入的主项为
+
+$$
+\frac{L^2}{\varphi(r)}
+\int_{J_{p,r}}\frac{dt}{\log t}\,
+\sum_{\substack{d\le n^\xi\\(d,pn)=1}}
+\lambda_d^\pm\frac{\varphi(r)}{\varphi(rd)} .
+\tag{21}
+$$
+
+最后一和可按独立标记计算。对 $\ell\le w$，标记概率在 $\ell\mid n$ 时为 0，其余为 $1/(\ell-1)$。上下截断在此部分都给出
+
+$$
+(1+o(1))\prod_{\ell\le w,\ell\nmid n}(1-1/(\ell-1))
+=(1+o(1))\Sigma(n)/\rho_w .
+$$
+
+对 $\ell\in\mathcal P_j$，概率在 $\ell\mid p$ 时为 0，在 $\ell\mid r$ 时为 $1/\ell$，否则为 $1/(\ell-1)$。与 §10.2 同样的总变差估计给出 $(1+o(1))\prod_j a_j$。再用 $r/\varphi(r)=1+o(1)$ 和 $|J_{p,r}|=r m_S/p$，得 (21) 为 $(1+o(1))b c\,\Sigma(n)m_S/p$。于是由 §10.2，
+
+$$
+\mathcal U=(1+o(1))b c^2\Sigma(n)\sum_p\nu(p)\varphi(p)u_p^2.
+$$
+
+代入 (19) 和 (16) 证明 (18)。
+
+## 12. 从四角正权上界到原计数
+
+每个网格的矩阵左右分别乘 $\operatorname{diag}(\sqrt{\nu(r)})$ 和 $\operatorname{diag}(\sqrt{\nu(s)})$。则 (12) 为这些加权矩阵的 Schatten 四范数四次方之和，再按 $\nu(p)$ 加权。对同型实矩阵 $B,D$，有
+
+$$
+\begin{aligned}
+&\|(B+D)(B+D)^\top\|_F^2-\|BB^\top\|_F^2
+-4\langle D,BB^\top B\rangle_F\\
+&\qquad=2\|D^\top B\|_F^2+
+\|BD^\top+DB^\top+DD^\top\|_F^2
+\ge\tfrac13\|DD^\top\|_F^2 .
+\end{aligned}
+$$
+
+下标 $F$ 表示 Frobenius 范数。最后一步，把平方中的矩阵向 $DD^\top$ 投影。若 $D\ne0$，置 $t=\|D^\top B\|_F/\|DD^\top\|_F$，则右侧除以 $\|DD^\top\|_F^2$ 后至少为 $2t^2+(1-2t)_+^2\ge1/3$。这里用了 $|\langle BD^\top,DD^\top\rangle_F|\le\|D^\top B\|_F\|D^\top D\|_F$。
+
+在每个网格上使用此式再相加，由 (17)、(18) 得
+
+$$
+0\le\Phi(F-B)
+\le 3\{\Phi(F)+3\Phi(B)-4\Psi(F,B,B,B)\}
+=3\{\Phi(F)-\mathcal M_{P,R}+o(\mathcal M_{P,R})\}.
+\tag{22}
+$$
+
+这证明 (14) 的另一侧。若 (15) 成立，则
+
+$$
+\sum_{\mathcal C}\Phi(F-B)/\mathcal M_{P,R}=o(L^2).
+\tag{23}
+$$
+
+设 $\Delta_{P,R}$ 为原来一个扩大矩形内 $p,r,s$ 要求为素数且 $(p,n)=1$，用 $1_{\mathbb P}(q)-B/L$ 计权的总和。各窗口的素数均大于 $z$，所以用 $\nu$ 计权再乘以素数掩码即可恢复 $L$ 倍的素数指示。对每个网格，用加权矩阵的算子范数至多为 Schatten 四范数，再对 $p,a$ 用 Hölder，得
+
+$$
+\begin{aligned}
+L^4|\Delta_{P,R}|
+&\le \left(\sum_p\nu(p)\varphi(p)\right)^{3/4}
+\left(\max_{p,a}\sum_{\mathcal R_a}\nu(r)\sum_{\mathcal S_a}\nu(s)\right)^{1/2}
+\Phi(F-B)^{1/4}\\
+&\ll_{\delta,\eta}\sqrt{nP}\,\Phi(F-B)^{1/4}
+\ll_{\delta,\eta} n\Sigma(n)\left(\Phi(F-B)/\mathcal M_{P,R}\right)^{1/4}.
+\end{aligned}
+\tag{24}
+$$
+
+第一行的最大值只取 $\nu(p)>0$ 的网格。由 (23)、(24) 和块数 $O(L^2)$，有 $\sum_{\mathcal C}|\Delta_{P,R}|=o(M)$。
+
+最后核算扩大矩形内的模型总量。对每块，$p,r,s$ 为素数，$p$ 与 $n$ 互素，模型为 $B/L$。与 audit.md §3.1〔W00001〕 的单模型论证相同，主项为
+
+$$
+(1+o(1))\frac{\Sigma(n)m_Rm_S}{\log Q\log R\log S}
+\sum_{P\le p<2P,\ p\in\mathbb P}\frac1p.
+\tag{25}
+$$
+
+具体地，截断小素数条件后 $d\mid q$ 等价于 $rs\equiv n\bmod pd$，且只有 $(d,n)=1$ 的项有贡献。将特征按模 $p,d$ 分离。模 $p$ 的非主特征均本原，乘法大筛和 Cauchy 给每个 $d$ 的总误差
+$O(P^{-1}\sqrt{(P^2+R)(P^2+S)RS})\ll P\sqrt n$，因为 $P^2\gg R,S$。模 $p$ 主特征配模 $d$ 非主特征时，按 (20) 上面的 GRH 字符估计，误差 $O(\sqrt n L^4)$。总计只有 $n^{o(1)}$ 个 $d$，所以这些误差有幂次节省。两者都取主特征时，$d$ 和乘以 $\rho_w$ 给出 $(1+o(1))\Sigma(n)$，得到 (25)。
+
+按 $x=\log P/L,\ y=\log R/L$ 做 Riemann 和。由于这些块只会越过指数边界 $O(1/L)$，把整个区域扩大到 $1/3<x<y,\ 2/5<y<1/2$，再恢复两个方向，总模型量至多
+
+$$
+\left(\frac{(u-1)(2-1/u)}{\log u}\,K+o(1)\right)M .
+$$
+
+这里 $p$ 的块宽为 $\log 2/L$，素数倒数和为 $(1+o(1))\log 2/\log P$，而 $r$ 的块宽为 $\log u/L$。每个实际解在唯一的 $p,r$ 块中出现且 $s$ 落在该块的 $\mathcal S$ 内。先对全素数正计数扩大矩形，再使用有符号差额 (24)。加入幂次分离费用和可忽略的非互素项，最后得到
+
+$$
+\limsup_{2\mid n}\frac{C(n)}{V(n)}
+\le 0.001+\frac{(u-1)(2-1/u)}{\log u}\frac K v
+<0.321105 .
+$$
+
+**此结论依赖尚未证明的 (15)。** (14) 的上界中 $c$ 很大，不能代替 (15)。
+
+## 13. 剩余四角条件的几何内容
+
+在 (12) 中，相同的两行或相同的两列涉及至多 $O(P^2(\lambda H^2+\lambda^2H))$ 个四角，权重为 $n^{o(1)}$，所以丢弃它们不会改变 (15)。若对角位置两个 $q$ 相同，则有 $r_1s_1=r_2s_2$ 或 $r_1s_2=r_2s_1$。固定一个角后另一个角至多有 $n^{o(1)}$ 种分解，总计 $O(n^{1+o(1)})=o(Q^2)$。故 (15) 可以只对四个互异的真素数检验。
+
+设 $r_2-r_1=pt,\ s_2-s_1=ph$。写 $q_{ij}=q(r_i,s_j)$，则
+
+$$
+q_{11}q_{22}-q_{12}q_{21}=-nht,\qquad
+h\mid q_{11}-q_{12},\qquad t\mid q_{11}-q_{21}.
+$$
+
+反过来，对互异的素数 $q_{ij}\asymp Q$，$0<|t|\ll\lambda,\ 0<|h|\ll H$，上述条件已使
+
+$$
+r_1=(q_{11}-q_{12})/h,\quad
+s_1=(q_{11}-q_{21})/t,\quad
+p=-(q_{11}+q_{22}-q_{12}-q_{21})/(ht)
+$$
+
+为整数。最后一个整除条件由 $q_{11}(q_{11}+q_{22}-q_{12}-q_{21})=(q_{11}-q_{12})(q_{11}-q_{21})-nht$ 及 $(q_{11},ht)=1$ 得到。仍须核查重建后的原区间、互素和筛权。因而仅有模 $n$ 的乘积能量估计，或只保留单个行列式等式，都不足以完成该归约。
+
+## 14. 在一个正宽指数区域，短方向的素数列均值有幂次节省
+
+在 §9 网格固定 $p,r$ 后，$s$ 的自由参数长度是 $H$。该长方向上已在 §11 使用 GRH。若固定 $p,s$，则 $r$ 的自由参数长度只剩 $\lambda$，而 $q$ 落在模 $s$ 的级数内。下面对这个短方向给出独立结果。
+
+**命题。** 设 $P Q=n$，$S=PH$，$Q=S\lambda$，各尺度与 §9 相同。设某个固定 $\epsilon>0$ 满足
+
+$$
+H^{17}\lambda^{20}\le Q n^{-\epsilon}.
+\tag{26}
+$$
+
+令 $J\subset[c_1 Q,c_2 Q]$ 为任意区间，$0<c_1<c_2$ 固定，$A_q=1_{q\in J\cap\mathbb P}\log q$，$A=\sum A_q$。对任意固定可比常数所确定的 $p\asymp P,\ s\asymp S$，在 GRH 下，有某个 $c_*>0$ 使
+
+$$
+\sum_{\substack{s\asymp S\\(s,n)=1}}\sum_{p\asymp P}
+\left|\sum_{pq\equiv n\bmod s}A_q
+-1_{(p,s)=1}\frac{A}{\varphi(s)}\right|^2
+\ll n\lambda\, n^{-c_*}.
+\tag{27}
+$$
+
+这里 $p,s$ 遍历整数。取 $P=n^x,\ R=n^y$ 时 (26) 要求 $36x>16+3y$ 并留固定裕量，例如 $(x,y)=(0.487,0.492)$。这只覆盖接近平方根的一部分区域。如果原先的幂次分离参数过大，可把它们减小，分离损失界仍有效。
+
+**证明。** 用固定非负紧支于 $(0,\infty)$ 的光滑函数 $W_1(p/P),W_2(s/S)$ 从上包住两个区间。在支撑内 $q$ 为素数且 $q>s$，故 $(q,s)=1$。固定 $(s,n)=1$，令 $T_s(p)=\sum_{pq\equiv n\bmod s}A_q$，$\mu_s=A/\varphi(s)$。展开
+
+$$
+|T_s(p)-1_{(p,s)=1}\mu_s|^2
+=T_s(p)^2-2\mu_s T_s(p)+\mu_s^2 1_{(p,s)=1}.
+$$
+
+第一项涉及 $q,q'$ 且 $q'\equiv q\bmod s$，前两项的 $p$ 求和可共用 Poisson 等式
+
+$$
+\sum_{p\equiv n\bar q\bmod s} W_1(p/P)
+=\frac Ps\sum_{h\in\mathbb Z}\widehat W_1(hP/s)e(hn\bar q/s).
+$$
+
+最后一项 $p$ 求和以 $P\widehat W_1(0)\varphi(s)/s+O(\tau(s))$ 替换，其总误差为 $O(S\lambda^2 n^{o(1)})$。三项的零频合计为
+
+$$
+P\widehat W_1(0)\sum_s\frac{W_2(s/S)}s
+\sum_{a\bmod s}^{*}\left|\sum_{q\equiv a\bmod s}A_q-\mu_s\right|^2
+\ll PQ L^4
+$$
+
+其中 $s$ 仍须与 $n$ 互素。最后用 (20) 同样的 Parseval 证明，保留对数权即可。
+
+非零频率使用 [Bettin–Chandee，定理 1](https://arxiv.org/pdf/1502.00769#page=2)。为说明代入，记 $h,m,k$ 三个二进长度为 $A_0,M_0,N_0$，取相位 $e(\vartheta h\bar m/k)$，$(m,k)=1$。对三个独立序列，和的上界为三者二范数之积乘
+
+$$
+n^{o(1)}
+\left(1+\frac{|\vartheta| A_0}{M_0 N_0}\right)^{1/2}
+\left((A_0 M_0 N_0)^{7/20}(M_0+N_0)^{1/4}
++(A_0 M_0 N_0)^{3/8}(A_0(M_0+N_0))^{1/8}\right).
+$$
+
+保留 $0<|h|\le H n^\zeta$，$\zeta>0$ 可任意小。其余部分由光滑性任意幂次节省。以下把 $n^{O(\zeta)}$ 并入可以任意小的 $n^{o(1)}$ 损失。
+
+对 $-2\mu_s T_s$ 以及 $T_s^2$ 中 $q=q'$ 的部分，取 $M_0\asymp Q,\ N_0\asymp S,\ \vartheta=n$，$A_0\le H n^\zeta$。因为 $nH=QS$，乘子代价只为 $n^{O(\zeta)}$。$W_2(s/S)(S/s)\widehat W_1(hP/s)$ 可按 $s/S,h/H$ 作 Fourier 分离，系数绝对积分有界。其余 $s$ 权含 $\mu_s$ 时至多 $\lambda n^{o(1)}$，也可带上 $(s,n)=1$。两部分的上界合计为
+
+$$
+\ll n^{o(1)}\frac{\lambda}{H}
+\left((HQS)^{17/20}Q^{1/4}
++(HQS)^{7/8}(HQ)^{1/8}\right).
+$$
+
+除以 $n\lambda$ 后是
+$n^{o(1)}(H^{17/20}\lambda^{3/20}Q^{-1/20}
++H\lambda^{1/8}Q^{-1/8})$。
+
+对 $q'>q$ 的非对角部分，写 $q'-q=t s$，$1\le t\ll\lambda$。关键互反为
+
+$$
+e(hn\bar q/s)
+=e\big(hn/(qs)\big)e(-hnt\overline{q'}/q).
+\tag{28}
+$$
+
+这里 $s=(q'-q)/t$，故 $\bar s\equiv t\overline{q'}\pmod q$。对固定的 $t$，用 $\sum_{d\mid n,\ d\mid s}\mu(d)$ 展开互素条件。$td\mid q'-q$ 以加性特征正交分离，系数绝对值之和恰为 1。模数 $td$ 可以很大，$d$ 的个数仍为 $n^{o(1)}$。余下光滑权是
+
+$$
+W_2(y)y^{-1}\widehat W_1(z'/y)e(z'/(xy)),
+\quad x=q/Q,\quad y=(q'-q)/(tS),\quad z'=h/H.
+$$
+
+给 $x$ 乘上固定光滑截断，在 $[c_1,c_2]$ 上为 1。函数在 $x,y$ 紧支于正数内点，在 $z'$ 方向快速衰减，故三变量 Fourier 变换绝对可积。每个频率下，$y$ 的加性相位仍可分成独立的 $q,q'$ 两项。因 $t>0$ 且 $W_2$ 支撑在正数，已经排除 $q=q'$，两个不同素数互素。对 (28) 应用上述定理，$M_0,N_0\asymp Q,\ |\vartheta|=nt$，此时 $ntH\ll Q^2$。按 $h$ 二进分块并求和 $t$，得总误差
+
+$$
+\ll n^{o(1)}\frac{\lambda}{H}
+\left(H^{17/20}Q^{39/20}+H Q^{15/8}\right).
+$$
+
+对称项相同。除以 $n\lambda$ 后，得到
+$n^{o(1)}(H^{17/20}\lambda Q^{-1/20}+H\lambda Q^{-1/8})$。
+由 (26)，所有非零频率均有幂次节省。零频与取整误差除以 $n\lambda$ 后分别为 $O(L^4/\lambda)$ 和 $O(n^{o(1)}/P)$，从而证明 (27)。
+
+**可加入 $r$ 的一批除数条件。** 任取固定 $0<\epsilon'<\eta$。在上面的左侧以 $sd$ 替换 $s$，并在 $D\le d<2D\le 2\lambda n^{-\epsilon'}$ 上再求和，限制 $(sd,n)=1$。新尺度为 $S'=SD,\ H'=HD,\ \lambda'=\lambda/D$，故 $(H')^{17}(\lambda')^{20}=H^{17}\lambda^{20}D^{-3}$。观察到每个模数 $sd$ 的出现次数至多 $\tau(sd)=n^{o(1)}$，因此所得平方和为 $O(n\lambda n^{-c'}/D)$，某个 $c'>0$。对 $p,s,d$ 用 Cauchy，绝对误差和为 $O(n^{1-c'/2})$。所以这一估计允许 $p,s,d$ 带任意除数有界权。由于 $pq\equiv n\bmod sd$ 强制 $d\mid(n-pq)/s$，它覆盖了对 $r$ 的一部分筛权。$J$ 若依赖 $p,s$，可外加固定幂次很小的网格处理端点，或只保留这里陈述的公共区间版本。
+
+**限制与交叉核查。** 该结论不含 $r$ 的完整素数权。即使 (27) 覆盖所有指数块，网格上两个方向的边缘均值也不能直接控制 (12) 的四角计数。bsgraph.md §8〔W04401〕 在放大法中保留 $t\mid q'-q$，得到更宽的区域 $H^{14}\lambda^8\le Q n^{-\epsilon}$，其中该文的 $T$ 即这里的 $H$。我另行核过其 (18) 的两次 Cauchy、逆元相位、(22) 的分母唯一性及交叉项换模步骤。若要同时套用 $d\mid r$，改进区域的左边会多乘 $D^6$，而 (26) 的左边少乘 $D^3$。按新尺度比较，因 $H',\lambda'>1$，改进区域仍包含 (26) 的区域。
+
+## 15. 真素数四角误差的局部下界
+
+G08 的 (A)〔W04557〕 在斜率空间给出了四阶正部矩的算术下界。其关键是辅助分数的分子可含 $w$ 以上的一个小素因子，分母与分子一起放大至 $T=w/4$ 倍仍不破坏单射，且 $1\le h\le 13T/6<\ell$。该文的 (B) 至 (G) 由此获得真素数与预筛的局部偏差。我核对了这一点，包括 $b_*$ 的减除、非主特征大筛项 $R\sqrt n L^{O(1)}$ 和测试集的二阶矩。下面证明在本文的矩阵归约中也有下界。这里直接检验四角矩阵上的真素数，不引入额外的斜率。
+
+**定理。** 沿用 §§9–12 的所有权，在允许的 GRH 下，对各块一致有
+
+$$
+\begin{aligned}
+\Phi(F-B)&\ge (1-o(1))\frac{\mathcal M_{P,R}}{2w^2\log w},\\
+\Phi(F)+3\Phi(B)-4\Psi(F,B,B,B)
+&\ge (1-o(1))\frac{\mathcal M_{P,R}}{2w^2\log w}.
+\end{aligned}
+\tag{29}
+$$
+
+若将 $B$ 中的 $b$ 改为 $L/\log q(r,s)$，两式保持成立。于是对原预筛误差 $E$，第一式也给出了 $\Phi(LE)$ 的下界。它排除这两种误差量相对主项的任意固定幂次节省，仍容许 (15) 所需的趋零。
+
+### 15.1 相互正交的检验
+
+取 $y=\log L/10$，令 $\mathscr D$ 为以下形式的平方自由数
+
+$$
+d=d_0\ell,\qquad
+d_0\mid\prod_{\substack{v\le y\\ v\ {\rm prime},\, v\nmid n}}v,\qquad
+w<\ell\le w^2,\quad \ell\ {\rm prime},\quad \ell\nmid n .
+$$
+
+对 $d$ 的每一素因子都选择一个非主特征，按中国剩余定理相乘，记这些特征的集合为 $\mathscr X_d$，其大小为 $k_d=\prod_{v\mid d}(v-2)$。各个 $d$ 及总特征个数均为 $L^{O(1)}$。记
+
+$$
+\begin{aligned}
+\mathcal D&=\sum_{d\in\mathscr D} k_d^{-3}\\
+&=(1+o(1))\frac{1}{2w^2\log w}
+\prod_{v\nmid n}\big(1+(v-2)^{-3}\big).
+\end{aligned}
+\tag{30}
+$$
+
+乘积遍历素数。小素数的尾绝对收敛，大素数的和用素数定理和分部求和。删去 $\ell\mid n$ 至多损失 $O((L/\log w)w^{-3})$。即使再删去 $\ell\mid prs$，这个误差界仍一致成立。
+
+固定有正权的 $p,a$，只使用 $\ell\nmid p$ 的 $d$。记 $R_\nu=\sum_{\mathcal R_a}\nu(r),\ S_\nu=\sum_{\mathcal S_a}\nu(s)$，以 $[G]$ 表示 §12 中左右乘平方根对角阵后的矩阵。构造两个列矩阵 $U,V$，列以这些 $(d,\chi)$ 为指标。
+
+$$
+U_\chi(r)=\overline{\chi(r)}\sqrt{\nu(r)/R_\nu},\qquad
+V_\chi(s)=\overline{\chi(n)}\,\chi(s)\sqrt{\nu(s)/S_\nu}.
+$$
+
+对任意固定 $A>0$，有
+
+$$
+\|U\|_{\rm op},\|V\|_{\rm op}\le1+O_A(L^{-A}),\qquad
+\|U^*[B]\|_F+\|[B]V\|_F\ll_A \sqrt{u_p}\,L^{-A}.
+\tag{31}
+$$
+
+确实，各列范数至多 1。不同列的特征商在某个素因子上非主，该素因子不整除 $p$。按 §10.1 展开筛权并附上两个模数的最小公倍数，至多多费 $L^{O(1)}$。每个素因子处，筛权只检验该坐标为零或非零，在单位群求非主特征和给零。小素数截断的误差可先取绝对值，再由相邻两阶之差估计，仍小于任意负对数幂。故 Gram 矩阵每个非对角元素均为 $O_A(L^{-A})$，列数为对数的有界次幂，推出第一式。
+
+对第二式固定一个坐标，在另一个坐标上同样求和。$B$ 的额外条件只涉及 $v\le w$，故在 $\ell>w$ 上的非主特征仍给零。由 §10.1 的周期估计，含 $\chi$ 的单行加权和除以 $S_\nu$ 后为 $O_A(L^{-A})$，含 $\bar\chi$ 的单列同理。此处对固定坐标的 $\nu$ 支撑，小素数的零类条件至多各排除两个类。估计对任意子区间一致，未归一化的误差仍按母区间计，所以用有界变差的 $L/\log q$ 时可分部求和。再用 $R_\nu S_\nu=(1+o(1))c^2u_p$ 并对各列求和得到 (31)。
+
+### 15.2 真素数给出的相关
+
+令 $z_\chi=U_\chi^*[F]V_\chi$，$\omega_0(d)$ 表示不同素因子的个数。$F$ 有贡献时，$q$ 是大于 $w^2$ 的素数，故对一切 $v\mid d$ 有 $rs\not\equiv n\bmod v$。模 $v$ 的所有非主特征在 $rs\bar n$ 处之和等于 $-1$，除非 $v\mid rs$，此时为零。因为小素因子 $v\mid d_0$ 不整除 $rs$，有精确恒等式
+
+$$
+(-1)^{\omega_0(d)}\sum_{\chi\in\mathscr X_d} z_\chi
+=\frac{1}{\sqrt{R_\nu S_\nu}}\sum_{r,s}
+\nu(r)\nu(s)F(r,s)1_{\ell\nmid rs}.
+\tag{32}
+$$
+
+记 $\mathcal Z=\sum_p\nu(p)\varphi(p)u_p^2$。在 $p,a,d$ 上赋权 $\nu(p)u_p^2 k_d^{-3}$，仍略去 $\ell\mid p$ 的项，权总和为 $(1+o(1))\mathcal Z\mathcal D$。将 (32) 除以 $\sqrt{u_p}$ 后对此权取平均，按 (30) 删去 $\ell\mid prs$ 损失的相对量为 $o(1)$。故平均值由 §11 的 $\mathcal U$ 给出，等于
+
+$$
+(1+o(1))\frac{\mathcal U}{c\mathcal Z}
+=(1+o(1))b c\,\Sigma(n).
+$$
+
+若将 $[F]$ 换成 $[F-B]$，由 (31) 每个归一化检验均只多 $O_A(L^{-A})$，故平均值不变到上述精度。对每个 $d$ 的特征先用 Hölder，再对 $p,a,d$ 的加权平均用 Jensen，得到对 $G=F,F-B$ 均有
+
+$$
+\begin{aligned}
+\sum_p\nu(p)\sum_a^*\sum_{d,\chi}
+|U_\chi^*[G]V_\chi|^4
+&\ge (1-o(1))\mathcal Z\mathcal D\,(bc\,\Sigma(n))^4\\
+&=(1-o(1))\frac{\mathcal M_{P,R}}{2w^2\log w}.
+\end{aligned}
+\tag{33}
+$$
+
+最后用 (16) 与 (30)。由 (31) 及矩阵对角元四次方和至多为 Schatten 四范数的四次方，$G=F-B$ 的结论已经证明 (29) 的第一式。
+
+### 15.3 同时控制切线余项
+
+将 $U,V$ 分别除以各自算子范数与 1 的较大者，记为 $U_0,V_0$。由 (31)，(33) 保持成立。置
+
+$$
+C_0=(I-U_0 U_0^*)^{1/2},\qquad
+D_0=(I-V_0 V_0^*)^{1/2}.
+$$
+
+对任意矩阵 $X$，将其左乘竖拼的 $(C_0,U_0^*)$，右乘横拼的 $(D_0,V_0)$，非零奇异值不变。只保留两个对角块会使 Schatten 四范数不增，因为该操作是恒等与同时变换最后一组行列符号的平均。因此
+
+$$
+\|X\|_{S_4}^4\ge\|C_0 X D_0\|_{S_4}^4+
+\sum_\chi |(U_0^*X V_0)_{\chi,\chi}|^4.
+$$
+
+取 $X=[F]$。对第一项使用 §12 在 $[B]$ 处的切线不等式，复矩阵时取实内积，或直接用 Schatten 四范数四次方的凸性。由 $0\le (I-C_0)^2\le U_0 U_0^*$ 及另一侧同样的不等式，(31) 给出
+
+$$
+\|C_0[B][B]^*[B]D_0-[B][B]^*[B]\|_F
+\ll_A u_p^{3/2} L^{-A}.
+$$
+
+这里用 $\|[B]\|_F+\|[F]\|_F\ll L^{O(1)}\sqrt{u_p}$。故在切线内积中把 $C_0[F]D_0$ 恢复成 $[F]$，每个网格只费 $O_A(u_p^2 L^{-A})$。对所有网格求和，第二块使用 (33) 的 $G=F$，即得 (29) 的第二式。
+
+这一下界来自漏筛素数的非主特征。除 §11 的平均式外，不需要额外假设真素数在每行或每列内分布均匀。它仍比 (15) 所允许的尺度小一个趋零的因子，因而不能判定原题。
+
+## 16. 第二轮研讨，2026-12-14 UTC。直接 PT 的混合内积
+
+本节及以下各节使用 second.md〔W42040〕 的直接大标记版本，重新约定
+
+$$
+av+rs=n,\quad a\asymp A,\quad r\asymp R,\quad
+S=n/R,\quad Q=n/A,\quad H=Q/R,\quad D=n/R^2.
+$$
+
+实数区间具有固定可比常数。这里 $a,r$ 均为真素数，$A\gg n^{1/3}$，$R\gg n^{2/5}$，$R\ll n^{1/2-\delta}$，$R/A\gg n^{\eta/2}$。从而 $H=(R/A)D$，$R^2/Q\gg n^{2/15}$。所用各变量均与 $n$ 互素，$v$ 在一个给定的 $Q$ 量级区间内。令
+
+$$
+U_g^\alpha(v)=
+\sum_{\substack{a,r\ {\rm prime}\\ v\in J_{ar},\,rs=n-av}}
+\alpha_{ar}\,g(s)
+$$
+
+其中 $s$ 由等式确定为正整数，$|\alpha_{ar}|\le1$，$J_{ar}$ 是所有中央窗口和尺度限制交集中的任意子区间。若要删去某些 $a,r$ 对，令相应权为零。所有脚标出现的 $U$ 都使用这些限制，允许各份 $U$ 的区间及系数独立选择。记 $P(s)=1_{\mathbb P}(s)$，$w=L^2$，$W=\prod_{\ell\le w}\ell$，$B_0(s)=\rho_w1_{(s,W)=1}/\log s$。下文所有 $O$ 中的幂次节省只需为某个固定正数。
+
+### 16.1 一个可算的补偿因子
+
+取 second.md〔W42040〕 的粗糙指数 $\lambda$，并取
+
+$$
+0<\epsilon<\min(\lambda,\delta,\eta,1/100)/10^4,\quad
+Z=n^{\epsilon/1000},\quad k=\lceil\epsilon L/(2\log L)\rceil .
+$$
+
+沿用 §9 的带 $\mathcal P_j$ 和 $U_j$，但把 $z$ 换成 $Z$，仍排除整除 $n$ 的素数。记 $a_j^0,a_j^1$ 为带内独立标记概率分别为 $1/\ell,1/(\ell-1)$ 时 $U_j$ 的期望。令
+
+$$
+\begin{aligned}
+\mathcal W(v)&=1_{(v,Wn)=1}\prod_j U_j(v),&
+V_*&=\prod_{\ell\mid n,\ \ell>w}(1-1/\ell),\\
+\Omega&=\frac{V_*}{\rho_w}\prod_j a_j^0,&
+C_n&=\frac1{V_*}\prod_j\frac{a_j^1}{a_j^0},\qquad
+g=P-C_nB_0 .
+\end{aligned}
+$$
+
+这些量满足
+
+$$
+0\le\mathcal W(v)\le\tau(v),\qquad
+\mathcal W(v)=1\quad(v\in\mathcal V),\qquad
+\Omega\asymp_\epsilon L^{-1},\qquad
+C_n=1+O(1/(L\log L)).
+\tag{34}
+$$
+
+事实上每带的参数之和有界。故两种期望均有正的绝对下界，且带期望与全排除概率之比的无穷积有正的上下界，见 §10.1。在带期望的多重线性展开中对任一概率求偏导，绝对值至多 $\prod_{\ell\in\mathcal P_j}(1+1/(\ell-1))=O(1)$。由 $\sum_{\ell>w}1/(\ell(\ell-1))\ll1/w$ 和 $1-V_*\ll L/(w\log w)$ 得 (34)。
+
+**混合内积定理。** 在允许的 GRH 下，存在 $\zeta>0$，使两组权及各自行窗口独立任取时有
+
+$$
+\boxed{\quad
+\left|\sum_v\mathcal W(v) U_g^\alpha(v)\overline{U_{B_0}^\beta(v)}\right|
+\ll n A n^{-\zeta}.\quad}
+\tag{35}
+$$
+
+这里 $v$ 取所有整数。权 $\mathcal W$ 可用于从上控制 second.md〔W42040〕 的平方和，因为它在所需集合上等于 1。带符号的 (35) 本身没有把 $\mathcal W$ 换成任意支集。
+
+### 16.2 截断精度
+
+几个计算共同使用如下初等估计。对素数 $\ell\le w$ 的零类检验，用阶数 $k+O(1)$ 的相邻奇偶 Bonferroni 展开。用到的每个除数、展开项数均至多 $n^{\epsilon+o(1)}$。若每个素数对应有界多个禁类，局部概率 $O(1/\ell)$，则独立模型中的截断误差为 $n^{-\epsilon/2+o(1)}$。这是因为
+
+$$
+\frac{(C\sum_{\ell\le w}1/\ell)^k}{k!}
+=n^{-\epsilon/2+o(1)}.
+$$
+
+误差的二阶矩也至多 $n^{-\epsilon/2+o(1)}$。若 $N$ 为坏素数个数，可用 $\binom Nk^2\le4^N1_{N\ge k}$，按 $N$ 取值再用 $\Pr(N=j)\le(C\sum1/\ell)^j/j!$。在长度 $\gg n^{10\epsilon}$ 的完整整数区间或按固定公差参数化的区间上，对一次可逆仿射式应用此估计只需再付每项的取整误差。平方展开的总取整误差为 $n^{2\epsilon+o(1)}$，允许每个素数有固定多个禁类。带权乘积 $\prod_jU_j$ 展开长度至多 $Z^{404}<n^\epsilon$。所有出现的整除 $n$ 的大素数条件可精确容斥，项数 $n^{o(1)}$。
+
+## 17. 证明混合内积定理
+
+### 17.1 模型列的低频部分
+
+将第二组的标记和短标签记为 $b,u$，写 $t=(n-bv)/u$，在模型主项中允许 $t$ 为实数。定义
+
+$$
+M_\beta(v)=\rho_w\sum_{b,u\ {\rm prime}}
+\frac{\beta_{bu}1_{v\in J_{bu}}}{u\log t}\,1_{(n-bv,W)=1}.
+$$
+
+式中 $b,u$ 与 $n$ 互素。对模型列有
+
+$$
+\sum_{v\asymp Q,\ (v,n)=1}|U_{B_0}^\beta(v)-M_\beta(v)|^2
+\ll n A n^{-\zeta}.
+\tag{36}
+$$
+
+先按 §16.2 用小素数截断替换两侧的互素检验。对每个 $v$，$U$ 中每个 $b$ 对应的 $u$ 是 $n-bv$ 的量级为 $R$ 的素因子，个数有绝对上界。因此误差平方可由 $O(A)$ 乘各项误差的平方和控制。固定 $b,u$ 时，$v$ 落在模 $u$ 的一类，$t$ 走公差为 $-b$ 的等差列，母区间长度 $O(H)$，故 §16.2 给出的总费用为
+
+$$
+\ll n^{o(1)} A\cdot AR(H n^{-\epsilon/2+o(1)}+n^{2\epsilon+o(1)})
+\ll nA n^{-\epsilon/3}.
+$$
+
+对 $M_\beta$，Cauchy 用正权 $1/u$，其总和为 $O(A)$。固定 $b,u$ 时，$n-bv$ 是模小素数可逆的仿射式，使用长度 $O(Q)$ 的同一估计，费用也满足上界。这里 $v$ 与 $n$ 互素时 $t$ 一旦是整数就自动与 $n$ 互素。
+
+对截断的某个 $d\mid W$，$U$ 中出现 $bv\equiv n\bmod ud$。在模 $ud$ 上作加性 Fourier 展开，频率 $h$ 满足 $u\mid h$ 的部分恰为 $M_\beta$ 的相应截断项。对余下频率，先把每个 $b,u$ 上关于 $v$ 的区间指示和 $1/\log t$ 在一个共同的整数区间上作有限 Fourier 展开。各项有界变差，故第 $j$ 个系数由 $O(1/(1+|j|))$ 控制，取居中代表。固定 $j$ 并除去该上界，记新的 $b,u$ 权为 $\beta'_{bu}$，模长有界。剩下的频率系数为
+
+$$
+c_{u,h}=\frac1{ud}\sum_b\beta'_{bu}\,e(-hn\bar b/(ud)).
+$$
+
+因 $n$ 在模 $u$ 上可逆，所有 $b$ 在模 $u$ 上互异并且可逆，Parseval 给出
+$\sum_{u,h}|c_{u,h}|^2\ll A/d$。当 $u\nmid h$ 时，模 1 的频率 $h/(ud)$ 在不同素数 $u$ 之间不重合，间距 $\gg1/(dR^2)$。用 panels.md §2〔W13286〕 的加性大筛对偶式，固定 $d,j$ 的平方和为
+
+$$
+\ll (Q+d R^2)A/d\ll R^2 A.
+$$
+
+最后用三角不等式加回 $j,d$，总费用 $O(R^2 A n^{2\epsilon+o(1)})$，即 (36)。保留 $\mathcal W$ 只多 $n^{o(1)}$，因为 (34)。又 $\|U_g^\alpha\|_\infty\ll A$，所以在 (35) 中可将第二列换成 $M_\beta$。
+
+### 17.2 逐行平均的局部公式
+
+取定 $a,r$ 的行，令 $s$ 走模 $a$ 的 $n\bar r$ 类，$v=(n-rs)/a$。取任意子区间 $J$，对应的 $s$ 区间为 $J_s$，其长度至多 $O(S)$。可在行中加入下列两种限制之一，记其指示为 $T$。
+
+* $T=1_{(n-bv,W)=1}$，$b$ 为另一给定的标记素数。
+* $T=1_{v\equiv j\bmod d}$，$1\le d\le n^{\epsilon/10}$，$j$ 任意。
+
+按下述两种概率律计算 $\mathcal W(v)T$ 的中国剩余定理期望 $E_1,E_0$。只使用表达式中出现的素因子，各素数处独立。模素数幂时将选择均匀提升。
+
+1. $E_1$ 在每个素数处取 $s$ 为均匀单位。
+2. $E_0$ 在 $\ell\le w$ 处同样取均匀单位，在 $\ell>w$ 处取均匀整数。
+
+在上面两种期望中都以 $v=(n-rs)/a$ 代入。涉及 $n$ 的单位限制按 $(v,n)=(s,n)=1$ 处理，且 $a,r$ 与 $n$ 互素，其他使用的素数均小于 $a,r$。令 $\mathcal I(J_s)=\int_{J_s}dx/\log x$。则
+
+$$
+\begin{aligned}
+\sum_{v\in J,\ av\equiv n\bmod r}\mathcal W(v)T\,P(s)
+  &=\frac{E_1}{a-1}\mathcal I(J_s)+e_1,\\
+\sum_{v\in J,\ av\equiv n\bmod r}\mathcal W(v)T\,B_0(s)
+  &=\frac{E_0}a\mathcal I(J_s)+e_0.
+\end{aligned}
+\tag{37}
+$$
+
+对第一种 $T$，固定 $b$，对第二种 $T$，固定 $d,j$，均有
+
+$$
+\sum_{a,r}\sup_J(|e_1|+|e_0|)\ll n^{1-\epsilon/3}.
+\tag{38}
+$$
+
+证明如下。在第二个和中合并所有小素数禁类做 §16.2 的相邻阶截断，用非负的带权保持上、下界。其余带展开、$n$ 的大素因子容斥以及 $T$ 都是整除条件或一条剩余类。按公差 $a$ 参数化 $s$ 后，每个相容条件给出等差列。取整误差每项有界，全部共 $n^{2\epsilon+o(1)}$ 项，已包括每个小素数至多三个禁类的选法。主项在小素数处的 $s$ 单位密度与 $\rho_w$ 抵消。截断误差的主项由 §16.2 控制，$T$ 若是单一剩余类，在估计误差时可丢弃它。$1/\log s$ 用分部求和插入。第一和同样上下截断，此时素数 $s$ 自动排除 $n$ 的大素因子，至多另删 $O(L)$ 个素数。模数是 $am$，其中 $m\le n^{3\epsilon}$，$(a,m)=1$。非单位类没有素数贡献，因为 $s>m,a$，单位类的素数主项为 $\mathcal I(J_s)/\varphi(am)$，即 $E_1$ 相应的局部因子除以 $a-1$。小素数与各带的截断误差同上。
+
+核算素数误差时固定 $a$ 和展开项。在每个固定区间，(20) 的平方和为 $O(S L^4)$，而随 $r$ 改变，一个剩余类至多重复 $O(R/A)$ 次，因为它在模 $a$ 处必须是 $n\bar r$。以 $\lceil n^{6\epsilon}\rceil$ 等分 $s$ 的母区间，按前缀处理可选端点。网格前缀误差的最大值平方用所有前缀平方和控制。Cauchy 后，对 $r$ 的绝对误差和为
+
+$$
+O\big(n^{3\epsilon}R\sqrt{S/A}\,L^2\big)
++O\big(R n^{o(1)}(H n^{-6\epsilon}+1)\big).
+$$
+
+后项用单个等差列的长度处理网格间隙。再乘 $A n^{2\epsilon+o(1)}$，利用 $A R H=n,\ H\gg n^{2\delta}$，得 (38)。证明允许各行的区间端点独立选择。
+
+对第一种 $T$，$\ell\le w$ 上两律完全相同。$\ell\mid n$ 且 $\ell>w$ 时 $E_0$ 额外有 $1-1/\ell$，其余 $\ell>w$ 在带内的 $v$ 零类概率分别为 $1/(\ell-1)$ 与 $1/\ell$。从而 $E_1=C_n E_0$，包括两边均为零的情形。(37) 的两主项在取差时只剩 $1/(a-1)-1/a$ 引起的幂次小量。将 $M_\beta$ 中每个 $b,u$ 的区间交进 $J$，对因子 $\rho_w/(u\log t)$ 分部求和，所用上确界和总变差 $\ll1/R$。由 (38) 对 $b,u$ 加总得 (35)。
+
+### 17.3 未加掩码的实函数
+
+保留 second.md〔W42040〕 的矩形、斜界和原始帽，不加额外的任意行掩码。令 $\mathcal D_v$ 是 $b,u$ 的相应实数积分区域，记
+
+$$
+\Sigma_w=\rho_w\prod_{\ell\le w,\ \ell\nmid n}
+\left(1-\frac1{\ell-1}\right),\qquad
+m(v)=\Sigma_w\iint_{\mathcal D_v}
+\frac{db\,du}{u\log b\log u\log((n-bv)/u)} .
+$$
+
+对 $(v,Wn)=1$，有 $M_1(v)=m(v)+O(A n^{-\zeta})$。固定 $u,v$ 先对素数 $b$ 求和。若 $\ell\mid n$ 则 $n-bv$ 自动非零，否则模 $\ell$ 禁一个单位类。用 §16.2 截断和 GRH 的单类误差 $O(\sqrt A L^2)$，给出 $\Sigma_w$ 的系数。再对 $u$ 用普通素数定理的 GRH 误差。积分换序时可先固定 $b$，此时 $u$ 的区间由原帽、间隔及尺度窗口相交而得。权由有界变差分部求和处理。去掉整除 $n$ 的素数代价也为幂次小量。$m$ 的上确界与总变差为 $O(\Sigma(n) A/L^3)$，可先固定 $b,u$ 查看 $v$ 的单个区间及光滑权，再积分。
+
+按 §16.2 在 $v$ 区间内计算 $\mathcal W$ 的均值，得到任意子区间上的权总和为 $\Omega$ 乘区间长度加 $O(Qn^{-\zeta})$。因此，由 (35)、(36) 和分部求和，
+
+$$
+\boxed{
+\sum_v\mathcal W(v)|U_g(v)|^2
+=\sum_v\mathcal W(v)|U_P(v)|^2
+-C_n^2\Omega\int m(v)^2\,dv
++O(nA n^{-\zeta}).
+}
+\tag{39}
+$$
+
+右侧第一项含六个真素数 $a,b,r,u,s,t$，各项非负。特别是它有显式主项下界，由平方非负即得。这与 rationalpoints.md §5〔W04412〕 的共同长变量方向相近。这里固定分离块，保留任意两组行掩码的混合内积 (35)，并精确补偿粗糙 $v$ 造成的局部偏差。尚未证明 (39) 右边第一项的相应上界。
+
+## 18. 真实 PT 中的经验投影
+
+令 $\tau_0=\epsilon/100$。每个真实素数对 $a,r$ 的 $v$ 行，在 $\mathcal W(v)$ 计数权上分别作正交投影。具体地，将 $J_{ar}$ 分成至多 $n^{\tau_0}$ 个子区间，每个子区间独立选一个 $1\le d\le n^{\tau_0}$，再按 $v\bmod d$ 分类。每类取带权平均，权总和为零时取零。称此投影为 $\Pi_{ar}$。可以先观察所有素数资料再选区间和模数。下文取原始的
+$f=P-B_0$，不要求 $d$ 平滑。
+
+**定理。** 一致有
+
+$$
+\begin{aligned}
+\sum_{a,r}\|\Pi_{ar}f\|^2_{L^2(\mathcal W)}
+   &\ll n\log L/L^6,\\
+\sum_v\mathcal W(v)
+\left|\sum_{a,r:\ v\ {\rm 在该行}}\alpha_{ar}(\Pi_{ar} f)(v)\right|^2
+   &\ll nA\log L/L^8 .
+\end{aligned}
+\tag{40}
+$$
+
+这里行上 $f$ 的自变量为 $s=(n-av)/r$。若 $d$ 的素因子均不超过 $w$，并使用补偿后的 $g$，两个上界可分别换为 $O(n^{1-\zeta})$ 和 $O(n A n^{-\zeta})$。第二行左侧限制到 $\mathcal V$ 后仍成立，因此在 second.md〔W42040〕 的平方和测试中删除该投影不改变小量条件。投影在 $\mathcal W$ 权上拟合，最后才限制到 $\mathcal V$。
+
+### 18.1 任意模数的大素数局部效应
+
+使用 (37) 的第二种 $T$。给定剩余类后，$s\bmod d$ 也固定。若 $(s,d)=1$，则
+
+$$
+|E_1-E_0|\ll \frac{E_0}{L\log L}+n^{-1/4}.
+\tag{41}
+$$
+
+证明时，对 $\ell\le w$ 两个局部律相同。若 $\ell>w$ 且 $\ell\mid nd$，单位条件或固定的单位类使期望的比值产生 $\ell/(\ell-1)$。这些因子的积为 $1+O(1/(L\log L))$。对未固定的带内标记，用 $X_\ell$ 表示 $\ell\mid v$ 的指示。两种联合分布逐点概率之比为
+
+$$
+\prod_{X_\ell=1}\frac{\ell}{\ell-1}
+\prod_{X_\ell=0}\left(1-\frac1{(\ell-1)^2}\right).
+$$
+
+若 $\sum X_\ell\le L/\log w$，它与 1 相差 $O(1/(L\log L))$。否则在两种分布下，全部筛权的期望尾均为 $O(n^{-1/4})$。确实，权至多 $2^{\sum X_\ell+\omega_0(d)}$，而未固定标记概率之和 $\ll\log L$，故尾由 $2^{\omega_0(d)}\sum_{j>L/\log w}(C\log L)^j/j!=n^{-1/2+o(1)}$ 控制。对非负筛权相加得 (41)。
+
+若 $d$ 只有小素因子，则 $E_1=C_n E_0$ 精确成立。此时下面的坏类在有贡献的点上也不存在。
+
+### 18.2 从局部均值到总平方
+
+在每行用 §16.2 展开 $\mathcal W$，得总权至多 $O(H/L)$。总权对所有行求和为 $O(n/L^3)$。坏类指 $(s,d)>1$。若共同因子含 $\ell\le w$，则 $f$ 在此类为零。若含 $\ell\mid n$ 则该类权为零。其余情况，$s$ 在某个 $\ell\mid d,\ \ell>w$ 上为零，于是 $v$ 固定为非零类。长度为 $h$ 的行参数区间上，这种条件的 $\mathcal W$ 总量为
+
+$$
+\ll h/(\ell L)+h n^{-\epsilon/3}+ n^{3\epsilon}.
+$$
+
+此处 $h$ 按公差为 $r$ 的行参数计算。仍用 §16.2 即得，因为固定为非零类只可能改变一个带，将该带的一个标记固定为 0，期望仍有界且原期望有正下界。用 $\sum_{\ell\mid d,\ \ell>w}1/\ell\ll1/(L\log L)$，再对各区间求和，坏类中 $f$ 可能非零的总权至多 $O(n/(L^4\log L))$。这些类上 $P=0$，用 $B_0\ll\log L/L$，其投影平方贡献为 $O(n\log L/L^6)$。
+
+好类中记权总量为 $M_0$，真误差的带权和为 $Z_0$。由 (37)、(41) 及 $B_0\ll\log L/L$ 得
+
+$$
+|Z_0|\ll M_0/L^2 + |e_1|+|e_0|+H n^{-1/4}.
+$$
+
+用 $|Z_0|\ll M_0$，则 $|Z_0|^2/M_0$ 至多为 $O(M_0/L^4)$ 加上同量级的误差项，分母为零时不用此式。候选 $d,j$ 总数至多 $n^{2\tau_0}$，每行区间数至多 $n^{\tau_0}$，故 (38) 所给费用仍有幂次节省。对平滑 $d$ 及 $g$，用精确恒等式和 $a/(a-1)=1+O(1/A)$，只剩幂次小量。至此证明 (40) 第一行。
+
+令 $m_0(v)$ 为该点上全部可能的真实素数行数。用 §17.1 的加性大筛证明，去掉 $B_0$ 和 $d$，保留 $v\in J_{ar}$，得
+
+$$
+\sum_{v\asymp Q}\mathcal W(v)
+\left|m_0(v)-\sum_{a,r}\frac{1_{v\in J_{ar}}}{r}\right|^2
+\ll R^2 A n^{o(1)}.
+\tag{42}
+$$
+
+主项至多 $C A/L^2$。在 $m_0>2CA/L^2$ 处，投影值有界，故 (40) 第二行在这些点上的费用由 (42) 控制。余下的 $v$ 用 Cauchy，乘第一行上界以 $O(A/L^2)$ 即得第二行。这个乘数比仅用每个标记有有界个短素因子所给的 $O(A/L)$ 多节省一个对数。
+
+同一证明还允许把 (40) 第二行的 $\alpha_{ar}$ 换成任意有界的 $\alpha_{ar}(v)$。尤其取所有模数为 1 并用 $|C_n-1|\ll 1/(L\log L)$，或直接用 (36) 与 $\|M_1\|_\infty\ll A\log L/L^3$，可见原始 $f$ 与补偿后的 $g$ 在 PT 所需精度下可互换。
+
+## 19. 去掉两组短素数掩码的八项检验
+
+本节回到 (PT) 自身，$v\in\mathcal V$，不引入 $\mathcal W$。保留原始 $f=P-B_0$。以下用 $\mathcal A^+,\mathcal R^+$ 表示 $A,R$ 母区间内与 $n$ 互素且没有 $\le n^\lambda$ 素因子的整数。它们分别有 $O(A/L),O(R/L)$ 个元素。对所有 $(r,u)\in(\mathcal R^+)^2,\ (r,u)=1$，先筛选出一组良好行 $\mathcal G$，只用整数同余和正筛。两个结论如下。
+
+* (PT) 左边即使逐项取绝对值，也有上界 $O(\Sigma(n)^2 nA/L^7)$。下文用幂次小量代价排除的行对不影响这一对数精度。
+* 在 $\mathcal G$ 上另有八项检验 (47)，其中短标记及短因子都只需要粗糙。八个真正的 $f$ 自变量可以全取互异，重复项已证明可忽略。需证的仍是这八项的有符号消去。
+
+### 19.1 短行对的中国剩余定理平均
+
+设 $a,b$ 先取整个 $A$ 母区间中的整数，$v$ 取整个 $Q$ 母区间中的整数，计
+
+$$
+av\equiv n\bmod r,\qquad bv\equiv n\bmod u.
+$$
+
+另要求 $(a,b,v)\equiv(i,j,k')\bmod m$，其中 $1\le m\le n^\epsilon$。记所得数为 $N_{ru}(m;i,j,k')$。$r,u$ 与 $m$ 自动互素。记 $A_r(i)$ 为母区间内模 $m$ 属于 $i$ 类且与 $r$ 互素的整数个数，$Q(k')$ 为 $v$ 母区间相应类的个数。则一致有
+
+$$
+\sum_{r,u}
+\left|N_{ru}(m;i,j,k')-\frac{Q(k')A_r(i)A_u(j)}{ru}\right|
+\ll R^2 A n^{o(1)}.
+\tag{43}
+$$
+
+证明时写 $v=k'+m t$，在模 $ru$ 展开 $t$ 区间。零频即所列主项。非零频率 $h$ 取居中代表，其区间系数绝对值至多 $C/|h|$。除去单位相位，剩下
+
+$$
+X_r(h,u)Y_u(h,r),\qquad
+X_r(h,u)=\sum_{\substack{a\asymp A,\ a\equiv i\bmod m\\(a,r)=1}}
+e(hn\overline{mua}/r),
+$$
+
+且 $Y$ 对称。固定 $r$，当 $u$ 在母区间变化，$\bar u\bmod r$ 每个值至多出现有界次。将其扩大到全体剩余类，用 Parseval 得
+
+$$
+\sum_u|X_r(h,u)|^2\ll R A (h,r).
+$$
+
+这里 $a$ 在模 $r$ 上互异，乘 $h$ 后至多有 $(h,r)$ 个重合。又 $\sum_{r\asymp R}(h,r)\ll R\tau(|h|)$。两边对称后用 Cauchy，再对 $0<|h|\ll R^2$ 求和，证明 (43)。关键在于先对另一短标签平均，避免逐个 $r,u$ 取逆元和的上确界。
+
+### 19.2 筛去例外行
+
+令 $N_{ru}$ 表示 (43) 在 $m=1$ 的原计数。另设 $T_{ru}$ 是其中再要求 $a,b\in\mathcal A^+$、$v\in\mathcal V$，保留合法窗口，并赋权 $|f((n-av)/r) f((n-bv)/u)|$ 的计数。可以选择只依赖整数和正筛的 $\mathcal G$，使
+
+$$
+\begin{gathered}
+N_{ru}\ll A D,\qquad
+T_{ru}\ll \Sigma(n)^2 A D/L^5\qquad ((r,u)\in\mathcal G),\\
+\sum_{(r,u)\notin\mathcal G} N_{ru}\ll n A n^{-\zeta}.
+\end{gathered}
+\tag{44}
+$$
+
+为证此式，用 $Z$ 处的粗糙指示支配真素数，$B_0$ 以 $O(\rho_w/L)$ 乘 $w$ 处的粗糙指示支配。对 $a,b,v$ 同时筛到 $Z$，对 $s,t$ 分别筛到 $y_1,y_2\in\{w,Z\}$。在每个素数 $\ell\le Z$，要求 $a,b,v$ 都非零，另在相应的两个截点内检验 $n-av,n-bv$ 非零。若三坐标独立均匀，局部通过率为
+
+$$
+(1-1/\ell)^3\theta_\ell^{\,1_{\ell\le y_1}+1_{\ell\le y_2}},
+\qquad
+\theta_\ell=
+\begin{cases}1,&\ell\mid n,\\
+(\ell-2)/(\ell-1),&\ell\nmid n.
+\end{cases}
+$$
+
+总通过率 $\ll \Sigma(n)^2/(\rho_Z^3\rho_{y_1}\rho_{y_2})$。对这次正筛将所有 $\ell\le Z$ 包括进 §9 的二分幂次带，使用同样的偶阶多项式。各带内坏概率之和有界，单个通过率有正的绝对下界，故 §10.1 的期望估计给出至多常数倍的总通过率。展开中每个平方自由 $m\le Z^{404}\le n^\epsilon$，至多用 $m^3$ 个剩余类。对 (43) 的主项可代入
+
+$$
+A_r(i)=\frac{|I_A|\varphi(r)}{mr}+O(\tau(r)),\qquad
+Q(k')=|I_Q|/m+O(1)
+$$
+
+其中 $I_A,I_Q$ 为母区间。对所有 $m$ 和剩余类求和，取整与 (43) 中绝对误差合计至多
+
+$$
+n^{4\epsilon+o(1)}(R^2 A+Q A+A^2)\ll n A n^{-\zeta}.
+$$
+
+因 $Q A^2/R^2=A D$，乘回可能的 $\rho_w/L$ 系数，就得到 $T_{ru}$ 的正筛上界为 (44) 中的尺度加绝对误差。对 $N_{ru}$ 用 (43) 的 $m=1$ 式。删去任一绝对误差超过对应尺度的行对，删去行数至多为总误差除以较小尺度。用 $N_{ru}$ 的主项和总误差再算这些行的未筛质量，损失的对数因子可吸收进幂次节省。这样选得 (44)，并且无需先知道任何真正的 $f$ 值。最后对良好行求和，$|\mathcal R^+|^2\ll R^2/L^2$，即得本节第一条结论。
+
+### 19.3 四个标记固定后的张量
+
+记 $\mathcal B$ 为 (PT) 左边。对一个行对 $(r,u)$ 和一对标记 $(a,b)$，保留 second.md〔W42040〕 的窗口及整数边条件
+
+$$
+av+rs=bv+ut=n,\qquad v\in\mathcal V.
+$$
+
+还要 $(ru,ab)=(a,b)=1$。在原来的不同真素数标记中这没有损失，且 $r=u$ 会迫使 $r\mid b-a$，所以原来的 $r,u$ 也互异。给定四短数后 $v$ 至多一个，因为模 $ru$ 的剩余类已定且 $ru\gg Qn^{2/15}$。记相应矩阵元素为 $K_{ru}(a,b)=f(s)f(t)$，无解则为 0。第一次 Cauchy 对 $r,u$ 做，随后扩大到 $\mathcal G$，有
+
+$$
+|\mathcal B|
+\ll n A n^{-\zeta}
++\frac R L
+\left(\sum_{(r,u)\in\mathcal G}
+\left|\sum_{a,b\ {\rm prime}}K_{ru}(a,b)\right|^2\right)^{1/2}.
+\tag{45}
+$$
+
+展开 (45) 的平方和，第二个元素的变量换成 $c,d,w',x,y$，满足
+$cw'+rx=dw'+uy=n$。在此处可略去有重复标记、重复长因子或 $v=w'$ 的配置，总费用 $O(n A H n^{o(1)})$。证明如下。第一份 $(r,u,a,b,v)$ 至多有 $O(nA)$ 个，由 (44)。若第二份的一个标记已定，则 $w'$ 在模 $r$ 或 $u$ 的一类中，有 $O(H)$ 种，另一个标记由余下同余唯一确定。若 $w'=v$ 则两标记均已定。单份内 $s=t$ 会由 $v\mid s(r-u)$ 和 $(s,v)=1$ 导致 $r=u$。跨两份若已定 $x$ 或 $y$，则 $cw'=n-rx$ 或 $dw'=n-uy$ 有 $n^{o(1)}$ 个分解，另一标记仍唯一。这些费用相对 $(nA/R)^2$ 有幂次节省，因为 $H R^2/(nA)=R/A^2\ll n^{-1/6}$。
+
+对四个互异标记的和使用 Cauchy，再将标记放宽到 $\mathcal A^+$ 中两两互素的四元组。定义
+
+$$
+\mathcal X=
+\sum_{\substack{a,b,c,d\in\mathcal A^+\\\text{两两互素}}}
+\left|
+\sum_{(r,u)\in\mathcal G}^{\dagger}
+K_{ru}(a,b)K_{ru}(c,d)
+\right|^2,
+\tag{46}
+$$
+
+其中 $\dagger$ 保留上段的互异要求。(45) 平方后的内层和至多为 $O(nAH n^{o(1)}+(A/L)^2\sqrt{\mathcal X})$。因此充分条件是 $\mathcal X=o(\Sigma(n)^8 S^4/L^{20})$。
+
+还可展开 (46) 最后的平方，第二份内层使用 $r',u',v',w'',s',t',x',y'$。删除 $r,u,r',u'$ 中的重复值、四个长外变量 $v,w',v',w''$ 的重复值，以及八个 $f$ 自变量中的重复值。记剩下的有符号和为 $\mathcal X_{\rm dist}$。则新的充分条件为
+
+$$
+\boxed{\quad
+\mathcal X_{\rm dist}=o(\Sigma(n)^8 S^4/L^{20}).
+\quad}
+\tag{47}
+$$
+
+确实，第一份内层和标记合计至多有
+$O(R^2(A D)^2)=O(A^4 H^2)$ 个配置，由 (44) 中 $N_{ru}$ 的上界。固定第一份后，若 $r'$ 已定，则 $v'$ 至多有 $O(H)$ 种，$u'\mid n-bv'$ 至多有 $n^{o(1)}$ 种，$w''$ 由中国剩余定理唯一确定。固定 $u'$ 对称。若 $v'$ 已定，则 $r',u'$ 都只有 $n^{o(1)}$ 种。若 $s'$ 已定，则 $r's'\equiv n\bmod a$ 允许 $O(R/A)$ 种 $r'$，随后 $v'$ 已定，其余同上。其他自变量对称。故删去总量为 $O(A^4 H^3 n^{o(1)})=O(S^4 H^{-1}n^{o(1)})$。至此 (47) 已经只检验互异八项。该条件仍需证明，不能从 $H$ 的长度或短标签上的平均自动得到。
+
+## 20. 整个分离区域上，真实 PT 的深 Ramanujan 替换
+
+令 $0<\kappa<\delta/2$，取
+
+$$
+Y=\frac{\sqrt n}{R}n^{-\kappa},\qquad
+R_Y(s)=\sum_{m\le Y}\frac{\mu(m)c_m(s)}{\varphi(m)},\qquad
+F_Y(s)=P(s)-R_Y(s)/\log s .
+$$
+
+此处 $c_m$ 是 Ramanujan 和。沿用 §16 的真实 $a,r$ 和独立可选行权与窗口，$\mathcal V$ 可为任意允许的粗糙 $v$ 子集。记 $\Sigma_w$ 如 §17.3。证明
+
+$$
+\boxed{\quad
+\sum_{v\in\mathcal V}\left|
+U_{R_Y/\log}^\alpha(v)-\frac{\Sigma(n)}{\Sigma_w}U_{B_0}^\alpha(v)
+\right|^2
+\ll \frac{\Sigma(n)^2 n A}{L^7w^2}.
+\quad}
+\tag{48}
+$$
+
+由 (36) 及 $|M_\alpha(v)|\ll\Sigma(n)A/L^3$ 在 $(v,Wn)=1$ 上成立，$\sum_{\mathcal V}|U_{B_0}^\alpha|^2\ll\Sigma(n)^2 n A/L^7$。这里可将掩码换成 1、窗口扩大到固定允许母区间后用 §17.3。又 $\Sigma(n)/\Sigma_w=1+O(1/(L\log L))$。故对原始 $f$ 有
+
+$$
+\sum_{v\in\mathcal V}|U_f^\alpha(v)-U_{F_Y}^\alpha(v)|^2
+\ll\frac{\Sigma(n)^2 n A}{L^9(\log L)^2}.
+\tag{49}
+$$
+
+因此 PT 对 $f$ 和 $F_Y$ 的小量条件等价。恢复或去掉同标记项均只费 $n^{1+o(1)}$，因为 $|R_Y|\ll n^{o(1)}$，每个 $a,v$ 仅有有界个 $r$。式 (48) 对 $v$ 的素性没有要求。若 $v$ 取真素数且 $A$ 充分大，bsgraph.md §10〔W04401〕 使用另一种除数分解超过了这里的 $\sqrt n/R$ 尺度。
+
+### 20.1 分离模 $r$ 的频率
+
+写
+
+$$
+h_a(v)=\sum_r
+\frac{\alpha_{ar}1_{J_{ar}}(v)}{r\log((n-av)/r)},\qquad
+M_Y(v)=\sum_a h_a(v)R_Y(n-av).
+$$
+
+则 $h_a$ 的上确界与总变差均为 $O(L^{-2})$，因为 $r$ 为真素数且 $s\asymp S$。对 $R_Y$ 的各项有 $r>Y$，故 $c_m(s)=c_m(n-av)$。在 $1_{v\equiv n\bar a\bmod r}$ 上做加性 Fourier 展开，零频给 $M_Y$。其余频率的平方和满足
+
+$$
+\sum_{v\asymp Q,\ (v,n)=1}
+|U_{R_Y/\log}^\alpha(v)-M_Y(v)|^2
+\ll n^{o(1)} A(Q+R^2Y^2).
+\tag{50}
+$$
+
+证明时如 §17.1 用共同的有限 Fourier 变换分离 $v$ 窗口及光滑权，先把一个固定频率下的行系数记为 $z_{ar}$，模长有界，最后加回时只损失对数因子。除去公共频率，分数为 $h/r+k/m$，$0<h<r$，$(k,m)=1$。约分后分母为 $rm$，故来自不同 $(r,m)$ 的频率互异，间距 $\gg(RY)^{-2}$。固定 $r,m,h,k$ 的系数为
+
+$$
+\frac{\mu(m)}{r\varphi(m)}
+\sum_a z_{ar} e(-hn\bar a/r-kn\bar a/m).
+$$
+
+这里将 Ramanujan 和中的原频率乘 $-a$ 后改名为 $k$。固定 $k$，对 $h$ 用 Parseval，因为 $a$ 在模 $r$ 上互异且 $r\nmid n$，再对 $k$ 求和，所得平方费用 $\ll A/(r\varphi(m))$。这给出 (50)，它比 $nA$ 小一个固定幂次。
+
+取 $T=n^{\epsilon/1000}$。在 $M_Y$ 里去掉 $T<m\le Y$ 也只需幂次小量。确实，分离 $v$ 后固定 $m$ 的系数平方和至多
+
+$$
+\frac{1}{\varphi(m)^2}\sum_{k\bmod m}
+\left|\sum_a z_a e(-kn\bar a/m)\right|^2
+\ll \frac{A^2(n,m)}{\varphi(m)^2}.
+$$
+
+$|z_a|\le1$，同一 $n\bar a\bmod m$ 至多重复 $O(A(n,m)/m)$ 次，因为 $A>Y$。又
+$\sum_{T<m\le Y}(n,m)/m^2\ll\tau(n)/T$，由展开最大公因数后对倍数求和可得。加性大筛给出的费用为 $n^{o(1)}(Q+Y^2)A^2/T$。这个论证允许按 $m$ 取任意子集。
+
+对于 $M_\alpha$ 中的 $\rho_w1_{(n-av,W)=1}$，同理可在每个 $a$ 的支撑上以
+$\sum_{m\mid W,\ m\le T}\mu(m)c_m(n-av)/\varphi(m)$
+替换，平方总费用 $O(n A n^{-\zeta})$。说明一下初始的长尾。完整的有限展开由每个素数的 Ramanujan 和相乘给出。对 $x=n-av\asymp n$，以 $|c_m(x)|\le(m,x)$，再用 $(m,x)\le\sum_{d\mid m,d\mid x}d$，令 $m=dk$。含 $k>\sqrt T$ 的部分逐点至多 $n^{o(1)}T^{-1/4}$，因为
+
+$$
+\sum_{\substack{k\mid W\\k>\sqrt T}}\frac1{\varphi(k)}
+\le T^{-1/4}\prod_{\ell\le w}(1+\sqrt\ell/\varphi(\ell))
+=T^{-1/4} n^{o(1)} .
+$$
+
+最后一步用素数定理给 $\sum_{\ell\le w}1/\sqrt\ell=O(L/\log L)$。若 $d>\sqrt T$，则 $x$ 有一个整除 $W$ 且在 $(\sqrt T,w\sqrt T]$ 的因子，由依次乘入素因子可得。固定 $a$，这种 $v$ 至多 $O(QT^{-1/4}n^{o(1)})$ 个，按同一个乘积界及整数类计数即得。长尾逐点至多 $n^{o(1)}$，所以再对 $a$ 用 Cauchy 给出所述结论。
+
+### 20.2 单位类上的低频精确展开
+
+现在 $m\le T$，每个真标记 $a$ 和 $v\in\mathcal V$ 均与 $m$ 互素。若 $\ell\mid n$，局部增量 $\mu(\ell)c_\ell(n-av)/\varphi(\ell)$ 为 $1/(\ell-1)$。若 $\ell\nmid n$，则为
+
+$$
+-\frac1{(\ell-1)^2}
+-\frac{\ell}{(\ell-1)^2}
+\sum_{\chi\bmod\ell,\ \chi\ne1}\chi(av\bar n).
+$$
+
+故 $R_T(n-av)$ 可写成
+
+$$
+\sum_{\substack{d\le T,\ (d,n)=1\\ d\ {\rm squarefree}}}
+b_d(T)\sum_{\chi\bmod d}^{\rm prim}\chi(av\bar n),
+$$
+
+其中 $d=1$ 取常数。记 $\gamma_\ell=1/(\ell-1)$ 若 $\ell\mid n$，否则 $\gamma_\ell=-1/(\ell-1)^2$。则
+
+$$
+b_d(T)=\left(\prod_{\ell\mid d}\frac{-\ell}{(\ell-1)^2}\right)
+\sum_{\substack{e\le T/d\\(e,d)=1}}\mu^2(e)\prod_{\ell\mid e}\gamma_\ell
+=\frac{\mu(d)\Sigma(n)}{\prod_{\ell\mid d}(\ell-2)}
++O(T^{-1/4} n^{o(1)}).
+\tag{51}
+$$
+
+确实，无截断的乘积由 $\prod_\ell(1+\gamma_\ell)=\Sigma(n)$ 给出。其绝对尾用 $\prod_\ell(1+\ell^{1/4}|\gamma_\ell|)=n^{o(1)}$，因 $\sum_{\ell\mid n}\ell^{-3/4}=o(L)$，再计入 $d^{-1}n^{o(1)}$ 的前因子。对 $m\mid W$ 的版本同理，只取 $d\mid W$，主因子换成 $\Sigma_w$。因此两者按 (48) 相减后，$d\mid W$ 的主系数完全消失，其余主系数模长至多 $\Sigma(n)/(w-2)$。
+
+### 20.3 两组正交估计
+
+在 $v\in\mathcal V$ 上取平方和时，对 §20.2 得到的特征多项式可用 $\mathcal W(v)$ 扩大到全部整数。多项式在非单位点也按特征原式延拓。对任意两种不同的本原特征 $\chi,\psi$，导子均不超过 $T$，有
+
+$$
+\sup_{J\subset I_Q}
+\left|\sum_{v\in J}\mathcal W(v)\chi(v)\bar\psi(v)\right|
+\ll Qn^{-\epsilon/3}.
+$$
+
+用 §16.2 展开 $\mathcal W$，把两个特征模数的最小公倍数也加入周期。主项为零，因为权在各素数只检验是否为零，而特征商在某个单位群上非主。取整费用至多 $n^{2\epsilon+o(1)}T^2$，截断误差的绝对值按相邻阶之差估计。对相同特征的项可丢弃非单位限制作为上界，转为 $\Omega$ 倍的积分加同样的区间误差。分部求和处理随 $v$ 变化的 $h_a$，所有特征对数至多 $T^4$，所以区间误差总费用仍为 $O(nA n^{-\zeta})$。
+
+对每个实数 $v$，由 GRH 对两个不同特征的商在素数 $a$ 上的和有 $O(\sqrt A L^2)$ 的上界，对角至多 $O(A/L)$。特征个数至多 $T^2$，于是 Gram 矩阵的最大特征值为 $O(A/L)$。Bessel 不等式给
+
+$$
+\sum_{\chi}
+\left|\sum_{a\ {\rm prime}}\chi(a)h_a(v)\right|^2
+\ll (A/L)\sum_a |h_a(v)|^2
+\ll A^2/L^6.
+$$
+
+与 (51) 相乘并积分，总费用至多
+$O(\Omega Q A^2 \Sigma(n)^2/(L^6 w^2)+n A n^{-\zeta})$。证毕。
+
+### 20.4 原始窗口的加强
+
+若对每个固定的 $r,v$，标记 $a$ 的可选区间有界多个，且各个区间上 $\alpha_{ar}$ 关于 $a$ 的总变差有界，则 (48) 的右侧可改成 $O(n A n^{-\zeta})$。事实上 (51) 中 $d=1$ 已经抵消到幂次小量。对其余每个特征，在每个 $r,v$ 上对素数 $a$ 用 GRH 再分部求和，有 $\sum_a\chi(a)h_a(v)\ll\sqrt A L^{O(1)}$。至多 $T^2$ 个特征，故即使直接用三角不等式也足够。上述限制包括原始的矩形与斜界。
+
+因此原始窗口下 $U_{F_Y}$ 与
+$U_P-(\Sigma(n)/\Sigma_w)m(v)$ 在 $\mathcal V$ 上的平方距离也有幂次节省，用 (36)、§17.3 即得。这里是对 $v$ 在平均意义下的逼近，没有给出单个 $v$ 的素数对估计。
+
+## 21. 接上逐行的高维商群投影
+
+以下使用 F5，特别是 (29)–(30)〔W04417〕 及 F7 §2–3〔W04415〕 的逐类选窗估计。这里对 $s$ 的深残差投影，随后只在原来的 $\mathcal V$ 上评估。固定一个真标记 $a$。取模数 $d<\min(A,R)/2$ 且 $(d,n)=1$，取 $G_n=(\mathbb Z/n)^\times$ 的商 $\pi:G_n\to Z'$，$|Z'|=J$，以及模 $n$ 的 $K$ 个特征 $\chi_i$，任意两个不同特征之商不通过 $\pi$ 分解。假设母区间按 $[A,2A),[R,2R)$ 取整，使 $d<a,r$。以上资料可逐 $a$ 选择，以下上界参数取统一上限。
+
+在真实行 $(a,r)$，母空间取该行的全部单位整数 $s\asymp S$，即 $(s,n)=1,\ s\equiv n\bar r\bmod a$。再按 $s\bmod d$ 和 $\pi(s)$ 分成各类。每行、每类独立选两两不交且长度至少 $S/B$ 的区间，在每个区间和类的交集 $C$ 上用
+$1_C(s)\chi_i(s)\omega_{i,C}(s)$
+张成投影空间，其中 $\omega$ 模长为 1，在对应区间上的总变差有统一上界。也允许取任意子空间。令 $\mathcal P_{ar}$ 表示普通计数测度下的正交投影，投影对象为 $F_Y(s)$ 乘实际 $v\in J_{ar}$ 的行窗口指示。
+
+**定理。** 对每个固定 $\xi>0$，若 $BdJK^2\le H n^{-\xi}$，则
+$$
+\begin{aligned}
+\sum_{a,r}\|\mathcal P_{ar}(1_{J_{ar}}F_Y)\|_2^2
+&\ll n^{1+o(1)}
+\left(\frac{B d J K^2}{H}+\frac1Y\right),\\
+\sum_{v\in\mathcal V}
+\left|\sum_{a,r:\ v\ {\rm 在该行}}\alpha_{ar}
+(\mathcal P_{ar}(1_{J_{ar}}F_Y))((n-av)/r)\right|^2
+&\ll nA n^{-\zeta}.
+\end{aligned}
+\tag{52}
+$$
+因此在 (49) 的深模型替换后，这些投影可全部删去。$K=1$ 时分类与区间数之积可达到行长 $H$ 以下任意固定幂次。模型是先在整数行上拟合，之后才重新限制到原来的粗糙 $v$ 或真素数 $v$ 上。
+
+**核算。** 固定 $a$ 后，先对所有单位类 $c\bmod a$ 各只用一行，并准许每个 $c$ 独立选定上述区间、窗口和变差因子。设 $g_0=(s,d)$，$s=g_0 m$，则 $m$ 在模 $nad/g_0$ 上为单位。固定 $g_0$ 后使用的商群为
+$G_a\times G_{d/g_0}\times Z'$，
+其中 $G_j=(\mathbb Z/j)^\times$。这是因为 $s\bmod a$、$s\bmod d$ 及 $\pi(s)$ 决定且仅决定 $m$ 的这三个坐标。不同 $c$ 对应的第一个坐标不同。按 F5 §7.2 写 $F_Y=f^\flat$ 加主特征留数修正及素数幂误差。在这里 $f^\flat=H_{g_0}(m)/\log s$，其中 $H_{g_0}$ 按该文取 $N=nad$。由 F5 (28) 与素数幂计数，全部 $c$ 上的替换总平方费用至多
+$$
+n^{o(1)}
+\left(
+\sum_{g_0\mid d}(S/g_0+1)\min(1,g_0/Y)^2 +\sqrt S
+\right)
+\ll S n^{o(1)}/Y ,
+$$
+因 $Y\le\sqrt S$。此费用按投影收缩性只计一次。
+
+由 F5 的区间类均方，对每个 $i$，
+$$
+\sum_{c,C}
+\left|\sum_{s\in C\cap J_{ar}^s} f^\flat(s)
+                \chi_i(s)\omega_{i,C}(s)\right|^2
+\ll S n^{o(1)} ,
+$$
+其中 $J_{ar}^s$ 指 $J_{ar}$ 所对应的 $s$ 区间。先在固定 $g_0$ 上对长度 $S/g_0$ 的母区间应用该估计，再对 $g_0\mid d$ 加总。若 $C$ 的实区间为 $I$，记 $\mu_C=|I|\varphi(n)/(n a d J)$，则同样对 $i,j$ 固定有
+$$
+\sum_{c,C}|G_C(i,j)-1_{i=j}\mu_C|^2\ll S n^{o(1)}
+$$
+其中 $G_C$ 为该类特征和变差因子的 Gram 矩阵。非对角用不通过商群分解的假设，对角用
+$\frac{|I|}{g_0}\frac{\varphi(nad/g_0)}{nad/g_0}
+\frac1{\varphi(a)\varphi(d/g_0)J}=\mu_C$。这两步与 F7 的 (4)、(5) 相同，这里第一坐标为逐个 $c$ 而非由较大模数唯一决定的小素数标签。
+
+有统一下界 $\mu_C\gg\mu_*=(H/(B d J))n^{-o(1)}$。最小特征值小于 $\mu_C/2$ 的坏类的总点数为 $O(K^2 S n^{o(1)}/\mu_*)$，按 F7 (6) 即得。在坏类上用 $|f^\flat|\ll n^{o(1)}$，好类按内积绝对值平方和除以 $\mu_*/2$，得合计 $O(K^2 S n^{o(1)}/\mu_*)$。同一个 $c$ 来自至多 $O(R/A)$ 个 $r$。在每个 $c$ 里取原始投影平方最大的那一行，前面的逐类选择仍合法。乘回 $O(R/A)$ 再对 $a$ 求和，因 $RS=n$ 得第一式。固定 $v$ 时最多 $O(A)$ 条合法行，故 Cauchy 给第二式。
+
+这里 $s$ 上的乘法坐标也可改写为 $v$ 上的乘法坐标，因为 $s\equiv-a\bar r v\bmod n$。模 $d$ 的剩余类坐标也可互换，因 $a,r$ 与 $d$ 互素。此定理仅去除了已指定的投影，不能由所有这些投影都小，推断正交补上没有真实素数误差。
+
+## 22. 每个真标记独立选多项式相位
+
+这一节把 largevalues.md §12〔W04411〕 的共同多项式逆推法与 bsgraph.md §11〔W04401〕 的一次相位方法合并。主要新步骤是最高项分母中允许出现一个很大的 $a$，通过模 $a^{k+1}$ 的一个乘法特征将它逐次降阶。
+
+**定理。** 固定 $k\ge0$ 和 $C>0$，$Y$ 如 §20。对每个标记素数 $a$ 独立选一项实多项式 $P_a$，次数至多 $k$，一个任意模数 $M_a\le n^C$ 上的 Dirichlet 特征 $\chi_a$，以及实数 $|t_a|\le n^C$。令 $\mathcal L_{ar}$ 表示所有 $s\asymp S$ 中与 $n$ 互素且 $s\equiv n\bar r\bmod a$、$v=(n-rs)/a\asymp Q$ 的整数。此处先不限制 $v\in\mathcal V$。则存在只依赖固定参数的 $c>0$，一致有
+$$
+\boxed{\quad
+\sum_{a,r}\sup_{J}
+\left|
+\sum_{s\in\mathcal L_{ar}\cap J}
+F_Y(s)\chi_a(s)s^{it_a}e(P_a(v))
+\right|\ll n^{1-c}.
+\quad}
+\tag{53}
+$$
+$J$ 是任意区间。行内周期因子亦可加入。具体地，存在 $\sigma>0$，使允许每行独立从对应 $a$ 的至多 $n^\sigma$ 个候选三元组中选择，并再乘任意模长有界的 $v\bmod d_{ar}$ 函数，$d_{ar}\le n^\sigma$，仍有固定幂次节省。通过有限 Fourier 展开，加性频率只改变 $P_a$ 的一次项。所有可能的 $d$ 及频率至多 $O(n^{2\sigma})$ 种，候选总费用可由 $k$ 换成 $\max(k,1)$ 后的 (53) 吸收。
+
+### 22.1 零次及带小周期的零次
+
+先证 $P_a=0$，再允许任意 $v\bmod d$ 权，其中 $d=d_a\le n^{o(1)}$。只需处理每个 $a$，并对所有单位类 $s\equiv c_0\bmod a$ 各选一行。每类实际重复至多 $O(R/A)$ 次。因 $a>d$，$v\bmod d$ 由 $s\bmod d$ 决定，可用三角不等式求和。令 $N=n a M_a d$，在 $(s,n a M_a)=1$ 的支撑上 $g_0=(s,N)=(s,d)$，写 $s=g_0 m$。$m$ 为模 $N/g_0$ 的单位，在本层上使用商群 $G_a\times G_{d/g_0}$。若 $g_0$ 与 $M_a$ 有公因子，则原项为零，此层可删。乘法特征 $\chi_a$ 提升至模 $N/g_0$，$g_0^{it_a}\chi_a(g_0)$ 为无关紧要的常数。
+ 
+如 §21 用 F5 的 (29)–(30) 及逐类选窗版本〔W04417〕，各类的中心化 $f^\flat$ 乘 $\chi_a(s)s^{it_a}$ 的区间和平方总和为 $O(Sn^{o(1)})$。全部区间数至多 $ad$，故绝对值和为 $O(\sqrt{A S}n^{o(1)})$。F5 (28) 的留数项在这里逐点至多 $n^{o(1)}/Y$，素数幂项另费 $O(\sqrt S n^{o(1)})$。恢复重复次数再对 $a$ 求和，得
+$$
+\ll n^{1+o(1)}(H^{-1/2}+Y^{-1}).
+$$
+这证明了零次和带小周期的零次版本。
+
+### 22.2 保持 $a$ 固定时的最高项逼近
+
+对次数归纳，归纳命题同时允许任意固定 $C$。若 (53) 在第 $k\ge1$ 步不成立，则存在无界序列使左边至少为 $n^{1-o(1)}$。因逐项为 $n^{o(1)}$，至少 $A n^{-o(1)}$ 个 $a$ 各有 $R n^{-o(1)}$ 个 $r$ 给出至少 $H n^{-o(1)}$ 的相关。以下固定这样的 $a$，记 $J_0=R/A$，最高项系数为 $\alpha$。
+
+按 $s\equiv c_0\bmod a$ 分组，写 $s=c_0+a h$。同组 $r$ 共用同一个序列
+$1_{(s,n)=1}F_Y(s)\chi_a(s)s^{it_a}$，
+而 $v=v_{0,r}-rh$，$v_{0,r}=(n-r c_0)/a$。至少 $A n^{-o(1)}$ 组各有 $J_0 n^{-o(1)}$ 个相关行。将各行最优区间上的和转相位后相加，再对 $h$ 用 Cauchy 消去共同序列。由于各组内序列平方和 $\ll H n^{o(1)}$，得到至少 $R J_0 n^{-o(1)}$ 对不同的行 $r,r'=r+a j$，$1\le j\ll J_0$，使相位差
+$$
+P_a(v_{0,r}-rh)-P_a(v_{0,r'}-r'h)
+$$
+在相交的 $h$ 区间上给出绝对值至少 $H n^{-o(1)}$ 的指数和。这里对角的 $r=r'$ 只占幂次小量。
+
+用 largevalues.md §12.1 的两个初等差分命题〔W04411〕，大多项式指数和使最高项系数乘一个 $n^{o(1)}$ 大小的正整数后距整数至多 $H^{-k}n^{o(1)}$。通过取共同分母，得某个 $B_1\le n^{o(1)}$，使
+$$
+\|B_1\alpha((r+aj)^k-r^k)\|\le H^{-k}n^{o(1)}
+$$
+在至少 $R J_0 n^{-o(1)}$ 对上成立。对至少 $J_0 n^{-o(1)}$ 个 $j$，这在 $R n^{-o(1)}$ 个 $r$ 上成立。对关于 $r$ 的 $k-1$ 次多项式用该文的高密度近整数命题，再取共同分母得
+$$
+\|B_2\alpha a j\|\le H^{-k}R^{1-k}n^{o(1)}.
+$$
+$k=1$ 时此式直接成立。最后以 $j$ 为一次变量再用一次近整数命题。因 $H^kR^{k-1}J_0=Q^k/A$，得到
+$$
+\alpha=\frac b{aB_3}+O(n^{o(1)}/Q^k),
+\qquad 1\le B_3\le n^{o(1)} .
+\tag{54}
+$$
+这里允许各个 $a$ 得到不同的 $b,B_3$。误差相位在 $v\asymp Q$ 上总变差至多 $n^{o(1)}$，可用分部求和去掉，因为 (53) 中允许任取子区间。
+
+### 22.3 吸收模 $a$ 的最高项
+
+由 $(a,B_3)=1$，(54) 的有理部分在模 1 意义下可写成 $b_1/a+b_2/B_3$。令
+$$
+\mathscr L(1+z)=\sum_{j=1}^k\frac{(-1)^{j-1}z^j}{j}\pmod{a^{k+1}},
+\qquad a\mid z .
+$$
+因 $a>k$，分母均可逆。形式对数的乘法恒等式取总次数至多 $k$，代入 $a$ 的倍数后给出 $\mathscr L(xy)=\mathscr L(x)+\mathscr L(y)$。高于 $k$ 次的有理系数不参与计算。对一般单位令 $\mathscr L(x)=(a-1)^{-1}\mathscr L(x^{a-1})$，由 Fermat 小定理和前述恒等式，这给出同一个映射到全单位群的延拓。因此
+$$
+\psi_u(x)=e(u\mathscr L(x)/a^{k+1})
+$$
+在单位上为乘法特征，扩零即得模 $a^{k+1}$ 特征。沿一条实际行，$s\equiv n\bar r(1-av\bar n)\bmod a^{k+1}$，所以
+$$
+\psi_u(s)=\psi_u(n\bar r)\,
+ e\left(-\sum_{j=1}^k
+ \frac{u\overline{j n^j}\,v^j}{a^{k+1-j}}\right).
+$$
+逆元可统一取模 $a^{k+1}$。选 $u\equiv-b_1 k n^k\bmod a$，最高项恰为 $b_1v^k/a$ 模 1。把该项改写成 $\psi_u(s)$、一个行常数和次数至多 $k-1$ 的多项式相位。新特征 $\chi_a\psi_u$ 仍可取模数 $M_a a^{k+1}$，只是将固定 $C$ 增大。
+
+若 $k\ge2$，把 $e(b_2v^k/B_3)$ 展开为至多 $B_3$ 个一次相位并用三角不等式。对每个 $a$ 可取使各行绝对值总和最大的一个频率，代价 $n^{o(1)}$，所有留下的相位次数都至多 $k-1$。若 $k=1$，直接使用 §22.1 带小周期的零次估计。两种情形都与归纳命题中的固定幂次节省矛盾。这证明 (53)。
+
+**实际投影推论。** 在 §21 的原始整数行上，每行从该标记的候选表选一个 $\chi_a(s)s^{it_a}e(P_a(v))$，用任意至多 $n^\sigma$ 个区间及模 $d_{ar}\le n^\sigma$ 的类将行分割，投影到每小类上该相位张成的一维空间。允许区间和类各自重新选候选项。若 $\sigma$ 固定充分小，所有投影平方和 $\ll n^{1-\zeta}$。这是因为一项的投影平方不超过其内积绝对值乘 $\|F_Y\|_\infty$，特征模长只有 0 和 1，应用 (53) 再付多项式个数、区间、模数和剩余类的 $n^{O(\sigma)}$ 代价即可。再按 (52) 第二行限制到实际 $\mathcal V$，可去除这些相位而不改变 PT 小量条件。该结论没有把投影重新拟合到 $\mathcal V$ 上。
+
+## 23. 将每个标记下的真素数行先相加，投影维数达到 $n/A^2$ 以下
+
+§21 的投影逐行进行，允许任意行掩码。本节用到短标签 $r$ 的真素性，换取更大的投影范围。一次允许的信息量从 $H=n/(AR)$ 增至 $n/A^2=H(R/A)$，并且任意字符表的个数只损失一次。保留 second.md〔W42040〕 原始中央窗口、帽及斜界。具体地，固定 $a$ 后，$r,s,v$ 的窗口分别是三个区间，$rs\in I$ 的条件可放在 $v$ 的区间里。允许有界多个这种窗口的叠加。此处不允许任意的 $r$ 行掩码。
+
+在母区间 $I_Q$ 的所有整数 $v$ 且 $(v,n)=1$ 上定义
+$$
+D_a(v)=\sum_{\substack{r\ {\rm prime},\,s\ {\rm integer}\\rs=n-av}}
+     1_{\rm windows}\,F_Y(s),
+$$
+其中仍要求 $(r,n)=1$。对每个 $v$，$r$ 是 $n-av$ 的量级为 $R$ 的素因子，故求和项数有绝对上界。资料可逐个真标记 $a$ 选择如下。
+
+* $1\le d<\min(A,R)/2$ 且 $(d,n)=1$，一个商 $\pi:G_n\to Z'$，$|Z'|=J$，以及 $K$ 个模 $n$ 的特征 $\chi_j$，任意两个不同特征之商不通过 $\pi$ 分解。
+* 按 $v\bmod d$ 及 $\pi(v)$ 分组。每个组独立选两两不交且长度至少 $Q/B$ 的区间，得到类段 $C$。在每个 $C$ 独立选 $K$ 个模长为 1、总变差有界的函数 $\omega_{j,C}(v)$。
+
+记 $\mathcal P_a$ 为投向
+$\{1_C(v)\chi_j(v)\omega_{j,C}(v)\}_{C,j}$
+所张成空间，或其任意子空间的正交投影，使用上述单位整数母区间上的计数测度。
+
+**定理。** 参数取各个 $a$ 的统一上限。在任意固定 $\xi>0$ 下，若
+$$
+B d J K\le (n/A^2)n^{-\xi},
+$$
+则
+$$
+\boxed{\quad
+\sum_a\|\mathcal P_a D_a\|_2^2
+\ll n^{1+o(1)}
+ \left(\frac{A^2 B d J K}{n}+\frac1Y\right).
+\quad}
+\tag{54a}
+$$
+特别地，对所有允许的 $\mathcal V$，
+$$
+\sum_{v\in\mathcal V}
+ \left|\sum_a(\mathcal P_a D_a)(v)\right|^2
+ \ll n A n^{-\zeta}.
+\tag{54b}
+$$
+这一次是先对标记内的所有真实短素数相加，再拟合实际的合计函数。只需在拟合之后才限制到 $\mathcal V$，因而结合 (49)，原始 PT 小量条件等价于
+$$
+\sum_{v\in\mathcal V}
+ \left|\sum_a((1-\mathcal P_a)D_a)(v)\right|^2
+ =o(\Sigma(n)^2 nA/L^7).
+\tag{55}
+$$
+所有资料允许按每个 $D_a$ 的实际取值选择。右侧判据仍未证明。
+
+### 23.1 标记内的分离
+
+固定 $a$，令 $N=n a d$。在 $rs=n-av$ 上 $(s,na)=1$，$r$ 与 $N$ 互素。写 $g_0=(s,d)$，$m=s/g_0$。在每层将 $F_Y(s)$ 换为 F5 §7.2〔W04417〕 的 $H_{g_0}(m)/\log s$，所得向量记为 $D_a^\flat$。有
+$$
+\sum_v|D_a(v)-D_a^\flat(v)|^2
+\ll Q n^{o(1)} (Y^{-1}+H^{-1}+S^{-1/2}).
+\tag{56}
+$$
+确实，每点仅有有界个 $r$。固定 $r$ 后，$s\equiv n\bar r\bmod a$，额外有 $g_0\mid s$ 时至多 $O(H/g_0+1)$ 项。F5 (28) 给出平方损失 $O(n^{o(1)}\min(1,g_0/Y)^2)$，对 $g_0\mid d$、$r$ 加总即得前两项。素数幂至多有 $O(\sqrt S n^{o(1)})$ 个，固定 $s$ 后 $r$ 在模 $a$ 的一类里，至多 $O(R/A)$ 种。$g_0>1$ 不会误删真素数 $s>d$。这证明 (56)。
+
+固定 $g_0$，令 $X=n/g_0$，$U=N/g_0$。在 $m$ 为模 $U$ 的单位时，$rs=n-av$ 的整性要求
+$$
+r m\equiv n\overline{g_0}\pmod a .
+$$
+$g_0=(n-av,d)$ 由 $v\bmod d$ 确定。在这一层上，类标签 $(v\bmod d,\pi(v))$ 与
+$$
+\big(rm\bmod d/g_0,\ \pi(rm)\big)
+$$
+互相决定，因为 $a,g_0$ 是模 $n$ 的单位，$a$ 与 $d$ 互素，并且 $v\equiv-g_0 \bar a\, r m\bmod n$。这里 $g_0$ 未必与 $d/g_0$ 互素，但模 $d$ 的整除 $g_0$ 的剩余类除以 $g_0$ 在模 $d/g_0$ 上定义无歧义。实际 $rm$ 属于群 $G_{d/g_0}\times Z'$ 中的相应单位类。
+
+取任意模 $n d/g_0$ 的乘法特征 $\chi$。在原来的 $r,m$ 区间上考虑 Dirichlet 多项式
+$$
+\mathcal D_\chi(t)=
+\sum_{\substack{r,m\\ r m\equiv n\overline{g_0}\bmod a\\(m,U)=1}}
+1_{\mathbb P}(r)1_{(r,n)=1}
+\frac{H_{g_0}(m)}{\log(g_0 m)}
+\chi(rm)(rm)^{it}.
+$$
+暂时没有 $v$ 窗口。则对任意固定 $C_1$ 及 $|t|\le n^{C_1}$，
+$$
+|\mathcal D_\chi(t)|\ll X^{1/2}n^{o(1)} .
+\tag{57}
+$$
+在模 $a$ 上展开同余，得到 $1/(a-1)$ 乘所有特征 $\psi\bmod a$ 的两个分离和的乘积之和。对 $m$ 的和，F5 (29) 给 $(S/g_0)^{1/2} n^{o(1)}$，包括主特征。对 $r$ 的和，若 $\chi\psi$ 非主，GRH 给 $\sqrt R n^{o(1)}$，可用 G08 §2.1 (7)〔W04557〕 的方法并把 Perron 高度取得大于 $n^{C_1+10}$。主特征至多一次，其 $r$ 和至多 $O(R)$，计入 $1/(a-1)$ 后仍有 $R/a\ll\sqrt R$，因为 $A\gg n^{1/3}$。这证明 (57)。
+
+### 23.2 从乘积和到逐类区间
+
+令 $c_j$ 为上式在 $j=rm$ 处的系数，故 $c_j$ 支撑在 $j\asymp X$，$|c_j|\ll n^{o(1)}$。由 (57) 对任意两两不交的整数区间族有
+$$
+\sum_{I'}\left|\sum_{j\in I'}c_j\right|^2
+\ll X n^{o(1)} .
+\tag{58}
+$$
+这里使用 F5 §7.3 的有限和版本。为明确频率长度，将端点放在半整数，用对数坐标的 Fourier 反演并截到 $n^{20}$。因整数到半整数在对数坐标下相距 $\gg1/X$，总误差可忽略。将区间长度二进分成 $V$ 类。频率 $|t|\le X/V$ 时将反演核写成 $\int_{I'} y^{-1-it}\,dy$，先用 Cauchy 再对 $\log y$ 用 Plancherel，费用
+$\ll(V/X)\int_{|t|\le X/V}|\mathcal D_\chi(t)|^2dt$。
+对其余每个频带 $|t|\asymp T_1\ge X/V$，反演核写成两个端点项，各带 $1/t$。同一批区间的左端点对数相距 $\gg V/X$，右端点也如此，采样不等式给
+$\ll T_1^{-1}\int_{|t|\asymp T_1}|\mathcal D_\chi(t)|^2dt$。
+二者由 (57) 均为 $O(X n^{o(1)})$，所有二进费用可吸收。
+
+类上的 $\chi_j(v)$ 可改写为常数乘 $\chi_j(rm)$。类坐标在 $G_{d/g_0}\times Z'$ 上作特征正交，$v$ 区间经 $rm=(n-av)/g_0$ 化为整数区间。先对所有类使用共同的二进段，在每个商群特征上套用 (58)，正交带来的平均因子与特征数抵消。各类独立选窗时，用 F5 §8〔W04417〕 的二进段分解。变差因子通过分部求和选出各自子段，原始 $v$ 窗口也只需交入。最后对 $g_0\mid d$ 加总得
+$$
+\sum_C\left|\sum_{v\in C}D_a^\flat(v)
+        \overline{\chi_j(v)\omega_{j,C}(v)}\right|^2
+\ll n^{1+o(1)}
+\qquad (j\ \text{固定}).
+\tag{59}
+$$
+
+### 23.3 投影费用
+
+对 $C$ 所在实区间 $I$ 置 $\mu_C=|I|\varphi(n)/(n d J)$，记相应特征表的 Gram 矩阵为 $G_C$。如 §21 及 F7 (5)，这次在 $v$ 的原始母区间上有
+$$
+\sum_C|G_C(i,j)-1_{i=j}\mu_C|^2\ll Q n^{o(1)} .
+$$
+证明按 $(v,d)$ 分层，非对角用字符商不通过 $\pi$ 的假设，主项由直接类密度给出。令 $\mu_*=(Q/(B d J))n^{-o(1)}$。坏类的总点数至多 $O(K^2 Q n^{o(1)}/\mu_*)$，每点代价 $n^{o(1)}$。好类内对每个 $j$ 应用 (59) 后除以 $\mu_*/2$。故
+$$
+\|\mathcal P_a D_a^\flat\|_2^2
+\ll n^{o(1)}
+\left(K^2 B d J+ K A B d J\right).
+$$
+条件中 $K\le n/A^2\ll A$，故第一项由第二项吸收。将 (56) 补回，对 $a$ 求和，用 $H,\sqrt S\ge Y$ 得 (54a)。最后对 $a$ 用 Cauchy 得 (54b)。
+
+## 24. 所有小分母的同时投影与跨标记的消去
+
+本节保留 §23 的真实窗口，先跨所有标记求和。取
+$$
+D_1\ge1,\qquad B\ge1,\qquad
+B D_1^2\le (n/A^2)n^{-\xi},\quad \xi>0\text{ 固定}.
+$$
+允许两两不交的 $v$ 实区间 $I_j\subset I_Q$，长度至少 $Q/B$。在单位整数 $v$ 的计数测度上，令 $\Pi$ 为下列空间或其任意子空间的正交投影，
+$$
+\operatorname{span}\left\{
+1_{I_j}(v)e(hv/d):\,1\le d\le D_1,\ h\bmod d
+\right\}.
+$$
+不是逐个分母分别拟合。这里所有分母同时出现，包括含 $n$ 的素因子的模数。各区间独立取系数。则
+$$
+\boxed{\quad
+\|\Pi U_{F_Y}\|_2^2
+\ll n A n^{o(1)}
+\left(\frac{A^2 B D_1^2}{n}+\frac1Y\right).
+\quad}
+\tag{60}
+$$
+因此可把 (55) 中的被测函数换成 $(1-\Pi)U_{F_Y}$ 后再限制到 $\mathcal V$。特别地，允许的分母上限在 $B=1$ 时达到 $\sqrt n/A$ 以下任意固定幂次，超过 §20 的 $Y$。证明需要在原始的低频偏差中先对 $a$ 求和，避免为 $D_1$ 个不同模数重复支付 (56) 的费用。
+
+### 24.1 用适合单位集合的基消除混叠
+
+在每个 $d$ 上写 $d=d_0d_1$，其中 $d_0$ 只含整除 $n$ 的素数，$(d_1,n)=1$。对 $v$ 为模 $n$ 单位的集合，所有上述周期函数由以下函数张成
+$$
+\psi(v)e(hv/d_1),\qquad
+\psi\ \text{是模 }d_0\text{ 的本原特征},\quad (h,d_1)=1,
+\quad d_0d_1\le D_1 .
+\tag{61}
+$$
+允许平凡模数 1。确实，在 $d_0$ 部分按全单位群特征展开，再降到本原导子。在 $d_1$ 部分按加性频率展开，再约分。每个降阶后的新分母仍在所取范围内。反过来 (61) 的每项本身有周期 $d$。这样消除了仅由非单位点造成的线性相关。
+
+不同基向量的内积在任意整数区间上至多 $D_1^2 n^{o(1)}$。先要求与两个 $d_0$ 互素，再对整除 $n$ 而不整除这两个 $d_0$ 的素数容斥。容斥中的公差与两个 $d$ 都互素，故每个完整周期上的乘积均值为零，余段费用不超过两模数的乘积。对角元素为 $|I_j|\varphi(n)/n+O(n^{o(1)})$。每个区间的基向量数至多 $D_1^2+O(D_1)$，因为每个 $d$ 至多给出 $d$ 个。因此 Gram 矩阵的最小特征值 $\gg |I_j|n^{-o(1)}$，用到
+$$
+\frac{B D_1^4}{Q}\ll\frac n{A^3}n^{-2\xi}\ll n^{-2\xi}.
+$$
+
+### 24.2 按 $v$ 剩余类计算真正的平均项
+
+固定 $d\le D_1$ 和 $a$。由 $A\gg n^{1/3}$ 可知 $d<a,r$。令 $e\bmod d$，并写 $g_0=(n-ae,d)$。若 $(g_0,n)>1$，则此类中没有有效的 $v$，令其主项为零。其余情形设 $U=nad/g_0$。记 $b_{a,d,g_0}$ 为 F5 (27)〔W04417〕 在 $N=nad,\ g=g_0$ 时的留数，即
+$$
+b_{a,d,g_0}
+=1_{g_0=1}-\frac{\varphi(U)}{U}
+  \sum_{\substack{j\mid g_0\\j\le Y}}\!\mu(j)
+  \sum_{\substack{k\mid U,\ (k,g_0)=1\\jk\le Y}}
+             \frac{\mu^2(k)}{\varphi(k)}.
+$$
+特别有 $|b_{a,d,g_0}|\ll n^{o(1)}\min(1,g_0/Y)$。沿用 §20 的 $h_a(v)$，现在用原始行权 1。则
+$$
+\begin{aligned}
+\sum_{\substack{v\in I_j,\ (v,n)=1\\v\equiv e\bmod d}}D_a(v)
+&=
+\frac{a}{a-1}\,
+\frac{b_{a,d,g_0}}{g_0\varphi(d/g_0)}
+\int_{I_j} h_a(v)\,dv + E_{a,d,e,j},\\
+\sum_{e,j}|E_{a,d,e,j}|^2&\ll n^{1+o(1)} .
+\end{aligned}
+\tag{62}
+$$
+这里仍允许 $(d,n)>1$。检验方法如下。按 §23.1 令 $s=g_0 m$，$m$ 为模 $U$ 的单位。给定 $e$ 后 $rm\bmod d/g_0$ 取某个固定单位类，反之该类决定 $e$。若 $\ell\mid(d,n)$，$v$ 必须在模 $\ell$ 上为单位，因而 $\ell\nmid g_0$。所用的商群只有 $G_{d/g_0}$，不另加模 $n$ 的坐标，所以不要求 $(d,n)=1$。§23.1–2 在这一点上照用，给 $H_{g_0}(m)/\log s$ 的误差平方和 $O(n^{1+o(1)})$。
+
+补回常数留数时，固定 $g_0$，在模 $a$ 和模 $d/g_0$ 展开 $rm$ 的同余。对非主特征的乘积，使用 F5 (29) 的普通整数特征版本及 (57) 的同一分离。对主特征，用 $1_{(m,U)=1}-\varphi(U)/U$ 的 F5 估计，保留对 $r$ 的原求和。这两种普通整数估计允许 $m^{it}$，$|t|\le n^{C_1}$，因为对应 Dirichlet 级数减去主项后在 $\Re z>1/2$ 全纯，F5 §7.3 的移线同样适用于 $z-it$。因为主特征带 $1/(a-1)$，仍有 $R/a\ll\sqrt R$。于是除去尚待恢复的主密度，(58)–(59) 同样适用，乘回 $b_{a,d,g_0}U/\varphi(U)\ll n^{o(1)}$ 无碍。
+
+主密度为
+$$
+\frac{b_{a,d,g_0}}{(a-1)\varphi(d/g_0)}
+  \sum_r\sum_{\substack{m\ {\rm integer}\\
+                  (n-rg_0m)/a\in I_j\ \text{及原窗口}}}
+               \frac{1}{\log(g_0m)} .
+$$
+这里内层只剩实窗口，已无整数 $v$ 限制。用 $dm=-a\,dv/(r g_0)$ 换成积分即得 (62) 的主项。每个区间的取整费用至多 $O(n^{o(1)}R/(A\varphi(d/g_0)))$。即使用 $d B$ 个类段和 $\varphi(d/g_0)\ge1$，平方和至多
+$O(n^{o(1)} B d R^2/A^2)=O(n^{1+o(1)})$，由 $Bd\le n/A^2$ 及 $R\ll A^2$ 得到。素数幂及可能误删的非单位素数的总绝对值至多 $O(\sqrt S(R/A)n^{o(1)})$，其平方为 $O(n^{1+o(1)})$，因为 $R\ll A^2$。这就完成 (62)。
+
+### 24.3 跨标记恢复留数项
+
+用 (62) 计算与 (61) 的内积。对固定 $d,j$，按剩余类的有限 Parseval，变换后的误差平方和至多 $d\sum_e |E_{a,d,e,j}|^2$。再对 $a$ 用 Cauchy、对 $d,j$ 求和，得到 $O(n^{1+o(1)}A^2 D_1^2)$。按 §24.1 的 Gram 下界除以 $Q/B$ 再乘 $n^{o(1)}$，给 (60) 第一项。
+
+若 $d_0>1$，则 $g_0$ 仅由 $e\bmod d_1$ 决定，对 $e\bmod d_0$ 的各单位类，(62) 主项相同。因此该主项与 (61) 的非主 $\psi$ 正交。若 $d_0=1$，则在 $(h,d)=1$ 时
+$$
+\sum_{\substack{e\bmod d\\(n-ae,d)=g_0}}
+e(he/d)= e(h n\bar a/d)\,\mu(d/g_0).
+$$
+故单标记的主项变换为
+$$
+e(h n\bar a/d)\,\eta_{a,d}\int_{I_j}h_a(v)\,dv,\qquad
+\eta_{a,d}=\frac a{a-1}
+\sum_{g_0\mid d}\frac{\mu(d/g_0)b_{a,d,g_0}}{g_0\varphi(d/g_0)}.
+$$
+这里 $e(x)$ 是指数函数，求和中的 $e$ 只是剩余类。由留数界
+$|\eta_{a,d}|\ll n^{o(1)}\min(1/d,1/Y)$。先把各个 $a$ 的项相加，再对 $h$ 用 Parseval。因 $(d,n)=1$，每个 $n\bar a$ 类至多出现 $O(A/d)$ 次，故
+$$
+\begin{aligned}
+&\sum_{h\bmod d}^{*}
+\left|\sum_a e(h n\bar a/d)\,\eta_{a,d}
+                    \int_{I_j}h_a(v)\,dv\right|^2\\
+&\hspace{20mm}\ll n^{o(1)} A^2 |I_j|^2\min(1/d^2,1/Y^2).
+\end{aligned}
+$$
+对每段按其本身的 Gram 下界除以 $|I_j| n^{-o(1)}$。用 $\sum_j |I_j|\ll Q$ 及
+$\sum_{d\ge1}\min(1/d^2,1/Y^2)\ll1/Y$，
+最终费用为 $O(n^{o(1)} A^2 Q/Y)$。这给出 (60) 第二项。
+
+式 (60) 同时处理的频率数约为 $D_1^2$。余下的短波部分仍可占据很大的空间。因而从该结论到 (55) 仍有实际缺口。
+
+## 25. 2026-12-14 第二次讨论。转置的除数层次与整族同时投影
+
+bsgraph §9–10〔W04401〕 证明了真素数 $v$ 对 $s$ 端除数的消去。本节反向使用其中的逆剩余类二次矩。现在取真素数 $s$ 对 $v$ 端的除数，保留 $F_Y$ 的符号，允许逐条行任取权、截断和小周期。在 $R\ge n^{4/9+\epsilon}$ 的子区内，除数层次可达 $H=S/A$ 以下任意固定幂次。$A$ 只需在原始直接区域中。比 §24 更大的分母只用于下面给定的空间。
+
+固定 $\epsilon,\sigma>0$。令 $R\ge n^{4/9+\epsilon}$，
+$1\le D\le H n^{-\sigma}$。取固定充分小的
+$0<\tau<\min(\delta/4,\sigma/4)$，置 $Y=n^\tau$。§20 的 (48)–(49) 在这个 $Y$ 下仍成立，证明只需将其中的 $\epsilon$ 缩小，使 $T<Y$，并用 $R^2 Y^2\ll n^{1-\delta}$。下文的 $\kappa,c>0$ 只依赖这些固定参数和原始间隔，可以继续缩小。
+
+### 25.1 逐行绝对值
+
+令 $\mathcal I_{ar}$ 为 $v\asymp Q$ 中 $(v,n)=1$、$s=(n-av)/r$ 为 $\asymp S$ 的整数并满足实窗口的点。先取所有这样的整数位置，并令 $J$ 为任一实子区间。则
+$$
+\boxed{\quad
+\sum_{a,r}\ \sum_{\substack{d\le D\\(d,n)=1}}
+ \max_{\substack{1\le m\le n^\kappa\\z\bmod m}}
+ \sup_J
+ \left|\sum_{\substack{v\in\mathcal I_{ar}\cap J\\v\equiv dz\bmod dm}}
+            F_Y((n-av)/r)\right|
+\ll n^{1-c}.
+\quad}
+\tag{63}
+$$
+$r$ 与 $a$ 均为真素数。这里 $m$ 可以与 $d,n$ 有公因子。取 $m=1$ 即可在 $v$ 上检测整族 $d\mid v$。取 $m>1$ 则还允许任意给 $v/d$ 指定模 $m$ 的类。
+
+**真素数部分。** 先固定 $m$。对 $d\asymp D_0$ 记 $x=ad,\ X=AD_0$。由于 $D\ll n^{1-1/3-4/9}\ll A$，每个 $x$ 至多有一种这样的分解。所需的 $s$ 同余为
+$$
+rs\equiv n-zx\pmod{xm}.
+$$
+将 $v$ 上的实区间化成 $s$ 上的实区间 $I'$。若 $(n-zx,m)=1$，则素数主项为
+$\varphi(xm)^{-1}\int_{I'}dt/\log t$。否则为零，因为 $s\asymp S$ 且 $xm\ll S n^{-\sigma+\kappa}$。$r$ 与 $xm$ 互素，由 $a<r$、$d,m<r$ 及 $r$ 为真素数可得。$s\mid n$ 的大素数至多有界个，每行删去它们付出 $O(1)$。
+
+令 $\Delta(r,x)$ 是单位类上的真素数偏差绝对值对所有 $z,I'$ 的最大值。对某个 $c_0>0$ 有
+$$
+\sum_{x\asymp X,\ (x,n)=1}\,
+\sum_{\substack{r\asymp R\\(r,xm)=1}}\Delta(r,x)^2
+\ll \frac{R S^2}{X}n^{-c_0}.
+\tag{64}
+$$
+这里已把 $x,r$ 扩大到相应的整数，$m$ 固定。若 $X\ge \sqrt n\,n^{-\nu}$，$\nu>0$ 充分小，则 (64) 正是 bsgraph (25)、§10.2〔W04401〕 的转置版本。该文 §9 的 $Q,P,S$ 换为 $S,R,X$，其提升模数保留为 $m$，移位改成 $-z$。其两个指数之和为 $\log_S(S/R)<1/5$，且 $\log_S(S/X)-\log_S(X/R)\le2\nu\log_S n$。两个指数都有固定正下界，故 §10.2 对指数不等式的核对照用。§9 的 $m$ 只需小于充分小的固定幂。
+
+若 $X<\sqrt n\,n^{-\nu}$，固定 $x,z$ 后由 GRH 的类平方和及二进区间分解，全部模 $xm$ 单位类的最大区间偏差平方和为 $O(Sn^{o(1)})$。可直接用 F5 §7.3–8〔W04417〕 中主项已减去的 $\Lambda$ 特征版本，对素数幂用总数平方 $O(Sn^{o(1)})$，再分部求和。给定的单位类在 $r$ 中重复至多 $O(1+R/X)$ 次，这里无需假设 $X>R$。求和 $x,z$ 后至多
+$$
+m(X+R)S n^{o(1)}.
+$$
+与 $R S^2/X$ 的比值为
+$n^{o(1)}m(X^2/n+X/S)$，有固定幂次节省。合并可得 (64)，且 $c_0$ 对充分小的 $\kappa$ 有统一的正下界。由 $O(XR)$ 个参数上的 Cauchy，真素数减主项的绝对值总和为 $O(n^{1-c_0/2})$，另计每行的 $O(1)$ 为 $O(n^{1-\sigma})$。
+
+**模型部分。** 令 $k=xm,\ g=(n-zx,k)$，则 $g\mid m$ 且 $(g,x)=1$。若 $(g,n)>1$，单位限制下无项。否则在 $s\equiv(n-zx)\bar r\bmod k$ 写 $s=g t$，于是 $t$ 在模 $k/g$ 的某个单位类，且 $(t,n)=1$。令 $U=n k/g$，取 F5 (27)〔W04417〕 的 $b_g$。则
+$$
+\sum_{\substack{s\in I',\ (s,n)=1\\ rs\equiv n-zx\bmod k}}
+\frac{R_Y(s)}{\log s}
+=
+\frac{1_{g=1}-b_g}{g\varphi(k/g)}
+ \int_{I'}\frac{dt}{\log t}
+ +O(Y n^{o(1)}).
+\tag{65}
+$$
+为验证此式，把 $R_Y(g t)$ 写成
+$$
+\sum_{\substack{j\mid g\\j\le Y}}\mu(j)
+ \sum_{\substack{b\le Y/j\\(b,g)=1}}
+ \frac{\mu(b)}{\varphi(b)}
+ \sum_{h\mid b,\ h\mid t}h\mu(b/h).
+$$
+仅 $(h,U)=1$ 有贡献。$h\mid t$ 在上述单位类上的计数，对 $t$ 的长度而言，密度为
+$\varphi(U)/(U\varphi(k/g)h)$，误差 $O(\tau(n))$，由对 $n$ 容斥可得。每个 $b$ 的误差乘 $1/\varphi(b)$ 后至多 $n^{o(1)}$。主项中的 $h$ 约掉后，对平方自由 $b$ 有
+$\sum_{h\mid b,\,(h,U)=1}\mu(b/h)=\mu(b)1_{b\mid U}$。
+计入 $s=g t$ 的长度比例并分部求和，得到 (65)。由于 $|b_g|\le n^{o(1)}g/Y$ 及 $g\le m$，主项与真素数主项之差为 $O(S n^{o(1)}/(xY))$，包括非单位类。
+
+求和 $a,r,d$ 后，这部分及取整总误差为
+$O(n^{1+o(1)}(Y^{-1}+Y n^{-\sigma}))$。再对 $m\le n^\kappa$ 及所有二进块求和，预取 $\kappa$ 充分小，即证 (63)。
+
+### 25.2 同时拟合全部模数
+
+允许原始逐行权 $|\alpha_{ar}|\le1$，令
+$$
+D_a^\alpha(v)=
+\sum_{r:\, v\in\mathcal I_{ar}}
+ \alpha_{ar} F_Y((n-av)/r).
+$$
+在母区间 $I_Q$ 的单位整数上做拟合。令 $B,M\le n^\theta$，$\theta>0$ 充分小。对每个 $a$ 独立取两两不交的区间 $J_i$，长度至少 $Q/B$。记 $\mathcal P_a$ 为投向以下整个空间或其任意子空间的正交投影
+$$
+\operatorname{span}
+\left\{1_{J_i}(v) 1_{d\mid v}
+     \omega(v/d\bmod m):
+\ d\le D,\ (d,n)=1,\ m\le M
+\right\}.
+\tag{66}
+$$
+其中 $\omega$ 是模 $m$ 任意函数，**全部** $d,m$ 一起拟合，包括 $m$ 与 $d,n$ 不互素的情形。则有固定 $\zeta>0$ 使
+$$
+\boxed{\qquad
+\sum_a\|\mathcal P_a D_a^\alpha\|_2^2
+  \ll n^{1-\zeta},\qquad
+\sum_{v\in\mathcal V}\left|\sum_a
+(\mathcal P_a D_a^\alpha)(v)\right|^2
+  \ll A n^{1-\zeta}.
+\qquad}
+\tag{67}
+$$
+
+**共同的正交坐标。** 把 $m=m_0 m_1$ 分成仅含 $n$ 的素因子的部分及与 $n$ 互素的部分。对每个 $d,m$ 考虑函数
+$$
+\Psi(v)=
+\psi(v)\frac1{\sqrt{\varphi(l)}}\sum_{h\bmod l}^{*}
+ \chi(h)e(hv/l),\qquad l=d m_1 ,
+\tag{68}
+$$
+其中 $\psi$ 是模 $m_0$ 的本原特征，$\chi$ 是模 $l$ 的特征且通过模 $m_1$ 分解。模数 1 允许平凡特征。同一 $(\psi,l,\chi)$ 只留一次，并为它选定任一允许的 $(d,m)$。
+
+这些坐标的张成空间包含 (66) 在单个区间内的空间。事实上对 $1_{v\equiv dz\bmod dm}$ 先用 CRT 分解。$m_0$ 部分可在单位群上取特征并降至本原。$l$ 部分展开加性 Fourier 时，频率 $h$ 的系数除公因子 $1/l$ 外是 $e(-hz/m_1)$。约分时设 $u=(h,l)$，$l'=l/u$，则对模 $l'$ 的本原加性频率 $h'=h/u$，系数只依赖 $h'\bmod m_1'$，这里
+$m_1'=m_1/(m_1,u)$ 且 $m_1'\mid l'$。其中 $d'=l'/m_1'$ 整除 $d$。在模 $m_1'$ 的单位群上作乘法特征展开，均是上述表内的坐标。
+
+不同的 (68) 在单位整数上的完整周期平均内积为零，每个自身的平方平均为 $\varphi(n)/n$。这是模 $n$ 的素因子部分的本原特征正交，以及与 $n$ 互素的部分上先按既约加性频率、再按 $\chi$ 的两次正交。这里需取包含 $n$ 和所有有关模数的完整周期。为得到短区间上的误差，将 $\chi$ 视作模 $m_1$ 的特征并按 $(h,d)=1$ 容斥，有精确展开
+$$
+\Psi(v)=\frac{\psi(v)}{\sqrt{\varphi(l)}}
+\sum_{\substack{t\mid d\\(t,m_1)=1}}
+  \mu(t)\,\frac d t\,1_{d/t\mid v}
+  \sum_{b\bmod m_1}^{*}\chi(b)
+     e\left(\frac{b\bar t\, (v/(d/t))}{m_1}\right).
+\tag{69}
+$$
+确实，令 $h=t j$ 并固定 $h\equiv b\bmod m_1$，则 $j$ 在模 $m_1$ 一个固定类内，余下的完整和给 $d/t$ 倍的整除指示。
+
+(69) 展开成 $1_{f\mid v}$ 乘 $v/f\bmod m$ 上的模长至多 1 的函数，$f=d/t$。绝对系数和 $\ll\sqrt{d m_1}\,n^{o(1)}$。任意两个这样的项相乘，先取 $v$ 为两个 $f$ 的最小公倍数的倍数，再对 $n$ 容斥。每一项的剩余周期不超过 $M^2$，故计数减完整周期平均乘实区间长度，误差为 $O(M^2 n^{o(1)})$。于是原坐标任意两个的区间内积误差至多 $D M^3 n^{o(1)}$。坐标数至多 $O(DM^2)$，因为每个 $(d,m)$ 至多有 $m$ 个坐标。因此每段上 Gram 矩阵最小特征值 $\gg (Q/B)n^{-o(1)}$，用到
+$$
+B D^2 M^5/Q\ll n^{6\theta}\,n/(AR^2)
+  \ll n^{6\theta-2/9}.
+$$
+这一步没有用任意给定的系数上界，故可以拟合完整空间。
+
+**应用逐行绝对值。** 记 (63) 中固定 $a,d=f$ 后对 $r$ 的和为 $E_{a,f}$。有 $\sum_{a,f}E_{a,f}\ll n^{1-c}$，以及
+$E_{a,f}\ll Q n^{o(1)}/f$。
+后一式由每个 $r$ 上 $v$ 已在模 $r$ 的一类中，$(r,f)=1$ 及 $H/f\ge n^\sigma$ 得到。由 (69) 再展开模 $m$ 的类，对每个 $J_i$ 有
+$$
+\begin{aligned}
+|\langle 1_{J_i} D_a^\alpha,\Psi\rangle|
+&\ll M^2 n^{o(1)}
+ \sum_{t\mid d}\frac{\sqrt d}{t} E_{a,d/t},\\
+|\langle 1_{J_i} D_a^\alpha,\Psi\rangle|^2
+&\ll Q M^4 n^{o(1)}
+ \sum_{t\mid d}\frac{E_{a,d/t}}t.
+\end{aligned}
+$$
+第二行只用约数界和 $E_{a,f}$ 的逐点界。对每个 $d$，坐标数至多 $O(M^2)$，再用 $\sum_{t\le D}1/t\ll L$、区间数 $O(B)$ 与 Gram 下界。总投影平方和至多
+$B^2 M^6 n^{1-c+o(1)}$，取 $\theta<\min(\kappa,c/10,1/100)$ 即足。最后对 $a$ 用 Cauchy 得 (67) 第二式。
+
+这一删去结论与 (49) 可合并用于原始 PT。若 $\mathcal V$ 只取真素数，所有 $d>1$ 的原始指示在 $\mathcal V$ 上均为零，但这里拟合的是整数母区间，删去后的函数还在所有这些除数类上正交。对大 $d$ 任意单独指定 $v\bmod d$ 的非零类，或直接重新在真素数 $v$ 上拟合，不是 (66) 所给的结论。
+
+## 26. 2026-12-14 第二次讨论。每个除数任选一个平移
+
+继续转置估计，但这次允许 $v\equiv z_d\bmod d$，其中 $z_d$ 可以在看过所有数据之后任取。特别是 $d\mid v-1$ 或 $d\mid v+1$，在真素数 $v$ 上也有非平凡的含义。以下仅对拟合前的整数行求和。记 $\alpha=\log_n A,\ \varrho=\log_n R$。假设各有固定正余量
+$$
+\boxed{\qquad 6\alpha+13\varrho>9,\qquad
+              5\alpha+16\varrho>10 .\qquad}
+\tag{70}
+$$
+例如 $\alpha=0.44,\ \varrho=0.495$ 满足两式。取 $\sigma,D,Y$ 如 §25。则存在 $c>0$ 使
+$$
+\boxed{\quad
+\sum_{d\le D}\ \max_{z\bmod d}
+ \sum_{a,r}\sup_J
+ \left|\sum_{\substack{v\in\mathcal I_{ar}\cap J\\v\equiv z\bmod d}}
+                 F_Y((n-av)/r)\right|\ll n^{1-c}.
+\quad}
+\tag{71}
+$$
+这里还允许 $(d,n)>1$。最大值取在 $a,r$ 的求和之外。与 (63) 不同，$d$ 在这里可以直接作为移位的分母。证明基于 bsgraph §9〔W04401〕，其中 §26.1 的第二种四阶矩界及其分段优化得自与该文作者的讨论。
+
+### 26.1 带素数依赖相位的逆元和
+
+记 $b=\log_S(S/R),\ z_*=\log_S(S/A)$。则 $0<b<z_*$，(70) 等价于
+$$
+2b+3z_*<1/2,\qquad 6b+5z_*<1.
+\tag{72}
+$$
+特别地 $b+z_*<1/5$。令 $X=Ad,\ \lambda'=S/X,\ T=X/R$，先假设 $X\ge\sqrt n\,n^{-\nu}$，$\nu>0$ 充分小，使 $T$ 也有固定正幂下界。取 $K=\lceil T S^\xi\rceil$，$\xi>0$ 充分小。令 $q,q'\asymp S$ 为不同素数，$m\ll S^{z_*}$，$m\mid M_0$，$M_0\le n^{O(1)}$。对每个 $q$ 任选模 $M_0$ 的单位类 $c_q$，模 $q$ 的单位 $A_q$，子区间 $I_q$ 及任意实数 $\theta_q$。可限制 $q$ 的任意子集，令 $(q,M_0)=1$。对共同的 $|\gamma_h|\le1$，有固定 $c_1>0$ 使
+$$
+\begin{aligned}
+&\frac1K\sum_q
+\left|\sum_{h\le K}\gamma_h e(h\theta_q)
+ \sum_{\substack{q'\in I_q\ {\rm prime}\\q'\ne q\\ q'\equiv c_q\bmod M_0}}
+                    e_q(A_q h\overline{q'})\right|\\
+&\hspace{35mm}\ll\frac{S^2}{T m}n^{-c_1}.
+\end{aligned}
+\tag{73}
+$$
+其中 $e_q(x)=e(x/q)$。$c_1$ 对充分小的 $\xi$ 可以一致取值。允许两内变量上有一致有界变差及有界混合变差的 $q$ 依赖权，见下文。
+
+如 bsgraph §9.3〔W04401〕 作 Vaughan 分解，截点取 $S^{\omega_0}$，其中
+$$
+\max(3/10,(4b+3z_*)/2)<\omega_0
+           <\min(1/3,\,1/2-b-z_*).
+$$
+这由 (72) 可行。事实上 $4b+3z_*<2/3$ 还可由 $b<z_*$ 及 $6b+5z_*<1$ 看出。素数幂的误差 $S^{3/2+o(1)}$ 可以吸收。一类固定的短因子及 $h$ 上用素模逆元和的 Weil 界作区间完成。$e(h\theta_q)$ 与余因子无关，总费用 $S^{3/2+\omega_0+o(1)}$ 已足够。二类记 $q'=u j,\ u\asymp M,\ j\asymp J,\ MJ\asymp S,\ M\ll J$，在原素数权的分解后 $u,j$ 是整数。因 $\omega_0<1/3$，有
+$\omega=\log_S M\in[\omega_0-o(1),1/2+o(1)]$。用特征展开多出的模 $M_0$ 条件，保留模 $m$ 的既约类，并在 $q,u$ 上作四次 Hölder。按 $u\bmod m$ 分组时，给定 $q$，对应的 $j\bmod m$ 单位类仍为一个重排。由于 $u<q$，可将频率 $A_q\bar u$ 扩大至全体非零频率 $t\bmod q$。和该文 (28) 唯一的不同在于下列四阶矩中有 $e(h\theta_q)$。
+
+固定 $j\equiv c\bmod m,\ (c,m)=1$ 及与 $q$ 无关的 $|\beta_{j,h}|\le1$，置
+$$
+\mathcal T=
+\sum_{q\asymp S\ {\rm prime}}\ \sum_{t\bmod q}^{*}
+  \left|\sum_{\substack{j\asymp J,\ j\equiv c\bmod m\\1\le h\le K}}
+        \beta_{j,h}\,e(h\theta_q)e_q(t h\bar j)\right|^4 .
+$$
+则
+$$
+\mathcal T\ll n^{o(1)} S^2 (KJ/m)^2
+\min\left\{K(1+KJ^3/S^2),\ 1+(KJ/m)^2/S\right\}.
+\tag{74}
+$$
+所需参数在 bsgraph (26)〔W04401〕 的范围内，因为 $S^{1/2}\ll J\ll S^{7/10}$，$m,K\le S^{1/5}$，$mK\le J$。第一界在该文的有理数大筛证明中将
+$|\,\cdot\,|^2$ 展开后，先按 $\Delta=h_1-h_2$ 分组。对这些组用 Cauchy 至多损失 $O(K)$，各组的公共相位 $e(\Delta\theta_q)$ 遂消失。固定 $\Delta$ 后，按有理数 $y=h_1/j_1-h_2/j_2$ 合并的系数不再依赖于 $q$，故可逐组使用该文 §9.2 的 Young 大筛。全部组的系数平方和之和不超过去掉系数和分组条件后的有理数等式数目，即 $n^{o(1)}(KJ/m)^2$。这给第一界。
+
+第二界先补入 $t=0$，展开后按模 $q$ 正交。若两份 $y$ 在有理数中相等，全部 $q$ 及 $t$ 的费用至多 $S^{2+o(1)}(KJ/m)^2$。否则将它们的差通分，非零分子绝对值至多 $O(KJ^3)$，因此仅有有界个 $q\asymp S$ 的素数可整除该分子。每个元组的费用至多 $O(S)$，总共至多 $O((KJ/m)^4)$ 个元组。这给第二界，且第二界本身允许任意依赖 $q$ 的模长有界系数。
+
+由 Hölder，二类的界为
+$$
+ \frac{n^{o(1)}}K(SM)^{3/4}(m\mathcal T_{\max})^{1/4},
+$$
+其中 $\mathcal T_{\max}$ 对固定单位类取最大。除以 $S^2/(Tm)$，取四次方，按 (74) 只需
+$$
+\begin{aligned}
+\min(F_1,F_2)&<1-\omega,\\
+F_1&=3b+3z_*+(1+b-3\omega)_+,\\
+F_2&=2b+3z_*+(1+2b-2z_*-2\omega)_+.
+\end{aligned}
+$$
+两式均按 $\log_S T\le b,\ \log_S m\le z_*+o(1)$ 的最坏情况，$\xi$ 的任意小损失留到最后。取 $\omega<1-3b-3z_*$ 时用第一式，需另有 $4b+3z_*<2\omega$，由 $\omega_0$ 得到。取 $\omega>4b+z_*$ 时第二式由 (72) 成立。因为 $7b+4z_*<1$，两个范围有固定宽度重叠，可在中点换用，故有统一余量。这就证明 (73)。如 bsgraph §9.3 末段〔W04401〕 先在一类保留 $q$ 依赖的 $q'$ 区间，二类才用对数 Fourier 分离乘积 $u j$ 上的变动区间。$h$ 前缀同样可以分离为公共频率及 $q$ 依赖的外系数，新增相位 $e(h\theta_q)$ 保持原样进入 (74)。再用二维分部求和，即得上述变差版本。
+
+### 26.2 对平移后的类作 Poisson
+
+固定 $1\le d\le D,\ z\bmod d$。若 $(z,(d,n))>1$，则单位 $v$ 上无项，以下取相反情形。记 $x=ad,\ N_a=n-az$，先只考虑 $a$ 满足
+$$
+(a,n)=1,\qquad (N_a,d)=1.
+\tag{75}
+$$
+这时 $(N_a,x)=1$。令
+$$
+\mathcal E(a,r)=
+\sup_{I'}
+\left|\sum_{\substack{q\in I'\cap\mathbb P\\rq\equiv N_a\bmod x}}1
+   -\frac1{\varphi(x)}\int_{I'}\frac{du}{\log u}\right|,
+$$
+其中 $I'$ 为 $q\asymp S$ 上任意子区间，$q$ 对应原来的 $s$。声称对某个 $c_2>0$，一致有
+$$
+\sum_{\substack{a\asymp A\\(75)}}\sum_{\substack{r\asymp R\\(r,x)=1}}
+    \mathcal E(a,r)^2
+ \ll A R (\lambda')^2 n^{-c_2}.
+\tag{76}
+$$
+这里 $a,r$ 均可为整数。若 $X<\sqrt n\,n^{-\nu}$，固定 $a$ 后用 §25 (64) 中的 GRH 类平方和，左侧至多 $A(1+R/X)S n^{o(1)}$。与目标尺度的比值为 $n^{o(1)}(X^2/n+X/S)$，已足够。
+
+以下 $X\ge\sqrt n\,n^{-\nu}$。先固定 $I'$，用 $N$ 表示区间内不整除 $n$ 的素数数目，把主项改成 $N/\varphi(x)$，并去掉整除 $n$ 的大素数。由 GRH 及 $O(1)$ 个所删素数，平方代价至多 $A R(1+S/X^2)n^{o(1)}$。对 $a,r$ 使用非负光滑紧支撑上权 $V(a/A),U(r/R)$。按 bsgraph §6 及 §9.4〔W04401〕 展开平方。固定 $a$，真素数项自动有 $(r,x)=1$，在 $r$ 上作 Poisson，模 $x$ 的相位为
+$$
+ e_x(h N_a\bar q)
+  =e_q(-h n\bar x)\,e_d(-h z\bar q)\,e(h n/(qx)).
+\tag{77}
+$$
+另乘 $(R/x)\widehat U(hR/x)$。真素数平方需要 $q\equiv q'\bmod x$，零频中
+$\sum_{c\bmod x}^*\pi(I';x,c)^2=N^2/\varphi(x)+O(Sn^{o(1)})$，
+这里 $\pi$ 也去掉了整除 $n$ 的素数。与交叉和模型平方的主项抵消后，合计费用至多
+$O(A(R\lambda'+(\lambda')^2)n^{o(1)})$，
+第二项来自模型平方中单位类的取整。两个素数相同的非零频按实计数和零频分别估计，合计 $O(A R\lambda' n^{o(1)})$。这些都在 (76) 所需余量内。平滑衰减允许将 $|h|> K$ 的费用压至任意固定负幂。
+
+交叉项中先固定 $q,h$，第二个因子 $e_d(-h z\bar q)$ 不依赖 $a$。展开 (75) 及 $x/\varphi(x)$。前两项只须 $j\mid a$（$j\mid n$）和 $az\equiv n\bmod e$（$e\mid d$）。最后一项用
+$\sum_{l\mid x}\mu^2(l)/\varphi(l)$，即 $l/(l,d)\mid a$。相容时合并为一个等差列，公差与 $q$ 互素，因为 $q\nmid n,\ q>x$。不可逆的 $z\bmod e$ 也只会给出空集或缩小模数后的一个类。全部系数的绝对值之和为 $n^{o(1)}$。用素模不完全逆元和的 Weil 界处理 $e_q(-h n\bar d\bar a)$，费用 $S^{1/2+o(1)}$，其余权除去 $RS/X^2$ 后有界变差。合计至多
+$$
+ n^{o(1)} K S^{3/2}R S/X^2 .
+$$
+除以 $AR(\lambda')^2$ 得 $n^{o(1)} K\sqrt S/A$。由 $K\le S^{b+\xi+o(1)}$ 及 $A=S^{1-z_*}$，此项有固定幂次节省。
+
+两个不同真素数的项取 $q>q'$，置
+$q-q'=k a d,\ 1\le k\ll\lambda'$。
+则 (77) 的第一因子为 $e_q(h n k\overline{q'})$。条件 (75) 中 $a$ 同余的容斥仍只需 $j\mid a,\ j\mid n$，以及 $a z\equiv n\bmod e,\ e\mid d$。相容时给出 $a\equiv a_0\bmod m_0$，其中 $m_0\mid je$。这等价于
+$$
+ q'\equiv q-kd a_0\bmod k d m_0.
+$$
+时刻要求 $(q',n)=1$。若所得类非单位则无项，因为 $q'\nmid n,\ q'>kd,\ q'>d$。反过来在该单位类内，再去掉整除 $n$ 的素数只需从 $I'$ 中删去 $O(1)$ 个点，允许分段。$q$ 也与该模数互素。于是可在 (73) 取
+$$
+m=k d\ll S/A,\quad M_0=k d m_0,\quad
+A_q=\pm n k,\qquad \theta_q=\mp z\bar q/d,
+$$
+正负频率分开取值。提出 $R/X$ 后其余权与 bsgraph §9.4〔W04401〕 中相同，以 $(q-q')/(kX),\, |h|/T$ 为变量有界变差及有界混合变差。合计至多
+$$
+ n^{o(1)}\frac{K}{T}
+ \sum_{k\ll\lambda'}\frac{S^2}{T k d}n^{-c_1}
+ \ll A R(\lambda')^2 n^{-c_1+o(1)} S^\xi .
+$$
+此处 $S^2/(T d)=A R(\lambda')^2$，先将 $\xi$ 取得充分小。最后对 $I'$ 的变动端点取充分小固定幂次数目的网格。网格误差由每一条等差列的整数计数 $O(\lambda' n^{-\xi'}+1)$ 控制，其中 $\xi'>0$ 比上述余量小，且 $\lambda'\gg n^\sigma$。这证明 (76)。
+
+### 26.3 恢复真实标记与模型
+
+恢复真实的 $a,r$，此时 $(a,d)=(r,d)=1$，且 $(r,a)=1$。若 (75) 不成立，因 $(a,n)=1$，便有 $(N_a,d)>1$，此时真素数计数必为零。对 (75) 的行用 (76) 和 Cauchy，固定 $d,z$ 的真素数偏差绝对值之和至多
+$O((n/d)n^{-c_2/2})$。单位化 $v$ 与删去 $q\mid n$ 等价，另付每行 $O(1)$ 即可。
+
+模型部分再用 (65)，这次 $k=ad,\ g=(N_a,d)$。若 $\ell\mid(g,n)$ 则 $\ell\mid z$，与开头的假设矛盾。故 $g$ 是模 $n$ 的单位。虽然 $g$ 可能很大，仍有
+$$
+ \sum_{\substack{a\asymp A\\a\ {\rm prime},\ (a,n)=1}}
+              (n-az,d)\ll A n^{o(1)} .
+$$
+事实上对每个 $j\mid g$，$(j,z)=1$，所以 $a$ 在模 $j$ 的一类内，至多 $O(A/j)$ 个，因为 $j\le d\ll A$。展开最大公因数即得。由 $|b_g|\ll n^{o(1)}g/Y$，固定 $d,z$ 的模型和真素数的主项差及模型取整费用合计至多
+$$
+ n^{o(1)}\left(\frac n{dY}+A RY\right).
+$$
+各界一致不依赖 $z$，故可在对 $d$ 求和之前取各自最大值。$D\le H n^{-\sigma},\ Y=n^\tau,\ \tau<\sigma/4$ 给出 (71)。
+
+### 26.4 一族平移后的除数空间
+
+沿用 (66) 的母区间及分段，允许逐行任意权。取 $B,Z\le n^\theta$，$\theta>0$ 足够小。令 $\mathcal P_a$ 投向下列完整空间或其任意子空间
+$$
+\operatorname{span}\left\{
+  1_{J_i}(v)1_{d\mid l v-u}:\ d\le D,\ (d,n)=1,\
+  1\le l\le Z,\ |u|\le Z,\ (l,u)=1
+ \right\}.
+\tag{78}
+$$
+则 (67) 两式均成立。允许按 $a$ 独立选取分段和子空间，$u,l$ 的候选范围包括 $u=\pm1,\ l=1$。若将数据在非单位点补零并在**全部整数**坐标上拟合，可以在 (78) 中同时去掉 $(d,n)=1$ 的限制。还可以把候选 $(u,l)$ 换成任意共同的至多 $O(Z^2)$ 个既约有理数，只要求不同两项的交叉乘积之差绝对值不超过 $2Z^2$。
+
+为证明，若 $(d,l)>1$ 则此项恒零，否则写 $z_d(u,l)=u\bar l\bmod d$。令
+$$
+E_{a,d}(z)=\sum_r\sup_J\left|
+   \sum_{\substack{v\in\mathcal I_{ar}\cap J\\v\equiv z\bmod d}}
+       F_Y((n-av)/r)\right|.
+$$
+由 (71) 有 $\sum_{d\le D}\max_z\sum_a E_{a,d}(z)\ll n^{1-c}$。逐点有 $E_{a,d}(z)\ll Q n^{o(1)}/d$，因为每行同时限制在 $v$ 模 $r$ 的一类，$(d,r)=1$ 且 $H/d\gg n^\sigma$。
+
+先考虑全部既约加性频率 $h/f,\ f\le D,\ (f,n)=1$，含平凡频率。对任意区间，各坐标的 Gram 矩阵与 $|J_i|\varphi(n)/n$ 乘单位矩阵之差的算子范数至多 $D^2 n^{o(1)}$。事实上在单位条件上容斥，公差与频率各分母互素，乘以公差后仍为间距至少 $1/D^2$ 的一族。每行非对角的等比和绝对值之和至多 $O(D^2\log(2D))$，利用间距依次求和，再计入 $\tau(n)$ 次容斥。全部整数版本无需容斥，允许所有 $f$。由于 $BD^2/Q$ 有固定幂次节省，Gram 下界为 $|J_i|n^{-o(1)}$。
+
+对于 $f<Z^5 n^{\theta/2}$ 保留全部既约加性频率。对于其余 $f$，改用
+$$
+\frac{c_f(v-z_f(u,l))}{\sqrt{\varphi(f)}},
+\quad (l,f)=1 .
+$$
+这些函数在加性系数空间的同分母 Gram 矩阵对角为 1。任意两个不同坐标的内积模长至多
+$$
+ \frac{(f,u l'-u' l)}{\varphi(f)}
+ \le\frac{2Z^2}{\varphi(f)}.
+$$
+每个 $f$ 有 $O(Z^2)$ 个坐标，故最小特征值至少 $1/2$。不同 $f$ 对应不同的加性坐标组。于是变换后的区间 Gram 下界仍为 $|J_i|n^{-o(1)}$。它们的张成空间包含 (78)，由
+$d\,1_{v\equiv z\bmod d}=\sum_{f\mid d}c_f(v-z)$
+及 $z_d(u,l)\equiv z_f(u,l)\bmod f$ 即得。
+
+在大 $f$ 的每个坐标上展开 Ramanujan 和，按约数界及 $E_{a,d}$ 逐点界，内积的平方至多
+$$
+ n^{o(1)}Q\sum_{d\mid f}\frac d f E_{a,d}(z_d(u,l)).
+$$
+对 $a,f$ 及全部有理数求和，先用 $\sum_{f\le D,\ d\mid f}d/f\ll L$，得 $O(Z^2 Q n^{1-c+o(1)})$。小 $f$ 时，对每个 $f$ 直接按 $v\bmod f$ 的 Parseval，全部相应频率内积平方之和至多
+$$
+ f\sum_{z\bmod f} E_{a,f}(z)^2
+ \ll Q n^{o(1)} \sum_{z\bmod f} E_{a,f}(z).
+$$
+再对 $a,f$ 求和由 (71) 得
+$O(Z^5 n^{\theta/2}Q n^{1-c+o(1)})$。总区间数对每个 $a$ 为 $O(B)$，所有内积界均对所选区间一致。除以 Gram 下界后，总投影平方和至多
+$O(B^2 Z^5 n^{\theta/2} n^{1-c+o(1)})$。
+取 $\theta<c/10$ 充分小，证得第一式，第二式仍按逐点的 Cauchy。
+
+**限制。** 这里消去的是带真实 $a,r,s$ 素性偏差与 $d\mid lv-u$ 的相关。同一 $d$ 上的平移数仍有上界。对给定 $v$ 是否为素数的相关，或者在真实素数 $v$ 上重新拟合 (78)，均未由 (71) 或本节证明。
+
+## 27. 2026-12-14 第二次讨论。高维周期空间在实际粗数点集上的抽样
+
+bsgraph §14〔W04401〕 用上下筛处理非负平方，fourierinverse §21〔W04405〕 在实际粗数点集上重新拟合单个相位。本节给整个周期空间的一个转移方法。关键是先在每个被筛去的局部状态上，用独立均匀的允许值补全，再取条件期望。这样可直接比较一个平方和，毋须逐个坐标支付筛余项。
+
+### 27.1 不依赖维数的计数公式
+
+令 $Z=n^{1/(\log L)^2}$，
+$\mathscr P=\{p:p\le Z\text{ 或 }p\mid n\}$，
+$\mathcal R=\{v:(v,n)=1,\ P^-(v)>Z\}$，
+$\pi_*=\prod_{p\in\mathscr P}(1-1/p)\gg 1/L$。
+下面允许把 $Z$ 换成较小的数。令
+$$
+\mathscr E_D=\operatorname{span}
+  \{e(hv/d):1\le d\le D,\ h\bmod d\}.
+$$
+在包含全部 $d\le D$ 及 $\mathscr P$ 中各素数的共同周期上，令 $\mu$ 为限制在 $\mathcal R$ 上的均匀概率。这个周期只用于定义，所有除数展开仍是短的。对任意实区间 $I$、固定 $\xi>0$，若 $D^2\le |I| n^{-\xi}$，则对每个固定 $N>0$ 及**整个空间**中的 $g$，一致有
+$$
+\boxed{\quad
+\sum_{v\in I\cap\mathcal R}|g(v)|^2
+=|I|\pi_*\,\mathbb E_\mu|g|^2
+       \big(1+O_{\xi,N}(L^{-N})\big).
+\quad}
+\tag{79}
+$$
+这里与以下应用中 $|I|\le n^{O(1)}$。允许 $g$ 在实际数据给出后选择。若在粗数点上有精确的线性相关，(79) 自动在除去零范数后的空间上成立。
+
+**补全。** 在共同周期均匀选择 $v$，按素数幂分解。若 $p\in\mathscr P$ 且 $p\mid v$，把 $v$ 的整个 $p$ 分量换成该素数幂模数中的一个独立均匀单位。其余分量不动。记所得为 $v^*$，并置
+$$
+ \widetilde g(v)=\mathbb E[g(v^*)\mid v],\qquad
+ \mathcal N=\mathbb E_\mu |g|^2 .
+$$
+可取各素数幂为共同周期内的实际最高幂。显然 $\widetilde g=g$ 在 $\mathcal R$ 上。若一项是模 $d$ 的周期函数，其补全仍是模 $d$ 的周期函数，因为高幂上的单位均匀投影到低幂上的单位。因此 $\widetilde g\in\mathscr E_D$。更重要的是，$v^*$ 的分布是 $\mu$，且与 $\{1_{p\mid v}:p\in\mathscr P\}$ 全部独立。于是对任意仅依赖这些指示的非负函数 $W$，由 Jensen 有
+$$
+\mathbb E\big[W(v)|\widetilde g(v)|^2\big]
+               \le (\mathbb E W)\mathcal N .
+\tag{80}
+$$
+以下 $\mathbb E$ 不带下标时在完整周期上均匀平均。
+
+**等差列计数。** 对任一平方自由的 $e$，其素因子全在 $\mathscr P$ 内，有
+$$
+ \sum_{\substack{v\in I\\e\mid v}}|\widetilde g(v)|^2
+   =|I|\,\mathbb E[1_{e\mid v}|\widetilde g(v)|^2]
+      +O(D^2\log(2D)\mathcal N).
+\tag{81}
+$$
+事实上，$\widetilde g(ej)$ 作为 $j$ 的函数，仍只有分母不超过 $D$ 的加性频率。合并相同频率后，系数平方和为
+$\mathbb E[|\widetilde g|^2\mid e\mid v]\le\mathcal N$，最后的不等式用 (80)。不同频率相距至少 $D^{-2}$，故由等比和及逐行求和，非对角的 Gram 算子范数至多 $O(D^2\log(2D))$。对角的取整误差也已计入。这证明 (81)，即使 $e$ 本身超过区间长度，或与 $g$ 的许多分母有公因子，仍然成立。
+
+**上下筛。** 记
+$$
+ b(v)=\#\{p\le Z:p\nmid n,\ p\mid v\},\quad
+ J_0=2\lceil(\log L)^{3/2}\rceil,\quad
+ \lambda_\pm(v)=\sum_{j\le J_\pm}(-1)^j\binom{b(v)}j,
+\qquad J_+=J_0,\quad J_-=J_0+1 .
+$$
+在 $(v,n)=1$ 上，$\lambda_-\le 1_{\mathcal R}\le\lambda_+$。两者之差为 $\binom{b(v)}{J_0+1}$，其期望至多
+$(C\log L/(J_0+1))^{J_0+1}\ll_N L^{-N}$。
+完整周期上由 (80)，以 $1_{(v,n)=1}\lambda_\pm|\widetilde g|^2$ 上下夹住的目标平均是 $\pi_*\mathcal N$，上下差至多 $O_N(L^{-N}\mathcal N)$。将这两式按除数展开，每个除数为 $e=e_0e_1$，$e_0\mid n$，$e_1\le D_0:= Z^{J_0+1}=n^{o(1)}$，总项数为 $n^{o(1)}$。用 (81) 转到 $I$，端点合计 $O(n^{o(1)}D^2\mathcal N)$，得 (79)。
+
+同一证明给出
+$$
+\sum_{\substack{v\in I\\(v,n)=1}}
+(\lambda_+-1_{\mathcal R})|\widetilde g|^2
+ \ll_N L^{-N}|I|\mathcal N,\qquad
+\sum_{v\in I}|\widetilde g|^2\ll |I|\mathcal N .
+\tag{82}
+$$
+另有
+$$
+\sum_{\substack{v\in I\\(v,n)=1}}
+            (\lambda_+-1_{\mathcal R})^2\ll_N |I| L^{-N}.
+\tag{83}
+$$
+确实，平方可由上下差的平方控制，其完整周期平均由
+$\binom b{J_0+1}^2\le 2^{-J_0}8^b$ 及
+$\mathbb E 8^b\ll L^{O(1)}$ 得到。用二重除数展开计数，仍然只有 $n^{o(1)}$ 个端点。
+
+### 27.2 直接 PT 的全部小分母同时拟合
+
+保留 §24 的真实素数和原始窗口，$Y$ 如 §20 或 §25。仍令
+$B D_1^2\le (n/A^2)n^{-\xi}$。这次在 $I_Q\cap\mathcal R$ 的**普通计数测度**上，将 $U_{F_Y}$ 投影到
+$$
+\operatorname{span}\{1_{I_j}g:g\in\mathscr E_{D_1}\}
+$$
+或其任意子空间。区间两两不交且长度至少 $Q/B$。记该投影为 $\Pi_\mathcal R$，则对任意固定 $N>0$，
+$$
+\boxed{\qquad
+\|\Pi_\mathcal R U_{F_Y}\|_2^2\ll_N n A L^{-N}.
+\qquad}
+\tag{84}
+$$
+把已经在 $\mathcal R$ 上求出的投影限制到原始 $\mathcal V$ 上，同样成立，因为它是 $\mathcal R$ 的子集。这里在 $\mathcal R$ 上联合拟合所有分母，非单位点及小素因子点都不进入投影分母。这里没有在更小的 $\mathcal V$ 上重新拟合。
+
+取任意单位范数测试 $G$，分段写作 $g_j$，相应补全为 $\widetilde G$，在区间外取零。由 (79) 和 (82)，
+$$
+\|\widetilde G\|_2^2\ll L,\qquad
+\sum_{(v,n)=1}(\lambda_+-1_{\mathcal R})
+       |\widetilde G(v)|^2\ll_N L^{-N}.
+$$
+原始内积中以 $\lambda_+$ 代替 $1_{\mathcal R}$，测试用 $\widetilde G$。新的测试 $\lambda_+\widetilde G$ 的各段分母至多 $D_1 D_0$，且整数范数至多 $n^{o(1)}$，因为 $\lambda_+$ 逐点至多 $n^{o(1)}$。对单位整数直接用 (60)，把 $\xi$ 换为 $\xi/2$，新的内积至多 $(n A)^{1/2}n^{-c}$。
+
+为恢复真实点集，记 $D_a^\alpha$ 如 §25。以下四次矩界在任意逐行掩码下成立，
+$$
+ \sum_{a,v}|D_a^\alpha(v)|^4\ll n L^{C},\qquad
+ \sum_v|U_{F_Y}(v)|^4\ll QA^4 L^C.
+\tag{85}
+$$
+这是因为每个 $a,v$ 只有有界个 $r$，每个 $r,s$ 也只有有界个 $a$。有 $|F_Y(s)|\ll L^C\tau(s)$，用 $\tau(s)^4\le\tau_{16}(s)$ 及约数和的初等上界得第一式。第二式对 $a$ 用 Hölder。由 (83)、(85) 及两次 Cauchy，
+$$
+\begin{aligned}
+&\left|\sum_{(v,n)=1}(\lambda_+-1_{\mathcal R})
+           U_{F_Y}(v)\overline{\widetilde G(v)}\right|^2\\
+&\hspace{10mm}\le
+\left(\sum_{(v,n)=1}(\lambda_+-1_{\mathcal R})|U_{F_Y}(v)|^2\right)
+\left(\sum_{(v,n)=1}(\lambda_+-1_{\mathcal R})|\widetilde G(v)|^2\right)
+\ll_N QA^2 L^{-N}.
+\end{aligned}
+$$
+取上确界即 (84)。由此结合 (49)，先在 $\mathcal R$ 上作上述联合投影，再在实际 $\mathcal V$ 上检验正交补，仍与原始 PT 小量条件等价。
+
+## 28. 2026-12-14 第二次讨论。平移不相容时仍可在实际粗数点上联合拟合
+
+bsgraph §15〔W04401〕 在 §26.1 的第一种四阶估计中，利用固定 $\Delta$ 后的有理数都在同一个剩余类，按 [Young 定理 1.1](https://arxiv.org/pdf/2208.03358#page=2) 的辅助模数平均改进高度项。我另行核对了该文 (68)–(71) 中的辅助特征、长度及指数切分。故本节使用 (71) 的扩大区域，两个不等式均有固定正余量，
+$$
+            6\alpha+13\varrho>9,\qquad
+            4\alpha+17\varrho>10.
+\tag{86}
+$$
+仍取 $D\le H n^{-\sigma}$，$Y=n^\tau$，其中 $\tau$ 充分小，使 (71) 对 $d\le D D_0$ 也有固定节省，例如先按 $\sigma/2$ 取 $\tau$。$\mathcal R,\mu,D_0$ 如 §27。
+
+**定理。** 有充分小的固定 $\epsilon_0>0$。在下列两种情形中任选一种。
+
+* 每个奇数 $d\le D$ 至多选一个任意剩余类 $z_d$，要求
+$\Omega(d)\le\epsilon_0 L/\log L$，其中 $\Omega$ 计带重数的素因子个数。可以在看过全部数据后确定各个 $z_d$，对 $d$ 和它的因子所选的类不要求相容。在奇分母中因 $\Omega$ 太大而排除的分母总倒数和为 $O_N(L^{-N})$，因为
+$\sum_{d\le D}(3/2)^{\Omega(d)}/d\ll L^{O(1)}$。
+* 在全部分母 $d\le D$ 上任取一套相容的剩余类，即 $f\mid d$ 时 $z_f\equiv z_d\bmod f$。例如固定任一整数 $z$，用所有 $d\mid v-z$。这一情形不限制 $\Omega(d)$，且允许偶数分母。
+
+每个标记 $a$ 可从上述至多 $n^{\epsilon_0}$ 套共同候选中选一套，取任意子集，再选两两不交的区间 $I_{a,j}$，长度均至少 $Q/B$，$B\le n^{\epsilon_0}$。在 $I_Q\cap\mathcal R$ 上做完整空间
+$$
+\operatorname{span}
+\{1_{I_{a,j}}(v)1_{v\equiv z_d\bmod d}: j,\ d\text{ 入选}\}
+\tag{87}
+$$
+或其任意子空间的正交投影，记为 $\mathcal P_a$。则对任意逐行掩码 $|\alpha_{ar}|\le1$ 及所有固定 $N>0$，有
+$$
+\boxed{\quad
+\sum_a\|\mathcal P_a D_a^\alpha\|_2^2\ll_N nL^{-N},\qquad
+\sum_{v\in\mathcal V}
+  \left|\sum_a(\mathcal P_a D_a^\alpha)(v)\right|^2
+                \ll_N n A L^{-N}.
+\quad}
+\tag{88}
+$$
+各项的拟合只使用 $\mathcal R$ 中实际存在的点。一个分母可用的平移可在共同候选内按标记单独选择，但在同一个空间内每个分母仍至多使用一个平移。若各候选本身相容而按分母选出的组合不相容，须转用第一种的 $\Omega$ 限制。
+
+### 28.1 适应实际允许类的正交分解
+
+若一个类在某个 $p\in\mathscr P,\ p\mid d$ 上不是单位，则它在 $\mathcal R$ 上恒零，删去。若 $2\parallel d$，因 $2\mid n$，有效类在 $\mathcal R$ 上与模 $d/2$ 的对应类相同。第二种情形可删去这样的分母。保留的分母及其因子中，以后统一略去恰有一个因子 2 的模数。在第二种情形里可先补入所有有效的因子类，形成较大的空间。
+
+写
+$C_{d,z}=1_{v\equiv z\bmod d}$，
+$q_d=\mathbb E_\mu C_{d,z}$，这里 $z$ 为有效类。$q_d$ 与 $z$ 无关，且
+$$
+q_d=\frac1d\prod_{\substack{p\mid d\\p\in\mathscr P}}
+                   (1-1/p)^{-1}.
+$$
+令 $q_1=1$。对 $p^k$，定义 $r_{p,k}=q_{p^k}/q_{p^{k-1}}$ 和
+$$
+ B_{p^k,z}=C_{p^k,z}-r_{p,k} C_{p^{k-1},z},
+ \qquad B_{d,z}=\prod_{p^k\parallel d} B_{p^k,z},
+ \qquad B_{1,z}=1 .
+$$
+若 $p=2,k=1$，$B_{2,z}=0$，正是略去该因子的原因。对其余局部因子，$B_{p^k,z}$ 在模 $p^{k-1}$ 的类上条件平均为零。于是不同 $d$ 的这些空间在 $\mu$ 下正交，不论各个 $z$ 是否相容。并且
+$$
+\begin{aligned}
+ C_{d,z}&=\sum_{f\mid d}(q_d/q_f) B_{f,z},\\
+ \|B_{d,z}\|_{L^2(\mu)}^2&=q_d\nu_d,\qquad
+ \nu_d=\prod_{p^k\parallel d}(1-r_{p,k})\gg n^{-o(1)}.
+\end{aligned}
+\tag{89}
+$$
+分解中的零项均略去。下界来自 $r_{p,k}=1/p$，但在 $p\in\mathscr P,\ k=1$ 时是 $1/(p-1)$，其中 $p>2$。
+
+给一个区间中的向量
+$G=\sum_d c_d C_{d,z_d}$。
+按 (89) 记其在第 $f$ 个正交空间中的分量为 $G_f$，置
+$x_d=|c_d|\sqrt{q_d},\
+y_f=\|G_f\|_{L^2(\mu)}/\sqrt{\nu_f}$。三角不等式给
+$$
+ x_f\le y_f+\sum_{\substack{t\ge2\\ft\ {\rm 入选}}}
+                \sqrt{q_{ft}/q_f}\,x_{ft}.
+$$
+向较大分母迭代，链条上的 $q$ 比值恰好相消。因而第一种情形有
+$$
+ x_f\le\sum_{ft\ {\rm 入选}} C(t)\sqrt{q_{ft}/q_f}\,y_{ft},
+$$
+其中 $C(t)$ 为所有顺序分解 $t=t_1\cdots t_j,\ t_i\ge2$ 的数目，$C(1)=1$。若 $l=\Omega(t)\ge1$，将 $l$ 个带标号的素因子分配到至多 $l$ 个有序非空组，得 $C(t)\le l^{l+1}\le n^{\epsilon_0+o(1)}$。另外 $q_{ft}/q_f\ll n^{o(1)}/t$。对 $t$ 用 Cauchy 再对 $f$ 求和，每个 $ft$ 只重复至多约数个，故
+$$
+ \sum_d\frac{|c_d|^2}{d}
+ \le\sum_d x_d^2
+ \ll n^{2\epsilon_0+o(1)}\mathbb E_\mu |G|^2 .
+\tag{90}
+$$
+
+在相容情形，$G_f=B_{f,z_f}\sum_{d:f\mid d}c_d q_d/q_f$。直接作整除偏序上的 Möbius 反演，上式迭代中的 $C(t)$ 可换成 1。对于奇素数部分即普通反演。对 2 的指数只取 $0,2,3,\ldots$，这是一个全序，逆矩阵只用相邻两项相减。由于已补入所有有效因子，积偏序的逆系数也至多 1。这证明第二种情形的 (90)，并可去掉 $2\epsilon_0$ 的损失。
+
+### 28.2 筛选后内积的代价
+
+按 (79) 及 (90)，在 $I_{a,j}$ 上同一向量的实际范数平方至少为
+$$
+ (Q/B)n^{-2\epsilon_0-o(1)}\sum_d |c_d|^2/d .
+\tag{91}
+$$
+条件 $B D^2/Q\ll n^{-c'}$ 成立，因为 $H^2/Q=n/(AR^2)$。对 $G$ 作 §27 的补全。单个 $C_{d,z}$ 的补全有明确的乘积式。$p^k\parallel d$ 且 $p\in\mathscr P$ 时，该因子变为
+$$
+ C_{p^k,z}(v)+\frac{1_{p\mid v}}{\varphi(p^k)}.
+$$
+其余因子不变。因此 $\widetilde C_{d,z}$ 可展开成 $n^{o(1)}$ 个模 $e$ 的单类，$e\mid d$，每个系数至多 $n^{o(1)}e/d$。
+
+令 $T_{a,d,j}$ 为 $D_a^\alpha$ 在 $I_{a,j}$ 的单位整数上与 $\lambda_+\widetilde C_{d,z_d}$ 的内积。用 $\lambda_+$ 展开，在模 $e$ 的类上再要求 $m\mid v,\ m\le D_0$。相容时得到模 $l=[e,m]$ 的一个类 $b'$。沿用 §26.4 的 $E_{a,l}(b')$。有
+$$
+ d|T_{a,d,j}|^2
+ \ll n^{o(1)} Q
+       \sum_{\substack{e\mid d\\m\le D_0}}\frac e d
+                   E_{a,[e,m]}(b').
+\tag{92}
+$$
+右侧可将每个 $(e,m)$ 中出现的至多 $n^{o(1)}$ 个类分别求和。证明时先对展开项用 Cauchy，再用
+$E_{a,l}(b')\ll Qn^{o(1)}/l$，于是 $(e^2/d)/l\le e/d$。这些类可依赖 $d,z_d$，但不依赖行标签 $r$。对标记选择造成的变化，先对所有共同候选求和，至多付出 $n^{\epsilon_0}$ 倍。
+
+令 $d=e t$。对固定 $t,m$，同一个 $l=[e,m]$ 至多由 $\tau(l)$ 个 $e$ 产生。先对 $a$ 求和，再用 (71) 逐个 $l$ 取最坏类。由于 $\sum_{t\le D}1/t\ll L$ 及 $D_0=n^{o(1)}$，得
+$$
+ \sum_{a,j,d}d|T_{a,d,j}|^2
+      \ll Q B n^{1-c+\epsilon_0+o(1)}.
+$$
+对全部系数用权 $1/d$ 的 Cauchy，除以 (91) 的系数因子，所有标记的这部分投影平方合计至多 $B^2 n^{1-c+3\epsilon_0+o(1)}$。预取 $\epsilon_0<c/10$。
+
+最后如 §27.2 用 (82)–(83) 恢复实际 $\mathcal R$ 的内积。对各个标记的单位范数测试，误差平方之和至多
+$$
+ \ll_N L^{-N}
+ \sum_a\sum_{(v,n)=1}(\lambda_+-1_{\mathcal R})|D_a^\alpha(v)|^2
+ \ll_N n L^{-N},
+$$
+用到了 (85) 第一式。取上确界即 (88)，第二式再对 $a$ 用 Cauchy。这是一族针对实际真素数偏差的多分母联合拟合结果，仍在原始 $\mathcal V$ 的上集上操作。未得到正交补的 PT 上界。
+
+## 29. 2026-12-14 第三次讨论。临界分母上的联合 Gram 估计
+
+本节从 K02b (1)–(6)〔W04877〕 及 K02c §1〔W04878〕 出发，保留实际素数、$z=L^2$ 的原始残差及固定的 $n$。目标是已减去对角的带符号贡献。给出两个可消去的部分。第一个允许所有临界分母共同选择一个低维空间，并将模 $n$ 的特征在每个分母的每个本原特征上分别平移。第二个在反变换后消去一组标记比值，包括标记相同剩余类时的全部非对角项。二者均未控制整个临界带。
+
+### 29.1 H.18 核查及临界分母公式
+
+我核查了 H.18 §§1–4〔W04727〕。其 (3) 中 $h=y/(de)$ 令第二个乘子变为 $he/e'$，故替换大于输入绝对值的测度后，(4) 中的加权误差确实等于用 $\mu_0,\ell$ 各自 Fourier 系数的平方做配对。平均部分的第一变量平移 $d\mapsto de$ 有零均值核，主特征被消去。(7) 的分母采用完整二进素数集的大小，若只保留其中一些配对，仍按这个原分母归一化。应用于 $x=n-rs$ 的真实代表时，原文自由使用的实相位是 $(rs/n)^{it}$。下文在 $x/n=1-rs/n$ 上另用总变差估计，或在已经去掉 $G$ 的 Gram 中直接对整数 $x$ 使用 GRH。这样不需假设两个 Mellin 相位可以自由互换。
+
+沿用 K02c 的 $\mathcal A,K,E,\mathcal K_0,w,D_0$，即 $K=\sqrt A\exp((\log L)^4)$，$\mathcal K_0$ 包含 $K\le k<2K$ 中与 $n$ 互素、无平方因子且 $P^-(k)>L^{B_0}$ 的模数，$B_0$ 固定充分大。$D_0=\sum_{k\in\mathcal K_0}\varphi(k)=A n^{o(1)}$，且 $D_0\gg K^2/\log L$。取
+$$
+G(x)=\sum_{rs=n-x} f(s),\qquad
+\mathcal D=|\mathcal A|\sum_x|G(x)|^2 ,
+$$
+有原始矩形和中央乘积窗口，$x$ 是模 $n$ 的单位，$x\in I$，$|G(x)|\ll1$。$r$ 取真素数，$f$ 是 second.md〔W42040〕 的原始残差。记
+$$
+\mathcal E=\int_{\mathbb R/\mathbb Z}
+          \big(\mathcal T(\theta)-\mathcal D\big)d\theta
+$$
+为 K02b (3) 的有符号积分。设
+$\mathscr I=\{i=(k,\psi):k\in\mathcal K_0,\ \psi\bmod k\ \text{本原}\}$，
+$D_*=|\mathscr I|=(1+O(L^{1-B_0}))D_0$。
+写 $\mathbb E_\chi=\varphi(n)^{-1}\sum_{\chi\bmod n}$。对 $i=(k,\psi)$ 定义
+$$
+\begin{aligned}
+Y_{\chi,i}(t)&=\sum_x G(x)(\chi\psi)(x)(x/n)^{it},\\
+P_{\chi,i}(t)&=\sum_{b\in\mathcal A}(\chi\psi)(b)(b/A)^{it},\\
+W_{\chi,i}(t,u)&=P_{\chi,i}(t)\overline{P_{\chi,i}(u)}
+                 -\sum_{b\in\mathcal A}(b/A)^{i(t-u)} .
+\end{aligned}
+$$
+令 $h_\lambda(t)$ 为紧支撑光滑截断的 $e(\lambda y)$ 对 $\log y$ 的 Fourier 变换，取截断在所用 $y=bx/(An)$ 的范围为 1，并约定反演为 $\int h_\lambda(t)y^{it}dt$。在 $|\lambda|\le1$ 时各阶衰减一致。以下用符号
+$$
+\mathscr M[H]=
+ \int w(\lambda) \iint h_\lambda(t)\overline{h_\lambda(u)}
+          H(t,u)\,dt\,du\,d\lambda ,
+$$
+其中 $|t|,|u|\le n^{10}$，尾项均小于任意固定负幂。于是
+$$
+\boxed{\quad
+\mathcal E=
+\mathscr M\left[
+ \frac1{D_0}\sum_{i\in\mathscr I}\frac{k}{\varphi(k)}
+      \mathbb E_\chi 1_{\chi\ne1}\,
+        W_{\chi,i}(t,u)Y_{\chi,i}(t)\overline{Y_{\chi,i}(u)}
+        \right]
+   +O(n A L^{-8+o(1)}).
+\quad}
+\tag{93}
+$$
+同一式可将 $\mathscr I$ 改为所有 $(k,\psi)$，包括非本原特征，并把 $k/\varphi(k)$ 改为 1。以下两个应用分别使用这两个形式。
+
+为证此式，先用 K02c (1)、(4)–(5)。$k$ 的主特征和模 $n$ 的主特征要分开。模 $n$ 的主特征已由该文 §1.2 处理。对非主 $\chi$，删去 $(x,k)>1$ 的点，所删向量的平方和至多
+$O(n\sum_{p\mid k}1/p)\ll nL^{1-B_0}$。
+用该文 (5) 及 Cauchy 控制交叉项，取 $B_0$ 足够大，此步至多损失 $O(n A L^{-20})$。对剩余 $x$ 及 $b$ 均有 $(bx,k)=1$。在模 $k$ 的单位群上展开原相位 $e_k(j\bar n b x)$，对所有单位 $j$ 作正交。于是每个 $\psi$ 在归一化为 $1/D_0$ 的求和中系数为
+$|\tau(\bar\psi)|^2/\varphi(k)$。
+本原时正是 $k/\varphi(k)$。因 $k$ 无平方因子，其他特征的系数至多 $k/\varphi(k)\ll1$，数量至多 $\varphi(k)O(L^{1-B_0})$。对非主 $\chi$，GRH 和 $x$ 上的 Parseval 给每个 $(k,\psi)$ 的代价至多 $O(n A L^C)$，所以略去其他特征或改成全部特征等权均只需 $O(n A L^{-20})$ 误差。
+
+最后将对角从每个模平方中精确减掉。对固定 $\psi,b$ 若先包含所有 $\chi$，则按 $x$ 的互异单位代表作 Parseval，对角正是 $\sum_{(x,k)=1}|G(x)|^2$。补入的 $\chi=1$ 在每个固定 $k,b$ 上对所有 $\psi$ 的平均费用至多
+$$
+ \frac1{\varphi(n)}\sum_{c\bmod k}^{*}
+    \left|\sum_{x\equiv c\bmod k}G(x)e(\lambda b x/(An))\right|^2
+   \ll \frac{n^{1+o(1)}}k .
+$$
+所删非单位点及权重的误差仍为 $O(n A L^{-20})$，故上述减法恢复 $\mathcal D$ 到所需精度。分离两侧 Mellin 变量即得 (93)。特别地，$W$ 的负项在后文始终保留。
+
+### 29.2 允许逐个坐标平移模 $n$ 的特征
+
+对每个 $i=(k,\psi)\in\mathscr I$ 各自任取一个模 $n$ 的特征 $\tau_i$、实数 $|t_i|\le n^{C_0}$，$C_0$ 固定。则有
+$$
+\boxed{\quad
+ \mathbb E_\chi\left|\sum_{i\in\mathscr I} c_i
+                  Y_{\chi\tau_i,i}(t_i)\right|^2
+       \ll n\sum_{i\in\mathscr I}|c_i|^2 .
+\quad}
+\tag{94}
+$$
+可对每个坐标分别把 $x$ 再限于任意子区间。证明先在 $\chi$ 上用 Parseval，再用 $|G(x)|\ll1$，将左侧上界为常数倍
+$$
+ \sum_{\substack{x\in I\\(x,n)=1}}
+ \left|\sum_i c_i 1_{I_i}(x)
+          \tau_i(x)\psi_i(x)(x/n)^{it_i}\right|^2 .
+$$
+对角至多 $n$ 乘系数平方和。两个不同坐标的乘法特征之商在共同模数 $n[k_i,k_j]$ 上非主。事实上 $k_i,k_j$ 都与 $n$ 互素，且所用的本原 $\psi_i,\psi_j$ 若在提升后相同，则其导子与本原特征都相同。于是模 $n$ 的任意特征都无法抵消这部分差异。对普通整数的非主特征和用 GRH，包括高度 $|t_i-t_j|\le2n^{C_0}$ 的实扭曲，得到每个非对角项 $O(n^{1/2+o(1)})$，可用 H.3 §2〔W04662〕 的证明。每行有 $D_*\ll K^2\ll n^{1/2-\delta/2}$ 项，故总非对角算子范数有幂次节省。这证明 (94)。特别注意，在使用自由的 $(x/n)^{it_i}$ 时，真素数权 $G(x)$ 已由 Parseval 去掉。
+
+把 (93) 中每个坐标的 $\chi$ 独立换成 $\chi\tau_i$，包括指示 $1_{\chi\tau_i\ne1}$。此重排不改变任何一项的总和。视
+$$
+ \mathbf Y(t)=(Y_{\chi\tau_i,i}(t))_{\chi,i}
+$$
+为从 $\ell^2(\mathscr I)$ 到 $L^2(\chi,\mathbb E_\chi)$ 的矩阵。设 $P_t,Q_t$ 分别是在行空间和列坐标空间中的任意正交投影，秩至多 $r$，可依赖全部实际数据和 $t$。随实参数的选择只须可测。可以把 (93) 两侧的 $\mathbf Y$ 同时换成
+$$
+             (1-P_t)\mathbf Y(t)(1-Q_t)
+\tag{95}
+$$
+及在 $u$ 处的相应值，所造成的额外误差至多
+$$
+            O\!\left(n A L^C \sqrt{r/D_*}\right).
+\tag{96}
+$$
+事实上由 (94)，矩阵算子范数为 $O(\sqrt n)$，归一化的 Hilbert–Schmidt 范数至多 $O(\sqrt{n D_*})$，两个被删部分的后一范数均至多 $O(\sqrt{nr})$。非主 $\chi\tau_i$ 时，由 K02b (5) 有 $|W_{\chi\tau_i,i}|\ll A L^C$，于是 Cauchy 及 $h_\lambda$ 的一致可积性给 (96)。例如可按实际矩阵选取最大的 $D_* n^{-\epsilon}$ 个奇异方向，用任意相近或线性相关的向量张成的空间也适用。也可取 $r=D_*L^{-C'}$，只须 $C'$ 比 (96) 中固定常数充分大。
+
+这是对**全体分母一起**的估计，不要求给各个分母分摊秩，也不要求不同分母的特征平移相同。它没有对每个 $\chi$ 分别任选一个新的列坐标子空间。矩阵左、右投影及逐坐标的特征平移是这里明确允许的操作。
+
+### 29.3 同剩余类的全部非对角标记及稀疏的比值集
+
+这次对 (93) 用全部 $\psi$ 及等权版本，直接考察原始 $Y$。对每个 $k$ 令
+$$
+\begin{aligned}
+Y_{\chi,k,c}^0(t)
+  &=\sum_{x\equiv c\bmod k}G(x)\chi(x)(x/n)^{it},\\
+W_{\chi,k,\rho}^0(t,u)
+  &=\sum_{\substack{a,b\in\mathcal A,\ a\ne b\\b\equiv\rho a\bmod k}}
+       \chi(b/a)(b/A)^{it}(a/A)^{-iu}.
+\end{aligned}
+$$
+此处 $\rho$ 及 $c$ 在模 $k$ 的单位群上，$\chi(b/a)$ 表示模 $n$ 的单位比值。按 $\psi$ 正交，(93) 中每个 $k$ 的表达式为 $\varphi(k)/D_0$ 乘
+$$
+ \mathbb E_\chi 1_{\chi\ne1}
+ \sum_{\rho\bmod k}^{*} W_{\chi,k,\rho}^0(t,u)
+    \sum_{c\bmod k}^{*}
+       Y_{\chi,k,c}^0(t)\overline{Y_{\chi,k,\rho c}^0(u)} .
+\tag{97}
+$$
+特别地，$\rho=1$ 时仍须严格限制 $a\ne b$。
+
+对每个 $k$，任取不随 $\chi$ 改变的 $m$ 个比值组成的集合 $\mathcal S_k$，允许依赖实际数据及 $t,u$。将 (97) 限于这些比值，并在每个 $\chi,\rho,c$ 的项上再乘任意模长不超过 1 的系数。其绝对值至多
+$$
+ \boxed{\qquad n^{1+o(1)} A(1+|t|)^C(1+|u|)^C\,m/\sqrt k.\qquad}
+\tag{98}
+$$
+故 $m\le k^{1/2-\epsilon}$ 对实际 (93) 给出幂次小量，特别包括全部 $a\equiv b\bmod k$ 的非对角贡献。这种消去是按实际 $n$ 上的所有标记和残差得到的，未将模 $n$ 下的等式当作整数等式。
+
+先证两个输入。其一，$a,b$ 为不同素数且 $4A^2<n$，故 $b/a\bmod n$ 对全部有序对互异。Parseval 立即给出
+$$
+      \mathbb E_\chi|W_{\chi,k,\rho}^0(t,u)|^2
+ \le \#\{a,b\in\mathcal A:b\equiv\rho a\bmod k\}
+ \ll A^2/k.
+\tag{99}
+$$
+这里去掉对角不可省，否则 $\rho=1$ 将有一个模 $n$ 的重频率。其二，对每个非主 $\chi$ 有
+$$
+       \sum_{c\bmod k}|Y_{\chi,k,c}^0(t)|^2
+            \ll n^{1+o(1)}(1+|t|)^C .
+\tag{100}
+$$
+此处故意在所有剩余类上求和。为证，设 $g=(n-x,k)=(s,k)$，因 $r$ 为真素数且 $r>k$。令 $s=g s'$，则 $r s'$ 在模 $k/g$ 的单位类中。对固定 $g$，$c\bmod k$ 与 $rs'\bmod k/g$ 的类互相决定。按模 $k/g$ 的特征 $\eta$ 作 Parseval，只需证明每个相关和
+$$
+  \sum_{r,s'} 1_{\mathbb P}(r) f(g s')
+           (\chi\eta)(r s') (1-rg s'/n)^{it}
+          1_{\rm windows}
+       \ll (n/g)^{1/2}n^{o(1)}(1+|t|)^C .
+\tag{101}
+$$
+所去掉的 $\chi(-g)$ 是单位常数。$\chi\eta$ 总是非主，因为 $(k,n)=1$。对中央窗口上的 $(1-rg s'/n)^{it}$ 先分部求和，付出 $O(1+|t|)$，剩下的 $rg s'$ 区间由 H.18 §2〔W04727〕 中半整数端点的对数 Fourier 展开分离，费用为对数幂。于是 $r$ 上由 GRH 得 $O(\sqrt R n^{o(1)})$。若 $g=1$，$s'$ 的素数部分同理。若 $g>1$ 则 $g\le k\ll S$，已无真素数部分。模型乘原来的单位限制，若 $(g,W)>1$ 则为零，否则按 $W$ 的约数容斥，对 $s'$ 使用带实扭曲的非主普通特征和。这里 $W=\prod_{p\le L^2}p$，
+$\sum_{d\mid W}d^{-1/2}\le\exp(O(L/\log L))=n^{o(1)}$，
+所以费用至多 $(S/g)^{1/2} n^{o(1)}$。对数分母用分部求和。因此 (101) 成立，对 $g\mid k$ 求和得 (100)。结合 (99)、(100)，先在 $c$ 上再在 $\chi$ 上用 Cauchy，对 $m$ 个 $\rho$ 求和，即得 (98)。所有 $t,u$ 的多项式费用由 $\mathscr M$ 中的快速衰减吸收。
+
+(96) 和 (98) 是对同一个未压缩公式的两个独立估计。若要同时删去两者，需要另外控制交叉项。本节没有用其中一个作用于另一个已经改变过的数组。原始临界带中高秩且占用许多标记比值的带符号贡献仍未证明小于 $o(n A\Sigma(n)^2/L^7)$。
+
+## 30. 2026-12-14 可随 $\chi$ 选择的剩余比值
+
+以下把 (98) 的固定集合改成**看见 $\chi$ 后逐行选择**。在直接范围取略大的分母即可得到幂次节省。仍是同一真素数输入和同一减去对角的积分，不必引入其他真素数变量。先记录允许的分母变化。
+
+### 30.1 宽度不动，增大分母
+
+将 (93) 的分母取成下列任意一档，$c_0>0$ 固定，
+$$
+       \sqrt A\exp((\log L)^4)\le K\le A n^{-c_0}.
+\tag{102}
+$$
+保持实偏移 $\lambda/A$、$L^{B_0}$ 的粗糙度及所有归一化不变，仅在 $D_0$ 和求和集的定义中替换 $K$。公式 (93) 及其全部特征版本、(97)–(101) 继续成立。事实上 K02c §1.1〔W04878〕 的格点证明直接取 $E=K/\sqrt A$。短向量的排除界是 $E^{-1}L^{-B'}$，对应的原大弧仍截止于 $\sqrt A/L^{B'}$，与 $K$ 无关。基向量坐标上限 $O(EL^{B'})$ 变大时，那里的约数截断误差和大素数误差按 $E^2$ 归一化后并未增加。该文 §1.2 的主特征代价含 $E^{-2}$ 或 $1/k$，且 $k<A,r$ 及多项式模数条件都满足。故其 (1) 适用。(93) 的全部推导及 (100) 的 $r>k$ 也都保留。这里没有把 (94) 原封不动地用于 $K^2\ge\sqrt n$。
+
+### 30.2 同比值的四次矩
+
+每个 $k$ 上对任意实 $t,u$ 有
+$$
+ \boxed{\qquad
+   \mathbb E_\chi\sum_{\rho\bmod k}^{*}
+      |W_{\chi,k,\rho}^0(t,u)|^4
+   \ \ll\ n^{o(1)}\,\frac{A^4}{k}
+                      \left(1+\frac{A^4}{n k}\right).
+ \qquad}
+\tag{103}
+$$
+这里可以在标记对 $(a,b)$ 上再乘任意不依赖 $\chi$、模长至多 1 的权重。关键是先用固定前两对的行列式，而非把四对的八个素数仅按总积重排。
+
+对左侧作正交。固定前两对 $(a_1,b_1),(a_2,b_2)$，记 $X=b_1 b_2,\ Y=a_1 a_2,\ g=(X,Y)$。每对都有 $a_i\ne b_i$ 且 $b_i\equiv\rho a_i\bmod k$。后两对形成 $X'=b_3 b_4,\ Y'=a_3 a_4$，须有
+$$
+             XY'-YX'\equiv0\pmod{nk}.
+$$
+模 $n$ 来自正交，模 $k$ 来自两边都是同一 $\rho$ 的平方。$g$ 与 $nk$ 互素。除以 $g$ 后，左侧是系数互素的线性式，绝对值 $\ll A^4/g$，所以可能的 $nk$ 倍数有 $O(1+A^4/(gnk))$ 个。每个右端，$(X',Y')$ 沿一条步长向量 $(X/g,Y/g)$ 的格线，落在所用 $O(A^2)$ 尺度方盒内共有 $O(g)$ 个点。每点至多有四种素数重排。因此对这两对的费用为
+$$
+                        O(g+A^4/(nk)).
+\tag{104}
+$$
+
+由 (99) 的计数，前两对的总数在对 $\rho$ 求和后至多 $O(A^4/k)$。还需验证 $\sum g\ll A^4 n^{o(1)}/k$。若 $g>1$，必须有 $b_1=a_2$ 或 $b_2=a_1$。只发生一种时，先选该公用标记和另一独立标记，它们已决定 $\rho$，剩余标记落在唯一的一类。共 $O(A^3/k)$ 种，且 $g\ll A$。两种同时发生时，两对互逆，故 $\rho^2=1\bmod k$。这样的 $\rho$ 不超过 $2^{\omega(k)}$ 个，每个至多 $O(A^2/k)$ 对，$g\ll A^2$。这里用到 $k$ 为奇且无平方因子。由 (104) 即得 (103)。这个 $g$ 项的处理也包括两对完全相同所可能造成的重复，不要求所有四对彼此不同。
+
+### 30.3 带符号公式中的逐行选择
+
+在 (97) 对各个 $\chi,k,t,u$ **分别**选取任意至多 $m$ 个剩余比值，且允许在这些项的每个 $c$ 上再乘任意模长不超过 1 的系数。所选总贡献在 $\mathscr M$ 积分并以原权平均 $k$ 之后至多
+$$
+   \boxed{\quad n^{1+o(1)} A\,
+        m^{3/4}\left(\frac1K+\frac{A^4}{nK^2}\right)^{1/4}.\quad}
+\tag{105}
+$$
+因为每个 $\rho$ 上按 $c$ 用 Cauchy 和 (100) 即得 $n^{1+o(1)}(1+|t|)^C(1+|u|)^C$ 的界。对所选 $\rho$ 用 Hölder，继而对 $\chi$ 用 Hölder 和 (103)，得到 (105)。只需筛选可测。条件
+$$
+     m^3\le n^{-c_1}\min(K,n K^2/A^4),\qquad c_1>0,
+\tag{106}
+$$
+给出幂次节省。特别对 $A\le n^{1/2-\delta}$，可取 $K=A n^{-\delta/4}$，此时 $n K^2/A^4\ge n^{3\delta/2}$。按需先减小固定的 $\delta$，例如保证 $\delta<1/10$，则 $m=\lfloor n^{\delta/4}\rfloor$ 适用。这是完整直接范围上的逐行排除。若限定 $K=\sqrt A\exp((\log L)^4)$，则 (105) 的第二项内部为 $(A^3/n)\exp(-2(\log L)^4)$，在 $A$ 超过 $n^{1/3}$ 固定幂次时还不足以给出这种逐行排除。
+
+对于给定集合用 (98) 往往更强。这里新允许的情形例如每个 $\chi$ 按实际内积或 $|W^0|$ 排名，分别消去最大的 $m$ 个比值。估计适用于原 $(97)$ 的带符号项，故保留负对角的方式没有变化。剩下的稠密比值仍需新估计。
+
+## 31. 2026-12-14 已减对角的标记矩阵和两侧乘积的低秩部分
+
+(95) 直接作用在每一侧的 $Y$ 上。这里处理两侧相乘**以后**依赖 $\chi$ 和全部 $(k,\psi)$ 的矩阵，因而包括各侧本身满秩、相乘后出现低秩结构的情形。采用 (102) 全范围。记 $D=D_*\asymp D_0=K^2 n^{o(1)}$，行空间为 $L^2(\chi,\mathbb E_\chi)$，列坐标空间为 $\ell^2(\mathscr I)$，后者用计数测度。每个 $i$ 分别任选模 $n$ 的 $\tau_i$，其中允许主特征。置
+$$
+ \begin{aligned}
+ \mathbf W_{\chi i}&=W_{\chi\tau_i,i}(t,u),\\
+ \mathbf S_{\chi i}&=
+    \frac{k}{\varphi(k)}1_{\chi\tau_i\ne1}
+       Y_{\chi\tau_i,i}(t)\overline{Y_{\chi\tau_i,i}(u)} .
+ \end{aligned}
+$$
+于是 (93) 内部为 $D_0^{-1}\langle \mathbf W,\overline{\mathbf S}\rangle_{\rm HS}$。注意不使用主特征 GRH 上界，排除主特征的指示放在 $\mathbf S$ 一侧。
+
+### 31.1 有理数大筛和任意平移
+
+记 $d\mid n$ 满足所有 $\tau_i$ 都来自同一个模 $n$ 的固定特征乘以模 $d$ 特征的提升。总可取 $d=n$，而不平移时取 $d=1$。有
+$$
+ \boxed{\quad
+    \|\mathbf W\|_{\rm op}^2
+       \ll n^{o(1)}(A^2+\min(d,A)K^2).
+ \quad}
+\tag{107}
+$$
+特别 $K=\sqrt A\exp((\log L)^4)$ 时，对**任意** $\tau_i$ 右边均为 $A^2 n^{o(1)}$。若 $K$ 更大，$d\le A^2/K^2$ 也能得到此界。
+
+第一证法给 $A^2+ A K^2$ 这一支。按模 $n$ 的比值互异，
+$$
+ \|\mathbf W c\|_2^2
+ =\sum_{a\ne b\in\mathcal A}
+   \left|\sum_{i\in\mathscr I} c_i(\tau_i\psi_i)(b/a)\right|^2 .
+\tag{108}
+$$
+此处实相位在外层每个有序对上模长为 1 并且与 $i$ 无关。右侧作为 $c$ 的二次型，其对角项 $\ll A^2$。非对角项 $i,j$ 为
+$$
+  \left|\sum_{a\in\mathcal A}
+       (\tau_i\psi_i)\overline{(\tau_j\psi_j)}(a)\right|^2
+        -|\mathcal A| .
+$$
+同 (94)，特征之商非主，故真标记 GRH 给绝对值 $\ll A L^{O(1)}$。行和界即得。
+
+第二证法给 $A^2+dK^2$ 这一支。先在 (108) 中去掉公共特征。对 $ab$ 作有界个二进切分，$ab\asymp A^2$，并且因 $a\ne b$ 为素数而 $(a,b)=1$。使用 [M. P. Young 定理 1.1 的 (1.3)、(1.6)](https://arxiv.org/pdf/2208.03358#page=2)，该文的辅助模数取 $d$，变动本原导子为 $k$，与 $d$ 互素，$T=2$。固定实频率零的形式可先在原大筛端对
+$$
+     F_{\psi,\xi}(v)=
+           \sum_{a,b}\alpha_{a,b}(\psi\xi)(b/a)(b/a)^{i(v-1)},
+                 \qquad 1\le v\le2
+$$
+用 $|F(1)|^2\ll\int_1^2(|F|^2+|F'|^2)$，再用两次定理，因 $|\log(b/a)|\le\log 2$。这里 $\xi$ 遍历模 $d$ 的全部特征，定理的微分系数与频率平移均只改变 $\alpha_{a,b}$。最后对固定频率版本作对偶，在每个本原 $\psi_i$ 处仅保留所需的一个 $\xi_i$ 即得 (108) 的第二界。此步所需的互素条件正是通过删去同标记项保证的。
+
+### 31.2 对两侧乘积一起作数据依赖的投影
+
+设 $P,Q$ 分别是行空间和列坐标空间中的任意正交投影，秩均至多 $r$，可依赖全部实际素数和及 $t,u$。有
+$$
+ \boxed{\quad
+ \mathcal E=
+  \mathscr M\!\left[\frac1{D_0}
+       \left\langle\mathbf W,
+                \overline{(1-P)\mathbf S(1-Q)}
+       \right\rangle_{\rm HS}\right]
+ + O(n A L^{-8+o(1)})
+ + O\!\left(n^{1+o(1)}A
+      \sqrt{\frac rK\left(1+\frac{\min(d,A)K^2}{A^2}\right)}\right).
+ \quad}
+\tag{109}
+$$
+证明注意 (100) 和模 $k$ 的 Parseval 给每个 $\chi\tau_i\ne1$ 时
+$$
+ |Y_{\chi\tau_i,i}(t)|^2\ll n^{1+o(1)}K(1+|t|)^C .
+$$
+另一方面每个 $i$ 按模 $n$ 的 $\chi$ 作 Parseval，给
+$\mathbb E_\chi |Y_{\chi\tau_i,i}(u)|^2\ll n$。故
+$$
+                \|\mathbf S\|_{\rm HS}
+          \ll n^{1+o(1)}\sqrt{K D}(1+|t|)^C .
+$$
+被删矩阵为 $P\mathbf S+(1-P)\mathbf S Q$，秩至多 $2r$，Hilbert–Schmidt 范数不比原矩阵大。将其核范数按奇异值 Cauchy 估为 $\sqrt{2r}$ 倍这一范数，再与 (107) 配对，除以 $D_0$ 并积分得 (109)。
+
+直接推论是在临界分母上，逐坐标任意平移后，先将 $\chi$ 依实际乘积分成至多 $K n^{-c}$ 个组，再把各个 $(k,\psi)$ 的乘积在每组上用该组的均值代替，所得部分均可消去，$c>0$ 固定。这种分组不能逐坐标重新选择，但可由全部数据共同决定。也可以用平均以外的任意 $r$ 维最小二乘拟合，例如按乘积矩阵最大的奇异方向同时选取行列子空间。若取 (102) 的较大分母而不平移，仍能消去秩至多 $K n^{-c}$ 的部分。
+
+更一般地，不要求删去的矩阵是投影，只要它的核范数至多
+$$
+            \frac{n D_0 n^{-c}}
+                  {\sqrt{1+\min(d,A)K^2/A^2}}
+$$
+并允许乘上 $(1+|t|+|u|)^C$ 即可。该结论由同一证明直接得到。
+
+### 31.3 与逐行选择同时使用
+
+对同一公式同时使用 (105) 和 (109) 可以采用下面较小的秩预算，避免把 (100) 误用于已经投影的乘积。取公共平移 $\tau_i=1$。给定每个 $\chi,k,t,u$ 至多 $m$ 个 $\rho$ 的名单 $\mathcal S_{\chi,k}$。将 (97) 的 $W^0_{\chi,k,\rho}$ 换成
+$1_{\rho\notin\mathcal S_{\chi,k}} W^0_{\chi,k,\rho}$。回到全部 $\psi$ 的形式即将该行的 $W$ 换成
+$$
+               W'_{\chi,i}=
+          W_{\chi,i}-
+             \sum_{\rho\in\mathcal S_{\chi,k}}
+                    W_{\chi,k,\rho}^0\,\psi_i(\rho).
+$$
+这里不额外乘随 $c$ 变化的系数。由 (103)、(105) 的证明，
+$$
+ \mathbb E_\chi\max_{i:\,k_i=k}|W'_{\chi,i}-W_{\chi,i}|^2
+       \ll A^2 n^{o(1)}m^{3/2}
+                     \left(\frac1K+\frac{A^4}{nK^2}\right)^{1/2}.
+$$
+因此令
+$\Delta=m^{3/4}(K^{-1}+A^4/(nK^2))^{1/4}$，在本原坐标上有
+$\|\mathbf W'-\mathbf W\|_{\rm op}\le\|\mathbf W'-\mathbf W\|_{\rm HS}
+\ll A n^{o(1)}\sqrt D\,\Delta$。对原始乘积的稀疏差额已由 (105) 估计。把该差额从全部特征版本换至 (93) 的本原加权版本也只需 $O(n^{1+o(1)} A\Delta)$，因为对每个非主 $\chi$ 有
+$$
+       \sum_{\psi\bmod k}|Y_{\chi,(k,\psi)}(t)
+                            \overline{Y_{\chi,(k,\psi)}(u)}|
+              \ll k n^{1+o(1)}(1+|t|+|u|)^C
+$$
+由 (100) 及 Parseval 立即得出。对投影差额用上一段算子范数会产生 $O(n^{1+o(1)} A\sqrt{r K}\Delta)$ 的误差。
+
+在只用这条 Hilbert–Schmidt 界时，交叉项的预算可能已太大。若目的是同时去掉两种已知结构，可以改为把 (109) 的拟合**先在乘积中减去**，而在稀疏比值项上把拟合补回，即精确保留交叉项。另一种确能省去交叉项的情形在下一段给出。
+
+取 $P$ 为任意分组的组内平均投影，$Q=0$，并要求 $\chi=1$ 自成一组。对 $\mathbf S$ 上的每个 $k$，上述按 $\psi$ 求绝对值的行和界在作组内平均后不变。故对 $P\mathbf S$ 直接使用同一行和界，稀疏差额成本仍为 $O(n^{1+o(1)} A\Delta)$。于是用 $\mathbf W'$ 替换 (109) 内的 $\mathbf W$，在 $d=1$ 且 $Q=0$ 的本段情形下，除原先误差仅多出这一个成本。这允许在 (106) 和 $r\le K n^{-c}$ 下同时做逐行选择和按全部数据分组。这里仍未得到对剩余矩阵的整体带符号收缩。
+
+## 32. 2026-12-14 临界分母上由实际标签决定的比值权重
+
+本节回到 $K=\sqrt A\exp((\log L)^4)$。即使 $A>n^{1/3}$ 有固定幂次余量，仍可允许一类**依赖于 $\chi$ 的比值加权**，包括由实际 $s$、$r$、标记或一般有理数特征和产生的权重。证明直接对 $W_{\chi,k,\rho}^0$ 与见证该比值的特征和的乘积作二次矩。$Q=n/A$ 仍为原公共长标签的尺度。
+
+### 32.1 一个乘积二次矩
+
+固定 $k$ 如 (102)、$\rho\in U_k$。取正整数 $c,d$ 组成的既约正分数 $c/d$，满足
+$$
+   c\asymp C,\quad d\asymp D',\qquad
+   C D'\le B,\qquad (cd,n)=1,\quad(d,k)=1,\qquad
+   c\equiv z d\bmod k ,
+\tag{110}
+$$
+其中 $z$ 任意，不要求为单位。令 $B\le n^{C_1}$ 且 $C_1$ 固定。系数 $\alpha_{c,d}$ 任意，记
+$$
+             V(\chi)=\sum_{c,d}\alpha_{c,d}\chi(c/d).
+$$
+则
+$$
+ \boxed{\quad
+ \mathbb E_\chi |W_{\chi,k,\rho}^0(t,u)V(\chi)|^2
+    \ll n^{o(1)}
+        \frac{A^2}{k}\left(1+\frac{A^2B}{n k}\right)
+                      \sum_{c,d}|\alpha_{c,d}|^2 .
+ \quad}
+\tag{111}
+$$
+各标记对上允许任意模长至多一的附加系数，但与 $\chi$ 无关。若 $d=1$，则 $c\le B$ 无需二进切分，且 $n^{o(1)}$ 可换为常数。一般情形允许 $cd\le B$，由二进切分和 Cauchy 仍得 (111)。若不限制 $c,d$ 的模 $k$ 条件，也有将括号改为 $1+A^2 B/n$ 的同类估计。
+
+展开左边并在 $\chi$ 上正交。固定一个 $(a,b,c,d)$，$b\equiv\rho a\bmod k,\ a\ne b$。与 $(a',b',c',d')$ 的碰撞满足
+$$
+             b c\,a'd' - a d\, b'c'=j n k,\qquad
+             |j|\ll J:=A^2B/(nk) .
+\tag{112}
+$$
+因为模 $n$ 的条件来自正交，模 $k$ 的条件只需两边使用同一 $\rho,z$。即使 $z$ 是非单位，后者仍成立。设
+$$
+    g=(bc,ad)=a^{1_{a\mid c}}b^{1_{b\mid d}} .
+$$
+这个等式使用 $(c,d)=(a,b)=1$。因 $a,b$ 均与 $nk$ 互素，必有 $g\mid j$。固定 $j$ 后，$a'd'$ 在模 $ad/g$ 下落在一个确定的剩余类，且 $a'd'\asymp AD'$，故至多有 $O(g)$ 个可能值。每个值固定后 $b'c'$ 唯一，两种分解各只有 $O(1)$ 种，因为 $a',b'$ 必须是固定正幂尺度的素因子。于是 $j\ne0$ 的全部贡献对该四元组至多 $O(J)$。这里是真标记提供了有界重数。
+
+当 $j=0$ 时，有两种界。上面的同余式给 $O(g)$，另一方面每个 $(a',b')$ 至多确定一个既约 $c'/d'$，所以也有 $O(A^2/k)$。固定 $(c,d)$ 后按 $(a,b)$ 求和，得到
+$$
+ \sum_{a\ne b,\ b\equiv \rho a\bmod k}
+                       \min(g,A^2/k)\ll A^2/k .
+$$
+事实上 $g=1$ 时直接计数，仅 $a\mid c$ 或仅 $b\mid d$ 时，相应标记有 $O(1)$ 种，另一标记有 $O(A/k)$ 种，每次 $g\ll A$。若同时整除则标记对有 $O(1)$ 种，采用第二界。这样每个固定 $(c,d)$ 的总碰撞行和为 $O((A^2/k)(1+J))$。用
+$2|\alpha_{c,d}\alpha_{c',d'}|\le|\alpha_{c,d}|^2+|\alpha_{c',d'}|^2$
+并利用对称性即证 (111)，事实上单一二进盒也只需常数。若 $d=1$，则 $a'd'=a'$，不必限制 $c$ 的下界。若取消模 $k$ 的条件，只将 (112) 的右边换成 $j n$，模 $n$ 推导完全相同。
+
+### 32.2 对原始带符号式的作用
+
+对每个 $k,\rho$ 给出若干 (110) 的多项式 $V_{\rho,j}$，每一个的 $z$ 可以任取，其系数可由全部数据选定。不同 $j,\rho$ 的区间、剩余类和权重无需相同。令
+$$
+         \sum_{\rho,j}\sum_{c,d}|\alpha_{\rho,j;c,d}|^2\le m .
+$$
+在 (97) 的各个 $\chi,\rho,c_0$ 项上，允许附加任意依赖实际数据的权重 $H_{\chi,\rho,c_0}$，只要求
+$$
+                |H_{\chi,\rho,c_0}|
+             \le\sum_j |V_{\rho,j}(\chi)|^2.
+\tag{113}
+$$
+这里 $c_0$ 是 (97) 中 $x$ 的剩余类，避免与 (110) 的分子混用。若 $B\le Q$，则这些项在原 $\mathscr M$ 及 $k$ 归一平均下的总成本至多
+$$
+ \boxed{\quad
+          n^{1+o(1)} A\,m\left(
+                    \frac1{\sqrt K}+
+                    \frac{A\sqrt B}{\sqrt n K}\right).
+ \quad}
+\tag{114}
+$$
+尤其原始临界 $K$ 使括号不超过 $K^{-1/2}+\sqrt{B/Q}$。在证明中，$B\le Q=n/A$ 保证
+$B/(nk)\ll1$。所以 (110) 的单盒内按模 $n$ 取比值互异，因如有相等则 $c d'-d c'$ 被 $nk$ 整除，而其大小 $O(B)<nk$。既约性使两对相同。故 $\mathbb E_\chi |V_{\rho,j}(\chi)|^2=\sum|\alpha_{\rho,j;c,d}|^2$。在 $cd\le B$ 的多盒情形可按盒分开，至多损失对数幂。按 $c_0$ 用 (100)，再按 $\chi$ 对
+$$
+        \mathbb E_\chi |W^0_{\chi,k,\rho}|\,|V_{\rho,j}(\chi)|^2
+         \le \big(\mathbb E_\chi |W^0_{\chi,k,\rho}V_{\rho,j}|^2\big)^{1/2}
+             \big(\mathbb E_\chi |V_{\rho,j}|^2\big)^{1/2}
+$$
+用 (111)，求和得到 (114)。也可将 (113) 右边换成
+$\sum_j |V_{\rho,j}(\chi)T_{\rho,j}(\chi)|$，其中 $T$ 完全任意，满足
+$\mathbb E_\chi\sum_{\rho,j}|T_{\rho,j}(\chi)|^2\le m$。这由同一 Cauchy 在全部 $(\chi,\rho,j)$ 上直接给出。
+
+举例，逐个 $\rho,j$ 可用真长臂上的任意线性观测
+$$
+           V_{\rho,j}(\chi)=
+                \sum_{\substack{s\asymp S,\ (s,n)=1\\
+                                 s\equiv z_{\rho,j}\bmod k}}
+                     \alpha_{\rho,j;s} f(s)\chi(s) .
+$$
+这包括各自任选的区间、真素数、模型、原残差或任意实相位，按乘入 $f$ 后的系数平方和计预算。同样可用 $r$ 或 $a$ 上的任意和。由于 $S/Q=A/R\ll n^{-\eta}$，取 $B\asymp S$，则 (114) 对
+$m\le n^{-\epsilon}\min(\sqrt K,\sqrt{R/A})$ 有幂次节省。此时可以看过 $\chi$ 后分别选取全部满足 $\sum_j|V_{\rho,j}(\chi)|^2\ge1$ 的比值，再在这些项上任意加权到模长 1。集合可随 $\chi$ 变动，且其并集可占满全部比值。这里限制的是生成该选择所用特征和的总系数平方和，并非对每行选择的比值个数作先验限制。这个估计补充了 (98) 和 (105)，尚未控制没有这样选择条件的全部 $\rho$。
+
+## 33. 2026-12-14 临界带中的仿射变换和实际短标签的逐项选择
+
+本节将 (111) 用在带符号式的**一整族比值**上。每个真实短素数 $r$ 可以有不同的标记比值 $\rho=b/a\bmod k$。因此即使每个 $r$ 只用一个比值，合在一起也可能用到全部比值。估计还允许在看见 $\chi$ 后按 $r\bmod k,\rho$ 分别改变符号。相应的逐项绝对值估计不能直接通过模 $n$ 正交来数整数等式。
+
+### 33.1 陈述和范围
+
+取 (97) 及其 $\chi\ne1$ 的原始归一化。每个 $k$ 取一张表
+$\Gamma\subset U_k\times U_k$，写 $\ell=(z,\rho)$。对各个 $\ell$ 分别指定任意真素数子集
+$\mathcal R_\ell\subset\{r\text{ 原短标签}: r\equiv z\bmod k\}$。
+定义两个上限
+$$
+ D=\max_{z}\#\{\rho:(z,\rho)\in\Gamma\},\qquad
+ m=\max_{r}\#\{\ell:r\in\mathcal R_\ell\}.
+$$
+空项可去掉。记 $Y^0_{\chi,k,c;\ell}$ 为把 (97) 第一臂的 $Y^0_{\chi,k,c}$ 限于 $r\in\mathcal R_\ell$ 所得的量。还可给这些 $r$ 分别附加任意固定模长不超过 1 的权重。所用的表、短素数子集和固定权重可以依赖 $k,t,u$ 及所有实际数据，但不逐个 $\chi$ 改写。对任意 $|\gamma_{\chi,\ell}|\le1$，有
+$$
+ \begin{aligned}
+ &\left|\mathbb E_\chi 1_{\chi\ne1}
+       \sum_{\ell=(z,\rho)\in\Gamma}
+          \gamma_{\chi,\ell}\,W_{\chi,k,\rho}^0(t,u)
+           \sum_{c\in U_k}Y_{\chi,k,c;\ell}^0(t)
+                     \overline{Y_{\chi,k,\rho c}^0(u)}\right|\\
+ &\qquad\ll n^{1+o(1)}A(1+|t|+|u|)^C
+             \sqrt{mD(1+J)}\,\mathcal B^{1/4},\\
+ &J=\frac{A^2 R}{n k},\qquad
+ \mathcal B=\frac{n}{R^2 k}+\frac1k+
+                              \frac1{\sqrt S\,k^{1/4}} .
+ \end{aligned}
+\tag{115}
+$$
+取 $\gamma$ 为逐项抵消相位的系数，即允许在 $\chi,\ell$ 上分别取绝对值。式中是原始 $f$ 或第一臂任意固定有界 $s$ 权重，第二臂仍需 (100)。两个真素数长端也适用。这里用 $k$ 无平方因子，且 $(k,n)=1,\ k\ll R,\ k\le S$。在 (102) 内 (115) 可直接用于 (97)，实参数费用由 $\mathscr M$ 吸收。
+
+**原临界范围。** 令 $\alpha=\log_n A,\ \varrho=\log_n R$。先取 $D=m=1$，每个 $z$ 可任取一个 $\rho_z$，无须一一对应。对 $K=\sqrt A\exp((\log L)^4)$，取三个严格不等式
+$$
+   \tfrac32\alpha+\varrho<1,\qquad
+   \tfrac12\alpha+2\varrho>1,\qquad
+   \tfrac13<\alpha<\varrho<\tfrac12
+\tag{116}
+$$
+且有固定余量，则 $J$ 有界，$\mathcal B$ 有幂次节省。这给出真实临界分母上的开放区域，例如 $\alpha=.35,\ \varrho=.45$。可以让 $m,D$ 各有充分小的正幂增长。一般的可用条件是 $m^2D^2(1+J)^2\mathcal B\ll n^{-c}$，并不限于 (116)。
+
+**较大分母。** 在 (102) 中取 $K=A n^{-\sigma}$，$\sigma>0$ 充分小，由 $R\le n^{1/2-\delta}$、$A\ll R n^{-\eta}$ 可知 $J\ll1$ 且 $\mathcal B$ 有幂次节省，故所有直接箱子上的 $D=m=1$ 均可用。更强的是，当 $A\ge n^{1/3+\epsilon}$、$\epsilon>0$ 固定时，逐个实际素数 $r$ 任意选取一个 $\rho(r)$，同一剩余类中的不同 $r$ 可选不同的比值。此时 $m=1,\ D\ll R/K$。取 $\sigma<\epsilon/2$，有
+$$
+ D^2\mathcal B\ll
+          \frac{n}{K^3}+\frac{R^{5/2}}{K^{9/4}\sqrt n}
+      \ll \frac n{K^3}+\left(\frac n{K^3}\right)^{3/4}
+      \ll n^{-c}.
+\tag{117}
+$$
+此处还可给每个 $r$ 任取至多 $n^{c'}$ 个比值，只须 $c'>0$ 充分小。估计保留 $\gamma_{\chi,\ell}$ 的任意性。
+
+还可对 H.10〔W04717〕 的单个辅助素数 $k\asymp A n^\sigma$ 直接用 (115)，取 $\sigma$ 足够小使 $2A<k<r$。此时 (117) 在全部直接范围上有幂次节省。所用公式是该文 (2) 在物理剩余类中作逆变换的形式，分离参数可取 $t=u=0$。先依该文 §2 删去完整主 $\chi$，然后才在非主部分选择本节的项。下面在用 (111) 处说明 $k>A$ 时的修改。本节不把这一单素数表示当成 (102) 的粗合数平均。
+
+### 33.2 归结到仿射变换后的 Gram 矩阵
+
+先分离第一臂中 $(1-rs/n)^{it}1_{rs\in I}$。在 $\log(rs/n)$ 上的平滑延拓、半整数端点展开或先分部求和再作 H.18 §2〔W04727〕 的分离，给总系数质量 $O((1+|t|)L)$，余项可为任意固定负幂。因而只须考虑分离后的单项。定义
+$$
+ \begin{aligned}
+ R_{\chi,\ell}
+      &=\sum_{r\in\mathcal R_\ell}\lambda_{\ell,r}\chi(r),
+       &|\lambda_{\ell,r}|&\le1,\\
+ F_\chi(x)&=\sum_{\substack{s\asymp S\\s\equiv x\bmod k}}
+                       \beta_s\chi(s),& |\beta_s|&\ll1,\\
+ H_\chi(y)&=1_{y\in U_k}Y^0_{\chi,k,y}(u),
+ &g_\ell(x)&=\rho(n-z x)\bmod k .
+ \end{aligned}
+$$
+这里 $F_\chi$ 在全部 $k$ 个剩余类上定义，各系数保留实扭曲和原始窗口。$\beta_s$ 与 $\ell$ 无关。因为 $\chi(n-rs)=\chi(-1)\chi(r)\chi(s)$，变换 $g_\ell$ 是全体剩余类的置换，且 $y=\rho c$ 为单位当且仅当 $c$ 是单位，故 (115) 要估计的分离项除单位常数外是
+$$
+  \mathbb E_\chi 1_{\chi\ne1}
+          \left\langle
+               \sum_{\ell} w_{\chi,\ell} F_\chi\circ g_\ell^{-1},
+                           H_\chi\right\rangle_{\ell^2(\mathbb Z/k)},
+ \qquad
+           w_{\chi,\ell}=\gamma_{\chi,\ell}
+                           W^0_{\chi,k,\rho} R_{\chi,\ell}.
+\tag{118}
+$$
+若 $\chi(-1)$ 依 $\chi$ 改变，吸收入允许的 $\gamma_{\chi,\ell}$。由 (100) 有
+$\sup_{\chi\ne1}\|H_\chi\|_2^2\ll n^{1+o(1)}(1+|u|)^C$。对 $V=R_{\chi,\ell}$ 使用 (111)，$B\asymp R$，得到
+$$
+       \mathbb E_\chi\sum_{\ell}|w_{\chi,\ell}|^2
+         \ll n^{o(1)}\frac{A^2 R}k(1+J)m.
+\tag{119}
+$$
+若 $2A<k<r$ 为素数，这里仍适用同一证明。因为 $c=r$ 是与 $a,b$ 不同的真素数，(112) 中 $g=1$。每个固定 $\rho$ 的标记对至多 $O(1+A^2/k)$，这是由于不同既约分数 $b/a$ 的实间距至少 $k/(4A^2)$，而它们都在 $[1/2,2]$。所用 $k\ll R\ll A^2$，故仍是 $O(A^2/k)$。
+
+记 $\mathbf C_\chi$ 为向量族 $(F_\chi\circ g_\ell^{-1})_{\ell\in\Gamma}$ 的 Gram 矩阵。下文证明
+$$
+      \mathbb E_\chi\|\mathbf C_\chi\|_{\rm HS}^2
+            \ll n^{o(1)}D^2 k^2 S^2\,\mathcal B.
+\tag{120}
+$$
+于是 (118) 的绝对值至多
+$$
+ \sup_{\chi\ne1}\|H_\chi\|_2\,
+    \left(\mathbb E_\chi\sum_\ell|w_{\chi,\ell}|^2\right)^{1/2}
+    \left(\mathbb E_\chi\|\mathbf C_\chi\|_{\rm HS}^2\right)^{1/4}.
+$$
+合并 (119)、(120) 及 $RS=n$ 即得 (115)，并不需要各个 $\chi$ 上 $w$ 与 $\mathbf C$ 独立。
+
+### 33.3 行列式和公因子
+
+固定 $\ell=(z,\rho),\ell'=(z',\rho')$。Gram 矩阵的相应项来自
+$$
+    \rho(n-zs)\equiv\rho'(n-z't_1)\bmod k,
+ \qquad
+    t_1\equiv a_0 s+b_0\bmod k,\quad
+    a_0=\frac{\rho z}{\rho'z'},\quad
+    b_0=\frac{n(\rho'-\rho)}{\rho'z'} .
+\tag{121}
+$$
+这里 $s,t_1\asymp S$，两者均为模 $n$ 单位。对该项的模平方按 $\chi$ 正交。已经选定的 $s,t_1$ 和另一对 $s',t_1'$ 满足
+$$
+                 s t_1'-t_1 s'=j n .
+$$
+写 $d=(s,t_1)$，则 $d\mid j$。同 (104)，按 $j$ 分组，每个值允许 $O(d)$ 个格点，总数
+$O(d+S^2/n)$。因 $S\ge k$，(121) 上的点数为 $O(S^2/k)$。故 $S^2/n$ 部分给出 (120) 中的 $n/(R^2 k)$ 项，接下来只需证对每个固定 $\ell$ 有
+$$
+ \sum_{\ell'\in\Gamma}\ 
+ \sum_{\substack{s,t_1\asymp S\\ (121)}} (s,t_1)
+       \ll n^{o(1)}D k S^2
+                     \left(\frac1k+\frac1{\sqrt S\,k^{1/4}}\right).
+\tag{122}
+$$
+在此正上界里可略去模 $n$ 的单位限制。
+
+写 $s=d c,\ t_1=d e,\ (c,e)=1$，令 $c,e\asymp X$ 为同量级的二进盒，$d\asymp S/X$。由 (121)
+$$
+                d(e-a_0 c)\equiv b_0\bmod k .
+\tag{123}
+$$
+记 $u=(e-a_0 c,k)$，必须 $u\mid b_0$。固定 $c,e,\ell'$，按 (123) 数 $d$，带权 $d$ 的成本至多常数乘
+$$
+               S/X+(S/X)^2u/k .
+\tag{124}
+$$
+若 $u\mid b_0$，则 $\rho'\equiv\rho\bmod u$ 且 $z'e\equiv z c\bmod u$。因 $(c,e)=1$ 且 $z,z'$ 是单位，$e$ 在模 $u$ 下可逆。故对每个 $c,e$ 有
+$$
+       \sum_{\ell'\in\Gamma} u\,1_{u\mid b_0}
+         \le \sum_{h\mid k} h\,\#\{\ell': z'e\equiv zc\bmod h\}
+         \ll D k\, n^{o(1)} .
+\tag{125}
+$$
+如此 (124) 的第二项在每个盒合计 $\ll D k S^2 n^{o(1)}/k$。第一项合计至多 $O(D k S X)$。这对较小 $X$ 已够。还需一个在 $X$ 增大时会变好的界。
+
+### 33.4 利用短格向量再计一次
+
+对每对 $\ell,\ell'$ 选非零整数向量 $(p,q)$ 满足 $p\equiv a_0q\bmod k$，使 $h=\max(|p|,|q|)$ 最小。由抽屉原理 $h\ll\sqrt k$。当 $k$ 充分大时两坐标均非零，可取 $q>0$。令 $g=(p,q)$，$P=p/g,\ Q'=q/g$。则
+$$
+          g\mid k,\qquad k/g\mid P-a_0 Q',\qquad
+                         (P-a_0 Q',g)=1 .
+\tag{126}
+$$
+确实，$g$ 中若有 $k$ 以外的素因子，或某素因子重数超过 $k$ 中的重数，便可将向量同时除以该素数，违反最小性。最后一式也由同样的除法得出，这里使用 $k$ 无平方因子。
+
+令 $L_0=Q'e-Pc$。若为零，因 $(c,e)=1$，每个 $\ell'$ 至多有一对正整数 $c,e$ 可用。在 (124) 中首项总计至多 $O(D k S/X)$，第二项仍由 (125) 控制，已足够。以下设 $L_0\ne0$。由 (123)、(126)，整数 $N=d L_0$ 满足
+$$
+    0< |N|\ll S h/g,\qquad N\equiv Q'b_0\bmod k/g .
+\tag{127}
+$$
+每个 $N$ 只有 $n^{o(1)}$ 种 $d,L_0$。固定这些值后，$(c,e)$ 在一条步长向量 $(Q',P)$ 的格线上。格线参数在 $O(1+Xg/h)$ 长度的范围，且 (123) 在模 $g$ 上给该参数的系数是 $d(P-a_0Q')$。由 (126)，成功的点数
+$$
+                       \ll 1+ X(d,g)/h .
+\tag{128}
+$$
+由于 $k$ 无平方因子，$g$ 与 $k/g$ 互素。因此 (127) 有
+$$
+ \sum_{N\ {\rm 如}\ (127)} (N,g)
+   \le \sum_{v\mid g}v\,
+          \#\{N\ {\rm 如}\ (127): v\mid N\}
+   \ll n^{o(1)}(g+S h/k)
+   \ll n^{o(1)}S h/k .
+\tag{129}
+$$
+末式用 $S\ge k$ 和 $h\ge g$。在 (128) 里 $(d,g)\le (N,g)$，再付每个点的权重 $d\ll S/X$。所以对任一 $\ell'$，这个盒中 $L_0\ne0$ 的总成本
+$$
+             \ll n^{o(1)}\,\frac{S^2}k(1+h/X)
+             \ll n^{o(1)}\left(\frac{S^2}k+
+                                   \frac{S^2}{X\sqrt k}\right).
+$$
+合并 (124)–(125) 的另一种计数，先在同一个盒对 $\ell'$ 求和，再取两界的较小者。除 $D k S^2 n^{o(1)}$ 后，上界为
+$$
+     \frac1k+\min\left(\frac X S,\frac1{X\sqrt k}\right)
+              \le \frac1k+\frac1{\sqrt S\,k^{1/4}} .
+$$
+求和即得 (122)，从而 (120)、(115) 全证。
+
+该方法只控制指定标签表的贡献。尽管 $\gamma_{\chi,\ell}$ 可完全依赖 $\chi$，表 $\Gamma$ 和哪些真实 $r$ 可用哪一行仍需共同给定。把所有 $r$ 的允许比值扩充为整个 $U_k$ 时，(115) 中 $mD$ 的损失过大，不能推出完整 (PT)。
+
+## 34. 2026-12-14 原临界分母的全部直接箱子
+
+本节解除 (116) 的额外要求。一处改进来自对非零行列式同时使用两个剩余条件，一处来自对短素数和的大值先行截断。沿用 §33 的表、符号和归一化，令
+$$
+ \boxed{\qquad
+       \mathcal B_*=\frac1R+\frac{n}{R^2 k^2}
+                      +\frac1k+\frac1{\sqrt S\, k^{1/4}} .
+ \qquad}
+\tag{130}
+$$
+则 (115) 对真正的 $f$、真素数或原模型均可把因子
+$\sqrt{mD(1+J)}\,\mathcal B^{1/4}$ 换成
+$$
+ \boxed{\quad
+      \sqrt{mD}\min\left\{\sqrt{1+J}\,\mathcal B_*^{1/4},
+                                     \mathcal B_*^{1/8}\right\}.
+ \quad}
+\tag{131}
+$$
+第一支仍允许第一臂任意固定有界 $s$ 权重。第二支使用真正的长权 GRH 估计。
+
+在 §29 的原始 $K=\sqrt A\exp((\log L)^4)$ 上，$R\gg n^{2/5},\, A\gg n^{1/3},\, S\gg n^{1/2}$ 给
+$\mathcal B_*\ll n^{-2/15}$。记
+$$
+       C_{\chi,\ell}(t,u)=
+       W_{\chi,k,\rho}^0(t,u)
+           \sum_{c\in U_k}Y_{\chi,k,c;\ell}^0(t)
+                     \overline{Y_{\chi,k,\rho c}^0(u)} .
+$$
+于是有覆盖所有直接箱子的实际估计
+$$
+ \boxed{\quad
+   \mathbb E_\chi 1_{\chi\ne1}
+            \sum_{\ell\in\Gamma}|C_{\chi,\ell}(t,u)|
+    \ll n A\,n^{-1/60+o(1)}\sqrt{mD}\,(1+|t|+|u|)^C .
+ \quad}
+\tag{132}
+$$
+特别 $\rho$ 可为 $z=r\bmod k$ 的任意函数，也可取任意置换或同一比值用于许多 $z$。每个 $z$ 可列出 $n^{1/60-\epsilon}$ 个任意比值候选，所有候选均可使用全部该类的真 $r$。在看过 $\chi$ 之后允许从各张名单中任取子集，或任意调整各个 $\ell$ 的系数至模长 1。也可交替两臂使用本节的界，对 (97) 和 $\mathscr M$ 的平均无损。标记比值在模 $n$ 上的特征及其对角扣除始终留在 $W^0$ 中。此处的绝对值是在每个指定的比值及短标签剩余类内部已求完两臂的带符号和后才取的。
+
+### 34.1 非零行列式再计数
+
+改进 (120) 的非零行列式部分。仍固定 $\ell,\ell'$，采用 (121) 的 $a_0,b_0$。对 $s t_1'-t_1s'= j n\ne0$ 用
+$$
+     u_0=s-s',\qquad v_0=t_1-t_1',\qquad
+        t_1 u_0-s v_0 = j n .
+$$
+两份 (121) 同时给出
+$$
+        v_0\equiv a_0u_0\bmod k,\qquad
+                      b_0 u_0\equiv j n\bmod k .
+\tag{133}
+$$
+有 $0<|j|\ll Z_1=S^2/n$。令
+$$
+ h=(b_0,k),\quad d=(u_0,v_0),\quad
+          \lambda=(d,k/h),\quad \nu=(d,k).
+$$
+这里取非负公因子，$(u_0,v_0)\ne(0,0)$。于是 $h\mid j$、$d\mid j n$、$\lambda\mid j$。因 $k$ 无平方因子且 $(k,n)=1$，实际得到 $h\lambda\mid j$。
+
+在 $\max(|u_0|,|v_0|)\asymp X\ll S$ 的二进段上固定 $j,d$。按 (133) 及 $d\mid u_0,v_0$，$u_0$ 至多有 $O(1+X h\lambda/(d k))$ 种，每个 $u_0$ 给至多 $O(1+X\nu/(d k))$ 个 $v_0$。在公因子恰为 $d$ 的各差向量上，$t_1u_0-sv_0=jn$ 的解在步长最大坐标 $\asymp X/d$ 的格线上，至多 $O(Sd/X)$ 个。故总数
+$$
+ \ll \frac{S d}{X}\left(1+\frac{X h\lambda}{d k}\right)
+                         \left(1+\frac{X\nu}{d k}\right)
+          \ll S+\frac{S^2 h\lambda}{k^2}.
+\tag{134}
+$$
+这里使用 $d\ll X,\ h\lambda\le k,\ \nu\le d$。每个 $j$ 只有 $n^{o(1)}$ 个 $d\mid jn$，并且
+$$
+ \sum_{\substack{0<|j|\ll Z_1\\h\mid j}} h(j,k/h)
+       \ll \sum_{v\mid k/h}h v
+             \#\{j:0<|j|\ll Z_1,\ hv\mid j\}
+       \ll Z_1 n^{o(1)} .
+$$
+所以每个 $\ell,\ell'$ 的非零行列式总成本至多
+$$
+   n^{o(1)}\left(S Z_1+\frac{S^2 Z_1}{k^2}\right)
+    = S^2 n^{o(1)}
+                  \left(\frac1R+\frac{n}{R^2 k^2}\right).
+$$
+这和 (122) 合并，恰好把 (120) 的 $\mathcal B$ 换成 $\mathcal B_*$。其余如前即得 (131) 第一支。
+
+### 34.2 独立于 $J$ 的短素数截断
+
+令 $N_\ell=|\mathcal R_\ell|$，空项略去。因 $4R^2<n$ 且 $r$ 为真素数，按 $\chi$ 正交及唯一分解即得
+$$
+            \mathbb E_\chi |R_{\chi,\ell}|^4\le2 N_\ell^2 .
+\tag{135}
+$$
+对 $T\ge1$ 将 (118) 的长度坐标按
+$|R_{\chi,\ell}|\le T\sqrt{N_\ell}$ 或相反分开。小值部分可将 (119) 替换成
+$$
+  \mathbb E_\chi\sum_{\ell\ {\rm 小值}}|w_{\chi,\ell}|^2
+    \le T^2\sum_\ell N_\ell
+              \mathbb E_\chi |W_{\chi,k,\rho}^0|^2
+     \ll T^2 m A^2 R/k .
+$$
+这里用 (99)，不要求 $\rho$ 互异。再用改进后的 (120)，此部分给出 $T\sqrt{mD}\,\mathcal B_*^{1/4}$ 的因子。
+
+对大值部分用
+$\sup_{\chi\ne1}\|F_\chi\|_2^2\ll S n^{o(1)}$。其证明是 (100)–(101) 的单个 $s$ 版本，按 $g=(s,k)$ 分层，对模 $k/g$ 的全体特征用 Parseval，长端系数仍是实际区间上原残差乘分离后的 Mellin 相位。每个特征和均受 $\sqrt{S/g}\,n^{o(1)}$ 控制，因为 $\chi\ne1$ 且 $(k,n)=1$。同样 (100) 给出 $H_\chi$ 的界。因此每一项的内积在绝对值下只付
+$(n S)^{1/2}n^{o(1)}(1+|u|)^C$。Cauchy 及 (135) 给
+$$
+ \begin{aligned}
+  \mathbb E_\chi\sum_{\ell\ {\rm 大值}}
+                      |W^0_{\chi,k,\rho} R_{\chi,\ell}|
+ &\le\left(\sum_{\ell}\mathbb E_\chi |W^0_{\chi,k,\rho}|^2\right)^{1/2}
+      \left(\sum_\ell
+          \frac{\mathbb E_\chi|R_{\chi,\ell}|^4}{T^2 N_\ell}\right)^{1/2}\\
+ &\ll A\sqrt{m D R}/T .
+ \end{aligned}
+$$
+利用 $R S=n$，这一部分给出 $\sqrt{mD}/T$ 的因子。取 $T=\mathcal B_*^{-1/8}$ 即得 (131) 第二支及 (132)。这里 (130) 在所用尺度确实小于 1。
+
+**仍需控制的项。** 当每个 $z$ 的候选比值接近 $k$ 个时，上述方法直接使用 $D=m\asymp k$ 已无法给出节省。即使把所有候选切成许多小名单，三角求和也付出相同损失。需进一步在大名单间作带符号估计，或证明它们对实际残差不能共同集中。本节没有证明整个 (PT)。
+
+## 35. 2026-12-14 第四次讨论。上轮改进及抽样公式核查
+
+bsgraph〔W04401〕 对 §§33–34 复核后指出 (122) 可以直接在两个标签上平均。这还可去掉 (130) 的末项。具体地，记
+$$
+       m_x(y)=\#\{\ell:g_\ell(x)=y\},\qquad
+                 E(x)=\sum_y m_x(y)^2 .
+$$
+若 $g_\ell(x)=g_{\ell'}(x)$，令 $h=(\rho z-\rho'z',k)$，则 $h\mid n(\rho-\rho')$，从而 $h\mid\rho-\rho'$ 且 $h\mid z-z'$。此处 $(n\rho,k)=1$。每对最多给出 $h$ 个解，每个 $\ell$ 对固定 $h$ 至多有 $O(D k/h)$ 个可能的 $\ell'$。所以
+$$
+ \sum_{x\bmod k}E(x)\le D^2 k^2 n^{o(1)},\qquad
+ \sum_{s\asymp S}E(s)\ll D^2 k S n^{o(1)} .
+$$
+对固定 $s,t_1$，(121) 成立的标签对至多 $\sum_y m_s(y)m_{t_1}(y)\le (E(s)+E(t_1))/2$。再以 $\sum_{t_1\asymp S}(s,t_1)\ll S n^{o(1)}$ 求和，便直接得到 (120) 中公因子部分为 $O(D^2 k S^2 n^{o(1)})$。这替代 §§33.3–4 对 (122) 的证明，(131) 中可以取
+$$
+                   \mathcal B_*=\frac1R+\frac{n}{R^2 k^2}+\frac1k.
+\tag{136}
+$$
+
+我核对了 C11 §33〔W04344〕 中共同真素数 $w$ 的插入。模 5 的补充类 $\ell\equiv mbv/n$ 确实合并一个新旧根，且在 $5\nmid n$ 时 $\ell-m$ 是模 5 的单位。对 (158)，$r\gg M,D_1$，固定 $r,h$ 按 $j$ 完全化后，$n\bar m\bmod r$ 的单射仍成立，$h$ 与 $n$ 有公因子也无妨。故必须如原文所做，先合并同一既约分母的系数，再作一次大筛。对 (159)，若 $p\mid n$，单位 $w$ 上两条线性式没有禁类，$0$ 类仍由 $R_Z(w)$ 禁止，所以所列两个主项的比值也等于一。恢复 抽样稿 §9.3〔W42038〕 及 L15 §32.3〔W04962〕 时，将 $w\bmod 5$ 放进系数，分别保留原先的 $6ru$、$36ru$ 公差，就不额外付一个模数重数。未见这几步有阻塞问题。该公式作用于新增的 $w,x,y$，仍须保留原有 $s,t$ 两侧的实际权。
+
+## 36. 2026-12-14 最终讨论存档。多模数共同拟合的未完成方案
+
+**状态。** 本节是暂停时的研究路线，以下候选算子界尚未完成证明。已复核的直接结果是 §§29–34 的临界分母删项，特别是 (132)、(136)，适用于全部直接箱子，保留原始两个长端和真标记。按每个 $r\bmod k$ 有 $n^{1/60-\epsilon}$ 个比值候选时 (132) 给出幂次节省。全表损失 $\sqrt{mD}$，还不能用在全部 $k$ 个比值上。未证整个 PT，也没有得到原命题的 $0.378$。
+
+与 sparsepolynomial §§18–19〔W04416〕 比较，那里在 $y=n^\lambda$ 的实际粗数列上已允许每行用一个共同模数的全部类分别拟合。与 largevalues §§26–28〔W04411〕 比较，后者在移动粗筛上给真正的 Gowers 范数及共同特征候选。尚想同时处理所有周期 $d\le D=n^\zeta$ 生成的空间，$\zeta>0$ 固定小，$0<\lambda\ll\zeta$。参考 J 组粗谱 (1)–(8)〔W04860〕，希望其真实算子 $\mathcal D$ 限于此空间时满足
+$$
+ \|\mathcal D\Pi_{\le D}\|_{2\to2}
+     \ \ll\ 1/L+\exp\{-c\lambda^{-1}\log(2/\lambda)\}
+                      \qquad\text{（候选，未证）}.
+$$
+希望再允许至多 $n^\zeta$ 个模 $n$ 的乘法特征乘上这些周期函数。这里输入支持是整个实际粗数列，不能在取投影前先改为真素数子集。因为常数 1 也在投影空间中，若把内积的母集换成真素数列，相应估计已经包含核心困难。
+
+留作复核的步骤如下。
+
+* 在 $av+rs=n$ 上先改用 $1_{\mathbb P}(s)-\rho_y1_{P^-(s)>y}/\log s$，$v,s$ 都是模 $n$ 单位。对每个真标记 $a$，将 $p\le y$ 处的 $v$ 限在非零类并避开 $n\bar a\bmod p$。在 $p\mid n$ 处两个禁类重合。按 §27 的重抽样，在禁类处用允许类上的独立均匀值取条件期望延拓测试函数。这样保留原分母，且 Jensen 可把任意只看命中位置的上、下筛差控制到延拓前的平方范数。按 sparsepolynomial (62)〔W04416〕 取分带截断，使筛支持长度低于 $n^{O(\zeta)}$，相对尾误差为上述伸展指数型。真 $s$ 上仅需筛 $v$，模型上筛 $v,s$ 两个线性式。
+* 在截断后先按每个周期基向量分别算真正的 $s$ 素数和。实窗口中 $s\equiv n\bar r\bmod a$，对每个辅助周期 $e$ 以模 $ae$ 的 AP 平方均值代替单类最坏误差。对固定 $a$，每个类最多有 $O(R/A)$ 个 $r$，见 §17.2。因 $H=S/A$ 是固定幂，少量 $n^{O(\zeta)}$ 次的损失可支付。模 $n$ 特征由 $\chi(v)=\chi(-r\bar a)\chi(s)$ 移动到长端。特征候选若按 $a$ 而非每个 $r$ 变化，仍保留上述重数论证。处理主特征时须合并来自 $e$ 与 $n$ 共有素因子的重合频率。
+* 若全部周期的素因子均不超过 $y$，两种局部主项相同，只有模 $a$ 处 $a/(a-1)$ 的幂次差别。若允许 $p>y$，不能逐行宣称消去。真 $s$ 仍避开 $v=n\bar a\bmod p$，模型在此处是均匀分布，产生额外局部核 $p1_{n\ne av\bmod p}/(p-1)-1$。其在均匀单位 $a$ 和全部 $v\bmod p$ 上由 $L^2$ 到 $L^2$ 的范数至多 $p^{1/2}/(p-1)^{3/2}$，因为在去常数输入上仅是对 $v=n\bar a$ 的取值乘 $-1/(p-1)$。对不同大素因子集合相应的输入正交，按 $\sum_{f>y}1/f^2\ll1/y$ 有希望在共同测试且平均真标记 $a$ 后删去这部分。逐行任选不同测试则没有这个推论。
+* 尚须统一核对所需联合 Gram 的条件数、实际素数 $a$ 上的算子近似误差及主特征合并，再处理从 $y$ 返回原 $L^2$ 筛界的行算子差。J 组〔W04860〕 中直接要求 $D$ 小于粗筛下限，不能不改证明而把其算子界用于 $D>y$。若能证候选界，也只说明低周期部分在原符号上小，真素数 $v$ 指示在剩余高频子空间的投影尚需单独控制。
+
+本文件保留分阶段的正结果、局限和未证路线。依 暂停指令〔W13287〕 结束，未作任何平台操作。
+

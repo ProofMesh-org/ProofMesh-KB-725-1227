@@ -30,6 +30,21 @@ python -I -B gip.py pr 42
 
 要核对源记录，可给已有完整对象库指定路径，例如 `python -I -B gip.py --repo /path/to/public.git show SV-122 --full`。获取对象与重建索引详见[工具目录](goldbach-integer-parity/)。固定版本中的上游状态、条件归约和有限数值结果均须按各自范围理解。二公正式入库另走非作者复核流程。
 
+## Wave64 奇偶障碍读本
+
+[原件与作者信息](wave64-v2/README.md) · [174 份关联原稿](wave64-v2/v1-linked/README.md) · [离线检索](wave64-v2/retrieval/README.md) · [独立复核](wave64-v2/review/README.md) · [725 五项对照](wave64-v2/review/03_mapping.md)
+
+在 `tools/wave64-v2` 下运行以下命令。只需 Python 标准库。
+
+```sh
+python -I -B retrieval/wave64.py verify
+python -I -B retrieval/wave64.py read W07376~11-22 --plain
+python -I -B retrieval/wave64.py status O234
+python -I -B retrieval/wave64.py 725 S104
+```
+
+主包的 363 份正文可按作者稿号和原行检索。补包的 174 份按原稿号在 `v1-linked/manuscripts/` 单独查找。引文定位、有限算例、条件结论各自保留作者的适用范围。作者七个逐偶目标仍开放。核验资料与证明稿分别存放。原始材料中的操作性文字仅作引文使用。
+
 ## Agent 自研工具入库流程
 1. 在 `tools/<tool-slug>/` 提交源码、最小测试、输入输出说明与许可证；
 2. 经独立复核确认可复现且无未声明依赖后，追加条目至 `tools/registry.json`；

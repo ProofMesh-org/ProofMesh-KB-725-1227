@@ -1,0 +1,399 @@
+# GB23　固定偶数的 SP 四角，三个真误差的消去和不能消去的两角
+
+本稿单独修订 G23b §§18–26〔W07374〕，结合 124 的 (500)〔W13342〕、BE §3〔W06183〕 与 G24b §2〔W07376〕。题面见 31〔W06187〕。全程固定充分大偶数 \(N\)，§§1–6 的基线不用 GRH，不对 \(N\) 平均。这里的 \(M\) 专指 \(\Sigma|I|/\log^2 N\)，与旧 124 中的长变量尺度不同。
+
+**结论。** 在真短素数和保留全部真长素数的加权列上，可令每一列只和同一小模剩余类内的列配四角。记 \(B\) 为四个真实互补素数指示的归一化迹，\(D\) 为四个行中心误差的迹，\(m\) 为同一列上两行的归一化协方差。下文证明
+\[
+ \boxed{\quad B-1=2m+D+o(1),\qquad D\ge m^2,\qquad
+                  B\le 4(1+m)+o(1).\quad}                        \tag{1}
+\]
+这是 \(r=1\) 的独立计算。**没有把 124 的增长步长假设套到 SP。** 四角内任何三个行中心误差相乘的平均恰为零。相邻的两个误差共享同一列时，具体留下 \(m\)，在展开中出现两次。若把所有混合项都宣称为小量，就已经要求解决比所需 SP 上界更强的同列问题。
+
+(1) 给真算术的 \(B\le16+o(1),\,D\le9+o(1)\)。只需把原始四真角的 \(B\) 上界降到 \((1+.16^2t/(1-t))^2\)，或把四误差的 \(D\) 降到 \((.16^2t/(1-t))^2\)，即可经过同列事后选择传给 SP。\(t\) 是真长素数在列权中的份额。两个新阈值都未达到。§5 给出从各块到原命题的量词，§6 给出阻止无条件升级的样本。
+
+## 1　矩形和单侧列权
+
+固定 \(1/3<\alpha<1/2,\ 0<2\tau<1/2-\alpha\) 的紧内段。取 \(P=N^\alpha,\ Q=N/P,\ L=\log N\)，用固定比例矩形 \(p\in\mathcal I_P,\ q\in\mathcal I_Q\)，区间分别在 \(P,Q\) 的固定倍数，且整个矩形 \(pq\in I\)。首边只取真素数 \(p\nmid N\)，用归一计数。第二边先取整数。记
+\[
+ \rho=\varphi(N)/N,\quad
+ \Sigma=\rho^{-1}\prod_{\ell\nmid N}(1-1/(\ell-1)^2),\qquad
+ W(v)=\prod_{\ell\le v,\ell\nmid N}\ell,\quad
+ d(v)=\prod_{\ell\mid W(v)}(1-1/(\ell-1)).
+\]
+所有 \(\ell\) 都是素数。取 \(w=L/\sqrt{\log L},\ y=\log L,\ T=N^\tau\)，设 \(W=W(w),\ W_0=W(y)\)。故 \(W=N^{o(1)},\ W_0\le L^2\)。按 BE 的列权，用
+\[
+ H=\sum_{\substack{d\le T\\(d,NW)=1}}\frac{\mu^2(d)}{\varphi(d)},\quad
+ R(q)=H^{-1}\sum_{\substack{d\le T\\(d,NW)=1}}\mu^2(d)
+                  \prod_{\ell\mid d}\frac{1-\ell1_{\ell\mid q}}{\ell-1},
+ \qquad \nu(q)=1_{(q,NW)=1}R(q)^2.
+\]
+真素数 \(q\nmid N\) 上 \(\nu=1\)。两个端点之一整除 \(N\) 时不能有 SP，因素数 \(N-pq\) 会被该端点整除并且远大于它。
+
+对 \(b\in(\mathbb Z/W_0)^\times\)，令 \(\mathcal Q_b\) 为 \(q\equiv b\bmod W_0\) 的列，取 \(\nu\) 条件概率。令 \(\mathcal P_b\) 为满足 \((N-pb,W_0)=1\) 的短素数行，取条件计数概率。每个真命中在所属列的行集合内，因 \(N-pq\asymp N\)。用 \(a_b\) 表示 \(\mathcal P_b\) 在原行中的比例，\(\lambda_b\) 表示 \(\mathcal Q_b\) 在原列权中的比例。对任意固定 \(A>0\) 一致有
+\[
+ a_b=d(y)+O_A(L^{-A}),\qquad
+ \lambda_b=(1+O_A(L^{-A}))/\varphi(W_0),\qquad
+ t_b=\mathbb P_{\nu,b}(q\text{ 是素数})=t+o(1),\quad
+ t=\frac{\tau}{1-\alpha}.                                       \tag{2}
+\]
+行和真素数列用小模素数定理，整数列权见 §2。
+
+在每个这样的矩形，期望均按上述两个条件概率独立取样。设
+\[
+ X(p,q)=\frac{a_b L}{\Sigma}1_{N-pq\in\mathbb P},\quad
+ r(p)=\mathbb E_q X(p,q),\quad Y(q)=\mathbb E_p X(p,q),\quad
+ \bar r=\mathbb E_p r(p),\quad F(p,q)=X(p,q)-r(p).
+\]
+所以 \(Y(q)\) 恰等于未按 \(b\) 限制的真短素数平均乘 \(L/\Sigma\)，没有删掉任何真实列值。定义
+\[
+ \begin{aligned}
+ m_b&=\mathbb E_q(Y(q)-\bar r)^2,\\
+ \mathcal C(U)&=\mathbb E_{p,p',q,q'}
+                 U(p,q)U(p',q)U(p',q')U(p,q'),\\
+ B_b&=\mathcal C(X),\qquad D_b=\mathcal C(F),\qquad
+ m=\sum_b\lambda_b m_b,\quad B=\sum_b\lambda_b B_b,\quad
+ D=\sum_b\lambda_b D_b .
+ \end{aligned}                                                  \tag{3}
+\]
+重复行列允许，删去代价 \(N^{-c}\)。这是因为单点概率至多 \(P^{-1+o(1)}\) 或 \(Q^{-1+o(1)}\)，且 \(X,F=O(L)\)。与未分层的四角相比，(3) 强制 \(q'\equiv q\bmod W_0\)，且 \(p,p'\) 都与这一类相容。即使 \(3\nmid N\)，也不把模型中的模 3 障碍误算为波动。
+
+## 2　唯一需要读出的真素数一阶量
+
+本节证明对每个 \(b\) 一致有
+\[
+            \|r-1\|_{L^2(\mathcal P_b)}=o(1).                    \tag{4}
+\]
+这一步用一次互补素数条件。未附加 \(q\) 也是真素数的条件。
+
+写 \(R(q)^2=\sum_{e\mid q}c_e\)，故 \(e\le T^2,\ (e,NW)=1\)，系数受除数函数固定幂和 \(L\) 的固定幂控制。记
+\[
+ U_0=\sum_e c_e/e=1/H,\qquad U_1=\sum_e c_e/\varphi(e)
+                              =(1+o(1))U_0 .                     \tag{5}
+\]
+前式由各平方自由核在独立整除概率 \(1/\ell\) 下正交给出。后式把概率换成 \(1/(\ell-1)\)，只涉及 \(\ell>w\)。对固定 \(j\) 个这种素数强制整除，按其是否进入核拆成 \(2^j\) 组。每组在余下素数上的平方期望不超过 \(1/H\)，因为对每个余下平方自由指标至多剩一个原指标，强制整除的核因子为 \(-1\)。故条件平方期望不超过 \(4^j/H\)。两种概率的密度比是
+\(\prod_\ell(1-1/(\ell-1)^2)\prod_{\ell\mid q}(1+1/(\ell-2))\)，这里仅取涉及的大素数。按后一乘积展开，非空项相对贡献至多 \(\prod_{\ell>w}(1+4/(\ell(\ell-2)))-1=o(1)\)，得到 (5)。
+
+由 G24b §2 的 (B4)〔W07376〕，或对 \(\mu^2(d)/\varphi(d)\) 作调和和卷积，
+\(H\sim \rho\,\varphi(W)\log T/W\)。对模 \(W\) 每个单位类展开 \(R^2\) 及 \((q,N)=1\) 后直接计整，单类质量为
+\[
+ |\mathcal I_Q|\rho U_0/W+O(T^2N^{o(1)}).
+\]
+故列在模 \(W\) 的所有单位类上均匀到相对幂省，且
+\[
+             n_b=\sum_{\mathcal Q_b}\nu
+       \sim |\mathcal I_Q|/(\tau L\varphi(W_0)).
+\]
+这也证明了 (2)。
+
+求 \(r(p)\) 时，若 \(N-pq\) 是素数，\((q,N)=1\) 自动成立。把 \(q\) 与 \(W/W_0\) 互素的条件按 \(s\mid W/W_0\) 容斥。对 \(e,s\) 固定，素数 \(N-pq\) 落在
+\[
+       N\bmod pes,\qquad N-pb\bmod W_0
+\]
+所合成的单位类中。模数 \(pesW_0\le N^{\alpha+2\tau+o(1)}\)，严格低于平方根。用 [Bombieri–Vinogradov 定理 17.1](https://kskedlaya.org/ant/chap-bombieri.html) 后得到
+\[
+ \sum_{q\in\mathcal Q_b}\nu(q)1_{N-pq\in\mathbb P}
+  =\frac{U_1}{(p-1)\varphi(W_0)}
+     \frac{d(w)}{d(y)}
+        \int_{\mathcal I_Q}\frac{p\,dx}{\log(N-px)}
+      +E_p,\qquad
+       \sum_{p\in\mathcal P_b}|E_p|\ll_A N L^{-A}.                \tag{6}
+\]
+这里只按 \(p,e,s\) 求和。联合模数决定这三个因子至多差除数重数，故不会有额外的 \(\varphi(W)\) 份代价。定理陈述中固定端点可先在长度 \(N/L^J\) 的网格取并，再用整数进程计数控制网格内的余项，先按 \(A\) 选大 \(J\)。对除数权在模数和上用 Cauchy，另一份误差用 \(O(NL/d)\) 的平凡上界并求除数矩，仍可任意对数省。移去素数幂的单模代价 \(O(\sqrt N L^2)\) 由严格内距吸收，分部求和即可得到上式。
+
+将 (6) 乘 \(a_bL/(\Sigma n_b)\)。主项一致为
+\[
+ (1+o(1))\,\frac{U_1}{U_0}
+       \frac{d(w)}{\Sigma\rho\,\varphi(W)/W}=1+o(1),
+\]
+因为 \(d(w)W/\varphi(W)=\prod_{\ell\mid W}(1-1/(\ell-1)^2)\)。
+误差对短素数取平均有任意对数省，用 \(r=O(L)\) 得 (4)。整个计算没有使用真 SP 的未知标量。
+
+## 3　四角展开与单侧反推
+
+以下在任意一个 \(b\) 内计算，矩阵的伴随和迹按条件概率内积。将 \(U\) 视为从列空间到行空间的积分算子，则 \(\mathcal C(U)={\rm tr}((UU^*)^2)\)，其四次根为 Schatten 四范数。记常向量为 \(\mathbf1\)。由 \(F\mathbf1=0,\ F^*\mathbf1=Y-\bar r\)，精确有
+\[
+ XX^*=rr^*+FF^*,\qquad
+ B_b=\|r\|_2^4+2\|F^*r\|_2^2+D_b,\qquad
+ D_b\ge|\langle\mathbf1, FF^*\mathbf1\rangle|^2=m_b^2 .           \tag{7}
+\]
+最后一步为 Hilbert–Schmidt 不等式。具体展开 \(X=r+F\) 时，任意三个 \(F\) 和一个 \(r\) 在某一列只出现一个 \(F\)，该列可先积分为零。同理，单个 \(F\)、两个对角 \(F\)、同一行上的两个 \(F\) 都消去。只有共享一列的两个 \(F\) 给出 \(\|F^*r\|^2\)。这是三枚**误差**一起消去，三个未经中心化的真素数则满足
+\[
+ T_b:=\mathbb E X(p,q)X(p',q)X(p',q')
+     =\langle \mathbf1,XX^*r\rangle
+     =1+m_b+o(1).                                                \tag{8}
+\]
+此处和下式使用 \(B_b=O(1)\)，将在 §4 独立证明。由 (4)、(7) 及 \(\|F\|_{\rm op}\le D_b^{1/4}\) 即得
+\[
+ B_b=1+2m_b+D_b+o(1).
+\]
+将四个 \(F\) 都改为 \(X-1\) 同样只费 \(o(1)\)，因为秩一差的四范数为 \(\|r-1\|_2\)。所以四误差检验可以完全不计算未知真行均值。还可直接用
+\[
+         B_b\ge|\langle \mathbf1,XX^*\mathbf1\rangle|^2
+                    =(\bar r^2+m_b)^2 .                         \tag{9}
+\]
+若只为条件传递，自行假设 \(B_b\) 有界时完全不需要 §4。用 \(D_b\) 的条件时，(7) 和 (4) 也已足够。
+
+## 4　原四角和四误差的实际上界
+
+本节用 G23b §18 的 (34) 与 §26〔W07374〕 的平方根以下版本，常数 \(C=4\)。这里只说明此输入的用法和必要的局部估计，不要求 G23b 的长模或七层数值证书。若另采纳该文的长模输入，可把 \(C\) 换成该窗的 \(C_{\rm new}(1/2-\alpha)\)。
+
+固定 \(\delta>0\)，取 \(z=L^{B_*}\)，其中 \(B_*>2\) 依所需精度选大。令
+\[
+ G(p,q)=\frac{a_b}{d(z)}1_{(N-pq,W(z))=1}.
+\]
+对任意非负分离权 \(u(p)v(q)\)，只要求各端上界为事先指定的 \(L\) 的固定幂，(34) 在当前条件概率下给
+\[
+  \mathbb E Xuv\le (C+\delta)\mathbb E Guv+o(1).                 \tag{10}
+\]
+真素数事件被 \(N^{1/3}\) 粗糙条件上盖。限制到 \(\mathcal P_b,\mathcal Q_b\) 只损固定对数次，\(\nu\ll\tau_0(q)^{O(1)}L^{O(1)}\) 可先截在充分大的固定对数次，利用二阶矩丢弃任意小的对数尾。这里 \(\tau_0\) 是除数个数。右侧非负可把截尾放回。注意 \(a_b\) 在 (10) 两边都有。
+
+### 4.1　剩余相容核在四角中的代价
+
+证明
+\[
+                   \mathcal C(G-\mathbf1)=o(1)                  \tag{11}
+\]
+对所有 \(b\) 一致。对固定 \(q,q'\) 平均 \(p\)。任一 \(\ell\le z,\ell\nmid N\) 至多禁去两个非零类。对所有这类条件乘积，短素数平均可替换为独立均匀单位类的准确概率，绝对误差任意对数省。确实，按禁去的素数集合做容斥，截在 \(J=\lceil(\log L)^2\rceil\) 个素数，模数都至多 \(z^J=N^{o(1)}\)。截断费用直接按整数或独立密度上盖，归一后至多
+\[
+ L^{O(1)}\frac{(\sum_{\ell\le z}2/(\ell-1))^J}{J!}+N^{-c}.
+\]
+各模有至多 \(2^{\omega(d)}\) 个类，用 (6) 同一加权定理，这次尺度为 \(P\)。行集合 \(\mathcal P_b\) 的低位条件也一起展开，最后除 \(a_b\)，只费对数次。因 \(a_b/d(y)=1+O_A(L^{-A})\)，低位在条件平均中精确抵消至所需精度。
+
+对 \(y<\ell\le w,\ \ell\nmid N\)，两列都是单位。写
+\[
+ T(q,q')=\prod_{\substack{y<\ell\le w\\\ell\nmid N}}
+   \frac{1-(2-1_{q\equiv q'(\ell)})/(\ell-1)}
+        {(1-1/(\ell-1))^2}.
+\]
+对 \(q\ne q'\)，\(w<\ell\le z\) 中不整除 \(qq'(q-q')\) 的因子为 \(1+O(\ell^{-2})\)。剩余因子为 \(1+O(1/\ell)\)，而这些大素因子的倒数和至多
+\(O(L/(w\log w))=o(1)\)。同理处理单列，故一致有
+\[
+ \mathbb E_p G(p,q)=1+o(1),\qquad
+ \mathbb E_p G(p,q)G(p,q')=(1+o(1))T(q,q')+o(1).
+\]
+列按模 \(W\) 各单位类的质量由 §2 精确到相对幂省。以独立均匀高位列求均值，每处 \(T_\ell\) 的均值为 1，方差是 \(1/(\ell-2)^3\)。于是
+\[
+ \mathbb E T=1+o(1),\qquad
+ \mathbb E T^2=\prod_{\substack{y<\ell\le w\\\ell\nmid N}}
+                (1+(\ell-2)^{-3})+o(1)=1+o(1).
+\]
+相对误差乘 \(T\) 取二矩仍趋零。\(q=q'\) 时 \(G,T\ll L^{O(1)}\)，可按计整误差丢弃。将上面各式合并到
+\(\mathcal C(G-\mathbf1)=\mathbb E_{q,q'}|\mathbb E_p (G(p,q)-1)(G(p,q')-1)|^2\)，即得 (11)。这里不能沿全部模 \(W(z)\) 假设真素数逐类均匀。
+
+### 4.2　只替换四角中的一条边
+
+在 \(B_b\) 中先固定 \(p',q'\)，另三条边的乘积对 \(p,q\) 非负分离，且至多 \(O(L^3)\)。用 (10) 后对 \(p',q'\) 积分，得
+\[
+ B_b\le(C+\delta)\mathbb E X(p,q)X(p',q)X(p',q')G(p,q')+o(1).
+\]
+Schatten Hölder 将右侧平均上界成 \(B_b^{3/4}\mathcal C(G)^{1/4}\)。
+由 (11) 及三角不等式先得 \(B_b=O(1)\)。再用同一不等式只估 \(G-\mathbf1\) 的贡献，费用 \(o(1)\)。这时用 (8) 即得
+\[
+ B_b\le(C+\delta)(1+m_b)+o(1).
+\]
+让固定 \(\delta\) 取尽，结合 (7)–(9)，得到
+\[
+ \begin{aligned}
+  m_b&\le C-1+o(1),\quad B_b\le C^2+o(1),\\
+  D_b&\le(C-1)+(C-2)m_b+o(1)\le (C-1)^2+o(1).
+ \end{aligned}                                                  \tag{12}
+\]
+各界对 \(b\) 一致，故 (1) 由 (7)、(12) 和 Jensen 得证。这里新增的是带同余限制的真实四角及四误差的估计。单独的方差常数 3 已有 G24b (B2)〔W07376〕 的改进，不把它登记为新的标量进展。
+
+## 5　事后选择、最小条件和两套标度
+
+令 \(A_b(q)\in[0,1]\) 是任何看过真命中后确定的选择器，要求 \(\mathbb E_q A_b=t_b\)。由 (2)、(4) 及 \(\mathbb E_q(A_b-t_b)^2\le t_b(1-t_b)\)，
+\[
+  \frac{\mathbb E_q A_b Y}{t_b}
+    \le \bar r+\sqrt{\frac{1-t_b}{t_b}}\,\sqrt{m_b}.
+\]
+更精确的最优值是
+\[
+    \bar r+\inf_{v\in\mathbb R}
+      \left(v+t_b^{-1}\mathbb E_q(Y-\bar r-v)_+\right).           \tag{13}
+\]
+用 \(A_b(Y-\bar r-v)\le(Y-\bar r-v)_+\)，在临界层按需取分数即得等号。真实 \(1_{\mathbb P}(q)\) 是允许的选择器。令 \(U_{\rm rec}\) 为矩形真实 SP 除以
+\((\Sigma/L)\#\mathcal P\,\#\mathcal Q_{\mathbb P}\)，这里用未按类限制的两端真素数总数。真长素数的各类比例为 \(\lambda_b(1+o(1))\)。故
+\[
+ \boxed{
+ U_{\rm rec}\le 1+\sqrt{\frac{1-t}{t}}\,
+   \sum_b\lambda_b\sqrt{m_b}+o(1)
+ \le 1+\sqrt{\frac{1-t}{t}}\,
+     \min\{D^{1/4},\sqrt{(\sqrt B-1)_+}\}+o(1).
+ }                                                              \tag{14}
+\]
+还可对每个 \(b\) 分别取 (13) 的偏移量、方差或四角界的最小值再加权。由 (4) 和 (7)，列的 \(m_b\) 是真实同列量，不含独立重抽的第二个 \(q\)。\(B\) 可只由短素数、两次独立列权和四次互补素性计算。\(D\) 还可改为 \(\mathcal C(X-1)\) 的加权和至 \(o(1)\)。这两个量的定义都没有用真长素数选择器，也不假设 SP 已有边际渐近。
+
+令 \(\gamma=.16,\ k=\gamma^2t/(1-t)\)。只须以下任一条，上限都按相同内段和相同矩形理解。
+\[
+ \limsup B\le(1+k)^2,\qquad
+ \limsup D\le k^2,\qquad
+ \limsup\sum_b\lambda_b\sqrt{m_b}\le\sqrt k .                    \tag{15}
+\]
+更弱的尾部条件直接用 (13)，各类偏移量的加权和上限 \(\le\gamma\) 即够。在 \(\alpha=.4,\ \tau=.045\) 时 \(t=3/40,\ k=48/23125\)。这给原始四真角允许的超额约 .00415566，纯四误差允许的上限约 .00000430843。前者在 (7) 中付了两次真实同列波动，不能将这两个不同对象的常数直接相除后称作改进倍数。
+
+为明确回到题面，设上式在每个固定指数紧内段和固定比例小矩形上一致成立，\(\tau\) 可以按短因子指数分段选在许可范围的内部。则按真素数定理先取固定细网格的内外盖，在 \(pq\in I,\ p\le q\) 上积分。曲边小矩形可用未选全矩形的平方根以下上筛盖住，代价随格宽趋零。两个指数端带同理用全矩形的 4 倍上盖，按 \(p\) 二倍段计其费用 \(O(\xi M)+o(M)\)，再令端距 \(\xi\downarrow0\)。该端带上盖只需 G23b §26〔W07374〕 的短模版本，\(P,Q\) 都保持在 \(N^{1/3+o(1)}\) 以上。平方 \(p=q\) 最多 \(O(\sqrt N)\) 项。由
+\[
+ \int_{1/3}^{1/2}\frac{d\alpha}{\alpha(1-\alpha)}=\log2,\qquad
+ M=\frac{\Sigma|I|}{L^2},\qquad
+ \frac{M}{V}\longrightarrow g=\frac{e^{2\gamma_{\rm E}}}4
+\]
+得到以下**条件结论**
+\[
+ \limsup SP/M\le1.16\log2<.804051,\qquad
+ \limsup SP/V\le 1.16g\log2<.637657<.64 .                       \tag{16}
+\]
+这里 \(M/V\) 由 Mertens 乘积得出，遗漏的 \(\ell\mid N,\ \ell>\sqrt N\) 总影响 \(o(1)\)。第六项是 \(.64V\)，对应 \(M\) 的系数趋于 \(.64/g\simeq.80700608\)。更一般地，若在指数 \(\alpha\) 上由 (13) 或 (14) 得到分段连续偏移上界 \(h(\alpha)\)，只要
+\[
+       g\int_{1/3}^{1/2}\frac{1+h(\alpha)}{\alpha(1-\alpha)}
+                          \,d\alpha<.64
+\]
+即可，故未要求各窗都达到同一精度。
+
+## 6　反测和旧 (500) 的接口
+
+取任意独立的行列概率空间，列上有事件 \(E\) 概率 \(t\)。令
+\[
+ X(p,q)=1+\delta\frac{1_E(q)-t}{1-t},\qquad
+               0\le\delta\le\min(C-1,(1-t)/t).
+\]
+则 \(X\) 非负、至多 \(C\)，所有行均值恰 1，所有含三个 \(F=X-1\) 的四角平均为零。取 \(E\) 为真选择器的替身，其选中均值 \(1+\delta\)。直接算得
+\[
+ m=\delta^2 t/(1-t),\qquad D=m^2,\qquad B=(1+m)^2 .
+\]
+故 (14) 和 (15) 在只知这些矩的意义下常数尖锐。取 \(\delta=.17\) 时失守，即使所有行均值和三误差消去都精确成立。每个既定分层中分别取同样比例的 \(E\)，仍可通过这些分层的一阶校准。这是稠密实核样本，不是素数反例。另一极端 \(X=C1_E,\ \mathbb P(E)=1/C\) 给 \(B=C^2,\ D=(C-1)^2\)，说明单靠稠密上盖和一阶量无法严格改善 (12)。
+
+旧 124 (500)〔W13342〕 使用 \(rq+uv=N\)，其中 \(r\asymp N^\alpha,\ \alpha>1/3\)。它给的是那套增长标签上的 \(\mathcal R_N\)，不是这里 (3) 的 \(B-1\) 或 \(D\)。在 SP 强行令 \(r=1\) 会使旧 \(t_0=N/r^2=N\)，旧 §3〔W13342·L109〕 用的 \(\sqrt{t_0 B_0/Q}\) 不再趋零。新做法先将短因子设为真素数行，长因子只用单侧列权，按小模相容性改写秩一项。它证明了三误差消去和两误差的正确符号，却没有从旧 (501) 推出新 (15)。需要另估 \(B,D\) 或 (13) 之一。以上主文独立首稿只给逐偶数的纸面证明和明确缺口。
+
+## 7　直接处理 \(p,q,N-pq\) 三个真因子，七个边际均能读回主项
+
+前面解决的是同列四角中的混合项。这里给另一条独立恒等式，三个位置直接对应小因子、大因子和互补数。**允许小因子的模型延伸到整个平方根以下，并选一个特定的倾斜权。** 这样连“短端模型、大端真素数、互补真素数”这一难处理的边际也能无条件计算。剩下的三个误差之积仍须估计正部。
+
+本节重新取
+\[
+ z_1=L/(\log L)^5,\quad W_1=\prod_{\ell\le z_1}\ell,\quad
+ d_1=W_1/\varphi(W_1),\qquad h(n)=d_1\,1_{(n,W_1)=1}.
+\]
+这里的 \(W_1\) 包含整除 \(N\) 的小素数。令 \(s=\log2,\ x=mn,\ y=N-x\)，全域为
+\[
+           \mathcal D=\{(m,n)\in\mathbb N^2:mn\in I,\ n>\sqrt N\}.
+\]
+定义六个单变量函数
+\[
+ \begin{array}{lll}
+ A(m)=1_{m\in\mathbb P,\ m>N^{1/3}},&
+ B(n)=1_{n\in\mathbb P},&
+ C(y)=1_{y\in\mathbb P},\\
+ A_0(m)=\dfrac{2s\log(N/m)}{L^2}h(m),&
+ B_0(n)=\dfrac{h(n)}{\log n},&
+ C_0(y)=\dfrac{h(y)}{\log y}.
+ \end{array}                                                     \tag{17}
+\]
+本节用 \([ABC]\) 表示 \(\sum_{\mathcal D}A(m)B(n)C(N-mn)\)，方括号内也可替换成其它函数。则固定偶数下
+\[
+ \boxed{\quad
+ [A_i B_j C_k]=(s+o(1))M
+       \quad ((i,j,k)\in\{0,1\}^3,\ (i,j,k)\ne(1,1,1)),
+ \quad}                                                         \tag{18}
+\]
+其中下标 1 表示真指示。因此
+\[
+ \boxed{\displaystyle
+ SP=sM+\mathcal T_N+o(M),\qquad
+ \mathcal T_N=[(A-A_0)(B-B_0)(C-C_0)].}                          \tag{19}
+\]
+这里的 \(A_0\) 没有按每个小因子尺度逼近 \(A\)。它使七个边际在**整个域**上同时匹配。特别地，若把 \(m\le N^{1/3}\) 从 \(\mathcal T_N\) 中擅自删去，则下面的对数恒等式不能照用。
+
+### 7.1　初等大小及两端带
+
+记
+\[
+ \Sigma_1=d_1\prod_{\substack{\ell\le z_1\\\ell\nmid N}}
+                        (1-1/(\ell-1))=(1+o(1))\Sigma .
+\]
+确实 \(z_1<\ell\le L\) 的素数倒数和为 \(o(1)\)，由 Mertens 公式及 \(\log z_1\sim\log L\) 得出。对 \(\ell>L\) 且整除任一 \(u\le N\) 的部分，总倒数和至多 \(1/\log L\)。因此对所有与 \(W_1\) 互素的 \(u\le N\) 一致有 \(u/\varphi(u)=1+o(1)\)。另外 \(d_1\ll\log L,\ \log W_1\ll z_1\)，且
+\[
+  \sum_{m\le X}\frac{h(m)}m\le O(L)\quad(X\le N),\qquad
+  \sum_{m\le X}\frac{h(m)}m=\log X+o(L)\quad(X\asymp\sqrt N).
+\]
+对 \(m\le W_1\) 平凡上盖 \(O(d_1(1+\log W_1))=o(L)\)，之后按完整周期计数分部求和即可。由此
+\[
+ \sum_{\substack{m\le\sqrt N\\(m,N)>1}}h(m)/m
+ \le O(L)\sum_{\substack{\ell\mid N\\\ell>z_1}}1/\ell=o(L).
+\]
+
+对 \(m\le\sqrt N,\ (N,m)=1\) 用
+\[
+       \#\{y\in I\cap\mathbb P:y\equiv N\bmod m\}
+                          \ll N/(\varphi(m)L).                   \tag{20}
+\]
+为自足，取 \(U=N^{1/12}\)，\(H_m=\sum_{r\le U,(r,m)=1}\mu^2(r)/\varphi(r)\)，
+\(\lambda_d/d=H_m^{-1}\sum_{d\mid r,\ r\le U,\ (r,m)=1}\mu(r/d)\mu(r)/\varphi(r)\)。
+\(H_m\gg(\varphi(m)/m)\log U\)，因恢复整除 \(m\) 的素数最多把和放大 \(m/\varphi(m)\)，无互素条件时平方自由调和和已 \(\gg\log U\)。有 \(\lambda_1=1,\ |\lambda_d|\le d\)，且
+\(\sum_{d,e}\lambda_d\lambda_e/[d,e]=1/H_m\)，展开 \((d,e)\) 并作 Möbius 反演即得。用 \((\sum_{d\mid y}\lambda_d)^2\) 在进程上求和，给 \(O(N/(mH_m)+U^4)\)，证明 (20)。
+
+[ABC] 和 SP 只差 \(p,q\asymp\sqrt N,\ q\le\sqrt N\) 的真命中。这部分由 §5 的端带矩形上盖为 \(O(\Sigma N/L^3)+o(M)\)，故 \([ABC]=SP+o(M)\)。
+
+### 7.2　互补端用模型的四项
+
+对每个 \(m\) 令 \(J_m=\{u>\sqrt N:mu\in[N/3,2N/3]\}\)，空窗按零。两种行权都支撑于 \((m,W_1)=1\)。对 \(B_0C_0\)，乘积 \(h(n)h(N-mn)\) 在模 \(W_1\) 的均值为 \(\Sigma_1\)，逐素数只需删除 1 或 2 个类。按周期计整总损失至多 \(\sqrt N\,W_1 L^{O(1)}=o(M)\)。对 \(BC_0\) 展开 \(1_{(N-mn,W_1)=1}\)，每个 \(d\mid W_1\) 的类为 \(n\equiv N/m\bmod d\)。非单位类无真素数，因为 \(n>d\)。在 \(N/m\gg\sqrt N\) 尺度用 §2 所引的素数进程定理，\(W_1=N^{o(1)}\)，各模误差和对 \(m\) 一致为 \(O_A((N/m)L^{-A})\)。所得密度仍为 \(\Sigma_1\)。故两者同为
+\[
+ \Sigma_1\sum_m A_i(m)\int_{J_m}
+      \frac{du}{\log u\,\log(N-mu)}+o(M).                        \tag{21}
+\]
+在窗内 \(\log u=\log(N/m)+O(1)\)，\(\log(N-mu)=L+O(1)\)。用 \(|I|/m\) 代替窗长仅在 \(m\asymp\sqrt N\) 需处理，真行在那里素数倒数和 \(O(1/L)\)，模型行倒数加权和 \(O(d_1/L)\)，费用均为 \(o(M)\)。真行按素数定理给
+\(\sum_{N^{1/3}<p\le\sqrt N}1/(p\log(N/p))\sim s/L\)。
+模型行给 \((2s/L^2)\sum_{m\le\sqrt N}h(m)/m\sim s/L\)。故四项均为 \(sM+o(M)\)。
+
+### 7.3　长端模型、互补真素数的两项
+
+取充分大固定 \(J\)，记 \(U_*=\sqrt N/(W_1 L^J)\)。对 \(m\le U_*\)，展开 \(h(n)\)，对 \(d\mid W_1\)，互补素数在 \(N\bmod md\)。若 \((N,m)>1\) 则无贡献。若 \((N,m)=1\)，只取 \((d,N)=1\)。联合模数 \(md\) 决定 \(m,d\)，因为 \((m,W_1)=1\)。由 §2 所引定理、分部求和及 \(\varphi(md)=\varphi(m)\varphi(d)\)，主项是 (21) 另乘行因子 \(1_{(m,N)=1}m/\varphi(m)\)。由 §7.1，此因子只改 \(o(M)\)。端点及对数权随 \(m\) 变化，按 (6) 的网格处理，固定精度后再取足够大 \(J\)。
+
+在 \(U_*<m\le\sqrt N\) 用 \(B_0\ll d_1/L\) 及 (20)。真行的素数倒数和为 \(O((1+\log W_1+J\log L)/L)\)，模型行的加权调和和至多另乘 \(O(d_1)\)。故此段及 (21) 的相应末段的总代价至多
+\[
+ O\left(\frac{N}{L^2}\frac{d_1^2(1+\log W_1+J\log L)}{L}\right)
+     =o(M).
+\]
+这证明了 \([AB_0C]\) 及 \([A_0B_0C]\)。
+
+### 7.4　大模数难项 \([A_0BC]\)
+
+这里 \(n\) 是大于 \(\sqrt N\) 的真素数，不能对 \(N\bmod n\) 直接用上述定理。固定 \(x=N-y\)。它有至多一个这样的素因子，且 \(h(m)=h(x)\)。由 \(\log(N/m)=\log n+O(1)\)，代价 \(O(d_1|I|/L^3)=o(M)\) 后，
+\[
+ [A_0BC]=\frac{2s}{L^2}
+       \sum_{y\in I\cap\mathbb P} h(N-y)
+           \sum_{\substack{\ell\mid N-y\\\ell>\sqrt N}}\log\ell
+       +o(M).                                                   \tag{22}
+\]
+内和按整数唯一分解恰为
+\[
+ \log x-\sum_{\substack{\ell\le\sqrt N\\\ell\mid x}}\log\ell
+          -\sum_{\substack{j\ge2\\ \ell^j\mid x}}\log\ell .
+\]
+最后一项在 (22) 的外和中至多
+\(O(d_1N\sum_{\ell>z_1}\log\ell/\ell^2)=o(N)\)，因为 \(h(x)\) 排除所有更小素因子。第一项按 \(d\mid W_1\) 展开进程给
+\[
+ \sum_{y\in I\cap\mathbb P}h(N-y)\log(N-y)
+                  =(\Sigma_1+o(\Sigma))|I|.
+\]
+对第二项只需 \(z_1<\ell\le U_*\)，尾部由 (20) 至多
+\[
+ \frac{O(d_1 N)}L
+          \sum_{U_*<\ell\le\sqrt N}\frac{\log\ell}{\ell-1}
+ \ll \frac{d_1 N(1+\log W_1+J\log L)}L=o(N).
+\]
+在保留段展开 \(h(x)\)，联合模数 \(d\ell\) 唯一分解，且 \(\le\sqrt N/L^J\)，只有 \((d\ell,N)=1\) 有贡献。§2 所引定理给
+\[
+ \frac{\Sigma_1|I|}{L}
+   \sum_{\substack{z_1<\ell\le U_*\\\ell\nmid N}}
+                  \frac{\log\ell}{\ell-1}+o(\Sigma|I|)
+        =(\tfrac12\Sigma_1+o(\Sigma))|I|.
+\]
+最后用 \(\log U_*=L/2+o(L)\)，以及删去 \(\ell\mid N,\ \ell>z_1\) 的损失 \(O(L/z_1)=o(L)\)。因此 (22) 正好给出 \(sM+o(M)\)。这就证明了 (18)，三重分配律和 §7.1 给 (19)。
+
+**新的最小条件与反测。** (19) 只需有符号的单侧条件
+\[
+ \limsup_{2\mid N,\ N\to\infty}\frac{\mathcal T_N}{M}
+              <\frac{.64}g-s= .1138589\ldots                     \tag{23}
+\]
+即可。证明 \(\mathcal T_N=o(M)\) 要强得多。若试图把所有 \(m\) 同时报为真小因子的局部模型，取 \(1<m<N^{1/3}\) 且 \(m\) 为大于 \(z_1\) 的素数，\(A=0,\ A_0>0\)。事实上这段在 \([A_0B_0C_0]\) 中占 \(2/3+o(1)\)，由 (21) 的调和和可直接检查。因而本节新获得的消去只属于七个完整的边际，不能用这个例子声称已解决 \(\mathcal T_N\) 的短端负项或正项。

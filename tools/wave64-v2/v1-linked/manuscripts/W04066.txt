@@ -1,0 +1,260 @@
+# p4x　任意整数余模的两种分解与低导子投影
+
+本稿将 d06zb〔W02636〕 的相对导子投影与 p4u〔W04061〕 的两种分解同时保留。要点是先在完整余模上拆出高次素因子及与首模相交的部分。只有在第一次平方后才指定余下素因子在两份分解中的位置。于是两套分解之间的素因子支撑可以重叠，两边都可以含小素因子和高次幂。沿用 d06za §§4–5〔W02635〕、p4u §§3–5〔W04061〕 所述两级谱输入，未重证这些输入。
+
+## 1　命题
+
+设 \(N\) 充分大，所有变量均为正整数。记
+\[
+ \begin{split}
+  &p\asymp U=N^\alpha,\quad v\asymp V=N^{1-\alpha},\quad
+               j\asymp J=N^\beta,\quad l\asymp L_*,\\
+  &R_i=N^{\omega_i},\quad S_i=N^{\gamma_i},\quad R_iS_i=L_*,
+          \quad i=1,2,\\
+  &\omega=(\omega_1+\omega_2)/2,\quad \tau=\gamma_1+\gamma_2,\quad
+         x=\alpha+\omega .
+ \end{split}
+\]
+所有指数非负，严格不等式具有固定内距。要求
+\[
+ \boxed{\quad\beta<\alpha,\qquad x+2\tau<1,\qquad
+       x<1/2\quad\text{或在末条取}\quad \alpha=1/2,\ R_1=R_2=1.\quad} \tag{1}
+\]
+同长档允许 \(r_i\) 在固定有限的集合中。令 \(M=jl,\ (M,N)=1\)。对每个 \(p,j,l,v\) 有逐点相等的两种分解
+\[
+ A_{p,j,l}(v)=
+  \sum_{\substack{r_i s_i=l\\r_i\asymp R_i,\ s_i\asymp S_i}}
+       a^{(i)}_{p,j,r_i}\,\nu^{(i)}_{s_i}\,
+                1_{\{v\in I^{(i)}_{p,j,r_i}\}},\qquad i=1,2.        \tag{2}
+\]
+区间及全部 \(N^{o(1)}\) 上界的复权可事后选择，末模权在同一份分解中共用。另取 \(b_{v,j}\) 具有同一上界，任取区间 \(K_{v,j}\subset[N/3,2N/3]\)。记
+\[
+ \mathcal P_{j,M}(y;Y)=\frac1{\varphi(M)}
+       \sum_{\substack{\chi\bmod M\\ h_j(\chi)\le Y}}\chi(y\bar N),
+ \qquad h_j(\chi)=\frac{f_\chi}{(f_\chi,j)}
+\]
+其中 \(f_\chi\) 为本原导子。固定 \(\zeta_0>0\)。当
+\(N^{\zeta_0}\le Y\le N^{1/2-\beta-\zeta_0}\) 时，存在固定的 \(\delta>0\) 使
+\[
+ \boxed{\ \sum_{\substack{p,v,j,l\\(jl,N)=1}}
+        b_{v,j}1_{\{pv\in K_{v,j}\}}A_{p,j,l}(v)
+        \big(1_{jl\mid N-pv}-\mathcal P_{j,jl}(pv;Y)\big)
+                                      \ll N^{1-\delta}. \ }          \tag{3}
+\]
+若 \(b_{v,j}=b_v,\ K_{v,j}=K_v\)，也可在 (3) 中改用普通导子 \(f_\chi\le Y\)。所有导子项仍取模 M 的原角色值，包括单位指示。
+
+这里 l 的范围约定为包含两种分解的全部乘积的一个共同倍段。若实际任务要求额外限制 l 的区间，可在两种分解前同乘此指示。在整数乘积上用精确截断的 Perron 分离，或在下述各次 Cauchy 前分别处理该区间，见 §2。不能任取依赖 \(p,j,l\) 的第三套系数直接乘在 (2) 外。
+
+## 2　保留两种分解的预处理
+
+先用 d06t §2〔W02628〕 的固定窄矩形和整数区间 Fourier 展开。对 \(1_{\{pv\in K_{v,j}\}}\) 在 p 轴展开，另一套区间按同一个 v 轴展开。后一展开的每个 Fourier 系数都是对 \(A_{p,j,l}(v)\) 的同一线性泛函，故两份的系数逐 \(p,j,l\) 相等；把区间系数的公用上盖提出后，仍各自分解为 \(a^{(i)}_{p,j,r_i}\nu^{(i)}_{s_i}\)。两套公共上盖的和均为 \(O(\log N)\)。此后 v 权可受额外的共同加性相位，无须光滑。扩大 v 到非负光滑帽时，仍有 \(N-pv\asymp N\)。
+
+若需 l 的公共区间，移动端点至相邻整数中点，用实变量 \(\log l\) 作固定紧支光滑化的区间指示，过渡宽度 \(N^{-2}\)，在整数上精确。其 Fourier 变换的绝对积分为 \(O(\log N)\)，由零次、一次、二次分部积分的 \(\min(1,1/|t|,N^2/t^2)\) 界得出。每个模式 \(l^{it}\) 在两份分解内均可直接相乘，且仍逐点相等。区间不能在扩大正平方后作为任意的 \(r_i s_i\) 算术掩码保留。
+
+先取 \(Y=N^\zeta\)，\(\zeta>0\) 充分小。按 j2t §2〔W03463〕，对**完整的 l** 写
+\[
+        a=\prod_{\ell^m\parallel l,\ m\ge2}\ell^m,\quad
+        b=(l/a,j),\quad c=ab,\quad l=c e .
+\]
+这里 a 和 b 与式 (2) 的权无关。删去 \(c>N^\kappa\) 的代价 \(\ll N^{1-\kappa/6+o(1)}\)。确实 \(M\ll N^{\beta+\omega+\tau/2}\ll N^{5/8}\)，每个 M 用 j2t 的 \(\mathcal B_M\) 上盖，合 \(y=pv\) 后至多 \(N^{1+o(1)}/M\)，高次幂尾由同稿的 \(1/3\) 次 Rankin 界。余下固定 a、b，要求 b 平方自由、\(b\mid j,\ (a,b)=1\)，e 平方自由且 \((e,jc)=1\)。这些条件恰好恢复原分解。\(c\le N^\kappa\) 的总损失最后合。
+
+当 \((p,jl)>1\) 时原括号为零。先在外层对 \(p,jc,e\) 用三种独立标色，补回
+\(3^{\omega_0(p)+\omega_0(jc)+\omega_0(e)}\)，\(\omega_0\) 计不同素因子数。此处 e 的颜色及恢复系数只依赖完整 e。固定颜色后，**两份 (2) 的等式仍保持**。再按 d06t (T3)〔W02628〕 赋共同正赋值，使任意同现的 \(p_1=D C_0,\ p_2=D A_0\) 有 \((C_0,A_0)=(D,C_0 A_0)=1\)。取期望准确恢复原和，全部抽样损失仅 \(N^{o(1)}\)。
+
+按 d06zb §2〔W02636〕，取 \(U_0=U N^{-\sigma}\)，\(x<1/2\) 用 \(\sigma=0\)，同长档取充分小的 \(\sigma>0\)。对每个 p 短段在 \(j,v\) 作 Cauchy，内部平方基准为
+\[
+                          \mathcal D=V U_0^2/J .
+\]
+整周期平均 (B4) 与投影乘积 (B5) 的大容斥除数删价仍完全相同。每个 l 的权上界仅为 \(N^{o(1)}\)，只在 \(l\asymp L_*\) 的倍数计数中放大为全部 l。这些步骤均未指定两种分解中 r、s 的交叠方式。
+
+
+## 3　含一份投影的乘积
+
+在完全真实的因子上选中模较短的那份，记为第一份，故 \(\omega_1\le\omega\)。其余模分解成
+\[
+               c=c_r c_s,\qquad
+          r_1=c_r r',\quad s_1=c_s s',\qquad e_1=r's' .
+\]
+先枚举 \(c_r\mid c\)。由 \((c,e_1)=1\)，这正好固定了高次素因子等在两位置上的分派。现可对 \(r',s'\) 分别要求平方自由及与 c 互素，再以独立二染色实现 \((r',s')=1\)。此前抽样的 e 权此时按互素乘积逐项分开。因此末组 \(s'\) 的有效系数仅取决于 \(s'\) 与已固定的 \(c,c_s\) 及颜色样本。新的中、末模为
+\[
+        r^*=c r',\quad e^*=s',\qquad
+        R^*=c_s R_1,\quad E^*=S_1/c_s.
+\]
+中模权可以依赖 \(p_1,j,r^*\)，末模权共用，且 \((e^*,j r^*)=1\)。投影侧的系数只在外层按 \(N^{o(1)}\) 上盖，不需要同步改为同一分解。小容斥项完全符合 d06zb §4〔W02636〕 在 (B6)–(B7) 中的独立性要求，包括剥出 \(b_0=(e^*,d)\) 后的余权。
+
+写 \(\Delta=1/2-x\ge0,\ \Delta_0=\alpha-\beta>0\)。在 (B8) 中 \(K=N^{O(\varepsilon+\zeta)}J L_*/V,\ E'=E^*/b_0\)，相对 \(\mathcal D\) 的平方费用为
+\[
+ N^{O(\sigma+\varepsilon+\zeta+\kappa)+o(1)}
+              (K/E'+K^2\sqrt U/J+K^2/U).
+\]
+首项的小参数以外指数至多 \(\beta+\omega+\alpha-1\le-2\Delta-\Delta_0\)。
+次项为
+\[
+       \beta+2\omega+\tau+(5/2)\alpha-2
+         =\tau-\tfrac14-\tfrac72\Delta-\tfrac32\omega-\Delta_0 <0 ,
+\]
+利用 \(\tau<1/4+\Delta/2\)。末项至多第二项，因 \(J<U\)。这些界在同长档仍有固定内距。选定另一份为真项时，也可用 (2) 的等式重选较短的中模。
+
+## 4　真平方中的共同因子
+
+真平方左、右分别选取 (2) 的第一、第二份。写
+\(l_i=c e_i,\ g=(l_1,l_2)=c g',\ g'=(e_1,e_2)\)。
+先删 \(p_1=p_2,\ D>N^\eta,\ g>N^\eta\)。若有解，
+\[
+             j'=jg,\qquad
+        f=(p_1-p_2)/(j'D)\in\mathbb Z\setminus\{0\},
+\]
+其中 \(D\) 与全部模数互素。对每份还有精确剥离
+\[
+ \begin{gathered}
+      c=c_{ri}c_{si},\qquad
+      g'=a_i b_i,\qquad
+  r_i=c_{ri}a_i R_i^\circ,\qquad
+  s_i=c_{si}b_i S_i^\circ,\qquad
+          R_i^\circ S_i^\circ=e_i/g',\\
+               d_i=(|f|,S_i^\circ).
+ \end{gathered}                                                    \tag{4}
+\]
+上圈量为整数变量。\(a_1,a_2\) 是同一个 \(g'\) 在两份内各归于中模的部分，可以完全不同。\(d_i>N^\eta\) 同样先删去。照 d06zb §5〔W02636〕，在实位置和对应完整均值中删价合计相对
+\[
+                      N^{o(1)}(J/U_0+N^{-\eta}).
+\]
+确实每个坏因子均可由 \((p_i,l_i)\) 的除数读取且 \(jD,jg,jd_i\) 中相应的模整除非零差。先用该侧的真实进程约束，在另一侧用同余伙伴计数与除数重数即可。完整周期用
+\(\sum_{l_1,l_2\asymp L_*}(l_1,l_2)/(l_1l_2)\ll N^{o(1)}\)。
+以上先按每个固定整数的除数总数上盖，未在此支付 \(N^{O(\eta)}\) 的枚举费。
+
+对留下部分固定 \(D,g',c_{ri},a_i,d_i\)，并令
+\[
+ \begin{gathered}
+     \widetilde r_i=R_i^\circ d_i,\quad
+     \widetilde s_i=S_i^\circ/d_i,\quad
+     \widetilde l_i=\widetilde r_i\widetilde s_i=l_i/g,\\
+     R_i'=\frac{R_i d_i}{c_{ri}a_i},\qquad
+     S_i'=\frac{S_i}{c_{si} b_i d_i},\qquad
+        R_i'S_i'=L_*/g .
+ \end{gathered}                                                    \tag{5}
+\]
+在四个变量 \(R_1^\circ,R_2^\circ,\widetilde s_1,\widetilde s_2\) 上强制平方自由，要求它们都与 \(c g'd_1d_2\) 互素，并用**这时才作**的独立四色划分，按恢复权乘回来，保证这些变量的全部素因子支撑两两不同。若固定的 \(d_1,d_2\) 非平方自由，或 \((d_1,d_2)>1\)，或 \((d_1d_2,cg')>1\)，不给任何项。此前 e 的三色权在每一份中成为固定的 \(g'd_i\) 权、\(R_i^\circ\) 权与 \(\widetilde s_i\) 权的乘积。另在外层验 \(d_i\mid f\)，内层留 \((f,\widetilde s_1\widetilde s_2)=1\)。于是 (4) 的全部定义得到精确恢复。特别即使原第一份的中模与第二份的末模能取同一素数，实际共用的素数都已计入 \(c g'\)，无需预设互斥的原始候选集。
+
+在 j2t (T9)〔W03463〕 的 CRT 公式上用 \(j',\widetilde l_i\)，沿 d06zb §5〔W02636〕 记
+\[
+ A=A_0\widetilde r_1,\quad C=p_1\widetilde r_2,\quad
+ d_0=D/(D,N),\quad
+ \lambda\equiv-\frac N{(D,N)}
+      \overline{A_0 j'\widetilde r_1\widetilde r_2}\pmod {d_0}.
+\]
+固定 \(\lambda\) 只损 \(N^{O(\eta)}\)。在给定的 Fourier 模式上，h 非零频的两条算术相位正是
+\[
+       e_{C\widetilde s_2}(Nfh\overline{A\widetilde s_1})\,
+        e_{d_0}(\lambda h\overline{\widetilde s_1\widetilde s_2}) .
+\]
+\(j\) 由 \(f,g,p_1,p_2,D\) 确定。两个 \(a^{(i)}\) 只属于外权，内列的 \(\nu^{(i)}\) 只读 \(c_{si} b_i d_i\widetilde s_i\)。保留 \((A\widetilde s_1,C\widetilde s_2)=1\) 及上面的 f 限制，恰可用 d06za (A5) 的正平方。这里没有从 \((\widetilde l_1,\widetilde l_2)=1\) 推出原来两份中模与末模必无交叉。
+
+
+## 5　两份实际长度及幂省
+
+设
+\[
+ \begin{gathered}
+      B_i=U R_i',\quad B=\sqrt{B_1B_2},\qquad P=S_1'S_2',
+      \quad J'=Jg,\quad F=U/J',\\
+      F_0=U_0/J',\quad H_*=J'(L_*/g)^2/V,\qquad
+           B_i S_i'=B\sqrt P,\qquad F H_*=B^2P/N .
+ \end{gathered}
+\]
+低于常数量级但非空的尺度允许固定常倍变动。若需交换两边使 \(S_1'\ge S_2'\)，在 CRT 前交换并取共轭。给定 \(A,C,f\) 时原外变量只有除数重数，外元组总数至多 \(N^{o(1)}(U_0/U)^2 B^2\)。乘 Poisson 归一因子 \(1/H_*\)，按 d06zb (B9)〔W02636〕 作 Cauchy，需正平方 \(\mathcal W\) 相对
+\[
+                        (U_0/U)^2 B^2P^2
+\]
+有足以支付固定 \(D,g',d_1,d_2,\lambda\) 和 Fourier 变换的幂省。这里 \(B\ll N^{x+O(\eta+\kappa)},\ P\ll N^\tau\)，且对非空支撑有 \(P\gg N^{\tau-O(\eta+\kappa)}\)。
+
+* 零差用 d06za (A7)〔W02635〕。在同长档 \(R_i^\circ\) 都是有界整数，另行固定，故 A、C 仍能用宽 \(O(U_0 R_i')\) 的窄帽。即使 \(A_0=p_2/D\)，用同宽上盖依然成立。相对价为 \(N^{O(\varepsilon)+o(1)}F_0H_*/P=N^{O(\varepsilon)+o(1)}(U_0/U)B^2/N\)。
+* 非零差按 p4u (6)〔W04061〕、d06za (A9)〔W02635〕。展开内平方时记 \(g_i=(\widetilde s_i,\widetilde s_i')\)，则 \(q_i=[\widetilde s_i,\widetilde s_i']\asymp (S_i')^2/g_i\)。这里 \(\widetilde s_i'\) 为第二次平方的另一份整数。式 (5) 直接给出
+\[
+    T_m=B_2 q_2/B_1\asymp P/g_2,\qquad
+             B_1\sqrt{q_1 T_m}\asymp BP/\sqrt{g_1g_2}.
+\]
+  总级 \(q=q_1 q_2\) 平方自由，\((q,N f D)=1\)。小扭 \(e_{d_0}(\lambda z\bar q)\) 只读 q，无须知道 \(q_1,q_2\) 的实际分派；移尖点时用 p4u §5 的完整级论证。因 \(H_*/P=B^2/(NF)\ll N^{O(\eta+\kappa)}\)，同 d06zb 的频率范围可用。删去小参数放大前，非零差的零频和非零频相对 \(B^2P^2\) 分别至多
+\[
+     N^{O(\sigma+\varepsilon+\eta+\kappa)+o(1)}
+     \left(\frac{B^3P^{3/2}}{N^2}\ ,\
+        \frac{B P^2}{N}\left(1+\frac{\sqrt N}{P^2}\right)^{1/2}\right).
+\]
+  平移光滑帽只在这些项另付固定有限阶导数与截尾的成本。首项原始指数 \(3x+3\tau/2-2<-1/8\)，后一项平方指数
+  \(2x+4\tau-2+(1/2-2\tau)_+<0\)，均用 (1)。在同长档恢复分母中的 \(N^{-2\sigma}\) 仍有足够余量。
+
+先由 §3 和上述非零差取 \(\sigma\)，同长档要求 \(0<\sigma<(\alpha-\beta)/4\)，其余档为零。再定 \(\eta,\varepsilon,\zeta>0\) 使零差及前述估计保留幂省，且 \(\zeta<\zeta_0\)。最后取 \(\kappa>0\) 比所有这些幂省充分小，支付固定 \(a,b\) 的 \(O(N^\kappa\log N)\) 种选择。先期删去 \(c>N^\kappa\) 及取正平方前的坏对各有其单独节省，不再对它们乘变换费用。
+
+用任意一份 (2) 按 d06u (U8)–(U10)〔W02629〕 及 d06zb §6〔W02636〕 改变导子截点。这里短列权允许依赖中模。相对导子 \(h_j\asymp T_0\) 的平方费用为
+\[
+       N^{o(1)}(T_0^{-1}+J/U+JT_0/V+J^2T_0^2/N) ,
+          \qquad N^\zeta\ll T_0\ll Y .
+\]
+改普通导子时要求 v 的长列共用，同式以 Y 代替 \(T_0\)。第一次区间分离保持共用性。各项由 (1) 与 \(JY\le N^{1/2-\zeta_0}\) 省幂，完成 (3)。
+
+## 6　长列取真素数
+
+若 \(K_v=[N/3,2N/3]\)，v 取 \((v,N)=1\) 的真素数并带 \(\log v\) 权，(2) 的系数限在固定对数与除数幂上界，则 (3) 中的投影可再换成实长度。具体地，对任意固定 \(A>0\)，在中央矩形与每个所用 v 倍段上，
+\[
+ \sum_{\substack{p,j,l\\(jl,N)=1}}\left(
+    \sum_{\substack{v\ {\rm prime}\\(v,N)=1\\jl\mid N-pv}}
+              (\log v) A_{p,j,l}(v)
+     -\frac{1_{(p,jl)=1}}{\varphi(jl)}
+                            \int A_{p,j,l}(w)\,dw \right)
+                                      \ll_A N\log^{-A}N .         \tag{7}
+\]
+两项各保留同一个中央限制及相同的 v 倍段。实积分用第一份 (2) 的区间权，若两份只在整数 v 相同，则两种积分的差按每个固定三元组至多为端点的除数级代价，合主项至多 \(U N^{o(1)}\)。
+
+用 (3) 的普通投影取充分小的固定 \(\zeta_0>0\)，使 \(JY\ll U N^{-c_1}\) 对某个 \(c_1>0\) 成立。沿 d06u §6〔W02629〕，只取第一份分解做二分树和普通本原大筛。因为 \(j\ll U N^{-c_1}\)，且
+\[
+            \log_N L_*=\omega+\tau/2,\qquad
+                   \alpha+\omega+\tau/2\le5/8 ,
+\]
+真素数 v 充分大时不可能整除 j 或 l，提升掩码没有遗漏。较大的除数权由 d06z §6〔W02634〕 的 \(\mathcal B_M\) 固定矩先行截去。对本原导子 \(f\asymp F_0\) 大于充分大的固定对数幂，节点同层的两侧均方至多为 \(U^2(\log N)^{O(1)}\) 和 \(V^2(\log N)^{O(1)}(1/F_0+F_0/V)\)。其余小导子在实际区间上用同节所引 Siegel–Walfisz 估计。主角色给出 (7)。若把同一有号余模系数的两种分解乘以任意 \((p,j)\) 相位，仍有 (2)，所以 (7) 可在 \((p,j)\) 上取绝对值和。不能在不同 l 上任意重选破坏 (2) 的相位。
+
+例如 \(U=N^{.36},J=N^{.35},R_1=1,S_1=N^{.24},R_2=N^{.24},S_2=1\)，有 \(x=.48,\ x+2\tau=.96\)。更一般地 \(R_1=N^{.04},S_1=N^{.20},R_2=N^{.20},S_2=N^{.04}\) 时两套实际分解都可保留，短系数分别联合各自的中模。只要 (2) 在全体整数上成立，这些参数无需先筛除 p、v、j、l 的小素因子。
+
+## 7　共同短列上的普通中心
+
+给出筛计数要用的一个推论，同时说明端点。令 \(\mathcal L=\log N\)。
+
+### 7.1　同长带及伸缩
+
+在 \(R_1,R_2=O(1)\) 时，(1) 的 \(x\le1/2\) 可用**统一**估计，包括 \(\alpha=1/2-o(1)\)。允许 \(U\ll\sqrt N\)。对整个带都取同一 \(\sigma>0\)，零差一行只用了 \(B^2/N\ll N^{O(\eta+\kappa)}\) 与两份中模均有界；\(\Delta\ge0\) 与 \(\beta<\alpha\) 的固定内距足以处理 (B8)，其余非零项只需 \(x+2\tau<1\) 和 \(\tau\ge0\) 的原条件。因此端点不需要另给一条与半点的正间隔。
+
+再令 \(\bar V=N/U\)，取实际 \(V\) 满足
+\[
+   N^{-\vartheta}\bar V\ll V\ll\bar V,\qquad
+       c_0 N^{1-\vartheta}\le pv\le N-c_0 N^{1-\vartheta}          \tag{8}
+\]
+在两列支撑的直积上成立，\(c_0>0\) 固定。可取足够小的常数 \(\vartheta_*>0\)，使 \(0\le\vartheta\le\vartheta_*\) 时 (3) 的幂省保持统一。论证沿 j2v §2〔W03466〕、p3zm §2〔W03977〕。只需 (8) 时可拿掉 (3) 的中央窗，或另行取任意实区间 \(K_{v,j}\)；将实际支撑划为相对宽 \(O(N^{-\vartheta})\) 的 \(O(N^{2\vartheta})\) 个小矩形。稍放大的 v 帽仍有 \(N-pv\gg N^{1-\vartheta}\)；其第 i 阶归一导数为 \(O_i(N^{i\vartheta})\)。§2 的 \(\mathcal D\)、两次首次 Poisson 的前因子仍用 V，因而在相对价中相消。§3 的 K 及 §5 的 \(H_*\) 改用 \(\bar V\)，保留 \(NFH_*=B^2P\)。频率截断里的 \(N^\varepsilon\) 在 \(\vartheta<\varepsilon/20\) 时能吸收帽导数和 \(\bar V/V\) 的损失。分离 \(N/(pV)\ll N^\vartheta\) 的实相位只多 \(N^{O(\varepsilon+\vartheta)}\)，不会改变两次平方之间的算术相位。其余使用长度 U、V 的地方即使直接损 \(N^{O(\vartheta)}\) 也有余量。先固定 \(\sigma,\eta,\varepsilon,\zeta,\kappa\)，再定 \(\vartheta_*\)，包括同长带均可将伸缩和小矩形数量的损失吸收。若 \(UV\gg N\mathcal L^{-C_0}\) 且 \(N-pv\gg N\mathcal L^{-C_0}\)，也可直接取全套损失为固定对数幂。
+
+### 7.2　保留两侧原权
+
+下面只取 \(U V\gg N\mathcal L^{-C_0}\) 和 (8) 的正内距，允许内距小到 \(\mathcal L^{-C_0}\) 倍 N。将 (2) 特化为
+\(A_{p,j,l}=\alpha_p \kappa_l\)，不带区间；先把所有实支撑切成固定对数幂个矩形。长权 \(b_{v,j}\) 仍可联合，\(\kappa_l\) 有 (2) 的两种分解，原系数 \(\alpha_p,\kappa_l,b_{v,j}\) 各为固定阶除数及对数幂上界。允许 j 另有独立指示，l 可另限一个公共区间，亦可相加固定对数幂项。若对 l 另施算术指示，乘后仍须满足 (2)。固定 \(k_0\le\mathcal L^{C_0}\)，只用 \((M,k_0)=1\) 的模数。要求任给 \(A_0,B_0>0\) 有
+\[
+ \sum_{(p,M)=1}\alpha_p\chi(p)
+                \ll_{A_0,B_0} U\mathcal L^{-A_0}
+ \quad(1<f_\chi\le\mathcal L^{B_0},\
+            (f_\chi,k_0)=1,\ M\ll N^{5/8}) .                      \tag{9}
+\]
+这里的 \(\chi\) 为本原角色。在这些条件下，可将 (3) 的投影换成
+\[
+                \frac{1_{(pv,M)=1}}{\varphi(M)}
+\]
+并把误差取为 \(O_A(N\mathcal L^{-A})\)，对任给固定 \(A>0\)。
+
+先用 (3) 的相对导子投影，取 \(Y=N^\zeta,\ JY\le U N^{-c_1}\)，\(c_1>0\) 固定。对低投影及主角色，按 d06z §6〔W02634〕 单独删去 \(\tau(M)>\mathcal L^{C_1}\)，截点只依 A 和固定权界。即用 \(\mathcal B_M(y)\) 及其在固定 y 上合并后的除数矩，把 \(\tau(M)>\mathcal L^{C_1}\) 换为 \(\tau(M)\mathcal L^{-C_1}\) 即可。以下只对共同短列用普通导子大筛，长列仅需模 \(j t\) 正交。
+
+具体地，因 \(JY\le U N^{-c_1}\)，整个投影均有 \(f_\chi\ll U N^{-c_1}\)，\(h_j(\chi)\le Y\)。对本原导子 \(f_\chi\asymp F\)，短列由 (U10) 的普通本原大筛及 \(\tau(M)\le\mathcal L^{C_1}\) 给出
+\[
+ \sum_{j,l}\frac1{\varphi(M)}
+       \sum_{\chi\bmod M:f_\chi\asymp F}
+           \left|\sum_p\alpha_p\chi(p)\right|^2
+       \ll \mathcal L^{O(1)} U^2(1/F+F/U).
+\]
+长列每个 \(t=h_j(\chi)\mid l,\ t\le Y\) 只用模 \(jt\) 全部角色正交，提升指示留在 v 内。对固定 \(j,l\) 只有 \(\tau(M)\) 个 t，且 \(jt\le JY\ll V\)，所以长侧对应的平方和 \(\ll V^2\mathcal L^{O(1)}\)。故只用最后两条均方即可删除所有 \(F>\mathcal L^{B_0}\)，\(B_0\) 足够大。其余非主角色用 (9)，逐模至多固定对数幂个角色。主角色恰得所需中心。
+
+在三阶 Heath–Brown 展开中，可将若干槽合成 \(\alpha_p\)，只要一条槽有固定正幂长度，槽系数为 \(1,\log\) 或 Möbius，在固定倍段及模 \(k_0\) 的给定单位类上即可。事实上固定其它槽后，按 \(\chi\) 与模 \(k_0\) 的角色展开，因 \((f_\chi,k_0)=1\) 仍为非主。\(1,\log\) 用周期及分部求和，\((p,M)=1\) 用普通容斥。Möbius 用 p3zj §3〔W03973〕 的小模 Siegel–Walfisz 输入，另以 \(\sum_{d\mid M^\infty}1/d\ll\mathcal L^{O(1)}\) 的逆 Euler 因子移除 M 的素数。只截到该槽长度平方根，余尾按 \(d^{-1/2}\) 的 Rankin 界，因
+\(\prod_{\ell\mid M}(1-\ell^{-1/2})^{-1}=N^{o(1)}\) 而有幂省。\(1,\log\) 的普通容斥项数也只为 \(N^{o(1)}\)。合回其余槽只付固定对数幂，得到 (9)。

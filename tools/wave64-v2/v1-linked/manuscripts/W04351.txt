@@ -1,0 +1,126 @@
+# An additive-support obstruction to sieve comparison
+
+The examples here are weighted measures on **the actual pairs** \(x+y=n\). They show the limitations of a specified set of tests. They do not give a counterexample to the frozen unweighted statement. Averaging is used solely to select integers exhibiting those limitations.
+
+## Result
+
+Use \(X\le n\le 2X,\ L=\log X,\ I(n)=[\lceil n/3\rceil,\lfloor 2n/3\rfloor]\). Put
+\[
+ z=\exp(L^{3/5}),\quad P_*=\sqrt X\exp(-L^{2/3}),\quad
+ R_t(m)=1_{P^-(m)>t},\quad c=\prod_{z<\ell\le z^3}(1-1/\ell),\quad
+ g=\frac{R_{z^3}-cR_z}{1-c}.
+\]
+Products and sums over \(\ell,p\) below are over primes. Use \(P^-(1)=+\infty\).
+Mertens gives \(c\to1/3\), hence \(|g|\le 1\) for large \(X\).
+Let \(\lambda\) be Liouville and define
+\[
+ h(m)=\tfrac12\lambda(m)g(m)\sum_{p\mid m,\ m^{1/3}<p\le P_*}1,\qquad
+ W_n(x)=1+h(x)h(n-x).
+\]
+At most two tags occur, so \(0\le W_n\le2\). Both measures are supported on the exact reflected pairs in the exact central interval. On any pair where a side is prime in \(I(n)\), \(W_n=1\). On **every** pair in the frozen target, \(W_n=5/4\). Indeed, the smaller prime exceeds \(n^{1/3}\) and is at most \(\sqrt n\exp(-2(\log n)^{2/3})<P_*\). The companion is larger than \(P_*\) by centrality. Both factors exceed \(z^3\), and \(\lambda=1\) on each semiprime.
+
+Fix \(A,B>0\) and take \(C=C(A,B)\) sufficiently large. For each \(X,d,e\), choose a function \(a_{d,e}(x)\) bounded by 1 independently of \(n\). Consider
+\[
+ S_{d,e}(n)=\sum_{x+y=n,\ x\in I(n),\ d\mid x,\ e\mid y}
+ a_{d,e}(x)\lambda(y)^j(W_n(x)-1),\qquad j=0,1.
+\]
+For \(j=0\) take all \(e\le\sqrt X\), and for \(j=1\) require also that \(e\) have no prime factor in \((z,z^3]\). Then
+\[
+ \frac1X\sum_{X\le n\le 2X}
+ \sum_{\substack{de\le X/L^C\\ e\ {\rm as\ above}}}
+ \tau(d)^B\tau(e)^B |S_{d,e}(n)|\ll_{A,B} X L^{-A}.
+ \tag{1}
+\]
+The estimate is uniform in the selected family of functions. The functions cannot be chosen afresh after seeing \(n\). A fixed polylogarithmic number of families is harmless by increasing \(A,C\). On the selected side, arbitrary varying interval endpoints in \(x\) are allowed.
+
+In particular the following probes of the two measures agree up to errors with arbitrary logarithmic savings in aggregate for a density-one set of even \(n\) (with \(A,B\) fixed and \(C\) correspondingly large).
+
+* All ordinary bilateral divisor tests \(d\mid x,\ e\mid y,\ de\le X/L^C\). Swap the sides if needed, as one modulus must be at most \(\sqrt X\).
+* All prescribed mixed tests with a bounded selector on one side and divisibility on the other, with the latter modulus \(\le\sqrt X\) and the same product range. Their linear combinations may use \(n\)-dependent divisor-bounded coefficients. This includes tests with fixed prime or semiprime row selectors.
+* All such tests with an extra \(\lambda\) on the bare side whenever its modulus avoids the specified band. These include the unrestricted central reflected Liouville product and its versions with large assigned prime factors on either side. The restriction to moduli missing the band matters.
+* Every prime row or column agrees exactly, even against arbitrary other-side weights.
+
+For the audit mixed terms \(T(P,B_0),T(B_0,P),T(B_0,B_0)\) there is also a simple direct bound. On the perturbation support both numbers have no prime factors up to \(z\). A side has at most two candidate labels, and \(B_0\ll(\log L)/L\) on its companion. The number of such pairs is \(O(X\Sigma(n)/(\log z)^2)\) by the elementary upper sieve of audit §3.3〔W00001〕, applied to the forbidden classes \(0,n\bmod\ell\). Thus the change is \(O(X\Sigma(n)\log L/L^{11/5})=o(M(n))\) pointwise. This argument allows the moving labels and their coprimality restrictions.
+
+By the fixed-rectangle mean theorem and endpoint sandwich in audit §1.2〔W00001〕, the ordinary target \(C(n)/V(n)\) tends in density on even integers to \(K/v\), where
+\[
+ K=(\log2)^2-\log^2(4/3),\qquad v=4e^{-2\gamma}.
+\]
+Consequently the weighted target tends in density to \(5K/(4v)=0.39423944\ldots>0.378\). These density-one conclusions intersect the density-one set for (1) by Markov's inequality. The construction respects the identity \(x+y=n\), actual primality and prime factorization, and the frozen moving thresholds. It changes the mass of some individual integers. In particular it does **not** preserve the exact fact that each integer has unit weight, or arbitrary selectors chosen on both sides simultaneously.
+
+## Fourier estimates
+
+For any \(A>0\), \(T\) between \(\exp(L^{2/3}/2)\) and \(2X\), \(j=0,1\), uniformly in real \(\alpha\) and any interval \(J\subset[1,T]\),
+\[
+ \left|\sum_{m\in J} \lambda(m)^j g(m)\exp(2\pi i m\alpha)\right|
+ \ll_A T L^{-A}. \tag{2}
+\]
+Write \(Y=\exp(L^{63/100})\). In the inclusion-exclusion for either roughness indicator, terms with \(d>Y\) have total absolute contribution at most
+\[
+ T\sum_{\substack{d>Y\\d\mid\prod_{\ell\le z^3}\ell}}\frac1d
+ \le T Y^{-1/\log(z^3)}\prod_{\ell\le z^3}(1+\ell^{-1+1/\log(z^3)})
+ \ll T e^{-L^{3/100}/3}L^{O(1)}.
+\]
+For \(j=1\), apply [Davenport's bound, e.g. Green–Tao Example 3](https://numdam.org/item/10.5802/aif.2401.pdf#page=4) to the Möbius function and use \(\lambda(m)=\sum_{k^2\mid m}\mu(m/k^2)\). For \(N\ge2\) this gives uniform additive Fourier sums \(O_B(N/\log^B(2N))\) for \(\lambda\) by splitting \(k\) at \(N^{1/4}\). The same bound on subintervals of \([1,N]\) follows by subtracting prefixes and treating prefixes shorter than \(\sqrt N\) trivially. Apply this to the terms \(m=dv\) with \(d\le Y\), using \(\log(T/d)\gg L^{2/3}\) and \(\sum_{d\le Y}1/d\ll L\).
+
+For \(j=0\), write \(\alpha=a/q+\beta\) in lowest terms with \(q\le T/Y^3,\ |\beta|\le 2Y^3/(qT)\), by Dirichlet approximation. If \(d\le Y,\ q\nmid d\), then \(\|d\alpha\|\ge1/(2q)\), so the total contribution from these divisors is \(O(Yq)=O(T/Y^2)\). For \(q\mid d\), summation over multiples of \(d\) gives
+\[
+ d^{-1}\int_J \exp(2\pi i t\beta)\,dt + O(1+T|\beta|).
+\]
+The errors sum to \(O(Y^4)\). Restore the full main coefficient using the same Rankin tail. For \(R_t\) this coefficient is zero unless \(q\) is squarefree with prime factors \(\le t\), in which case it is
+\[
+ \sum_{q\mid d,\ d\mid\prod_{\ell\le t}\ell}\frac{\mu(d)}d
+ =\frac{\mu(q)}{\varphi(q)}\prod_{\ell\le t}(1-1/\ell).
+\]
+The two terms of \(g\) cancel exactly for \(q\) supported up to \(z\). Otherwise the coefficient has absolute value \(\ll 1/z\) when nonzero. This proves (2).
+
+Fix \(e\le\sqrt X\), \(V_e=2X/e\), and set
+\[
+ b_e(v)=1_{1\le v\le V_e}\lambda(ev)^j h(ev).
+\]
+Uniformly under the respective conditions on \(e\) in (1),
+\[
+ \sup_\alpha\left|\sum_v b_e(v)\exp(2\pi i v\alpha)\right|
+ \ll_A V_e L^{-A}. \tag{3}
+\]
+For \(j=0\), \(g(ev)\) is a bounded combination of \(R_{z^3}(v),R_z(v)\), so the proof of (2) for the Liouville case applies separately. For \(j=1\), the extra condition on \(e\) makes \(g(ev)\) either \(g(v)\) or 0. Split the sum defining \(h(ev)\) over tags. If \(p\mid e\), its contribution restricts \(v<p^3/e\); use (2) on a subinterval of \([1,V_e]\), with \(O(L)\) such tags. If \(p\nmid e\), write \(v=pu\), \(u<p^2/e\). For \(p>z^3\) use (2) at scale \(V_e/p\ge 2\exp(L^{2/3})\). For \(p\le z^3\) the same argument for \(j=1\) could lose centering, but \(ev<p^3\le z^9\) here. Their entire contribution is \(O(z^9)\) since at most two tags occur per integer. Finally \(\sum_{p\le P_*}1/p\ll L\), sufficient for (3).
+
+## The correlation average
+
+Extend \(b_e\) by zero. Let \(C_e(h)=\sum_v b_e(v+h)\overline{b_e(v)}\). Parseval and (3) give
+\[
+ \sum_h |C_e(h)|^2\ll_R V_e^3 L^{-R}
+\]
+for every fixed \(R\). Consequently
+\[
+ \sum_{1\le h\le V_e}\tau(h)|C_e(h)|\ll_R V_e^2 L^{-R}. \tag{4}
+\]
+Here and below we use the elementary bound \(\sum_{k\le U}\tau(k)^s\ll_s U\log^{O_s(1)}(2U)\), obtainable for integer \(s\) by comparing \(\tau^s\) at prime powers with \(\tau_{2^s}\) and summing its convolution.
+
+Write \(x=du,\ y=ev,\ g_0=(d,e),\ d'=d/g_0,\ e'=e/g_0\). The selected sequence \(a_{d,e}(du)h(du)\) has modulus at most 1 and length \(U_d=2X/d\). For any fixed subinterval of the \(u\) range, the sum of squared convolution values over all \(n\) is at most the interval's number of integers times
+\[
+ V_e+2\sum_{1\le t\le V_e/d'}|C_e(d't)|.
+\]
+Indeed, the equal-sum equation in the square requires differences \((u-u',v-v')=(e't,-d't)\), and for each fixed \(t\) the two autocorrelations factor. To allow the interval to depend on \(n\), split it into \(O(L)\) dyadic intervals, apply Cauchy, and sum squares over all dyadic intervals. The sum of their lengths is \(O(L U_d)\). We obtain
+\[
+ \sum_{X\le n\le 2X}|S_{d,e}(n)|^2
+ \ll L^2 U_d\left(V_e+2\sum_{1\le t\le V_e/d'}|C_e(d't)|\right). \tag{5}
+\]
+This step also permits a supremum over intervals.
+
+In a dyadic box \(d\asymp D,\ e\asymp E\), the diagonal term in the sum of (5) is \(O(X^2L^2)\). For fixed \(e\), split \(d\) by \(g_0\mid e\). For each \(g_0\), at most \(\tau(h)\) pairs \(d',t\) represent \(h=d't\), so by (4) the off-diagonal is bounded by
+\[
+ \ll_R L^2(X/D)\sum_{e\asymp E}\tau(e)V_e^2 L^{-R}
+ \ll_R \frac{X^3}{DE}L^{3-R}.
+\]
+Cauchy over \(n,d,e\), inserting the divisor weights using their elementary moment bounds, now gives
+\[
+ \sum_{n,d,e\ {\rm in\ box}}\tau(d)^B\tau(e)^B|S_{d,e}(n)|
+ \ll_{B,R} X^2 L^{O_B(1)}\left(\sqrt{DE/X}+L^{-R/2}\right).
+\]
+Intersect boxes with the allowed range before applying the bound. There are \(O(L^2)\) boxes, and any nonempty box has \(DE\le X/L^C\). Taking \(C,R\) large proves (1).
+
+## Implication for a proof
+
+If a proposed upper bound is obtained from a pointwise majorant of the target indicator on \(x+y=n\) that is a linear combination of the above tests, with coefficients bounded by the admitted divisor and logarithmic factors, it survives multiplication by \(W_n(x)\ge0\). Provided the remaining terms are also negligible under this bounded perturbation, (1) then rules out the desired constant for that method. This conclusion is about a class of majorants and discrepancy inputs. It does not exclude estimates using structured simultaneous tests of both cofactors, short remaining lengths outside the modulus range, adaptively chosen functions depending on \(n\), or the exact unit weights by a different argument.
+

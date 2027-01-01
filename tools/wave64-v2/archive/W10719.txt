@@ -1,0 +1,146 @@
+# w08/s06　线性折点的独审与双端反演
+
+接 h07_kink〔W10564〕 的单侧定价。双端部分先从双模筛出发，整理时采用 h07 同时提出的固定两个光滑部后先作一次 Cauchy 的简化，免去长模上的 Kloosterman 和。以下逐充分大偶数，不用 GRH。核心结论仍留下偶数阶有号相关。
+
+## 1　结论与单向独审
+
+写 $I=[N/3,2N/3],\ L=\log N,\ t_d=\log d/L,\ M=|I|\Sigma(N)/L^2$，并写
+$$
+ [F,G]=\sum_{\substack{x+y=N,\ x\in I\\(x,N)=1}}F(x)G(y),\quad
+ J_f(x)=\sum_{d\mid x}\mu(d)f(t_d),\quad
+ H_*(x)=\sum_{d\mid x}\mu(d)(1-2\log d/\log x)_+ .
+$$
+P 为素数指示，$S_J$ 为 frc04_reference (R1)〔W09130〕 的真半素数格，短标签在固定 $J\subset[1/3,1/2]$，$c_J=\int_Jdu/(u(1-u))$。置
+$$
+ E(x)=1_{\mu^2(x)=1,\ \omega(x)\ge2\ {\rm even}} H_*(x).
+$$
+则
+$$
+ [H_*,P]=2M+o(M),\quad [H_*,S_J]=2c_JM+o(M),\quad
+ [H_*,H_*]=4M+o(M),\quad [|H_*|,|H_*|]\ll M.                    \tag{D1}
+$$
+各项可将 $H_*$ 以 $P+E$ 代换，绝对费用 $o(M)$，从而
+$$
+ \boxed{\quad [P,P]=[E,E]+o(M),\quad [P,E]=2M-[P,P]+o(M),
+       \quad [P,S_J]=2c_JM-[E,S_J]+o(M).\quad}                     \tag{D2}
+$$
+两端 E 均可按任意先定精度截到 $P^->N^{1/T}$，T 足够大固定。四因子层可取负，不能把 E 当正权。
+
+独审 h07_kink〔W10564〕 到 (K13) 及其后 (K14)–(K16) 的加强。按 h07_09rough (G4)〔W10557〕，反射 SP 只在真半素数侧用 W1〔W10651〕，另一侧 p 固定为 1。小模 $d\le N^{1/2-\eta/2}$ 至多有一枚 $>N^{1/3}$ 的素因子，长素轴 $\gg\sqrt N>d$，W1 的一枚非单位版适用。若右源换 P，直接用标准 Bombieri–Vinogradov，余下单侧正上界证明不变。各自的参照取相同的 $\rho_Y$。
+
+(K5) 中 $av\le N^{.72}$，(K3) 长度够用。绝对值须在光滑部完整合并后取。(K6) 两份 Euler 指数由 $\sqrt2$ 与 $2/\sqrt2$ 平衡。删去 $\log p\le C_0\log^2(3+|\xi|/L)$ 的费至多 $O(1+\log\log(3+|\xi|/L))$，余下素数定理误差可积。频块开根保留 $R^{-2}U^{1/2}$，故 $\kappa_0=3/2-\sqrt2$ 正确。(K8) 以 $q\nmid d$ 标明第二个乘积，故重复因子不会重复付 $b_q$。(K9) 的非负除数展开取整只损对数幂，因为 $\prod_{2<q\le N}(1+1/(q-2))\ll L$。Rankin 中 $q^s-1$ 的费用依赖 A，频率次数不依赖 A，取参顺序成立。标记最小素数时若不在 d 内，提取后 $d q_0\le N^{.021}$，仍有余量。(K11) 截点 $L^{-1}\Delta_*^{\kappa-1}=O(L^{-(\kappa+\kappa^2)/2})$。平方自由奇数阶除数配对是
+$$
+ H_*(x)=\tfrac12\sum_{d\mid x}\mu(d)(1-2\log d/\log x)
+       =\Lambda(x)/\log x=P(x),
+$$
+由此核准 (K1) 的负号。
+
+(K14)–(K16) 中平方时粗部多付的 $2^{\omega(n_0)}$ 可交给两枚余轴的 $2b$ 权，共因子只增大上界。标记低素端付 $\sum_{t_p<1/U}(U t_p)^r t_p^{-\lambda}/p$，需 $\lambda<r$，题用范围满足。高素端仅在 $\lambda>0$ 时标记，零时不标，得到 $\sqrt2 b+\lambda$ 及 $2b+\lambda$ 两个指数。(K15) 分取两套参数。对移动 s 的差段，另可直接写成 $s^{-1}\psi_\Delta(t-s/2)$，每个 $1/L$ 格的上确界只须加宽 $O(1/L)$，见下文。长光滑部逐频率取模，平移免费。
+
+## 2　双端筛及频率上盖
+
+记 $w_j(d)=(d/\varphi(d))^j$。先记一条正上盖。若 $(A,B)=1,\ AB\le N^{.8}$，求 $x=A m,y=B n$ 互素中央边，两侧残轴分别收取
+$$
+ \prod_{\substack{q\mid m\\q\le y_1,\ q\nmid A}}\gamma_1(q),\qquad
+ \prod_{\substack{q\mid n\\q\le y_2,\ q\nmid B}}\gamma_2(q),
+$$
+其中 $1\le y_i\le N^{10^{-5}}$，$0\le\gamma_i\le1$ 且 $\sum_{q\le y_i}\gamma_i(q)/q\ll1$。也可要求任一侧直接无 $\le y_i$ 的素因子。则加权总数至多
+$$
+ \ll \frac{N\Sigma(N) w_2(A)w_2(B)}
+            {AB\log(2y_1)\log(2y_2)}.                              \tag{D3}
+$$
+若公因子或与 N 不互素则无原记录。证明为把 $A m+B n=N$ 写成斜率 $B,-A$ 的单参数两式，长 $\asymp N/(AB)$。对 $q\nmid ABN$ 两零根不同，各以概率 $1-\gamma_i$ 启用。$q\mid AB$ 两根均可不筛，付 $w_2(AB)$。$q\mid N$ 时若至少一侧有根，直接由单位性禁唯一零根，损失 $\ll\Sigma(N)$，2 同样处理。先固定随机表套 Selberg 平方，平方前模限 $N^{.03}$，筛分母对应独立命中模型的对数模期望 $\le(2\cdot10^{-5}+o(1))L$，故保留固定比例。取整 $N^{.06+o(1)}$ 可吸收。平均后 Mertens 及所给 $\gamma_i$ 之和给 (D3)。一轴或两轴在筛至同一 $z=N^\epsilon$ 的粗整数上可增重 $2^{\omega(m)}$，只损 $\epsilon^{-O(1)}$。按 h07 §8.1〔W10564〕 提至多 $N^{.02}$ 的短除数，损失由 $\prod_{z<q\le N}(1+2^{201} w_2(q)/q)$ 支付。以下用此项时 $AB\le N^{.73}$。
+
+把每侧权分成固定光滑核（R=1）和折点附近的光滑差段（$R=1/\Delta$）。具体取 h07 §6 的 $\chi,f_{\Delta,s}$，$s=t_x$ 或 $t_y$，固定足够小的 $\Delta_0<.005$。固定项 $f_{\Delta_0,s}$，余项 $f_{\Delta/2,s}-f_{\Delta,s}$ 按二倍段至 $\Delta\asymp L^{-10}$。对固定项的允许族，所有固定阶导数一致有界。差段在非负轴为 $s^{-1}\psi_R(t-s/2)$，其中 $\operatorname{supp}\psi_R\subset[-2/R,2/R]$，第 j 导数 $\ll_j R^{j-1}$。也允许 s 固定为 1。末尾逐点 $\ll L^{-10}\tau(x)$，与另一侧任一完整权或截断权配对，由 $\sum_{x\le N}\tau(x)^2\ll NL^3$ 即 $o(M)$。
+
+两侧尺度记为 R,S。下证其绝对乘积总和
+$$
+             \ll_\kappa M (RS)^{-\kappa},\qquad
+          0<\kappa<3/2-\sqrt2 .                                    \tag{D4}
+$$
+取 $\epsilon=c/\log(2RS)<10^{-5},\ z=N^\epsilon$，c 为固定小常数。费用中 $\epsilon^{-O(1)}$ 都可保留到最后。写 $x=a m,\ y=b n$，a,b 为 z 光滑部，m,n 为 z 粗部。称每侧光滑部不超过 $N^{.1}$ 为短。
+
+
+### 2.1　两侧都短
+
+固定 a,b，对 $[\,\cdot,\cdot\,]$ 中相应的边先用 Cauchy。估 x 侧平方时，若 R 为差段，令
+$$
+ F_a(u)=\sum_{d\mid a}\mu(d)\psi_R(u+t_d).
+$$
+则 x 侧绝对值至多常数乘 $\sum_{v\mid m,\ \mu^2(v)=1}|F_a(t_v-s/2)|$。平方时额外因子 $2^{\omega(m)}$。固定 v 后在 (D3) 取 $A=av,\ B=b$，两侧均筛至 z，粗部增重按 $2^{\omega(m)}\le 2^{\omega(v)+\omega(m/v)}$ 拆开。因 $t_v\in[.37,.53]$，$AB\le N^{.73}$。在每个 $1/L$ 格内 v 的 $2^{\omega(v)}/v$ 质量至多 $\epsilon^{-O(1)}/L$，由同一短除数增重和单筛。$w_2(v)\ll1$。上确界加宽 $O(1/L)$ 后覆盖 $s/2$ 的移动，格子重叠次数有界。由 $(|F|^2)'$ 的 $L^1$ 界，x 侧平方和至多
+$$
+ M\epsilon^{-O(1)}
+     \frac{w_2(a)w_2(b)}{ab}\,Z_R(a)^2,\quad
+ Z_R(a)=\|F_a\|_2+L^{-1}\|F_a'\|_2 .                                 \tag{D5}
+$$
+这是对 Cauchy 的单个平方和做筛，故未要求 $av$ 和 $bv'$ 乘积也在小模范围。另一侧平方同理。
+
+对固定光滑项 R=1，Fourier 反演后粗部付 $2^{\omega(m)}$，平方时付 $4^{\omega(m)}$，按同法以 $4^{201}$ 支付短除数。此时 (D5) 用
+$$
+ Z_1(a)=C_D\int_\mathbb R(1+|\xi|)^{-D}
+                 \prod_{q\mid a}|1-e^{i\xi t_q}|\,d\xi .
+$$
+D 充分大固定。其 $w_2(a)/a$ 加权和有界，因 Euler 乘积中 $t_q\le(1+|\xi|)^{-1}$ 部分对数有界，其余至多 $O(1+\log(2+|\xi|))$。对差段 R，沿 h07 (K6) 对每个 $U=2^j R$ 频块用 $r_U(a)$ 作加权 Cauchy，再 Plancherel。$w_2(q)/(q-1)=1/q+O(q^{-2})$，所以两个 Euler 上界不变，得到
+$$
+ \sum_a \frac{w_2(a)}a Z_R(a)
+   \ll_D\sum_U(1+U/L)\min(U,L)^{\sqrt2}
+               U^{1/2}R^{-2}(1+U/R)^{-D}(1+\log(2+U))^{O(1)}
+   \ll R^{-\kappa_0}(1+\log R)^{O(1)} .
+$$
+这里 U 从 R 起，首块包括低频，$\kappa_0=3/2-\sqrt2$。在每个固定 a,b 上将两份 (D5) 开根相乘，再独立对 a,b 求和，得 (D4)。
+
+### 2.2　至少一端过长
+
+若 $a>N^{.1}$ 但 $\operatorname{rad}(a)\le N^{.05}$，则 x 有 $\ell^2\mid x,\ell>N^{.025}$，全体 $O(N^{.975})$ 条，乘固定除数幂仍远小于 (D4)。b 同理。余下情形，至少一侧的光滑根基超过 $N^{.05}$。
+
+在两端同时用 h07 (K8)。对 $U=1+|\xi|$，$y_U=\min(z,N^{1/U})$，记 $b_q=Ut_q$ 于 $q\le y_U$。把每侧光滑根基分组，过 $N^{.005}$ 即停一组，最后不足的并入第一组。若根基过小可单独取一组，包括空组。于是点名 $d\mid x,\ e\mid y$ 各平方自由、z 光滑、$\le N^{.02}$，至少一侧点名组超过 $N^{.005}$。每侧在 $y_U<q\le z$ 内的素因子，每枚点名因素付 $2^{201}$ 即可覆盖全部，因可选枚数最多的组；$q\le y_U$ 每枚付 $b_q$，不重复。两侧粗因子共付 $4^{1/\epsilon}$。对固定 d,e 用 (D3) 及相应两组 $b_q$，其中 $\sum b_q/q\ll1$。两素根筛所损 $L/\log(2y_U)\ll U+1/\epsilon$。
+
+在过长侧用 $1\le d^{A/(\epsilon L)} e^{-.005A/\epsilon}$，另一侧不用 Rankin。两份 $w_2(d)/d$ 型 Euler 积合并仍至多
+$$
+ C_A(2+U+U')^{C_2}
+$$
+乘已经提出的指数损失，$C_2$ 与 A 无关。确实将 $q^{A/(\epsilon L)}$ 换成 1，乘积对数所增 $\ll 2^{201} A e^A\sum_{q\le z}(\log q)/(q\epsilon L)\ll_A1$。其余按 $\sum_{y_U<q\le z}1/q\le\log(2+U)+O(1)$。两边 Fourier 绝对积分可用任意固定次数的衰减，固定光滑项频率尺度为 1。除以 M 后的总费至多
+$$
+ \ll_A (2RS)^{C_3}\exp((\log4-.005A)/\epsilon).
+$$
+$C_3$ 也与 A 无关。先定大 A 再选 Fourier 衰减次数，即比 $(RS)^{-5}$ 还小。故 (D4) 全证。
+
+对两份固定光滑项，若额外限制 $P^-(x)\le N^\alpha$，则同一计算不要求长根基，不作 Rankin，固定 $\epsilon$。若 $N^\alpha>y_U$ 且 $\alpha<\epsilon$，则 $U\alpha\ge1$。否则点名 $q\le N^\alpha$，在 d 内多付 $\sum b_q/q\ll U\alpha$，在 d 外先提一次 $b_q$ 再把 d 改成 $dq$，同样的 (D3) 仍用得上。因此固定光滑配对的小素尾 $\ll_f \alpha M$。固定光滑核的 s 变动亦可用一致有界的导数核付 $O_f(M/L)$。由 (D4) 双几何求和，任一端 $R>R_0$ 总费 $O_\kappa(M R_0^{-\kappa})$。先固定 $R_0$，再令 $\alpha\downarrow0$，即得双端小素尾为 $o_\alpha(1) M$ 的上极限。两端均粗时带平方者按 $O(N^{1-\alpha})$ 笔乘固定次除数幂即可删。以上证明 (D1) 绝对总价及平方自由的移交。
+
+
+## 3　两次主项及反演符号
+
+由上节先固定一个小的 $\eta$，把两端的 $H_*$ 换成 $J_f$，$f=f_{\eta,1}$，则归一误差上极限 $\ll_\kappa\eta^\kappa$。取 $\eta$ 属于原二倍序列即可。$f'(0)=-2$，非负轴上支撑至 $1/2-\eta/2$。一次 CRT 展开给
+$$
+ [J_f,J_f]= |I|\frac{\varphi(N)}N
+ \sum_{\substack{(d,e)=1\\(de,N)=1}}
+      \frac{\mu(d)\mu(e)}{de} f(t_d) f(t_e)
+       +O(N^{1-\eta+o(1)}).
+$$
+因 $\gcd(x,y)=1$ 强制 d,e 互素，反过来满足条件时单一 CRT 类中取单位需按 $h\mid N$ 容斥，至多 $\tau(N)$ 个取整误差。
+
+取 $f(t)=\int_{\mathbb R}h(\xi)e^{-(1+i\xi)t}\,d\xi$，h 快降。置 $z=(1+i\xi)/L,\ w=(1+i\xi')/L$。两重 Dirichlet 级数等于
+$$
+ \prod_{q\nmid N}(1-q^{-1-z}-q^{-1-w})
+  =\frac{C_N(z,w)}{\zeta(1+z)\zeta(1+w)},\qquad
+ C_N(0,0)=\frac N{\varphi(N)}\Sigma(N).
+$$
+对 $q\nmid N$ 局部修正为 $1+O(q^{-2})$，2 已在 N 中。对 $q\mid N$ 的局部修正除零频值后模长至多 1。故 $C_N(z,w)/C_N(0,0)$ 一致有界，固定频率趋 1，因为 $\sum_{q\mid N}\log q/q\ll\log L$，在 L 处切开即可。$L/\zeta(1+z)$ 于固定频率趋 $1+i\xi$，一致 $\ll(1+|\xi|)^2$，小邻域用简单极点，外面用绝对收敛的倒数级数及 $|\xi|\gg L$。支配收敛给
+$$
+                 [J_f,J_f]/M\longrightarrow (-f'(0))^2=4.
+$$
+单端 $Y=P,S_J$ 用原 (G4) 或 BV，再按 R1〔W09130〕 的参照与单位主项恢复，得
+$$
+ [J_f,Y]=\left(\int_I\rho_Y(t)\,dt\right)
+       \sum_{(d,N)=1}\frac{\mu(d) f(t_d)}{\varphi(d)}+o(M).
+$$
+主项也可直接从真素数或真半素数的单位类分布取得。删去非单位 y 只需原题半素数中一枚 $>N^{1/3}$ 的 N 因子，或单素数自身除 N，费用 $N^{2/3+o(1)}$。单重级数 $\prod_{q\nmid N}(1-q^{-z}/(q-1))$ 提出 $1/\zeta(1+z)$ 后的零频修正恰为 $\Sigma(N)$。同证单和 $\sim 2\Sigma(N)/L$。用 $\rho_Y=c_Y/L+O(1/L^2)$ 和单侧 (K11) 送 $\eta\to0$，得 (D1)。
+
+平方自由层 $E=H_*-P$。由单、双端的绝对截断，$[E,E]=[H_*,H_*]-2[H_*,P]+[P,P]+o(M)$，故 $4M-4M$ 相消，(D2) 两个反射符号均确定。该结论没有把双侧测试应用于任意同一改表，也没有估小 $[E,S_J]-c_JM$ 或 $[E,E]-M$。
+
+## 4　自检
+
+* 两端都出现临界除数时，固定 a,b 后才作 Cauchy。第一平方只展开 x 侧，另一次只展开 y 侧。没有一步同时将 $av$ 与 $bv'$ 当作小模。
+* 加宽网格只吸收 $O(1/L)$ 平移，不能替换成随 N 漂移的固定正宽。先截定光滑核时隐常数可依赖该核；(D4) 归一后只用最初固定宽度的常数。
+* 双端主项的单位率只乘一次 $\varphi(N)/N$。若误乘两次，(D1) 的 $4M$ 不成立。E 的实值可负，奇偶配对只对平方自由行逐项成立。
+

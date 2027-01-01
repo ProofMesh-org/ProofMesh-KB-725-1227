@@ -1,0 +1,137 @@
+# 05　重复放大、非对角唯一性与费用
+
+题面 §7–10〔W04585·L1002〕 · 13〔W04641〕 · 14〔W04642〕 · 15〔W04643〕 · 16〔W04644〕 · 17〔W04645〕 · 不同能量的压力测试〔W04581〕
+
+## 1　平方多检验了什么
+
+沿 04〔W04579〕 记号，列概率 \(\pi\) 为合格真素数等权。\(w_r=1/(r\mathcal H),\ \mathcal H=\sum_{r\le N^{1/3},\ r\ {\rm prime}}1/r\sim\log\log N\)。r 遍历全部这些素数，非法坐标置零，不按列重新归一。固定目标，令
+\(S(q)=\sum_r Z_r(q),\ s=\mathbb E_\pi S(q)\)。逐列完成平方给
+\[
+ \boxed{\mathscr E=
+ s^2+\operatorname{Var}_{\pi} S+
+ \mathbb E_\pi\sum_r\frac{|Z_r-w_r S|^2}{w_r}.}                    \tag{I}
+\]
+在每一列，最后一项展开后交叉项用 \(\sum Z=S\) 消去。由此 (9) 成立，但等号还要两项方差为零。真实目标只要求 s 的上界。小能量额外控制 s 的负尾和两个方向的波动。
+
+对任一固定指数带 \([N^a,N^b]\subset[2,N^{1/3}]\)，
+\[
+ W_{a,b}=\sum_{r\text{ 在带内}}w_r
+ =(\log(b/a)+o(1))/\mathcal H .
+\]
+所以要求 \(\mathscr E=O(1)\)，已经要求每个这样的带上
+\(\mathbb E_\pi|\sum_{r\text{ 在带内}} Z_r|\ll1/\sqrt{\log\log N}\)。
+甚至把各 \(Z_r\) 先乘任意事后选取的 \(|f(q,r)|\le1\) 也一样。这比常数精度的一侧标量控制增加了实质要求。换一套 w 可以减轻某些带的代价，并不消去 (I) 的两项方差。
+
+## 2　(12)–(14) 可以给出双向判断
+
+\(T_r=P/r\gg N^\eta\) 是长度尺度。全序列零延拓到长 \(O(T_r)\) 的区间，\(|x_j|\le P^{-1}N^{o(1)}\)。故
+\[
+ \mathscr D=\mathbb E_\pi\sum_r w_r^{-1}\sum_j|x_j|^2
+ \le N^{1/3-\alpha+o(1)},\qquad
+ \mathscr B=\mathbb E_\pi\sum_r w_r^{-1}T_r\sum_j|x_j|^2\le N^{o(1)}.
+\]
+(10) 和 (11) 随即成立。令 \(Y=N^\gamma,\ 0<\gamma<\eta\) 固定，\(\mathcal P_Y\) 为 \((Y,2Y]\) 内素数。对每个 \(\ell\in\mathcal P_Y\)，由有限 Fourier 正交，
+\[
+ \boxed{\mathscr O_\ell=\mathscr E-\ell\mathscr D+V_\ell},\qquad
+ V_\ell=\mathbb E_\pi\sum_r w_r^{-1}
+ \sum_{a=1}^{\ell-1}\left|\sum_j x_{rq}(j)e(aj/\ell)\right|^2\ge0.       \tag{II}
+\]
+对角扣 \(\ell\mathscr D\)。若 \(s\ge\delta>0\)，则
+\(\mathscr O_\ell\ge\delta^2-N^{\gamma-\eta+o(1)}\) 同时对全部允许模成立，任意挑 m 个相加给 (13)。若 \(\delta\) 随 N 递减，仍要单独比较所有误差。
+
+不同素数分母的非零频率间距 \(\gg Y^{-2}\)。由[加法大筛](https://kskedlaya.org/ant/chap-largesieve.html) 先逐 q,r 使用再合计，
+\[
+ \sum_{\ell\in\mathcal P_Y}V_\ell\ll \mathscr B+Y^2\mathscr D.
+\]
+结合 (II)，比 (14) 稍强的结论为
+\[
+ \frac1{|\mathcal P_Y|}\sum_{\ell\in\mathcal P_Y}
+ |\mathscr O_\ell-\mathscr E|
+ \ll N^{-\gamma+o(1)}+N^{\gamma-\eta+o(1)} .                       \tag{III}
+\]
+因此对每个固定 N，\(\min_\ell\mathscr O_\ell=\mathscr E+o(1)\)，所有模的平均也为 \(\mathscr E+o(1)\)。**即使事后挑最小的读数，也不能避开共同零频。** 各模的下界是真实的，独立的预算却没有增加。若减去共同项，则 (II) 只剩 \(V_\ell-\ell\mathscr D\)，固定偏差不再提供 \(\delta^2\) 的下界。对极小的事后子集，不得把 (III) 的均值上界照搬。若每次先改变 x，也须重验同一序列的条件。
+
+## 3　(15)–(19) 的精确边界
+
+固定 q,r，两真边对应 \(v_j=v_0-qj,\ p_j=p_0+rj\)。记 \(h=j'-j\ne0\)，则
+\[
+ V=v_j,\quad V'=v_{j'},\quad
+ V-V'=qh,\quad 0<|h|<P/r,\quad g=(V,V')=(V,h)\mid h .
+\]
+最后一步用 \((V,q)=1\)。如从 \(g_r(V)\) 展开出实际 \(V=dk\)，且 \(D/r<d\le D\)，则对任何 \(a'\mid V'\)，
+\[
+ \frac d{(d,a')}>\frac DP,\qquad
+ \frac k{(k,a')}>\frac{N}{3DP}.
+\]
+因 \(k\ge N/(3rD)\)，这两项分别至少是 \(N^{1/2-\alpha-\varepsilon}\) 和 \(N^{1/2-\alpha+\varepsilon}/3\) 量级。要在 (16) 使用 \(\eta-\varepsilon>0\)，须同时给 \(\alpha\le1/2-\eta\) 和 \(\varepsilon<\eta\)，仅下端内距不够。若两端都来自 g，则两个有效 d 不同，互补 k 也不同。
+
+**不可把这一步施于所有乘积。**
+\[
+ (b-g_r(V))(b-g_r(V'))=g_r(V)g_r(V')-b(g_r(V)+g_r(V'))+b^2.
+\]
+只有第一项强制两端同时出现有效除数。b 来自参照整数，其除数未必整除真实 V。09 的真方程小例〔W04613〕 和 15 的逐行复核〔W04619〕 显示其余部分确可非零。式 (6) 校准线性和，也未给出把后两项当误差删去的许可。
+
+若 q 为合格真素数，则充分大时 \(q>\sqrt N\)。不同**有序**余商 \(V,V'\) 至多允许一枚这样的 q 整除 \(0<|V-V'|<N\)。由 \(r\equiv N\overline V\bmod q,\ r<q\) 唯一恢复 r，再唯一恢复 \(p,p'\)。故 (17)–(18) 成立，覆盖真实位置的补偿项。它不排除同一 V 的多个 d，也不覆盖筛测度中的一般合数 q。若 q 不是素数，两个大除数的最小公倍数可以远小于其乘积。
+
+原 (19) 可加强。一端 \(V=uv\) 为两素数之积并有一个有效除数，\(D\ge P\)，\(N/(3DP)\ge1\)，则 d,k 就是这两枚素数，上面的两式排除任一整除 \(V'\)。所以只需一端在目标三因子区。等价地若 \(N-pq=ruv,\ u,v\le N^{b_0}\)，则 \(|h|/u\le 3P v/N\ll N^{\alpha+b_0-1}\)，对 v 同理。原 \(.306\) 是 \(\alpha=.45,\ b_0=.428\) 的特值。一般小素数标签的混合项未必互素。
+
+还有一项逐 N 的可用节省。15 初审〔W04643〕 与 09 换手〔W04613〕 指出，在 (12) 的 \(g\ge H\ge1\) 部分，即使取绝对值，费用也只有
+\[
+ O(N^{o(1)}/H).
+\]
+事实上用 \(t\ge H\) 同除 V,V' 上盖，则 \(t<T_r,\ (t,q)=1\)，非零 h 为 \([t,\ell]\) 的倍数。每个 h 有 \(O(T_r/t)\) 个 j 起点，故带 \(\ell\) 的对数至多 \(O(T_r^2\sum_{t\ge H}(t,\ell)/t^2)=O(T_r^2/H)\)。末步分 \(\ell\mid t\) 与否。乘回点态界和 \(w_r^{-1}\) 即得。它只去除大公因子，(19) 的核心支撑本来就在 \(g=1\)。
+
+## 4　原单位权也不能只靠去重或取绝对值
+
+每个 h 只被 \(O_\gamma(1)\) 枚允许的 \(\ell\) 整除，却带权 \(\ell\)。把
+\(K(h)=\sum_{\ell\in\mathcal P_Y,\ \ell\mid h}\ell\)
+在 \(1\le h\le T\) 上平均，恰得
+\[
+ T^{-1}\sum_{h\le T}K(h)=|\mathcal P_Y|\,(1+O(Y/T)).
+\]
+这本身是整数核的核算。更直接的检验可以在原单位权的真素数位置上完成。
+
+取 \(\alpha=.45,D=N^{.495}\)，素数目标。只留 \(\omega(q)\ge.1P\) 且 \(y=r u v,\ N^{.334}<u<v\le N^{.428}\) 的项，令 \(t_{rq}(j)\) 等于这些位置的原始 \(x_{rq}(j)\)，其余为零。\(r\in\mathcal R=[N^{.144}/3,2N^{.332}/3]\) 是小素数标签。此处 \(g_r(uv)=-2\)。内列上 \(|b_{rq}|=o(1)\) 一致。证明如下。
+
+参照整数 \(V\) 满足 \(P^-(V)\ge r\) 才有贡献，素因子个数按重数有界，\(|g_r(V)|=O(1)\)，\(\lambda_{Nq}(rV)\ll\Sigma(N)\) 对真素数列成立。固定其余素因子后用 \(\pi(x)\ll x/\log r\) 计最后一枚，其余的素数调和和 \(\sum_{r\le u\le N}1/u=O(1)\)。因此参照中相应 V 至多 \(O(N/(rL))\) 个。除以 \(q(1+\omega(q)/(r-1))\) 给 \(|b_{rq}|\ll\Sigma(N)/L=o(1)\)。故保留处 \(t_{rq}(j)\ge(\log p)/m_*\)。
+
+原边权为 \(\log p,\ M_*=|\mathcal P|m_*\)。由 02 的无条件密度一供给〔W04577〕（坏率先取 \(L^{-100}\)）及 03〔W04578〕 中内列的正比例，
+\(\mathbb E_\pi\sum_{r,j}t_{rq}(j)\gg1\) 在密度一的偶数上成立。也可只用 16 初稿〔W04644〕 的无穷子列或 13 换手〔W04617〕 的另一均方证明。因 \(\sum_{r\in\mathcal R}w_r\asymp1/\mathcal H\)，加权 Cauchy 和同样的对角扣除给
+\[
+ \boxed{\quad
+ \mathbb E_\pi\sum_{r\in\mathcal R}\frac{\ell}{w_r}
+ \sum_{\substack{j\ne j'\\\ell\mid j-j'}}
+ t_{rq}(j)t_{rq}(j')\gg\log\log N
+ \quad}                                                         \tag{IV}
+\]
+对每个允许的 \(\ell\) 同时成立。所有这些项都有余商唯一性、互素性与有效除数分离。由此逐个有序对取绝对值或取正部再求和的常数量级上界不可能成立。**(IV) 是子和，绝不是完整带符号 \(\mathscr O_\ell\) 的下界。** 其余项有负号。见 05a §4〔W04581〕 对同一小标签带的单位权复查。
+
+## 5　大模自适应投影在何处可以接回
+
+本节取 \(h_0=1/2-\alpha,\ 0<\sigma<\eta/4,\ \tau=h_0/2-\sigma\)，大模 l 只取不整除 N 的素数。小模 \(\ell\sim N^\gamma\) 测 j。大模 \(l\sim N^{1/2+\sigma}\) 在 q 上作条件期望，二者不是同一个操作。令 \(a(q)=1_{\mathbb P}(q),\ t=\mathbb E_{\mu_Q}a\asymp1\)，则 \(d\pi/d\mu_Q=a/t\)。每步每个 r 选一个 \(l_{i,r}\nmid N\)，在该步同一 r 的所有 q 共用。令 \(\mathcal P_i\) 是各个 \(P^\circ_{l_{i,r}}\) 的直和，\(U_m=(I-\mathcal P_m)\cdots(I-\mathcal P_1)\)。对每条实现了的历史，
+\[
+ \|U_m Z\|_{\mu_Q,w}^2+\sum_{i\le m}\|\mathcal P_i U_{i-1}Z\|_{\mu_Q,w}^2
+ =\|Z\|_{\mu_Q,w}^2 .
+\]
+这是 (20)。同一步正交即可，不要求各步互相正交。上轮逐模推导〔W05131·L20〕 在 Dirichlet GRH 下给
+\(\sup_l\|P_l^\circ(a/t)\|_{\mu_Q}^2\ll N^{-\theta+o(1)},\ \theta=1/2-\alpha-\sigma\)。靠筛权的短除数展开和真素数列非主特征平方和，两者都不可省略。于是
+\[
+ \left|\mathbb E_\pi\sum_r (Z-U_m Z)_r\right|
+ \le N^{-\theta/2+o(1)}\sqrt m\,\|Z\|_{\mu_Q,w}.
+\]
+这是线性读数。由点态界 \(|Z_r|\le N^{o(1)}/r\)，初值范数至多 \(N^{o(1)}\)。故 \(m\le N^{\theta-\xi}\) 时损失 \(o(1)\)。若希望所有逐 r 选模的直和投影都小，可以贪心扣除每次平方至少 \(N^{-\kappa}\) 的一项，至多 \(N^{\kappa+o(1)}\) 步达到阈值，固定 \(0<\kappa<\theta\)。这只保证有一个停止状态，未给该状态下的真实算术上界。
+
+这里还有两个接口。
+
+* \(\pi\) 下的能量只知 \(\|V\|_{\pi,w}^2\le t^{-1}\|V\|_{\mu_Q,w}^2\)。不能照搬 (20)。投影后原来没有真边的位置也会出现数值。四点反测〔W04645·L82〕 的真列均值不动而二矩增大。
+* 可以恢复线性平均而保持点态界。令 \(C=Z-U_mZ,\ E_0=\|Z\|_{\mu_Q,w}^2,\ K=L^2(1+E_0)\)。每个 \(q,r\) 的实际素数权和记 A，只留 \(A\ge T_r/(2K),\ r\cdot |(U_mZ)_r(q)|\le K\) 的格子，在其中把 \(x_j\) 改成 \(x_j-C_r(q)\log p_j/A\)，只在合法真素数位置分摊。其余格置零。由 (6)、端点和 Cauchy，15 换手 §2〔W04619〕 给线性损失 \(o(1)\)，\(|x_j^*|\le P^{-1}N^{o(1)}\)，故可再用 (10)–(14)。此举引入依赖投影历史的系数，不能同时声称精确保留原能量、终态小投影或每项的双除数支撑。
+
+## 6　双侧精确补偿不能把同一代价变成多份收益
+
+旧双侧最小值〔W05132·L37〕 有具体两侧空间及相容条件。本轮尚未给每个 \(Z_r\) 建立满足那些条件的左右矩阵，不能直接套其等式。即使那些条件都给定，若第 i 次响应 \(z_i\) 在同一允许方向 \(u\ne0\) 上满足 \(\langle u,z_i\rangle=\lambda_i\)，就有
+\[
+ \left\|\sum_{i=1}^m z_i\right\|^2
+ =\frac{|\sum_i\lambda_i|^2}{\|u\|^2}
+ +\left\|\sum_i z_i^\perp\right\|^2 .
+\]
+若每次搬走相同正超额，右边已有 \(m^2\) 级共同方向成本。若共模相消，平均搬走的超额也同时消失。故补偿短模误差、比较主项或合法投影误差成立时可以保留，抵消未知带符号主项仍需新的算术估计。
