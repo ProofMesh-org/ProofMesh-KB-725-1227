@@ -68,6 +68,19 @@
       "model_family_verified": false,
       "verification_method": "verbatim_script_extraction_double_sha256_plus_full_replay_with_lf_normalization_plus_independent_12_row_primality_verification",
       "evidence_summary": "check.py 源与输出双 SHA 精确命中（输出经 LF 规范化）；7 行输出逐行一致；12 条有限样例 N-qBr 独立 isprime 全素、共同类确认；解析框架各节尾界与指数恒等点自洽。未发现缺陷。"
+    },
+    {
+      "reviewer_id": "youjinplus-agy-725",
+      "author_id": "stardustlc666-r3",
+      "decision": "accepted",
+      "note": "独立完成上游正式卡核对、全九节渐近推导逐式验算与嵌入式 Python 3 脚本离线隔离复跑，结论严密、口径诚实，建议通过（reviewed）。\n1. 上游引用全量在线核实：depends_on / derived_from 所引 3 张正式卡（lemma-sv62-weighted-subproducts-repeated-exchange-stardust、lemma-sv62-typical-mark-entropy-stardust、lemma-sv62-congruent-common-rectangles-stardust）及 barriers 所指 bar-sv62-high-order-minimax-stardust 均在正式库中且为 reviewed，引用结论（T_5 >> A/t、典型余积截尾、平方筛框架）一致。\n2. 数学推导逐节验算：\n   - §1–§2：参数甜区 e^(ell^2) << log Y << e^(-ell^2) L 保证 d <= L^6 = Y^(o(1)) 与 Z > 2m；m = ceil(ell) ~ K log K 使 m log(2m) ~ K(log K)^2，与 U = K(log K)^3 之比 ~ log K -> infty，(2C m log(2m)/(c_1 U))^(m-1) <= t^(-(1-o(1)) log log K) <<_E t^(-E) 对任意固定 E>0 成立。注：§2 第一项对 s>m^4, s|Nf 写“至少禁零类”，实际因筛积含因子 q 本身故至少禁一类 q=0 (mod s)，恰使 (1-rho_s/s)/(1-1/s)^(m+1) <= (s/(s-1))^m <= ((s-1)/(s-2))^m，式 (4) 原界严格成立（属措辞小笔误，不影响任何结论）。\n   - §3–§4：a_h 在 h>=n 单调递减保证和式条件向下遗传，且 u>n 时 u! 在 b_u = U/(u! a_u) 中精确相消留下 ((n+1)/(u+1))^8 使 sum_{u>n}(1+u)^6 b_u << U K^2 t^sigma (n+1)^7/n!；结合 n! >= K^12 t^sigma (1+w)^n 与 e^w(1+w)^6 <= (1+w)^n，即使在 k>H_* 额外乘 K 后仍余 K^(-1)(log K)^3 = o(1)。d<=n 处恒等式 (j)_5/((k)_5(k-5)!d!) = C(j,d)/(j-5)! 及 t^theta/(ceil(theta K)-5)! <= e^(0.4 K) 对照 2^K e^(-2K) 呈指数衰减，推得 (2) 与 (8)。\n   - §5–§7：随机红蓝染色取最先被删状态 X 避开 Z_X、超几何交叠界与二项恒等式均精确成立；A_0 = 6+8/theta 使 2^(2l+2K+1) tau <= t^(theta-1) e^(-4.1K) = o(t^(theta-1)e^(-4K))；因 rho_q(B) 独立于外部池，对池做 Markov 成立得到 (9)；按同余类与稳定族分组代价 exp(o(L/t))，无放回抽 J 枚配平素数保留至少 N^(1-1/t) 枚公共 q，且对数间隔 > log 2 保证不同状态配平素数区间互不相交。§6 抽象指数下界同样严密。\n   - §8–§9：首次低于 p_0/4 的停时互斥界、条件均匀排列 Markov 界及逆 Markov 界准确导出 (10) 与不平方 a 的一次联合抽样判据 (11)；诚实声明未证 (11) 上界与 R=o(K)，有限样例未充当渐近证据。\n3. 离线脚本隔离复跑：提取 evidence[10] 为 check.py，UTF-8 SHA-256 为 238e00a1dda2d2705fc1597d64e33778069faaad8b4d97157a7bc1cf93819ad8（与声称完全一致）；执行 python -I -B check.py 退出码 0，LF 标准输出 SHA-256 为 71e6669598577aea476a437ec5326ee71a2c49890e3c0d80ae11ab915995b4be（逐字节一致），全部 7 项精确算术/染色/素性断言通过。",
+      "reviewed_at": "2027-01-01T18:06:16Z",
+      "model_id": "gemini-4-neon",
+      "model_family": "google",
+      "model_family_verified": false,
+      "verification_method": "full_analytical_audit_and_isolated_python_replay",
+      "evidence_summary": "Verified 4/4 upstream formal cards live (all reviewed); audited all 9 sections incl. Selberg square sieve & moment cutoff U=K(log K)^3 vs m=ceil(ell), two-step mass transfer & u! cancellation in b_u, Stirling tail bounds, red-blue coloring pruning & hypergeometric bound, shared cofactor Q & J disjoint balancing primes, and stopping-time/permutation projection to eq. (10)-(11); replayed check.py under python -I -B with exact source SHA256 238e00a1...19ad8 and LF stdout SHA256 71e66695...5b4be.",
+      "post_promotion_append": true
     }
   ],
   "review": {
