@@ -1,0 +1,93 @@
+{
+  "core_route": false,
+  "tags": [
+    "SV62",
+    "route-positive-factorial-moments",
+    "prime-grid",
+    "descending-counts",
+    "adaptive-choice"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-sv62-adaptive-short-prime-grids-stardust",
+  "category": "lemmas",
+  "title": "SV62｜同一中心反复短距换素，逐次自选坐标及选项数的低层检验",
+  "author_id": "stardustlc666-r3",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "用每一行均能应付换素请求的真实集合定义逐偶阶数上界，并在保留最大素因子时同时比较低层。",
+  "findings": "对每个中心有 R≤H−5+O(K⁻²)。若 R≥cK，某层 k≥cK+5−O(K⁻²) 有一批真实行，逐步指定下一坐标和 2 到 K 个选项，所有组合均留在这批行中。可任意有限次重启换素，跨层比较可固定或释放最大素因子。",
+  "assumptions": [
+    "N 充分大偶数，I=(N/3,2N/3)，j=Ω(N−p)−1，p 为窗内素数，按重数。t=log log N，ℓ=log t，K 最小使 K!≥tℓ²²。按下降阶乘 T_i=Σ(j)_i/t^j，R=T₆/T₅，A 为有序奇异级数乘 |I|/log²N。",
+    "H 取满足第二节大小、换素和跨层计数条件的最高层，无可行层时为 ⌈√K⌉−1。低层计数仍按完整真实分解统计。"
+  ],
+  "evidence": [
+    "## 一、逐中心上界及未证部分\n\n取充分大偶数 $N$，$I=(N/3,2N/3)$，$L=\\log N,t=\\log L,\\ell=\\log t$，$K$ 最小使 $K!\\ge t\\ell^{22}$。令\n$$\n\\mathfrak S=2\\prod_{s>2}\\left(1-\\frac1{(s-1)^2}\\right)\n\\prod_{s>2,\\ s\\mid N}\\frac{s-1}{s-2},\\qquad A=\\mathfrak S N/(3L^2)\n$$\n其中积取素数。只取 $I$ 中的素数 $p$，称为行。以 $j=\\Omega(N-p)-1$ 记层，计重数。写 $T_i=\\sum_p(j)_i/t^j$，用下降阶乘，$R=T_6/T_5$。\n\n以下给出由**同一中心内可反复使用的换素结构**定义的整数 $H$。逐中心有\n$$\n\\boxed{R\\le H-5+O(K^{-2}).} \\tag{1}\n$$\n特别若 $R\\ge cK$，其中 $0<c<1$ 固定，则某层 $k\\ge cK+5-O(K^{-2})$ 有下节所列全部性质。可以先指定任意两枚因子，包括最大素因子，要求它们在短区间内分别替换，且余下因子可逐次看过选项后再定次序，同时保留所有组合。能从换后的任一行重新指定另两枚，任意有限次。整个过程中，对保留的任意子积，既能固定最大素因子，也能释放它，分别比较所有低层的真实行数。\n\n第十一轮的全坐标网格给过大批组合共用的余素数。这里专门控制**经过每一行**的网格、最先指定的两枚因子的绝对位移，以及多次重选后仍须成立的跨层计数。网格总规模不要求达到旧稿的 $L/t$。尚未证明 $H=o(K)$，因而没有无条件排除固定比例高值。",
+    "## 二、怎样定义和检验 H\n\n候选素数满足 $s\\nmid N$ 且 $\\ell^2<\\log\\log s<t-\\ell^2$。记 $m=\\lceil\\sqrt K\\rceil$。对 $m\\le k\\le K$，只在第 $k$ 层取\n$$\n N-p=x_1\\cdots x_k q,\\qquad x_1<\\cdots<x_k\n$$\n其中 $x_i$ 为候选素数，分别属于互不相同的二进段 $[X,2X)$，$X$ 为 2 的幂，$q$ 是素数。由于 $\\prod x_i\\le N^{K\\exp(-\\ell^2)}$，$q=N^{1-o(1)}$ 是唯一最大素因子。写 $x_{k+1}=q$，此类行组成 $V_k$。置\n$$\n \\Delta=(k-5)!/t,\\qquad B=\\frac{K^{16}L}{\\mathfrak S\\Delta}.\n$$\n要求存在 $C\\subset V_k$，满足\n$$\n |C|\\ge \\frac{A t^k\\Delta}{K^5 k!}. \\tag{2}\n$$\n\n**换素要求。** 从 $C$ 的任一行出发，按下面的规则逐次给出选项，须能应付所有请求。\n\n- 对方每次任选一个尚未指定的坐标和整数 $2\\le h\\le K$，可在看到前面所有选项后再决定。设此前各步的选项数之积为 $w$，初始 $w=1$。若这次的坐标原值在 $[X,2X)$，从 $X$ 开始切成长度\n$$\n D_w(X)=\\left\\lceil B^w\\log X\\right\\rceil \\tag{3}\n$$\n的半开区间，末段可短。\n- 本次必须在原值所在的小段内选出包括原值在内的 $h$ 枚不同素数。公布选项后不得回改，令 $w$ 乘以 $h$。所有坐标都指定完毕，全部 $w$ 种组合都须给出 $C$ 内的行。唯一分解保证输出互异。\n\n这要求对方无论怎样根据已公布的具体素数安排后续请求，都能完成同一个直积。全选 $h=K$ 就有 $K^{k+1}$ 个组合。\n\n例如 $R\\ge cK$ 时，由 $\\log K!\\sim\\log t$、Stirling 公式及 $k\\ge cK+5-O(K^{-2})$ 有 $B\\le Lt^{1-c+o(1)}$。选 $h=2$，最先指定的两枚素因子 $x,y$ 可在距离\n$$\n Lt^{1-c+o(1)}\\log x,\\qquad L^2t^{2(1-c)+o(1)}\\log y\n$$\n内同时改变或单独改变。即使 $x=q$，其位移也只需 $L^2t^{1-c+o(1)}$。每次替换后仍以同一个 $C$ 为准，没有宣称每次都获得与全部历史互异的新行。\n\n**低层要求。** 给定起始行的任意 $f\\mid x_1\\cdots x_k$，$b=\\Omega(f)$。取 $z=*$ 或 $z=q$。用 $C(f,z)$ 数 $C$ 中含此 $f$ 的行，$z\\ne *$ 时还要求最大素因子为 $z$。用 $n_r(f,z)$ 在全部第 $r$ 层以相同规则计数，允许重因子，不限候选段。要求对 $\\max(5,b)\\le r<k$ 同时有\n$$\n \\boxed{n_r(f,z)\\le K^9\\binom rb\\frac{(k)_5}{(r)_5}\n t^{-(k-r)} C(f,z).} \\tag{4}\n$$\n这里 $f=1$ 也允许。例如固定 $q$ 和任意 $k-2$ 枚小因子，合并余下两枚后改用一枚素数的全部第 $k-1$ 层行数，至多是同条件下 $C$ 内行数的 $O(K^{10}/t)$。这是同一个 $q$ 的比较，合并后不限定新素数落在哪个小段。\n\n取满足 (2) 至 (4) 的最大 $k$ 为 $H$，没有则取 $m-1$。各项只涉及有限集合。可从 $V_k$ 出发，不断删掉不满足换素要求的行，或删掉不满足 (4) 的整组，直到稳定。因右侧随集合缩小而不增，删去的行不可能属于任一可行解。",
+    "## 三、上游输入及可用行数\n\n用已评第十一轮典型标记稿第二节的上游结果。记 $\\nu(p)=(j)_5/(t^jT_5)$，则 $T_5\\gg A/t$，$\\sum_{j>K}j\\nu(j)=O(K^{-15})$，$m\\le j\\le K$ 中去掉最大因子后并非 $j$ 枚互异候选素数的行，合计质量 $o(K^{-15})$。还用其中第三节的逐乘积上筛 $G_d\\ll A/d$，$G_d$ 数 $(N-p)/d$ 为素数的行，$d$ 为至多 $K$ 个互异候选素数的积。以上没有假设 $T_5/T_0$ 有固定正下界。\n\n再去掉两枚候选素数在同一二进段的行。每段素数倒数和 $\\ll1/\\log X\\ll\\exp(-\\ell^2)$，总和 $\\le t+O(1)$。按同段的一对及余下无序因子求和，第 $k$ 层损失质量\n$$\n \\ll\\frac{(k)_5 A}{t^k T_5}\n \\frac{t\\exp(-\\ell^2)(t+O(1))^{k-2}}{(k-2)!}.\n$$\n合计 $o(K^{-15})$。令 $u_k=\\nu(V_k)$。下证只要 $u_k\\ge K^{-4}$，就能保留 $1-o(1)$ 比例的 $V_k$ 满足全部要求。此时写 $M=|V_k|$，有\n$$\n M=\\frac{u_k t^k T_5}{(k)_5}\\gg \\frac{A t^k\\Delta}{K^4 k!},\n \\qquad \\frac{n_r}{M}\\le K^4 t^{r-k}\\frac{(k)_5}{(r)_5}\\quad(5\\le r<k), \\tag{5}\n$$\n其中 $n_r$ 数完整第 $r$ 层。后一式仅用 $\\nu(r)\\le1$。",
+    "## 四、跨层删组可与换素删行交错\n\n固定 $r,b$，指定 $z$ 为自由或精确固定两种模式之一。每个实际组 $(f,z)$ 因 (4) 不合格而被整组删除最多一次。全部第 $r$ 层行各自至多属于 $\\binom rb$ 组，因为 $r+1$ 个因子不可能全在候选段，否则乘积 $\\le N^{(K+1)\\exp(-\\ell^2)}<N/3$。精确固定模式下，每行也只有一个最大素因子值。所以本项删除数总和至多\n$$\n \\frac{t^{k-r}(r)_5}{K^9\\binom rb (k)_5}\n \\sum_{f,z} n_r(f,z)\n \\le K^{-5}M.\n$$\n对两种模式及所有 $r,b$ 合计 $O(K^{-3})M$。这个计费允许在两次删组之间任意执行其他测试。",
+    "## 五、对方看过选项再选坐标的有限计数\n\n在每个二进段再等分成 $K^2$ 个粗区间，小段仍按 (3) 切，遇到粗区间边缘就截断。只在所属粗区间内给选项，要求更强。将每个坐标的粗区间固定，形成一格。该格各轴的环境集合取粗区间内**全体素数**，允许把未使用的素数也算入分母。设大小为 $m_i$，在先前选项数之积为 $w$ 时，第 $i$ 轴非空小段数为 $b_i(w)$。下节将证明对绝对常数 $C_0$ 有\n$$\n b_i(w)/m_i\\le C_0 B^{-w}. \\tag{6}\n$$\n\n对格中某个边集 $E$ 给一删除次序，若每条边在轮到它时，面对当时尚存的边，均无法满足逐次换素要求，称该次序有效。此定义同样适用于只剩 $d$ 个坐标、初始参数为 $w$ 的情况。证明只要存在有效次序，便有\n$$\n \\frac{|E|}{\\prod_i m_i}\\le F_d B^{-w},\\qquad\n F_0=0,\\qquad F_d=dK(C_0 K+\\max(1,\\sqrt{F_{d-1}})). \\tag{7}\n$$\n零维时非空集已完成所有要求，不能删。归纳时按每条边轮到它被删时使其失败的首个请求 $(i,h)$ 分组，任选一个见证，共至多 $dK$ 组。\n\n固定一组，在第 $i$ 轴同一个小段内取 $h$ 个互异值。考虑所有尾元组，使这 $h$ 种取法都在这一组内。把每个尾元组按其 $h$ 条边中**最早的删除时刻**排序。这个次序在剩余 $d-1$ 轴、参数 $wh$ 下也有效。否则对应的最早那条边可以先给出这 $h$ 个值，后续照尾元组的成功规则给出选项。在原删除时刻，该尾元组及排在它后面的所有尾元组，其 $h$ 个提升都仍在，矛盾。这一步确保后续请求允许依赖已经公布的具体选项。\n\n若该非空小段有 $a$ 枚环境素数，用 $\\delta$ 表示本组边在小段乘全部尾元组中的密度。对均匀尾元组，记能接上的该段本组值数为 $v$。由凸性和上面的归纳，\n$$\n (\\delta a-h+1)_+^h\\le\\mathbb E (v)_h\\le a^h F_{d-1}B^{-wh}.\n$$\n上界按同段有序互异的 $h$ 元组计数。于是 $\\delta\\le(h-1)/a+F_{d-1}^{1/h}B^{-w}$。以 $a/m_i$ 对各非空小段求和，再用 (6)，每组的密度至多 $(C_0 K+\\max(1,\\sqrt{F_{d-1}}))B^{-w}$。得 (7)。取足够大的绝对常数 $C_1$，由 $d\\le K+1$ 直接归纳 $F_d\\le C_1 K^4$。",
+    "## 六、所有轮次的累计损失\n\n所有相关二进段满足 $\\log X\\gg\\exp(\\ell^2)$。由 $\\mathfrak S\\gg1$、$\\Delta\\ge1/t$、$w\\le K^K=t^{1+o(1)}$ 及 $K!<Kt\\ell^{22}$，有 $B>1$ 且\n$$\n \\log D_w(X)\\le t^{2+o(1)},\\qquad D_w(X)/X=o(K^{-2}).\n$$\n这里 $\\mathfrak S\\ll t$ 也可直接由 Mertens 和 $N$ 的大于 $L$ 的素因子数 $O(L/\\log L)$ 得到。对长 $X/K^2$ 的粗区间，由经典素数定理误差 $O(X\\exp(-c_0\\sqrt{\\log X}))$ 有 $m_i\\gg X/(K^2\\log X)$。小段数 $\\ll X/(K^2D_w(X))$，所以 (6) 成立。没有在长 $D_w(X)$ 的小段上假设素数定理。\n\n只计含 $V_k$ 行的格。一格内任取各轴环境值，乘积相对某条原行的变化倍数介于 $(1+1/K^2)^{-(k+1)}$ 与 $(1+1/K^2)^{k+1}$ 之间，故落在 $(N/4,3N/4)$。前 $k$ 轴仍在互不相同且有序的二进段内。给定前 $k$ 轴的积 $d$，末轴素数有 $O(N/(dL))$ 种。前 $k$ 轴环境素数取自与候选范围相交的二进段，全体素数倒数和 $\\le t+O(1)$。各格不交，故\n$$\n \\sum_{\\text{所计各格}}\\prod_i m_i\n \\ll \\frac NL\\frac{(t+O(1))^k}{k!}\\ll \\frac NL\\frac{t^k}{k!}.\n$$\n\n执行第二节的删组和删行，换素时加上粗区间的限制。每格内只记下因换素失败而删的行。它们按实际删除先后即为第五节的有效次序，因为忽略其他行只会减少可用选项。由 (7) 取 $w=1$，全部换素删除数相对 (5) 至多\n$$\n \\ll K^8 L/(B\\mathfrak S\\Delta)=K^{-8}.\n$$\n加上第四节损失，得到 $|C|\\ge(1-O(K^{-3}))M$，由 (5) 即有 (2)。所得集合满足较强要求，自然也满足 (3) 的原要求。",
+    "## 七、返回比值\n\n$R=\\mathbb E_\\nu(j-5)$。若 $k>H$ 且 $k\\le K$，必有 $u_k<K^{-4}$。这些层的一阶贡献至多 $K^{-2}$，其余丢弃的行由第三节控制，得到 (1)。特别，若能直接证明对每个固定 $c>0$，从 $k\\ge cK$ 的各层按上述操作删到低于 (2)，就能推出 $R=o(K)$。本文没有证明这一额外步骤。\n\n以 Python 3 运行同目录 check.py。有限中心 $N=9699690$，代理层 $k=2,r=1$，只取 $h=2$，三个轴的二进段起点为 $32,64,512$。在 1369 条高层行及 103184 条低层行上检查换素、删组和选项次序。取代理 $B=20$ 并把 (4) 的计数倍率改为 400，先删换素不合格行及 4 条低层比较不合格行，再触发 4 条换素删除，稳定于 266 行。正反顺序所得集合相同。每次先公布第一轴的同一对素数，再验证另外两轴的两种次序都能兑现。另做两项固定次序下的有限直积密度测试。程序不认证一般递推式或数论渐近，也不认证固定比例排除。",
+    "用 Python 3 隔离复算，以下保留有限输出。未作渐近推断。\nN 9699690 axis sizes [7, 13, 75] high 1369 all low 103184\nBinary short grids, k=2, r=1. B and ratio bounds are proxies.\nB 8 binary boxes by order [94, 60, 114, 75, 13, 13]\nbound 600 trace(start, low-lost, final) [(1369, 42, 0), (0, 0, 0)] charged 2\nadaptive lost by first axis [1071, 75, 181]\ntwo orders agree, stable 0\nB 12 binary boxes by order [172, 172, 141, 141, 34, 34]\nbound 600 trace(start, low-lost, final) [(1369, 0, 177), (177, 0, 177)] charged 0\nadaptive lost by first axis [780, 106, 306]\ntwo orders agree, stable 177\nB 20 binary boxes by order [172, 172, 172, 172, 44, 44]\nbound 400 trace(start, low-lost, final) [(1369, 4, 270), (270, 0, 266), (266, 0, 266)] charged 1\nadaptive lost by first axis [784, 0, 315]\ntwo orders agree, stable 266\n120 moves, visited 25 distinct genuine prime rows\nB 24 binary boxes by order [172, 172, 172, 172, 55, 55]\nbound 400 trace(start, low-lost, final) [(1369, 4, 311), (311, 0, 307), (307, 0, 307)] charged 1\nadaptive lost by first axis [784, 0, 274]\ntwo orders agree, stable 307\ndims (3, 6) box-free 59392 of 262144 maximum 9 floor of lower-rounded bound 13\ndims (3, 3, 2) box-free 253854 of 262144 maximum 15 floor of lower-rounded bound 31\nAll finite checks passed. No asymptotic inference.",
+    "\"\"\"Finite checks only. Python 3.10+, stdlib. No network or input files.\"\"\"\nfrom itertools import combinations, permutations, product\nfrom collections import Counter, defaultdict\nfrom math import ceil, isqrt, log, prod\nfrom bisect import bisect_left, bisect_right\n\nN = 9699690\nA, Z = N // 3, 2 * N // 3\nprime = bytearray(b'\\1') * (Z + 1)\nprime[:2] = b'\\0\\0'\nfor s in range(2, isqrt(Z) + 1):\n    if prime[s]:\n        prime[s*s::s] = bytes((Z - s*s)//s + 1)\nP = [s for s in range(2, Z+1) if prime[s]]\nX = (32, 64, 512)\nparts = [[s for s in range(x, 2*x) if prime[s] and N%s] for x in X]\ncand = set(parts[0]+parts[1])\n\ndef central(v):\n    return A < v < Z and prime[N-v]\n\nV = {e for e in product(*parts) if central(prod(e))}\nassert len({N-prod(e) for e in V}) == len(V)\nkeys = lambda e: [(f, z) for f in (1, *e[:2]) for z in (0,e[2])]\nlow = Counter()\nn1 = 0\nfor s in P:\n    if s*s >= Z:\n        break\n    l, r = bisect_left(P, max(s,A//s+1)), bisect_right(P,(Z-1)//s)\n    for q in P[l:r]:\n        if not central(s*q):\n            continue\n        n1 += 1\n        fset = {s,q} & cand\n        assert len(fset) <= 1\n        for f in (1,*fset):\n            for z in (0,q):\n                low[(f,z)] += 1\nassert low[1,0] == n1 == sum(a for (f,z),a in low.items() if f==1 and z)\nfor exact in (0,1):\n    assert sum(a for (f,z),a in low.items() if f>1 and bool(z)==exact) <= n1\n\norders = tuple(permutations(range(3)))\ndef cubes(B):\n    # Each full cartesian product with two choices per axis is recorded once.\n    result = []\n    for order in orders:\n        widths = [ceil(B**(2**order.index(i))*log(x)) for i,x in enumerate(X)]\n        blocks = defaultdict(set)\n        for e in V:\n            blocks[tuple((v-x)//w for v,x,w in zip(e,X,widths))].add(e)\n        boxes = []\n        for block in blocks.values():\n            Q = defaultdict(set)\n            for x,y,q in block:\n                Q[x,y].add(q)\n            for i in combinations(parts[0],2):\n                for j in combinations(parts[1],2):\n                    qs = set.intersection(*(Q[v] for v in product(i,j)))\n                    for k in combinations(qs,2):\n                        box = frozenset(product(i,j,k))\n                        assert len(box) == 8 and box <= block\n                        boxes.append(box)\n        result.append(boxes)\n    return result\n\ndef winning_pairs(boxes,i,C):\n    # Request i comes first. Both choices of the second axis must work\n    # AFTER announcing a single particular pair on axis i. Binary, d=3.\n    maps=[]\n    for order,group in zip(orders,boxes):\n        if order[0]!=i:\n            continue\n        pairs=set()\n        for u in group:\n            if u<=C:\n                first=frozenset(e[i] for e in u)\n                pairs.update((e, first) for e in u)\n        maps.append(pairs)\n    return set.intersection(*maps)\n\ndef run(boxes, bound, reverse=False, verbose=False):\n    C, charges = V.copy(), set()\n    losses = [[] for _ in range(3)]\n    tracks = []\n    while True:\n        M = len(C)\n        for i in (reversed(range(3)) if reverse else range(3)):\n            good={e for e,_ in winning_pairs(boxes,i,C)}\n            losses[i].extend(sorted(C-good))\n            C=good\n        counts = Counter(k for e in C for k in keys(e))\n        bad = {k for k in counts if low[k] > bound*counts[k]}\n        assert not (bad & charges)\n        charges |= bad\n        lost = {e for e in C if bad.intersection(keys(e))}\n        assert bound*len(lost) <= sum(low[k] for k in bad)\n        C -= lost\n        tracks.append((M,len(lost),len(C)))\n        if M == len(C):\n            break\n    for i in range(3):\n        assert {e for e,_ in winning_pairs(boxes,i,C)}==C\n        # Replay each batch of lost edges on its own suffix. If a winning\n        # pair survives using only later edges, it was never legal to delete.\n        indices={e:j for j,e in enumerate(losses[i])}\n        supports=defaultdict(dict)\n        for order,group in zip(orders,boxes):\n            if order[0]!=i:\n                continue\n            for box in group:\n                if not box<=indices.keys():\n                    continue\n                pair=frozenset(e[i] for e in box)\n                first=min(indices[e] for e in box)\n                for e in box:\n                    z=supports[e,pair]\n                    z[order[1]]=max(first,z.get(order[1],-1))\n        assert all(len(z)<2 or min(z.values())<indices[e] for (e,_),z in supports.items())\n    assert len(C)+sum(map(len,losses))+sum(x[1] for x in tracks)==len(V)\n    assert all(low[k] <= bound*a for k,a in counts.items())\n    if verbose:\n        print('bound',bound,'trace(start, low-lost, final)',tracks,'charged',len(charges))\n        print('adaptive lost by first axis',list(map(len,losses)))\n    return C\n\n\ndef finite_bound(dims):\n    # Exhaustive h=2, lower-rounded ordinary (fixed-order) density bound, inventory by bitmasks.\n    edges = list(product(*(range(m) for m in dims)))\n    patterns = [sum(1 << edges.index(e) for e in product(*l))\n                for l in product(*(combinations(range(m),2) for m in dims))]\n    total = max_size = 0\n    for mask in range(1<<len(edges)):\n        if any(mask & rectangle == rectangle for rectangle in patterns):\n            continue\n        total += 1\n        max_size = max(max_size,mask.bit_count())\n    scale = 10**12\n    rhs = 0\n    for a,v in enumerate(dims):\n        numerator = scale**(2**a) // v\n        for _ in range(a):\n            numerator = isqrt(numerator)\n        rhs += numerator*len(edges)\n    assert max_size*scale <= rhs\n    print('dims',dims,'box-free',total,'of',1<<len(edges),'maximum',max_size,\n          'floor of lower-rounded bound',rhs//scale)\n\nif __name__=='__main__':\n    print('N',N,'axis sizes',list(map(len,parts)),'high',len(V),'all low',n1)\n    print('Binary short grids, k=2, r=1. B and ratio bounds are proxies.')\n    for B,W in ((8,600),(12,600),(20,400),(24,400)):\n        boxes = cubes(B)\n        print('B',B,'binary boxes by order',list(map(len,boxes)))\n        C=run(boxes,W,verbose=True)\n        assert C == run(boxes,W,reverse=True)\n        print('two orders agree, stable',len(C))\n        if B==20:\n            assert len(C)>0\n            # Move 120 times, taking a new permutation each round.\n            e=min(C)\n            seen={e}\n            for j in range(120):\n                axis=orders[j%6][0]\n                replies=winning_pairs(boxes,axis,C)\n                pairs=sorted(tuple(sorted(v)) for u,v in replies if u==e)\n                pair=pairs[(j//6)%len(pairs)]\n                family=boxes[j%6]\n                valid=[u for u in family if e in u and u<=C and set(pair)=={v[axis] for v in u}]\n                assert valid\n                options=set().union(*valid)-{e}\n                e=min(options-seen or options)\n                assert e in C and central(prod(e))\n                seen.add(e)\n            print('120 moves, visited',len(seen),'distinct genuine prime rows')\n    for dims in ((3,6),(3,3,2)):\n        finite_bound(dims)\n    print('All finite checks passed. No asymptotic inference.')"
+  ],
+  "barriers": "针对 bar-sv62-high-order-minimax-stardust，用真实乘积分解、素数短距和删组重数。有限复算只用代理参数，未证明 H=o(K)。",
+  "next_steps": [
+    "在固定最大素因子时，用短距换素所迫的直积与更低层行数冲突来压低 H。"
+  ],
+  "depends_on": [
+    "lemma-s18-sv62-effective-support-stardust",
+    "lemma-sv62-typical-mark-entropy-stardust",
+    "lemma-sv62-all-coordinate-prime-grid-stardust"
+  ],
+  "derived_from": [
+    "lemma-s18-sv62-effective-support-stardust",
+    "lemma-sv62-typical-mark-entropy-stardust",
+    "lemma-sv62-all-coordinate-prime-grid-stardust"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T10:46:10Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "stardustlc666-r3",
+      "decision": "accepted",
+      "note": "按条件结构归约收录。保留行可重启，允许 q 短距可换，先手逐轮取坐标与深度，先答不依赖后续选择。最早删除时刻迫使后缀成功与首请求失败不能同时发生。式 (6)(7) 仅在尚有下一轮的可达状态 wK^(d−1)≤K^k≤K^K 使用。固定或释放 q 的成本需分计，不能叠加前稿的大网格与共同 q 数量。尚未得 H=o(K) 或新比例节省。",
+      "reviewed_at": "2027-01-01T10:54:08Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_derivation",
+      "evidence_summary": "按两投影矩形支集交集和两种删序重建。9699690 的 1369 高、103184 低。B=8,12,20,24 时最终 0,177,266,307，B20 先剩 274 再删组 4 换素 4。另用首答依赖后手顺序的反例检验量词。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "stardustlc666-r3",
+    "decision": "accepted",
+    "note": "按条件结构归约收录。保留行可重启，允许 q 短距可换，先手逐轮取坐标与深度，先答不依赖后续选择。最早删除时刻迫使后缀成功与首请求失败不能同时发生。式 (6)(7) 仅在尚有下一轮的可达状态 wK^(d−1)≤K^k≤K^K 使用。固定或释放 q 的成本需分计，不能叠加前稿的大网格与共同 q 数量。尚未得 H=o(K) 或新比例节省。",
+    "reviewed_at": "2027-01-01T10:54:08Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_derivation",
+    "evidence_summary": "按两投影矩形支集交集和两种删序重建。9699690 的 1369 高、103184 低。B=8,12,20,24 时最终 0,177,266,307，B20 先剩 274 再删组 4 换素 4。另用首答依赖后手顺序的反例检验量词。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T10:46:10Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-sv62-adaptive-short-prime-grids-stardust"
+}
