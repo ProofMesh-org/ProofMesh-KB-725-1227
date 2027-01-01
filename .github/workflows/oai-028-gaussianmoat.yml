@@ -1,0 +1,64 @@
+name: OAI-028 Gaussian moat
+on:
+  push:
+    branches: [integrate/oai-028-gaussianmoat]
+    paths:
+      - 'tools/oai-028-gaussianmoat/**'
+      - '.github/workflows/oai-028-gaussianmoat.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    defaults:
+      run:
+        working-directory: tools/oai-028-gaussianmoat
+    env:
+      LEAN_NUM_THREADS: '3'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch pinned proof sources
+        run: bash prepare.sh
+      - name: Set up Lean and Mathlib
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          lean --version
+          lake exe cache get
+      - name: Build GaussianMoat
+        run: lake build GaussianMoat
+      - name: Check downstream use and allowed axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean Check.lean 2>&1 | tee axioms.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          expected = {
+              line.split()[-1]
+              for line in Path("Check.lean").read_text().splitlines()
+              if line.startswith("#print axioms ")
+          }
+          output = Path("axioms.log").read_text()
+          reports = re.findall(
+              r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", output, re.S
+          )
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          seen = {name for name, _ in reports}
+          if expected != {"OAI.GaussianMoat.fullMain"} or seen != expected or len(reports) != 1:
+              raise SystemExit(f"unexpected axiom reports: expected {expected}, saw {seen}")
+          for name, deps in reports:
+              axioms = {item.strip() for item in deps.split(",") if item.strip()}
+              extra = axioms - allowed
+              if extra:
+                  raise SystemExit(f"{name}: disallowed axioms {sorted(extra)}")
+          PY
