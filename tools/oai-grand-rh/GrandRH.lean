@@ -1,0 +1,2 @@
+import OAI.NumberTheory.Langlands.Challenges.GrandRiemannHypothesis
+import OAI.NumberTheory.Langlands.Challenges.HeckeRiemannHypothesis
