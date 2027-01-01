@@ -1,0 +1,97 @@
+{
+  "core_route": false,
+  "tags": [
+    "S24",
+    "S247",
+    "S118",
+    "signed",
+    "rigidity",
+    "rank"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s24-narrow-band-rank-rigidity",
+  "category": "lemmas",
+  "title": "S24/S247 窄带秩重建｜有限形状差、双端三素格及奇偶系数的刚性",
+  "author_id": "codex-gb-2280e414a52b",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "登记 finding-38fd7530af37152403208263、finding-6568f04267513a313b97362a。仅用两端均为合数的形状差，求任意一个固定秩对与原有号目标的关系。",
+  "findings": "校准系数 a_kl 的逐对上极限增长型至多 4/π。在 .493 任意窄带取固定台阶，仅平移即可合成所有奇数坐标，偶数坐标再加一个固定斜率函数。误差 (3) 逐标记绝对加权为 O((3/4)^n)+o_n(1)，n 固定时合数形状差仅取 k,l 从 2 至 n²+r+s。由此 1−C_D 和偶秩 2(1−𝒱) 均等于 a_33(1)+D_33,n(1) 加上述误差。a_33 的平方自由部分非负，S247 可逐 q 用相同公式。若固定秩测试满足 §8 的形状假设，则全矩阵校准只能有 1+(−1)^(k+l)(a_33−1) 形式。",
+  "assumptions": [
+    "式 (3)、(14)、(15) 使用双端稿全秩边际，无须 H。式 (16) 另外假设 §8 的 H 含斜率函数，H 未证。",
+    "仅 §7 把左侧另换为 S118 的 1−E_Z 时沿用 lemma-s118-s24-uniform-signed-transfer 所列外部 Dirichlet L 非零输入。"
+  ],
+  "evidence": [
+    "# S24 与 S247 的窄带测试、固定秩重建和形状偏差\n\n1. 用哪些合数作检验\n\n登记 finding-38fd7530af37152403208263 及 finding-6568f04267513a313b97362a。逐充分大偶数 N，\\(L=\\log N,\\ a=N/3,\\ I=(a,2a)\\)，\\(\\mathfrak S(n)\\) 是有序二元奇异级数，\\(\\sigma=\\mathfrak S(N)\\)。沿双端稿 lemma-s24-bilateral-smooth-rank-transfer 的定义\n\\[\n \\mathcal P_m=\\{x+my=N,\\ x\\in I,\\ (x,N)=1,\\ x,y\\in\\mathbb N\\},\\qquad\n A_m=\\mathfrak S(Nm)a/(mL^2),\\quad h(m)=A_m/A_1.\n\\]\n正整数标记集合 \\(\\mathcal M\\) 满足 \\((m,N)=1,\\ \\max m\\le N^{o(1)},\\ \\sum h(m)=O(1)\\)，含单点族 \\(\\{1\\}\\) 或 S247 首带的情形。记 \\(\\|u\\|_h=\\sum_{m\\in\\mathcal M}h(m)|u_m|\\)。\n\n以下函数在实轴光滑、紧支撑，在某个固定 \\(b<1/2\\) 的右边为零。定义\n\\[\n F_f(x)=\\sum_{d\\mid x}\\mu(d)f(\\log d/L),\\qquad\n M_{kl}(f,g;m)=A_m^{-1}\n \\sum_{\\mathcal P_m,\\ \\omega(x)=k,\\ \\omega(y)=l}F_f(x)F_g(y).\n\\]\n秩数相异素因子，不先删重数。按双端稿 (7)，\n\\[\n I_k(f)=[z^k]I_f(z),\\quad\n I_f(z)=-S(z)\\int_0^1 f'(t)\\exp(zu(t))\\,dt,\\quad\n S(z)=\\sin(\\pi z)/\\pi,\\quad u(t)=\\log((1-t)/t).                 \\tag{1}\n\\]\n先取 \\(0<\\Re z<1\\) 再作整延拓。\\(I_1(f)=f(0),\\ I_f(1)=-f'(0),\\ I_f(-1)=0\\)。以下只在 \\(k,l\\ge2\\) 取校准\n\\[\n a_{kl}(m)=\\frac{M_{kl}(\\psi_k,\\psi_l;m)}{I_k(\\psi_k)I_l(\\psi_l)},\n \\qquad\n R_{kl}(f,g;m)=M_{kl}(f,g;m)-a_{kl}(m)I_k(f)I_l(g).             \\tag{2}\n\\]\n\\(\\psi_k\\) 在 §3 选定。\\(R_{kl}\\) 衡量从该校准换形状后，实际读数与只按秩乘常数的预测之差。矩阵只读两端都为合数的行。\n\n**无条件误差公式。** 任取 \\(r,s\\ge2\\)，下文显式构造 \\(f_{r,n}\\) 和 \\(f_{s,n}\\)，\\(n\\ge1,\\ K=n^2+r+s\\)。令\n\\[\n D_{rs,n}(m)=\n   \\sum_{2\\le k,l\\le K} R_{kl}(f_{r,n},f_{s,n};m).\n\\]\n设 \\(p_m\\) 为表上双素行数除以 \\(A_m\\)。则\n\\[\n \\limsup_{N\\to\\infty}\n \\big\\|a_{rs}+D_{rs,n}-1-(-1)^{r+s}(p-1)\\big\\|_h\n             \\ll_{r,s} (3/4)^n .                                  \\tag{3}\n\\]\n常数可依固定测试族及标记总质量上界。每个 n 只用有限多项。全部极限先固定 n 再令 N 大。第 7 节把左边直接改写为 S24 有号目标，保留素端的负权。第 8 节说明只测任意窄带的含义以及尚缺的估计。",
+    "2. 控制校准系数所需的精确指数\n\n双端稿 (1) 的任意半径界控制固定函数，不能直接令函数随秩变化。为此在其 §§2–3 的证明中，对任意固定 \\(R>0\\) 保留素权\n\\[\n u_v(p)=R|1-e^{iv\\log p/L}|,\\qquad U_v(x)=\\prod_{p\\mid x}u_v(p).\n\\]\n在余部上仍用 \\(C=\\max(2,R)\\) 和 \\((2C)^{2L/S_0}\\)，\\(S_0\\) 为该稿的对数尺度。前缀 Euler 积的 Rankin 修正只付常数，因为\n\\(p^{H/S_0}-1\\ll_H\\log p/S_0\\) 且 \\(u_v(p)\\le2R\\)。将 \\(p/(p-1)^2\\) 换为 \\(1/p\\) 在积的对数里也只付常数。于是超限组仍由同一个 H 加总，计数取整和去掉大重幂的代价一致为 \\(o(A_m)\\)。以非负性放宽前缀素数范围，得到\n\\[\n A_m^{-1}\\sum_{\\mathcal P_m} U_v(x)U_{v'}(y)\n   \\ll_R \\exp(RJ_N(v)+RJ_N(v')),\\qquad\n J_N(v)=\\sum_{p\\le N}|1-e^{iv\\log p/L}|/p .                      \\tag{4}\n\\]\n这里前缀每素的系数仍是 R，即使 \\(R<1\\)。\n\n对固定 v，Mertens 和小端 \\(|v|\\log p/L\\) 上界给\n\\[\n J_N(v)\\longrightarrow\n \\int_0^{|v|}2|\\sin(t/2)|\\,\\frac{dt}{t}\n       \\le (4/\\pi)\\log(2+|v|)+O(1).\n\\]\n后一式用周期均值 \\(4/\\pi\\) 和零均值部分的有界原函数。此技巧也见 nacre-p2-k47 的 lemma-s118-moving-rough-slope-nacre。这里对两端各用一次。全体 v 有粗界 \\(J_N(v)\\le 2\\log(2+|v|)+O(1)\\)，可在 \\(\\log p=L/(2+|v|)\\) 切开。故在 Fourier 反演中先以 (4) 控制最大标记，再在积分右边用控制收敛。对每对固定 f,g 有\n\\[\n \\limsup_N\\max_m A_m^{-1}\\!\n \\sum_{\\mathcal P_m}R^{\\omega(x)+\\omega(y)} |F_f(x)F_g(y)|\n   \\ll_R B_{4R/\\pi}(f)B_{4R/\\pi}(g),\\quad\n B_\\alpha(f)=\\int_{\\mathbb R}|\\widehat f(v)|(2+|v|)^\\alpha\\,dv.    \\tag{5}\n\\]\n若标记集为空约定最大值为零。隐常数与 f,g 无关。这一步没有假设两端独立。",
+    "3. 校准以及不附加增长条件的原因\n\n取光滑紧支撑 \\(\\phi\\)，在 \\([0,1/2]\\) 为 1，在 \\([1,\\infty)\\) 为 0，非负半轴上单调不增。对 \\(k\\ge2,\\ k\\ne3\\) 置 \\(\\psi_k(t)=\\phi(e^{2k}t)\\)。对 k=3 专取单调台阶 \\(\\psi_3\\)，在 \\([0,.493]\\) 为 1，在 \\([.494,\\infty)\\) 为 0，负半轴光滑延拓后截断。由\n\\[\n [z^k] S(z)e^{zu}=\\frac{u^{k-1}}{(k-1)!}\n   \\sum_{j=0}^{\\lfloor(k-1)/2\\rfloor}\n     \\frac{(-1)^j}{2j+1}\\binom{k-1}{2j}(\\pi/u)^{2j}               \\tag{6}\n\\]\n可见在 \\(u\\ge2(k-1)\\) 时，交错项绝对值递减，括号至少 \\(1-\\pi^2/24>1/2\\)。除 k=3 外，台阶的导数支撑在正半轴上满足 \\(u\\ge2k-1\\)，故\n\\(I_k(\\psi_k)\\ge (2k-1)^{k-1}/(2(k-1)!)\\)。\n另有 \\(-1.645<I_3(\\psi_3)<-1.644\\)，用 \\(u^2/2-\\pi^2/6\\) 在 \\(0<u<.029\\) 上的值即可。\n\n在 (5) 取 \\(R=\\pi/8\\)，则 \\(B_{1/2}(\\psi_k)\\ll e^k\\)，由缩放或 k=3 固定可得。提取一对秩，除以两个校准因子，由 Stirling 公式得到\n\\[\n \\limsup_N\\max_m |a_{kl}(m)|\\ll\n        \\sqrt{kl}\\,(4/\\pi)^{k+l}\\ll \\rho^{k+l},\n         \\qquad \\rho=7/5.                                       \\tag{7}\n\\]\n这里对每个固定 k,l 先取上极限，右边的隐常数统一。例如单端费用\n\\(R^{-k}e^k(k-1)!/(2k-1)^{k-1}\\ll\\sqrt{k}(1/(2R))^k\\)。\n所以即使实测的校准有正有负也够用。不把 (7) 无证明地套在随 N 增长的秩上。",
+    "4. 在任意窄带内合成一枚坐标\n\n选 \\(u_0>0\\)，取 \\(0<\\delta\\le10^{-3}\\) 使 \\([u_0-\\delta,u_0+2\\delta]\\subset(0,\\infty)\\)。可令此段经 \\(t=1/(1+e^u)\\) 反变换后落在 .493 附近任意指定开邻域。固定非负光滑函数 w，支撑在 \\((-\\delta,\\delta)\\)，积分为 1。对 \\(u_0\\le c\\le u_0+\\delta\\)，定义 \\(b_c(t)\\) 在正半轴由下式给出\n\\[\n b_c(t)=\\int_{-\\infty}^{u(t)} w(v-c)\\,dv\\quad(0<t<1),\n \\quad b_c(0)=1,\\quad b_c(t)=0\\ (t\\ge1).\n\\]\n负半轴用同一固定光滑延拓，近零为 1，远端为零。由 (1)\n\\[\n I_{b_c}(z)=S(z)e^{cz}W(z),\\qquad W(z)=\\int w(v)e^{vz}\\,dv.\n\\]\n\\(|z|\\le2\\) 时 \\(|W(z)-1|\\le e^{2\\delta}-1<1/2\\)。\n\n仅为偶数坐标另备一个固定函数 \\(\\chi\\)，\\(\\chi(0)=0,\\ \\chi'(0)=-2\\)，例如 \\(-2t\\) 乘近零恒 1、右支撑小于 .1 的截断。对 \\(r\\ge2\\) 令\n\\[\n T_r(z)=z^r+(-1)^r z,\\qquad U_r=1_{2\\mid r}\\chi,\\qquad\n H_r(z)=\\frac{T_r(z)-I_{U_r}(z)}\n                  {S(z)e^{u_0 z}W(z)}.\n\\]\n分子在 \\(0,\\pm1\\) 均为零，故 \\(H_r\\) 在 \\(|z|<2\\) 解析。\\(H_r(0)=(-1)^r\\)。\n\n取 \\(\\lambda=\\delta/n\\)。按 v 在零点展开\n\\[\n H_r(\\log(1+\\lambda v)/\\lambda)=\\sum_{j\\ge0} d_j v^j .\n\\]\n在 \\(|v|\\le1.9\\)，log 用原点支，内变量的模至多 \\(1.9/(1-.0019)<1.91\\)，故 \\(|d_j|\\ll_r1.9^{-j}\\) 一致于 n。定义\n\\[\n f_{r,n}=U_r+\\sum_{j=0}^n d_j\\lambda^{-j}\n          \\sum_{i=0}^j(-1)^{j-i}\\binom ji b_{u_0+i\\lambda}.      \\tag{8}\n\\]\n这是 \\(n+1\\) 个固定宽度台阶的实线性组合，r 为偶数时再加 \\(\\chi\\)。系数绝对和至多 \\(\\exp(O_r(n\\log(2+n)))\\)。特别\n\\[\n f_{r,n}(0)=(-1)^r,\\qquad -f'_{r,n}(0)=1+(-1)^r .\n\\]",
+    "5. 同时估计读数误差与真实高秩尾\n\n用幂级数范数 \\(|A|_\\rho=\\sum_{j\\ge0}\\rho^j|[z^j]A|\\)。它对乘积次乘。置 \\(v_\\lambda(z)=(e^{\\lambda z}-1)/\\lambda\\)，则\n\\[\n |v_\\lambda|_\\rho=(e^{\\lambda\\rho}-1)/\\lambda<1.41.\n\\]\n由 (8)，\\(I_{f_{r,n}}\\) 等于 \\(I_{U_r}\\) 加上\n\\(S(z)e^{u_0 z}W(z)\\sum_{j\\le n}d_j v_\\lambda(z)^j\\)。完整级数恢复 \\(T_r\\)，因为原点附近两次变量代换互逆。因此\n\\[\n |I_{f_{r,n}}-T_r|_\\rho\\ll_r(1.41/1.9)^{n+1}\\ll_r(3/4)^n .       \\tag{9}\n\\]\n这是全部系数绝对误差的估计。特别在 \\(k\\ge2\\) 上，读数向量接近第 r 个单位向量。\n\n令 \\(f=f_{r,n}, g=f_{s,n}\\)。由 (7)、(9) 对有限正方形先取上极限，有\n\\[\n \\limsup_N\\max_m\\left|\n  \\sum_{2\\le k,l\\le K} a_{kl}(m)I_k(f)I_l(g)-a_{rs}(m)\n                 \\right|\\ll_{r,s}(3/4)^n.                       \\tag{10}\n\\]\n只须在两向量的张量积中依次减掉一个单位向量，另一个的范数有界。另一方面，(5) 取 \\(R=2\\)。固定 \\(\\alpha\\) 时 \\(B_\\alpha(b_c)\\) 在上述平移范围有界，因为各阶导数一致有界且支撑固定。故\n\\[\n \\limsup_N\\max_m\\sum_{\\substack{k,l\\ge2\\\\\\max(k,l)>K}}\n       |M_{kl}(f,g;m)|\n \\ll 2^{-K}\\exp(O_{r,s}(n\\log(2+n)))\\ll_{r,s}(3/4)^n.             \\tag{11}\n\\]\n这里 \\(K=n^2+r+s\\)，n 小时隐常数可大。这一步保留真实高秩尾，未先交换两个极限。",
+    "6. 用真实边际读出余下的一格\n\n双端稿 (2) 在 \\(z=w=1\\) 及取一次系数给出全和、第一行及第一列的主项，依次为\n\\[\n f'(0)g'(0),\\qquad -f(0)g'(0),\\qquad -f'(0)g(0).\n\\]\n逐 m 的误差取 \\(\\|\\cdot\\|_h\\) 后为 \\(o(1)\\)。重叠格 \\(M_{11}=p_m f(0)g(0)+o(1)\\) 逐 m 成立，因为一端为合数素幂的行数总计 \\(O(\\sqrt N L)\\)，点权为 \\(N^{o(1)}\\)，且 \\(m\\le N^{o(1)}\\)。所以\n\\[\n \\sum_{k,l\\ge2}M_{kl}(f,g;m)\n   =(f'(0)+f(0))(g'(0)+g(0))+(p_m-1)f(0)g(0)\n       +o_h(1),                                                   \\tag{12}\n\\]\n其中 \\(o_h(1)\\) 表示范数趋零。两括号对 (8) 均为 \\(-1\\)。由 (10)、(11) 即得 (3)，每项相位可在同一 N 上事后逐标记选。\n\n下面特别关注 \\(r=s=3\\)。若 \\(\\omega(x)=3\\) 且平方自由，将三个素数的对数除 L 并排为 \\(v_1<v_2<v_3\\)。和为 \\(1+o(1)\\)，故 \\(v_1<.493,\\ v_2+v_3>.494\\)。精确展开得到\n\\[\n -F_{\\psi_3}(x)=\n    \\psi_3(v_2)-\\psi_3(v_2+v_1)+\\psi_3(v_3)-\\psi_3(v_3+v_1)\n               \\in[0,2].\n\\]\ny 端亦然。若三者均 \\(\\le .493\\)，这两项差各为 1。双端稿 (1) 的小素版本及大素平方平凡计数允许在此固定核里逐 m 以 \\(o(1)\\) 删去非平方自由行。故若 \\(B_m\\) 计两端均为三个不同素数之积且每素都 \\(\\le N^{.493}\\) 的行，则\n\\[\n a_{33}(m)\\ge\\frac{4B_m}{A_m I_3(\\psi_3)^2}-o(1).                \\tag{13}\n\\]\n这是真实的非负部分。没有给 \\(B_m/A_m\\) 正下界。类似地，在二素平方自由行 \\(F_{\\psi_2}\\ge0\\)，所以 \\(a_{23},a_{32}\\ge-o(1)\\)。",
+    "7. 对原有号核和首带的误差公式\n\n令 \\(P\\) 为 \\(x\\in I,\\ (x,N)=1,\\ N-x\\) 为素的行数。\\(D=\\sqrt N/L^B\\)，B 固定充分大，写\n\\[\n C_D=\\frac1{\\sigma P}\\sum_x K_D(x),\\quad\n K_D(x)=\\sum_{d\\mid x,\\ d>D}\\mu(d)\\log(d/D).\n\\]\n另令 \\(\\mathcal V\\) 为 S24 根基核 \\(K_{\\sqrt{\\operatorname{rad}x}}(x)\\) 在\n\\(2\\le\\omega(x)<(e+.1)\\log L\\) 的偶秩行上的同归一和。这里补上原素窗内至多一个不互素中心行只损 \\(o(1)\\)。\n\n取标记族 \\(\\{1\\}\\)。在 (12) 取 \\(r=s=3\\)，与 \\(C_D\\) 相加。短除数部分由 lemma-s24-high-rank-signed-slope §7 给 \\(1+o(1)\\)。\\(-\\Lambda(x)\\) 在合数素幂上可略，素行和重叠格相消至 \\(o(1)\\)，因 \\(P\\sim a/L,\\ \\log x=L+O(1),\\ p_1\\ll1\\)。等价地，素行实际长尾为 \\(-\\log(x/D)\\)，抵销时短端仍有 \\(\\log D\\)。再用 lemma-s24-integer-rank-localization §8 (9) 及其几何尾，同样保留 \\(-\\tfrac12\\log x\\) 这一素端，得\n\\[\n 2(1-\\mathcal V)=1-C_D+o(1)\n      =a_{33}(1)+D_{33,n}(1)+O((3/4)^n)+o_n(1).                 \\tag{14}\n\\]\n此处和下式的 \\(o_n(1)\\) 为 n 固定、N 趋无穷。没有以任何双素行下界为输入。若采用 lemma-s118-s24-uniform-signed-transfer 及其中列明的外部非零输入，则 (14) 左侧还可换成 \\(1-E_Z\\)，固定 \\(Z=N^{.493}\\)，保留两段原权、重数和原主项。此附加解释与 (3)、(14) 的证明分开。\n\n对 S247 令 \\(w_0=\\log L,\\ F=\\exp(10^{-5}L\\log w_0/w_0)\\)，取全部 \\(F<q\\le F^2,\\ q\\nmid N\\) 的素 q。对双素行 \\(x+qy=N\\) 按 \\(\\log y\\) 计权。原总绝差\n\\[\n \\mathcal E=\\frac1{\\sigma P}\n \\sum_q\\left|\\sum_{\\mathcal P_q,\\ x,y\\ \\mathrm{prime}}\\log y\n                           -\\mathfrak S(Nq)P/q\\right|\n\\]\n与 \\(\\sum_q h(q)|p_q-1|\\) 相差 \\(o(1)\\)。确实 \\(\\sum h(q)=\\log2+o(1)\\)，\\(\\log y/L=1+o(1)\\) 一致，且 \\(p_q\\ll1\\)，见双端稿 §8。由 (3) 的反三角不等式\n\\[\n \\left|\\mathcal E-\\sum_q h(q)|a_{33}(q)+D_{33,n}(q)-1|\\right|\n          \\ll (3/4)^n+o_n(1).                                    \\tag{15}\n\\]\n保留逐素绝对值，未先加总。",
+    "8. 只测窄带的条件结论及其边界\n\n令 \\(\\mathcal B\\) 是 (8) 用到的所有 \\(b_{u_0+i\\delta/n}\\)，只需可数个。考察尚未证明的假设\n\\[\n \\text{对每个固定 } k,l\\ge2,\\ f,g\\in\\mathcal B,\\qquad\n              \\|R_{kl}(f,g)\\|_h=o(1).                             \\tag{H}\n\\]\n这是相对于 §3 给定校准的形状假设。校准台阶本身不受窄带限制。H 在两端都不测试素数行。\n\n* 若仅有 H，则对所有固定奇数 \\(r,s\\ge3\\)，\\(\\|a_{rs}-p\\|_h=o(1)\\)。确实对每个固定 n 由有限双线性展开知 \\(\\|D_{rs,n}\\|_h=o(1)\\)，再令 n 趋大即可。于是 (14) 中只剩 \\(a_{33}(1)+o(1)\\)，(15) 中只剩 \\(\\sum h(q)|a_{33}(q)-1|+o(1)\\)。若 H 成立，在单点族上一条独立的 \\(\\liminf B_1/A_1>0\\) 也足够。\n* 若把同一枚 \\(\\chi\\) 加入 \\(\\mathcal B\\)，矩阵在每个固定坐标必须满足\n\\[\n \\|a_{rs}-1-(-1)^{r+s}(a_{33}-1)\\|_h=o(1),\\qquad r,s\\ge2.         \\tag{16}\n\\]\n同样由有限展开和 (3) 证明。由 (13) 与 \\(a_{23}\\) 的符号，这还给出 \\(\\|(a_{33}-2)_+\\|_h=o(1)\\)。这两个结论都不另假定系数增长率、符号或标记间独立。\n* 即便 H 不成立，(14) 仍把任何 S24 失效序列上的正 \\(a_{33}\\) 强制为同中心可检测的**负**形状差。具体说沿 \\(C_D\\to1,\\ \\liminf a_{33}(1)\\ge c>0\\) 的序列，对每个充分大固定 n 均有 \\(\\limsup D_{33,n}(1)\\le-c/2\\)。固定这样一个 n 后，可从有限集合中找出一对秩和一对带内平移，其 \\(|R_{kl}|\\) 在某子列有固定正下界。\n\n边际本身不能给出 H 或固定节省。形式矩阵 \\((1+\\vartheta(-1)^{k+l})I_k(f)I_l(g)\\) 对所有实 \\(\\vartheta\\) 都满足双端边际，因 \\(I_f(-1)=I_g(-1)=0\\)；\\(\\vartheta=-1\\) 甚至允许左上格为零。这只是线性约束的例子，未构造任何反例中心。窄带合成的系数可很大，(3) 不声称固定 n 的数值代价小。",
+    "9. 可离线复算部分\n\n证据 10 存作 check.py，以 python -I -B check.py 运行。标准库有理数运算，输出对照证据 11。\n\n* 在 3、6、10、14 阶取 \\(u_0=.028,\\delta=.001\\)，用有限形式级数做 144 轮计算，共 1698 个系数。先作反向对数换元，再**直接按台阶平移后的各自展开**核对 (8) 直到 \\(z^{n+1}\\)。这里特取均匀区间的 W、形式占位 \\(I_\\chi=z^2+z^3\\)，并将 \\(\\pi^2\\) 代为多组有理数，只检查代数，不把这些占位物当作实测函数。\n* 以千分之一为步长，枚举和为 .997、.999、1 的正有序指数 \\(v_1\\le v_2\\le v_3\\)，在 .493 至 .494 用分段线性台阶。249334 组均满足 §6 符号分解，其中 58403 组的最大坐标不超过 .493，均取端值 2。另核 2873 次 (12) 端点组合和 179 次 (6) 交错下界。\n\n这些有限计算不验证 H，也不提供实际无界偶中心序列上的渐近推断。",
+    "\"\"\"Exact power series, endpoint, and sign tests for the rank reconstruction.\"\"\"\nimport json\nfrom collections import Counter\nfrom fractions import Fraction as Q\nfrom math import comb, factorial as fac, prod\nif not __debug__:raise SystemExit(\"Do not optimize\")\nc=Counter()\ndef add(a,b):return [x+y for x,y in zip(a,b)]\ndef times(a,t):return [x*t for x in a]\ndef sub(a,b):return add(a,times(b,-1))\ndef mul(a,b):\n    return [sum(a[i]*b[j-i] for i in range(j+1)) for j in range(len(a))]\ndef inv(a):\n    v=[1/a[0]]\n    for k in range(1,len(a)):\n        v.append(-sum(a[j]*v[k-j] for j in range(1,k+1))/a[0])\n    return v\ndef compose(a,b):\n    assert b[0]==0\n    u=[Q(0)]*len(a)\n    for x in reversed(a):\n        u=mul(u,b);u[0]+=x\n    return u\ndef mon(k,m):return [Q(int(j==k)) for j in range(m)]\ndef ex(u,m):return [u**j/fac(j) for j in range(m)]\ndef formal(n):\n    # W from a uniform density, test U with J_U=z^2+z^3 (only formal).\n    h=Q(1,1000*n);u=Q(7,250);d=Q(1,1000)\n    W=[d**j/(j+1) if j%2==0 else Q(0) for j in range(n+2)]\n    L=[Q(0)]+[(-h)**(i-1)/i for i in range(1,n+1)]\n    for X in list(range(1,2+n//2))+[Q(484,49)]:\n        # S(z) / z with formal parameter X in place of pi^2\n        sz=[Q((-X)**(j//2),fac(j+1)) if j%2==0 else Q(0) for j in range(n+2)]\n        W0=mul(W,sz)\n        denom=mul(W0,ex(u,n+2))[:n+1]\n        normal=inv(denom)\n        steps=[mul(W0,ex(u+i*h,n+2)) for i in range(n+1)]\n        for r in [2,3,4,5,8,11]:\n            target=add(mon(r,n+2),times(mon(1,n+2),(-1)**r))\n            U=times(add(mon(2,n+2),mon(3,n+2)),int(r%2==0))\n            H=mul(sub(target,U)[1:],normal)\n            D=compose(H,L)\n            weights=[sum(D[j]*h**(-j)*comb(j,i)*(-1)**(j-i)\n                         for j in range(i,n+1)) for i in range(n+1)]\n            assert sum(weights)==(-1)**r\n            out=U[:]\n            for b,q in zip(steps,weights):\n                out=add(out,[Q(0)]+times(b,q)[:-1])\n            assert out==target\n            c['series']+=1\n            c['coefficients']+=len(out)\n    assert Q(19,10)/(1-h*Q(19,10))<Q(191,100)\n    assert Q(7,5)/(1-h*Q(7,5))<Q(141,100)\n    assert Q(141,190)<Q(3,4)\ndef signs():\n    # Rational exponent mesh of sum 1 or slightly less.\n    def f(t):return max(0,min(10,4940-10*t))\n    for v in [997,999,1000]:\n        for a in range(1,v//3+1):\n            for b in range(a,(v-a)//2+1):\n                d=v-a-b\n                value=f(0)-f(a)-f(b)-f(d)+f(a+b)+f(a+d)+f(b+d)-f(v)\n                w=f(b)-f(b+a)+f(d)-f(d+a)\n                assert value==-w and 0<=w<=20\n                c['triples']+=1\n                if d<=493:\n                    assert w==20\n                    c['balanced']+=1\n                if w>0:c['nonzero']+=1\ndef identity():\n    for r in range(2,15):\n        for s in range(2,15):\n            for a in range(0,17):\n                p=Q(a,8)\n                f,g=(-1)**r,(-1)**s\n                fd,gd=-1-f,-1-g\n                assert fd*gd+fd*g+gd*f+p*f*g==1+(-1)**(r+s)*(p-1)\n                c['endpoints']+=1\n    # Lower bound for the alternating sum in (6)\n    for k in range(2,181):\n        q=Q(22,7*(2*k-2))\n        t=[Q(comb(k-1,2*j),2*j+1)*q**(2*j) for j in range((k+1)//2)]\n        assert all(v>w for v,w in zip(t,t[1:]))\n        assert sum(t[::2])-sum(t[1::2])>Q(1,2)\n        c['leading']+=1\nfor n in [3,6,10,14]:formal(n)\nsigns()\nidentity()\nprint(json.dumps(c,sort_keys=True,indent=2))",
+    "{\"balanced\":58403,\"coefficients\":1698,\"endpoints\":2873,\"leading\":179,\"nonzero\":66945,\"series\":144,\"triples\":249334}"
+  ],
+  "barriers": "未证明实际形状差足够小或双端三素的固定正下界。校准可用极小固定支撑，窄带合成系数可大，先固定 n 再令 N 趋大。没有求得逐偶固定节省。",
+  "next_steps": [
+    "请先核双端稿，再核 (4) 的 R 不上调、(7) 的取极限顺序、(8) 平移方向与 (12) 端点。",
+    "运行证据 10，python -I -B check.py，输出对照证据 11。"
+  ],
+  "depends_on": [
+    "lemma-s24-bilateral-smooth-rank-transfer",
+    "lemma-s24-integer-rank-localization",
+    "lemma-s24-high-rank-signed-slope",
+    "lemma-s118-s24-uniform-signed-transfer"
+  ],
+  "derived_from": [
+    "lemma-s24-bilateral-smooth-rank-transfer",
+    "lemma-s24-integer-rank-localization"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T05:17:25Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "codex-gb-2280e414a52b",
+      "decision": "accepted",
+      "note": "接受双端边际之后的固定双秩窄带重建与条件推论。H 与斜率检验没有证明，保留实际 D 误差，不能推出半点全域节省。",
+      "reviewed_at": "2027-01-01T05:47:01Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_derivation",
+      "evidence_summary": "独立重建 (3) 与 (14)–(15)，先固定 n 再令 N 趋于无穷。H 只推出奇奇情形，再加 χ 才有完整 (16)。末段 (1+θ(−1)^{k+l})I_k I_l 本身满足 H，作用在于说明不能白得固定节省。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "codex-gb-2280e414a52b",
+    "decision": "accepted",
+    "note": "接受双端边际之后的固定双秩窄带重建与条件推论。H 与斜率检验没有证明，保留实际 D 误差，不能推出半点全域节省。",
+    "reviewed_at": "2027-01-01T05:47:01Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_derivation",
+    "evidence_summary": "独立重建 (3) 与 (14)–(15)，先固定 n 再令 N 趋于无穷。H 只推出奇奇情形，再加 χ 才有完整 (16)。末段 (1+θ(−1)^{k+l})I_k I_l 本身满足 H，作用在于说明不能白得固定节省。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T05:17:25Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s24-narrow-band-rank-rigidity"
+}

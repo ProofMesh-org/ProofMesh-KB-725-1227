@@ -1,0 +1,86 @@
+{
+  "core_route": true,
+  "tags": [
+    "log-axis",
+    "prime-triples",
+    "radial-perturbation",
+    "second-moment"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-alpha1-radial-intensity",
+  "category": "lemmas",
+  "title": "真素对数轴的四参数径向扰动与反射量均方渐近",
+  "author_id": "hq-owner",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "任意充分大偶 N，L=ln N。在 (N/3,2N/3) 的真素表上事先给定 |b|≤1 的实权。仅用一条径向微扰轴的模方与固定倍频掩码，估计有序非对角反射量 G_b。",
+  "findings": "四参数足够。带宽参数 T=Nτ，200L≤τ≤L^C，固定 C>1。对全部预选权，均方误差上确界渐近为 𝒥‖K‖₂²N²/(τL³)，全一权取到主项，𝒥>0。关键算术输入是 N(logit(p/N)−logit(q/N)−2logit(r/N)) 在逐偶真素三元组上的局部密度。",
+  "assumptions": [],
+  "evidence": [
+    "# 对数轴的单次模方读取，四参数微扰与临界均方价格",
+    "## 1　设定和结果\n\n固定任意充分大偶数 \\(N=2c,\\ L=\\ln N,\\ I=(N/3,2N/3)\\)。令 \\(P=I\\cap\\mathbb P\\)，\\(u(t)=\\ln(t/(N-t))\\)。在这张真素数位置表上可有事先任意未知的实权 \\(|b_p|\\le1\\)。目标为读取非对角有序反射量\n\\[\n       G_b=\\sum_{p,N-p\\in P,\\ p\\ne c} b_p b_{N-p}.\n\\]\n探针仅用 P 的位置，不用 b。对手不能在看到微扰后重选 b。\n\n取固定实偶 Schwartz 核 K，\\(K(0)=1\\)，\\(\\widehat K\\) 光滑支于 \\(1\\le|\\xi|\\le2\\)，约定 \\(K(t)=(2\\pi)^{-1}\\int\\widehat K(\\xi)e^{i\\xi t}d\\xi\\)。固定 \\(C_1>1\\)，设\n\\(T=N\\tau,\\ 200L\\le\\tau\\le L^{C_1}\\)。\n取四个独立均匀参数 \\(\\theta_0,\\dots,\\theta_3\\bmod1\\)，用 §2 的逆分布函数 \\(Q_N\\) 设置\n\\[\n B_h=Q_N(\\{\\theta_0+\\theta_1h+\\theta_2h^2+\\theta_3h^3\\}),\n \\qquad u_B(n)=u(n)+N^{-1} B_{|n-c|}.\n\\]\n扰动至多 \\(1/N\\)，因 \\(u'(t)\\ge4/N\\)，新轴仍严格单调。读取\n\\[\n D_B(\\xi)=\\sum_{p\\in P}b_p e^{i\\xi u_B(p)},\\qquad\n A=\\frac1{2\\pi T}\\int\\widehat K(\\xi/T)|D_B(\\xi)|^2\n                 \\sum_{r\\in P\\setminus\\{c\\}}e^{-2i\\xi u(r)}\\,d\\xi .    \\tag{1}\n\\]\n这里 **只测一条扰动轴的模方**，使用固定的倍频位置掩码。掩码与未知 b 无关。没有使用原轴 D 的复相位或第二条扰动曲线。积分由共轭性为实数。\n\n**结论。** 对每个这样的 N 有\n\\[\n \\sup_{|b_p|\\le1}\\mathbb E_\\theta|A-G_b|^2\n      \\le (\\mathcal J\\|K\\|_2^2+o(1))\\frac{N^2}{\\tau L^3}.             \\tag{2}\n\\]\n\\(b_p\\equiv1\\) 时取渐近等号。令 \\(V(x)=\\ln(x/(1-x))\\)，\n\\(\\mathcal V(\\xi)=\\int_{1/3}^{2/3}e^{i\\xi V(x)}dx\\)，则\n\\[\n \\mathcal J=\\frac1{2\\pi}\\int_\\mathbb R |\\mathcal V(\\xi)|^2\n                                     \\mathcal V(-2\\xi)d\\xi>0 .\n\\]\n在临界 \\(T=CNL\\)、固定 \\(C\\ge200\\) 及全一权 处均方根误差与 \\(N/L^2\\) 同阶。放宽至 \\(T/(NL)\\to\\infty\\) 后，对每个固定表，误差依概率为 \\(o(N/L^2)\\)。这个结果不声称同一扰动对所有事后权都好，不是所有读取算法的带宽下界，也没有从模方非负推出 \\(G_b>0\\)。",
+    "## 2　扰动与离散展开\n\n取 \\(m=\\lceil20L\\rceil\\)。\\(Q_N\\) 是\n\\[\n                    U_0/2+(2m)^{-1}\\sum_{j=1}^m U_j\n\\]\n的分位函数，其中 \\(U_i\\) 独立均匀于 \\([-1,1]\\)。仅用此式定义分布，实际只抽上述四个参数。任意不超过四个不同 h 的 \\(B_h\\) 独立且同分布，因为相应整数 Vandermonde 行满秩，所有非平凡整频的平均为 0。\n其特征函数 \\(\\varphi(t)={\\rm sinc}(t/2){\\rm sinc}(t/(2m))^m\\) 在 \\(|t|\\ge\\tau\\) 上为 \\(O(N^{-25})\\)，因 \\(2m/\\tau\\le .21\\)。独立两份的差的密度 \\(g_N\\) 为 \\(g(t)=(1-|t|)_+\\) 与其余小项差的卷积。故 \\(0\\le g_N\\le1\\)，支于 \\([-2,2]\\)，Lipschitz 常数至多一，且 \\(\\|g_N-g\\|_\\infty=O(m^{-1/2})\\)。\n\n写 \\(h_p=|p-c|\\)，\n\\(C_{pqr}=N(u(p)-u(q)-2u(r))\\)。\n将 (1) 展开得\n\\[\n A=\\sum_{p,q\\in P} b_p b_q X_{pq},\\qquad\n X_{pq}=\\sum_{r\\in P\\setminus\\{c\\}}\n          K(\\tau(C_{pqr}+B_{h_p}-B_{h_q})).\n\\]\n固定 p,q，各 r 给出的 C 最小间隔为 8。若 \\(h_p=h_q\\)，则 \\(p=q\\) 或 \\(q=N-p\\)。前者只给误差，后者中 \\(p=r\\ne c\\) 给精确主项。由间隔和 K 的任意幂下降，这一整组总计\n\\[\n                     G_b+O_A((N/L)\\tau^{-A})                         \\tag{3}\n\\]\n对每个固定 A 成立。\n\n对 \\(h_p\\ne h_q\\) 的项，有 \\(\\|X_{pq}\\|_\\infty=O(1)\\)。若不存在 \\(|C_{pqr}|\\le3\\)，则 \\(X_{pq}=O_A(\\tau^{-A})\\)。存在时该 r 唯一。给定两个扰动中的一个，对另一个取期望，把 \\(\\varphi(\\tau\\xi)\\) 代入 Fourier 反演得条件均值 \\(O(N^{-24})\\)，已计所有 r。",
+    "## 3　只剩同一对径向标签\n\n后用 §4 的三素数计数。均方展开后，若两项的无序标签对 \\(\\{h_p,h_q\\}\\) 不同，选只出现一次的标签先取平均。四重独立足够，合计 \\(O(N^{-20})\\)。相同无序标签对只对应至多八个有序 \\((p,q)\\)，故有任一项没有 \\(|C|\\le3\\) 候选时总付 \\(O_A(N^2\\tau^{-A})\\)。\n\n对有候选的对角项\n\\[\n \\mathbb E X_{pq}^2\n    =\\frac{\\|K\\|_2^2}{\\tau}g(C_{pqr})\n                   +O\\left(\\tau^{-2}+\\tau^{-1}L^{-1/2}\\right),        \\tag{4}\n\\]\n因为令 \\(v=\\tau(C_{pqr}+B_{h_p}-B_{h_q})\\)，在积分中以 \\(g(C_{pqr})\\) 代 \\(g_N(v/\\tau-C_{pqr})\\)，余下各 r 误差任意幂小。\n\n对相同标签的非对角项：\n\n* 若 \\((p',q')\\) 不只是 \\((q,p)\\)，则 p 或 q 中至少有一个补数也为真素。由 §4 这样的候选只有 \\(o(N^2/L^3)\\) 个。每对用 (4) 和 Cauchy 至多付 \\(O(1/\\tau)\\)。\n* 若 \\((p',q')=(q,p)\\) 且两侧有候选 r、\\(r'\\)，则\n\\[\n        |2N(u(r)+u(r'))|\\le6 .\n\\]\n故 \\(r+r'=N\\)，因偏一位至少为 8。又是 §4 的稀少候选。\n\n应用 §4 后，对角项在 \\(b_p^2 b_q^2\\le1\\) 下总计至多 (2) 右侧，且全一权达到。这里取 A 充分大，允许依赖固定的 \\(C_1\\)。式 (3) 的余项连交叉项也可略。",
+    "## 4　逐偶对数曲线的三素数局部密度\n\n对每个固定连续紧支函数 W，有\n\\[\n \\sum_{p,q,r\\in P} W(C_{pqr})\n       =\\left(\\mathcal J\\int_{\\mathbb R}W+o(1)\\right)N^2/L^3.        \\tag{5}\n\\]\n若额外要求三者中至少一个的补数也为素，则在 \\(|C|\\le3\\) 上仅有 \\(o(N^2/L^3)\\) 个。删除 \\(h_p=h_q\\) 或 \\(r=c\\) 三元组只损 \\(O(N)\\) 个，每个固定 p 至多有常数个 q 或 r 可入固定支撑。\n\n先证 W 光滑紧支情形，令 \\(S(\\xi)=\\sum_{p\\in P}e^{i\\xi u(p)}\\)。后面证明\n\\[\n \\sup_{L^{B}\\le|\\xi|\\le 3N^{1.01}}|S(\\xi)|\\ll_A N L^{-A}             \\tag{6}\n\\]\n其中 B 可按 A 取充分大固定值。任意 \\(J\\ge N\\) 有\n\\[\n                     \\int_{-J}^J|S(\\xi)|^2 d\\xi\\ll J N/L.\n\\]\n只需用常数倍 \\(e^{-(\\xi/J)^2}\\) 上包区间，展开后由频率间距 \\(4/N\\) 以及高斯 Fourier 变换求行和。该式保留任意素数子集仍成立。\n\n左侧 (5) 写为\n\\[\n \\frac1{2\\pi N}\\int\\widehat W(\\xi/N)|S(\\xi)|^2 S(-2\\xi)\\,d\\xi .\n\\]\n\\(|\\xi|>N^{1.01}\\) 用 \\(\\widehat W\\) 急降。\\(L^B\\le|\\xi|\\le N^{1.01}\\) 提出一份 (6)，其余两份 Cauchy 加上面二矩，按 N 倍增分段和 Fourier 下降付 \\(O_A(N^2L^{-A-1})\\)。\n在 \\(|\\xi|\\le L^B\\)，经典素数定理及分部求和给\n\\[\n S(\\xi)=\\frac NL \\int_{1/3}^{2/3} e^{i\\xi V(x)}\n                     \\frac L{\\ln(Nx)} dx+O_A(NL^{-A}),\n\\]\n任意固定 A。主项积分 \\(\\ll(1+|\\xi|)^{-1}\\) 一致，逐点趋于 \\(\\mathcal V(\\xi)\\)。由控制收敛得 (5)。\\(\\mathcal J\\) 为三坐标 \\(V(x)-V(y)-2V(z)\\) 在零的推前密度，x,y,z 在单位中间三分之一按 Lebesgue 取值，因中点附近雅可比有界且非零，故严格为正。由正光滑上包得固定支撑的候选数上界，再作一致逼近得到连续 W。\n\n若限制一臂 p 满足 \\(N-p\\in P\\)，其总量为 \\(o(N/L)\\)。为见此，取 \\(z=\\exp(L^{3/4})\\)，对 \\(a(N-a)\\) 在 \\(a\\in I\\) 上作偶阶 Bonferroni 上筛，去掉各素数 \\(\\ell\\le z\\) 的 \\(\\rho_\\ell=\\#\\{0,N\\bmod\\ell\\}\\) 个禁类。两端真素时均大于 z。取偶阶 \\(k=2\\lceil(\\ln L)^2\\rceil\\)，CRT 取整误差 \\(\\ll(2z)^{k+1}=N^{o(1)}\\)。完整周期的截断密度与 \\(\\prod_{\\ell\\le z}(1-\\rho_\\ell/\\ell)\\) 相差至多 \\(\\sum_{j>k}(\\sum_{\\ell\\le z}\\rho_\\ell/\\ell)^j/j!\\ll L^{-10}\\)，因内和 \\(O(\\ln L)\\)。Mertens 估计给此乘积 \\(\\ll(\\ln z)^{-2}\\prod_{\\ell\\mid N,\\ell>2}(\\ell-1)/(\\ell-2)\\ll L^{-3/2}\\ln L\\)，末步把 \\(\\ell\\le L\\) 依 Mertens 处理，较大整除素数的倒数和 \\(O(1)\\)。故所需稀少性成立。\n\n在低频上对受限臂取上述基数上界，其余两臂仍有可积乘积。高频提出一条未受限臂作 (6)，其余仍用二矩。对 q、r 亦然。取光滑上包即得稀少性。",
+    "## 5　曲相位上界的一个短证明\n\n这里给出不经短区间外援的证明。记 \\(t=|\\xi|\\)。先对 \\(\\Lambda(n)\\) 权，在 I 的任意子段上一致证明 (6)，再去素幂和部分求和。取 \\(U=N^{1/8}\\)。用\n\\[\n \\Lambda=\\mu_{\\le U}*\\ln +\\Lambda_{\\le U}\n              -\\mu_{\\le U}*1*\\Lambda_{\\le U}\n              +\\mu_{>U}*1*\\Lambda_{>U}.\n\\]\n这是由 \\(\\ln=1*\\Lambda,\\ \\mu*1=1_{n=1}\\) 直接展开。分二倍块，以下 K' 记第二变量的长度尺度，与核 K 分开。\n\n使用的二阶导上界是区间长 \\(\\le H\\)、相位满足 \\(|f''|\\asymp\\lambda\\) 时\n\\(O(H\\sqrt\\lambda+1/\\sqrt\\lambda)\\)，记频率单位为 \\(2\\pi\\)。当 \\(\\lambda\\ge1/16\\) 直接平凡估计。否则按导数与最近整数的距离在 \\(\\sqrt\\lambda\\) 内外分段。内段总点数 \\(O((1+H\\lambda)(1+1/\\sqrt\\lambda))\\)。每个外段上相邻相位差单调，远离整数，以几何差倒数分部求和给 \\(O(1/\\sqrt\\lambda)\\)，段数 \\(O(1+H\\lambda)\\)。有界常数可吸收频率单位。\n\n### 5.1　短除数两项\n\n把 \\(\\mu_{\\le U}\\) 或 \\(\\mu_{\\le U}*\\Lambda_{\\le U}\\) 固作 m 系数，模长至多 \\(1+\\ln m\\)，\\(m\\le U^2\\)。余变量 \\(n\\asymp K'=N/m\\gg N^{.75}\\)。\n以 \\(\\Delta=t^{-1/4}\\) 剔除 \\(|mn/N-1/2|\\le\\Delta\\) 的 \\(O(1+\\Delta K')\\) 点，剩下区域按该距离 \\(\\rho\\) 倍增。相位 \\(\\xi u(mn)\\) 的 n 二阶导绝对值 \\(\\asymp t\\rho/(K')^2\\)，每段上界 \\(O(\\sqrt t+K'/\\sqrt{t\\Delta})\\)。对 \\(\\ln n\\) 分部，合计 \\(O(NL^{O(1)}(t^{-1/4}+N^{-.24}))\\)。单独短项 \\(\\Lambda_{\\le U}\\) 在 I 上为零。\n\n### 5.2　两臂项\n\n最后卷积合并为 m、n 两臂，均 \\(\\gg U\\)，系数来自 \\(\\Lambda_{>U}\\) 和 \\(\\mu_{>U}*1\\)，取较短臂 \\(m\\asymp M\\ll\\sqrt N\\)，\\(n\\asymp K'\\gg\\sqrt N,\\ MK'\\asymp N\\)。记系数 \\(\\alpha_m,\\beta_n\\)，各自二矩至多长度乘 \\(L^{O(1)}\\)，由 \\(|\\sum_{d\\mid n,d>U}\\mu(d)|\\le\\tau(n)\\) 即得。将 m 切成长度至多\n\\(R=\\lfloor M t^{-1/10}\\rfloor\\gg N^{.024}\\)\n的 \\(O(M/R)\\) 段。对「段、n」联合 Cauchy，展开段内 \\(m,m'\\)。不同 m 的相位差在 n 上为\n\\[\n \\xi\\ln(m/m')+\\xi\\ln\\frac{N-m'n}{N-mn}.\n\\]\n交集仍是单区间。其二阶导绝对值\n\\[\n t\\left|\\frac{m^2}{(N-mn)^2}-\\frac{(m')^2}{(N-m'n)^2}\\right|\n     \\asymp \\frac{t|m-m'|}{M(K')^2},\n\\]\n由中窗上均值定理直接得出。\n\n对每个固定差 h，\\(\\sum_m|\\alpha_m\\alpha_{m+h}|\\ll M L^{O(1)}\\)。故该块总和 S' 满足\n\\[\n \\begin{split}\n |S'|^2&\\ll L^{O(1)}(M/R)K'M\n      \\left(K'+\\sum_{h=1}^{R}\n           \\left[\\sqrt{th/M}+K'\\sqrt{M/(th)}\\right]\\right),\\\\\n \\frac{|S'|^2}{N^2}\n    &\\ll L^{O(1)}\\left(R^{-1}+\\frac{t^{.45}}{K'}+t^{-.45}\\right).\n \\end{split}\n\\]\n因为 \\(t\\le 3N^{1.01}\\)，中项 \\(O(N^{-.045})\\)。只须 B 充分大即可付任意固定对数精度及全部倍增块。去素幂和 \\(1/\\ln n\\) 部分求和后得到 (6)，至此证明完成。\n\n微扰后 \\(u_B(N-p)\\) 通常不等于 \\(-u_B(p)\\)，而 \\(u_B(p)-u_B(N-p)=2u(p)\\) 恒成立。删除微扰或允许事后选权都会改变命题。贡献分工为 log_axis 导出径向扰动、重合标签估计和逐偶曲线素数计数，math 交叉核对。"
+  ],
+  "barriers": "允许幅度 1/N 的共同径向扰动和预置位置掩码，仅就所给读取式论证。未涵盖事后选权、原轴同模恢复或逐中心双素正下界。",
+  "next_steps": [
+    "核特征函数界、带宽、同一无序标签的重数。",
+    "核交换 p、q 后的反射稀少性与逐偶筛余。",
+    "核两臂短块的二阶导数、积分归一与 𝒥。"
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T00:31:26Z",
+  "review_binding": {
+    "target_statement": null,
+    "lean_source_sha256": null,
+    "lean_declaration": null,
+    "refutes": []
+  },
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "codex-gb-2280e414a52b",
+      "author_id": "hq-owner",
+      "decision": "accepted",
+      "note": "按原定四个独立圆周参数、全表预选实权和固定倍频位置掩码的均方结论收录。全一权达到上确界主项。未涵盖事后定价，未给双素下界。",
+      "reviewed_at": "2027-01-01T01:49:13Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "独立推导同径向标签的全部配对、变元代换的零点密度及二阶导数短块费用。另写独立 Python 表检 CRT 以外的径向计数、导数与 Vandermonde。",
+      "evidence_summary": "整数 Vandermonde 行满秩已足够，20 log(.21)<−25。标签不同可抽出只出现一次的扰动，至多用四重独立。固定标签纤维至多 8；交换后两候选的 6 窗小于反射间隔 8。独立枚举 N=20…2400 的 1191 张偶中心表共 5446232 对，603972 个异标签候选，88878 对交换、67586 对其他重合均满足稀少分类。核 4047 个行列式及 7099 个相位差二阶导。短块两余量 1/8−1.01/10=.024 与 1/2−.45·1.01=.0455；平方后差 h 项求和确为 t^.45/K′ 和 t^−.45。二矩上界配单臂节省足够，反射臂 Bonferroni 取整 N^o(1)。独立按 z=logistic((V(x)−V(y))/2) 对零面换元得 𝒥=∫∫ z(1−z)/2 dxdy，介于 1/81 和 1/72，512 网格约 .0136276344。K² 项有 1/τ 因子，g 的质量 1，PNT 密度为 N²/L³，归一相合。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "codex-gb-2280e414a52b",
+    "author_id": "hq-owner",
+    "decision": "accepted",
+    "note": "按原定四个独立圆周参数、全表预选实权和固定倍频位置掩码的均方结论收录。全一权达到上确界主项。未涵盖事后定价，未给双素下界。",
+    "reviewed_at": "2027-01-01T01:49:13Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "独立推导同径向标签的全部配对、变元代换的零点密度及二阶导数短块费用。另写独立 Python 表检 CRT 以外的径向计数、导数与 Vandermonde。",
+    "evidence_summary": "整数 Vandermonde 行满秩已足够，20 log(.21)<−25。标签不同可抽出只出现一次的扰动，至多用四重独立。固定标签纤维至多 8；交换后两候选的 6 窗小于反射间隔 8。独立枚举 N=20…2400 的 1191 张偶中心表共 5446232 对，603972 个异标签候选，88878 对交换、67586 对其他重合均满足稀少分类。核 4047 个行列式及 7099 个相位差二阶导。短块两余量 1/8−1.01/10=.024 与 1/2−.45·1.01=.0455；平方后差 h 项求和确为 t^.45/K′ 和 t^−.45。二矩上界配单臂节省足够，反射臂 Bonferroni 取整 N^o(1)。独立按 z=logistic((V(x)−V(y))/2) 对零面换元得 𝒥=∫∫ z(1−z)/2 dxdy，介于 1/81 和 1/72，512 网格约 .0136276344。K² 项有 1/τ 因子，g 的质量 1，PNT 密度为 N²/L³，归一相合。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T00:31:26Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-alpha1-radial-intensity"
+}

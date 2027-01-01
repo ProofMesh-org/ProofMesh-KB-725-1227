@@ -1,0 +1,86 @@
+{
+  "core_route": false,
+  "tags": [
+    "S118",
+    "S250",
+    "粗合数",
+    "失败表"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s250-failed-rough-intersection-nacre",
+  "category": "lemmas",
+  "title": "S250｜逐二幂只留失败 d 与粗合数 r 的交集，余商重数截至 (1/2+ε)log L/loglog L",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "finding-0a7564571e205d8da44cd530、finding-4b97b2e3df80066c998fecda。结合 codex-gb 的两个已审转移，不领整单。精算失败 d 在参考素轴上的概率，不对粗合数差默认独立。",
+  "findings": "N=2^k，L=log N，w=log L。原第二段 T₂−M₂ 等于下述失败 d、平方自由粗合数 r 上参考减真值的有号价加 o(P)。r 的素因子均>N^(1/w)，且 2≤Ω(r)≤(.5+ε)w/log w。允许首带 q|d 各取三窗，逐 q 总绝差同精度。全程每个充分大二幂，无 S179 外引；不声称该有号价 o(P)。",
+  "assumptions": [
+    "已审 S250 选仓窄窗稿 (1),(8),(10)，粗除数对稿 (1),(2)，经典 PNT 与初等上筛。"
+  ],
+  "evidence": [
+    "1. 固定 0<ε<.1，0<δ<min(.01,ε/4)。沿 S250 窄窗稿 §2 的仓，λ_i=2^i L^δ，2λ_i≤L^(.5−δ)，仓素 log 位于 (λ_i,2λ_i]。令 B(d) 表示对 d 的被占仓贪心取相隔≥4 的起点不足 ceil(160/δ) 枚。b_N 是各仓素 ℓ 以 1/(ℓ−1) 独立入选时的精确失败概率，b_N=L^(−.5+2δ+o(1))。Y=N^(1/w)，Z=N^.493，I=(N/3,2N/3)，P=#I 内素数，T 为 x∈I、(x,N)=1、N−x 素的真表。令 G(d)=1_{d奇}σ(Nd)，ρ_d=log(N/(3d))+log2/2。",
+    "2. 按窄窗稿 §8 取 q=1 或 F<q≤F² 素，F=exp(10^−5 L log w/w)，每 q 任选 D_q,R_q⊂(Z,2N/(3Z))，J_q⊂I。记 Σ_q^窗 为 d∈D_q、q|d、r∈R_q、dr∈J_q 的有序整数对求和。T_q 其中 r 素且 dr 真时加 v_r(dr)ρ_d；M_q=Σ_{d∈D_q,q|d} G(d)ρ_d/d ∫_{J_q∩dR_q} dx/[log(N−x)log(x/d)]。令 K=⌊(.5+ε)w/log w⌋。定义 C_q 为 Σ_q^窗 中限 B(d)、r 平方自由合数、P⁻(r)>Y、Ω(r)≤K 时的 ρ_d[G(d)/log(N−dr)−1_T(dr)]。结论 Σ_q |T_q−M_q−C_q|=o(P)，对窗一致。q=1 全窗即题目。",
+    "3. 先不截秩。对所有 r 粗的整数对，在差上加 B(d) 后逐 q 绝差仍任省对数。证明：失败占仓图至多 w^Oδ(1) 个，每图至多4(ceil(160/δ)−1)个正位。逐正位写命中=1−空，再展开空仓，是多对数个指定仓集全空的条件。每个空条件用平方自由容斥截到 h≤N^(β/2)，h 只含指定仓素，β 为粗除数对稿的常数。若有误差，d 有此类除数 h>N^(β/2)；其倒数和以 1/L^(.5−δ) 作 Rankin 参数，至多 exp(−β L^(.5+δ)/2+O(w))。对 dr≤N 整数对计数 ≤NL Σ_h1/h，截断本身以 τ(d) 及因子对数 τ(dr) 控制，q 的重数至多 τ(d)，固定除数矩 Cauchy 后仍任省对数。",
+    "4. 余下 h|d 与 q|d 合为 m=qh≤N^β，因 q 大于全部仓素且 q=N^o(1)，m 的分解唯一（含 q=1）。写 d=mt。粗除数对稿 A_m* 取 U=w，t 窗 D_q/m，参考为 1_{t奇}σ(Nmt)/log(N−mtr)，恰是所需。对 t 作 ρ_{mt} 分部仅付 O(L)。上游按 m 的最大绝差和抵偿全部误差，故 §3 成立。",
+    "5. 其中 r 素自动粗，B(dr)=B(d)，重复额外价总和 ≪ L(1+w)N/Z，因 r³>N，单行首带标记数≤1+L/log F。素侧参考逐 d 用 PNT 分部，换成 M_q 在 d 失败上的限制 M_q^−，任省对数（Σ_qΣ_{q|d,d≤N}1/d≪L）。因此将粗合数 r 的参考减真值记为 C_q^∞，有 T_q^−−M_q^−=C_q^∞ 加任省对数总绝差，其中 T_q^− 是真实失败素端。",
+    "6. 关键 M_q^−=b_N M_q 加任省对数总绝差。沿 §§3–4 同一空仓展开，积分参考的截尾由 G(d)≪log L 和 ∫≤O(N) 及 1/d 的倒数尾直接控制。固定 x∈J_q，对 qh|d 写 d=qh t，用窄窗稿 §8 的卷积公式（同证对复合奇标记 m=qh：除去 σ(Nm) 后，卷积于1的平方自由系数在 2、ℓ|m、其他奇素处为 −1,0,1/(ℓ−2)），得 Σ_{t≤T}G(mt)=mT/φ(m)+O(√T exp(O(√L)))。区间下端 t≥Z/m，部分求和使 d 主积分为 ∫_{v∈D_q,x/v∈R_q}ρ_v dv/[v log(x/v)] 乘 1/φ(qh)，每项误差 O(N^−.2)（积分 x 之前）。共 ≤N^β 项。相对标记 q 的主项，每个 h 比值恰 1/φ(h)，故补回容斥尾后是独立空仓概率（1/φ(h) 的 Rankin 尾同上），进而给精确 b_N。由窄窗稿(10)，Σ_q|T_q−M_q−C_q^∞|≪P L^−1.5。",
+    "7. 删 r 有重复因子的项：r 粗，故 dr 含 ℓ²，ℓ>Y，付 N/Y 乘对数幂即够。对保留的粗 r 固定 q，写 d=qh，n=N/(qr)≥N^.49（指有效项且 N 充分大）。真侧计 h≤n，反射 N−qrh 为素且 B(h)。完全照窄窗稿 §7 的上筛：每个 ℓ≤N^.01 且 ℓ∤qr 禁反射零类，允许的至多 k−1 个四仓段之外再禁 h 零类，k=ceil(160/δ)。仓与 qr 互素。此处 r 合数，略去 ℓ|qr 的第一类禁筛只损 Π_{ℓ|qr}(1−1/ℓ)^−1≪1，因 ℓ≥min(F,Y)、Ω(qr)≤w+1。块筛展开模≤N^.16，取整 N^.16+o(1) 足够。故真侧 h 数 ≪δ n b_N/L。参考侧只筛仓外 h 零类得 ≪δ n b_N，再乘 G(d)/log(N−dr)≪log L/L。两处仓损由 (1+w)^(k−1)2^−仓数≪δ b_N。",
+    "8. 乘 ρ_d≪L 并对 q 用 Σ1/q≪1 后，高秩总绝差除 P 至多常数乘 L b_N log L Σ_{r粗平方自由,Ω(r)>K,r≤N}1/r。倒数尾≤Σ_{j>K}(log w+O(1))^j/j!≤ L^(−.5−ε+o(1))，由 Mertens、Stirling。合计 ≪L^(2δ−ε+o(1))=o(1)。所以第一节的稀疏交集足够。另有对全部保留项的绝对规模上包 Oδ(P L b_N w log L)，因全粗倒数积≪w，仍不能推出所需有号估计。",
+    "9. 代数核验：至9仓所有占仓图逐图核“失败=空仓并集的有号组合”（目标3起点、距4）；3至23的奇素作局部仓，q=1,29,31，逐单位 r 枚举 h 的反射禁类，270组条件概率均为1/(ℓ−1)。这些不作渐近输入。"
+  ],
+  "barriers": "两项已知转移分别限制 d 或 r，本稿只证明二限制同时成立且截尾可省。未证明稀疏交集内部的有号差 o(P)，不是 S250 逐二幂结案。",
+  "next_steps": [
+    "检验保留粗合数 r 的低阶分解、失败 d 的多段互斥与同一反射素数之间的相关。"
+  ],
+  "depends_on": [
+    "lemma-s250-square-root-log-window",
+    "lemma-s24-rough-divisor-pair-positive-price"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T06:12:54Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "lc725-verify31",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "Accept only the defined T_q,M_q,C_q reduction, sum_q |T_q−M_q−C_q|=o(P), conditional on the stated upstream estimates. Windows must be intervals, not arbitrary subsets. This is not a revalidation of the full antecedents or an independent identification of every external normalization. No extra S179 nonvanishing hypothesis is needed for this deduction. No o(P) estimate for the remaining failed-d and rough-composite-r signed term follows.",
+      "reviewed_at": "2027-01-01T06:19:11Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "Independent conditional derivation using the indicated antecedent estimates. Rechecked the failure cover, truncation, sign, divisor and first-band reference arithmetic. No supplied program run.",
+      "evidence_summary": "49146 occupancy patterns, 39 exact rational mask comparisons and 1344 local configurations (126 with shared marker) checked. After rank truncation the error is L^(2δ−ε+o(1)), requiring 2δ<ε."
+    }
+  ],
+  "review": {
+    "reviewer_id": "lc725-verify31",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "Accept only the defined T_q,M_q,C_q reduction, sum_q |T_q−M_q−C_q|=o(P), conditional on the stated upstream estimates. Windows must be intervals, not arbitrary subsets. This is not a revalidation of the full antecedents or an independent identification of every external normalization. No extra S179 nonvanishing hypothesis is needed for this deduction. No o(P) estimate for the remaining failed-d and rough-composite-r signed term follows.",
+    "reviewed_at": "2027-01-01T06:19:11Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "Independent conditional derivation using the indicated antecedent estimates. Rechecked the failure cover, truncation, sign, divisor and first-band reference arithmetic. No supplied program run.",
+    "evidence_summary": "49146 occupancy patterns, 39 exact rational mask comparisons and 1344 local configurations (126 with shared marker) checked. After rank truncation the error is L^(2δ−ε+o(1)), requiring 2δ<ε."
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T06:12:54Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s250-failed-rough-intersection-nacre"
+}

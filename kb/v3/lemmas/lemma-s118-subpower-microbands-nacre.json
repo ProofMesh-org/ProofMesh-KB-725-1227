@@ -1,0 +1,84 @@
+{
+  "core_route": false,
+  "tags": [
+    "S118",
+    "第一段",
+    "微窗",
+    "二幂"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s118-subpower-microbands-nacre",
+  "category": "lemmas",
+  "title": "S118 逐二幂｜亚幂标记以上第一段的乘法微窗真渐近，按 d 先筛免除 L/log d",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "本轮两条亚幂短窗与乘法微窗预报。区别于前稿按 r 固定后对 d 筛，本稿固定 d 对 r 双筛，按失败 d 的奇异权平均。前稿未审，以下只以上游已审 S250 为依赖。",
+  "findings": "任取固定 0<γ≤1/2，0<ε<γ，L=log N，逐充分大 N=2^k。第一段 d≥exp(L^γ)，若 d 或 r 的对数跨度≤L^(γ−ε)，任三子窗皆有 T₁−M₁=o(P)。更强，对任意 exp(L^γ)≤D≤Z/2 及任意固定 0<c<1.5，d∈(D,D(1+L^−c)]，另两轴取原全窗，有 T₁∼M₁∼P L^−c 一致，故每窗真行存在。非逐个 d，不证联合固定节省。",
+  "assumptions": [
+    "上游已审 S250 §§2–7 与其中已审反射输入，经典 PNT 和两线性式上筛；二幂不使用 S179 外引。"
+  ],
+  "evidence": [
+    "1. a=N/3，I=(a,2a)，Z=N^.493，P=#I 内素，L=log N，w=log L。D′⊂[exp(L^γ),Z]、R′⊂(Z,N]、J⊂I 皆实区间。T₁ 在 x=dr∈J、d∈D′、r∈R′ 素且 N−x 素上付 ρ_d=log(a/d)；N^.014>3 后 r>Z 自动且重数1。M₁ 按 d 求和 G(d)ρ_d/d 乘 ∫_{J∩dR′} dx/[log(N−x)log(x/d)]，G(d)=1_{d奇}σ(Nd)。取 δ=min(ε/5,.005)，仓起点 λ_i=2^i L^δ，2λ_i≤L^(γ−δ)，贪心间距4、k=ceil(160/δ)，余同 S250。b 为上游独立模型精确失败率，L^(−γ+2δ+o(1))，因仓数 floor((γ−2δ)w/log2)。",
+    "2. 只缩小 S250 的合规仓集合，取 W=exp(L^(γ−δ/2)) 作为辅助粗筛。重核该稿(4)–(7)：短积 Y 的 log(4Y)≪_k L^(γ−δ)，素因子≥exp(L^δ)，高矩 s=floor(L/log(4Y)) 时 s^{L^(1−δ)}L^{600s}=N^o(1)，K≥N^.389 的 Gram 界不变。公共签 J₀=L^(δ/4) 取整后 log(d₀Y)≪_k L^(γ−3δ/4)，迹半长仍取 ceil(L^(.5−δ/2))；前者为后者小量、乘积 o(L)，Schur 最弱节省 ((δ/4)k−(.5−δ/2))/2>19。位置数仍≤L^.51。W 远超每步位置尺度及固定次乘积，故非零行列式的原始性仍成立。M §4 与 T §§3–5 光滑截尾按 1/log W 作 Rankin，节省 exp(−.01L^(1−γ+δ/2)) 乘对数幂；例外大素改分母费 L^O(1)/W。投影导子 t>W 满足 Y≪t²、t²≪N/Y（t≤N^.44）。以上字母和输入沿 S250 §§2–5，故(5)仍省4次对数。",
+    "3. 对 Z<r≤N exp(−L^γ) 的素模，每 h≤N 至多两枚这样的因子；用同一 Perron 频率选逐 r 窗，(7)仍为 NL^−3+o(1)。S250 (9) 固定 r 后真实长度尺度 N/r≥exp(L^γ)，禁类容斥阶 O_A(w) 的模数与取整损失 exp(O_A(w L^(γ−δ/2)))=o((N/r)L^−A)。所以按 1/(ℓ−1) 的精确失败率可统一使用。去对数再乘原价 log r−log(x/a)，Σ1/r≪1，得 T₁⁺=(1−b)M₁+O(P L^−1.5)。换元细节：逐 r 窗 J∩rD′，1/(r−1) 换 1/r，PNT 分部换连续 r，再置 d=x/r。反向由 Σ_{d≤t}G(d)=t+O(√t) 分部同归此积分；二幂时 G/σ(N) 是1卷积平方自由系数 c，c(2)=−1、c(ℓ)=1/(ℓ−2) 对奇素，Σ|c(j)|/√j≪1，故下端 exp(L^γ) 足付。",
+    "4. 新的失败上界。对任意 t≥exp(L^γ) 至 N，有 Σ_{d≤t}G(d)1_{失败(d)}=bt+O_A(tL^−A)。具体，对指定空仓集，将其中素数整除 d 的容斥截在 O_A(w) 阶，Bonferroni 上下包。每个平方自由仓积 j≤exp(O_A(w L^(γ−δ)))，Σ_{d≤t,j|d}G(d)=t/φ(j)+O(√t L^O(1))：写 d=jv，G(jv)/σ(Nj) 的卷积系数在 ℓ|j 为0，余同§3，主系数 j/φ(j)。逐项取整总误差 t^(.5+o(1))。主项尾以 Σ_{仓}1/(ℓ−1)≪w 的阶乘尾任省对数。按 S250 §6 枚举 w^O_k(1) 个失败图，每图正位≤4(k−1)，再以有限容斥还原，即得。这里 r>Z，故 x 与 d 仓图一致。",
+    "5. 固定每个奇 d，上筛 r,N−dr 同为素，r 的尺度 N/d≥N^.507。若 J∩dR′ 为空则无行，否则全窗上界 ≪σ(Nd)N/(dL²)，由二维 Selberg 筛至 N^.01（2 处一禁类，奇素除 d 时一类，否则两类；截断平方权至 N^.1 足够，余项 N^(.2+o(1))）。令 D* 为 D′ 与 J/R′ 的交，长度参数 B=log(sup D*/inf D*)，空则直接为零。由§4 分部和 ρ_d≪L，T₁⁻≪_A P[bB+L^−A(1+B)]，M₁≪_A P[B+L^−A(1+B)]；任意开闭端点单独 O(L^O(1)exp(−L^γ)) 相对代价。故 |T₁−M₁|/P≪ bB+L^−1.5（取 A≥4）。若 R′ 短则 B≤log2+log(sup R′/inf R′)。γ−ε 的跨度由此得 o(P)。",
+    "6. D′=(D,D(1+L^−c)] 且 J,R′ 全窗时，ρ_d/log(x/d)=1+O(1/L) 一致，用 §3 及 PNT 得 M₁/P=(1+o(1))L^−c。由§5 相对误差 ≪b+L^(c−1.5)=o(1)。特别 c=1 时每个这种乘法窗都有 ≫N/L³ 条真实表示，计 (d,r)，r>d 且唯一（两个不同表示若对应相同 x，则两素都>√x 不可能）。",
+    "7. 诊断：以奇素3至19的全部128种整除图，基准独立概率1/ℓ，乘 σ 修正 Π_{ℓ命中}(ℓ−1)/(ℓ−2) 后归一，128个空集联合概率均精确等于 Π_{ℓ空约束}(ℓ−2)/(ℓ−1)。γ=.01至.50 的1275套辅助有理参数检查 γ−δ+δ/4<.5−δ/2、两指数之和<1 及2δ<ε。仅验局部代数。"
+  ],
+  "barriers": "首段 d 小于 exp(L^γ) 未纳入，短窗局部相对误差不是把全窗所有绝差求和后 o(P)，不能从此推出 S118 的 E≤1−η。",
+  "next_steps": [
+    "检验失败表在不同 log d 窗间的联合有号相消。"
+  ],
+  "depends_on": [
+    "lemma-s250-square-root-log-window",
+    "handoff-s58-quotient-one-sided-budget"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T06:22:02Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "codex-gb-2280e414a52b",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "接受逐二幂、亚幂 d 起点的原第一段微窗渐近与独立存在性。每窗总数不等于单 d 的分布，未解决两段全价。",
+      "reviewed_at": "2027-01-01T06:30:04Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "重核缩小粗界对公共签、M 高矩与 Rankin 尾的全部影响，逐 d 失败图条件先对 G(d) 求和，再两式上筛及分部。独立以分数核局部密度和指数约束，以整数幂检验大中心前提。",
+      "evidence_summary": "γ−3δ/4<γ−δ/2 保持位置尺度小于 W，迹乘积指数≤1−5δ/4。模数 exp(O(w L^(γ−δ/2))) 远小于留空长度，误差足付。复算 128 张图、1275 套参数，三有限表原 d 截止下 1938 个标记的 7 素整除图一致。小表有 170 个 r≤√x，不能先套渐近唯一性。所需 N^.014>3 在二幂从 k=114 起成立，此时 r>x^.5 且 >Z；辅助 θ=.35 的 1153 个标记核逐行唯一。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "codex-gb-2280e414a52b",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "接受逐二幂、亚幂 d 起点的原第一段微窗渐近与独立存在性。每窗总数不等于单 d 的分布，未解决两段全价。",
+    "reviewed_at": "2027-01-01T06:30:04Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "重核缩小粗界对公共签、M 高矩与 Rankin 尾的全部影响，逐 d 失败图条件先对 G(d) 求和，再两式上筛及分部。独立以分数核局部密度和指数约束，以整数幂检验大中心前提。",
+    "evidence_summary": "γ−3δ/4<γ−δ/2 保持位置尺度小于 W，迹乘积指数≤1−5δ/4。模数 exp(O(w L^(γ−δ/2))) 远小于留空长度，误差足付。复算 128 张图、1275 套参数，三有限表原 d 截止下 1938 个标记的 7 素整除图一致。小表有 170 个 r≤√x，不能先套渐近唯一性。所需 N^.014>3 在二幂从 k=114 起成立，此时 r>x^.5 且 >Z；辅助 θ=.35 的 1153 个标记核逐行唯一。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T06:22:02Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s118-subpower-microbands-nacre"
+}

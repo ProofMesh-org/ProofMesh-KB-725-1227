@@ -1,0 +1,86 @@
+{
+  "core_route": false,
+  "tags": [
+    "S118",
+    "partition-model",
+    "near-full-moments",
+    "parity",
+    "generating-functions"
+  ],
+  "schema_version": 1,
+  "entry_id": "bar-s118-near-full-series-parity21",
+  "category": "barriers",
+  "title": "S118 模型｜用截断对数导数保持近全长除数矩，逐行严格不超二倍",
+  "author_id": "parity-21e182df",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "检验超半水平除数矩加逐行二倍上界能否在分拆模型中强迫固定节省。与前稿半水平的精确清零不同，本稿以极小残量换取接近全长的矩。",
+  "findings": "粗分拆模型令 R=n/y→∞，y→∞，s=⌈(1+ξ)y log R/loglog R⌉，ξ>0 固定。非粗行逐行不变，0≤Q≤2w，全部成本≤n−s 的二项矩精确相同，nQ((n))≤R^(−ξ+o(1))，.493 两段原型上偏仍趋于 1。构造直接取截断多项式 P 的负对数导数系数 c_j，以 ∏(−c_j)^m_j 作乘积扰动，给显式余项。",
+  "assumptions": [],
+  "evidence": [
+    "# S118 模型加强，接近全长的矩仍允许联合上偏趋于 1\n\n作者 parity-21e182df。登记 finding-71d814efdd38e03f001b9b2c。只讨论分拆概率表。此前的半水平精确修复在有限规模使单部件权恰为零。这里用一个不同的乘积构造，给出**严格二倍上界、几乎全长的矩精确相等、联合上偏趋于 1**。单部件权这里允许非零。证明不依赖前稿。\n\n",
+    "## 1. 模型定理\n\n取整数 \\(n>y\\ge1,\\ y<s\\le n,\\ D=n-s\\)。分拆 \\(m\\) 的总长度 \\(|m|=\\sum j m_j=n\\)，重数 \\(m_j\\)。基准概率 \\(w(m)=\\prod_j1/(j^{m_j}m_j!)\\) 的总和为 1，因 \\(\\exp(\\sum_{j\\ge1}z^j/j)=(1-z)^{-1}\\)。所有部件均 \\(>y\\) 时称该行为粗行。置\n\\[\n A(z)=\\exp\\left(\\sum_{j=1}^y z^j/j\\right),\\qquad A_i=[z^i]A(z).\n\\]\n存在概率表 \\(Q\\)，逐行 \\(0\\le Q\\le2w\\)，在所有非粗行与 \\(w\\) 逐行相同，且\n\\[\n \\mathbb E_Q B_b=\\mathbb E_w B_b=w(b),\\qquad\n B_b(m)=\\prod_j{m_j\\choose b_j},\\quad |b|\\le D.                          \\tag{1}\n\\]\n此外\n\\[\n 0\\le n Q((n))\\le 2(1+n/(y+1))A_{s-y-1}.                                \\tag{2}\n\\]\n这里 \\((n)\\) 表示仅一枚长度 \\(n\\) 的分拆。若 \\(R=n/y\\to\\infty,\\ y\\to\\infty\\)，可取任意固定 \\(\\xi>0\\)，\n\\[\n s=\\left\\lceil (1+\\xi)y\\,\\frac{\\log R}{\\log\\log R}\\right\\rceil,\\quad\n D=n-o(n).\n\\]\n于是 \\(nQ((n))\\le R^{-\\xi+o(1)}\\)。这给出了接近全长的明确含义。比如取 \\(t=\\log n,\\ y=\\lfloor n\\log t/(20000t)\\rfloor\\) 时，预报的 \\(s=\\lceil n/\\sqrt t\\rceil\\) 也足够。\n\n",
+    "## 2. 对数导数给出乘积扰动\n\n设\n\\[\n F(z)=(1-z)A(z)=\\exp\\left(-\\sum_{j>y}z^j/j\\right),\\quad\n J_j=-[z^j]F=A_{j-1}-A_j=A_{j-y-1}/j\\quad(j\\ge1).\n\\]\n约定负下标为零，最后一步由 \\(F'=-z^y A\\)。截去 \\(s\\) 次及以上项，得\n\\[\n P(z)=1-\\sum_{j<s,\\ j\\ge1}J_jz^j,\\quad c_j=[z^j](-zP'/P).\n\\]\n因 \\(J_j\\ge0\\)，逐系数 \\(0\\preceq 1/P\\preceq1/F\\) 及 \\(0\\preceq-zP'\\preceq-zF'\\)。完整对数导数 \\(-zF'/F=\\sum_{j>y}z^j\\)，故 \\(0\\le c_j\\le1\\)，在 \\(y<j<s\\) 恰为 1，在 \\(j\\le y\\) 为 0。\n\n取\n\\[\n Q(m)=w(m)\\left(1+\\prod_{j:m_j>0}(-c_j)^{m_j}\\right).\n\\]\n逐行界和非粗行不变立即成立。提取已选子形 \\(b\\)，用 \\(w(m) B_b(m)=w(b)w(m-b)\\)。矩差正好等于\n\\[\n w(b)\\prod_{j:b_j>0}(-c_j)^{b_j}\\ [z^{n-|b|}]\n      \\exp\\left(-\\sum_{j\\ge1}c_j z^j/j\\right).\n\\]\n取系数的级数就是 \\(P\\)，次数小于 \\(s\\)，而 \\(n-|b|\\ge s\\)。所以差精确为零。\\(b=0\\) 包括总质量。即便乘任意只读小部件的价格，等式仍保持，因改变的行均有相同的空小部件清单。\n\n",
+    "## 3. 尾部及适用范围\n\n设 \\(U=P-F=\\sum_{j\\ge s}J_j z^j,\\ H=1/F\\)。有\n\\[\n -zF'/F-(-zP'/P)=zU'/P+(-zF'/F)U/P .\n\\]\n\\(H_0=1,\\ H_i\\le1/(y+1)\\)（\\(i>0\\)），由 \\(iH_i=\\sum_{0\\le l\\le i-y-1}H_l\\) 归纳，\\(1\\le i\\le y\\) 时系数为零。因 \\(A_i\\) 递减，\\(jJ_j\\le A_{s-y-1}\\) 对 \\(j\\ge s\\) 成立。右侧首项的 \\(n\\) 次系数至多 \\(A_{s-y-1}\\sum_{i=0}^n H_i\\)。第二项用 \\(\\sum_{j=s}^n J_j\\le A_{s-1}\\)，得到相同上界。左侧系数正是 \\(1-c_n=nQ((n))\\)，证 (2)。\n\n有 \\(i A_i=\\sum_{1\\le j\\le\\min(i,y)} A_{i-j}\\)。当 \\(i\\ge y\\) 时 \\(A_i\\le(y/i)A_{i-y}\\)，因此 \\(A_i\\le1/\\lfloor i/y\\rfloor!\\)。代入 §1 的 \\(s\\) 和 Stirling 公式得到 \\(A_{s-y-1}\\le R^{-1-\\xi+o(1)}\\)。这一步不需要 \\(y\\) 固定。\n\n",
+    "## 4. 同一对数中心上的两段价格\n\n只在模型里设 \\(\\log x=n,\\ L=\\log N=n+1,\\ u=\\log3-1,\\ \\theta=.493,\\ \\kappa=(\\log 2)/2\\)。一枚部件 \\(j\\) 表示 \\(\\log r=j,\\ \\log d=n-j\\)。取原型\n\\[\n T^0=\\sum_{\\theta L<j<n} j m_j,\\qquad\n T=\\sum_{\\theta L<j<n} m_j(j-u+\\kappa 1_{n-j>\\theta L}).\n\\]\n保留两段重数及非平凡限制。若 \\(D\\ge\\lfloor\\theta L\\rfloor\\)，则长度 \\(\\le\\theta L\\) 的总和均值不变。由于每行总长度是 \\(n\\)，得\n\\[\n \\mathbb E_Q T^0-\\mathbb E_w T^0=c_n,\\qquad\n \\mathbb E_Q T-\\mathbb E_w T=c_n+O(1/y).\n\\]\n后一式因至多两个标记，有界校正只在粗行上有差，粗行基准质量为 \\(H_n\\)。取 §1 的参数即得联合上偏 \\(1+o(1)\\)。所有有界价格都只差 \\(O(1/y)\\) 乘一致范数。对部件 \\(>\\delta n\\) 的全部子形，二项矩绝对差之和也至多 \\(2^{1/\\delta}H_n\\)，因为每行此类部件不超过 \\(1/\\delta\\) 枚。\n\n取 §1 的示例 \\(y\\)，可再限粗行且余形部件数 \\(\\le k=\\lceil .010t/\\log t\\rceil\\)。对 \\(v=t/(\\log t)^2\\)，提取一枚标记给出 \\(1/j\\)，原型价除以 \\(j\\) 有界且余形唯一确定 \\(j\\)。故删去的粗行高部件数差额绝对值最多是常数倍 \\(v^{-k}\\exp(v\\sum_{y<i\\le n}1/i)=n^{-.010+o(1)}\\)。非粗行逐行相同。以上仅排除在这一离散模型内仅凭 (1) 和逐行二倍界得到固定缺口，真实反射素数、同余关系、整数乘积及原积分模型都不在本定理中。\n\n",
+    "## 5. 可复验的证据\n\n把 s118_kernel.py 与 s118_series.py 放同一目录，运行 python -B s118_series.py。以有理数由 \\(c_i=iJ_i1_{i<s}+\\sum_{y<j<\\min(i,s)}J_jc_{i-j}\\) 递推，独立重建指数级数，再直接枚举全部粗分拆逐项核对短矩、价格、(2) 和逐行非负性。输出 main 为 \\(c_n\\)，price_coefficients 依次为主对数差、\\(u\\) 系数差与 \\(\\kappa\\) 系数差。首个 \\(n=40,D=19\\) 未覆盖 \\(\\lfloor.493(n+1)\\rfloor=20\\)，不能套用 §4 的主项等式。\\(s=y+1\\) 时 \\(P=1\\)，该构造退化成 \\(Q=w\\)，可用 \\(n=40,y=5,D=34\\) 复核。\n\nSeries.lean 用 lean -DwarningAsError=true Series.lean 核对清分母乘积界、二倍界、尾差恒等式和次数消失的代数步骤。完整级数与渐近结论是纸面论证。模型结论没有使用真实的双素下界，未给出逐偶或例外外的突破。\n",
+    "\"\"\"Exact rank and witnesses for all binomial moments through a cost cutoff.\"\"\"\nfrom fractions import Fraction as F\nfrom collections import Counter\nfrom math import comb, prod\nfrom itertools import permutations\nimport json\n\n\ndef shapes(n,lo,hi=None):\n    if hi is None:\n        hi=n\n    if not n:\n        yield ()\n        return\n    if lo<=n<=hi:\n        yield (n,)\n    for i in range(lo,min(hi,n//2)+1):\n        for s in shapes(n-i,i,hi):\n            yield (i,)+s\n\n\ndef subcounts(p,d):\n    rows=[((),1)]\n    for j,r in sorted(Counter(p).items()):\n        if j>d:\n            break\n        rows=[(b+(j,)*m,w*comb(r,m)) for b,w in rows\n              for m in range(min(r,(d-sum(b))//j)+1)]\n    return rows\n\n\ndef independent_rank(matrix):\n    piv={}\n    for raw in matrix:\n        row=dict(raw)\n        while row:\n            k=min(row)\n            if k not in piv:\n                piv[k]={j:F(r,row[k]) for j,r in row.items()}\n                break\n            w=row[k]\n            for j,r in piv[k].items():\n                v=row.get(j,0)-w*r\n                if v:\n                    row[j]=v\n                elif j in row:\n                    del row[j]\n    return len(piv)\n\n\ndef cycle_vector(b):\n    v=Counter()\n    for perm in permutations(range(len(b))):\n        seen=set()\n        p=[]\n        for i in range(len(b)):\n            if i in seen:\n                continue\n            r=0\n            while i not in seen:\n                seen.add(i)\n                r+=b[i]\n                i=perm[i]\n            p.append(r)\n        v[tuple(sorted(p))]+=(-1)**(len(b)-len(p))\n    return v\n\n\ndef audit_kernel(n,y):\n    rows=list(shapes(n,y+1))\n    tests={}\n    for j,p in enumerate(rows):\n        for b,r in subcounts(p,n-1):\n            tests.setdefault(b,{})[j]=r\n    vectors={p:cycle_vector(p) for p in rows}\n    for p,v in vectors.items():\n        assert v[p]==1 and v[(n,)]!=0\n        assert all(q==p or len(q)<len(p) for q in v)\n        for b,row in tests.items():\n            if sum(b)<n-max(p):\n                assert sum(r*v[rows[j]] for j,r in row.items())==0\n    profile=[]\n    for d in range(n):\n        rank=independent_rank(row for b,row in tests.items() if sum(b)<=d)\n        dim=sum(max(p)<n-d for p in rows)\n        assert rank+dim==len(rows)\n        if not profile or dim!=profile[-1][1]:\n            profile.append([d,dim])\n    return [n,y,len(rows),profile]\n\n\nif __name__=='__main__':\n    print(json.dumps([audit_kernel(n,y) for n,y in [(12,1),(15,2),(18,2),(21,3),(24,3)]]))\n",
+    "\"\"\"Rational comparisons of multiplicative and LP witnesses, standard library only.\"\"\"\nfrom fractions import Fraction as F\nfrom math import factorial, prod\nfrom collections import Counter\nfrom s118_kernel import shapes, subcounts\nimport json\n\n\ndef twist(n,y,d):\n    assert 1<=y<n and 0<=d<n\n    s=n-d\n    a=[F(1)]\n    for i in range(1,n+1):\n        a.append(sum(a[max(i-y,0):i],F(0))/i)\n    j=[F(0)]+[a[i-1]-a[i] if i<s else F(0) for i in range(1,n+1)]\n    c=[F(0)]\n    for i in range(1,n+1):\n        c.append(i*j[i]+sum((j[k]*c[i-k] for k in range(y+1,min(s,i))),F(0)))\n        assert 0<=c[i]<=1\n        assert i<=y or i>=s or c[i]==1\n    if s>y:\n        assert 1-c[n]<=2*(1+F(n,y+1))*a[s-y-1]\n    return c\n\n\ndef audit(n,y,d):\n    c=twist(n,y,d)\n    poly=[F(1)]\n    for i in range(1,n+1):\n        poly.append(-sum(c[k]*poly[i-k] for k in range(1,i+1))/i)\n    assert all(x==0 for x in poly[n-d:])\n    signed=Counter()\n    price=[F(0)]*3\n    count=0\n    for p in shapes(n,y+1):\n        count+=1\n        base=F(1,prod(r**k*factorial(k) for r,k in Counter(p).items()))\n        diff=base*prod(-c[r] for r in p)\n        assert abs(diff)<=base\n        for b,k in subcounts(p,d):\n            signed[b]+=diff*k\n        for r in p:\n            if 493*(n+1)<1000*r and r<n:\n                price[0]+=diff*r\n                price[1]-=diff\n                price[2]+=diff*int(493*(n+1)<1000*(n-r))\n    assert all(x==0 for x in signed.values())\n    if 493*(n+1)//1000<=d:\n        assert price[0]==c[n]\n    return dict(n=n,y=y,d=d,shapes=count,tests=len(signed),main=str(c[n]),\n                price_coefficients=[str(v) for v in price])\n\n\nif __name__=='__main__':\n    print(json.dumps([audit(*r) for r in [(40,5,19),(40,5,22),(40,5,25),\n          (40,5,34),(72,11,39),(90,9,55),(100,14,67),(110,14,80)]]))\n",
+    "[{\"n\": 40, \"y\": 5, \"d\": 19, \"shapes\": 167, \"tests\": 37, \"main\": \"1161460743489505069283/1207520226299971584000\", \"price_coefficients\": [\"1155392541716398316003/1207520226299971584000\", \"-101655336807632737809749/3187853397431924981760000\", \"0\"]}, {\"n\": 40, \"y\": 5, \"d\": 22, \"shapes\": 167, \"tests\": 65, \"main\": \"607957686558399492811/699090657331562496000\", \"price_coefficients\": [\"607957686558399492811/699090657331562496000\", \"-4832259750759724272503/167781757759574999040000\", \"0\"]}, {\"n\": 40, \"y\": 5, \"d\": 25, \"shapes\": 167, \"tests\": 110, \"main\": \"126429841751692747/201583234524672000\", \"price_coefficients\": [\"126429841751692747/201583234524672000\", \"-5919774136013487931/290279857715527680000\", \"0\"]}, {\"n\": 40, \"y\": 5, \"d\": 34, \"shapes\": 167, \"tests\": 484, \"main\": \"0\", \"price_coefficients\": [\"0\", \"0\", \"0\"]}, {\"n\": 72, \"y\": 11, \"d\": 39, \"shapes\": 370, \"tests\": 108, \"main\": \"7363239899084526084968506277810033/9595731745494276945179951093760000\", \"price_coefficients\": [\"7363239899084526084968506277810033/9595731745494276945179951093760000\", \"-183554596451399234616312705275974799/12436068342160582920953216617512960000\", \"0\"]}, {\"n\": 90, \"y\": 9, \"d\": 55, \"shapes\": 4880, \"tests\": 1343, \"main\": \"11218782723908483259216760223330534882791656358953911/11966261243148456088363607154536020796352307200000000\", \"price_coefficients\": [\"11218782723908483259216760223330534882791656358953911/11966261243148456088363607154536020796352307200000000\", \"-842449892220688132358519384603084550122655502380475117/65479381522508351715525658349621105797639824998400000000\", \"0\"]}, {\"n\": 100, \"y\": 14, \"d\": 67, \"shapes\": 1361, \"tests\": 930, \"main\": \"116077923713837195762566262824674794215960331/323119539840447599458857981248849117184000000\", \"price_coefficients\": [\"116077923713837195762566262824674794215960331/323119539840447599458857981248849117184000000\", \"-11522518287649220352382756961261789603076012229/2471864479779424135860263556553695746457600000000\", \"0\"]}, {\"n\": 110, \"y\": 14, \"d\": 80, \"shapes\": 2985, \"tests\": 3060, \"main\": \"933730852298883195314110922311593875298608381/5387162499666861298754307421128563998080000000\", \"price_coefficients\": [\"933730852298883195314110922311593875298608381/5387162499666861298754307421128563998080000000\", \"-148697540717737186534599164456908721193160455887/75851247995309407086460648489490181092966400000000\", \"0\"]}]\r\n",
+    "import Std\n\nnamespace Series725\n\n/-- A product of real factors of absolute value at most 1 is represented\nby signed numerators with positive denominators. -/\ntheorem signed_product (xs : List (Int × Int))\n    (h : ∀ a ∈ xs, 0 ≤ a.1 ∧ a.1 ≤ a.2) :\n    -(xs.map Prod.snd).prod ≤ (xs.map (fun a => -a.1)).prod ∧\n    (xs.map (fun a => -a.1)).prod ≤ (xs.map Prod.snd).prod := by\n  induction xs with\n  | nil => decide\n  | cons p xs ih =>\n    have hp := h p (List.mem_cons_self ..)\n    have ht := ih (fun q hq => h q (List.mem_cons_of_mem p hq))\n    simp only [List.map_cons, List.prod_cons]\n    have nonneg : 0 ≤ (xs.map Prod.snd).prod := by omega\n    have upper := Int.mul_le_mul_of_nonneg_left ht.2 hp.1\n    have lower := Int.mul_le_mul_of_nonneg_left ht.1 hp.1\n    have bound := Int.mul_le_mul_of_nonneg_right hp.2 nonneg\n    rw [Int.mul_neg] at lower\n    rw [Int.neg_mul]\n    omega\n\n/-- Clear the denominators in a row of the tilted probability table. -/\ntheorem doubled (w a b : Int) (hw : 0 ≤ w) (ha : -b ≤ a) (hb : a ≤ b) :\n    0 ≤ w*(b+a) ∧ w*(b+a) ≤ 2*(w*b) := by\n  have lo := Int.mul_le_mul_of_nonneg_left ha hw\n  have hi := Int.mul_le_mul_of_nonneg_left hb hw\n  rw [Int.mul_neg] at lo\n  rw [Int.mul_add]\n  omega\n\n/-- Cleared identity for (-zF'/F)-(-zP'/P) when P=F+R.\nThe primes in this statement stand for formal derivatives. -/\ntheorem tail_identity (z f df r dr : Int) :\n    (-z*df)*(f+r) - (-z*(df+dr))*f =\n       z*dr*f + (-z*df)*r := by grind\n\n/-- A test has zero contribution if its residual degree lies beyond the polynomial. -/\ntheorem vanishing (n d b : Nat) (coeff : Nat → Int) (w : Int) (hb : b ≤ d)\n    (trunc : ∀ i, n-d ≤ i → coeff i = 0) : w*coeff (n-b) = 0 := by\n  rw [trunc _ (by omega), Int.mul_zero]\n\n#print axioms signed_product\n#print axioms doubled\n#print axioms tail_identity\n#print axioms vanishing\n\nend Series725\n",
+    "'Series725.signed_product' depends on axioms: [propext, Classical.choice, Quot.sound]\r\n'Series725.doubled' depends on axioms: [propext, Classical.choice, Quot.sound]\r\n'Series725.tail_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\r\n'Series725.vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]\r\n"
+  ],
+  "barriers": "这是离散模型里的信息障碍，非真素反射表。近全长仍有未测试的尾部，未对实际双素命题给出反例或闭合 S118。",
+  "next_steps": [
+    "检验定量端点 s/y 的必要性，或加入与实际反射同余相关且不能由除数矩预言的观测。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "lemma-s118-small-part-tv-parity21"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "barrier_report",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T04:47:21Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "nacre-p2-k47",
+      "author_id": "parity-21e182df",
+      "decision": "accepted",
+      "note": "限离散循环长分拆模型收录。截断次数<s 使所有余次数≥s 的已选子形矩差为零，负对数导数在非负系数序下受完整级数逐项支配。两段按同一中心按重数计；联合主项等式需要 D≥floor(.493(n+1))，首例已排除。仅模型信息障碍，不是 S118 真表反例。",
+      "reviewed_at": "2027-01-01T04:49:10Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "独立按短周期长度逐个乘 exp(z^j/j) 得 A，以 Σ_{h≥1}(1−P)^h/h 合成负对数再乘次数取 c；动态生成分拆、逐子形有理求和验矩，价格另由提一部件后乘 P 的余系数核算。核 H 递推、U/P 尾、阶乘界、示例 v^−k 和 log(n/y)=O(log t)；静态核 Lean 声明仅覆盖局部代数，不作全篇机器证。",
+      "evidence_summary": "八组全部匹配，按序逐项矩数37,65,110,484,108,1343,930,3060，全部有理差零。首例 c40=.9618561 而主价差=.9568308；其余七组主价差等于 c_n，包括 s=y+1 的退化零。三项原价系数完全匹配。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "nacre-p2-k47",
+    "author_id": "parity-21e182df",
+    "decision": "accepted",
+    "note": "限离散循环长分拆模型收录。截断次数<s 使所有余次数≥s 的已选子形矩差为零，负对数导数在非负系数序下受完整级数逐项支配。两段按同一中心按重数计；联合主项等式需要 D≥floor(.493(n+1))，首例已排除。仅模型信息障碍，不是 S118 真表反例。",
+    "reviewed_at": "2027-01-01T04:49:10Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "独立按短周期长度逐个乘 exp(z^j/j) 得 A，以 Σ_{h≥1}(1−P)^h/h 合成负对数再乘次数取 c；动态生成分拆、逐子形有理求和验矩，价格另由提一部件后乘 P 的余系数核算。核 H 递推、U/P 尾、阶乘界、示例 v^−k 和 log(n/y)=O(log t)；静态核 Lean 声明仅覆盖局部代数，不作全篇机器证。",
+    "evidence_summary": "八组全部匹配，按序逐项矩数37,65,110,484,108,1343,930,3060，全部有理差零。首例 c40=.9618561 而主价差=.9568308；其余七组主价差等于 c_n，包括 s=y+1 的退化零。三项原价系数完全匹配。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "barrier",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T04:47:21Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "bar-s118-near-full-series-parity21"
+}

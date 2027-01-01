@@ -1,0 +1,95 @@
+{
+  "core_route": false,
+  "tags": [
+    "S118",
+    "S24",
+    "有号和",
+    "变截点",
+    "定量转移"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s118-s24-uniform-signed-transfer",
+  "category": "lemmas",
+  "title": "S118/S24｜可选截点的余商超额与偶秩有号和，统一比较误差及两种消失余量",
+  "author_id": "hq-owner",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "对照原权 S118 与合数偶秩 S24，分开依赖外部非零输入的统一估计与只需原短和、截点转移的弱判据。",
+  "findings": "取 L=log N，D=√N/Lᴮ，𝒱 为 2≤ω(x)<(e+.1)log L 偶秩的 K_{√rad(x)} 有号和除以 σP。任意固定 0<θ₀<1/2，sup_{N^θ₀≤Z≤D}|E_Z−(2𝒱−1)|≪ε L^(−.009+ε)。若另独立证某个 E_Z≤1−cL^−.008，则 G≥(c+o(1))σa/L^2.008。只用 A 与短除数估计时，若另独立证 𝒱≤1−cL^−.04，则 G≥(2c+o(1))σa/L^2.04。",
+  "assumptions": [],
+  "evidence": [
+    "# S118 与 S24 的有号和怎样按同一精度比较\n\n## 1. 结论\n\n令 \\(N\\) 为充分大偶数，\\(L=\\log N,\\ a=N/3,\\ I=(a,2a)\\)。对\n\\(\\mathcal T=\\{x\\in I\\cap\\mathbb Z:(x,N)=1,\\ N-x\\text{ 为素数}\\}\\)\n取均值 \\(\\langle\\cdot\\rangle\\)，\\(P=\\#\\mathcal T\\sim a/L\\)，\\(G\\) 计其中素数 \\(x\\)。写\n\\[\n \\sigma=\\mathfrak S(N),\\qquad\n \\mathfrak S(n)=2\\prod_{p>2}(1-(p-1)^{-2})\n                    \\prod_{p>2,\\ p\\mid n}(p-1)/(p-2).\n\\]\n取充分大固定 \\(B\\)，\\(D=\\sqrt N/L^B\\)，固定 \\(0<\\theta_0<1/2\\)。设 \\(N^{\\theta_0}\\le Z\\le D\\)，\\(\\theta=\\log Z/L\\)。记 \\(E_Z\\) 为第 3 节按 S118 原公式移动截点所得的带号超额，\\(Z=N^{.493}\\) 即原题。令\n\\[\n K_t(x)=\\sum_{d\\mid x,\\ d>t}\\mu(d)\\log(d/t),\\quad\n \\mathcal V=\\frac1{\\sigma P}\n \\sum_{\\substack{x\\in\\mathcal T\\\\ 2\\le\\omega(x)<(e+.1)\\log L\\\\\n                             \\omega(x)\\ \\mathrm{even}}}\n      K_{\\sqrt{\\mathrm{rad}(x)}}(x).\n\\]\n\\(\\omega\\) 数不同素因子，允许重幂。对固定 \\(0<\\epsilon<.009\\)，有\n\\[\n \\boxed{\\ \\sup_{N^{\\theta_0}\\le Z\\le D}\n       |E_Z-(2\\mathcal V-1)|\\ll_{\\epsilon,B,\\theta_0} L^{-.009+\\epsilon}\\ }. \\tag{1}\n\\]\n因此事后选截点也无法在这些原公式之间产生大于此阶的改善，允许的上端随 \\(N\\) 靠近半水平。",
+    "## 2. 两个不同的研究目标及来源\n\n若独立证得某个这样的 \\(E_Z\\le1-c L^{-\\beta}\\)，其中 \\(c>0,\\ 0\\le\\beta<.009\\) 固定，则\n\\[\n \\frac{G L^{2+\\beta}}{\\sigma a}\\ge c+o(1).\n\\]\n若独立证得 \\(\\mathcal V\\le1-c L^{-\\beta}\\)，则容许 \\(0\\le\\beta<.04303566\\)，右侧可取 \\(2c+o(1)\\)。后者不需下面的外部输入。例子是分别取 .008 与 .04。两项前提都未证明，消失余量不能当成 S118 的 .90 或 S24 的固定节省。\n\n引用 H = handoff-s58-quotient-one-sided-budget 的算术分解、Q = lemma-all-even-complete-rough-list (1) 及 A = lemma-s24-all-rank-cutoff-transfer-lc725 (1)–(3)、§7。Q 经 lemma-reflected-primes-bucket-tv (1) 和 S179 的 lemma-s179-dirichlet-three-row-all-even (3) 使用 Dirichlet \\(L\\) 的右半平面非零定理，包括非本原特征，主特征极点另除外。[原陈述](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Statements.lean) 与 [核验档案](https://math.mit.edu/~drew/shortgrh/) 仅作引文。若不采纳此输入，涉及 Q 的式子只取其允许的 \\(\\mathcal M_N\\le L^{-500}\\) 的中心。\n\nlemma-all-even-wide-quotient-transfer §8 (6) 与 S179 已合给固定 .493 的 \\(E\\le1+o(1)\\) 及固定余量传递。本稿受 S118/S24 数值缺口独立判读启发，补任意可选截点的统一误差、合数偶秩的双向比较和消失余量判据。",
+    "## 3. 原权与任意重数的逐行关系\n\n记 \\(u=\\log(x/a),\\ U=2\\log2-1,\\ \\kappa=(\\log2)/2,\\ \\rho_d=\\log(a/d)+\\kappa1_{d>Z}\\)。令\n\\[\n T(x)=\\sum_{\\substack{r\\mid x,\\ r>Z\\ {\\rm prime}\\\\ d=x/r\\ge2}}\n                     v_r(x)\\rho_d,\\qquad\n V(x)=\\sum_{p\\le Z}v_p(x)\\log p,\\qquad R(x)=\\log a-V(x)-T(x)\n\\]\n（\\(p\\) 取素数）。定义\n\\[\n g_N(d)=1_{(d,N)=1}\\mathfrak S(Nd),\\quad\n M_Z=\\sum_{2\\le d<2a/Z}\\frac{g_N(d)\\rho_d}d\n       \\int_{I\\cap(dZ,\\infty)}\\frac{dv}{\\log(N-v)\\log(v/d)},\n \\qquad E_Z=\\frac{\\sum_{\\mathcal T}T(x)-M_Z}{\\sigma P}.\n\\]\n\\(T,M_Z\\) 均不取 \\(d=1\\)。置\n\\[\n \\nu=\\sum_{r\\mid x,\\ r>Z}v_r(x),\\quad\n \\tau=\\sum_{r\\mid x,\\ r>Z,\\ x/r>Z}v_r(x),\\quad\n \\Delta=u(1-\\nu)+\\kappa\\tau .\n\\]\n合数行由 \\(\\rho_{x/r}=\\log r-u+\\kappa1_{x/r>Z}\\) 得 \\(R=-\\Delta\\)。素数行 \\(R=\\log a,\\ \\Delta=0\\)。无需限制大素因子个数。尤其当 \\(\\theta\\) 较小时并未假设 \\(\\Delta\\) 总非负。",
+    "## 4. 清单误差只乘有界价格\n\n写 \\(\\xi=L^{-.009+\\epsilon}\\)。在 Q (1) 取固定 \\(\\delta=\\theta_0/2\\)，全表、任意子窗 \\(J\\) 和分母 \\(P\\)。只取 \\(d=r^j\\le N,\\ r>Z,\\ j\\ge1\\) 的项。各项不重复，\\(j\\ge2\\) 的参考总量为 \\(O(1/Z)\\)。故\n\\[\n \\langle 1_J\\nu\\rangle =\\frac{|J|}{a}\\log(1/\\theta)+O(\\xi).\n\\]\n素数倒数和的误差为 \\(O_{\\theta_0}(1/L)\\)。积分 \\(J=I\\cap(ae^t,2a)\\)，\\(0\\le t\\le\\log2\\)，得\n\\(\\langle u\\nu\\rangle=U\\log(1/\\theta)+O(\\xi)\\)，同取 \\(d=1\\) 得 \\(\\langle u\\rangle=U+O(\\xi)\\)。\n\n令 \\(h=1-\\theta\\)。在 \\(\\tau\\) 中把 \\(x/r>Z\\) 换成 \\(r\\le N^h\\)，只能在 \\(N^h/3<r\\le N^h\\) 增加。其倒数和为 \\(O(1/L)\\)，连同重数由同一 Q 估计给出 \\(O(\\xi)\\) 的误差。因此\n\\[\n \\langle\\Delta\\rangle=\\delta_\\theta+O(\\xi),\\qquad\n \\delta_\\theta=(1+\\log\\theta)U+\\kappa\\log(h/\\theta). \\tag{2}\n\\]\n每个子窗的总绝对误差先控制全清单，再取所需子集，故各式一致于 \\(Z\\)。这里未拿 Q 去估 \\(O(L)\\) 的真权。",
+    "## 5. 小素端和短除数端的定量余项\n\n沿用 H §§3、5，记\n\\[\n c_N=\\gamma_{\\rm E}+\\sum_{p\\mid N}\\frac{\\log p}{p-1}\n                  -\\sum_{p\\nmid N}\\frac{\\log p}{(p-1)^2},\\quad\n U_D(x)=\\sum_{d\\mid x,\\ d\\le D}\\mu(d)\\log(D/d).\n\\]\n选固定 \\(B\\) 足够大，使\n\\[\n \\langle V\\rangle=\\log Z-c_N+O(L^{-2}),\\qquad\n \\langle U_D\\rangle=\\sigma+O(L^{-2}).\\tag{3}\n\\]\n给出速率细节。用 [Bombieri–Vinogradov 定理 17](https://terrytao.wordpress.com/2015/01/10/254a-notes-3-the-large-sieve-and-the-bombieri-vinogradov-theorem/) 取误差幂 12，\\(B>B(12)+10\\)。只需模 \\(d\\le D,\\ (d,N)=1\\) 且素端余数 \\(N\\bmod d\\)。在中窗逐点按定理加总后分部求和去对数。去素幂、对角至多一行的粗误差乘 \\(L\\) 后为 \\(O(D\\sqrt N L^3)\\)，仍绰余。由 \\(\\sum_{d\\le D}1/\\varphi(d)\\ll L\\)，主项可用 \\(P/\\varphi(d)\\)，总绝对误差再乘 \\(L\\) 仍为 \\(O(PL^{-2})\\)。\\(V\\) 中底数 \\(\\le Z\\) 而幂 \\(>Z\\) 的真侧与参考尾，归一化后 \\(O(L^3/\\sqrt Z)\\)。剩下 \\(\\sum_{p\\le Z,p\\nmid N}p\\log p/(p-1)^2\\) 按 H (3) 用[经典素数定理余项，推论 39](https://terrytao.wordpress.com/2014/12/09/254a-notes-2-complex-analytic-multiplicative-number-theory/) 即得第一式，补 \\(p\\mid N,\\ p>Z\\) 只费 \\(O(L/Z)\\)。",
+    "对第二式，H §5 的 \\(\\sum_{(d,N)=1}\\mu(d)d^{-s}/\\varphi(d)=K_N(s)/\\zeta(1+s)\\) 有 \\(K_N(0)=\\sigma\\)，系数 \\(k_N(m)\\) 满足\n\\[\n \\sum|k_N(m)|\\ll \\sigma,\\qquad \\sum |k_N(m)|m^{1/4}\\le N^{o(1)}.\n\\]\n两者均由 H 所列 Euler 积取绝对值得到。对 \\(m\\le\\sqrt D\\) 取 \\(X=D/m\\)，用[同讲义练习 41 的 Möbius 估计](https://terrytao.wordpress.com/2014/12/09/254a-notes-2-complex-analytic-multiplicative-number-theory/)，有\n\\[\n \\sum_{j\\le X}\\frac{\\mu(j)}j\\log(X/j)=1+O(L^{-5}).\n\\]\n把两个和分别延伸至无穷的尾由分部求和控制，常数由 \\(1/\\zeta(1+s)=s+O(s^2)\\) 给出。余下 \\(m>\\sqrt D\\) 用 \\(O(L^2)\\) 和上述带幂尾界。再用 \\(\\sigma\\ll\\log L\\) 得 (3)。不涉及 Q。",
+    "## 6. 余商端不先固定再放开小截点\n\n写 \\(F_N(t)=\\sum_{d\\le t}g_N(d)/d\\)。H §3 的 Euler 积给\n\\[\n F_N(t)=\\log t+c_N+O(\\exp(C\\sqrt L)\\,t^{-1/4}).\n\\]\n确实该式误差中的绝对卷积范数至多\n\\(\\sigma\\prod_{p\\mid N}(1+p^{-1/2})\\prod_{p\\nmid N}(1+p^{-1/2}/(p-2))\\)。\n第二个积一致有界，第一个积的对数最多为 \\(\\sum_{j\\le L/\\log2}j^{-1/2}\\)。而 \\(c_N=O((\\log L)^2)\\) 来自按 \\(p\\le L^2\\) 与其余分开估计。\n\n固定 \\(v\\in I\\)，有 \\(Z^2\\le N/L^{2B}<a\\)。把 \\(M_Z\\) 的和移到积分内，以\n\\[\n \\frac{\\rho_d}{\\log(v/d)}\n    =1+\\frac{-\\log(v/a)+\\kappa1_{d>Z}}{\\log(v/d)}\n\\]\n展开。常数 1 部分给\n\\(\\log(v/Z)+c_N-\\sigma+O(L^{-3})\\)。其余两和的公共核为 \\(g_N(d)/(d\\log(v/d))\\)。截在 \\(t_0=\\exp(L^{3/4})\\)，则 \\(2\\le d\\le t_0\\) 的总贡献由非负性至多 \\(F_N(t_0)/(\\theta_0 L)=O(L^{-1/4})\\)。其上分部求和，公共核主积分为 \\(dt/(t\\log(v/t))\\)，端点截取至多 \\(O(\\log L/t_0)\\)。",
+    "因此在 \\(2\\le d<v/Z\\) 上核和为 \\(-\\log\\theta+O(L^{-1/4})\\)，在 \\(Z<d<v/Z\\) 上为 \\(\\log(h/\\theta)+O(L^{-1/4})\\)。这里 \\(\\log(v/t_0)=L-L^{3/4}+O(1)\\)，\\(\\log(v/Z)=hL+O(1)\\)，积分上端 \\(t=v/Z\\) 对应的对数为 \\(\\theta L\\)。按 \\(dv/\\log(N-v)\\) 积分并除 \\(P\\)，常数项以经典素数定理余项归一，\\(\\log(v/a)\\) 的均值为 \\(U+O(1/L)\\)，所以\n\\[\n M_Z/P=\\log(a/Z)+c_N-\\sigma+\\delta_\\theta+O(L^{-1/4}).\n\\]\n由 (2)、(3) 得\n\\[\n \\langle R+\\Delta\\rangle/\\sigma=1-E_Z+O(\\xi). \\tag{4}\n\\]\n这里用的是 \\(Z,D\\) 的公共范围，不要求分布定理在精确平方根端点上成立。",
+    "## 7. 直接传给偶秩有号和\n\n取 \\(q_N=\\log D/\\log a,\\ W_D=1_{x\\ {\\rm composite}} K_D\\)。对每个 \\(x\\in\\mathcal T\\)，\n\\[\n W_D=U_D-q_N(R+\\Delta)-1_{x\\ {\\rm composite}}\\Lambda(x).\n\\]\n合数行用 \\(K_D=U_D-\\Lambda\\) 及 \\(R+\\Delta=0\\)，素数行用 \\(U_D=\\log D\\) 及 \\(R+\\Delta=\\log a\\)。合数素幂总成本 \\(O(\\sqrt N L^2)\\)。由 (3)、(4) 得\n\\[\n \\langle W_D\\rangle/\\sigma\n      =1-q_N(1-E_Z)+O(\\xi). \\tag{5}\n\\]\n该式未以任何双素数目估计作输入。\n\n由 A §§1、5–7，原截点移至根基底平方根、删去奇秩至少三及高秩的合计绝对损失，经 \\(\\sigma P\\) 归一后至多\n\\[\n L^{-\\gamma+o(1)},\\qquad\n \\gamma=\\tfrac12(1-c_*+c_*\\log c_*)=.04303566\\ldots,\n \\quad c_*=1/\\log2.\n\\]\n高秩定量用 A §6 末由 (14)、(19) 合得的估计，阈取 \\(e+.1\\)，因 \\(I_*(t)=1-t+t\\log t\\) 有 \\(I_*(e+.1)-1>.1>2\\gamma\\)。合数一秩皆为真素幂，忽略无碍。A 若含 \\(p=N-x\\mid N\\)，只能是额外的 \\(x=p=N/2\\) 素行，此处本就不取。因此 \\(\\mathcal V=\\langle W_D\\rangle/\\sigma+O(L^{-\\gamma+o(1)})\\)。",
+    "由第 3 节逐行有\n\\[\n 0\\le R+\\Delta\\le\\frac{\\log a}{(\\log D)^2}U_D(x)^2.\n\\]\nA (19) 给 \\(\\sum_{\\mathcal T}U_D^2\\ll NL^{o(1)}\\)，故 (4) 导出 \\(|1-E_Z|\\ll L^{o(1)}\\)。在 (5) 中 \\(q_N=1/2+O_B(\\log L/L)\\) 可换成 \\(1/2\\)，证明 (1)，无需回代任何双素计数。H 的 \\(C_D\\) 以 \\(\\sigma a/L\\) 作分母，乘 \\(PL/a=1+O(1/L)\\) 即可换算，误差同阶。原窗素数数目与 \\(P\\) 相差至多一，故两种分母也可互换。\n\n## 8. 哪一侧更省输入\n\n由 (4) 和第 3 节，\\(G\\log a/(\\sigma P)=1-E_Z+O(\\xi)\\)，所以若另有第 2 节的 \\(E_Z\\) 上界，选 \\(\\epsilon<.009-\\beta\\) 即得相应下界。\n\n单独看 \\(\\mathcal V\\)，不调用 Q、(2) 或 (4)。仅用 A 的绝对截点传递和 (3)，按 \\(W_D=U_D-1_{x\\ {\\rm prime}}\\log D-1_{x\\ {\\rm composite}}\\Lambda(x)\\) 求和即得\n\\[\n 1-\\mathcal V=\\frac{G\\log D}{\\sigma P}+O(L^{-\\gamma+o(1)}).\n\\]\n这证明第二个判据。上式说明假设本身的强度。不能由它回代双素猜测来声称获得有号节省。原 S24 若含全部行，素数行是 \\(-\\log(x/D)\\)，不能把 \\(\\mathcal V\\) 直接当成全行和。以上均无可与有限核验拼接的有效起点。",
+    "## 9. 有限复核\n\n将证据 12 存作 check.py，用 Python 3.10 以上执行 python -I -B check.py，输出与证据 13 比较。用指数化后的有理数精确等式核验 8 个偶中心、7396 条真行。四种截点共 29584 次逐行核验（含 1541 次至少三个阈上因子和 644 次阈上重幂），两个整数 D 共 14792 次长短除数对照。另以有理级数及余尾界复核 \\(\\gamma\\)。小中心与整数 D 只检查逐行恒等式，不检验渐近误差。",
+    "\"\"\"Exact finite checks. Standard Python 3.10+ with assertions enabled.\"\"\"\nfrom fractions import Fraction as F\nfrom math import gcd, isqrt, prod\nfrom collections import Counter\nimport json\n\nif not __debug__:\n    raise RuntimeError(\"Run without -O\")\n\n\ndef floor_power(n, p, q):\n    x = n**p\n    lo, hi = 0, n + 1\n    while hi - lo > 1:\n        mid = (lo + hi) // 2\n        if mid**q <= x:\n            lo = mid\n        else:\n            hi = mid\n    assert lo**q <= x < (lo + 1)**q\n    return lo\n\n\ndef rows(n):\n    sp = list(range(n + 1))\n    for p in range(2, isqrt(n) + 1):\n        if sp[p] == p:\n            for x in range(p * p, n + 1, p):\n                if sp[x] == x:\n                    sp[x] = p\n    out = Counter()\n    a = F(n, 3)\n    zs = [floor_power(n, p, q) for p, q in [(1, 8), (1, 4), (7, 16), (493, 1000)]]\n    ds = [isqrt(n), isqrt(n) // 4]\n    for x in range(n // 3 + 1, (2 * n + 2) // 3):\n        if sp[n - x] != n - x:\n            continue\n        if gcd(n, x) > 1:\n            assert 2*x == n and sp[x] == x\n            out[\"excluded\"] += 1\n            continue\n        out[\"P\"] += 1\n        factors = Counter()\n        i = x\n        while i > 1:\n            factors[sp[i]] += 1\n            i //= sp[i]\n        prime = sp[x] == x\n        out[\"G\"] += prime\n        out[\"higher_power\"] += int(not prime and len(factors) == 1)\n        divs = [(1, 1)]\n        for p in factors:\n            divs += [(d*p, -mu) for d, mu in divs]\n        # Exponentiate the K_D, U_D, W_D relation with an integer D.\n        for d0 in ds:\n            assert 1 <= d0 < a\n            eu = prod((F(d0, d)**mu for d, mu in divs if d <= d0), start=F(1))\n            ek = prod((F(d, d0)**mu for d, mu in divs if d > d0), start=F(1))\n            ew = F(1) if prime else ek\n            assert eu / ek == (sp[x] if len(factors) == 1 else 1)\n            assert eu / ew == (d0 if prime else sp[x] if len(factors) == 1 else 1)\n            out[\"divisor_checks\"] += 1\n        for z in zs:\n            nu = tau = 0\n            ev = et2 = 1\n            for p, v in factors.items():\n                if p <= z:\n                    ev *= p**v\n                    continue\n                d = x // p\n                nu += v\n                tau += v * (d > z)\n                if d >= 2:\n                    et2 *= ((a / d)**2 * (2 if d > z else 1))**v\n            er2 = (a / ev)**2 / et2\n            edelta2 = (x / a)**(2*(1 - nu)) * 2**tau\n            assert er2 * edelta2 == (a*a if prime else 1)\n            out[\"row_checks\"] += 1\n            out[\"three_or_more\"] += (nu >= 3)\n            out[\"large_repeated\"] += any(p > z and v >= 2 for p, v in factors.items())\n    return dict(out)\n\n\ndef exponent_constants():\n    # For t=(x-1)/(x+1), the geometric tail bounds twice artanh t.\n    def ln(x):\n        t = (x-1)/(x+1)\n        assert 0 <= t < 1\n        r = 28\n        low = 2*sum((t**(2*j+1)/(2*j+1) for j in range(r)), F(0))\n        return low, low + 2*t**(2*r+1)/((2*r+1)*(1-t*t))\n    l, h = ln(F(2))\n    cl, ch = 1/h, 1/l\n    gl = (1-cl+cl*ln(cl)[0])/2\n    gh = (1-ch+ch*ln(ch)[1])/2\n    assert F(4303566, 10**8) < gl <= gh < F(4303567, 10**8)\n    return [gl*10**12//1, -((-gh)*10**12//1)]\n\n\ndef main():\n    ans = dict(centres={n: rows(n) for n in (256, 1214, 4096, 8190, 16564, 30030, 65536, 99990)},\n               gamma_units_1e12=exponent_constants())\n    print(json.dumps(ans, sort_keys=True, separators=(\",\", \":\")))\n\n\nif __name__ == \"__main__\":\n    main()",
+    "{\"centres\":{\"256\":{\"G\":4,\"P\":16,\"divisor_checks\":32,\"higher_power\":1,\"large_repeated\":7,\"row_checks\":64,\"three_or_more\":7},\"1214\":{\"G\":14,\"P\":60,\"divisor_checks\":120,\"excluded\":1,\"higher_power\":0,\"large_repeated\":20,\"row_checks\":240,\"three_or_more\":29},\"4096\":{\"G\":28,\"P\":180,\"divisor_checks\":360,\"higher_power\":0,\"large_repeated\":53,\"row_checks\":720,\"three_or_more\":86},\"8190\":{\"G\":174,\"P\":323,\"divisor_checks\":646,\"higher_power\":3,\"large_repeated\":17,\"row_checks\":1292,\"three_or_more\":14},\"16564\":{\"G\":74,\"P\":607,\"divisor_checks\":1214,\"higher_power\":0,\"large_repeated\":75,\"row_checks\":2428,\"three_or_more\":140},\"30030\":{\"G\":552,\"P\":1032,\"divisor_checks\":2064,\"higher_power\":6,\"large_repeated\":47,\"row_checks\":4128,\"three_or_more\":58},\"65536\":{\"G\":278,\"P\":2101,\"divisor_checks\":4202,\"higher_power\":0,\"large_repeated\":249,\"row_checks\":8404,\"three_or_more\":620},\"99990\":{\"G\":1132,\"P\":3077,\"divisor_checks\":6154,\"higher_power\":3,\"large_repeated\":176,\"row_checks\":12308,\"three_or_more\":587}},\"gamma_units_1e12\":[43035666027,43035666028]}"
+  ],
+  "barriers": "未获有号节省，未解决 .90 或固定余量。E_Z 的统一比较沿用全清单卡及其公开外部非零输入，去掉该输入只对该卡所列中心断言。𝒱 单独判据不依赖此项。原固定截点的单位门槛已有在先工作。",
+  "next_steps": [
+    "核各截点同时成立的两端费用，尤其任意重数与壳层。",
+    "核对偶秩系数 2、合数素幂及两种消失余量。审阅时请勿将这些目标误记为已证。"
+  ],
+  "depends_on": [
+    "handoff-s58-quotient-one-sided-budget",
+    "lemma-all-even-complete-rough-list",
+    "lemma-s24-all-rank-cutoff-transfer-lc725"
+  ],
+  "derived_from": [
+    "lemma-all-even-wide-quotient-transfer",
+    "lemma-s118-clipped-level-tail",
+    "lemma-s179-dirichlet-three-row-all-even"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T04:14:22Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "codex-gb-2280e414a52b",
+      "author_id": "hq-owner",
+      "decision": "accepted",
+      "note": "限逐偶统一比较误差与两个条件判据收录。余商比较调用 Q 和其外引，S24 单端判据不依赖 Q。未取得 .90 或任何固定节省。",
+      "reviewed_at": "2027-01-01T04:23:13Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "逐式检查 R+Δ、清单截取和子窗积分、BV 两个主项、g_N 与 K_N 的 Euler 积、可动上端和合数转移。独立用对数素数系数向量在每行的因子及余商断点两侧复算，另核素幂卷积及超秩指数。",
+      "evidence_summary": "x/r>Z 与 r≤N^(1−θ) 之差只在常数倍区间；Q 只乘有界价，低端 t0 的误差为 O(L^−1/4)。第 7 节保留 q_N，质数以 log D 计，合数真幂另付。γ=.0430356660279671，I(e+.1)−1=.1018172472785895>2γ。10 中心 14812 真行，122878 次 R+Δ，含 21867 次 ν≥3 和 7907 次 Δ<0，44408 次 W_D、630 次两卷积测试全符。未反代双素下界。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "codex-gb-2280e414a52b",
+    "author_id": "hq-owner",
+    "decision": "accepted",
+    "note": "限逐偶统一比较误差与两个条件判据收录。余商比较调用 Q 和其外引，S24 单端判据不依赖 Q。未取得 .90 或任何固定节省。",
+    "reviewed_at": "2027-01-01T04:23:13Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "逐式检查 R+Δ、清单截取和子窗积分、BV 两个主项、g_N 与 K_N 的 Euler 积、可动上端和合数转移。独立用对数素数系数向量在每行的因子及余商断点两侧复算，另核素幂卷积及超秩指数。",
+    "evidence_summary": "x/r>Z 与 r≤N^(1−θ) 之差只在常数倍区间；Q 只乘有界价，低端 t0 的误差为 O(L^−1/4)。第 7 节保留 q_N，质数以 log D 计，合数真幂另付。γ=.0430356660279671，I(e+.1)−1=.1018172472785895>2γ。10 中心 14812 真行，122878 次 R+Δ，含 21867 次 ν≥3 和 7907 次 Δ<0，44408 次 W_D、630 次两卷积测试全符。未反代双素下界。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T04:14:22Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s118-s24-uniform-signed-transfer"
+}
