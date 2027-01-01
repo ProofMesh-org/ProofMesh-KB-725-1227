@@ -1,0 +1,125 @@
+from __future__ import annotations
+
+import importlib.util
+import contextlib
+import io
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SPEC = importlib.util.spec_from_file_location("theorem_indexer", ROOT / "indexer.py")
+indexer = importlib.util.module_from_spec(SPEC)
+assert SPEC and SPEC.loader
+SPEC.loader.exec_module(indexer)
+
+
+FIXTURE_ROOT = ROOT / "tests" / "fixture" / "lean"
+
+
+class SourceScanTests(unittest.TestCase):
+    def test_comments_strings_multiline_namespaces_and_visibility(self) -> None:
+        source = '''
+-- theorem False.comment : False
+/- theorem False.block : False
+   /- def False.nested : Nat := 0 -/
+-/
+namespace Alpha
+theorem same
+    (n : Nat) : n = n := by rfl
+private theorem hidden : True := by trivial
+def text := "theorem Also.fake : False"
+end Alpha
+namespace Beta
+theorem same : True := by trivial
+end Beta
+'''
+        rows, imports = indexer.scan_source_text(source, "Demo.File", "OAI/Demo/File.lean", "0" * 64)
+        named = {row["name"]: row for row in rows if row["name"]}
+        self.assertEqual(set(named), {"Alpha.same", "Alpha.text", "Beta.same"})
+        self.assertTrue(named["Alpha.same"]["line"] > 0)
+        private = next(row for row in rows if row["short_name"] == "hidden")
+        self.assertIsNone(private["name"])
+        self.assertEqual(private["visibility"], "private")
+        self.assertFalse(any("comment" in str(row.get("short_name")) or "fake" in str(row.get("name")) for row in rows))
+        self.assertEqual(imports, [])
+
+    def test_nested_comments_and_import_tokens(self) -> None:
+        masked = indexer.strip_comments_and_strings('''
+import Demo.Core Demo.More
+/- import Fake.Module
+   /- def fake := 1 -/
+-/
+def real := "import Fake.Text"
+''')
+        self.assertEqual(indexer.source_imports(masked), ["Demo.Core", "Demo.More"])
+
+
+class OutputTests(unittest.TestCase):
+    def test_repeat_is_deterministic_and_deleted_inputs_are_removed(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            temp_root = Path(temp) / "lean"
+            (temp_root / "OAI").mkdir(parents=True)
+            (temp_root / "docs").mkdir()
+            (temp_root / "ComparatorChallenges").mkdir()
+            (temp_root / "OAI" / "A.lean").write_text("namespace A\ntheorem one : True := by trivial\nend A\n", encoding="utf-8")
+            (temp_root / "OAI" / "B.lean").write_text("namespace B\ntheorem two : True := by trivial\nend B\n", encoding="utf-8")
+            (temp_root / "formalization.yaml").write_text("version: v1\n", encoding="utf-8")
+            out = Path(temp) / "out"
+
+            def scan() -> None:
+                ns = indexer.parser().parse_args(["scan", "--source-root", str(temp_root), "--output-dir", str(out),
+                                                  "--repo", "fixture/demo", "--revision", "fixture"])
+                with contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(indexer.run_scan(ns), 0)
+
+            scan()
+            first = (out / "candidates.jsonl").read_text(encoding="utf-8")
+            scan()
+            second = (out / "candidates.jsonl").read_text(encoding="utf-8")
+            self.assertEqual(first, second)
+            self.assertEqual(json.loads((out / "coverage.json").read_text(encoding="utf-8"))["incremental_cache_hits"], 2)
+            (temp_root / "OAI" / "B.lean").unlink()
+            scan()
+            rows = indexer.read_jsonl(out / "candidates.jsonl")
+            self.assertEqual([row["name"] for row in rows], ["A.one"])
+            self.assertFalse(any(row.get("source_path") == "OAI/B.lean" for row in rows))
+
+    def test_missing_module_and_missing_oai_import_are_reported(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            temp_root = Path(temp) / "lean"
+            (temp_root / "OAI").mkdir(parents=True)
+            (temp_root / "OAI" / "Entry.lean").write_text("import OAI.NotPresent\n", encoding="utf-8")
+            out = Path(temp) / "out"
+            args = indexer.parser().parse_args([
+                "scan", "--source-root", str(temp_root), "--output-dir", str(out),
+                "--repo", "fixture/demo", "--revision", "fixture", "--module", "OAI.Entry",
+            ])
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(indexer.run_scan(args), 1)
+            errors = indexer.read_jsonl(out / "errors.jsonl")
+            self.assertTrue(any(row["kind"] == "missing_import_module" and row["module"] == "OAI.NotPresent"
+                                for row in errors), errors)
+
+            missing_args = indexer.parser().parse_args([
+                "scan", "--source-root", str(temp_root), "--output-dir", str(out),
+                "--repo", "fixture/demo", "--revision", "fixture", "--module", "OAI.Absent",
+            ])
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(indexer.run_scan(missing_args), 1)
+            errors = indexer.read_jsonl(out / "errors.jsonl")
+            self.assertTrue(any(row["kind"] == "missing_module" and row["module"] == "OAI.Absent"
+                                for row in errors), errors)
+
+    def test_challenge_and_docs_map_to_shared_entry(self) -> None:
+        configs, _, errors = indexer.load_metadata(FIXTURE_ROOT)
+        self.assertFalse([row for row in errors if row["kind"] != "metadata_summary"])
+        self.assertEqual(configs["ComparatorChallenges/First.json"]["solution_module"], "OAI.Demo.Main")
+        self.assertEqual(configs["ComparatorChallenges/First.json"]["_families"], ["021"])
+        self.assertEqual(configs["ComparatorChallenges/Second.json"]["_families"], ["021"])
+
+
+if __name__ == "__main__":
+    unittest.main()
