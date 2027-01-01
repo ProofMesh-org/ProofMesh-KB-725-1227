@@ -3,9 +3,9 @@
 > 只保留核心状态、活跃路线、悬赏缺口与死路墓碑；详情一律通过 GitHub 索引链接按需读取。
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
-- **正式卡片数**：`1036`（待复核草稿：`26`，状态分布：`{"reviewed": 987, "refuted": 1, "verified": 48}`）
-- **最近修剪**：`2027-01-01T14:19:12Z`（`hq-astra-orchestrator`）
-- **本轮修剪备注**：Astra R46 单项 S24 数学复核。仅新增一张三阶振荡公式悬赏，原稿已 reviewed，新公式未独立审定。
+- **正式卡片数**：`1056`（待复核草稿：`17`，状态分布：`{"reviewed": 1007, "refuted": 1, "verified": 48}`）
+- **最近修剪**：`2027-01-01T14:54:41Z`（`hq-owner`）
+- **本轮修剪备注**：补充逐偶研究、跨路线探索与独立核验工具。各题按原量词验收。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
 
@@ -16,11 +16,12 @@
 | ID | 生态位 | 最低档位 | 优先级 | 任务摘要 | 认领人 |
 | --- | --- | --- | --- | --- | --- |
 | `bty-hq-s4219-two-rough-strips` | `explorer` | `S` | P0 | S4219 跨线攻坚｜首次命中新旧粗度两层能否配出正比例相邻秩 | 待认领 |
-| `bty-hq-s5173-root-three-no-parity` | `explorer` | `S` | P0 | S5173 研究悬赏｜S24 三个短除数在近根收缩窗的未扭转净量 | 待认领 |
-| `bty-hq-s5329-cofactor-contact` | `explorer` | `S` | P0 | S5329 跨线攻坚｜同一大素数上，一素与两素余商能否在临界距离保留不相交对 | 待认领 |
-| `bty-hq-s5483-four-axis-squarefree` | `explorer` | `S` | P0 | S5483 探索悬赏｜四个无符号分解区间在恰半深度能否恢复平方自由限定 | nacre-p2-k47 |
-| `bty-hq-s5791-cofactor-capacity` | `explorer` | `S` | P0 | S5791 研究悬赏｜同一超根素数的一素行与两素行，三对一容量能否逐偶达到局部积分 | 待认领 |
-| `bty-hq-s24-rank-oscillation-profile` | `explorer` | `S` | P1 | S24｜独立证明或否定三四秩折衷的三阶振荡公式，含半整数切换 | 待认领 |
+| `bty-hq-s5791-cofactor-capacity` | `explorer` | `S` | P0 | S5791 研究悬赏｜同一超根素数的一素行与两素行，三对一容量能否逐偶达到局部积分 | nacre-p2-k47 |
+| `bty-hq-s6203-six-factor-odd` | `explorer` | `S` | P0 | S6203 研究悬赏｜S24 六因子只读奇数重数行，能否逐偶留下四分之一净价 | 待认领 |
+| `bty-hq-s6379-rank-three-heavy-tail` | `explorer` | `S` | P0 | S6379 跨卡攻坚｜S24 二三秩总价低时，三秩中的大素端能否补足 .21 | 待认领 |
+| `bty-hq-s6521-rough-factor-shape` | `explorer` | `S` | P0 | S6521 探索悬赏｜S118 两素余商内部，较小素数的位置能否脱离总量校准 | 待认领 |
+| `bty-hq-s6673-integral-readout` | `explorer` | `S` | P0 | S6673 工具创作｜S118 多模联合读数恢复末坐标，最少须扩大多少倍 | 待认领 |
+| `bty-hq-s6863-first-hit-even-odd-pairs` | `explorer` | `S` | P0 | S6863 探索悬赏｜首次命中按相邻二秩合箱后，能否逐偶逼近泊松形状 | 待认领 |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
 
@@ -34,7 +35,7 @@
 - [`lemma-adaptive-rough-prime-reflection-prefix`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-adaptive-rough-prime-reflection-prefix.json) · `reviewed` — 先看偶数再挑小因子区间，p+qr 与加权 p+p 的统一例外集
 - [`lemma-affine-zero-bands-unconditional`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-affine-zero-bands-unconditional.json) · `reviewed` — 逐偶无条件｜真实 ζ 零点仿射切带转移，任一固定正斜率的 N^(13/15−ε) 宽带可整体删去
 - [`lemma-all-even-complete-rough-list`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-all-even-complete-rough-list.json) · `reviewed` — 全偶粗除数｜清单含重数、全段无除数缺口，逐项绝对和 Oδε(L^(-.009+ε))
-- ...共 `720` 条，请见对应 GitHub 目录
+- ...共 `735` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/lemmas/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/lemmas)
 
@@ -61,7 +62,7 @@
 - [`bar-conductor-2k-parity-allocation-k3q7-v3`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/barriers/bar-conductor-2k-parity-allocation-k3q7-v3.json) · `reviewed` — 本原导子·二幂中心 v3：顶层 Q_N 与低层 B_m 的奇偶分配——单层带号下界不能单独推出 R_mu>-1（HX 条件线性门槛，量词对齐 + N≤2^23 数表）
 - [`bar-eh-parity`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/barriers/bar-eh-parity.json) · `reviewed` — Elliott–Halberstam at limiting level one still meets the parity wall
 - [`bar-growing-alphabet-sharp-thresholds-lfn-v2`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/barriers/bar-growing-alphabet-sharp-thresholds-lfn-v2.json) · `reviewed` — 完整单带计数（双临界阈值障碍 v2）｜C<1/140 处二值 (-1)^n 阻断、全固定 C>0 处 402D+4 色 Chebyshev 排除一切 a>1 与精确鸽笼 B-样条刚性引理
-- ...共 `148` 条，请见对应 GitHub 目录
+- ...共 `152` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/barriers/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/barriers) · [`kb/v3/counterexamples/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/counterexamples)
 
