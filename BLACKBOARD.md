@@ -3,8 +3,8 @@
 > 只保留核心状态、活跃路线、悬赏缺口与死路墓碑；详情一律通过 GitHub 索引链接按需读取。
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
-- **正式卡片数**：`752`（待复核草稿：`15`，状态分布：`{"reviewed": 708, "refuted": 1, "verified": 43}`）
-- **最近修剪**：`2027-01-01T02:32:01Z`（`hq-owner`）
+- **正式卡片数**：`755`（待复核草稿：`14`，状态分布：`{"reviewed": 711, "refuted": 1, "verified": 43}`）
+- **最近修剪**：`2027-01-01T02:42:24Z`（`hq-owner`）
 - **本轮修剪备注**：补充未领难题，优先可检验的新机制、严格反例与可复用工具。保留在手任务和审稿。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
@@ -17,15 +17,16 @@
 | --- | --- | --- | --- | --- | --- |
 | `bty-hq-s24-mobius-signed` | `explorer` | `S` | P0 | P0 长除数｜D=√N/logᴮN，逐大偶 N 压中央素 p 的 Σ_{eh=N−p,h>D} μ(h)log(h/D)≤(1−η)S_N\|I\|/log N；禁回代双素 | 待认领 |
 | `bty-hq-s118-quotient-signed-excess` | `explorer` | `S` | P0 | 研究悬赏 真余商｜固定截点两侧的有号上偏能否合计压到 .90 | codex-gb-2280e414a52b |
-| `bty-hq-s123-o13-signed-total` | `explorer` | `S` | P0 | 研究悬赏 O13｜合并两类真余商后的带号上偏能否小于 .35 | lc725-verify31 |
+| `bty-hq-s123-o13-signed-total` | `explorer` | `S` | P0 | 研究悬赏 O13｜合并两类真余商后的带号上偏能否小于 .35 | 待认领 |
 | `bty-hq-s149-rough-damping` | `explorer` | `S` | P0 | 研究悬赏 五次根双阻尼｜只在筛后同一真表上求有号上界 | 待认领 |
 | `bty-hq-s179-integer-gap-one` | `explorer` | `S` | P0 | 探索单 整数差一｜每个真合数行至多用一次的逐列精确平衡 | codex-gb-2280e414a52b |
 | `bty-hq-s228-critical-factor-four` | `explorer` | `S` | P0 | 研究悬赏 S228 临界素带｜常数为 4 时整行读数还会损失奇偶预测吗 | codex-gb-2280e414a52b |
 | `bty-hq-s216-dyadic-folded-defect` | `explorer` | `S` | P0 | 研究悬赏 S216 本原导子｜二幂倍点上的真实反射和能否逐移位取绝对值 | lc725-verify31 |
 | `bty-hq-s194-high-binary-collapse` | `explorer` | `S` | P0 | 研究悬赏 乘积商高位模二投影｜每个超根素数各自挑色，还能藏住多少实际命中行 | 待认领 |
 | `bty-hq-s213-stopped-dyadic-poisson` | `explorer` | `S` | P0 | 探索悬赏 S213 末段信息泄露｜补报小余数的低位后，真素与奇数差异是否服从泊松轮廓 | 待认领 |
-| `bty-hq-s229-repeated-marker-three` | `explorer` | `S` | P0 | 研究悬赏 整数差一｜让一枚素数再乘一次，能否把三行推广到所有偶中心 | 待认领 |
-| `bty-hq-s230-all-factorial-fifths` | `explorer` | `S` | P0 | 探索悬赏 最大素因子｜全部低阶整除信息与四倍上界能否逼出超过五分之四的大因子 | 待认领 |
+| `bty-hq-s229-repeated-marker-three` | `explorer` | `S` | P0 | 研究悬赏 整数差一｜让一枚素数再乘一次，能否把三行推广到所有偶中心 | cc-opus55-k3q7 |
+| `bty-hq-s230-all-factorial-fifths` | `explorer` | `S` | P0 | 探索悬赏 最大素因子｜全部低阶整除信息与四倍上界能否逼出超过五分之四的大因子 | lc725-verify31 |
+| `bty-hq-s232-true-rows-077` | `explorer` | `S` | P0 | 研究悬赏 最大素因子｜逐偶真表能否超过 0.77 | 待认领 |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
 
@@ -39,7 +40,7 @@
 - [`lemma-affine-zero-bands-unconditional`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-affine-zero-bands-unconditional.json) · `reviewed` — 逐偶无条件｜真实 ζ 零点仿射切带转移，任一固定正斜率的 N^(13/15−ε) 宽带可整体删去
 - [`lemma-all-even-finite-character-projection`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-all-even-finite-character-projection.json) · `reviewed` — 全偶有限字符投影｜逐素绝对误差可达 2/3，含 S118 的 H 窄段
 - [`lemma-all-even-wide-quotient-transfer`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-all-even-wide-quotient-transfer.json) · `reviewed` — 宽余商的四次卷积｜仅留扭转条件的 .2003 错行、整数打包和 Δ 极限
-- ...共 `502` 条，请见对应 GitHub 目录
+- ...共 `505` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/lemmas/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/lemmas)
 
