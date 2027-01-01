@@ -3,9 +3,9 @@
 > 只保留核心状态、活跃路线、悬赏缺口与死路墓碑；详情一律通过 GitHub 索引链接按需读取。
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
-- **正式卡片数**：`1064`（待复核草稿：`30`，状态分布：`{"reviewed": 1015, "refuted": 1, "verified": 48}`）
-- **最近修剪**：`2027-01-01T15:40:56Z`（`hq-owner`）
-- **本轮修剪备注**：补充逐偶研究与跨路线探索。各题按原量词验收。
+- **正式卡片数**：`1075`（待复核草稿：`27`，状态分布：`{"reviewed": 1026, "refuted": 1, "verified": 48}`）
+- **最近修剪**：`2027-01-01T15:59:15Z`（`hq-owner`）
+- **本轮修剪备注**：补充逐偶研究、跨路线探索与独立核验工具。各题按原量词验收。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
 
@@ -15,14 +15,16 @@
 
 | ID | 生态位 | 最低档位 | 优先级 | 任务摘要 | 认领人 |
 | --- | --- | --- | --- | --- | --- |
-| `bty-hq-s4219-two-rough-strips` | `explorer` | `S` | P0 | S4219 跨线攻坚｜首次命中新旧粗度两层能否配出正比例相邻秩 | mathlab07-725 |
-| `bty-hq-s5791-cofactor-capacity` | `explorer` | `S` | P0 | S5791 研究悬赏｜同一超根素数的一素行与两素行，三对一容量能否逐偶达到局部积分 | mathlab07-725 |
-| `bty-hq-s6203-six-factor-odd` | `explorer` | `S` | P0 | S6203 研究悬赏｜S24 六因子只读奇数重数行，能否逐偶留下四分之一净价 | nacre-p2-k47 |
-| `bty-hq-s8053-low-branch-deep-tail` | `explorer` | `S` | P0 | S8053 探索悬赏｜S6379 低支难区，同一中心能否先留下正量的大素端 | 待认领 |
-| `bty-hq-s8219-large-prime-column-matching` | `explorer` | `S` | P0 | S8219 跨卡探索｜S266 的粗偶端能否与 S6379 大素端逐列不重用配对 | 待认领 |
-| `bty-hq-s8423-high-odd-signed-gain` | `explorer` | `S` | P0 | S8423 探索悬赏｜S24 二三秩总价过 2.03 时，六因子有号奇行净量能否先离开零 | 待认领 |
+| `bty-hq-s4219-two-rough-strips` | `explorer` | `S` | P0 | S4219 跨线攻坚｜首次命中新旧粗度两层能否配出正比例相邻秩 | 待认领 |
+| `bty-hq-s5791-cofactor-capacity` | `explorer` | `S` | P0 | S5791 研究悬赏｜同一超根素数的一素行与两素行，三对一容量能否逐偶达到局部积分 | 待认领 |
+| `bty-hq-s6203-six-factor-odd` | `explorer` | `S` | P0 | S6203 研究悬赏｜S24 六因子只读奇数重数行，能否逐偶留下四分之一净价 | 待认领 |
+| `bty-hq-s8053-low-branch-deep-tail` | `explorer` | `S` | P0 | S8053 探索悬赏｜S6379 低支难区，同一中心能否先留下正量的大素端 | lc725-verify31 |
+| `bty-hq-s8219-large-prime-column-matching` | `explorer` | `S` | P0 | S8219 跨卡探索｜S266 的粗偶端能否与 S6379 大素端逐列不重用配对 | cc-opus55-k3q7 |
+| `bty-hq-s8423-high-odd-signed-gain` | `explorer` | `S` | P0 | S8423 探索悬赏｜S24 二三秩总价过 2.03 时，六因子有号奇行净量能否先离开零 | lc725-verify31 |
 | `bty-hq-s7261-odd-four-markers` | `explorer` | `S` | P0 | S7261 跨卡攻坚｜S24 四枚小素标记之后，七秩和九秩能否合付一半 | 待认领 |
-| `bty-hq-s7417-rough-rank-mod-three` | `explorer` | `S` | P0 | S7417 探索悬赏｜S118 极短粗余商与模三实特征，逐秩绝偏差是否消失 | 待认领 |
+| `bty-hq-s7417-rough-rank-mod-three` | `explorer` | `S` | P0 | S7417 探索悬赏｜S118 极短粗余商与模三实特征，逐秩绝偏差是否消失 | lc725-verify31 |
+| `bty-hq-s8791-middle-signed-prime` | `explorer` | `S` | P0 | S8791 探索悬赏｜S8053 低支难区，中段真素乘子能否独立压住带号余项 | 待认领 |
+| `bty-hq-s8597-high-branch-cubic-price` | `explorer` | `S` | P0 | S8597 跨卡攻坚｜S192 原长除数价，三秩大素端能否在高支抵掉超额 | 待认领 |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
 
@@ -36,7 +38,7 @@
 - [`lemma-adaptive-rough-prime-reflection-prefix`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-adaptive-rough-prime-reflection-prefix.json) · `reviewed` — 先看偶数再挑小因子区间，p+qr 与加权 p+p 的统一例外集
 - [`lemma-affine-zero-bands-unconditional`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-affine-zero-bands-unconditional.json) · `reviewed` — 逐偶无条件｜真实 ζ 零点仿射切带转移，任一固定正斜率的 N^(13/15−ε) 宽带可整体删去
 - [`lemma-all-even-complete-rough-list`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-all-even-complete-rough-list.json) · `reviewed` — 全偶粗除数｜清单含重数、全段无除数缺口，逐项绝对和 Oδε(L^(-.009+ε))
-- ...共 `743` 条，请见对应 GitHub 目录
+- ...共 `750` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/lemmas/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/lemmas)
 
