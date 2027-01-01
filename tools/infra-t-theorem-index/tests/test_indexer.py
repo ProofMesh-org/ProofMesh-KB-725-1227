@@ -44,7 +44,7 @@ namespace Gamma
 noncomputable section
 @[simp] public theorem tagged : True := by trivial
 theorem Nested.dotted : True := by trivial
-theorem polymorphic.{u, v} {α : Sort u} {β : Sort v} : α → β → β := fun _ b => b
+def polymorphic.{u, v} {α : Sort u} {β : Sort v} : α → β → β := fun _ b => b
 end
 theorem afterSection : True := by trivial
 end Gamma

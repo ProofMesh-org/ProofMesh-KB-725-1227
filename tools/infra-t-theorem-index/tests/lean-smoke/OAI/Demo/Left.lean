@@ -25,7 +25,7 @@ noncomputable section
 theorem Nested.dotted : True := by
   trivial
 
-theorem polymorphic.{u, v} {α : Sort u} {β : Sort v} : α → β → β := fun _ b => b
+def polymorphic.{u, v} {α : Sort u} {β : Sort v} : α → β → β := fun _ b => b
 
 namespace Nested.Partial
 
