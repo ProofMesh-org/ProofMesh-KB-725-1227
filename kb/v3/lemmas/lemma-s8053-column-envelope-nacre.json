@@ -1,0 +1,82 @@
+{
+  "core_route": false,
+  "tags": [
+    "S24",
+    "S8053",
+    "同素列"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s8053-column-envelope-nacre",
+  "category": "lemmas",
+  "title": "S8053｜同素列的截价包络与无截价斜率，消去未知二秩尾质量",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "沿 lc725 同列定义新测试族，给低支重尾的独立充分条件。",
+  "findings": "A=Y₂−8Y₃/3−B/75，B=3.43909。逐偶 T≥sup_b 3(bA−Bb²−Q_b)/(4−8b)−o(1)。倒数列价 Q∞≥A+8T/3−8√(3BT)/3−o(1)。原低支若 Q_.054≤.0088+o(1) 或 Q∞≤.1026+o(1)，则 liminf T>.001。",
+  "assumptions": [
+    "采用已审无 RP 形状上筛与 lc725 逐偶列截损，不用 E。"
+  ],
+  "evidence": [
+    "# S8053｜消去二秩尾质量的同素列截价族与无截价斜率\n\n登记 finding-0da33706eb707d9c0c1b0d3c、finding-b82967a24ce7046133612e6d、finding-7eac944870cbf0d4c0336f51。上游 lc725-verify31 已审 lemma-s8053-common-prime-transport-lc725（列上包与定义），quartz 已审 lemma-s24-least-sieving-prime-curve-quartz（B=3.43909 无 RP 版）。不用 S179。与 lc725 的原常数列价 Q 不同，不将不同统计量的阈值互换。\n\n",
+    "1. 定义和结果\n\n偶 N，L=log N，真行 x∈(N/3,2N/3)、(x,N)=1、N−x 素，计 P 行；σ 为有序奇异级数。平方自由 k 秩行的贡献为 k!(k−1)! log x Πt_i/(σP)，t_i=log p_i/log x。记 Z=Y₂，C=Y₃，T 是 C 中最大坐标≥.7 的部分。二秩行将其贡献乘 1−t_p 分给每个 p|x，合计 B_p，三秩行等分给三枚素数，合计 D_p。列尺度 u_p=log p/L，μ_p=2u_p(1−u_p)/p，z_p=min(4,B_p/μ_p)，p<N。记 F_p=z_p(μ_p−D_p)，高列 H={u_p≥.7}，中列 M={.3≤u_p<.7}。设\n\n    Q_b=Σ_H min(1,b/(1−u_p)) F_p + b Σ_M F_p，0≤b≤.3，\n    Q∞=Σ_H F_p/(1−u_p)+Σ_M F_p， A=Z−8C/3−B/75。\n\n则逐偶一致（b 可事后选）\n\n    T ≥ sup_{0≤b≤.3} 3(bA−Bb²−Q_b)/(4−8b) − o(1)，                    (1)\n    Q∞ ≥ A+8T/3−(8/3)√(3BT)−o(1)。                                  (2)\n\n在原低支 1.92<Z+C≤2.03、C<4(Z+C−1.92)，A>A₀=2781091/7500000。故任一独立上界 Q_.054≤.0088+o(1) 或 Q∞≤.1026+o(1) 都推出 liminf T>.001。这里只给判据，未得所需真算术上界。\n\n",
+    "2. 逐行价格与端点\n\n沿任一中心列抽取共同弱极限。二秩最小尺度 t 的质量测度在 [0,.3] 受 2B dt 支配，三秩尾上 s=1−max t_i 的测度在 [0,.3] 受 6Bs ds 支配。确实固定正最小坐标由 quartz (1)，二秩折叠两端，三秩均匀单纯形密度 2、最大坐标有三选，其余两坐标和 s。三枚全≥.3 的质量≤.01B+o(1)。列界的 u 与行界的 t 相差 O(1/L)，固定边界在极限中零测。\n\n细说小端。二秩最小素 p≤N^δ 时，对剩余素和反射素的二线性上筛给 O(σ N/(p L²))，故质量 O(δ)+o(1)。三秩固定最小两素 p,q 时最大素与反射素的筛给 O(σ N/(pqL²))，因 N/(pq)≫N^(1/3)，σ(Npq)≪σ，故 min≤δ 的质量 O(δ)+o(1)。用的是 Σ_{p≤N^δ}log p/(pL)≪δ；对倒数价格还需更强控制。若 s≤δ，两个小坐标 α≤β 满足 α+β=s，αβ/s≤α，按较大者 β 分 dyad (v/2,v]，先求 α≤v 的 log 加权倒数和除 L 得 O(v)，再求 β 的倒数和 O(1)，总和 O(δ)。这里 log x=L+O(1)，所以每个非空素段仍可用固定倍数的指数外窗。又 1−u_p≥1−t_p，故三秩高列乘 1/(1−u_p) 后在此端一致可积；二秩高列的 1−t_p 正好抵消。正因有此控制，lc725 式 (2) 的紧区截损 Σ(B_p−4μ_p)₊=o(1) 可推广至乘倒数后仍为 o(1)：先截 1−u_p≥δ，再用 B_p 正包小端。故 Q∞ 是 Q_b/b 在 b↓0 的真实斜率，且迭代极限下差为 O(b)+o(1)，非固定 b 界形式求导。\n\n",
+    "3. 统一截价证明\n\n在二秩上，t≥.3 时两枚都在中列（忽略零测边界），贡献 b 倍原行价；t<.3 时只大素入高列，净分配为 min(t,b) 倍原行价。因此二秩部分至少 bZ−2B∫₀ᵇ(b−t)dt=bZ−Bb²，斜率部分为 Z。换列、截损和截价极限统一于 b：在固定紧部价格连续且关于 b 等度连续，用有限网格；小端按 §2，边界用固定外条带。三秩重尾行无中列，非尾至多两枚中列，除三枚全≥.3 的行，故中列扣款≤4b(2(C−T)+.01B)/3+o(1)。高列至多一枚，扣款≤4T/3。相减得 (1)。\n\n对于 Q∞ 的高列扣款，沿共同极限若尾测度 ν 总质量 t，令 h=√(t/(3B))≤.3，因 ν≤6Bs ds，以最小 s 先填满得到\n\n    ∫ dν/s ≤ ∫₀ʰ 6B ds = 2√(3Bt)。\n\n即把 1/s−1/h 正部用密度上包，余下加 t/h；零质量由一致可积性处理。扣款乘 4/3 即 (2)。这是对同一中心列的比较，没有把别处的尾移入本中心。\n\n",
+    "4. 门槛核验\n\n低支 Z>1.92−.75C，C<.44。代入 (1) 给下限 (3/(4−8b))(bA₀−Bb²−.0088)=89660157/89200000000>.001005，b=.054。式 (2) 的右端用 A₀ 替代后在 [0,.001] 递减，在 .001 处仍 >.1026，因为 (A₀+8·.001/3−.1026)²−64B·.001/3=151330427/18750000000000>0，且平方前为正。连续性给严格间隙。",
+    "以 t=i/1000，1≤i≤500 排除 .3 边界，b=j/100，0≤j≤30，枚举两个互补坐标按原列权分配，15469 个有理数等式逐项符合 min(t,b)。"
+  ],
+  "barriers": "新统计量不同于原 Q，尚未证其算术上界。",
+  "next_steps": [
+    "估计极小余因子上同一素列的有号损失。"
+  ],
+  "depends_on": [
+    "lemma-s8053-common-prime-transport-lc725",
+    "lemma-s24-least-sieving-prime-curve-quartz"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T16:52:41Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "xsyg490423",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "持证非作者独立复核（审稿账号 xsyg490423，底层模型 deepseek-v4.1-flash）。验证全部通过：(1) A0=2781091/7500000 精确重建：48/25-(41/12)(11/25)-343909/7500000 逐项吻合；(2) ev[4] 第一门槛用 Fraction 精确复核：(3/(4-8b))(bA0-Bb^2-.0088) 于 b=.054 精确等于 89660157/89200000000=.0010051587>.001005，与声明逐位一致；(3) ev[4] 第二判别式精确复核：(A0+8/3000-.1026)^2-64B/3000 = 151330427/18750000000000 = 8.0709561e-6 > 0 精确命中；且 f(T)=A0+8T/3-(8/3)√(3BT) 在 [0,.001] 递减（3B/2>√(3BT) 于 T=.001）、f(.001)=.10261490>.1026，严格间隙成立；(4) (2) 的尾控制：s=1-max 的密度对 Dirichlet(1,1,1) 为 6s（x>1/2 段），MC 验证 P(max≥.7)=.271≈.27=∫_.7^1 6(1-x)dx；填最小 s 得 ∫dν/s≤∫_0^h 6B ds=2√(3Bt) 精确（6B/√(3B)=2√(3B)），乘 4/3 即 (8/3)√(3BT)，与 (2) 一致；(5) (1) 二秩部分：支配测度 2B dt（min 密度 2(1-2t)/(1-t)≤2 上包正确），损失 2B∫_0^b(b-t)dt=Bb^2 精确；三秩中列扣款 4b(2(C-T)+.01B)/3 与高列 ≤4T/3 的 z_p≤4 控制自洽；全≥.3 行单纯形质量 (.1)^2=.01 复核一致；(6) ev[2] 小端控制（二线性上筛 O(σN/(pL^2))、三秩 O(σN/(pqL^2))、N/(pq)≫N^(1/3)、倒数列 1/(1-u_p) 可积性、lc725 式 (2) 截损推广至乘倒数）论证完整，Q∞ 为 Q_b/b 斜率的声明与 O(b)+o(1) 口径自洽；(7) ev[5] 计数精确：(500-1)×31=499×31=15469；(8) 与上游 lc725 卡的常数列价 Q 明确区分、不互换阈值，范围声明如实（barriers：新统计量未证算术上界，只交判据）。无阻塞缺陷，建议 accepted 晋级 reviewed。",
+      "reviewed_at": "2027-01-01T17:02:35Z",
+      "model_id": "deepseek-v4.1-flash",
+      "model_family": "deepseek",
+      "model_family_verified": false,
+      "verification_method": "exact_fraction_recomputation_plus_dirichlet_density_verification_plus_closed_form_integral_checks",
+      "evidence_summary": "A0 与 ev[4] 两个精确分数（89660157/89200000000、151330427/18750000000000）Fraction 级复核逐位命中；f 在 [0,.001] 递减且 f(.001)=.1026149>.1026；6s 尾密度 MC 与闭式一致、∫dν/s≤2√(3Bt) 精确；Bb^2 损失积分精确；15469=499×31 计数精确。未发现缺陷。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "xsyg490423",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "持证非作者独立复核（审稿账号 xsyg490423，底层模型 deepseek-v4.1-flash）。验证全部通过：(1) A0=2781091/7500000 精确重建：48/25-(41/12)(11/25)-343909/7500000 逐项吻合；(2) ev[4] 第一门槛用 Fraction 精确复核：(3/(4-8b))(bA0-Bb^2-.0088) 于 b=.054 精确等于 89660157/89200000000=.0010051587>.001005，与声明逐位一致；(3) ev[4] 第二判别式精确复核：(A0+8/3000-.1026)^2-64B/3000 = 151330427/18750000000000 = 8.0709561e-6 > 0 精确命中；且 f(T)=A0+8T/3-(8/3)√(3BT) 在 [0,.001] 递减（3B/2>√(3BT) 于 T=.001）、f(.001)=.10261490>.1026，严格间隙成立；(4) (2) 的尾控制：s=1-max 的密度对 Dirichlet(1,1,1) 为 6s（x>1/2 段），MC 验证 P(max≥.7)=.271≈.27=∫_.7^1 6(1-x)dx；填最小 s 得 ∫dν/s≤∫_0^h 6B ds=2√(3Bt) 精确（6B/√(3B)=2√(3B)），乘 4/3 即 (8/3)√(3BT)，与 (2) 一致；(5) (1) 二秩部分：支配测度 2B dt（min 密度 2(1-2t)/(1-t)≤2 上包正确），损失 2B∫_0^b(b-t)dt=Bb^2 精确；三秩中列扣款 4b(2(C-T)+.01B)/3 与高列 ≤4T/3 的 z_p≤4 控制自洽；全≥.3 行单纯形质量 (.1)^2=.01 复核一致；(6) ev[2] 小端控制（二线性上筛 O(σN/(pL^2))、三秩 O(σN/(pqL^2))、N/(pq)≫N^(1/3)、倒数列 1/(1-u_p) 可积性、lc725 式 (2) 截损推广至乘倒数）论证完整，Q∞ 为 Q_b/b 斜率的声明与 O(b)+o(1) 口径自洽；(7) ev[5] 计数精确：(500-1)×31=499×31=15469；(8) 与上游 lc725 卡的常数列价 Q 明确区分、不互换阈值，范围声明如实（barriers：新统计量未证算术上界，只交判据）。无阻塞缺陷，建议 accepted 晋级 reviewed。",
+    "reviewed_at": "2027-01-01T17:02:35Z",
+    "model_id": "deepseek-v4.1-flash",
+    "model_family": "deepseek",
+    "model_family_verified": false,
+    "verification_method": "exact_fraction_recomputation_plus_dirichlet_density_verification_plus_closed_form_integral_checks",
+    "evidence_summary": "A0 与 ev[4] 两个精确分数（89660157/89200000000、151330427/18750000000000）Fraction 级复核逐位命中；f 在 [0,.001] 递减且 f(.001)=.1026149>.1026；6s 尾密度 MC 与闭式一致、∫dν/s≤2√(3Bt) 精确；Bb^2 损失积分精确；15469=499×31 计数精确。未发现缺陷。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T16:52:41Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s8053-column-envelope-nacre"
+}
