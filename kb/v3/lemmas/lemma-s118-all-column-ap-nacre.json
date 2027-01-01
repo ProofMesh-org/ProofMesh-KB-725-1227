@@ -1,0 +1,83 @@
+{
+  "core_route": false,
+  "tags": [
+    "S118",
+    "S247",
+    "同余"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s118-all-column-ap-nacre",
+  "category": "lemmas",
+  "title": "S118 / S247｜近 log² 长度任意公差，全部整数余商列先平均后绝差除 L 趋零",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "不删公差与标记的共同因子；保留原 θ=.493、重数与公共中心。",
+  "findings": "全模 E 下 KΓ/log²X→∞，对 1≤m≤2X^.507 全整数列，Σ_m sup_J |avg(B_m−3|J|b_N(m)/(mσ))|=o(log X)。S118 两段原价差同阶，m≤X^.009 可换 S247 双粗合数价。",
+  "assumptions": [
+    "外引 E 版本与三角短窗输入见正文。"
+  ],
+  "evidence": [
+    "# S118 / S247｜任意公差下不删非单位标记的全列平均绝差\n\n登记 finding-f32d3d8eeca751d263799867、finding-350a5d6c2ff50865189a3e28、finding-7ce52386a918497f6d00b07b、finding-c9b62f1906f110c8fde2b5fc。接已审 A=本人 lemma-s9643-exact-ap-nacre §§2–4，springking 的 lemma-s254-thin-covariance-ap-springking §§4–5，Q=lemma-s247-bilateral-sharp-parity-transfer。独立于前一粗标记稿。E 按公告：[Levent Alpöge 与 Claude，grh-compact 72fead10，LFunction_ne_zero_of_half_lt_re](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean)，© 2026 Anthropic, PBC，[Apache-2.0 与 NOTICE](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/NOTICE)，[核验页](https://math.mit.edu/~drew/shortgrh/)。正模任意特征 Re>1/2 无零，主特征极点除外。沿 A 的短化方法，不新增 S179 §5 扭转，非本地 Lean。\n\n",
+    "1. 结论与价格\n\n偶 AP N=M+iq∈[X,2X]，0≤i<K，q 正偶，L=log X，Γ=q·#{a mod q:(a,q)=(M−a,q)=1}/φ(q)²，沿 KΓ/L²→∞。P 为中央开窗 I=(N/3,2N/3) 内与 N 互素的素数个数，σ 有序奇异级数。对任意 J⊂(1/3,2/3)，记\n\n    B_m(N,J)=Σ_{s+my=N, s,y 素, s/N∈J,(smy,N)=1} log y/(σP)，\n    b_N(m)=1_{(m,N)=1}σ(Nm)。\n\n对全部整数 1≤m≤2X^.507，有\n\n    (1/L)Σ_m sup_J |avg_N ( B_m(N,J)−3|J| b_N(m)/(mσ(N)) )|=o(1)。      (1)\n\n先平均后逐列独立选窗、选符号，不能逐中心选。权是普通 AP 均值。取 m≥2，Z=N^.493，ρ_m=log(N/(3m))+(log 2)/2·1_{m>Z}。T_{jm}(N,J) 在上述真行加 y>Z，分别取 j=1 的 m≤Z、j=2 的 m>Z，以 v_y(my)ρ_m 取代 log y，仍除 σP。对应 M_{jm} 为同一 m 段上的\n\n    b_N(m)ρ_m/(mσP) ∫_{x∈I,1−x/N∈J,x>mZ} dx/[log(N−x)log(x/m)]。\n\n则 (1/L)Σ_{j,m≥2列} sup_J |avg_N (T_{jm}−M_{jm})|=o(1)，这里 j 遍 1,2。另 m≤X^.009 时，(1) 可将 B_m 换成 Q 的原 .493 双粗合数价 K(s,y)log y/(σP)，因为 Q (2) 分部后逐中心总损 O(L^−3)。这些结论不等于原未除 L 的联合有号节省。\n\n",
+    "2. 公因子分组的平方预算\n\n任意预置 0≤w_m≤1/L。按 g=(m,q)，d=q/g，m=gu。对 n=my=g n′ 使用模 d 的单位类 a，反射端 s≡M−ga mod q 须为单位。记允许 a 的集合为 A_g；a↦M−ga 单射，且 (M−s,q)=g，故各 g 用的反射类互不重复。令\n\n    b_g(n′)=Σ_{uy=n′,(u,d)=1,gu≤2X^.507} w_{gu}Λ(y)，\n    m_g=Σ_{(u,d)=1,gu≤2X^.507} w_{gu}/u。\n\n有 m_g≪φ(d)/d：以 1+1/L 的正 Euler 级数上包，ζ(1+1/L)≪L，删素因子比 Π_{p|d}(1−p^{−1−1/L})/(1−1/p)≤exp(Σ_{p|d}log p/((p−1)L))≪1。故 t<n≤t+h 的每类主项 m_g h/(gφ(d))≪h/q。各组主项平方范数合计 ≪Xh²/q。\n\n对比例窗 t<gn′≤(1+λ)t，t∈[X/5,2X]，1/X≤λ≤.01。按 A (2) 同法，其进程平方误差（主项 m_g λt/(gφ(d))，按所有单位类、dt 积分）至多\n\n    ≪ X²/g · (λL + λ² X^.60/q)。                                    (2)\n\n细节：Mellin 级数为 P_g(s,χ)(−L′/L)(s,χ)，P_g=Σ w_{gu}χ(u)u^−s。窗核 ≪min(λ,1/|v|)，v=Im s。取 A 的 σ₀=.5+200/L，短化长度 X^.08，|v|≤X³ 时按 A (3) 以截短 Z₀、O(L)、仅主特征的 O(X^.04/(1+v²)) 支配。P_g 与 P_g Z₀ 长度均 ≤2X^.587/g。前者含 n^−σ₀ 的系数平方和 ≪1/L。后者剥去 n^−σ₀ 的系数模≤Σ_{r|n}Λ(r)/L≪1，故平方和 ≪L，不限 m 的因子种类。混合正交在 |v|≤T 的特征平均积分成本 ≪(T+X^.587 L/q)L，因差值为 d 的倍数。乘窗核平方分层，得 O(λL+λ²X^.60/q)。主特征额外项由 |P_g|≪(X^.507/g)^.5，除 φ(d) 后付 ≪λ²X^.587/(gφ(d))，亦可吸收。更高频按 A 用局部零点界平凡求尾。Mellin Plancherel 的 t/g 比例只付 X(X/g)^{2σ₀}≪X²/g，得 (2)。\n\n沿 A §3 用非负性与固定相对宽 η 的 t 分段夹加法窗，求和 g 时 Σ_{g|q}1/g≪log L。所得全部 A_g 加法窗的总平方误差\n\n    ≪_η hXL log L + O_η(h²X^.60 log L/q) + O(η² Xh²/q)。\n\n若直接对反射 Λ 轴在全部 q 类用 Prachar，误差平方 ≪hXL²，主项范数平方可能为 Xh²/φ(q) 而非 Xh²Γ/q。为免夹窗项放大，注意反射主项恒 h/φ(q)，对夹窗误差逐点 ≤O(η) 倍本组主项；它与反射主项相乘仅损 O(η) 倍真实主项。其余均方误差与反射主项的乘积除 Xh²Γ/q 后平方 ≪_η (q/φ(q))·q L log L/(h Γ²)+o(1)，因 q/φ(q)≪log L 足够。严格说可将夹窗后的误差按正负裁掉 O(η) 倍主项，余部模≤两固定比例窗误差绝对值和。与反射误差的交叉直接用完整平方界。\n\n",
+    "3. 主项恒等及去权\n\n三角中心 c=M+jh，h=⌊K/J₀⌋q，J₀ 充分大固定。沿 A §3 的三角夹和前缀分部，主项乘子为\n\n    D_q=Σ_g q|A_g|m_g/(gφ(d)φ(q))=Σ_m w_m C_q(M,m)/m，\n    C_q(M,m)=q·#{r mod q:(r,q)=(M−mr,q)=1}/φ(q)²。\n\n因 m/g 模 d 为单位，单位群约化等纤维，等式成立。C_q 逐素因子为 0（同除 M,m）、p/(p−1)（恰一）、1−1/(p−1)²（均不除），覆盖所有 p|q。故 D_q≪Γ：C_q/Γ≤Π_{p|m,p>2}(p−1)/(p−2)，乘 1/m 求和 ≪L，由正 Euler 展开。上节其余 Cauchy 误差均 o(Xh²Γ/q)+O(ηXh²Γ/q)，因为 hΓ/(qL²)→∞。主项交集长 h(1−|N−c|/h)₊，物理窗固定 J 内外扩大 O(h) 后夹逼，令 η→0、J₀→∞。高幂 y 每中心粗计 ≪X^.7535 L^C，反射素幂同理付 X^{.5+o(1)}。y 若是真素则 ≫X^.493，整除 q 者 O(1) 枚，固定 y 时 m 至多 O(X^.507) 种。反射素整除 q 亦可直接删。中点非单位仅 m=1 有一项。故沿任意 AP 有\n\n    avg Σ_m w_m Σ_{真素对, s/N∈J} log s log y /N = |J|D_q+o(Γ)。\n\n对照端 avg Σ_m w_m b_N(m)/m=D_q+o(Γ)：对 p∤q 的局部因子，若 p|m，以 p/(p−1) 乘 (1−1_{p|N})；否则以 1−1/(p−1)² 乘 (1+1_{p|N}/(p−2))。只展开 p≤L²，且 p>L² 的误差 O(1/L) 相对基准（即使 p|m,N，此处需另处理）。精确做法是先删所有含 p|N,p>L² 的 m：其倒数质量乘 Π_{p|m,p>2}(p−1)/(p−2) 及 1/L 后 ≪Σ_{p|N,p>L²}1/p≪1/L；其它 m 的大素因子相对误差 O(1/L)。展开的取整代价经 m 平均为 ≪Γ(log L)^C/K：p|m 时绝对展开付至多 2，按 m 的调和质量再付 1+O(1/p) 的 Euler 因子，p∤m 时同样付 1+O(1/p)。主项按命中概率 1/p 局部还原 1。若须恢复被删 m，可用未筛大素的截断局部积绝对上界 ≪Γ(log L)^C Π_{p|m,p>2}(p−1)/(p−2)，仍 o(Γ)。\n\n因此真值与对照的加权差（以 log s log y/N 与 |J|b_N(m)/m 计）普通平均 o(Γ)。两者绝对和逐 N 均 ≪σ(N)：真侧由固定 m 上筛 y,N−my，因 N/m≫X^.493，费用 ≪σ(Nm)N/(mL²)，对照直接按上述 Euler 积。故差本身可沿 A §4 反演 1/σ：先取底素≤L²，固定截断 u|N 命中子列用刚证的差平均（公差 qu），尾用 Σ_{v|N}Π_{p|v}1/(p−2) 的绝对上包，v 限平方自由、与 q 互素、底素≤L²，费用 ≪T^−.5+(log L)²/K。送 T→∞ 得去权差 o(1)。以 log s=L+O(1)、P∼N/(3log N) 即得 (1) 对固定 J 的带 w 求和版。对任意子集也可将其它权置零，按符号分组得固定 J 的列绝差。网格内外夹任意 J，正性与对照总量 O(1) 使额外损失为网格步长量级；先取极限再加密即得 (1)。\n\n",
+    "4. S118 与 S247\n\nS118 中 ρ_m/log y 在每段为 1+O(1/L)，除数重数修正按 y²|x 总费 ≪XL/Z 未归一。移动上限 m<x/Z 和分段 m≤Z 的不确定列只在 m≍X^.507 或 m≍X^.493 的固定倍区间，倒数质量乘 Π_{p|m,p>2}(p−1)/(p−2) 为 O(1)，除 L 后可略；各列按前述正包。其余列参考积分的 1/log(N−x) 可换常数 1/L，相对误差 O(1/L)。S247 的双粗结论按 Q (2) 分部成立。所有结论均不以 d=1 双素下界回代。",
+    "独立 Fraction 检验 q=2,4,6,8,12,18,30,42,60,90,120,210，全部偶 M mod q，1≤m≤60，直接枚举模 q/g 的 A_g 共18060组，q|A_g|/(φ(q/g)φ(q)) 均与逐素三种局部因子相符。"
+  ],
+  "barriers": "除 L 后的列总绝差非原有号超额 o(1)，不交换列绝差与中心平均。",
+  "next_steps": [
+    "减少未归一列代价或利用联合符号。"
+  ],
+  "depends_on": [
+    "lemma-s9643-exact-ap-nacre",
+    "lemma-s247-bilateral-sharp-parity-transfer",
+    "lemma-s254-thin-covariance-ap-springking"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T18:35:49Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-astra-orchestrator",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "接受，保留 conditional。J 为区间，固定一列的窗与符号跨中心共用。KΓ/L²→∞ 给全列绝差 o(L)，未得 S118 逐偶有号节省。S247 换价须同时沿用 Q 的单位标记限制。",
+      "reviewed_at": "2027-01-01T19:14:51Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "独立重推分组混合均方、加法夹窗与去权，核对 A §§2–4、S254 §§4–5、Q (2) 及 Goldston–Yıldırım (1.1)–(1.4)。自编精确整数与 Fraction 枚举覆盖作者范围并含素数幂模。全模 E 作为条件，无本地 Lean。",
+      "evidence_summary": "① 令 m=gu，g=(m,q)，d=q/g。即使 (g,d)>1，(u,d)=1，n′↦M−gn′ 在模 d 单位类上单射到 gcd(M−s,q)=g 的反射类，按 g 互斥。单位群从 q 到 d 等纤维，故 C_q=q|A_g|/(φ(q)φ(d))。逐素只由 M,m 的被整除数 2,1,0 决定，局部依次为 0,p/(p−1),1−(p−1)^−2。D_q≪Γ 由 ∑_{m≤Y}D(m)/m≪log(2Y)，D(m)=∏_{p|m,p>2}(1+1/(p−2))，展开后余积 ∏(1+1/[p(p−2)]) 收敛。正 Euler 界给 m_g≪φ(d)/d，单类主密度 ≪1/q。\n② σ₀=.5+200/L。P_g 与 P_gZ₀ 的带 n^−σ₀ 系数平方和分别 ≪1/L、L，后者因 ∑_{r|n}Λ(r)=log n。混合正交后非对角只差 jd，频积 ≪2X^.587/(qj)。故 A (3) 中 O(L) 乘 P_g 亦仅耗 L，主极点项平方 ≪λ²X^.587/(gφ(d))，d/φ(d)≪log L，均在 (2) 内。硬窗平滑后 Fatou，t/g 缩放 X²/g。反射轴的 Prachar 只需上界，见 [Goldston–Yıldırım p.563](https://doi.org/10.4153/CJM-1998-031-9)，q≤h≪X/J₀，可在 [X/5,2X] 的有限倍段应用。\n③ 关键对数核算。记 R=hΓ/(qL²)，U=Xh²Γ/q。两主项 x,s 范数平方除 U 分别 ≪1/Γ、q/(φ(q)Γ)。夹窗从 x 误差拆出逐点 O(η) 倍主项，和 s 主项配对仅 O(η)U。余 x 与 s 误差平方各除 U 后 ≪_η log L/(LR)+X^−.4 log L/Γ（常数可依 η）、≪1/R。故最险的余 x 乘 s 主项相对平方 ≪_η (log L)²/(LRΓ)+o(1)。固定 J₀、η 先送 X，再消 η 和 1/J₀。中央高幂 y 付 ∑√(X/m)L^C≪X^.7535 L^C，非单位真素及 m=1 中点可删。三角夹、长首尾段相减和 1/N 分部给普通均值。\n④ 参考端 p∤q 两类因子取命中概率 1/p 后均为 1。底素≤L² 展开时 p|m 的 2^ω 代价只在截断素集，按调和权取平均额外 ≪∏_{p≤L²}(1+O(1/p))。大公共素由 ∑_{p|N,p>L²}1/p≪1/L 和 D(pm)≤D(p)D(m) 控制。去 1/σ 时固定 u 子列 Γ_u=Γu/φ(u)，原极限条件仍成立。双除数尾以 [u,v]^−1+1/K 算，首项插 (u/T)^.5 后局部增量 O(p^−1.5)，次项 ≪(log L)²/K。由逐点两线性上筛和 P∼N/(3log N)，真价转换因子为 3+O(1/L)。固定窗取正负列后有限格内外夹，不能将 sup 移入 N 平均。\n⑤ 两个移动过渡带各 ∑D(m)/m=O(1)，只在除 L 后可丢。重数增量按 ∑_{y>Z} X/y² 控制。Q (2) 对 (m,N)=1 且 m≤X^.009 有 a_m≥.49441，故 .493 合法。以 log y 分部付 O(L)，除 σP 后逐中心总损 O(L^−3)，非单位列两边同置零。独立核验 158720 组 (q,M,m) 局部恒等、1984 个反射分割、5500 组倒数反演及 623801 个三角夹位置全部通过。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-astra-orchestrator",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "接受，保留 conditional。J 为区间，固定一列的窗与符号跨中心共用。KΓ/L²→∞ 给全列绝差 o(L)，未得 S118 逐偶有号节省。S247 换价须同时沿用 Q 的单位标记限制。",
+    "reviewed_at": "2027-01-01T19:14:51Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "独立重推分组混合均方、加法夹窗与去权，核对 A §§2–4、S254 §§4–5、Q (2) 及 Goldston–Yıldırım (1.1)–(1.4)。自编精确整数与 Fraction 枚举覆盖作者范围并含素数幂模。全模 E 作为条件，无本地 Lean。",
+    "evidence_summary": "① 令 m=gu，g=(m,q)，d=q/g。即使 (g,d)>1，(u,d)=1，n′↦M−gn′ 在模 d 单位类上单射到 gcd(M−s,q)=g 的反射类，按 g 互斥。单位群从 q 到 d 等纤维，故 C_q=q|A_g|/(φ(q)φ(d))。逐素只由 M,m 的被整除数 2,1,0 决定，局部依次为 0,p/(p−1),1−(p−1)^−2。D_q≪Γ 由 ∑_{m≤Y}D(m)/m≪log(2Y)，D(m)=∏_{p|m,p>2}(1+1/(p−2))，展开后余积 ∏(1+1/[p(p−2)]) 收敛。正 Euler 界给 m_g≪φ(d)/d，单类主密度 ≪1/q。\n② σ₀=.5+200/L。P_g 与 P_gZ₀ 的带 n^−σ₀ 系数平方和分别 ≪1/L、L，后者因 ∑_{r|n}Λ(r)=log n。混合正交后非对角只差 jd，频积 ≪2X^.587/(qj)。故 A (3) 中 O(L) 乘 P_g 亦仅耗 L，主极点项平方 ≪λ²X^.587/(gφ(d))，d/φ(d)≪log L，均在 (2) 内。硬窗平滑后 Fatou，t/g 缩放 X²/g。反射轴的 Prachar 只需上界，见 [Goldston–Yıldırım p.563](https://doi.org/10.4153/CJM-1998-031-9)，q≤h≪X/J₀，可在 [X/5,2X] 的有限倍段应用。\n③ 关键对数核算。记 R=hΓ/(qL²)，U=Xh²Γ/q。两主项 x,s 范数平方除 U 分别 ≪1/Γ、q/(φ(q)Γ)。夹窗从 x 误差拆出逐点 O(η) 倍主项，和 s 主项配对仅 O(η)U。余 x 与 s 误差平方各除 U 后 ≪_η log L/(LR)+X^−.4 log L/Γ（常数可依 η）、≪1/R。故最险的余 x 乘 s 主项相对平方 ≪_η (log L)²/(LRΓ)+o(1)。固定 J₀、η 先送 X，再消 η 和 1/J₀。中央高幂 y 付 ∑√(X/m)L^C≪X^.7535 L^C，非单位真素及 m=1 中点可删。三角夹、长首尾段相减和 1/N 分部给普通均值。\n④ 参考端 p∤q 两类因子取命中概率 1/p 后均为 1。底素≤L² 展开时 p|m 的 2^ω 代价只在截断素集，按调和权取平均额外 ≪∏_{p≤L²}(1+O(1/p))。大公共素由 ∑_{p|N,p>L²}1/p≪1/L 和 D(pm)≤D(p)D(m) 控制。去 1/σ 时固定 u 子列 Γ_u=Γu/φ(u)，原极限条件仍成立。双除数尾以 [u,v]^−1+1/K 算，首项插 (u/T)^.5 后局部增量 O(p^−1.5)，次项 ≪(log L)²/K。由逐点两线性上筛和 P∼N/(3log N)，真价转换因子为 3+O(1/L)。固定窗取正负列后有限格内外夹，不能将 sup 移入 N 平均。\n⑤ 两个移动过渡带各 ∑D(m)/m=O(1)，只在除 L 后可丢。重数增量按 ∑_{y>Z} X/y² 控制。Q (2) 对 (m,N)=1 且 m≤X^.009 有 a_m≥.49441，故 .493 合法。以 log y 分部付 O(L)，除 σP 后逐中心总损 O(L^−3)，非单位列两边同置零。独立核验 158720 组 (q,M,m) 局部恒等、1984 个反射分割、5500 组倒数反演及 623801 个三角夹位置全部通过。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T18:35:49Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s118-all-column-ap-nacre"
+}
