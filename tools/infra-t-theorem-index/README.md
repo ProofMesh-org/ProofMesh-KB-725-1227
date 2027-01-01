@@ -56,6 +56,36 @@ Expected output files are:
   duplicate short names, unmatched metadata and an input fingerprint.
 - `.cache.json`: local incremental parse cache. It belongs outside source control.
 
+## T–W v1 JSONL fields
+
+Each JSONL line is one UTF-8 JSON object. Every record has
+`schema_version: 1`, `repo`, `revision`, `module`, `status`, and `checks`.
+`repo` and `revision` identify the source snapshot; a real upstream record uses
+`openai/math` and its complete 40-character SHA. `module` is the module that
+defines the declaration, while `import_module` is the entry module used to
+load it (which can be a re-export). `status` is `candidate` until a real Lean
+environment check succeeds; the tool writes `verified` only for real-source
+checks. Fixture/demo output stays `candidate`. `checks` lists each performed
+step and its evidence. The shared status vocabulary also permits `failed`,
+`blocked`, and `untested`; this tool records operational failures in
+`errors.jsonl`.
+
+`index.jsonl` and `candidates.jsonl` also carry these T fields:
+
+| Field | Meaning |
+| --- | --- |
+| `name` | Full Lean declaration name, or `null` when source parsing cannot establish one safely. |
+| `signature` | Lean-printed type including binders and universes, or `null` before exact extraction. |
+| `source_path` | Path relative to the upstream `lean/` directory. |
+| `families` | Three-digit paper family identifiers from linked docs, such as `021`. |
+| `axioms` | `null` until checked, `[]` when Lean reports no axioms, or the names returned by `collectAxioms`. |
+
+Extra fields such as `source_hash`, `input_fingerprint`, `visibility`, and
+`short_name_ambiguous` support incremental updates and source lookup. Consumers
+should ignore unknown fields and preserve them when rewriting records. Join
+T-to-V records by `(repo, revision, name)` so declarations from different
+upstream revisions remain distinct.
+
 Repeat the same command to reuse unchanged source-file fingerprints. Changing or
 removing a source file updates the candidate set and invalidates its exact row.
 JSONL is UTF-8, one object per line, sorted deterministically, and includes the

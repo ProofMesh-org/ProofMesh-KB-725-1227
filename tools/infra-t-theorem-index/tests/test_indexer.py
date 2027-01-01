@@ -81,6 +81,12 @@ class OutputTests(unittest.TestCase):
             second = (out / "candidates.jsonl").read_text(encoding="utf-8")
             self.assertEqual(first, second)
             self.assertEqual(json.loads((out / "coverage.json").read_text(encoding="utf-8"))["incremental_cache_hits"], 2)
+            state_path = out / ".cache.json"
+            state = json.loads(state_path.read_text(encoding="utf-8"))
+            state["repo"] = "openai/math"
+            state_path.write_text(json.dumps(state), encoding="utf-8")
+            scan()
+            self.assertEqual(json.loads((out / "coverage.json").read_text(encoding="utf-8"))["incremental_cache_hits"], 0)
             (temp_root / "OAI" / "B.lean").unlink()
             scan()
             rows = indexer.read_jsonl(out / "candidates.jsonl")

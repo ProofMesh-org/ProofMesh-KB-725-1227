@@ -144,18 +144,18 @@ jobs:
             --source-root "$source_root" --output-dir "$output" \
             --repo openai/math --revision a2bbc6fd79ca59f967fa6599169d1e688ca75185 \
             --config Jacobsthal.json --mode exact \
-            --project-dir "$project" --lean-command 'lake env lean'
+            --project-dir "$project" --lean-command 'lake env lean' --timeout 900
           python3 tools/infra-t-theorem-index/indexer.py scan \
             --source-root "$source_root" --output-dir "$output" \
             --repo openai/math --revision a2bbc6fd79ca59f967fa6599169d1e688ca75185 \
             --config JacobsthalImproved.json --mode exact \
-            --project-dir "$project" --lean-command 'lake env lean'
+            --project-dir "$project" --lean-command 'lake env lean' --timeout 900
           python3 tools/infra-t-theorem-index/indexer.py scan \
             --source-root "$source_root" --output-dir "$RUNNER_TEMP/theorem-index-internal" \
             --repo openai/math --revision a2bbc6fd79ca59f967fa6599169d1e688ca75185 \
             --module OAI.NumberTheory.Jacobsthal.Conclusions.SourceRootCompletion \
             --name OAI.Erdos970.Erdos970Final.source_root_survivor_lower --mode exact \
-            --project-dir "$project" --lean-command 'lake env lean'
+            --project-dir "$project" --lean-command 'lake env lean' --timeout 900
           python3 - <<'PY'
           import json
           import os
@@ -179,6 +179,27 @@ jobs:
           assert len(internal) == 1 and internal[0]["name"] == "OAI.Erdos970.Erdos970Final.source_root_survivor_lower", internal
           assert internal[0]["module"] == "OAI.NumberTheory.Jacobsthal.Conclusions.SourceRootCompletion", internal
           assert internal[0]["status"] == "verified" and internal[0]["signature"] and isinstance(internal[0]["axioms"], list), internal
+          PY
+          revalidation="$RUNNER_TEMP/theorem-index-revalidation"
+          cp -a "$output" "$revalidation"
+          set +e
+          python3 tools/infra-t-theorem-index/indexer.py scan \
+            --source-root "$source_root" --output-dir "$revalidation" \
+            --repo openai/math --revision a2bbc6fd79ca59f967fa6599169d1e688ca75185 \
+            --config Jacobsthal.json --mode exact --timeout 0 \
+            --project-dir "$project" --lean-command 'lake env lean'
+          scan_status=$?
+          set -e
+          test "$scan_status" -ne 0
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          out = Path(os.environ["RUNNER_TEMP"]) / "theorem-index-revalidation"
+          rows = [json.loads(line) for line in (out / "index.jsonl").read_text(encoding="utf-8").splitlines() if line]
+          errors = [json.loads(line) for line in (out / "errors.jsonl").read_text(encoding="utf-8").splitlines() if line]
+          assert {row["name"] for row in rows} == {"OAI.Erdos970.Erdos970Final.erdos_970_iterated_log"}, rows
+          assert any(row["kind"] == "lean_module_load_failed" for row in errors), errors
           PY
       - uses: actions/upload-artifact@v4
         if: always()

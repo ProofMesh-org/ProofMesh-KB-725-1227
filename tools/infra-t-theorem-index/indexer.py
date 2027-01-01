@@ -13,7 +13,6 @@ import bisect
 import hashlib
 import inspect
 import json
-import os
 import re
 import shlex
 import subprocess
@@ -36,7 +35,6 @@ DECL_RE = re.compile(
 IDENT_PART = r"(?:[\w$']+|«[^»\n]+»|_root_)"
 FULL_IDENT_RE = re.compile(rf"^{IDENT_PART}(?:\.{IDENT_PART})*$", re.UNICODE)
 IMPORT_RE = re.compile(r"(?m)^\s*(?:(?:public|meta)\s+)*import\s+([^\n]+)")
-SCOPE_RE = re.compile(r"(?m)^\s*(namespace|section|end)(?:\s+([^\s]+))?")
 
 
 def json_line(value: dict[str, Any]) -> str:
@@ -50,7 +48,7 @@ def sha256(data: bytes) -> str:
 def source_scanner_fingerprint() -> str:
     objects = (strip_comments_and_strings, namespace_by_line, source_imports, scan_source_text)
     payload = "\n".join(inspect.getsource(obj) for obj in objects)
-    payload += "\n" + "\n".join((DECL_RE.pattern, IMPORT_RE.pattern, SCOPE_RE.pattern, FULL_IDENT_RE.pattern))
+    payload += "\n" + "\n".join((DECL_RE.pattern, IMPORT_RE.pattern, FULL_IDENT_RE.pattern))
     return sha256(payload.encode("utf-8"))
 
 
@@ -77,8 +75,9 @@ def write_jsonl(path: Path, rows: Iterable[dict[str, Any]]) -> None:
                                             str(row.get("source_path") or ""),
                                             int(row.get("line") or 0),
                                             str(row.get("import_module") or "")))
-    text = "".join(json_line(row) + "\n" for row in ordered)
-    path.write_text(text, encoding="utf-8", newline="\n")
+    with path.open("w", encoding="utf-8", newline="\n") as stream:
+        for row in ordered:
+            stream.write(json_line(row) + "\n")
 
 
 def strip_comments_and_strings(source: str) -> str:
@@ -147,38 +146,6 @@ def strip_comments_and_strings(source: str) -> str:
         else:
             i += 1
     return "".join(out)
-
-
-def _namespace_for_line(masked: str, line_start: int) -> str:
-    stack: list[tuple[str, str]] = []
-    for match in SCOPE_RE.finditer(masked, 0, line_start):
-        kind, label = match.group(1), (match.group(2) or "").strip()
-        if kind in ("namespace", "section"):
-            if kind == "section":
-                stack.append(("section", ""))
-            else:
-                if label == "_root_":
-                    parent = ""
-                    normalized = ""
-                else:
-                    parent = next((item[1] for item in reversed(stack) if item[0] == "namespace"), "")
-                    normalized = ".".join(x for x in (parent, label) if x)
-                stack.append(("namespace", normalized))
-        elif kind == "end" and stack:
-            if not label:
-                stack.pop()
-            else:
-                # A named ``end`` can close an outer namespace and its nested scopes.
-                target = None
-                for index in range(len(stack) - 1, -1, -1):
-                    if stack[index][0] == "namespace" and stack[index][1].split(".")[-1] == label:
-                        target = index
-                        break
-                if target is not None:
-                    del stack[target:]
-                else:
-                    stack.pop()
-    return next((item[1] for item in reversed(stack) if item[0] == "namespace"), "")
 
 
 def namespace_by_line(masked: str) -> list[str]:
@@ -432,11 +399,10 @@ def resolve_scope(lean_root: Path, configs: dict[str, dict[str, Any]], module: s
 
 
 def make_metadata_maps(configs: dict[str, dict[str, Any]], formal_by_decl: dict[str, list[dict[str, str | None]]],
-                       candidates: list[dict[str, Any]]) -> tuple[dict[str, list[str]], dict[str, list[str]], list[dict[str, Any]]]:
+                       source_names: set[str]) -> tuple[dict[str, list[str]], dict[str, list[str]], list[dict[str, Any]]]:
     import_modules: dict[str, set[str]] = defaultdict(set)
     families_by_name: dict[str, set[str]] = defaultdict(set)
     unmatched: list[dict[str, Any]] = []
-    source_names = {str(row["name"]) for row in candidates if row.get("name")}
     for config_path, data in configs.items():
         solution = data.get("solution_module")
         names = data.get("theorem_names", []) + data.get("definition_names", [])
@@ -637,7 +603,8 @@ def run_scan(args: argparse.Namespace) -> int:
     file_state: dict[str, Any] = {}
     scan_errors = [item for item in metadata_errors if item.get("kind") != "metadata_summary"]
     total_bytes = 0
-    all_candidates: list[dict[str, Any]] = []
+    source_names: set[str] = set()
+    by_short_names: dict[str, set[str]] = defaultdict(set)
     import_map: dict[str, list[str]] = {}
     file_hashes: dict[str, str] = {}
     for path in paths:
@@ -660,11 +627,17 @@ def run_scan(args: argparse.Namespace) -> int:
             file_state[rel] = {"source_hash": source_hash, "candidates": candidates, "imports": imports,
                                "cache_hit": cache_hit}
             import_map[module_name] = imports
-            all_candidates.extend(candidates)
+            for candidate in candidates:
+                name = candidate.get("name")
+                short_name = candidate.get("short_name")
+                if name:
+                    source_names.add(str(name))
+                    if short_name:
+                        by_short_names[str(short_name)].add(str(name))
         except (OSError, UnicodeDecodeError) as exc:
             scan_errors.append({"kind": "scan_failure", "module": module_name,
                                 "source_path": rel, "error": str(exc)})
-    import_modules, families, unmatched = make_metadata_maps(configs, formal_by_decl, all_candidates)
+    import_modules, families, unmatched = make_metadata_maps(configs, formal_by_decl, source_names)
     scanned_modules = {module_for_path(lean_root, path) for path in paths}
     if args.config:
         active_config = args.config if args.config.startswith("ComparatorChallenges/") else f"ComparatorChallenges/{args.config}"
@@ -680,46 +653,50 @@ def run_scan(args: argparse.Namespace) -> int:
                           configs[str(item["config"])].get("solution_module") in scanned_modules) or
                          (item.get("file") and str(item["file"]).removeprefix("OAI/") in
                           {path.relative_to(lean_root).as_posix().removeprefix("OAI/") for path in paths}))]
-    by_short_names: dict[str, set[str]] = defaultdict(set)
-    for candidate in all_candidates:
-        if candidate.get("short_name") and candidate.get("name"):
-            by_short_names[str(candidate["short_name"])].add(str(candidate["name"]))
     short_counts = {short: len(names) for short, names in by_short_names.items()}
     # Scope modules supply their own import entry by default; configured solution
     # modules take precedence and are emitted as distinct records when necessary.
-    candidate_rows: list[dict[str, Any]] = []
-    for candidate in all_candidates:
-        name = candidate.get("name")
-        if name:
-            entries = import_modules.get(str(name), [])
-            if not entries:
-                entries = [candidate["module"]]
-            fams = families.get(str(name), [])
-            for import_module in entries:
-                row = {
+    def candidate_rows_for_file(file_data: dict[str, Any]) -> list[dict[str, Any]]:
+        rows: list[dict[str, Any]] = []
+        for candidate in file_data.get("candidates", []):
+            name = candidate.get("name")
+            if name:
+                entries = import_modules.get(str(name), []) or [candidate["module"]]
+                fams = families.get(str(name), [])
+                for import_module in entries:
+                    rows.append({
+                        "schema_version": 1, "repo": args.repo, "revision": args.revision,
+                        "module": candidate["module"], "status": "candidate", "checks": [],
+                        "name": name, "import_module": import_module, "signature": None,
+                        "source_path": candidate["source_path"], "families": fams, "axioms": None,
+                        "source_hash": candidate["source_hash"],
+                        "declaration_kind": candidate["declaration_kind"],
+                        "visibility": candidate["visibility"], "line": candidate["line"],
+                        "short_name": candidate["short_name"],
+                        "namespace_hint": candidate.get("namespace_hint"),
+                        "short_name_ambiguous": short_counts[candidate["short_name"]] > 1,
+                    })
+            else:
+                rows.append({
                     "schema_version": 1, "repo": args.repo, "revision": args.revision,
                     "module": candidate["module"], "status": "candidate", "checks": [],
-                    "name": name, "import_module": import_module, "signature": None,
-                    "source_path": candidate["source_path"], "families": fams, "axioms": None,
-                    "source_hash": candidate["source_hash"],
-                    "declaration_kind": candidate["declaration_kind"],
+                    "name": None, "import_module": candidate["module"], "signature": None,
+                    "source_path": candidate["source_path"], "families": [], "axioms": None,
+                    "source_hash": candidate["source_hash"], "declaration_kind": candidate["declaration_kind"],
                     "visibility": candidate["visibility"], "line": candidate["line"],
-                    "short_name": candidate["short_name"],
+                    "short_name": candidate["short_name"], "short_name_ambiguous": True,
                     "namespace_hint": candidate.get("namespace_hint"),
-                    "short_name_ambiguous": short_counts[candidate["short_name"]] > 1,
-                }
-                candidate_rows.append(row)
-        else:
-            candidate_rows.append({
-                "schema_version": 1, "repo": args.repo, "revision": args.revision,
-                "module": candidate["module"], "status": "candidate", "checks": [],
-                "name": None, "import_module": candidate["module"], "signature": None,
-                "source_path": candidate["source_path"], "families": [], "axioms": None,
-                "source_hash": candidate["source_hash"], "declaration_kind": candidate["declaration_kind"],
-                "visibility": candidate["visibility"], "line": candidate["line"],
-                "short_name": candidate["short_name"], "short_name_ambiguous": True,
-                "namespace_hint": candidate.get("namespace_hint"),
-            })
+                })
+        rows.sort(key=lambda row: (str(row.get("module") or ""),
+                                   str(row.get("name") or row.get("short_name") or ""),
+                                   str(row.get("source_path") or ""),
+                                   int(row.get("line") or 0),
+                                   str(row.get("import_module") or "")))
+        return rows
+
+    candidate_rows: list[dict[str, Any]] = []
+    if args.mode == "exact":
+        candidate_rows = [row for data in file_state.values() for row in candidate_rows_for_file(data)]
     metadata_hashes: dict[str, str] = {}
     metadata_files = [lean_root / "formalization.yaml", *sorted((lean_root / "docs").glob("*.md")),
                       *sorted((lean_root / "ComparatorChallenges").glob("*.json"))]
@@ -753,18 +730,13 @@ def run_scan(args: argparse.Namespace) -> int:
     # Preserve exact rows only when the complete scoped input is unchanged.
     old_index_path = out / "index.jsonl"
     old_exact = read_jsonl(old_index_path)
-    candidate_by_decl = {(str(row.get("module")), str(row.get("name")), str(row.get("source_path"))): row
+    candidate_by_decl = {(str(row.get("module")), str(row.get("name")), str(row.get("source_path")),
+                          str(row.get("import_module"))): row
                          for row in candidate_rows if row.get("name")}
-    candidate_by_private = {(str(row.get("module")), str(row.get("source_path")), str(row.get("short_name"))): row
-                            for row in candidate_rows if row.get("visibility") == "private"}
 
     def exact_row_is_current(row: dict[str, Any]) -> bool:
-        if row.get("visibility") == "private" and row.get("short_name"):
-            candidate = candidate_by_private.get((str(row.get("module")), str(row.get("source_path")),
-                                                    str(row.get("short_name"))))
-            return bool(candidate and row.get("source_hash") == candidate.get("source_hash"))
         candidate = candidate_by_decl.get((str(row.get("module")), str(row.get("name")),
-                                           str(row.get("source_path"))))
+                                           str(row.get("source_path")), str(row.get("import_module"))))
         return bool(candidate and row.get("source_hash") == candidate.get("source_hash"))
 
     exact_rows = [row for row in old_exact if row.get("status") == "verified" and
@@ -773,6 +745,7 @@ def run_scan(args: argparse.Namespace) -> int:
                   exact_row_is_current(row)]
     exact_failures: list[dict[str, Any]] = []
     attempted_modules: list[str] = []
+    loaded_modules: set[str] = set()
     loaded_source_modules: set[str] = set()
     exact_targets_total = 0
     exact_target_verified = 0
@@ -845,6 +818,7 @@ def run_scan(args: argparse.Namespace) -> int:
                 exact_failures.append({"kind": "lean_module_load_failed", "module": entry_module,
                                        "returncode": returncode, "diagnostic": raw[-6000:]})
                 continue
+            loaded_modules.add(entry_module)
             loaded_source_modules.update(walk_import_closure(lean_root, entry_module, import_map) & scanned_modules)
             for row in target_rows:
                 result = results.get(str(row["name"]))
@@ -900,14 +874,29 @@ def run_scan(args: argparse.Namespace) -> int:
                         "visibility": result.get("visibility", "public"), "declaration_kind": result["kind"],
                         "generated": True, "short_name": str(name).split(".")[-1],
                     })
-    write_jsonl(out / "candidates.jsonl", candidate_rows)
+    candidate_count = 0
+    private_candidate_count = 0
+    if args.mode == "exact":
+        write_jsonl(out / "candidates.jsonl", candidate_rows)
+        candidate_count = len(candidate_rows)
+        private_candidate_count = sum(1 for row in candidate_rows
+                                      if row.get("visibility") == "private" and not row.get("name"))
+    else:
+        with (out / "candidates.jsonl").open("w", encoding="utf-8", newline="\n") as stream:
+            for data in file_state.values():
+                for row in candidate_rows_for_file(data):
+                    stream.write(json_line(row) + "\n")
+                    candidate_count += 1
+                    if row.get("visibility") == "private" and not row.get("name"):
+                        private_candidate_count += 1
     write_jsonl(out / "index.jsonl", exact_rows)
     write_jsonl(out / "errors.jsonl", [*scan_errors, *unmatched, *exact_failures])
-    state_path.write_text(json.dumps({"repo": args.repo, "revision": args.revision,
-                                      "input_fingerprint": input_fingerprint,
-                                      "scanner_fingerprint": scanner_fingerprint,
-                                      "files": file_state}, ensure_ascii=False, sort_keys=True, indent=2) + "\n",
-                          encoding="utf-8")
+    with state_path.open("w", encoding="utf-8", newline="\n") as stream:
+        json.dump({"repo": args.repo, "revision": args.revision,
+                   "input_fingerprint": input_fingerprint,
+                   "scanner_fingerprint": scanner_fingerprint,
+                   "files": file_state}, stream, ensure_ascii=False, sort_keys=True, indent=2)
+        stream.write("\n")
     duplicate_names = []
     for short, names in sorted(by_short_names.items()):
         if len(names) > 1:
@@ -950,16 +939,15 @@ def run_scan(args: argparse.Namespace) -> int:
         "files_total": total_files,
         "files_scanned": total_files - len([row for row in scan_errors if row.get("kind") == "scan_failure"]),
         "scan_failures": len([row for row in scan_errors if row.get("kind") == "scan_failure"]),
-        "candidate_declarations": len(candidate_rows), "exact_modules_attempted": attempted_modules,
-        "private_candidates_unresolved": len([row for row in candidate_rows
-                                               if row.get("visibility") == "private" and not row.get("name")]),
-        "exact_modules_loaded": len(attempted_modules) - len({row.get("module") for row in exact_failures}),
+        "candidate_declarations": candidate_count, "exact_modules_attempted": attempted_modules,
+        "private_candidates_unresolved": private_candidate_count,
+        "exact_modules_loaded": len(loaded_modules),
         "exact_verified_records": len([row for row in exact_rows if row.get("status") == "verified"]),
         "exact_target_declarations": exact_targets_total,
         "exact_target_declarations_extracted": exact_target_verified,
         "exact_module_coverage": (loaded_files / total_files if total_files else 0.0),
         "exact_declaration_coverage": (exact_target_verified / exact_targets_total if exact_targets_total else 0.0),
-        "exact_global_candidate_coverage": (exact_target_verified / len(candidate_rows) if candidate_rows else 0.0),
+        "exact_global_candidate_coverage": (exact_target_verified / candidate_count if candidate_count else 0.0),
         "incremental_cache_hits": sum(1 for row in file_state.values() if row.get("cache_hit")),
         "incremental_cache_files": len(file_state),
         "source_bytes_scanned": total_bytes,
