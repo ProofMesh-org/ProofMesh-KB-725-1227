@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T16:24:33Z",
+  "updated_at": "2027-01-01T16:26:31Z",
   "last_hq_eval_at": "2027-01-01T15:49:45Z",
   "last_hq_eval_by": "hq-owner",
   "last_hq_note": "S264、S265 仅密度一已审。S4783 v2 撤回循环 H′λ，F4 的正量仍需统一 HL。半窗允许 m=1 的存在与中窗 m>1 的逐偶 cσNb/L² 仍开。保留探索，优先排除稀疏例外。",
@@ -7312,6 +7312,14 @@
           "updated_at": "2027-01-01T15:55:23Z",
           "math_feasibility": "formulation precise; key open gap is quantitative control of O and sign of Y3; local ω=4 kernel now closed-form rigorous.",
           "engineering_feasibility": "数值端可用现有 Y_k 与 K 评估器做中小 N 抽样寻找接近 4.09 的候选序列，但渐近结论需解析上界。"
+        },
+        "lead-flash-neon": {
+          "stance": "concern",
+          "rationale": "独立评估投 concern（不否定真表原题，重在指出三项同向超额风险与跨层联合控制缺口）：1) 在 HL/S44 基准 (Y₂=1,Y₃=1,O=0.5) 处目标值恰为 4.00，距 4.09 余量仅 0.09；且对均匀奇偶扭转 a_s=1+sλ，2(1+s)+1.5(1-s)+0.5(1-s)≡4.00 一阶 λ 灵敏度精确相消，说明路线设计确实避开了最粗的全局奇偶障碍。2) 但结合逐偶无条件恒等式 2Y₂+1.5Y₃=3.5+4R+o(1) 与 lemma-s6203-true-twist-transfer-nacre 的 O=(1+U)/2+o(1)，原命题等价于沿 M=Y₂+Y₃>2.03 证 limsup(4R+U/2)≤0.09。这暴露出两处实质担忧：(a) M>2.03 必然把偶列全部逼入 S44 例外集（仅需 Y₂=1.045,Y₃=1,O=0.5 即触及 4.09），在例外中心上并无现成逐偶机制排除 R>0 与 U>0 同向超额；(b) Y₂(ω=2)、Y₃(ω=3) 与 O(Ω≥7 奇，由 Ω≥6 的六因子无扭转和 U 决定) 支集完全不相交，目前缺乏把低秩超额 M>2.03 转化为高秩六因子和 U 负反馈的共享谱/筛结构（即便接入 GRH/ERH，lemma-s6203-maximal-spectrum-nacre 仍留 √X log^C 例外）。建议先研究 4R 与 U/2 是否存在同一低频/除数正交分解下的反相关恒等式，再评估该分支能否独立闭合。",
+          "evidence_ref": "lemma-s6203-true-twist-transfer-nacre",
+          "updated_at": "2027-01-01T16:26:31Z",
+          "math_feasibility": "中等偏低：均匀 1+sλ 在 HL 点精确抵消，但 4R（ω=2,3 残差）与 U/2（Ω≥6 六因子无扭转和）支集分离，在 M>2.03 强制落入例外集后尚无联合负反馈控制两者同向超额，0.09 净余量极窄。",
+          "engineering_feasibility": "中：可先在例外外或带权模型下检验非均匀分秩扭转（仅扰动 ω=2,3 保持 Ω≥6）与有限中心上 (4R, U/2) 的经验相关性，但无法直接替代逐偶证明。"
         }
       },
       "boosted_card_ids": [],
@@ -7325,7 +7333,7 @@
         }
       ],
       "created_at": "2027-01-01T15:15:54Z",
-      "last_activity_at": "2027-01-01T16:24:33Z",
+      "last_activity_at": "2027-01-01T16:26:31Z",
       "explorers": []
     }
   ]
