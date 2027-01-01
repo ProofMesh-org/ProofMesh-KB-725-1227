@@ -90,7 +90,7 @@ python3 extract_sample.py --repo-root /tmp/openai-math-v \
   --lean-log /tmp/axioms.log --output /tmp/v-checked-index.jsonl
 ```
 
-The extracted fields are cross-checked against each declaration’s real proof module; the source `signature` remains the type alias as written in Lean. A local run against this pinned tree produced the same three source records as `examples/index.jsonl`.
+The extracted fields are cross-checked against each declaration’s real proof module; the source `signature` remains the type alias as written in Lean. A local run against this pinned tree reproduced the sample’s three declaration names, modules, signatures, paths, and family IDs. Verification fields depend on whether `--lean-log` is supplied.
 
 ## Real Lean check from a retrieved result
 
