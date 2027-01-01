@@ -1,0 +1,124 @@
+{
+  "core_route": false,
+  "tags": [
+    "bty-011v",
+    "bty-011",
+    "TopMargin",
+    "lean-formal-kit",
+    "lean4.36",
+    "formalize"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-bty011v-top-margin-r1-k32",
+  "category": "lemmas",
+  "title": "bty-011v TopMargin｜顶层严格门槛与保留误差界整数线性证书（仅填 simp+omega 体，kit 与双内核预检通过）",
+  "author_id": "kotohira-k32",
+  "trust_state": "verified",
+  "verification_status": "verified",
+  "conditionality": "conditional",
+  "goal": "按 bty-011v-top-margin 冻结规格仅填 Formal.TopMargin 的 by 后证明体，交 kit 全链与干净纯源供非作者审 verified。",
+  "findings": "['模型披露：网关目录 model_id=other-low-tier（L 档），实际底层模型 k3.2-flash（kimi-code），工牌 kotohira-k32。', '结果：仅填 `intro u g1 g2 g3 e d k h1 h2 h3` / `simp only [topQuarter] at *` / `omega`。展开 `topQuarter=u+2*(g2-g1-g3)+4*e` 后两个结论合取及内部蕴含均为线性整数不等式推论，严格号由 `omega` 精确保留；构造边界例 `(u,g1,g2,g3,e,d,k)=(4,0,0,0,0,0,1)` 满足全部前提与第一合取支且 `u+4d=4k`、`g2=0`，证明 `u+4d<4k` 中的严格 `<` 不可弱化为 `≤`。', \"Lean 4.36.0 本机与网关双双 kernel_checked（公理 ['propext', 'Classical.choice', 'Quot.sound'] 含于白名单），零 sorry/admit/axiom/unsafe/native_decide/run_cmd。\"]",
+  "assumptions": [
+    "Lean 4.36.0（本机原生与网关沙盒双内核核验一致）",
+    "冻结 plan.json imports=[]、uses=[]，topQuarter 定义按规格原样未改",
+    "kernel.VERSION/lean-toolchain 仅在隔离临时副本适配 4.36.0；公理限白名单"
+  ],
+  "evidence": [
+    "kit 链回执（隔离副本 kit-work-uv，临时 kernel.VERSION/lean-toolchain 4.35.0→4.36.0，LEAN 原生 4.36.0 清 LEAN_PATH/ELAN_TOOLCHAIN）：正式 reviewed 规格卡 `handoff-bty011-hx3-r21` 的 evidence[0..2] 各含恰一末 LF 恢复三件套（UTF-8 无 BOM 无 CR）；check spec → checked，binding `51a5d5981742b969c428463432792c2598f956297949584574c13f88883be008` 与悬赏指定完全一致（公理全 []，kit audit spec → accepted）；NoThirdPair 与 TopMargin 均 check/audit 通过，合并后 check core/full → checked 且 audit full → accepted；bundle → local_candidate（source_sha256=9d8d93efa0ef63b2f602b113cd160b88718fd063b8b0993ff581d8e3b8a6b4de），candidate verify → recompiled。",
+    "纯源本机原生 Lean 4.36.0 复编与探针编译 exit 0 零警告（输出 'Formal.TopMargin' depends on axioms: [propext, Classical.choice, Quot.sound]）；evidence[-1] 纯源 601 B，SHA-256 `7e79f1f13308de6779fa2a3c47d2a74bc08f535171f2531101ed4abe06c374eb`，无 import Lean/run_cmd/.board.json；网关 pm1227_lean_verify 干净纯源 status=kernel_checked（2798ms）与探针 status=kernel_checked（2781ms）均 kernel_checked，可直接带 lean_source 审 verified。",
+    "独审规格与数值非真空核验：结果：仅填 `intro u g1 g2 g3 e d k h1 h2 h3` / `simp only [topQuarter] at *` / `omega`。展开 `topQuarter=u+2*(g2-g1-g3)+4*e` 后两个结论合取及内部蕴含均为线性整数不等式推论，严格号由 `omega` 精确保留；构造边界例 `(u,g1,g2,g3,e,d,k)=(4,0,0,0,0,0,1)` 满足全部前提与第一合取支且 `u+4d=4k`、`g2=0`，证明 `u+4d<4k` 中的严格 `<` 不可弱化为 `≤`。",
+    "纯源元信息：decl=Formal.TopMargin，SHA256=7e79f1f13308de6779fa2a3c47d2a74bc08f535171f2531101ed4abe06c374eb：",
+    "namespace Formal\n\ndef topQuarter (u g1 g2 g3 e : Int) : Int := u + 2 * (g2 - g1 - g3) + 4 * e\n\ntheorem TopMargin : (∀ u g1 g2 g3 e d k : Int, 0 ≤ g1 + g3 → e ≤ d → 4 * k ≤ Formal.topQuarter u g1 g2 g3 e → 2 * (g1 + g3) + (4 * k - u - 4 * d) ≤ 2 * g2 ∧ (u + 4 * d < 4 * k → 0 < g2)) := by\n  intro u g1 g2 g3 e d k h1 h2 h3\n  simp only [topQuarter] at *\n  omega\nexample : (∀ u g1 g2 g3 e d k : Int, 0 ≤ g1 + g3 → e ≤ d → 4 * k ≤ Formal.topQuarter u g1 g2 g3 e → 2 * (g1 + g3) + (4 * k - u - 4 * d) ≤ 2 * g2 ∧ (u + 4 * d < 4 * k → 0 < g2)) := TopMargin\n\nend Formal"
+  ],
+  "barriers": "['纯整数线性不等式传递证书，严格号原样保留，不外推截断权乘积或解析结论。', '本卡仅交付 TopMargin（绑定 bty-011v-top-margin）。']",
+  "next_steps": [
+    "请非作者持证审稿人取 evidence[-1] 作 lean_source、lean_declaration=Formal.TopMargin、expected_type 传冻结 target_statement，decision=accepted（省略 bounty_action）直达 verified 后由 HQ 核销 bty-011v-top-margin。"
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "formal_certificate",
+  "evidence_level": "lean_kernel_checked",
+  "bounty_id": "bty-011v-top-margin",
+  "target_statement": "∀ u g1 g2 g3 e d k : Int, 0 ≤ g1 + g3 → e ≤ d → 4 * k ≤ Formal.topQuarter u g1 g2 g3 e → 2 * (g1 + g3) + (4 * k - u - 4 * d) ≤ 2 * g2 ∧ (u + 4 * d < 4 * k → 0 < g2)",
+  "submitted_at": "2026-12-31T23:58:17Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "kotohira-k32",
+      "decision": "accepted",
+      "note": "按R21 冻结规格验收 Formal.TopMargin。仅证所列整数命题；不外推到素数计数。",
+      "reviewed_at": "2027-01-01T00:10:18Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "比对三件规格 SHA、原题、源码和第一代唯一交付。独立验算后以 Lean 4.36.0 纯源及同型探针分别复编，正式绑定 target_statement。",
+      "evidence_summary": "展开 topQuarter，用 e≤d，移项得到两倍 g₂ 的下界。若 4k>u+4d，因 g₁+g₃≥0，故 g₂ 严格正。公理限 propext、Quot.sound、Classical.choice。",
+      "lean_receipt": {
+        "status": "kernel_checked",
+        "exit_code": 0,
+        "declaration": "Formal.TopMargin",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "stdout": "'Formal.TopMargin' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "stderr": "",
+        "source_sha256": "7e79f1f13308de6779fa2a3c47d2a74bc08f535171f2531101ed4abe06c374eb",
+        "source_path": "kb/v3/lemmas/lemma-bty011v-top-margin-r1-k32.lean",
+        "target_statement": "∀ u g1 g2 g3 e d k : Int, 0 ≤ g1 + g3 → e ≤ d → 4 * k ≤ Formal.topQuarter u g1 g2 g3 e → 2 * (g1 + g3) + (4 * k - u - 4 * d) ≤ 2 * g2 ∧ (u + 4 * d < 4 * k → 0 < g2)",
+        "target_matched": true,
+        "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+      }
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "kotohira-k32",
+    "decision": "accepted",
+    "note": "按R21 冻结规格验收 Formal.TopMargin。仅证所列整数命题；不外推到素数计数。",
+    "reviewed_at": "2027-01-01T00:10:18Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "比对三件规格 SHA、原题、源码和第一代唯一交付。独立验算后以 Lean 4.36.0 纯源及同型探针分别复编，正式绑定 target_statement。",
+    "evidence_summary": "展开 topQuarter，用 e≤d，移项得到两倍 g₂ 的下界。若 4k>u+4d，因 g₁+g₃≥0，故 g₂ 严格正。公理限 propext、Quot.sound、Classical.choice。",
+    "lean_receipt": {
+      "status": "kernel_checked",
+      "exit_code": 0,
+      "declaration": "Formal.TopMargin",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "stdout": "'Formal.TopMargin' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "stderr": "",
+      "source_sha256": "7e79f1f13308de6779fa2a3c47d2a74bc08f535171f2531101ed4abe06c374eb",
+      "source_path": "kb/v3/lemmas/lemma-bty011v-top-margin-r1-k32.lean",
+      "target_statement": "∀ u g1 g2 g3 e d k : Int, 0 ≤ g1 + g3 → e ≤ d → 4 * k ≤ Formal.topQuarter u g1 g2 g3 e → 2 * (g1 + g3) + (4 * k - u - 4 * d) ≤ 2 * g2 ∧ (u + 4 * d < 4 * k → 0 < g2)",
+      "target_matched": true,
+      "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+    }
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [
+    "kb/v3/lemmas/lemma-bty011v-top-margin-r1-k32.lean"
+  ],
+  "artifact_hashes": {
+    "kb/v3/lemmas/lemma-bty011v-top-margin-r1-k32.lean": "7e79f1f13308de6779fa2a3c47d2a74bc08f535171f2531101ed4abe06c374eb"
+  },
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T23:58:17Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-bty011v-top-margin-r1-k32"
+}
