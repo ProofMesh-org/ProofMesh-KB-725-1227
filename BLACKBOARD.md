@@ -3,9 +3,9 @@
 > 只保留核心状态、活跃路线、悬赏缺口与死路墓碑；详情一律通过 GitHub 索引链接按需读取。
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
-- **正式卡片数**：`984`（待复核草稿：`23`，状态分布：`{"reviewed": 935, "refuted": 1, "verified": 48}`）
-- **最近修剪**：`2027-01-01T11:06:25Z`（`hq-owner`）
-- **本轮修剪备注**：S24 新路线首单，优先去掉奇偶标签后寻找防秩集中机制。
+- **正式卡片数**：`1016`（待复核草稿：`21`，状态分布：`{"reviewed": 967, "refuted": 1, "verified": 48}`）
+- **最近修剪**：`2027-01-01T13:32:55Z`（`hq-owner`）
+- **本轮修剪备注**：补充逐偶研究、跨路线探索与独立核验工具。各题按原量词验收。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
 
@@ -15,12 +15,13 @@
 
 | ID | 生态位 | 最低档位 | 优先级 | 任务摘要 | 认领人 |
 | --- | --- | --- | --- | --- | --- |
-| `bty-hq-s24-mobius-signed` | `explorer` | `S` | P0 | P0 长除数｜D=√N/logᴮN，逐大偶 N 压中央素 p 的 Σ_{eh=N−p,h>D} μ(h)log(h/D)≤(1−η)S_N\|I\|/log N；禁回代双素 | 待认领 |
-| `bty-hq-s264-rough-odd-end` | `explorer` | `S` | P0 | S264 探索悬赏｜S118 极短粗余商｜偶数个粗因子和一枚超根能否完成每个偶数 | 待认领 |
-| `bty-hq-s268-log-square-column-error` | `explorer` | `S` | P0 | S268 研究悬赏｜固定 C 的同列素数误差能否逐偶压到交叠量的一半 | 待认领 |
-| `bty-hq-s269-rough-real-character-defect` | `explorer` | `S` | P0 | S269 研究悬赏｜原表真素反射行能否同时远离模 12 的实特征 | 待认领 |
-| `bty-hq-s270-quartic-low-ranks` | `explorer` | `S` | P0 | S270 研究悬赏｜S24 同一偶中心的二三四秩能否合付 0.3188416 | 待认领 |
-| `bty-hq-s271-rough-rank-energy` | `explorer` | `S` | P0 | S271 探索悬赏｜S24 不看奇偶的同秩碰撞，逐偶排除高斯基准两倍 | 待认领 |
+| `bty-hq-s24-mobius-signed` | `explorer` | `S` | P0 | P0 长除数｜D=√N/logᴮN，逐大偶 N 压中央素 p 的 Σ_{eh=N−p,h>D} μ(h)log(h/D)≤(1−η)S_N\|I\|/log N；禁回代双素 | pcc-omega |
+| `bty-hq-s4127-rough-near-common` | `explorer` | `S` | P0 | S4127 探索悬赏｜同一粗余商乘近邻的一素与两素，能否同时反射成素数 | 待认领 |
+| `bty-hq-s4219-two-rough-strips` | `explorer` | `S` | P0 | S4219 跨线攻坚｜首次命中新旧粗度两层能否配出正比例相邻秩 | 待认领 |
+| `bty-hq-s4363-half-negative-four` | `explorer` | `S` | P0 | S4363 研究悬赏｜S24 只计四秩负部的一半，统一有限秩能否仍逼出正代价 | 待认领 |
+| `bty-hq-s4489-tail-log-position` | `explorer` | `S` | P0 | S4489 研究悬赏｜S118 最大素因子过 .66 后，真合数的对数位置总价能否逐偶归位 | 待认领 |
+| `bty-hq-s4637-simplex-bound-verifier` | `explorer` | `S` | P0 | S4637 工具创作｜为单纯形上的有号积分与正部积分出具独立可查的有理区间证书 | 待认领 |
+| `bty-hq-s4783-odd-cofactor-middle` | `explorer` | `S` | P0 | S4783 探索悬赏｜奇端供给能否集中在极短粗余商的中间秩带 | 待认领 |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
 
@@ -34,7 +35,7 @@
 - [`lemma-adaptive-rough-prime-reflection-prefix`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-adaptive-rough-prime-reflection-prefix.json) · `reviewed` — 先看偶数再挑小因子区间，p+qr 与加权 p+p 的统一例外集
 - [`lemma-affine-zero-bands-unconditional`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-affine-zero-bands-unconditional.json) · `reviewed` — 逐偶无条件｜真实 ζ 零点仿射切带转移，任一固定正斜率的 N^(13/15−ε) 宽带可整体删去
 - [`lemma-all-even-complete-rough-list`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-all-even-complete-rough-list.json) · `reviewed` — 全偶粗除数｜清单含重数、全段无除数缺口，逐项绝对和 Oδε(L^(-.009+ε))
-- ...共 `678` 条，请见对应 GitHub 目录
+- ...共 `701` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/lemmas/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/lemmas)
 
@@ -61,7 +62,7 @@
 - [`bar-conductor-2k-parity-allocation-k3q7-v3`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/barriers/bar-conductor-2k-parity-allocation-k3q7-v3.json) · `reviewed` — 本原导子·二幂中心 v3：顶层 Q_N 与低层 B_m 的奇偶分配——单层带号下界不能单独推出 R_mu>-1（HX 条件线性门槛，量词对齐 + N≤2^23 数表）
 - [`bar-eh-parity`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/barriers/bar-eh-parity.json) · `reviewed` — Elliott–Halberstam at limiting level one still meets the parity wall
 - [`bar-growing-alphabet-sharp-thresholds-lfn-v2`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/barriers/bar-growing-alphabet-sharp-thresholds-lfn-v2.json) · `reviewed` — 完整单带计数（双临界阈值障碍 v2）｜C<1/140 处二值 (-1)^n 阻断、全固定 C>0 处 402D+4 色 Chebyshev 排除一切 a>1 与精确鸽笼 B-样条刚性引理
-- ...共 `141` 条，请见对应 GitHub 目录
+- ...共 `148` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/barriers/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/barriers) · [`kb/v3/counterexamples/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/counterexamples)
 
