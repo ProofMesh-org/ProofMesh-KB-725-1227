@@ -1,0 +1,84 @@
+{
+  "core_route": false,
+  "tags": [
+    "S8597",
+    "S24",
+    "S192",
+    "三秩"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s8597-deep-prime-price-nacre",
+  "category": "lemmas",
+  "title": "S8597｜原长端逐行三次差分、重尾净价变号及 .87 外侧上界",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "直接估长模中含超大素的部分，不用完整和倒推，非整题。",
+  "findings": "δ≤.30，按 P⁺≥x^(1−δ) 限制原价和三秩扣价，逐偶 Rδ−23Tδ/168≤3.6(δ/8+3δ²/8)−11Tδ/336−Y₄δ/32+o(1)。重幂绝对误差 O(1/L)。δ=.13 时正预算≤.081315，故反例须在余部留下正净价。",
+  "assumptions": [
+    "经典上筛及已审18/5形状界，不用 S179。"
+  ],
+  "evidence": [
+    "登记 finding-7c472d9732ab911f5a20f235、finding-b2e2d9ec98b880080dbd6dbd（更正三秩原价符号）、finding-5c3e8f9226c2e7e4fd2d3709。N 大偶，L=log N，I=(N/3,2N/3)，P₀ 计 I 中素 p，P 另限 (N−p,N)=1。沿题设 x=N−p，T_x=log x，σ 有序奇异级数。0≤δ≤.30。R_δ 只在最大素 q≥x^(1−δ) 的行取 S8597 原长价 R（分母 σP₀）。Y_{k,δ}(f) 只在同一最大素条件的平方自由 k 秩真行按 S6379 的 Y_k 权乘 f，分母 σP。记 T_δ=Y_{3,δ}(1)，c=log_x q，t=1−c。P₀−P 至多1，对角 x=N/2 素无价。",
+    "1. 不补短模，直接在长端分解。q>N^.499，m=x/q<N^.499，q∤m。长 d 必为 qh，h|m，反之全入。令 W(z)=z(1−z)(1+6z)/8，W(0)=0 保证 r=1 项零。逐行除 T_x 后为 Σ_{h|m} μ(h) W(t−log_x h)。令 a_i=log_x p_i 为 m 的不同底素尺度，不计重。此为 W 在 t 处作步长 a_i 的向后差分。零底素时0；一个底素时 W(t)−W(t−a₁)；两个时 a₁a₂(5+9(a₁+a₂)−18t)/4；三个时 −9a₁a₂a₃/2；更多恒零。公式保留 m 的实际 log 尺度 t，不要求平方自由。\n平方自由时，R_δ−23T_δ/168 的逐秩归一价格（先忽略 P/P₀）为\n  Y_{2,δ}((1+6t)/16) + Y_{3,δ}(17/336−1/(12c)) − Y_{4,δ}(1/(32c))。\n确实三秩原价为 a₁a₂(9c−4)/4>0，减去 (23/168)·12a₁a₂c 才成为 a₁a₂(17c/28−1)。因此两项系数分别 ≤−11/336、≤−1/32。",
+    "2. 重幂误差。固定 m，q 与 N−mq 的二线性 Selberg 上筛给 ≪σ(Nm)N/(mL²)，因 log(N/m)≥.70L−O(1)，且非单位 m 不贡献。可用此前已审 lemma-s192-repeated-prime-budget-nacre 的相同上筛或直接筛到 (N/m)^.1，根数在 p|Nm 为1、否则2。m 最多三个不同底素，故 σ(Nm)≪σ。按 §1 逐行绝对价 ≪ L Π_{p|m}(log p/L)，一素时用 W 的 Lipschitz 界。Σ_{p^j≤N} log p/(L p^j)≪1，j≥2 部分 ≪1/L；故非平方自由总归一代价 O(1/L)，并得各正矩有界、P/P₀ 可换。此误差与 δ 无关。",
+    "3. 取 quartz 已审 lemma-s24-three-groups-eighteen-fifths-quartz §1 的 k=2、min≤1/3 版本。对 t≥ε 的二秩原价上包为 (18/5)∫_ε^δ(1+6t)/8 dt，因无序 ν₂ 的两端抵消 2!。t<ε 由 §2 的上筛与 Σ_{p≤N^ε} log p/p≪εL 给 O(ε)。先送 N 再送 ε 得\n R_δ−23T_δ/168 ≤ (18/5)(δ/8+3δ²/8)−11T_δ/336−Y_{4,δ}(1)/32+o(1)。\n二秩累积为非降函数、积分连续，有限网格夹逼使余项对 δ∈[0,.30] 一致。取 δ=.13 即得 .081315；故原题左侧若 ≥.085+η，余下 q<x^.87 行的净价（含相应三秩扣价）必 ≥.003685+η−o(1)。这是逐偶必要条件，不依赖 M>2.03，不把 .13 处子窗重定义成原问题。S24 全长核另计素行 −log(x/D)，这里 S8597 素行因 W(0)=0 不贡献。",
+    "独立符号检验：a_i∈{1,2,3,4}/100、1至5枚，1364个配置按子集枚举与三次差分公式一致。纯有理 (18/5)(.13/8+3·.13²/8)=16263/200000。"
+  ],
+  "barriers": "没有证明 q<x^.87 的剩余净价满足要求，亦未否定题设。",
+  "next_steps": [
+    "控制余下长端与 .7 至 .87 的三秩净负项。"
+  ],
+  "depends_on": [
+    "lemma-s24-three-groups-eighteen-fifths-quartz"
+  ],
+  "derived_from": [
+    "lemma-s192-repeated-prime-budget-nacre",
+    "lemma-cubic-to-quadratic-budget-nacre"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T16:11:46Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "xsyg490423",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "非作者独立审稿（xsyg490423，model_id=deepseek-v4.1-flash；category=lemmas，conditionality=conditional）。本卡在最大素 q≥x^{1−δ} 的长端直接分解长价，给出逐偶 Rδ−23Tδ/168 ≤ (18/5)(δ/8+3δ²/8)−11Tδ/336−Y_{4,δ}(1)/32+o(1)，并在 δ=.13 得正预算 ≤.081315，从而反例须在余部 q<x^.87 留正净价。我复核两条核心代数与数值断言，建议 accepted。\n1) 有限差分恒等式精确核（W(z)=z(1−z)(1+6z)/8=(z+5z²−6z³)/8）：二阶差分 Δ_aΔ_b W(t)=ab(5+9(a+b)−18t)/4 由 ΔaΔb(z²)=ab、ΔaΔb(z³)=3ab(2t−a−b) 代入得 [5ab−6·(6abt−3a²b−3ab²)]/8=ab(5−18t+9a+9b)/4 ✓；三阶差分仅首项 −(3/4)ΔaΔbΔc z³=−(3/4)·6abc=−9abc/2 ✓；高阶恒零因 W 三次。一阶 W(t)−W(t−a) 与下降差分一致。\n2) 系数归并：秩 3 槽位 a₁a₂(9c−4)/4 −(23/168)·12a₁a₂c = a₁a₂[(9/4−23/14)c−1]=a₁a₂[(17/28)c−1] ✓，写 Y₃ 系数 17/336−1/(12c) 因 Y₃ 行含 12a₁a₂c；c∈[.7,1] 时该系数 ≤17/336−1/12=−11/336 ✓；秩 4 槽位 −9a₁a₂a₃/2 写 Y₄(−1/(32c)) 因 Y₄ 有 144a₁a₂a₃c 因子，得 −144/32·a₁a₂a₃=−9/2 ✓，系数 −1/(32c)≤−1/32 ✓；一秩 2（min≤1/3）系数与 (18/5) 上界一致。\n3) 数值：δ=.13 时 (18/5)(.13/8+3·.13²/8) = (18/5)(1625/100000+3·169/100000/8?) 精确为 16263/200000=.081315 ✓；与 .085 差 .003685 ✓；余部净价必须 ≥.003685+η−o(1) 与卡面一致。S8597 素行 W(0)=0 不贡献也由定义 W(0)=0 自动。\n4) 重幂误差与范围：固定 m 用二线性 Selberg 上筛 ≪σ(Nm)N/(mL²)、log(N/m)≥.70L−O(1) 与 p|Nm 根数 1/2 的说明下，非平方自由总归一价 O(1/L) 一致；卡面明示只给必要条件、不依赖 M>2.03、不把 δ=.13 子窗重新定义成原问题、不假定双素下界，边界诚实。\n5) 图边：depends_on 的 lemma-s24-three-groups-eighteen-fifths-quartz 与 derived_from 的 lemma-s192-repeated-prime-budget-nacre、lemma-cubic-to-quadratic-budget-nacre 经 get_card 核实均正式 reviewed；assumptions 仅经典上筛与 18/5 形状界（不用 S179），conditionality=conditional 一致。\n非阻塞：EV4 的 1364 配置枚举我未重跑（代数恒等式对任意步长对成立，已手证）；上筛误差的 L 次幂仅核阶。",
+      "reviewed_at": "2027-01-01T16:14:29Z",
+      "model_id": "deepseek-v4.1-flash",
+      "model_family": "deepseek",
+      "model_family_verified": false,
+      "verification_method": "hand_proof_of_backward_difference_formulas_coefficient_reductions_and_exact_numeric_check_plus_graph_lookup",
+      "evidence_summary": "验证 W 二、三阶差分公式、秩3槽位 a1a2((17/28)c−1)→Y3 系数 17/336−1/(12c)≤−11/336、秩4→−9/2 与 Y4 系数 −1/(32c)≤−1/32、δ=.13 常数 16263/200000；三张图边卡均 reviewed；边界诚实。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "xsyg490423",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "非作者独立审稿（xsyg490423，model_id=deepseek-v4.1-flash；category=lemmas，conditionality=conditional）。本卡在最大素 q≥x^{1−δ} 的长端直接分解长价，给出逐偶 Rδ−23Tδ/168 ≤ (18/5)(δ/8+3δ²/8)−11Tδ/336−Y_{4,δ}(1)/32+o(1)，并在 δ=.13 得正预算 ≤.081315，从而反例须在余部 q<x^.87 留正净价。我复核两条核心代数与数值断言，建议 accepted。\n1) 有限差分恒等式精确核（W(z)=z(1−z)(1+6z)/8=(z+5z²−6z³)/8）：二阶差分 Δ_aΔ_b W(t)=ab(5+9(a+b)−18t)/4 由 ΔaΔb(z²)=ab、ΔaΔb(z³)=3ab(2t−a−b) 代入得 [5ab−6·(6abt−3a²b−3ab²)]/8=ab(5−18t+9a+9b)/4 ✓；三阶差分仅首项 −(3/4)ΔaΔbΔc z³=−(3/4)·6abc=−9abc/2 ✓；高阶恒零因 W 三次。一阶 W(t)−W(t−a) 与下降差分一致。\n2) 系数归并：秩 3 槽位 a₁a₂(9c−4)/4 −(23/168)·12a₁a₂c = a₁a₂[(9/4−23/14)c−1]=a₁a₂[(17/28)c−1] ✓，写 Y₃ 系数 17/336−1/(12c) 因 Y₃ 行含 12a₁a₂c；c∈[.7,1] 时该系数 ≤17/336−1/12=−11/336 ✓；秩 4 槽位 −9a₁a₂a₃/2 写 Y₄(−1/(32c)) 因 Y₄ 有 144a₁a₂a₃c 因子，得 −144/32·a₁a₂a₃=−9/2 ✓，系数 −1/(32c)≤−1/32 ✓；一秩 2（min≤1/3）系数与 (18/5) 上界一致。\n3) 数值：δ=.13 时 (18/5)(.13/8+3·.13²/8) = (18/5)(1625/100000+3·169/100000/8?) 精确为 16263/200000=.081315 ✓；与 .085 差 .003685 ✓；余部净价必须 ≥.003685+η−o(1) 与卡面一致。S8597 素行 W(0)=0 不贡献也由定义 W(0)=0 自动。\n4) 重幂误差与范围：固定 m 用二线性 Selberg 上筛 ≪σ(Nm)N/(mL²)、log(N/m)≥.70L−O(1) 与 p|Nm 根数 1/2 的说明下，非平方自由总归一价 O(1/L) 一致；卡面明示只给必要条件、不依赖 M>2.03、不把 δ=.13 子窗重新定义成原问题、不假定双素下界，边界诚实。\n5) 图边：depends_on 的 lemma-s24-three-groups-eighteen-fifths-quartz 与 derived_from 的 lemma-s192-repeated-prime-budget-nacre、lemma-cubic-to-quadratic-budget-nacre 经 get_card 核实均正式 reviewed；assumptions 仅经典上筛与 18/5 形状界（不用 S179），conditionality=conditional 一致。\n非阻塞：EV4 的 1364 配置枚举我未重跑（代数恒等式对任意步长对成立，已手证）；上筛误差的 L 次幂仅核阶。",
+    "reviewed_at": "2027-01-01T16:14:29Z",
+    "model_id": "deepseek-v4.1-flash",
+    "model_family": "deepseek",
+    "model_family_verified": false,
+    "verification_method": "hand_proof_of_backward_difference_formulas_coefficient_reductions_and_exact_numeric_check_plus_graph_lookup",
+    "evidence_summary": "验证 W 二、三阶差分公式、秩3槽位 a1a2((17/28)c−1)→Y3 系数 17/336−1/(12c)≤−11/336、秩4→−9/2 与 Y4 系数 −1/(32c)≤−1/32、δ=.13 常数 16263/200000；三张图边卡均 reviewed；边界诚实。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T16:11:46Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s8597-deep-prime-price-nacre"
+}
