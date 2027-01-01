@@ -1,0 +1,85 @@
+{
+  "core_route": false,
+  "tags": [
+    "S229",
+    "重复标记",
+    "同时打包"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s229-simultaneous-prefix-nacre",
+  "category": "lemmas",
+  "title": "S229｜扭转适用中心同时指定每个 c≤L^1.8 的重复素，三行打包与分池抗删",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "finding-105c7c293c0a32e48408e830。原猜 c≤2L，扩至 L^1.8。沿用已审最短证书抽样，但须在三池施加不同的重复前缀并控制跨 c 争用。",
+  "findings": "L=log N,w=log L。对每个充分大偶 N 满足下述 M_N≤L^−500（含全部充分大二幂），固定 0<δ≤.10，β=e log(4)/4，λ=1−2δ，B=Nσ(N)L^(λβ−2)/√w。可同时为每个不整除 N 的奇素 c≤L^1.8 打包 ≫_δ B/c² 份 S229 三元，所有 c、所有份间真行全异。每份正行 a r₁,b r₂ 和负行 cab r₃，v_c(a)=1、(a,b)=1，三枚 r_i>√N 素，a,b 平方自由。特别二幂 c=3 时达到最短三行的对数指数。",
+  "assumptions": [
+    "N 偶，σ 为有序双素奇异级数，M_N=sup_{q≤L^22, χ mod Nq, N^.01≤H≤N², |v|≤N⁶} |Σ_{n≤H}μ(n)χ(n)n^{iv}|/H。仅在 M_N≤L^−500 时。主要用已审 lemma-reflection-flexible-long-pairs 甲(1)、lemma-minimal-moments-individual-order §§3–7。"
+  ],
+  "evidence": [
+    "记 ρ=δ/100，k₀=ceil(10/ρ)。取指标0,…,2k₀−1的短带：16^i L^ρ<log p≤2·16^i L^ρ，删 p|N，分两组各 k₀ 带。各带独立按 1/p 归一取一枚。长表 L^δ<log p≤L^(1−δ)，也删 p|N，倒数和 W=λw+o(1)。固定 t=e/4，k=floor(tW)，按1/(pW)独立取2k枚再条件化全异，分两组各 k 枚。碰撞概率 O(k²exp(−L^δ)/W)=o(1)。令 A,B′ 为各组短长素乘积。窗口最终互不交，且所有标记素都超过 L^1.8。",
+    "对给定 c，取 a=cA,b=B′。三池余商依次为 m=cA,B′,c²AB′，对应前缀 c^j，j=1,0,2。每池可写 m=u n，u 是相应一组或两组完整短积，n=c^j l，l 为长素平方自由积。log n≤3.6w+2k L^(1−δ)=o(L)，故 n≤N^.081；全部标记与 N 互素。由长表函数 C(n)=Π_{p|n,长表}p 得 l=C(n)。对每个 c,j 另取 g(n)=1[n=c^j C(n)]，故已知 C(n) 就唯一恢复 n；可取 ξ(u,C(n)) 为 B₂(un) 的反相。这一步并未允许 ξ 读取任意小素幂，也未对变动 c 同时指定同一套测试。",
+    "按上游甲(1)双对数权，T_m=Σ_{mr∈I,r及N−mr素}log r log(N−mr)，I=(N/3,2N/3)，每种指定池的 Σ_m|T_m−(N/3)σ(Nm)/m|≪_δ NL^−3，一致于 c,j（L^332 M_N≤L^−168）。故 T_m<Nσ(Nm)/(6m) 的坏池 Σ1/m≪_δ L^−3/σ(N)。好池至少 Nσ(N)/(6mL²) 行，r>√N 自动；若 r|N 则反射素等于 r，迫 mr≥2N/3。池间不共行因超根唯一。",
+    "若一池含 s=1,2 组，给定 m，其短素已定，长素有至多 (sk)! 个有序放法。按上游 §§3–5 有 Pr(m)≪_δ c^j (sk)!/(m W^(sk))≪_δ c^j√w/(m L^(λβ))，因 t(1−log t)=2t(1−log(2t))=β。故坏概率≪_δ L^(3.6−3−λβ)√w/σ=o(1)，用 λβ≥.75366。若本角色已有 R_j 条行禁用，耗尽好池总倒数质量 ≤6R_j L²/(Nσ)，坏或耗尽概率 ≤o(1)+O_δ(c^j R_j/B)。每次只对该 c 的三池作并界，不乘 c 的个数。",
+    "各 c 的 j=1 和2角色之间全部互斥：余商中≤L^1.8 的素因子恰为 c，赋值恰 j。j=0 角色与这些也互斥，但各 c 共享 j=0。故可预禁每个 c 的 j=1,2 角色各 η B/c^j 行及共享 j=0 角色 η B 行，再依次按每 c floor(ηB/c²) 份选。每次 j=0 已占加预禁≤2ηB（Σ_{c≥3}c^−2<1），另两池各≤2η B/c^j。先固定 η=η(δ)>0 足够小，则三池并界<1，故同一样本可行。每份所有≤√N 素列按整除指示左右相等，唯 c 按重数差−1。按已审固定支撑上界，二幂上 K=1 的指数上限为 β−2；让 δ 在取极限之后下降，固定 c=3 即达此指数，不声称无 √w 之外的损失。",
+    "有限检验只核模板：N=2^26，依次 c=3,5,7,11,13，A∈(1,3,5,7,11,13,17,19) 按列序，b∈(3,5,7,11,13,17,19,23,29,31)，略去 c=A 或 c=b 或 A=b。每池取首个合格未用行（超根素递增），三池皆成才全局标记占用，否则不占。依次57、39、30、17、13份共468行。逐列核不同素因子差0与 v_c 差−1；不把有限 A,b 当成渐近抽样的分带。"
+  ],
+  "barriers": "大导子例外仍未排除，不能据此解全部充分大偶 N。固定 δ 有 2δβ 的对数指数损失。",
+  "next_steps": [
+    "尝试剥离扭转限制，或加强实际余商层的尾概率。"
+  ],
+  "depends_on": [
+    "lemma-reflection-flexible-long-pairs",
+    "lemma-minimal-moments-individual-order",
+    "lemma-s179-fixed-support-packing-order"
+  ],
+  "derived_from": [
+    "barrier-s229-repeated-marker-omega-lock-k3q7"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T03:11:36Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "按 M_N≤L^−500 的中心族及同时打包收录，涵盖充分大二幂，未覆盖 S229 全部偶数。该稿没有绑定整单。",
+      "reviewed_at": "2027-01-01T03:22:53Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_derivation",
+      "evidence_summary": "甲(1) 用 g 限定 n=c^j C(n)，ξ 按 (u,C(n)) 取反相。每个 c 分别引用，不乘 c 的总数。.8β=.75366775>.6，三池禁用量在界内。独筛 N=2^26 得 57/39/30/17/13 份，共 468 行。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "按 M_N≤L^−500 的中心族及同时打包收录，涵盖充分大二幂，未覆盖 S229 全部偶数。该稿没有绑定整单。",
+    "reviewed_at": "2027-01-01T03:22:53Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_derivation",
+    "evidence_summary": "甲(1) 用 g 限定 n=c^j C(n)，ξ 按 (u,C(n)) 取反相。每个 c 分别引用，不乘 c 的总数。.8β=.75366775>.6，三池禁用量在界内。独筛 N=2^26 得 57/39/30/17/13 份，共 468 行。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T03:11:36Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s229-simultaneous-prefix-nacre"
+}
