@@ -752,6 +752,7 @@ def run_scan(args: argparse.Namespace) -> int:
     loaded_source_modules: set[str] = set()
     exact_targets_total = 0
     exact_target_verified = 0
+    generated_records_total = 0
     explicit_names = list(dict.fromkeys(args.name or []))
     unmatched_name_requests = 0
     if args.mode == "exact":
@@ -831,7 +832,7 @@ def run_scan(args: argparse.Namespace) -> int:
         for entry_module in modules:
             module_rows = [row for row in selected_candidates if row["import_module"] == entry_module]
             target_rows = [row for row in module_rows if row.get("name") and row.get("visibility") != "private"]
-            if not target_rows:
+            if not target_rows and not args.include_generated:
                 continue
             target_keys = {_record_id(row) for row in target_rows}
             exact_rows = [old for old in exact_rows if _record_id(old) not in target_keys]
@@ -873,8 +874,6 @@ def run_scan(args: argparse.Namespace) -> int:
                                            "expected_definition_module": row.get("module"),
                                            "actual_definition_module": result.get("module") if result else None,
                                            "name": row.get("name"), "diagnostic": result.get("error") if result else raw[-4000:]})
-        if exact_targets_total == 0 and not exact_failures:
-            exact_failures.append({"kind": "no_exact_targets", "scope": scope})
             if args.include_generated:
                 seen_generated: set[tuple[str, str]] = set()
                 for result in generated_results:
@@ -886,6 +885,7 @@ def run_scan(args: argparse.Namespace) -> int:
                     if key in seen_generated:
                         continue
                     seen_generated.add(key)
+                    generated_records_total += 1
                     fixture_source = args.repo == "fixture/demo" and args.revision == "fixture"
                     exact_rows.append({
                         "schema_version": 1, "repo": args.repo, "revision": args.revision,
@@ -903,6 +903,8 @@ def run_scan(args: argparse.Namespace) -> int:
                         "visibility": result.get("visibility", "public"), "declaration_kind": result["kind"],
                         "generated": True, "short_name": str(name).split(".")[-1],
                     })
+        if exact_targets_total == 0 and generated_records_total == 0 and not exact_failures:
+            exact_failures.append({"kind": "no_exact_targets", "scope": scope})
     candidate_count = 0
     private_candidate_count = 0
     if args.mode == "exact":
@@ -972,6 +974,7 @@ def run_scan(args: argparse.Namespace) -> int:
         "private_candidates_unresolved": private_candidate_count,
         "exact_modules_loaded": len(loaded_modules),
         "exact_verified_records": len([row for row in exact_rows if row.get("status") == "verified"]),
+        "generated_declarations_extracted": generated_records_total,
         "exact_target_declarations": exact_targets_total + unmatched_name_requests,
         "exact_target_declarations_extracted": exact_target_verified,
         "exact_module_coverage": (loaded_files / total_files if total_files else 0.0),
