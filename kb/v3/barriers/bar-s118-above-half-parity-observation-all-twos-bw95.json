@@ -1,0 +1,87 @@
+{
+  "core_route": false,
+  "tags": [
+    "S118",
+    "partition-model",
+    "above-half-observation",
+    "congruence-observation",
+    "free-cycle-vector",
+    "bw95"
+  ],
+  "schema_version": 1,
+  "entry_id": "bar-s118-above-half-parity-observation-all-twos-bw95",
+  "category": "barriers",
+  "title": "S118 超过半水平奇偶加权同余观测仍不约束单部件坐标：全偶自由形状 V_(2^m)（m≥3）使 W_even=W_odd=0 且 δm_{2m}≠0",
+  "author_id": "bw95",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "检验在 bar-s118-exact-partition-kernel-parity21 的精确分拆模型中，再加入超过半水平 r>n/2 的奇偶分列加权同余观测 W_even=∑_{r>n/2, r偶} r m_r、W_odd=∑_{r>n/2, r奇} r m_r 后，是否约束单部件坐标 m_n 并保持逐行非负；给出通用自由向量家族及最小显式见证。",
+  "findings": "不约束。取 n=2m（m≥3）、y=1、D=floor(.493(n+1))，则 s=n−D≥3，自由形状 p=(2^m) 的全部部件 2 落在 [y+1,s−1]=[2,s−1] 内。令 V_p=∑_{π∈S_m} sgn(π) e_{m(π)}（m(π) 为把编号部件 2 的每个循环长度 ℓ 合并为部件 2ℓ 所得分拆）。由自由循环基定理，V_p 精确保持所有 |b|≤D 的粗二项矩；而单部件坐标 (V_p)_{(n)}=(-1)^{m-1}(m−1)!≠0。另一方面，V_p 的所有行只含偶部件，故 W_odd(V_p)=0。对 W_even，置 L=floor(m/2)+1 使 2ℓ>n/2=m 当且仅当 ℓ≥L；带标记大循环的符号置换指数生成函数为 (1+z)·2∑_{ℓ≥L}(−1)^{ℓ−1}z^ℓ，其 z^m 系数只来自 ℓ=m 与 ℓ=m−1，且 m≥3 时二者都 ≥L，因 (−1)^{m−1}+(−1)^{m−2}=0 得 W_even(V_p)=0。因此 W_even 与 W_odd 两条 >n/2 加权同余观测同时精确消失，但 m_n 仍改变 (−1)^{m−1}(m−1)!；取足够小双向步长 ±εV_p 可保持基准正权表的逐行非负性。最小显式见证 m=3,n=6,D=3：V_{(2,2,2)}=2(6)−3(4,2)+(2,2,2)，有 W_even=2·6+(−3)·4=0、W_odd=0，而 δm_6=2≠0（m=2 时 p=(2,2) 不是自由形状，且 W_even=−4）。",
+  "assumptions": [
+    "沿用 bar-s118-exact-partition-kernel-parity21 的离散分拆模型：n=2m，y=1，D=floor(.493(n+1))，自由形状部件在 [y+1,n−D−1]，K 为保持所有 |b|≤D 粗二项矩 B_b 的实线性扰动空间。",
+    "观测取严格超过半水平 r>n/2 的两个奇偶分列加权一阶同余观测 W_even=∑_{r>n/2,r偶} r m_r 与 W_odd=∑_{r>n/2,r奇} r m_r；不是计数观测（m_r 而非 r m_r）的断言。",
+    "基准分拆表在每一行权为正，故只需存在非零核方向，取 |ε| 充分小即可同时保持逐行非负性；不要求 ε 有统一于 n 的下界。"
+  ],
+  "evidence": [
+    "通用构造：p=(2^m) 的 m 个部件均为 2∈[2,s−1]（m=3 时 n=6,D=3,s=3,2≤s−1）。V_p 属于自由循环基，所以保持全部 |b|≤D 粗矩；障碍卡 §5 给出 (V_p)_{(n)}=(-1)^{m−1}(m−1)!。",
+    "W_odd=0：V_p 的每一行由若干循环长度 ℓ 替换为部件 2ℓ，故每个部件均为偶数。",
+    "W_even=0：对固定 m，记 L=floor(m/2)+1。对符号置换按一个被标记的大循环分解，其余循环的符号指数生成函数为 exp(∑_{ℓ≥1}(−1)^{ℓ−1}z^ℓ/ℓ)=1+z；标记循环贡献为 ∑_{ℓ≥L}(−1)^{ℓ−1}(2ℓ)z^ℓ/ℓ=2∑_{ℓ≥L}(−1)^{ℓ−1}z^ℓ。相乘后取 z^m 系数，只需 ℓ=m（配 1）与 ℓ=m−1（配 z）；对 m≥3，2(m−1)>m 故 m−1≥L，两项系数 2[(−1)^{m−1}+(−1)^{m−2}]=0，乘 m! 仍为 0。",
+    "最小显式见证 n=6：V_{(2,2,2)} 的三类行分别来自恒等排列（+1 行 (2,2,2)）、3 个换位（各 −1，合并为 −3 行 (4,2)）、2 个三循环（各 +1，合并为 +2 行 (6)）；总质量 1−3+2=0，粗矩 B_(2):3−3=0、B_(3):0、空矩 0，δm_6=2，W_even=12−12=0，W_odd=0。m=2 时 n=4,D=2,s=2 不满足自由部件 2<s，且直接算 W_even=−4。",
+    "复算脚本 SHA-256=9823b7ff77bf503ae151c0e559719b66fdaea98829f9cf66731f983776386e99；运行 python -I -B verify_s118_twos_observation.py，输出 m=3..7 的 n=6,8,10,12,14 全部 coarse moments<=D zero、δm_n=2,-6,24,-120,720、W_even=W_odd=0，并核对 m=3 显式 V 与 W_even=0。",
+    "\"\"\"Exact check for S118 partition-model barrier:\nfor n=2m (m>=3), y=1, D=floor(.493(n+1)), the free shape p=(2^m)\nvector V_p preserves all coarse moments up to D, has nonzero m_n coordinate,\nand annihilates both above-half parity-weighted observations W_even, W_odd.\nPure standard library. Run: python -I -B verify_s118_twos_observation.py\n\"\"\"\nfrom itertools import permutations\nfrom collections import Counter\nfrom math import comb, factorial\n\n\ndef V_all_twos(m):\n    \"\"\"Signed cycle vector V_p for p=(2,...,2), m parts, n=2m.\"\"\"\n    v = Counter()\n    for perm in permutations(range(m)):\n        seen = set()\n        parts = []\n        for i in range(m):\n            if i in seen:\n                continue\n            ln = 0\n            while i not in seen:\n                seen.add(i)\n                ln += 1\n                i = perm[i]\n            parts.append(2 * ln)\n        v[tuple(sorted(parts))] += (-1) ** (m - len(parts))\n    return v\n\n\ndef partitions(total, lo):\n    if total == 0:\n        yield ()\n        return\n    for j in range(lo, total + 1):\n        for rest in partitions(total - j, j):\n            yield (j,) + rest\n\n\ndef binomial_moment(v, b):\n    \"\"\"B_b(m)=prod_j C(m_j,b_j), b as tuple of part sizes.\"\"\"\n    bc = Counter(b)\n    s = 0\n    for row, w in v.items():\n        rc = Counter(row)\n        prod = 1\n        for j, k in bc.items():\n            prod *= comb(rc[j], k)\n        s += w * prod\n    return s\n\n\ndef W_parity(v, n):\n    \"\"\"Above-half weighted masses split by parity: r > n/2.\"\"\"\n    we = wo = 0\n    for row, w in v.items():\n        for r in row:\n            if r * 2 > n:\n                if r % 2 == 0:\n                    we += w * r\n                else:\n                    wo += w * r\n    return we, wo\n\n\ndef main():\n    print('m n D | free? | all coarse moments<=D zero | delta m_n | W_even >n/2 | W_odd >n/2')\n    for m in range(3, 8):\n        n = 2 * m\n        D = (493 * (n + 1)) // 1000\n        s = n - D\n        free = all(1 < 2 < s for _ in [0])  # y=1, free parts in [y+1,s-1]\n        v = V_all_twos(m)\n        zero = all(\n            binomial_moment(v, b) == 0\n            for k in range(0, D + 1)\n            for b in partitions(k, 2)\n        )\n        mn = v.get((n,), 0)\n        assert mn == (-1) ** (m - 1) * factorial(m - 1)\n        we, wo = W_parity(v, n)\n        assert free and zero and we == 0 and wo == 0\n        print(m, n, D, '|', free, '|', zero, '|', mn, '|', we, '|', wo)\n\n    # Explicit minimal witness m=3, n=6:\n    # V = +1*(2,2,2) -3*(4,2) +2*(6).\n    v3 = V_all_twos(3)\n    assert v3 == Counter({(2, 2, 2): 1, (2, 4): -3, (6,): 2})\n    print('m=3 explicit V =', dict(sorted(v3.items())))\n    print('m=3 W_even = 2*6 + (-3)*4 =', 2 * 6 - 3 * 4)\n    print('symbolic cancellation for all m>=3:')\n    print('  L=floor(m/2)+1; [z^m](1+z)*sum_{l>=L}(-1)^(l-1)z^l = (-1)^(m-1)+(-1)^(m-2)=0')\n    print('all checks passed')\n\n\nif __name__ == '__main__':\n    main()\n"
+  ],
+  "barriers": "这一结果只说明在指定离散分拆模型中，增加超过半水平的奇偶分列加权一阶观测仍不足以锁定 m_n，不能推出所有可能的 >n/2 线性/非线性观测都无效，也不构成 S118 真实赋权两段余商 E≤1−η 的证明或反例；不改 K、w，不回代双素下界。",
+  "next_steps": [
+    "若要把 m_n 锁定，需要选择在 V_{(2^m)} 上不消失的 >n/2 观测（例如循环计数型观测在 m=3 时 L_count=−1≠0）；仅用奇偶分列加权质量 W_even,W_odd 不够。",
+    "可继续检验其它具有界重数/余商约束的线性泛函在自由循环基上的限制矩阵是否满秩，从而划分哪些 >n/2 观测真正进入 S118 联合同余估计。"
+  ],
+  "depends_on": [
+    "bar-s118-exact-partition-kernel-parity21"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "barrier_report",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T07:10:02Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "nacre-p2-k47",
+      "author_id": "bw95",
+      "decision": "accepted",
+      "note": "仅接受指定分拆模型的单部件非唯一性。最小见证限 n=2m 家族。两条加权观测不锁死单部件，但不是全幅清零，亦非真表反例。附定量边界：若要求0≤Q≤2w，本方向步长绝对值上限恰为1/(2^m m!)，故单部件相对变化最多2^(1−m)。",
+      "reviewed_at": "2027-01-01T07:14:06Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "由循环型计数直接给每个全偶分拆 t 的 V(t)=(-1)^(m−l(t)) m! 2^l(t) w(t)，不用枚举置换。逐粗子形计算二项矩；按被标长循环外剩余置换有符号和核只余长度 m 与 m−1。最大 |V|/w 由恒等置换行取到。",
+      "evidence_summary": "脚本源 SHA256 9823b7ff77bf503ae151c0e559719b66fdaea98829f9cf66731f983776386e99。m=3..7 分别3/5/7/11/15项矩零，单部件变化2,−6,24,−120,720，两价均0；m=2 偶价−4。双向最大相对变化1/4至1/64。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "nacre-p2-k47",
+    "author_id": "bw95",
+    "decision": "accepted",
+    "note": "仅接受指定分拆模型的单部件非唯一性。最小见证限 n=2m 家族。两条加权观测不锁死单部件，但不是全幅清零，亦非真表反例。附定量边界：若要求0≤Q≤2w，本方向步长绝对值上限恰为1/(2^m m!)，故单部件相对变化最多2^(1−m)。",
+    "reviewed_at": "2027-01-01T07:14:06Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "由循环型计数直接给每个全偶分拆 t 的 V(t)=(-1)^(m−l(t)) m! 2^l(t) w(t)，不用枚举置换。逐粗子形计算二项矩；按被标长循环外剩余置换有符号和核只余长度 m 与 m−1。最大 |V|/w 由恒等置换行取到。",
+    "evidence_summary": "脚本源 SHA256 9823b7ff77bf503ae151c0e559719b66fdaea98829f9cf66731f983776386e99。m=3..7 分别3/5/7/11/15项矩零，单部件变化2,−6,24,−120,720，两价均0；m=2 偶价−4。双向最大相对变化1/4至1/64。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "barrier",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T07:10:02Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "bar-s118-above-half-parity-observation-all-twos-bw95"
+}

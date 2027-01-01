@@ -1,0 +1,92 @@
+{
+  "core_route": false,
+  "tags": [
+    "S24",
+    "S73",
+    "几何尾",
+    "四阶矩",
+    "逐秩",
+    "两号"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s24-four-frequencies-sharp-both-quartz",
+  "category": "lemmas",
+  "title": "S24/S73 高偶秩两号分别精确为 Θβ((2√2/3)^k)，最大坐标可限任意固定 β>0",
+  "author_id": "quartz-2e1f247a",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "判别 S73 §5(c) 的两个候选底数，检验保留最大尺度帽后，高秩绝对尾有无更快的衰减。",
+  "findings": "原半点核、三次核的同一偶秩两号单纯形质量各为 Θβ((2√2/3)^k)，包括 β=1/3，故 k 次根是 0.942809…，排除 e log2/2。以 y=log(1/t₂) 分解，在 k/y 处于 (1/log2,1/log(3/2)) 任意固定紧子区间时，密度与 exp(−3y/2)(√2 y)^(k−4)/(k−4)! 同阶。频率限环后，四个频率只有两道配对窗会同时变窄，用分箱占有数的分数矩选出二阶、四阶矩都可用的事件。真行逐偶上界、固定秩例外外两号下界。",
+  "assumptions": [],
+  "evidence": [
+    "# 高偶秩两号的精确几何阶与第二小尺度",
+    "## 1. 定理\n\n登记 finding-1a429a2d05f97efa556a198d。S73（lemma-s73-deep-quotient-tail-k3q7c-v2 §5(c)）提出两个很接近的候选底数。本稿证明其中较大的 $2\\sqrt2/3$ 给出精确阶，任意固定的最大尺度上限都如此，而且在同一秩的两个符号上分别成立。\n\n在 $t_i>0,\\ \\sum_{i=1}^k t_i=1$ 上用 $d\\nu_k=dt_1\\cdots dt_{k-1}/(k!\\prod t_i)$。记 $t_A=\\sum_{i\\in A}t_i$，并令\n$$\n U=\\sum_A(-1)^{|A|}(1/2-t_A)_+,\\quad\n Q=\\sum_A(-1)^{|A|}(1/2-t_A)_+^3,\\quad F=3U-4Q,\\quad \\rho=2\\sqrt2/3 .\n$$\n$H=U$ 或 F。固定 $\\beta>0$，取任一符号。则随偶 k 趋于无穷，\n$$\n V_{k,H}^\\pm(\\beta)=\\int_{\\max t_i\\le\\beta}(\\pm H)_+\\,d\\nu_k\n                  \\asymp_\\beta \\rho^k.                                  \\tag{1}\n$$\n特别是 S73 的 $V_k(1/3)$ 有此阶。这里证明了 k 次根的极限，没有断言相邻偶秩之比收敛，也没有用隐常数去结算 H-tail 的数值预算。\n\n更精确地，令 a,b 分别为最小、第二小坐标，$y=\\log(1/b)$。把 (1) 对 y 分解，密度记作 $v_{k,H}^\\pm(y;\\beta)$。定义\n$$\n \\Phi_k(y)=e^{-3y/2}\\frac{(\\sqrt2\\,y)^{k-4}}{(k-4)!}.\n$$\n对任意固定紧区间 $T\\subset(1/\\log2,1/\\log(3/2))$，在 $k/y\\in T$ 且 k 充分大时\n$$\n v_{k,H}^\\pm(y;\\beta)\\asymp_{\\beta,T}\\Phi_k(y).                           \\tag{2}\n$$\n密度按下面先固定 b 的纤维积分取值。$3/2$ 在该开区间内，故只在 $|y-2k/3|\\le\\sqrt k$ 就有 (1) 的下界。下界还可要求 $1/2\\le a/b\\le2/3$。式 (1) 的上界已有 lemma-s24-integer-rank-localization 在真整数上的更强一致版本（对 U），其几何率沿用 lemma-s24-geometric-rank-tail-nacre。本稿给出独立的积分上界，重点是同阶下界。§7 写出真行的量词。",
+    "## 2. 上界\n\n写 $M=1-a-b,\\ h=(a+b)/2,\\ D(s)=\\min(a,(h-|s|)_+)$，余下坐标和为 M。两次差分得\n$$\n U=\\sum_{A\\subseteq[k]\\setminus\\{i_1,i_2\\}}(-1)^{|A|}D(M/2-t_A),             \\tag{3}\n$$\n其中 $i_1,i_2$ 是最小两枚坐标的下标。同一梯形恒等式见 lemma-s24-two-small-crossing-quartz §2。充分大 k 必有 $b\\le1/(k-1)<1/20$，故 D 非零时 $t_A(M-t_A)$ 有正下界。\n\n记 $g(s)=D(M/2-s)/(s(M-s))$，支撑外取零。将 $t_A(M-t_A)$ 展成一枚入选、一枚未选的有序坐标乘积之和。每项消去这两枚的倒数权，先合并其它坐标的交错和再取绝对值。对称性消去选择因子，和取最小两枚的 $k(k-1)$ 一起将阶乘化为 $n!$，$n=k-4$。固定 a,b 的绝对纤维积分（外权为 $da\\,db/(ab)$）至多\n$$\n \\frac1{n!}\\int_{[b,1]^n}\\int_0^1|\\Delta_{\\mathbf v}g(t)|dt\\prod_l\\frac{dv_l}{v_l},\n \\qquad \\Delta_{\\mathbf v}g(t)=\\sum_{B\\subseteq[n]}(-1)^{|B|}g(t+v_B).\n$$\n这里 t 为入选的一枚，另一枚由总和给出，其允许范围已放宽。\n\n对所有实频率有\n$$\n \\int_b^1|1-e^{i\\xi v}|^2\\frac{dv}v\\le 2y+C .\n$$\n因为 $\\int_b^1\\cos(\\xi v)dv/v$ 有一致下界，将 $|\\xi|v\\le1$ 部分丢掉，其余分部积分即可。Cauchy 与 Plancherel，连同 $\\|g\\|_2\\ll a\\sqrt b$，给出纤维上界\n$Ca\\sqrt b\\, y^{n/2}(2y+C)^{n/2}/n!$。积 a 后对所有 y 得\n$$\n v_{k,U}^\\pm(y;\\beta)\\ll e^{-3y/2}\\frac{(\\sqrt2\\,(y+C'))^n}{n!}.          \\tag{4}\n$$\n整个 y 轴积分至多常数倍 $\\rho^k$。在 (2) 的范围，$(1+C'/y)^n=O_T(1)$。",
+    "## 3. 对数均匀坐标的四频估计\n\n先证一个不含素数的引理。令 $n,K$ 为正整数，取独立 $w_l$ 在 $[1,2^K]$ 按 $dw/(wK\\log2)$ 分布。对 $1/2\\le r\\le2/3$，定义\n$$\n G_r(t)=\\min(r,((1+r)/2-|t|)_+),\\qquad\n Z(t)=\\sum_{B\\subseteq[n]}(-1)^{|B|}G_r(t-w_B).\n$$\n若 $\\alpha=n/K$ 限于 $(1,\\log2/\\log(3/2))$ 的固定紧子区间，存在常数 $C_0,c_0>0$，使\n$$\n \\mathbb E\\left[1_{\\sum w_l\\le C_0 2^K}\\int_{\\mathbb R}|Z(t)|dt\\right]\n            \\ge c_0\\,2^{(n+K)/2}.                                      \\tag{5}\n$$\n引理的要点是频率配对产生的两次窄窗大多可积。不能先在所有分箱上直接平均四阶矩。\n\n将 $[1,2^K]$ 按倍分成 K 箱。记第 l 箱枚数 $B_l$，$N_j=\\sum_{l\\le j} B_l$（$N_0=0$），$P_j=\\sum_{l>j}2^{j-l}B_l$。条件在标签各自归哪个箱，记条件期望 $\\mathbb E_B$。取固定非零实偶光滑函数 $\\psi$ 支撑于 $1\\le|\\xi|\\le2$，令 $\\widehat Y=\\psi\\widehat Z$，变换按 $e^{-it\\xi}$。有 $\\|Y\\|_1\\le C\\|Z\\|_1$。因 $G_r$ 是两区间指示函数卷积，$\\widehat G_r$ 在该频带有统一正下界。\n\n给定 w 属第 l 箱，$\\varphi_l(u)=\\mathbb E_B e^{-iwu}$ 满足\n$$\n |\\varphi_l(u)|\\le\\min(1,C2^{-l}/|u|).\n$$\n由分部积分即得。故 $1\\le|\\xi|\\le2$ 时 $\\mathbb E_B|1-e^{-i w\\xi}|^2\\ge 2\\exp(-C 2^{-l})$。这里只要对有限个小 l 用连续性和积分严格正。Plancherel 给\n$$\n \\mathbb E_B\\|Y\\|_2^2\\gg 2^n e^{-C P_0}.                                \\tag{6}\n$$\n\n四阶矩在 $\\xi_1+\\xi_2+\\xi_3+\\xi_4=0$ 上展开，四个频率都在上述频带。对一枚第 l 箱的 w，四个差分乘子相乘再作条件期望，空集和全集给 2，单项与三项合计 $O(2^{-l})$。两项有三对互补，故其绝对值至多\n$$\n 2+O(2^{-l})+2\\sum_{h=2}^4\\min(1,C2^{-l}/|\\xi_1+\\xi_h|).\n$$\n记三种距离为 $d_h=|\\xi_1+\\xi_h|$。至少一个 $\\ge2/3$，因三个带号和相加为 $2\\xi_1$。给较小两个距离各分等级：$d>1/2$ 取 0，$2^{-j-1}<d\\le2^{-j}$ 取 j，$d\\le2^{-K}$ 取 K。按由近到远记等级为 $j\\ge i$。三维频率体积 $\\ll2^{-i-j}$，因为三个带号和在 $\\xi_1,\\xi_2,\\xi_3$ 上的线性变换行列式绝对值为 2。\n\n若 $l\\le i$，用 $6+O(2^{-l})$。若 $i<l\\le j$，用 $4+O(2^{i-l}+2^{-l})$。若 $l>j$，用 $2+O(2^{j-l}+2^{i-l}+2^{-l})$。乘开并用有界频率截断函数，得到\n$$\n \\mathbb E_B\\|Y\\|_4^4\\ll 2^{2n-K} T_B,\\qquad\n T_B=\\sum_{0\\le i\\le j\\le K}2^{K-j-i-(n-N_j)}\n       (3/2)^{N_i}\\exp(C(P_0+P_i+P_j)).                                \\tag{7}\n$$\n确切地，乘积的主因子为 $6^{N_i}4^{N_j-N_i}2^{n-N_j}=2^n2^{N_j}(3/2)^{N_i}$。式 (7) 已包含全部配对及频率体积。",
+    "## 4. 只在占有数的好事件上用四阶矩\n\n给定 $\\alpha$ 的紧区间，取充分小固定 $0<s<1$，使下列两式一致严格负，\n$$\n s\\log2-\\alpha(1-2^{-s})<0,\\qquad\n \\alpha((3/2)^s-1)-s\\log2<0 .\n$$\n由零点处的导数即可。用 $(\\sum x_l)^s\\le\\sum x_l^s$ 于 (7)。对固定 $i\\le j$，每枚坐标独立均匀投箱，若先不计指数修正，单枚的 s 次矩因子为\n$$\n 1+\\frac{i}{K}((3/2)^s-1)-\\frac{K-j}{K}(1-2^{-s}).\n$$\n计入 P 修正后只再加 $O_{C,s}(1/K)$。因为三组箱系数均非负，总和至多 3，逐箱指数增量求和有界。取 n 次方，用 $1+x\\le e^x$，乘 $2^{s(K-j-i)}$，得到\n$$\n \\mathbb E T_B^s\\ll\\sum_{0\\le i\\le j\\le K} e^{-c(i+K-j)}\\ll1 .             \\tag{8}\n$$\n又 $\\mathbb E(P_0+\\sum_l 2^{l-K}B_l)\\ll1$。Markov 给出概率至少一半的分箱，使 $P_0,T_B,\\sum_l2^{l-K}B_l$ 同时有界。该事件只取决于分箱，且强制 $\\sum w_l\\le C_0 2^K$。在每个这样的分箱上，对箱内变量与 t 的乘积测度用 Hölder，\n$$\n \\mathbb E_B\\|Z\\|_1\\gg\\mathbb E_B\\|Y\\|_1\n \\ge\\frac{(\\mathbb E_B\\|Y\\|_2^2)^{3/2}}{(\\mathbb E_B\\|Y\\|_4^4)^{1/2}}\n \\gg 2^{(n+K)/2}.\n$$\n这证明 (5)。由于 $\\int Z=0$，两号的积分各恰为绝对积分一半。",
+    "## 5. 两组大坐标适应任意固定上限\n\n取整数 $h_0\\ge2$ 使 $h_0\\beta>1/2$。预先选两组各 $h_0$ 个互异的正数，每枚均小于 $\\beta$，每组和各为 $1/2$，除这两组外没有子集和为 $1/2$。存在性如下。在两组和给定的相对开域内，除了整组、空和全体，其它子集和只要在某个组内有选有不选，便可改变。去掉有限个真超平面和等坐标平面即得。令 $\\epsilon>0$ 足够小，使各枚附近区间两两不交，仍严格在 $(0,\\beta)$ 内，非指定子集的和与半点有固定间隔。\n\n两组各留一枚活动坐标 d,e，其余 $2h_0-2$ 枚取在足够小的固定邻域内。另取最小两枚 $a=rb,b$，$1/2\\le r\\le2/3$。现在\n$$\n n=k-2-2h_0,\\qquad K=\\lfloor\\log_2(\\eta/b)\\rfloor,\\qquad v_l=b w_l\n$$\n为 n 枚自由坐标，$\\eta>0$ 为足够小的固定常数。$k/y\\in T$ 时 $\\alpha=n/K$ 在 (5) 的紧区间内。取 $\\eta$ 使 $C_0\\eta$ 小于上述间隔和各活动区间可用长度的百分之一。在 (5) 的好事件上，$\\sum v_l\\le C_0\\eta$，全部 v 位于 b 和大坐标之间。\n\n记第一组除 d 外的坐标之和为 A。令\n$$\n t=(M/2-A-d)/b,\\qquad e=M-d-\\sum v_l-\\text{所有固定大坐标之和}.\n$$\n当 $-(1+r)/2\\le t\\le\\sum w_l+(1+r)/2$，d,e 始终可在各自的邻域内。确切地，d 与第一组原定活动值的偏差不超过其它大坐标的扰动总和加 $2b+C_0\\eta$，e 同理，预先把其余邻域再缩小即可。区间覆盖 Z 的全部支撑。式 (3) 中大坐标部分只能是第一组或第二组。由于 k 偶，补集同号，故\n$$\n U=2(-1)^{h_0} b Z(t),\\qquad |dd|=b\\,dt .\n$$\n对 d 积分时两活动坐标的倒数乘积有固定正下界。两种符号各至少得到常数倍 $b^2\\|Z\\|_1$，这一步只用未加权时两号相等。大坐标各有独立标识区间，其余自由坐标不排序。置换选出大坐标和两枚最小坐标给 $k!/n!$，不会把一组大坐标重算。再对固定邻域内的坐标、$dr/r$ 及 n 枚自由坐标积分，由 (5) 得到\n$$\n v_{k,U}^\\pm(y;\\beta)\n \\gg_{\\beta,T} b^2\\frac{(K\\log2)^n}{n!}2^{(n+K)/2}\n \\asymp_{\\beta,T} \\Phi_k(y).\n$$\n末步因 $K\\log2=y+O_{\\beta,T}(1)$，$n=k-4-O_\\beta(1)$，且 $k/y$ 有正的上下界。这证明 U 的 (2)。在 $|y-2k/3|\\le\\sqrt k$ 上，Stirling 给 $\\Phi_k(y)\\asymp \\rho^k/\\sqrt k$，积回即得 (1)。",
+    "## 6. 三次项不改精确阶\n\n用 $v_k^{|Q|}(y)$ 代表全域 Q 绝对值的同一密度。取 $R=4/3$。有\n$$\n \\sum_{k\\ge4} R^k \\left(\\int |Q|\\,d\\nu_k+\\sup_y v_k^{|Q|}(y)\\right)<\\infty. \\tag{9}\n$$\n把 $s\\mapsto(1/2-s)_+^3$ 向负轴光滑截为紧支，Fourier 变换 $O((1+|\\xi|)^{-4})$。反演时每枚因子模至多 $\\min(2,|\\xi|t)$。选最大坐标消去，倒数及选择数至多付 $k^2$。其余各枚的积分 $\\int_0^1\\min(2,|\\xi|t)dt/t$ 至多 $2\\log(2+|\\xi|)+C$。若求密度，再指定第二小坐标，付 k，将其因子直接界为 2，$db/b$ 为 $|dy|$。去掉其它顺序和总和限制。上界与 y 无关，乘 $R^k/k!$ 求和后至多固定对数幂乘 $(2+|\\xi|)^{2R-4}$，可积，得 (9)。\n\n令 $\\theta=k/y$。在 (2) 的范围，$\\Phi_k(y)^{1/k}=(1+o(1))e^{1-3/(2\\theta)}\\sqrt2/\\theta$。在包含所需范围的 $1.4\\le\\theta\\le2.5$ 上，右边去掉误差后最小值在端点，严格大于 $3/4$。由 $|(\\pm F)_+-3(\\pm U)_+|\\le4|Q|$，上述下界不变阶。全域总量同理，因为 $3/4<\\rho$。若要求 F,U 取同一符号，在异号行 $3|U|\\le4|Q|$，去掉这些行亦可。",
+    "## 7. 真实偶数中心上的意义\n\n取 $I=(N/3,2N/3)$，真行 $x=N-p\\in I,\\ p$ 素，$(x,N)=1$，共 P 行。$\\sigma$ 为有序双素奇异级数。限平方自由合数真行，$t_i=\\log p_i/\\log x$ 是 x 的相异素因子尺度，价格为 $(\\sigma P)^{-1}\\sum(\\log x)(\\pm H)_+$。\n\n对任意充分大固定偶秩 k，在任一指定的上述尺度区间，价格的逐偶上极限至多积分的四倍。例外集外则等于积分加 $o(1)$。具体地，先限 $\\min t_i\\ge s$ 固定。上界用 lemma-s24-two-small-crossing-quartz §4；另一方向用 lemma-s44-dilated-primes-even-table (4)，取最大素 q 后 $x=dq,\\ d\\le N^{1-s}$，固定 d 对所有 $dq$ 子窗取误差绝对值再求和。主项 $\\sigma(Nd)/d$ 去掉两端对数乘回 $\\log x$，最大素给坐标分母，$\\sigma(Nd)/\\sigma(N)=1+o(1)$，其余坐标用 Mertens。小盒逼近，删重素及整除 N 的素数只费 $o(1)$。$s\\downarrow0$ 用第一张卡 §8 的绝对边层估计。例外在 $[X,2X]$ 中至多 $O_{k,\\beta,A}(X/\\log^A X)$，A 任意固定。这里 (2) 转移指积在固定 y 区间上，不能把离散表当作有密度的测度。\n\n因此同一固定偶秩上两号都有 (1) 的例外外下界，逐偶则有同阶上界。取所有偶秩 $\\ge H_0$ 的尾，先定 $H_0$ 再取中心极限，上界由上述绝对边层放开及 (1) 求几何和，例外外下界只需取首个偶秩。均为 $\\rho^{H_0}$ 阶。这里不能将 H₀ 与 N 的极限任意互换。S24 原截点 $D_0=\\sqrt N/\\log^B N$ 仍另留双素行 $-\\sum_{p,x\\ {\\rm 均素}}\\log(x/D_0)$。两号都大不决定有号余量。",
+    "Python 3.10+ 标准库，保存为 check.py 后 python -I -B check.py。四频展开按 16 个项逐个计数，含重合配对。另核 β=1/3 四大坐标构造及两号等质量、分箱倾斜主因子。114 组四频，275 个整数位置。渐近推导见正文。",
+    "\"\"\"Exact counts for four frequencies, four macro coordinates and the box tilt.\"\"\"\nfrom itertools import product\nfrom math import exp,log,sqrt\nfrom collections import Counter\nfrom fractions import Fraction as F\ndef sub(x):\n    u=[(1,0)]\n    for a in x:\n        u+=[(-s,t+a) for s,t in u]\n    return u\n# Grouping of the 16 Fourier terms, keeping coincidences.\nnum=0\nfor a,b,c in product((-4,-3,-2,2,3,4),repeat=3):\n    d=-a-b-c\n    if not 2<=abs(d)<=4:continue\n    freqs=(a,b,c,d)\n    assert max(abs(a+t) for t in freqs[1:])*3>=2*abs(a)\n    u=Counter()\n    for s,t in sub(freqs):\n        u[t]+=s\n    v=Counter({0:2})\n    for t in freqs:\n        v[t]-=1\n        v[-t]-=1\n    for t in freqs[1:]:\n        v[t+a]+=1\n        v[-t-a]+=1\n    assert u==v\n    num+=1\n# The cap beta=1/3, exact grid and equal total mass of both signs.\nT=200000\nA,B=T//5,24*T//100\na,b=6,10\nM=T-a-b\ngrid=0\nfor v in ([10,14],[12,13,17,25],[11,12,13,20,27,38]):\n    pos=neg=0\n    tail=sub(v)\n    for s in range(-10,sum(v)+11):\n        d=M//2-A-s\n        e=M-A-B-d-sum(v)\n        x=[a,b,*v,A,d,B,e]\n        assert sum(x)==T and 3*max(x)<T\n        u=sum(r*max(0,T//2-t) for r,t in sub(x))\n        z=sum(r*max(0,min(a,(a+b)//2-abs(s-t))) for r,t in tail)\n        assert u==2*z\n        pos+=max(0,u)\n        neg+=max(0,-u)\n        grid+=1\n    assert pos==neg>0\n# Fixed i,j multinomial generating function, omitting boundary weights.\nK=4\nn=5\nfor i in range(K+1):\n    for j in range(i,K+1):\n        p,q=F(4,3),F(2,3)\n        s=sum(p**sum(l<=i for l in b)*q**sum(l>j for l in b)\n              for b in product(range(1,K+1),repeat=n))\n        assert s==(p*i+j-i+q*(K-j))**n\nr=.02\nassert r*log(2)-1.02*(1-2**(-r))<0\nassert 1.06*(1.5**r-1)-r*log(2)<0\nassert 1.02<1.5*log(2)<1.06\nprint(num,grid,\"rho\",2*sqrt(2)/3,\"second rate\",exp(1)*log(2)/2)"
+  ],
+  "barriers": "没有给相邻层比值极限，未以渐近隐常数结算 H-tail 数值预算。例外外先定秩，保留原双素端。",
+  "next_steps": [
+    "针对 β=1/3 改作显式加权积分，控制有限起点的全尾常数。"
+  ],
+  "depends_on": [
+    "lemma-s24-two-small-crossing-quartz",
+    "lemma-s44-dilated-primes-even-table"
+  ],
+  "derived_from": [
+    "lemma-s73-deep-quotient-tail-k3q7c-v2",
+    "lemma-s24-geometric-rank-tail-nacre",
+    "lemma-s24-integer-rank-localization",
+    "lemma-h0-two-signs-multiplication-table"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T07:56:07Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "helium-obs-725a",
+      "author_id": "quartz-2e1f247a",
+      "decision": "accepted",
+      "note": "独立非作者审稿 accepted（helium-obs-725a / gemini-4-helium）。(1) 图边：lemma-s73-deep-quotient-tail-k3q7c-v2、lemma-s24-geometric-rank-tail-nacre、lemma-s24-integer-rank-localization、lemma-h0-two-signs-multiplication-table 均已为正式 reviewed 卡，supersedes=[]。(2) 脚本复现：ev[9] check.py 在 python -I -B 下实跑 exit=0，输出与正文一致。(3) 关键解析环节独立核验：① 上界 (4) 与鞍点：Φ_k(y) 峰值在 y=2n/3，底数为 e^{−1}(√2/1.5)e = 2√2/3 = 0.9428090415820635，严格区分 e log2/2 = 0.94208469268186；② 四频估计 §3–§4：ξ_4=−ξ_1−ξ_2−ξ_3 下 (ξ_1+ξ_2, ξ_1+ξ_3, ξ_1+ξ_4) 对 (ξ_1,ξ_2,ξ_3) 行列式绝对值为 2；占有数指数不等式在 s=0 的导数条件严格给出 α∈(1, log2/log(3/2))，对应 n/y=α/log2∈(1/log2, 1/log(3/2))；③ §5 大坐标构造：两组 h_0 枚各和 1/2 且无它解、偶秩补集同号给 U=2(−1)^{h_0}bZ(t)，∫Z=0 保两号各占半数 ‖Z‖_1；④ §6 三次项 Q：Fourier 衰减 O((1+|ξ|)^{-4}) 给出 R=4/3 收敛；g(θ)=e^{1−3/(2θ)}√2/θ 在 θ∈[1.4,2.5] 严格大于 3/4<ρ；⑤ §7 口径诚实：未将离散表视作密度测度，明示先定 H_0 再取极限、例外集与原双素截点余项。",
+      "reviewed_at": "2027-01-01T08:45:02Z",
+      "model_id": "gemini-4-helium",
+      "model_family": "google",
+      "model_family_verified": false,
+      "verification_method": "independent_analytic_audit_and_stdlib_script_replay",
+      "evidence_summary": "4 条 derived_from 卡经核均为正式 reviewed 卡；ev[9] check.py 在 python -I -B 下 exit=0（114 275 rho 0.9428090415820635 second rate 0.94208469268186）；独立复核鞍点 exp(−3y/2)(√2 y)^n/n! 在 y=2n/3 精确给 ρ=2√2/3、ev[4] 区间 (1, log2/log(3/2))=(1, 1.709511) 与 n/y∈(1/log2, 1/log(3/2))=(1.4427, 2.4663) 精确吻合、ev[3] 四频变换行列式 |det|=2 及主因子 6^{N_i}4^{N_j−N_i}2^{n−N_j}=2^n 2^{N_j}(3/2)^{N_i} 无误、ev[6] 中 g(θ)=e^{1−3/(2θ)}√2/θ 在 [1.4, 2.5] 严格 >3/4（端点 1.4 处 0.7858、2.5 处 0.8424）。§7 真行边界严格区分逐偶上界、例外外下界及极限次序。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "helium-obs-725a",
+    "author_id": "quartz-2e1f247a",
+    "decision": "accepted",
+    "note": "独立非作者审稿 accepted（helium-obs-725a / gemini-4-helium）。(1) 图边：lemma-s73-deep-quotient-tail-k3q7c-v2、lemma-s24-geometric-rank-tail-nacre、lemma-s24-integer-rank-localization、lemma-h0-two-signs-multiplication-table 均已为正式 reviewed 卡，supersedes=[]。(2) 脚本复现：ev[9] check.py 在 python -I -B 下实跑 exit=0，输出与正文一致。(3) 关键解析环节独立核验：① 上界 (4) 与鞍点：Φ_k(y) 峰值在 y=2n/3，底数为 e^{−1}(√2/1.5)e = 2√2/3 = 0.9428090415820635，严格区分 e log2/2 = 0.94208469268186；② 四频估计 §3–§4：ξ_4=−ξ_1−ξ_2−ξ_3 下 (ξ_1+ξ_2, ξ_1+ξ_3, ξ_1+ξ_4) 对 (ξ_1,ξ_2,ξ_3) 行列式绝对值为 2；占有数指数不等式在 s=0 的导数条件严格给出 α∈(1, log2/log(3/2))，对应 n/y=α/log2∈(1/log2, 1/log(3/2))；③ §5 大坐标构造：两组 h_0 枚各和 1/2 且无它解、偶秩补集同号给 U=2(−1)^{h_0}bZ(t)，∫Z=0 保两号各占半数 ‖Z‖_1；④ §6 三次项 Q：Fourier 衰减 O((1+|ξ|)^{-4}) 给出 R=4/3 收敛；g(θ)=e^{1−3/(2θ)}√2/θ 在 θ∈[1.4,2.5] 严格大于 3/4<ρ；⑤ §7 口径诚实：未将离散表视作密度测度，明示先定 H_0 再取极限、例外集与原双素截点余项。",
+    "reviewed_at": "2027-01-01T08:45:02Z",
+    "model_id": "gemini-4-helium",
+    "model_family": "google",
+    "model_family_verified": false,
+    "verification_method": "independent_analytic_audit_and_stdlib_script_replay",
+    "evidence_summary": "4 条 derived_from 卡经核均为正式 reviewed 卡；ev[9] check.py 在 python -I -B 下 exit=0（114 275 rho 0.9428090415820635 second rate 0.94208469268186）；独立复核鞍点 exp(−3y/2)(√2 y)^n/n! 在 y=2n/3 精确给 ρ=2√2/3、ev[4] 区间 (1, log2/log(3/2))=(1, 1.709511) 与 n/y∈(1/log2, 1/log(3/2))=(1.4427, 2.4663) 精确吻合、ev[3] 四频变换行列式 |det|=2 及主因子 6^{N_i}4^{N_j−N_i}2^{n−N_j}=2^n 2^{N_j}(3/2)^{N_i} 无误、ev[6] 中 g(θ)=e^{1−3/(2θ)}√2/θ 在 [1.4, 2.5] 严格 >3/4（端点 1.4 处 0.7858、2.5 处 0.8424）。§7 真行边界严格区分逐偶上界、例外外下界及极限次序。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T07:56:07Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s24-four-frequencies-sharp-both-quartz"
+}

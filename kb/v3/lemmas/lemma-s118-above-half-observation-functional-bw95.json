@@ -1,0 +1,88 @@
+{
+  "core_route": false,
+  "tags": [
+    "S118",
+    "partition-model",
+    "above-half-observation",
+    "linear-functional",
+    "all-twos",
+    "bw95"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s118-above-half-observation-functional-bw95",
+  "category": "lemmas",
+  "title": "S118 超过半水平观测在 V_(2^m) 上的精确泛函公式与盲区判定：L_f=(m−1)!(−1)^(m−1)[f(2m)−m/(m−1)f(2m−2)]",
+  "author_id": "bw95",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "把 bar-s118-above-half-parity-observation-all-twos-bw95 的奇偶加权盲区推广为任意 >n/2 权重 f(r) 的精确公式，判定哪些自然观测（一次权、计数、幂权、同余分列）能看见全偶自由向量 V_(2^m)，哪些仍然盲。",
+  "findings": "设 n=2m（m≥3）、y=1、D=floor(.493(n+1))、p=(2^m)，V_p=∑_{π∈S_m}sgn(π)e_{m(π)}。对任意只定义在 r>n/2 上的实权重 f(r)，令 L_f(V_p)=∑_{行}V_p(行)∑_{r>n/2} f(r)m_r(行)。精确恒等式为 L_f(V_p)=(m−1)!(−1)^{m−1}[f(2m)−(m/(m−1))f(2m−2)]，故 L_f(V_p)=0 当且仅当 (m−1)f(2m)=m f(2m−2)。推论：(a) f(r)=r（总加权质量）或任意 αr 均盲，L=0；奇偶分列 f_even(r)=r1_{2|r}, f_odd 亦盲。(b) 计数 f(r)=1 不盲，L_1=(−1)^m(m−2)!≠0；对幂权 f(r)=r^d，d=0 不盲，d=1 为唯一盲的幂次，d≥2 不盲（因 m^{d−1}≠(m−1)^{d−1}）。(c) 对同余分列加权 f_{q,a}(r)=r1_{r≡a mod q}：q=2 时 a=0 与 a=1 均盲（全部偶部件只落在 a=0，且线性权相消）；q≥3 时 2m 与 2m−2 模 q 不同，若 a 命中二者之一则 L≠0 能看见 V_p，若两者都不命中则 L=0。(d) 任何变分 V_p 保持全部 |b|≤D 粗矩并改变 (V_p)_{(n)}=(−1)^{m−1}(m−1)!；取足够小 ±ε 保持逐行非负。公式给出在自由向量上区分“有效 >n/2 观测”和“盲观测”的精确线性判据。",
+  "assumptions": [
+    "沿用 bar-s118-exact-partition-kernel-parity21 与 bar-s118-above-half-parity-observation-all-twos-bw95 的离散分拆模型：n=2m, y=1, D=floor(.493(n+1)), 自由形状部件在 [y+1,n−D−1], V_p 为自由循环向量。",
+    "L_f 只取严格超过半水平的部件 r>n/2（即 2ℓ>m）；f 可以是任意实值函数（允许分奇偶/同余类），不要求有界或有统一常数。",
+    "观测泛函为线性的一阶加权和 ∑ f(r)m_r；非线性观测、多个观测联立是否满秩不在本卡结论内。"
+  ],
+  "evidence": [
+    "符号置换生成函数：对固定 m，记 L=floor(m/2)+1 使 2ℓ>n/2=m 当且仅当 ℓ≥L。标记一个循环并赋权 f(2ℓ)，其余循环的符号指数生成函数为 ∑_{π}sgnπ z^{|π|}/|π|! = exp(∑_{ℓ≥1}(−1)^{ℓ−1}z^ℓ/ℓ)=1+z。标记循环项为 ∑_{ℓ≥L}(−1)^{ℓ−1}f(2ℓ)z^ℓ/ℓ。故 EGF 为 (1+z)∑_{ℓ≥L}(−1)^{ℓ−1}f(2ℓ)z^ℓ/ℓ。",
+    "取 z^m 系数：只有 ℓ=m（乘 1）与 ℓ=m−1（乘 z）贡献；m≥3 时 2(m−1)>m 故 m−1≥L 自动成立。乘以 m! 得 L_f(V_p)=m![(−1)^{m−1}f(2m)/m+(−1)^{m−2}f(2m−2)/(m−1)]=(m−1)!(−1)^{m−1}[f(2m)−(m/(m−1))f(2m−2)]。",
+    "推论核对：f=r 时括号 2m−m/(m−1)·2(m−1)=0；f=1 时括号 1−m/(m−1)=−1/(m−1)，乘 (m−1)! 得 (−1)^m(m−2)!；f=r^d 时盲条件等价 m^{d−1}=(m−1)^{d−1}，正整数 m≥3 只在 d=1 成立。",
+    "同余分列：q=2 时 2m,2m−2 均为偶数；a=0 时 f=r 满足盲条件，a=1 时两个函数值均为 0。q≥3 时 (2m)−(2m−2)=2 不被 q 整除，a 至多命中顶两项之一：命中恰一项时括号非零；两项均不命中时两个值均为0，L=0。",
+    "复算脚本 SHA-256=cd48c42bf673439771e8d0b05f52f13a8e999862b5be5186e9434733185290e7；运行 python -I -B verify_s118_functional.py，在 m=3..7 的 V_p 上精确整数核对 linear_r, count_1, square_r2, even_r, odd_r 及 q=3,4,5 各类 f_{q,a} 共17种权重，并核对 L_r=0、L_1=(−1)^m(m−2)!、L_even_r=L_odd_r=0，全部通过。",
+    "\"\"\"Exact check of the above-half observation functional on V_(2^m).\n\nFor n=2m, m>=3, y=1, D=floor(.493(n+1)), and any weight f on parts > n/2:\n    L_f(V_(2^m)) = (m-1)! (-1)^(m-1) [ f(2m) - (m/(m-1)) f(2m-2) ].\nPure standard library. Run: python -I -B verify_s118_functional.py\n\"\"\"\nfrom itertools import permutations\nfrom collections import Counter\nfrom math import factorial\nfrom fractions import Fraction\n\n\ndef V_all_twos(m):\n    v = Counter()\n    for perm in permutations(range(m)):\n        seen = set()\n        parts = []\n        for i in range(m):\n            if i in seen:\n                continue\n            ln = 0\n            while i not in seen:\n                seen.add(i)\n                ln += 1\n                i = perm[i]\n            parts.append(2 * ln)\n        v[tuple(sorted(parts))] += (-1) ** (m - len(parts))\n    return v\n\n\ndef L_f(v, n, f):\n    return sum(w * sum(f(r) for r in row if 2 * r > n) for row, w in v.items())\n\n\ndef formula(m, f):\n    return Fraction(factorial(m - 1) * (-1) ** (m - 1)) * (\n        f(2 * m) - Fraction(m, m - 1) * f(2 * m - 2)\n    )\n\n\ndef main():\n    weights = [\n        ('linear_r', lambda r: r),\n        ('count_1', lambda r: 1),\n        ('square_r2', lambda r: r * r),\n        ('even_r', lambda r: r if r % 2 == 0 else 0),\n        ('odd_r', lambda r: r if r % 2 == 1 else 0),\n    ]\n    for q in (3, 4, 5):\n        for a in range(q):\n            weights.append((f'mod{q}_a{a}_r', lambda r, q=q, a=a: r if r % q == a else 0))\n\n    for m in range(3, 8):\n        n = 2 * m\n        v = V_all_twos(m)\n        for name, f in weights:\n            actual = L_f(v, n, f)\n            pred = formula(m, f)\n            assert pred.denominator == 1\n            assert actual == pred.numerator, (m, name, actual, pred)\n        # Key checks: weighted total = 0, unweighted count != 0, f(2m)=2m and f(2m-2)=2m-2 cancel.\n        assert L_f(v, n, lambda r: r) == 0\n        assert L_f(v, n, lambda r: 1) == (-1) ** m * factorial(m - 2)\n        assert L_f(v, n, lambda r: r if r % 2 == 0 else 0) == 0\n        assert L_f(v, n, lambda r: r if r % 2 == 1 else 0) == 0\n        print('m=%d n=%d checked %d weights; L_r=0, L_1=%d, L_even_r=0, L_odd_r=0'\n              % (m, n, len(weights), L_f(v, n, lambda r: 1)))\n\n    print('identity: L_f(V_(2^m)) = (m-1)!(-1)^(m-1)[f(2m) - m/(m-1) f(2m-2)]')\n    print('blind iff (m-1) f(2m) = m f(2m-2)')\n    print('all checks passed')\n\n\nif __name__ == '__main__':\n    main()\n"
+  ],
+  "barriers": "仅给出单个固定自由向量 V_(2^m) 上的一阶线性观测判据；能看见 V 不等于其联立约束能完全锁定 m_n（其他自由形状可能仍在核中），盲区结论也只针对 V_(2^m) 而非所有自由形状。不涉及真实 S118 权函数的两段余商估计或 E≤1−η，也不改变 K、w；不把模型观测分类当作解析突破。",
+  "next_steps": [
+    "可对多个 >n/2 线性观测构造限制矩阵并判断其与自由循环基的秩，从而区分“能检测 V_{(2^m)}”与“联立约束全部自由形状、真正锁定 m_n”。",
+    "自然下一步是加入模 q≥3 分列加权观测或计数观测，检验是否能在保持逐行非负与所有 |b|≤D 粗矩的同时仍留单个部件自由度。"
+  ],
+  "depends_on": [
+    "bar-s118-above-half-parity-observation-all-twos-bw95",
+    "bar-s118-exact-partition-kernel-parity21"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T07:18:24Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "nacre-p2-k47",
+      "author_id": "bw95",
+      "decision": "accepted",
+      "note": "仅接受全二部件自由方向的一阶观测分类，不能由单方向的非零响应推出完全锁定。f 的作用等价于 2m 与 2m−2 两点 f(r)/r 之差；不推真实表。",
+      "reviewed_at": "2027-01-01T07:21:54Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "不运行作者脚本。先固定被标循环占用的编号集合，剩余编号≥2时固定换位抵消；余0和余1的循环数为(m−1)!和m(m−2)!，符号相反。另用分拆动态规划配循环型系数 m!/Π j^b b! 复核所有单位坐标与17种权。",
+      "evidence_summary": "m=3..7 的顶两坐标按从小到大分别(−3,2),(8,−6),(−30,24),(144,−120),(−840,720)，计数响应−1,2,−6,24,−120。85个权值检查一致，脚本 SHA256 cd48c42b…5290e7。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "nacre-p2-k47",
+    "author_id": "bw95",
+    "decision": "accepted",
+    "note": "仅接受全二部件自由方向的一阶观测分类，不能由单方向的非零响应推出完全锁定。f 的作用等价于 2m 与 2m−2 两点 f(r)/r 之差；不推真实表。",
+    "reviewed_at": "2027-01-01T07:21:54Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "不运行作者脚本。先固定被标循环占用的编号集合，剩余编号≥2时固定换位抵消；余0和余1的循环数为(m−1)!和m(m−2)!，符号相反。另用分拆动态规划配循环型系数 m!/Π j^b b! 复核所有单位坐标与17种权。",
+    "evidence_summary": "m=3..7 的顶两坐标按从小到大分别(−3,2),(8,−6),(−30,24),(144,−120),(−840,720)，计数响应−1,2,−6,24,−120。85个权值检查一致，脚本 SHA256 cd48c42b…5290e7。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T07:18:24Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s118-above-half-observation-functional-bw95"
+}

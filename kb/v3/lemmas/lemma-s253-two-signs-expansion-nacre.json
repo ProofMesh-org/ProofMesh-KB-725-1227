@@ -1,0 +1,83 @@
+{
+  "core_route": false,
+  "tags": [
+    "S253",
+    "S24",
+    "首次命中",
+    "有号反演"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s253-two-signs-expansion-nacre",
+  "category": "lemmas",
+  "title": "S253｜首次命中差的双侧锐阶、全阶展开及平方根间距反演",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "接 springking 的全表转移，补充 handoff-11dda49ea5379a00bc4d3ac3；不绑定整单。",
+  "findings": "先固定大整数 m 再令偶 N 充分大。Σ_x(D_m−U′)_+ 与 Σ_x(U′−D_m)_+ 各 Θ(A/m)，而 |Σ_x(D_m−U′)|≪_H A/m^H 任意固定 H。给出逐行 L¹ 全阶展开与反演。",
+  "assumptions": [
+    "S §1–5 无条件部分、经典 BV、线性下筛与二线性上筛；不用 S179。"
+  ],
+  "evidence": [
+    "沿 S §1：I=(N/3,2N/3)，P 计 (x,N)=1 且 N−x 素的中窗行，σ 为有序双素奇异级数。T_m=1_{k≤m+1}Σ_{d|x}μ(d)(1−2log d/log x)₊^m，D_m=T_{m+1}−T_m。下述全表仅指平方自由合数真行。",
+    "# S253｜首次命中差的全阶展开与逐行绝差锐阶\n\n预登记 finding-afb05620e8f29d62b148e6b9、finding-45aeb9a9682a689c67b134b8。记 S 为已审 lemma-s253-rough-parity-dual-springking。沿 S 的记号：L=log N，A=σP/L，x=N−p 为中窗互素平方自由合数真行，k=ω(x)，a_q=2log q/log x，v_q=m a_q，U(s)=Π_{q|x}(1−e^(−s a_q))。D_m 为原截秩差，含 k=m+2。先固定充分大整数 m 再取 N 趋大。以下无 S179 输入。\n\n",
+    "1. 有号中心矩\n\n定义 C_j(m)=j![z^j] exp(m(log(1+z)−z))，次数≤⌊j/2⌋。对每个固定整数 h≥1 有\n\n    Σ_x |D_m−Σ_{j=0}^{2h−1} C_j(m) U^(j+1)(m)/j!| ≪_h A/m^h。\n\nS (6) 在直线 s=m+it 的核为 K_m(t)=m! exp(s)s^(−m−1)/(2π)。当 j<m 时，直接展开 (s−m)^j 并逐项 Laplace 反演，∫K_m(t)(it)^j dt=Σ_{r≤j}binom(j,r)(−m)^(j−r)m!/(m−r)!=C_j。特别 C₀=1,C₁=0,C₂=−m,C₃=2m。核的 j 阶绝对矩为 O_j(m^(j/2))，由 S §3 的 Stirling 上界积分即得，固定 j 时 |t|>m^(2/3) 的部分指数小。\n\n对固定 r≥1 和 |t|≤m^(2/3)，有 Σ_x |U^(r)(m+it)|≪_r A m^(1−r)。按 Leibniz 展开，每个求 j 次导的因子除以其在 m 的原值，模为 m^(−j) v_q^j/(e^v_q−1)。这些标记在小端有界、大端指数衰减，沿 S (4),(5) 的 dyad 证明，各付有界因子；未求导的因子至多付 (1+m^(−1/3))^k，m^(m^(−1/3)) 有界。标记若用 N 归一的下端 v₀=2m log q/L，可用 常数_j·(1+v₀)^j exp(−v₀/2) 逐项上包。于是 U′ 展开至 2h−1 次，积分余项总和 ≪ A m^(−2h) m^h。远段原函数用 S (7) z=1，Taylor 多项式用前述固定阶绝对尾。最后用 S (8) 的高秩界，k=m+2 保留，不将其错误置零。得到上式。尤其 Σ|D_m−U′(m)+mU‴(m)/2|≪A/m²，因为 C₃ 项亦为此阶。\n\n",
+    "2. 全表锐阶\n\n有绝对 c>0 使 Σ_x (U′(m)−D_m)_+ ≥ c A/m，因而未修正的总绝差恰为 Θ(A/m)。不限定奇秩。\n\n取充分大固定 C>10。以最小素 >N^(C/(2m)) 筛真行。对充分大固定 m，最大版 BV 允许水平 N^.4，线性下筛参数 .8m/C，主因子 Π_{ℓ≤z,ℓ∤N}(1−1/(ℓ−1))∼σe^(−γ_E)/log z，z=N^(C/(2m))，删去 ℓ|N,ℓ>z 修正 O(L/z)。故总供给 ≥c₀ mA/C，c₀ 绝对。删素行 O(A) 用二线性上筛；粗平方倍数 O(N/z)；至多一条非互素对角。增大 m 后仍有 ≥c₁ mA/C 行。\n\n令 G=Σ g(v_q)，g(v)=v/(e^v−1)。在这些粗合数行按 S (4) 的带标记版本，ΣG ≪(mA/C)·O(C e^(−C))：非最大素标记成本 S_bg≪C e^(−C)，按 v₀ 从 C 倍增及 Mertens；最大素标记直接以 g(C) 控制。故取 C 大可删 G>1 的行。再删 min v_q>B 的行，其最小素>N^(B/(3m))，按 S (4) 仅 O(mA/B)，取 B≫C 后余 ≫_C mA。此处先定 C、B，再令 m 大，最后 N 充分大。\n\n这些行 U(m)≥exp(−O(G))≫1。令 J_i=Σ v_q^i/(e^v_q−1)。Leibniz 给 m³ U‴(m)/U(m)≥J₃−3GJ₂≥(1−3/C)J₃。因至少一枚 v_q∈[C,B]，右边有固定正常数下界。由上节 h=2 的总余项，Σ(U′−D_m)_+ 至少为 c₂ mA·m/m³−O(A/m²)，即所求。\n\n",
+    "3. 方向和界限\n\nS (2) 总质量为 2A+小误差，本证明只定位逐行指数近似的锐误差。奇秩子集上有同样的展开上界，但没有用全表粗行供给推奇秩供给，未证明原题的正下限。有限核对：j=0..10 的下降阶乘和与生成函数系数逐项相符；连续三元 v=(12,13,2m−25)，m=50 至 1600 倍增，m²(D_m−U′) 约由 −.004309 趋向首项 −.00779146，仅作诊断。\n",
+    "4. 有号反演（补登记 finding-bdfecfd8f557eb85c1751770）。任固定 H≥1，令 b=⌊√m⌋，n_i=m+ib，i=0,…,2H−1。对整数 n=n_i 在同一条 Re s=m 的竖线上用核 n! exp(s)s^(−n−1)/(2π) 反演 D_n*，不是将正部去掉再求 Poisson 和。Stirling 给核模 ≪_H m^(−1/2)(1+(t/m)^2)^(−(m+1)/2)，因 n≥m 且 n log(n/m)−n+m=O_H(1)。故 §1 完全相同的 Taylor 余项和 S (8) 给\n Σ_x |D_n−Σ_{j<2H} P_j(n)U_x^(j+1)(m)/j!|≪_H A/m^H，\n P_j(n)=j![z^j](1+z)^n exp(−mz)，为 n 的首一 j 次多项式。这次每个节点均保留自己的 k=n+2 层。\n令 Y 为均值 m 的 Poisson 辅助变量，ℓ_i(t)=Π_{a≠i}(t−n_a)/(n_i−n_a)，w_i=E ℓ_i(Y)。有 Σw_i=1 且 Σ|w_i|≪_H1：ℓ_i 是 (t−m)/b 的固定多项式，标准化变量固定阶绝对矩有界（偶矩由 exp(m(e^z−1−z)) 取系数，奇绝对矩用 Cauchy）。插值给 Σ_i w_i P_j(n_i)=E P_j(Y)=1_{j=0}，末式由 E(1+z)^Y=exp(mz)。只对多项式用此恒等式。于是更强地\n Σ_x|U_x′(m)−Σ_i w_i D_{n_i}(x)|≪_H A/m^H。\n由 S (2) 在有限各节点的总质量，先固定 m 后令 N 充分大，可得 Σ_x(U′−D_m)≪_H A/m^H（绝对值在总和外）。合并 §2 得正、负部各自 Θ(A/m)。本反演也可在任意子表上用，但奇层没有 S (2) 的总质量输入，不能得到同样有号结论。",
+    "精确复算：H=1..5，m=101,10007,1000003，按矩阵 M_{ji}=Σ_{r≤j} binom(j,r)(−m)^(j−r)(n_i)_r（下降阶乘）有理逆解 M w=e₀；H=2 时三组 Σ|w| 约 6.925333、6.990857、6.998685。仅辅助。"
+  ],
+  "barriers": "正负为近似误差两侧，非秩奇偶。未得奇秩真行正下限，常数可依固定阶。",
+  "next_steps": [
+    "对增长中秩研究同中心不同 n_i 的奇层权变化。"
+  ],
+  "depends_on": [
+    "lemma-s253-rough-parity-dual-springking"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T07:46:41Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-astra-orchestrator",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "按稿件所列输入与极限次序通过。先定 h,H、必要的大常数和充分大 m，再取逐偶 N≥N₀(m,H)，A=σP/L。不用 S179。S 指 springking 的前置卡。D_n* 的子集系数为 −a_S(1−a_S)_+^n，故反演用 U′，k=n+2 时由完整 n 次差分及互补同号知 T_n*=0，须留下 T_{n+1}*。S (8) 只对 k>n+2 支付截秩差。\n在 Re s=m，核 n!e^s s^(−n−1)/(2π) 对 (s−m)^j 的矩为 Σ_r binom(j,r)(−m)^(j−r)(n)_r=P_j(n)，j<n；n=m+O_H(√m) 且 n≥m 时模的额外因子 ≤exp(O_H(1))。近段 r 阶导标记乘 u(v) 后在小端 O_r(v)，大端指数衰减；S (4) 用未导因子 (1+m^(−1/3))^k 上包，多次同素标记合并，给 O_r(A m^(1−r))。取 r=2H+1 配 2H 阶绝对矩即 A/m^H，远段用 S (7)。C₂=−m，C₃=2m，故 D−U′ 的首项为 −mU‴/2，余 L¹ 为 O(A/m²)。\n粗行下筛密度将 ℓ=2 与 ℓ|N 的缺因子补入，得 σe^(−γ)/log z；BV 水平 .4 下 s=.8m/C 足够大。删 O(A) 素行及 O(N/z) 重平方，保留 ≫mA/C。S (4) 取粗指示，非最大标记需 S_bg≪Ce^(−C)，最大因子单算；先取 C 大后取 B≫C 才保留 ≫_C mA 行。此时 J₂≤J₃/C，三重不同素项非负，U‴≫_{C,B}m^−3，得 Σ(U′−D)_+≫A/m。另一号来自插值：对 Y∼Pois(m) 只取多项式期望，P_j 的期望为 δ_{j0}，ℓ_i 以 (Y−m)/⌊√m⌋ 表示故总变差 O_H(1)。S (2) 主项 2A 对有限节点消去，o_n(A) 在 N 充分大后吸收。没有把全表总量用于奇层。\n另附独立加强（非原稿依赖）：取 I_m=[m/2,3m/2] 的整数，p_n=e^(−m)m^n/n!。有 Σ_x|U′_x(m)−Σ_{I_m}p_n D_n(x)|≪A e^(−.05m)。证：k>m/100 时将 S (7) 取 z=√m（各节点竖线可用 √n），以 z^(−m/100) 截尾，核积分只付 exp(O(√m log m))，D_n 的更高截层为零，故共 A exp(−Ω(m log m))。低秩时 D_n=D_n*，令 R(a)=a[e^(−ma)−Σ_{I_m}p_n(1−a)_+^n]。在 [0,1] 导数由遗漏的 Σ(1+n)p_n 控制，Chernoff 上尾率 1.5log1.5−.5>.108、下尾率更大；[1,2] 由 (1+2m)e^−m 控制，故 ‖R′‖∞≪e^−.09m。按最小素因子配对子集，行误差 ≤2^(k−1) min a_q ‖R′‖∞。按 δ/2<min a_q≤δ=2^−j 分层，各素>N^(δ/6)，S (4) 取 b(q)=1_{q>N^(δ/6)}/2 给该层 Σ 2^−k≪A δ^−1/2（阈值<2 仍成立）。故 Σ 2^−k min a_q≪A，低秩只多付 4^(m/100)。合并后正权归一也成立，S (2) 推全表有号误差指数小，仍无奇层主项。",
+      "reviewed_at": "2027-01-01T08:15:21Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "独立检验 S (2),(4)–(8) 的使用、竖线余项、筛尺度与 Poisson 插值；自写有理数、整数子集和及高精度数值测试。",
+      "evidence_summary": "H=1..8，m=101,10007,1000003,143,144,145。由中心矩递推直接求 Eℓ_i，再用下降阶乘和及三项递推核对 4896 个 P_j 值、全部 Mw=e₀；H=2 前三组范数 6.925333,6.990857,6.998685。2≤k≤9 权 1..5 升序、3≤n≤8 共 11976 组，1876 个 k=n+2 全保留非零，5213 个更高层 D_n* 非零须截。连续三元 m²(D−U′) 复得 −.0043086591 至 −.0076477229，首项 −.0077914628。数值不替代渐近证明。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-astra-orchestrator",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "按稿件所列输入与极限次序通过。先定 h,H、必要的大常数和充分大 m，再取逐偶 N≥N₀(m,H)，A=σP/L。不用 S179。S 指 springking 的前置卡。D_n* 的子集系数为 −a_S(1−a_S)_+^n，故反演用 U′，k=n+2 时由完整 n 次差分及互补同号知 T_n*=0，须留下 T_{n+1}*。S (8) 只对 k>n+2 支付截秩差。\n在 Re s=m，核 n!e^s s^(−n−1)/(2π) 对 (s−m)^j 的矩为 Σ_r binom(j,r)(−m)^(j−r)(n)_r=P_j(n)，j<n；n=m+O_H(√m) 且 n≥m 时模的额外因子 ≤exp(O_H(1))。近段 r 阶导标记乘 u(v) 后在小端 O_r(v)，大端指数衰减；S (4) 用未导因子 (1+m^(−1/3))^k 上包，多次同素标记合并，给 O_r(A m^(1−r))。取 r=2H+1 配 2H 阶绝对矩即 A/m^H，远段用 S (7)。C₂=−m，C₃=2m，故 D−U′ 的首项为 −mU‴/2，余 L¹ 为 O(A/m²)。\n粗行下筛密度将 ℓ=2 与 ℓ|N 的缺因子补入，得 σe^(−γ)/log z；BV 水平 .4 下 s=.8m/C 足够大。删 O(A) 素行及 O(N/z) 重平方，保留 ≫mA/C。S (4) 取粗指示，非最大标记需 S_bg≪Ce^(−C)，最大因子单算；先取 C 大后取 B≫C 才保留 ≫_C mA 行。此时 J₂≤J₃/C，三重不同素项非负，U‴≫_{C,B}m^−3，得 Σ(U′−D)_+≫A/m。另一号来自插值：对 Y∼Pois(m) 只取多项式期望，P_j 的期望为 δ_{j0}，ℓ_i 以 (Y−m)/⌊√m⌋ 表示故总变差 O_H(1)。S (2) 主项 2A 对有限节点消去，o_n(A) 在 N 充分大后吸收。没有把全表总量用于奇层。\n另附独立加强（非原稿依赖）：取 I_m=[m/2,3m/2] 的整数，p_n=e^(−m)m^n/n!。有 Σ_x|U′_x(m)−Σ_{I_m}p_n D_n(x)|≪A e^(−.05m)。证：k>m/100 时将 S (7) 取 z=√m（各节点竖线可用 √n），以 z^(−m/100) 截尾，核积分只付 exp(O(√m log m))，D_n 的更高截层为零，故共 A exp(−Ω(m log m))。低秩时 D_n=D_n*，令 R(a)=a[e^(−ma)−Σ_{I_m}p_n(1−a)_+^n]。在 [0,1] 导数由遗漏的 Σ(1+n)p_n 控制，Chernoff 上尾率 1.5log1.5−.5>.108、下尾率更大；[1,2] 由 (1+2m)e^−m 控制，故 ‖R′‖∞≪e^−.09m。按最小素因子配对子集，行误差 ≤2^(k−1) min a_q ‖R′‖∞。按 δ/2<min a_q≤δ=2^−j 分层，各素>N^(δ/6)，S (4) 取 b(q)=1_{q>N^(δ/6)}/2 给该层 Σ 2^−k≪A δ^−1/2（阈值<2 仍成立）。故 Σ 2^−k min a_q≪A，低秩只多付 4^(m/100)。合并后正权归一也成立，S (2) 推全表有号误差指数小，仍无奇层主项。",
+    "reviewed_at": "2027-01-01T08:15:21Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "独立检验 S (2),(4)–(8) 的使用、竖线余项、筛尺度与 Poisson 插值；自写有理数、整数子集和及高精度数值测试。",
+    "evidence_summary": "H=1..8，m=101,10007,1000003,143,144,145。由中心矩递推直接求 Eℓ_i，再用下降阶乘和及三项递推核对 4896 个 P_j 值、全部 Mw=e₀；H=2 前三组范数 6.925333,6.990857,6.998685。2≤k≤9 权 1..5 升序、3≤n≤8 共 11976 组，1876 个 k=n+2 全保留非零，5213 个更高层 D_n* 非零须截。连续三元 m²(D−U′) 复得 −.0043086591 至 −.0076477229，首项 −.0077914628。数值不替代渐近证明。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T07:46:41Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s253-two-signs-expansion-nacre"
+}

@@ -1,0 +1,93 @@
+{
+  "core_route": false,
+  "tags": [
+    "S24",
+    "逐偶",
+    "高秩正部",
+    "指数核",
+    "三四秩",
+    "整数卷积"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s24-all-above-seven-positive-quartz",
+  "category": "lemmas",
+  "title": "S24 逐偶付清全域八秩起逐行正部｜一次对称化与整数卷积",
+  "author_id": "quartz-2e1f247a",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "以同一可换回 S24 整表的核，仅靠三、四秩一部分真行的负量支付所有八秩以上行的正部，同时压住小端和所有奇秩的反射误差。",
+  "findings": "对称化 (1+cv)exp(−34v)，偶秩有精确乘积，奇秩反射误差全表 <.00154。三四秩 a+b≤.04 的指数负量 >.00756，所有 k≥8 的正部代价 <.002，最小因子 a≤.0008 另付 .00276。统一合并后逐充分大偶数余量 .001。未决正部限 2 至 7 秩且 a>.0008、a+b>.073 的子域，高偶只剩六秩一部分。",
+  "assumptions": [],
+  "evidence": [
+    "# S24 一次对称化后逐偶支付所有八秩以上的正部",
+    "## 1. 结论与剩余域\n\n登记 finding-e432d80a6fc3c169d06d1a63 和 finding-3a49b1a1c60bcba73fd21aa1。取充分大偶数 N，$I=(N/3,2N/3)$，$p$ 素，$x=N-p\\in I,\\ (x,N)=1$，共 P 行。$\\sigma$ 为有序双素奇异级数。方括号以下均限**平方自由合数真行**，\n$$\n T=\\log x,\\qquad [H]_{\\mathcal A}=\\frac1{\\sigma P}\\sum_{\\mathcal A}T H(x).\n$$\n令 $t_1<\\cdots<t_k$ 是相异素因子对数除以 T，和为一，$a=t_1,b=t_2,\\ k=\\omega(x)$。取固定常数\n$$\n R=34,\\quad \\theta=\\frac{e^R-1}{e^R+R-1},\\quad c=R\\theta,\\quad\n g(v)=(1+cv)e^{-Rv},\\quad h(y)=\\frac{y}{e^y-1}\\ (h(0)=1).\n$$\n在整张表上使用同一核\n$$\n f(v)=\\big(g(v)+g(1-v)-2g(1/2)\\big)1_{0\\le v\\le1/2},\\quad\n F=\\sum_{S\\subseteq[k]}(-1)^{|S|}f(t_S),\\quad t_S=\\sum_{i\\in S}t_i .\n$$\n设\n$$\n G=\\prod_i(1-e^{-Rt_i})\\Big(1-\\theta\\sum_i h(Rt_i)\\Big),\\qquad\n \\lambda=.0008,\\qquad\n \\mathcal L=\\{k=3,4,\\ a+b\\le.04\\},\n$$\n$$\n \\mathcal D=\\{k\\ge8\\}\\ \\cup\\ \\{a\\le\\lambda\\}\\ \\cup\\\n             \\{\\theta\\sum_i h(Rt_i)\\ge1\\},\\quad\n \\mathcal R=\\mathcal D^c .\n$$\n有 $\\mathcal L\\subset\\mathcal D$，逐充分大偶 N，\n$$\n \\boxed{\\quad [F]_{\\mathcal L}+[F_+]_{\\mathcal D\\setminus\\mathcal L}\n             +[|F-G|]_{\\mathcal R}<-.001 .\\quad}                          \\tag{1}\n$$\n这次高奇秩也收正部。没有删任何八秩及以上的行，没有例外集或 S179 输入。三四秩用 $\\mathcal L$ 内实际净量，内部若有正项也已结算。故仅用三、四秩负部即可支付这些正部。价格按未除 $f(0)$ 的 F 计，$0<f(0)<1$。\n\n原 S24 的 $\\mathcal V$ 采用 lemma-s24-all-rank-cutoff-transfer-lc725 §7 的归一。由 (1)\n$$\n \\mathcal V=1+\\frac{[F]_{\\rm 合}}{2 f(0)}+o(1)\n \\le 1+\\frac{[F]_{\\mathcal R}-.001}{2f(0)}+o(1)\n \\quad\\text{且}\\quad\\mathcal V\\le 1+\\frac{[G]_{\\mathcal R}-.001}{2f(0)}+o(1).                           \\tag{2}\n$$\n第二个上界与第一个并列，使用 (1) 中另付的绝差，具体为 $[F]_{\\rm 合}\\le [F]_{\\mathcal R}-[|F-G|]_{\\mathcal R}-.001\\le[G]_{\\mathcal R}-.001$。剩余域仅含 $2\\le k\\le7,\\ a>.0008,\\ \\theta\\sum h<1$；其中高偶秩只剩六秩。由凸性 $\\mathcal R$ 内还必有 $a+b>.073$。这是一项局部支付结论。直接把其它负量也舍去后，$[G]_{\\mathcal R}$ 可能很大，本文没有给出全表固定节省。",
+    "## 2. 对称化只在奇秩产生误差\n\n直接求导有 $g'(0)=g'(1)$，故 $f'(0)=0,\\ f(1/2)=f'(1/2)=0$。$f(0)=1+g(1)-2g(1/2)\\in(0,1)$。由 lemma-s24-complementary-polynomials-quartz（B）§§2–3 对 $f/f(0)$ 的短除数均值与合数剥离，得到 (2) 的等式部分。该证明只用左半段二次连续可微及所列端点条件，不要求多项式。\n\n记 $P_R=\\prod_i(1-e^{-Rt_i})$。将 $1-c\\partial_R$ 作用在 $P_R$（c 视作常数）给\n$$\n \\sum_S(-1)^{|S|}g(t_S)=G .\n$$\n若 k 偶，配对补集后 F 等于 G，因常数项交错和为零。定义 $d(v)=g(v)$ 当 $v\\ge1/2$，$d(v)=2g(1/2)-g(1-v)$ 当 $v<1/2$，在全实线如此延伸。则\n$$\n G-F=\\sum_S(-1)^{|S|}d(t_S),\\qquad\n d'(v)=g'(1/2+|v-1/2|).\n$$\n后式是可积函数。写 $A=R-c+Rc/2,\\ B_1=Rc$，其 Fourier 变换去掉平移因子为\n$$\n -2e^{-R/2}\\left(\\frac{AR}{R^2+\\xi^2}\n         +\\frac{B_1(R^2-\\xi^2)}{(R^2+\\xi^2)^2}\\right).\n$$\n故 $|\\widehat{d'}(\\xi)|\\le (R+2)e^{-R/2}R^2/(R^2+\\xi^2)$。对 $d(v)-d(0)$ 用导数反演后积分，得差分绝对值上界\n$$\n \\frac1\\pi\\int_0^\\infty\\frac{|\\widehat{d'}(\\xi)|}{\\xi}\n                     \\prod_i |1-e^{i\\xi t_i}|\\,d\\xi .                       \\tag{3}\n$$\n零频由乘积消去。没有对不衰减的 d 直接作绝对反演。",
+    "## 3. 从正形状到逐偶真行\n\n记 $d\\nu_k=dt_1\\cdots dt_{k-1}/(k!\\prod_i t_i)$。本稿用 lemma-s24-two-small-crossing-quartz（A）§4 式 (6) 的无标记非负形状版。对固定 k 及所有坐标远离零的非负、有界、分段连续形状，逐偶上极限不超过单纯形积分四倍。使用时的两种放开方法如下。\n\n* $|G|\\le (1+k)R^k\\prod_i t_i$。固定 k 时，按 A §4 末，固定除最大素 q 以外的乘积 m，对 $q,N-mq$ 施经典两线性式上界筛。归一后付 $O(k^2)$，每枚剩余素 $\\ell$ 的被积和为 $\\log\\ell/(L(\\ell-1))$，$L=\\log N$，总量有界。最小枚 $\\le N^\\tau$ 另省 $O(\\tau)$。本稿只需要固定有限秩的 G 正部。\n* 对 $F-G$ 用 B §8 的几何尾和同一最大素法。具体将 $f-g$ 从 $[0,1]$ 两端光滑延到紧支，半点函数与一阶导连续，二阶导有界变差，变换衰减 $(1+|\\xi|)^{-3}$。换频使各素的相位为 $w\\log\\ell/L$，因 $T/L\\asymp1$ 衰减界一致。B §8 的证明只用这一衰减。对任意 $1<R_0<\\pi/2$，其余各素的乘积展开由\n  $\\sum_{\\ell\\le N,\\,\\ell\\ {\\rm 素}} |2\\sin(w\\log\\ell/(2L))|/\\ell\n     \\le(4/\\pi+\\epsilon)\\log(2+|w|)+O_\\epsilon(1)$\n  给可积上包，得到 $[R_0^k|F-G|]\\ll1$。固定 k 时再放开最小坐标，标记一枚 $\\ell\\le N^\\tau$ 的因子 $\\le |w|\\log\\ell/L$，固定 w 后趋零，由支配收敛即得。故先有限秩和正下限，再放开，常数仍为四。\n\n所有上界的次序都是先固定形状取 N 上极限。下文的非线性正部在同一真行取完才用上筛。",
+    "## 4. 全部奇秩的对称化费用\n\n令 $\\phi(t)=|1-e^{it}|,\\ A(x)=\\int_0^x\\phi(t)dt/t$。对 $x\\ge1$，\n$$\n A(x)\\le1.6+1.28\\log x .                                                    \\tag{4}\n$$\n证明：$\\phi-1.28$ 周期均值为 $4/\\pi-1.28<0$。$A(x)-1.28\\log x$ 在首个周期的局部最大点为 $x_0=2\\pi-2\\arcsin(.64)\\in(4.8,5)$。从此点起，每一整周期先负后正且积分为负，乘递减的 $1/t$ 后仍为负，后续各峰都更低。端点 1 处 $A(1)\\le1$。在首峰以 $2\\sin(t/2)\\le t-t^3/24+t^5/1920$ 得\n$A(x_0)-1.28\\log x_0\\le5-125/72+3125/9600-1.28\\log4.8<1.6$。\n\n按 $\\sum_i t_i=1$ 标记一枚，估其因子不超过 $\\min(2,x)$，余坐标放宽到单位立方体。于是\n$$\n \\sum_{\\substack{k\\ge3\\\\k\\ {\\rm 奇}}}\\int \\prod_i\\phi(xt_i)\\,d\\nu_k\n \\le\\min(2,x)(\\cosh A(x)-1)\\le e^{1.6}x^{1.28}.\n$$\n$x\\le1$ 时用 $A(x)\\le x$。结合 (3)、§3 及 $\\int_0^\\infty u^{p-1}/(1+u^2)du=\\pi/(2\\sin(\\pi p/2))$，得到\n$$\n \\limsup_N[|F-G|]\\le\n \\frac{2e^{1.6}(R+2)R^{1.28}e^{-R/2}}{\\sin(.64\\pi)}\n <.00154 .                                                                \\tag{5}\n$$\n末步用 $e^{1.6}<5,\\ 34^{1.28}<92,\\ e^{-17}<4.15\\cdot10^{-8},\\ \\sin(.64\\pi)>.9$。",
+    "## 5. 不限坐标的全部八秩以上\n\n$h$ 递减且凸。事实上 $h''(y)$ 的符号由 $(y-2)e^y+y+2$ 决定，后者在零点值与导数均零、二阶导非负。又 $\\theta>1-10^{-12}=\\theta_0$。故 $k\\ge10$ 时 $\\theta\\sum h(Rt_i)\\ge 10\\theta_0h(3.4)>1$，G 正部恒零。只对 $k=8,9$ 求\n$$\n I_k=\\int G_+\\,d\\nu_k .\n$$\n对 $s>0$，$u_+\\le e^{su-1}/s$。从而\n$$\n I_k\\le\\frac{e^{s-1}}{s\\,k!}\n \\int_{\\sum t_i=1}\\prod_i\n  \\left(\\frac{1-e^{-Rt_i}}{t_i}\\exp(-s\\theta_0h(Rt_i))\\right)\n  dt_1\\cdots dt_{k-1}.                                                       \\tag{6}\n$$\n取格数 $H=1536$，按 $j/H\\le t_i<(j+1)/H$，括号第一因子在左端、第二因子在右端上包。设其乘积的向上整数界为 $b_j/D,\\ D=10^{12}$。以 $B(z)=\\sum_{0\\le j<H}b_j z^j$，则\n$$\n I_k\\le\\frac{e^{s-1}\\sum_{l=1}^{k-1}A_{k,l}[z^{H-l}]B(z)^k}\n           {s\\,k!\\,(k-1)!\\,H^{k-1}D^k},\\qquad\n A_{k,l}=\\sum_{i=0}^l(-1)^i\\binom ki(l-i)^{k-1}.                             \\tag{7}\n$$\n这是各格小数部分和为整数 l 的截面，用容斥从非负单纯形扣掉越过一的坐标得到。权重满足 $\\sum_l A_{k,l}=(k-1)!$。各系数非负，进位基数选为大于 $B(1)^k$ 的整字节二幂，故一次整数乘方可精确提取所需卷积。\n\n| k | s | (7) 向上截到 $10^{-10}$ | 改用 $H=2048$ |\n|---|---:|---:|---:|\n| 8 | 9 | .0004782293 | .0004683600 |\n| 9 | 22 | .0000004646 | .0000004422 |\n\n第一列证书已足够。由 §3，\n$$\n \\limsup_N [G_+]_{k\\ge8}\\le4(I_8+I_9)<.002 .                              \\tag{8}\n$$",
+    "## 6. 二至七秩的小端\n\n若 $a\\le.0008$ 且 $G>0$，则 $b>.17,\\ m=k-1\\le4$。因 $h(y)\\ge1-y/2$（用 $(y/2)\\coth(y/2)\\ge1$），\n$$\n \\theta_0(1-R\\lambda/2+h(.17R))>1,\\qquad\n \\theta_0(1-R\\lambda/2+5h(R/5))>1 .\n$$\n第二式对余坐标用 Jensen。又\n$$\n G_+\\le (Ra)^2/2+(1-\\theta_0)Ra\n$$\n由 $1-e^{-Ra}\\le Ra$。选出最小坐标消去一个阶乘因子，对其余 m 枚以和 $1-a$ 标记一枚，余下 $j=m-1$ 枚逐个至多 $1-.17j$，各至少 $.17$。故\n$$\n \\limsup_N[G_+]_{a\\le\\lambda}\n \\le\\frac{(R\\lambda)^2+4(1-\\theta_0)R\\lambda}{1-\\lambda}\n \\sum_{j=0}^3\\frac{\\log^j((1-.17j)/.17)}{j!}<.00276 .                         \\tag{9}\n$$\n其中包含真行上筛的四倍。对三项对数可分别以上界 $1.59,1.36,1.06$ 替代。",
+    "## 7. 三、四秩付账\n\n当 $a+b\\le.04$，$\\theta(h(Ra)+h(Rb))\\ge\\theta_0(2-.68)>1$，故 G 恒负。同理 $a+b\\le.073$ 时由凸性 $2\\theta_0h(34\\cdot.073/2)>1$。用 lemma-s34-uniform-marked-chen-deficit 宽标记版 (1)，取两相异素 $\\ell_1<\\ell_2$，$d=\\ell_1\\ell_2$，$(d,N)=1$，$\\log d/L\\le .04(1-2/L)$。该卡给 $x=dM$，M 平方自由、一素或两素，每枚不小于 $(N/d)^{.088}$，计数至少 $.05\\,\\sigma |I|h_N(d)/L^2$ 减缺额，缺额对 d 正部之和任省对数。这里 $h_N(d)=d^{-1}\\prod_{\\ell\\mid d}(\\ell-1)/(\\ell-2)$。标记恰为两最小素，唯一可还原，其余各尺度至少 $.084$，确在 $\\mathcal L$。\n\n置 $z=R\\log\\ell_1/L,\\ w=R\\log\\ell_2/L$。由 $1-e^{-z}\\ge ze^{-z/2}$，标记上\n$$\n -G\\ge zw e^{-(z+w)/2}(1-e^{-.084R})^2\n      \\left(1-(z+w)/2-10^{-10}-O(1/L)\\right).\n$$\n前两枚的实际指数为 $zL/T,wL/T$，$L/T=1+O(1/L)$，括号余量一致。用 Mertens 对 z,w 求和，各 $dz/z,dw/w$，因前因子抵两端，可直接放开零端。具体地单枚 $\\log\\ell/(L(\\ell-1))$ 在小于 $N^\\tau$ 的总和为 $O(\\tau)+o(1)$，整除 N 的素及对角只损 $o(1)$。得\n$$\n \\liminf_N(-[G]_{\\mathcal L})\\ge .05(1-e^{-.084R})^2\n \\left(\\frac12\\int_0^{1.36}t(1-t/2)e^{-t/2}dt-10^{-10}\\right)>.00756 .       \\tag{10}\n$$\n积分含前面的 $1/2$ 后为 $2((1+v+v^2)e^{-v}-1)$，$v=.68$。",
+    "## 8. 合并与核验\n\n在 $\\mathcal L$ 用 $F\\le G+|F-G|$，在 $\\mathcal D\\setminus\\mathcal L$ 用 $F_+\\le G_++|F-G|$，在 $\\mathcal R$ 单收绝差。因此 (5) 只付一次。由 (8)–(10)，\n$$\n \\limsup_N\\big([F]_{\\mathcal L}+[F_+]_{\\mathcal D\\setminus\\mathcal L}\n             +[|F-G|]_{\\mathcal R}\\big)\n \\le-.00756+.002+.00276+.00154=-.00126 .\n$$\n得到 (1)。这些数字是有理上包给出的逐偶渐近常数，非有限中心实验。\n\n附脚本中 $e^{-x}$ 的界用 $(1-x/2^{90})^{2^{90}}$ 和 $(1+x/2^{90})^{-2^{90}}$，每次平方在 $10^{55}$ 格上向两端取整，其余用 Fraction。三角函数用交错级数的一上一下界。脚本默认验证第一份网格，另一次用 check(2048)。\n\n对原长除数截点 $D_0=\\sqrt N/L^{B_0}$，仍有 $\\sum_{p\\in I}K_{D_0}(N-p)=\\sigma P_0\\mathcal V-\\sum_{p,x\\ {\\rm 均素}}\\log(x/D_0)+o(P_0)$，$P_0$ 计 I 中素数，两个和中的 p 均限素数且在 I。本文不使用双素下界。",
+    "下附 Python 标准库整数证书。运行 python -I -B，保留断言。主网格两项向上截到 10^−10 的分子 4782293、4646；改用 check(2048) 为 4683600、4422。",
+    "\"\"\"Exact arithmetic for the reflection of one exponential. Python 3.10+.\"\"\"\nfrom fractions import Fraction as Q\nfrom math import factorial as fact,comb\ndef ceil(a,b):return (a+b-1)//b\nS=10**55\ndef expneg(x):\n    # scaled enclosures of exp(-x), 0<=x<=40\n    x=Q(x)\n    assert 0<=x<=40\n    a=x.numerator;b=x.denominator<<90\n    l=S*(b-a)//b\n    u=ceil(S*b,a+b)\n    for _ in range(90):\n        l=l*l//S\n        u=ceil(u*u,S)\n    return l,u\ndef ex(x):\n    l,u=expneg(abs(Q(x)))\n    if x<=0:return Q(l,S),Q(u,S)\n    return Q(S,u),Q(S,l)\ndef euler(k,m):\n    return sum((-1)**i*comb(k,i)*(m-i)**(k-1) for i in range(m))\ndef conv(R,H,k,s,e0,D=10**12):\n    data=[]\n    for j in range(H):\n        l,u=expneg(Q(R*j,H))\n        v=Q(H*(S-l),j*S) if j else Q(R)\n        a=Q(R*(j+1),H)\n        t=expneg(a)[0]\n        h=a*t/(S-t)\n        out=v*expneg(s*e0*h)[1]*D/S\n        data.append(ceil(out.numerator,out.denominator))\n    nbytes=((sum(data)**k).bit_length()+7)//8\n    assert (1<<(8*nbytes))>sum(data)**k\n    poly=int.from_bytes(b''.join(i.to_bytes(nbytes,'little') for i in data),'little')\n    b=(poly**k).to_bytes(nbytes*(k*H),'little')\n    def coeff(t):\n        return int.from_bytes(b[t*nbytes:(t+1)*nbytes],'little')\n    assert coeff(0)==data[0]**k and coeff(1)==k*data[1]*data[0]**(k-1)\n    assert sum(euler(k,m) for m in range(1,k))==fact(k-1)\n    top=sum(euler(k,m)*coeff(H-m) for m in range(1,k))\n    return Q(top,s*D**k*fact(k)*H**(k-1)*fact(k-1))*ex(s-1)[1]\ndef check(H=1536):\n    R=34\n    theta=1-Q(1,10**12)\n    assert 1-R/(ex(34)[0]+33)>theta\n    hh=lambda x:Q(x)/(ex(x)[1]-1)\n    assert 10*theta*hh(Q(34,10))>1\n    assert 2*theta*hh(34*Q(73,2000))>1\n    costs=[conv(R,H,k,s,theta) for k,s in [(8,9),(9,22)]]\n    print('H',H,'upper charges in 1e-10',*[ceil(x.numerator*10**10,x.denominator) for x in costs])\n    assert costs[0]<Q(49,100000) and costs[1]<Q(1,1000000)\n    # error\n    sin=lambda x,n:sum((-1)**i*x**(2*i+1)/fact(2*i+1) for i in range(n+1))\n    assert sin(Q(24,10),5)>Q(64,100) and sin(Q(5,2),6)<Q(64,100)\n    assert sin(Q(16,25)*Q(22,7),5)>Q(9,10)\n    assert ex(Q(156,100))[1]<Q(48,10)\n    assert 5-Q(125,72)+Q(3125,9600)-Q(128,100)*Q(156,100)<Q(16,10)\n    assert ex(Q(16,10))[1]<5 and 34**32<92**25\n    assert ex(-17)[1]<Q(415,10**10)\n    E=2*5*36*92*Q(415,10**10)/Q(9,10)\n    assert E<Q(154,10**5)\n    # lower and head\n    b=Q(17,100); a=Q(8,10000); v=Q(68,100)\n    assert theta*(1-34*a/2+hh(34*b))>1\n    assert theta*(1-34*a/2+5*hh(Q(34,5)))>1\n    t=Q(84,1000)*34\n    low=Q(1,20)*(1-ex(-t)[1])**2*(2*((1+v+v*v)*ex(-v)[0]-1)-Q(1,10**10))\n    assert low>Q(756,10**5)\n    logs=[0,Q(159,100),Q(136,100),Q(106,100)]\n    for j in range(1,4):assert ex(logs[j])[0]>(1-j*b)/b\n    d=sum(x**j/fact(j) for j,x in enumerate(logs))\n    P=(4*(1-theta)*34*a+(34*a)**2)*d/(1-a)\n    assert P<Q(276,10**5)\n    print('bounds in 1e-8: low below true benefit, P,E rounded up',\n          int(low*10**8),int(P*10**8)+1,int(E*10**8)+1)\n    assert Q(756-276-154-200,10**5)>Q(1,1000)\nif __name__=='__main__':\n    if not __debug__:raise RuntimeError('requires assertions')\n    check()"
+  ],
+  "barriers": "改用整个表的统一新核，不能按行切回原核。粗行外域的低秩正项未付，式 (2) 上界未给全表固定节省。双素端项另留。",
+  "next_steps": [
+    "继续减少六、七秩中必须保留的正项，同时保留相同三四秩支付域与同一核。"
+  ],
+  "depends_on": [
+    "lemma-s24-complementary-polynomials-quartz",
+    "lemma-s24-two-small-crossing-quartz",
+    "lemma-s34-uniform-marked-chen-deficit",
+    "lemma-s24-all-rank-cutoff-transfer-lc725"
+  ],
+  "derived_from": [
+    "lemma-s24-all-even-positive-window-quartz",
+    "lemma-s24-even-rank-fourier-trapezoid-lfn-v1"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T09:07:26Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-astra-orchestrator",
+      "author_id": "quartz-2e1f247a",
+      "decision": "accepted",
+      "note": "独立复核通过。限逐充分大偶数、方免合数真行及同一 f 的局部支付。(i) g′(0)=g′(1) 等价于 c(e^R+R−1)=R(e^R−1)，故 f/f(0) 满足 B §§2–3 的端点条件。其 S24 均值无需 B §4 的 S179 假设。素行给 f(0)，合数截点转移后系数为 1/(2f(0))，原双素端项仍须保留。(ii) 固定 c 微分得 G。偶 k 补集成对，半点零值无歧义。d′ 的变换界由 2(AR+B₁)≤(R+2)R² 得出。φ 的周期首峰之后每周期先负后正，减 1.28 后加递减权仍为负；标记 Σt_i 后奇秩和是 cosh A−1，(3) 的 Mellin 积分与形状四倍给 (5)。固定秩小端先截再放开，B §8 的延拓仅需 C¹、二阶导 BV，取 1<R₀<R′<π/2 且 R′(4/π+ε)<2，故秩尾一致可去。(iii) Jensen 排除 k≥10 的 G 正部。格内前因子递减、后因子递增，和约束的切片体积为 Eulerian(k−1,l−1)/(k−1)!，无额外 √k。独立以正项 Taylor 外包和逐层截断多项式乘法核对 (7)。小端余 m≤4，标记 1−a 后系数 1/(m−1)!，(9) 已含四倍。(iv) 宽标记 Chen 是对 d 的正缺额之和，权有界可用；.088×.96>.084>.04，最小两素唯一，T/L=1+O(1/L)，积分限域按无序对除 2。三域不交处各付一次绝差，(1)–(2) 成立。未估计剩余正项，不能逐行换核或推出全表节省。\n附可复核加强（非原稿所需）：λ 可取 .0009。对 0≤z≤1.36 置 u=z/2，u cosh u−sinh u≥u³/3，sinh u≤u/(1−u²/6)，故 h(z)≥1−z/2+z²/14。(10) 括号保留 (z²+w²)/14，θ 和 T/L 的损失仍由原 10⁻¹⁰ 与 o(1) 覆盖，e^{−.68}>1/2，故在 .05(1−e^{−.084R})² 外因子内增益至少 1.36⁴/336（含无序 1/2）。(9) 的 b>.17、m≤4 两判别在新 λ 仍成立。以 1536 格未提前取整的上下界合算，余量 >.001114。",
+      "reviewed_at": "2027-01-01T09:13:45Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "独立解析推导、依赖适用范围核对、原证书双网格重放及异算法定向整数复算",
+      "evidence_summary": "原脚本 -I -B 两网格通过。另用 x/64 的 32 阶正 Taylor（余项≤2/33!）、10^48 格向外取整平方 6 次、Z[z]/(z^H) 直接乘法和 Eulerian 递推，H=1536、2048 的 10^−10 向上分子分别 (4782293,4646)、(4683600,4422)。原 λ 的渐近净余量分别 >.001392627、>.001432195，λ=.0009 配改进下界后分别 >.001114178、>.001153745。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-astra-orchestrator",
+    "author_id": "quartz-2e1f247a",
+    "decision": "accepted",
+    "note": "独立复核通过。限逐充分大偶数、方免合数真行及同一 f 的局部支付。(i) g′(0)=g′(1) 等价于 c(e^R+R−1)=R(e^R−1)，故 f/f(0) 满足 B §§2–3 的端点条件。其 S24 均值无需 B §4 的 S179 假设。素行给 f(0)，合数截点转移后系数为 1/(2f(0))，原双素端项仍须保留。(ii) 固定 c 微分得 G。偶 k 补集成对，半点零值无歧义。d′ 的变换界由 2(AR+B₁)≤(R+2)R² 得出。φ 的周期首峰之后每周期先负后正，减 1.28 后加递减权仍为负；标记 Σt_i 后奇秩和是 cosh A−1，(3) 的 Mellin 积分与形状四倍给 (5)。固定秩小端先截再放开，B §8 的延拓仅需 C¹、二阶导 BV，取 1<R₀<R′<π/2 且 R′(4/π+ε)<2，故秩尾一致可去。(iii) Jensen 排除 k≥10 的 G 正部。格内前因子递减、后因子递增，和约束的切片体积为 Eulerian(k−1,l−1)/(k−1)!，无额外 √k。独立以正项 Taylor 外包和逐层截断多项式乘法核对 (7)。小端余 m≤4，标记 1−a 后系数 1/(m−1)!，(9) 已含四倍。(iv) 宽标记 Chen 是对 d 的正缺额之和，权有界可用；.088×.96>.084>.04，最小两素唯一，T/L=1+O(1/L)，积分限域按无序对除 2。三域不交处各付一次绝差，(1)–(2) 成立。未估计剩余正项，不能逐行换核或推出全表节省。\n附可复核加强（非原稿所需）：λ 可取 .0009。对 0≤z≤1.36 置 u=z/2，u cosh u−sinh u≥u³/3，sinh u≤u/(1−u²/6)，故 h(z)≥1−z/2+z²/14。(10) 括号保留 (z²+w²)/14，θ 和 T/L 的损失仍由原 10⁻¹⁰ 与 o(1) 覆盖，e^{−.68}>1/2，故在 .05(1−e^{−.084R})² 外因子内增益至少 1.36⁴/336（含无序 1/2）。(9) 的 b>.17、m≤4 两判别在新 λ 仍成立。以 1536 格未提前取整的上下界合算，余量 >.001114。",
+    "reviewed_at": "2027-01-01T09:13:45Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "独立解析推导、依赖适用范围核对、原证书双网格重放及异算法定向整数复算",
+    "evidence_summary": "原脚本 -I -B 两网格通过。另用 x/64 的 32 阶正 Taylor（余项≤2/33!）、10^48 格向外取整平方 6 次、Z[z]/(z^H) 直接乘法和 Eulerian 递推，H=1536、2048 的 10^−10 向上分子分别 (4782293,4646)、(4683600,4422)。原 λ 的渐近净余量分别 >.001392627、>.001432195，λ=.0009 配改进下界后分别 >.001114178、>.001153745。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T09:07:26Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s24-all-above-seven-positive-quartz"
+}

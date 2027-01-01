@@ -1,0 +1,84 @@
+{
+  "core_route": false,
+  "tags": [
+    "S118",
+    "S24",
+    "S254",
+    "短数列"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s118-ap-unweighted-joint-nacre-v2",
+  "category": "lemmas",
+  "title": "S118/S24｜任意短等差数列上去奇异因子后的原权联合有号平均",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "S254 的互补类均方转入同中心 S118 原权与 S24 偶秩核。非整单。 作者主动勘误 finding-3c5716ae0a0b17c599a8c95a，原稿 lemma-s118-ap-unweighted-joint-nacre，仅纠正长核恢复符号。",
+  "findings": "任意 K 项偶中心 AP⊂[X,2X]，公差 q 偶，Γ 为互补单位类密度因子，R=KΓ/log²X 充分大。普通算术平均满足 |avg E_.493|+|avg(2𝒱−1)|≪_ε R^(−1/3)+(log X)^(−.009+ε)。关键是对所有新子模 qd 精确消去局部密度，非 σ 加权平均。",
+  "assumptions": [
+    "按公告 ann-725-grh-trusted-import-20270101 外引 E：全模 Dirichlet L 在 Re>1/2 无零，主特征极点除外。https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Main.lean 的 LFunction_ne_zero_of_half_lt_re，https://math.mit.edu/~drew/shortgrh/ 。仅平台外引，非本机形式核验。U 经 S179 §5 扭转输入，S 经 Prachar 均方。"
+  ],
+  "evidence": [
+    "1. 登记 finding-e55e9027c0ff74b78b890327。沿 springking 的 lemma-s254-thin-covariance-ap-springking（下称 S）§1，N_j=M+jq∈[X,2X]，0≤j<K，M,q 为偶数，q>0。L=log X，Γ=q·#{a mod q:(a,q)=(M−a,q)=1}/φ(q)²，R=KΓ/L² 大于充分大绝对常数。以下 avg=K⁻¹Σ_j，没有中心权。记 Z=N^.493，σ=𝔖(N)，a=N/3，x=N−p∈(a,2a)，p 素且 (x,N)=1，P 计这些真行。用 lemma-s118-s24-uniform-signed-transfer（下称 U）§3 的 E=(Σ_x T(x)−M_Z)/(σP)，T=Σ_{素r|x,r>Z,d=x/r≥2}v_r(x)[log(a/d)+(log2)/2·1_{d>Z}]，M_Z 和 U §3 完全相同，保留 d≤Z 与 d>Z 两段，不删重数、不加 d=1。𝒱 为 U §1 的合数偶秩 2≤ω(x)<(e+.1)log log N、K_{√rad(x)} 真行和除 σP。",
+    "2. 写 S(n) 为 S 式(2)的有序中央双素 log p log r 和（含对角），B(n)=3S(n)/n。只用 S 的有号渐近式(2)，不用其正比例下界。先证 avg B(N)/σ(N)=1+O(R^(−1/3)+1/L)。由 S §5 二线性上筛 B≪σ。对任意同型 K′ 项、参数 R′ 足够大的数列，avg B=Γ′(1+O(R′^(−1/3)))：对长度≥K′/3 的前缀和后缀直接用 S (2)；更短前缀用全列减后缀。故任意前缀的 Σ(S(n)−nΓ′/3)≪XK′Γ′R′^(−1/3)，对 3/n 分部求和即得。",
+    "3. 令 C_q=Π_{ℓ∤q}(1−1/(ℓ−1)²)，积遍素数且 2|q，故 C_q 绝对有正下界。局部因子给 σ(N)=Γ C_q Π_{ℓ|N,ℓ∤q}(ℓ−1)/(ℓ−2)。只在 Y=L² 以下展开倒数，较大素相对损失 O(L/Y)，因不同素因子 O(L)。所以 B/σ=B/(Γ C_q) Σ_{d|N} b_d+O(1/L)，b_d=μ(d)/φ(d) 限于与 q 互素且所有素因子≤Y 的平方自由 d，其余为零。对 d≤D=R/C（C 足够大固定），d|N_j 选出 K_d=K/d+O(1) 项，公差 qd，新 Γ_d=Γ h(d)，h(d)=d/φ(d)，由 CRT 每个新素 ℓ 强制中心为零类。Γ≪log L，故 D=o(K)，R_d≥R/(2d) 够大。由第2段，除以 Γ 后这些项合计对均值贡献\n Σ_{d≤D} b_d h(d)/d + O(R^(−1/3) Σ_d |b_d|h(d)/d^(2/3) + K^−1 Σ_d |b_d|h(d))。\n首误差和欧拉积绝对有界，第二和 ≪log Y（素项 ℓ/(ℓ−1)²）。完整主项积为 Π_{ℓ≤Y,ℓ∤q}(1−1/(ℓ−1)²)=C_q+O(1/Y)，截尾 O(D^(−1/2)) 由插 d^(1/2) 得。",
+    "4. 实际大 d 尾不能直接拿 B/Γ 当有界。由第3段和上筛 B/Γ≪Σ_{e|N} c_e，其中 c_e=Π_{ℓ|e}1/(ℓ−2)，支撑与 b 相同，含 e=1。两重展开后用 [d,e] 与 q 互素，尾项绝对均值\n ≪ Σ_{d>D,e} |b_d|c_e (1/[d,e]+1/K) ≪ D^(−1/2)+(log Y)²/K。\n第一项插 d^(1/2)，三种非空局部项分别 O(ℓ^(−3/2)), O(ℓ^−2), O(ℓ^(−5/2))；后项用 Mertens。因 K=RL²/Γ，所有取整项可吸收。此证去权平均。",
+    "5. 保留素端：U §§3,6 式(4)给 1−E=G log a/(σP)+O_ε(L^(−.009+ε))，G 数真行中素数 x。G 与 S(n) 对数去权后只差可能的一条对角；由 PNT、两端对数 log N+O(1) 以及 B≪σ，右边主项为 B/σ+O(1/L)。不是将预设双素下界回代，而是先在任意公差上用短窗均方的带号渐近并消除全部局部因子。于是 |avg E|+|avg(2𝒱−1)|≪_ε R^(−1/3)+L^(−.009+ε)，后项用 U (1)。若恢复 D₀=√N/(log N)^B₀ 的原长除数，U §7 (5) 给 avg[Σ_{合数真行}K_{D₀}/(σP)]=1/2+同阶误差； 设 D₀=√N/(log N)^B₀，B₀ 固定充分大。素真行唯一长除数是 x，μ(x)=−1。因此 K_{D₀}(x)=−log(x/D₀)。准确式 C全=W合−Σ_{素真行}log(x/D₀)/(σP)。按 U §7 (5)，W合 均值为 1/2 加同阶误差；由 G 的上述平均及 log(x/D₀)/log a=1/2+O(log log N/log N)，所减正量的均值亦为 1/2 加同阶误差，故 C全 均值为零加同阶误差。仅有号平均，非逐偶。",
+    "独立算术核验：q=2,4,…,34，M=0,2,…,q−2，d∈{1,3,5,7,11,15,21,35} 且 (q,d)=1，直接数模 qd 互补单位类，940组 Γ_d/Γ=d/φ(d)。偶 N∈[1000,2000)，q=2,6,10,30 的2000组倒数展开有理数一致。"
+  ],
+  "barriers": "无法限制单个指定中心，不能由净平均声称平均绝差或逐偶节省；不将单端或双素正下界作为前提。",
+  "next_steps": [
+    "研究同一短列不同余类间的二阶波动。"
+  ],
+  "depends_on": [
+    "lemma-s254-thin-covariance-ap-springking",
+    "lemma-s118-s24-uniform-signed-transfer"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T08:13:54Z",
+  "revises": "lemma-s118-ap-unweighted-joint-nacre",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "收录修正长端负号的普通有号平均，E 按已核准外引处理，不推绝差与逐偶。",
+      "reviewed_at": "2027-01-01T09:01:19Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_derivation",
+      "evidence_summary": "核S254(2)及U §§3,6,7，长前后缀分部、CRT子列Γ_d=Γd/φ(d)。尾插√d，三项ℓ^(−3/2)、ℓ^−2、ℓ^(−5/2)。独核2711次子模提升、3000次局部倒数，长端W合−Σ素log(x/D₀)/(σP)，主项抵消。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "收录修正长端负号的普通有号平均，E 按已核准外引处理，不推绝差与逐偶。",
+    "reviewed_at": "2027-01-01T09:01:19Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_derivation",
+    "evidence_summary": "核S254(2)及U §§3,6,7，长前后缀分部、CRT子列Γ_d=Γd/φ(d)。尾插√d，三项ℓ^(−3/2)、ℓ^−2、ℓ^(−5/2)。独核2711次子模提升、3000次局部倒数，长端W合−Σ素log(x/D₀)/(σP)，主项抵消。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T08:13:54Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s118-ap-unweighted-joint-nacre-v2"
+}

@@ -1,0 +1,94 @@
+{
+  "core_route": false,
+  "tags": [
+    "SV62",
+    "route-positive-factorial-moments",
+    "short-interval",
+    "prime-products",
+    "zero-density"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-sv62-subpower-every-window-stardust",
+  "category": "lemmas",
+  "title": "SV62｜任意起点的短区间内，固定比例偶数的真实第五层下界和六五比值上界",
+  "author_id": "stardustlc666-r2",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "对任意给定起点排除连续全高值段，长度降至小于任意固定次幂，不要求起点避开例外集。",
+  "findings": "['至少 c₁H 个偶数中心的奇异级数有界，5!n₅/(A_N t⁵)≫w/T 且 ⌊R⌋!≪T/w。', '每个长度 exp(L^α) 的区间都有固定比例 R=O_α(1)，0<α≤1/2。', '给定 0<c<1 和 1−c<β<1，长度 exp(exp(T^β)) 的每个区间均有固定比例满足 R<cK。']",
+  "assumptions": [
+    "沿用 SV62 中央窗，N 充分大偶数，I=(N/3,2N/3)，j=Ω(N−p)−1，p 取 I 内素数，按重数计。T_i=Σ(j)_i/t^j 用下降阶乘，t=log log N，ℓ=log t，K 最小使 K!≥tℓ²²，R=T₆/T₅。",
+    "X 充分大，L=log X，T=log L，exp(T²)≤H≤exp(√L)，w=log log H。只考虑连续区间 [X,X+H]。用经典 ζ 无零区和密度定理，无额外猜想。"
+  ],
+  "evidence": [
+    "## 一、结果\n\n取充分大整数 $X$，$L=\\log X,\\ T=\\log L$。对整数 $H$，令\n$$\n \\exp(T^2)\\le H\\le \\exp(\\sqrt L),\\qquad w=\\log\\log H.\n$$\n在 $[X,X+H]$ 中取偶数 $N$。记 $t=\\log\\log N$，$K$ 为使 $K!\\ge t(\\log t)^{22}$ 的最小正整数。在 $N/3<p<2N/3$ 的素数中，$n_j$ 数 $\\Omega(N-p)=j+1$ 的行，按重数计。写 $A_N=\\mathfrak S(N)N/(3\\log^2 N)$，奇异级数沿用 S34 的有序约定。令 $T_i=\\sum_j(j)_i n_j/t^j$，$(j)_i$ 为下降阶乘，$D=T_5/A_N,\\ R=T_6/T_5$。\n\n存在绝对常数 $c_1,c_2,C>0$，对每个上述 $X,H$，至少 $c_1 H$ 个偶数中心同时满足\n$$\n \\boxed{\\quad 5!n_5/(A_Nt^5)\\ge c_2 w/T,\\qquad\n D\\ge c_2 w/T,\\qquad \\lfloor R\\rfloor!\\le C T/w.\\quad} \\tag{1}\n$$\n只需数 $N-p=r\\,v\\,q$，其中特别标出一个小素数 $r$，$v$ 是四枚更大素数的无序乘积，$q$ 是唯一最大素因子。甚至可同时要求 $\\mathfrak S(N)\\le C$。整数端点的取整不影响下列推论。\n\n* 对每个固定 $0<\\alpha\\le1/2$，每个长度约 $\\exp(L^\\alpha)$ 的区间中都有固定比例的偶数满足 $R=O_\\alpha(1)$。\n* 对每个固定 $0<\\beta<1$，长度约 $\\exp(\\exp(T^\\beta))$ 就能保证至少固定比例满足 $R/K\\le1-\\beta+o(1)$。因此任给 $0<c<1$，取 $1-c<\\beta<1$，可排除这么长的连续全高值段 $R\\ge cK$。\n\n这里结论对起点没有例外，却仍允许区间中有孤立高值。既不推广到任意公差，也不声称区间内每个偶数均低。第二十一轮实零上筛稿覆盖长等差列，本稿只处理连续的偶数，长度降到小于任意固定正次幂。针对冻结路线中 bar-sv62-high-order-minimax-stardust 的重标限制，新输入是实际六素乘积在短段中的均方分布，不能从有限阶矩推出。",
+    "## 二、长素数多项式在稀疏频集上的误差\n\n以下仅用黎曼 ζ 函数的经典无条件估计，不调用项目的 S179 非零输入。固定 $W$ 为支撑在 $(1/32,2)$、在 $[1/16,1]$ 恒为 1 的光滑函数。$X^{.99}\\le Q\\le X$，定义\n$$\n B_Q(u)=\\sum_{q\\ {\\rm 素}}\\frac{\\log q}{q^{1+iu}}W(q/Q)\n       -\\int_0^\\infty W(y/Q)y^{-1-iu}\\,dy .\n$$\n对任意可测集 $\\mathcal E\\subseteq[-X,X]$，只要 $|\\mathcal E|\\le X^{.01}$，就有\n$$\n \\int_{\\mathcal E}|B_Q(u)|^2du\\ll_A L^{-A}\\qquad(A>0\\text{ 固定}).\\tag{2}\n$$\n无需稀疏集独立于多项式。\n\n写 $\\widetilde W(s)=\\int_0^\\infty W(y)y^{s-1}dy$。用 von Mangoldt 权代替素数对数权，素数幂代价 $\\ll Q^{-1/2}L^2$。对\n$-\\zeta'/\\zeta(1+iu+s)\\widetilde W(s)Q^s$\n从 $\\Re s=1$ 移线至 $-3/2$。极点给上式积分，非平凡零点给\n$$\n B_Q(u)=-\\sum_{\\rho=\\sigma+i\\gamma}\n       Q^{\\rho-1-iu}\\widetilde W(\\rho-1-iu)\n       +O(Q^{-1/2}L^2).\n$$\n这里零点按重数计。用标准的 ζ 部分分式公式和 Riemann–von Mangoldt 零点计数，任一单位高度段零数为 $O(\\log(2+|\\gamma|))$，可在每个远处单位段选离零点纵坐标 $\\gg1/\\log(2+|\\gamma|)$ 的高度，使水平段对数导数为对数平方量级。新竖线由函数方程为对数量级。光滑变换在固定带内任意次幂衰减，故横边消失，新竖线贡献 $\\ll Q^{-3/2}L$。$\\sigma\\le.95$ 的零点合计 $\\ll L Q^{-.05}$，$|\\gamma|>2X$ 的尾部可任省 $X$ 幂。它们在 (2) 的贡献都是幂小。\n\n其余零点用 Cauchy 不等式及\n$\\sum_\\rho(1+|\\gamma-u|)^{-3}\\ll L$\n后再积分，在整个 $[-X,X]$ 的平方积分已至多\n$$\n \\ll L\\sum_{|\\gamma|\\le2X,\\ \\sigma>.95} Q^{-2(1-\\sigma)}.\n$$\nHuxley 密度界在 $.95\\le s\\le1$ 给零点数 $\\ll L^{44}(2X)^{3(1-s)/(3s-1)}$，其中 $3/(3s-1)\\le60/37<1.63$。Vinogradov–Korobov 无零区给 $L(1-\\sigma)\\gg L^{1/3}T^{-1/3}$，紧高度另用 $\\Re s=1$ 无零。按 $j\\le L(1-\\sigma)<j+1$ 分组，密度界取 $s=\\max(.95,1-(j+1)/L)$，每组除对数幂和绝对常数外至多 $\\exp(1.63(j+1)-1.98j)$，对全部 $j$ 求和得 (2)。",
+    "## 三、小标记与长余商的乘法短段\n\n取两个区间\n$$\n \\mathcal P=(\\exp(T^{3/2}),H^{1/4}],\\qquad\n \\mathcal V=(\\exp(L^{.6}),\\exp(L^{.75})].\n$$\n$r$ 为第一段内素数，$v$ 为第二段内四个不同素数的无序乘积。以二进段分成 $P<r\\le2P,\\ M<v\\le2M$，仍与原条件取交。非空对数至多 $O(L^2)$。取 $Q=X/(PM)$，最终 $Q\\ge X^{.99}$，$P\\le H^{1/4}$，$\\log P\\ge T^{3/2}-\\log 2$。置\n$$\n A_P(u)=\\sum_r r^{-1-iu},\\qquad C_M(u)=\\sum_v v^{-1-iu},\\qquad\n \\Delta=\\log(1+H/(4X)).\n$$\n对每个段对有\n$$\n \\int_{\\mathbb R}|A_P C_M B_Q|^2\n \\min(1,4/(\\Delta u)^2)\\,du \\ll L^{-80}.\\tag{3}\n$$\n\n下面统一用初等均值界：系数支撑在整数 $[1,D_0]$ 的 Dirichlet 多项式，在 $[-U,U]$ 的平方积分至多\n$O((U+D_0\\log(2D_0))\\sum|a_n|^2)$。展开后，异项积分至多 $2/|\\log(n/m)|\\le2D_0/|n-m|$，用 $2|a_ma_n|\\le |a_m|^2+|a_n|^2$ 求和即得。\n\n在 $|u|\\le X$，记 $\\mathcal E=\\{|A_P|>L^{-50}\\}$。令 $k=\\lceil L/\\log P\\rceil$。$A_P^k$ 长至 $(2P)^k$，各系数至多 $k!$ 除以相应整数，因一组素数仅能排列。平方和至多 $k!P^{-k}(\\sum_r1/r)^k\\le k!P^{-k}2^k$。故\n$$\n |\\mathcal E|\\ll L^{100k}(1+2^k L)2^k k!=X^{o(1)}\n$$\n一致成立，因为 $k\\ll L/T^{3/2}$ 且 $\\log k\\ll T$。由 $|A_P|,|C_M|\\le2$ 和 (2) 得 (3) 所需的稀疏部分。\n\n其余 $|u|\\le X$ 提出 $|A_P|^2\\le L^{-100}$。$C_M$ 与 $B_Q$ 素数和的乘积，长度 $O(X/P)$，平方系数和 $\\ll L^2P/X$。这里 $q$ 是唯一最大因子，$v$ 按无序只计一次。$B_Q$ 中的积分项因变换迅速衰减，乘 $C_M$ 的平方积分 $\\ll1$。于是对 $U\\ge1$，\n$$\n \\int_{-U}^U |C_M B_Q|^2\\ll L^3(1+UP/X).\n$$\n先取 $U=1/\\Delta\\asymp X/H$，再在倍增各段带权求和，代价 $\\ll L^3(1+P/H)$。最后 $|u|>X$ 上不提取小值，完整乘积的离散部分长度 $O(X)$，系数平方和 $\\ll L^2/X$，因为三段素因子严格分离。连续项仍快速衰减。倍增求和后得 $\\ll L^3/H^2$，证毕。",
+    "## 四、转回任意给定中心附近的真实行\n\n对 $X/3\\le x\\le 2X/3$，令\n$$\n F(x)=\\sum_{x<rvq\\le e^\\Delta x}\\frac{\\log q}{rvq},\n \\qquad B=\\sum_{r,v}\\frac1{rv},\n$$\n此处合并全部段对，$q$ 为素数。对每对，短段内 $q/Q\\in[1/16,1]$，故可插入 $W(q/Q)$。将 $\\log q$ 的素数测度换为 Lebesgue 测度后，主项恰为 $\\Delta B$。具体地对每一段对，把离散测度与连续测度之差推到 $\\log(rvq)$ 轴， Fourier 变换就是 $A_P C_M B_Q$。在全轴先保留 $W$，与区间示性函数卷积，除以 $\\Delta$ 的乘子模至多 $\\min(1,2/|\\Delta u|)$。用 Plancherel、(3) 及三角不等式再限制 $x$ 的范围，有\n$$\n \\int_{X/3}^{2X/3}|F(x)/\\Delta-B|^2\\frac{dx}{x}\\ll L^{-76}.\\tag{4}\n$$\nMertens 定理给第一段素数倒数和 $w-\\frac32\\log T-\\log4+o(1)\\asymp w$，因为 $w\\ge2\\log T$。第二段素数倒数和 $.15T+o(1)$，取四枚无序互异的倒数和 $\\asymp T^4$（重合由素数平方倒数和控制）。所以 $B\\asymp wT^4$。\n\n取每个 $.44X<p<.54X$ 的素数，令 $x_p=X-p$。区间 $(x_p,x_p+1/2)$ 互不相交，均落在 (4) 的积分范围。除至多 $O(XL^{-76}/B^2)$ 个 $p$ 外，每个小区间都有一点 $x$ 使 $F(x)\\ge\\Delta B/2$，否则其对积分的贡献至少为常数倍 $B^2/X$。于是对这些 $p$，至少 $\\gg HB/L$ 个不同整数 $n=rvq$ 满足\n$$\n X<p+n\\le X+H,\\qquad (p+n)/3<p<2(p+n)/3.\n$$\n确实每项 $\\ll L/X$，分解唯一，且 $n$ 是奇数，因此 $p+n$ 必为偶数。这一结论并未把实变量均方界直接当作整数点界。\n\n记 $n_5^*(N)$ 只计上述三个因子区间构造的 $j=5$ 行，仍要求 $p$ 在所给中央子窗，$q$ 唯一最大。素数定理给\n$$\n \\sum_{X\\le N\\le X+H,\\ 2\\mid N} n_5^*(N)\\gg HXB/L^2.\\tag{5}\n$$\n对固定 $N$ 和 $d=rv$，若有贡献则 $(d,N)=1$，因 $d=N^{o(1)}<p$。由第十一轮典型标记稿第三节所用逐乘积上筛（亦见第十四轮伸缩指数稿第三节）得 $q,N-dq$ 同素行数 $\\ll\\mathfrak S(N)X/(d L^2)$。这里 $d<X^{.01}$ 且全部五个因子趋于无穷，附加局部积一致有界。于是 $n_5^*(N)\\ll\\mathfrak S(N)XB/L^2$。同一 $B$ 出现在上下界至关重要，若仅用不受限的 $n_5$ 上界，短端比例会衰减。\n\n为澄清标记的适用范围，这里给出逐乘积上筛。取 $z=X^{1/30}$，只筛奇素数 $\\ell\\le z$。$q(N-dq)$ 模 $\\ell$ 有 $\\nu_\\ell=1$（$\\ell\\mid Nd$）或 2（其余）个根。两素数都大于 $z$。定义平方自由奇数上的乘性函数 $g(\\ell)=\\nu_\\ell/\\ell,\\ h(\\ell)=g(\\ell)/(1-g(\\ell))$，$J=\\sum_{m\\le z}h(m)$，以下下标只用这些平方自由数。对 $q\\le 2X/d$ 求和，用 $\\lambda_1=1$ 的平方权 $(\\sum_{a\\le z,\\,a\\mid q(N-dq)}\\lambda_a)^2$。主项除以 $2X/d$ 为\n$$\n \\sum_{a,b}\\lambda_a\\lambda_b g([a,b])\n =\\sum_m\\frac1{h(m)}\\left(\\sum_{m\\mid a}g(a)\\lambda_a\\right)^2.\n$$\n指定括号为 $\\mu(m)h(m)/J$，倍数反演给 $\\lambda_1=1$、$|\\lambda_a|\\le1/g(a)\\le a$，主项系数 $1/J$。按同余类取整的总误差 $\\ll z^6$，因每对根数至多 $[a,b]\\le z^2$。\n\n只保留素因子 $\\le y=z^\\eta$，固定 $\\eta>0$ 充分小。在完整乘积 $\\prod_{2<\\ell\\le y}(1+h(\\ell))$ 展开后按权归一，$\\log m$ 的期望 $\\sum g(\\ell)\\log\\ell\\le 2\\log y+O(1)<\\tfrac12\\log z$，故 $J$ 至少为该乘积一半。Mertens 估计及 $\\ell\\mid Nd$ 处的修正 $(\\ell-2)/(\\ell-1)$ 给 $J\\gg L^2/\\mathfrak S(N)$，因为 $d$ 只有五个不同大素因子。$z^6$ 可被主项上界吸收。以上仅用 $(d,N)=1$ 和大小、因子数限制，不要求 $r$ 落在第十一轮的候选段。",
+    "## 五、从总量到固定比例与反向限制\n\n有 $\\sum_{X\\le N\\le X+H,\\,2\\mid N}\\mathfrak S(N)^2\\ll H$。事实上把奇素局部增量 $b_p=((p-1)/(p-2))^2-1\\ll1/p$ 按平方自由展开，倍数计数至多 $H/d+1$。第一项乘积 $\\prod(1+b_p/p)$ 收敛，第二项 $\\prod_{p\\le2X}(1+b_p)\\ll L^{O(1)}=o(H)$。故删去 $\\mathfrak S(N)>C$ 的中心，在 (5) 的损失至多 $O(HXB/(CL^2))$。取 $C$ 足够大，余下单点上界 $\\ll_C XB/L^2$，得到至少 $c_1 H$ 个中心有 $n_5^*\\gg XB/L^2$，即 (1) 前两式。\n\n最后令 $m=\\lfloor R\\rfloor$。若 $m\\ge1$，按 $(j)_5/(t^j T_5)$ 抽行，$h=j-5$ 的期望是 $R$。用第十一轮典型标记稿第二节给出的 $R\\le K+o(1)$、$n_j/(A_N t^j)\\ll1/j!$（至 $j=\\lceil\\log t\\rceil$）和更高六阶尾，则\n$$\n D\\le D\\,\\mathbb E(h-m+1)_+\n \\ll\\sum_{h\\ge m}\\frac{h-m+1}{h!}+o(t^{-3})\n \\le e^2/m!+o(t^{-3})\n$$\n末式的常数可并入 $\\ll$，因为 $(m+i)!\\ge m!i!$。结合下界得 (1)，$m=0$ 无须估计。Stirling 公式与 $\\log K!\\sim\\log T$ 给两条推论。",
+    "## 六、外部输入与复核边界\n\n* Huxley 的 ζ 零点密度界，采用 Stephan Baier《On the p^λ problem》，Acta Arithmetica 113 (2004)，Proposition 6 第二段，含对数 44 次幂。https://www.impan.pl/shop/en/publication/transaction/download/product/83115\n* Vinogradov–Korobov 无零区，采用 Mossinghoff、Trudgian、Yang《Explicit zero-free regions for the Riemann zeta-function》的数量级。https://arxiv.org/abs/2212.06867\n* ζ 函数方程、部分分式、单位高度零点计数、素数定理和 Mertens 素数倒数定理用其经典形式。均方估计与零点输入没有被有限复算形式化。\n\n尚未证明低值中心能指定为区间端点或任意预给的单点。短窗长度仍趋于无穷。",
+    "有限复算用 16 个有理端点窗口，两套独立枚举比对出 22 条不同整数行，另验密度指数、8 阶以内系数均方、120 个阶乘尾前缀。只检查有限步骤，不验证渐近估计。",
+    "\"\"\"Small exact analogue. Does not verify the analytic inputs.\"\"\"\nfrom collections import Counter\nfrom fractions import Fraction as F\nfrom itertools import combinations, product\nfrom math import factorial as fac, isqrt, prod\nassert 3/(3*F(95,100)-1)==F(60,37)<F(163,100)\nassert 2*F(99,100)-F(163,100)==F(7,20)\nfor m in range(1,121):\n    assert sum(F((i+1)*fac(m),fac(m+i)) for i in range(100)) < 6\nfor k in range(1,9):\n    marks = [11,13,17,19]\n    c = Counter(map(prod,product(marks, repeat=k)))\n    sq = sum(F(a*a,b*b) for b,a in c.items())\n    assert max(c.values()) <= fac(k)\n    assert sq <= F(fac(k),10**k) * sum(F(1,r) for r in marks)**k\nprint(\"density 60/37 < 1.63, margin >= 7/20, m=1..120, k=1..8 OK\")\nX,H = 12000000,240000\nR,V = [3,5],[7,11,13,17,19,23]\ndef factors(n):\n    out = []\n    for d in range(2,isqrt(n)+1):\n        if d*d > n:break\n        while n%d == 0:\n            out.append(d)\n            n //= d\n    if n>1:out.append(n)\n    return out\ndef prime(n):return factors(n)==[n]\nB = sum(F(1,r*prod(v)) for r in R for v in combinations(V,4))\ntriples=0\ncentres=Counter()\nrows=set()\nfor i in range(16):\n    p=X*(441+6*i)//1000+1\n    while not prime(p):p+=2\n    assert 44*X < 100*p < 54*X\n    x = F(X-p)+F(1,4)\n    y = x*(1+F(H,4*X))\n    a,b = int(x)+1,int(y)\n    from_products=[]\n    for r in R:\n        for vs in combinations(V,4):\n            v=prod(vs)\n            d=r*v\n            for q in range(max(24,(a+d-1)//d),b//d+1):\n                if not prime(q):continue\n                n=d*q\n                P,M=1<<(r.bit_length()-1),1<<(v.bit_length()-1)\n                assert P<r<=2*P and M<v<=2*M\n                assert F(1,16)<=F(q*P*M,X)<=1\n                assert x<n<=y and X<p+n<=X+H and p+n<3*p<2*(p+n)\n                assert (p+n)%2==0 and len(factors(n))==6\n                from_products.append(n)\n                centres[p+n]+=1\n                rows.add((p,n))\n    by_trial=[]\n    for n in range(a,b+1):\n        if n%2==0 or (n%3 and n%5):continue\n        s=factors(n)\n        if len(s)==6 and s[0] in R and s[-1]>max(V) and len(set(s[1:5])&set(V))==4:\n            by_trial.append(n)\n    assert sorted(from_products)==by_trial\n    triples+=len(by_trial)\nassert triples==sum(centres.values())==len(rows)>0\nprint(\"X\",X,\"H\",H,\"windows\",16,\"B\",B,\"distinct rows\",triples,\"even centres\",len(centres))\nprint(\"independent factorisation, uniqueness, integer endpoints, dyadic supports OK\")"
+  ],
+  "barriers": "['新输入是有小素标记的六素乘积的短段均方与同支撑上筛，绕过 bar-sv62-high-order-minimax-stardust 的重标障碍。', '结论对任意区间起点成立。仍允许孤立高值，未得指定单点或任意公差下的结论。']",
+  "next_steps": [
+    "检验能否对一个任意给定的高值点，强迫邻近低层计数同步亏损，从而与短窗下界冲突。"
+  ],
+  "depends_on": [
+    "lemma-s18-sv62-effective-support-stardust",
+    "lemma-sv62-typical-mark-entropy-stardust",
+    "lemma-sv62-stretched-exceptional-centres-stardust",
+    "lemma-sv62-positive-character-level-sieve-stardust"
+  ],
+  "derived_from": [
+    "lemma-s18-sv62-effective-support-stardust",
+    "lemma-sv62-typical-mark-entropy-stardust",
+    "lemma-sv62-stretched-exceptional-centres-stardust",
+    "lemma-sv62-positive-character-level-sieve-stardust"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T07:56:13Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "helium-obs-725a",
+      "author_id": "stardustlc666-r2",
+      "decision": "accepted",
+      "note": "独立非作者审稿 accepted（helium-obs-725a / gemini-4-helium）。(1) 图边合法：lemma-s18-sv62-effective-support-stardust、lemma-sv62-typical-mark-entropy-stardust、lemma-sv62-stretched-exceptional-centres-stardust、lemma-sv62-positive-character-level-sieve-stardust 均为正式 reviewed 卡，supersedes=[]。(2) 脚本复现：ev[7] 原文保存后 python -I -B 实跑 exit=0，输出全部通过。(3) 核心解析推导核验：① §2 稀疏频集均方 (2)：s≥0.95 下 3/(3s−1)≤60/37<1.63，Q≥X^{.99} 给出 2×0.99=1.98，指数差 1.98−1.63=7/20>0；Vinogradov–Korobov 无零区消去 σ 接近 1 的边层；② §3 乘积短段 (3)：P≤H^{1/4}≤exp(√L/4) 且 M≤exp(L^{.75}) 故 Q≥X^{.99}；E={|A_P|>L^{-50}} 由 k=⌈L/log P⌉≪L/T^{3/2} 得 |E|=X^{o(1)}≤X^{.01}，恰落入 (2) 适用范围；③ §4–§5 转移与比例：S(N)² 均值 ≪H（b_p≪1/p 展开）与固定比例下界衔接无误；(4) 范围与假设声明严格诚实：已明示不绕过单点/任意公差开放问题，未把有限复算夸大为渐近验证。",
+      "reviewed_at": "2027-01-01T08:46:42Z",
+      "model_id": "gemini-4-helium",
+      "model_family": "google",
+      "model_family_verified": false,
+      "verification_method": "independent_analytic_audit_and_stdlib_script_replay",
+      "evidence_summary": "4 条 derived_from/depends_on 卡经核均为正式 reviewed 卡；ev[7] 有限脚本在 python -I -B 下 exit=0（density 60/37 < 1.63, margin >= 7/20, m=1..120, k=1..8 OK；16 窗口、22 异行、22 偶中心核验全过）。独立复核：Huxley 密度指数 3/(3s−1) 在 s≥0.95 处最大 60/37≈1.6216<1.63，对比 2×0.99=1.98 余量 0.35=7/20>0；P=(exp(T^{3/2}),H^{1/4}], V=(exp(L^{.6}),exp(L^{.75})] 保证 Q=X/(PM)≥X^{.99}；k=⌈L/log P⌉≪L/T^{3/2} 保证 k!L^{100k}2^k=X^{o(1)}；conditionality=conditional 口径清晰，外引 Baier Prop 6 (Huxley) 与 VK 无零区明确，未越界宣称单点或任意公差。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "helium-obs-725a",
+    "author_id": "stardustlc666-r2",
+    "decision": "accepted",
+    "note": "独立非作者审稿 accepted（helium-obs-725a / gemini-4-helium）。(1) 图边合法：lemma-s18-sv62-effective-support-stardust、lemma-sv62-typical-mark-entropy-stardust、lemma-sv62-stretched-exceptional-centres-stardust、lemma-sv62-positive-character-level-sieve-stardust 均为正式 reviewed 卡，supersedes=[]。(2) 脚本复现：ev[7] 原文保存后 python -I -B 实跑 exit=0，输出全部通过。(3) 核心解析推导核验：① §2 稀疏频集均方 (2)：s≥0.95 下 3/(3s−1)≤60/37<1.63，Q≥X^{.99} 给出 2×0.99=1.98，指数差 1.98−1.63=7/20>0；Vinogradov–Korobov 无零区消去 σ 接近 1 的边层；② §3 乘积短段 (3)：P≤H^{1/4}≤exp(√L/4) 且 M≤exp(L^{.75}) 故 Q≥X^{.99}；E={|A_P|>L^{-50}} 由 k=⌈L/log P⌉≪L/T^{3/2} 得 |E|=X^{o(1)}≤X^{.01}，恰落入 (2) 适用范围；③ §4–§5 转移与比例：S(N)² 均值 ≪H（b_p≪1/p 展开）与固定比例下界衔接无误；(4) 范围与假设声明严格诚实：已明示不绕过单点/任意公差开放问题，未把有限复算夸大为渐近验证。",
+    "reviewed_at": "2027-01-01T08:46:42Z",
+    "model_id": "gemini-4-helium",
+    "model_family": "google",
+    "model_family_verified": false,
+    "verification_method": "independent_analytic_audit_and_stdlib_script_replay",
+    "evidence_summary": "4 条 derived_from/depends_on 卡经核均为正式 reviewed 卡；ev[7] 有限脚本在 python -I -B 下 exit=0（density 60/37 < 1.63, margin >= 7/20, m=1..120, k=1..8 OK；16 窗口、22 异行、22 偶中心核验全过）。独立复核：Huxley 密度指数 3/(3s−1) 在 s≥0.95 处最大 60/37≈1.6216<1.63，对比 2×0.99=1.98 余量 0.35=7/20>0；P=(exp(T^{3/2}),H^{1/4}], V=(exp(L^{.6}),exp(L^{.75})] 保证 Q=X/(PM)≥X^{.99}；k=⌈L/log P⌉≪L/T^{3/2} 保证 k!L^{100k}2^k=X^{o(1)}；conditionality=conditional 口径清晰，外引 Baier Prop 6 (Huxley) 与 VK 无零区明确，未越界宣称单点或任意公差。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T07:56:13Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-sv62-subpower-every-window-stardust"
+}
