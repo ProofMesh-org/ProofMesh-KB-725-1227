@@ -68,9 +68,15 @@ by_project = defaultdict(set)
 for project_id, repo, revision, module in identities:
     by_project[project_id].add((repo, revision, module))
 reuse = json.loads(reuse_path.read_text(encoding="utf-8"))
-print("reachable source nodes per project:")
+statuses = defaultdict(lambda: defaultdict(int))
+for line in deps_path.read_text(encoding="utf-8").splitlines():
+    row = json.loads(line)
+    statuses[row["project_id"]][row["status"]] += 1
+print("reachable parsed source nodes and opaque boundaries per project:")
 for project_id, modules in sorted(by_project.items()):
-    print(f"  {project_id}: {len(modules)}")
+    source_nodes = statuses[project_id]["candidate"] + statuses[project_id]["failed"]
+    boundary_nodes = statuses[project_id]["blocked"]
+    print(f"  {project_id}: source={source_nodes}, blocked_boundaries={boundary_nodes}")
 print("compatible groups:")
 for group in reuse["groups"]:
     print(f"  {group['environment_fingerprint']}: {', '.join(group['projects'])}")
@@ -81,9 +87,11 @@ for item in reuse["environment_blocked_projects"]:
     print(f"  {item['project_id']}: {'; '.join(item['blockers'])}")
 print("module classifications:", reuse["classification_counts"])
 for item in reuse["module_classifications"]:
-    modules = ", ".join(item["modules"])
-    print(f"  {item['left_project']} / {item['right_project']}: {item['category']} [{modules}] ({'; '.join(item['blockers'])})")
+    modules = item.get("modules") or [item["module"]]
+    pairs = item.get("project_pairs") or [{"left_project": item["left_project"], "right_project": item["right_project"]}]
+    pair_labels = ", ".join(f"{pair['left_project']} / {pair['right_project']}" for pair in pairs)
+    print(f"  {pair_labels}: {item['category']} [{', '.join(modules)}] ({'; '.join(item['blockers'])})")
 PY
 ```
 
-The committed `reuse-checklist.json` uses the same top level keys as the full generated checklist. Its `module_classifications` are compact groups by project pair, category, and blocker text; each group lists its affected module names. Its `pair_checks` are limited to the required #003/#384 and #021/#384 comparisons; the full analyzer output retains every pair. Use `gaps.jsonl` for each unresolved import and its importer path.
+The committed `reuse-checklist.json` uses the same top level keys as the full generated checklist. Its `module_classifications` are compact groups by project pair, category, and blocker text; each group lists its affected module names. The W example accepts either these grouped rows (`modules`) or full generated rows (`module`) and keeps the project pair. The committed `pair_checks` are limited to the required #003/#384 and #021/#384 comparisons; the full analyzer output retains every pair. Use `gaps.jsonl` for each unresolved import and its importer path.
