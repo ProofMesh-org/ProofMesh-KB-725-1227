@@ -1,0 +1,44 @@
+name: "OpenAI #024 Totient asymptotic"
+on:
+  push:
+    branches: [integrate/oai-024-totientasymptotic]
+    paths:
+      - 'tools/oai-024-totientasymptotic/**'
+      - '.github/workflows/oai-024-totientasymptotic.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: oai-024-totientasymptotic-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    defaults:
+      run:
+        working-directory: tools/oai-024-totientasymptotic
+    env:
+      LEAN_NUM_THREADS: '3'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch pinned proof sources
+        run: bash prepare.sh
+      - name: Set up Lean and Mathlib
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          lean --version
+          lake exe cache get
+      - name: Report available disk
+        run: df -h .
+      - name: Build TotientAsymptotic
+        run: lake build TotientAsymptotic
+      - name: Check downstream examples and all five axiom lists
+        shell: bash
+        run: |
+          set -o pipefail
+          lake env lean Check.lean 2>&1 | tee axioms.log
+          python3 audit_axioms.py axioms.log
