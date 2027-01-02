@@ -1,0 +1,47 @@
+name: OpenAI Egyptian fractions
+on:
+  push:
+    branches: [integrate/oai-025-egyptianfractions]
+    paths:
+      - 'tools/oai-025-egyptianfractions/**'
+      - '.github/workflows/oai-025-egyptianfractions.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/oai-025-egyptianfractions/**'
+      - '.github/workflows/oai-025-egyptianfractions.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: oai-025-egyptianfractions-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    defaults:
+      run:
+        working-directory: tools/oai-025-egyptianfractions
+    env:
+      LEAN_NUM_THREADS: '3'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch pinned proof sources
+        run: bash prepare.sh
+      - name: Set up Lean and Mathlib
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          lean --version
+          lake exe cache get
+      - name: Build EgyptianFractions
+        run: lake build EgyptianFractions
+      - name: Check theorem types and axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean Check.lean | tee axioms.log
+          python3 check_axioms.py axioms.log
