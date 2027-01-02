@@ -1,0 +1,42 @@
+name: OpenAI OAI-026 PrimeGaps
+on:
+  pull_request:
+    branches: [main]
+    paths: ['tools/oai-026-primegaps/**', '.github/workflows/oai-026-primegaps.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    defaults:
+      run:
+        working-directory: tools/oai-026-primegaps
+    env:
+      LEAN_NUM_THREADS: '3'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch pinned proof sources and verify Comparator configuration
+        run: bash prepare.sh
+      - name: Record runner disk capacity
+        run: df -h "$GITHUB_WORKSPACE"
+      - name: Set up Lean and restore Mathlib cache
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          lean --version
+          lake exe cache get
+      - name: Build PrimeGaps and imported proof closure
+        run: lake build PrimeGaps
+      - name: Check downstream examples and theorem axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean Check.lean 2>&1 | tee axioms.log
+          python3 verify_axioms.py
