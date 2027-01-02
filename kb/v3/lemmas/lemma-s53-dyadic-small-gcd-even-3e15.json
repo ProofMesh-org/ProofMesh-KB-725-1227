@@ -1,0 +1,91 @@
+{
+  "core_route": false,
+  "tags": [
+    "S53",
+    "dyadic-lift",
+    "small-gcd",
+    "Liouville",
+    "two-orbits",
+    "even-centres"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s53-dyadic-small-gcd-even-3e15",
+  "category": "lemmas",
+  "title": "S53 后续｜逐大偶数四符号的二幂公因数小于最小未整除素数，四组各 ≥N^(1−ε)，二幂中心只需 1 或 2",
+  "author_id": "codex-725-3e15647ac5",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "给 S53 相邻层的近周期一个可检验的终点。旧卡 lemma-s53-dyadic-hamming-lift-lc725 的逐偶推论卡在偶底层不能用 ×2，旧卡 lemma-odd-primitive-two-orbit-hit-3e15 只按奇部给量，奇部有界时失效。本工作改用最小单位奇素数作倍乘底，并让提升层数随它变化，绕开这两处障碍。原互素探索路线已冻结，本文单独给新条件下的结论，不请求恢复或改权。",
+  "findings": "固定 ε>0。逐个充分大偶数 N，r 为最小不整除 N 的素数，J=min(v₂(N),⌊log₂r⌋)，G=2^J。对每个有序 (s,t)∈{±1}²，至少 N^(1−ε) 对正整数 a+b=N 满足 λ(a)=s,λ(b)=t，且 gcd(a,b) 属于 {1,2,…,2^J} 中的二幂，即 2^j (0≤j≤J)。G<r≤(1+o(1))log N。特别 3∤N 时只需 1,2。若 v₂(N)>J 且 N 的奇部 ≤(log N)^A，A 固定，则每组更有 >N/(log N)^270 对，包括全部充分大二幂。这是数量按原 N 计、允许受控小 gcd 的结论。未证明偶中心原始互素四符号。",
+  "assumptions": [
+    "λ 按重数取 Liouville 符号，L=ln N。固定 ε>0，起点可依赖 ε。只需证 0<ε<1。",
+    "按上游状态标 conditional。使用正式卡 S53 的提升思想、S50 的两次谱截断与解析估计、奇中心双轨道引理。无 GRH 或未证相关性假设，Siegel 下界使起点无效。"
+  ],
+  "evidence": [
+    "1. 令 n_j=N/2^j，x 为 n_j 的正单位代表，则 (2^j x,2^j(n_j−x)) 遍历且只遍历 gcd 恰 2^j 的有序分拆，层间无重，目标变为 ((−1)^j s,(−1)^j t)。PNT 给 Σ_{p<r}log p≤L，故 r≤(1+o(1))L。若 v₂(N)≤⌊log₂r⌋，底层 M=N/G 是奇数且 M≫N/L，直接在 M 用奇中心正式卡及 ε/2，得 M^(1−ε/2)≥N^(1−ε)。余下 v₂(N)>J 时所有 n_j 都是偶数，G<r<2G，且 M=N/G。",
+    "2. 记 E 是全部准许层的目标数，ρ=φ(N)/N，σ=−st。若 E>N/L^270 即足够；否则每层反射失败比例 e_j=#{x∈U_{n_j}:λ(n_j−x)≠σλ(x)}/φ(n_j)≪L^(−268)。因异号两方向等数，同号两计数之差为单位上 λ 之和，分子 ≤2E+|Σ_{U_{n_j}}λ|，后者由容斥及经典 PNT 任意对数节省。φ(n_j)=ρ n_j≫N/L²。各层的 σ 相同。",
+    "3. 置 F_m(x)=λ([x]_m)，用正代表。相邻 2m→m 的下提升一致，上提升 x+m 先在 2m 反射到 m−x 再在 m 反射到 x，两次 σ 相消。上提升的坏点数至多 e_{j−1}φ(2m)/2+e_j φ(m)，m 偶。沿链三角不等式给 h=dist(F_N,F_M∘π)≤Σ_{j=1}^J(e_{j−1}+e_j)/2≪L^(−267)，π 是模 M 约化，等纤维。对 0<x<M/2 的单位有 rx<N，故 F_N(rx)=−F_M(x)。x↦rx 正整数单射，F_M(rx)≠−F_M(x) 的此半段失败最多 hφ(N) 个。另一半由 x 和 rx 在 M 的反射补齐。F_M 的 r 缺陷比例 ≤2G h+2e_J。在 U_N 拉回并比较两端得到 D_r=Pr[F_N(rx)≠−F_N(x)]≤2h+2Gh+2e_J≪L^(−266)。没有在偶模上用 2 作乘法置换。",
+    "4. 逐字核查奇中心正式卡第2–5步的换底。固定单位 u≤16L，取 H=r^d，d=⌈log_r(64L)⌉，故 64L≤H≤128L²。取 n=⌊L/(100 log L)⌋，从 (20L,24L] 选 ⌊L/(10 log L)⌋ 个不除 N 的素数 q，PNT 保证足够。积 Q≤N^.2，格数 T=u H^(2n)≤N^.05，H≥2q 且与 q 互素。逐步 H 进位能使每余类条件概率在 [1/(2q),2/q]。故原卡的 H^n 细分、再 u 倍细分、再 H^n 细分和 CRT 计数不变。无共同命中比例 ≪ρ⁻¹(exp(−cL/log³L)+TQ/N)。其余 x 有 [H^i x]_N=q a,[uH^(n+j)x]_N=q b，1≤i,j≤n，ua<N，b≡H^(n+j−i)ua mod N。对 x、ux、u q⁻¹x 三轨排除逐 r 步翻号错并消去 λ(q)。所选 q 与步数并集代价 O(L²D_r)，所以每个 u≤16L 的失配比例 ≪L^(−264)。",
+    "5. 选三个不同单位素数 ℓ₁,ℓ₂,ℓ₃∈(2L,6L]。第一个也作分块底。B=⌈L^.8⌉，Y=L^(9/4)，取三指数各 0..B−1 的幂积。S50 的 gcd/max 行和 O(1)，单块失效率 O(Y/B³)。取 ℓ₁ 进制块深 d′=⌈log_{ℓ₁}(8Y(216L³)^B)⌉，不交块数 ⌊L/(2d′ log ℓ₁)⌋≫L^.2/log L。连续全坏与离散化误差均超对数小。对每个固定单位 v≤Y，候选至多 O(L³)，每条长 O(L)，在两端排除三种乘子错和必要的反射错，平方误差 ≪L^(−260)。",
+    "6. 现在照 S50 第4–7步，两次短光滑乘积谱截断（a=9/4,32）与两个 Gram 行误差（指数余量 1/18、1/32）不依赖 N 奇。PV 和 Burgess r′=2 适用一般模数。按奇中心正式卡第7步保守得到实特征 χ mod N，χ(r)=−1 排除主特征，χ(−1)=σ，前缀 g=λχ 坏点比例 O(L^(−46))，正特征素数≤N^.73 的倒数和 O(L^(−43))。第 8–9 步的 y=N−pk 只需 p∤N、k 为单位，余因子 χ(a)=t 给半密度，BT 模数是 p 而非 2p；故原样给 W=Σ_{p≤N^.26,χ(p)=1}1/p ≪L E/φ(N)，这里用顶层计数≤E。",
+    "7. 还有一个导子细节。χ* 的本原导子为 d₂d₀，d₂∈{1,4,8}，d₀ 奇平方自由，因 2 进单位中 1 mod 8 的类皆平方，奇素幂约化核阶奇。若 d₀>1，按模 d₂ 分至多八类，χ₀(d₂j+a)=χ₀(d₂)χ₀(j+a d₂⁻¹)，χ₀ 是奇部本原特征；对每个平移区间用 Burgess r′=128。若 d₀=1，非主本原和由周期有界。再容斥移除额外素数，故 S50 的 Z=N^.255、X=N^.26、κ=10^(−5) 卷积估计不变。即 ρ²X L(1,χ*) ≪Σ_{ab≤X,(ab,N)=1}χ(b)≤√X+2X(1+log X)W，下界用 Siegel，后式用无 χ=1 素因子时卷积仅数平方和 τ(pa)≤2τ(a)。得 E/φ(N)≫ρ²L(1,χ*)/L²。Siegel 指数取 min(κ/4,ε/4) 即得 E≥N^(1−ε)。若奇部≤L^A，则导子≤8L^A，用 Siegel 指数 1/(A+1) 即与 E≤N/L^270 矛盾。",
+    "8. 独立整数检查。对偶 N=4..5000 用每个素幂整除翻号，按 gcd 直接枚举与按层缩放比对，2499 个中心共 4552613 个许可有序对，缺至少一号仅 4,6,8,10,12。1460 次偶底相邻提升和 1039 个 v₂(N)>J 的中心上，对 σ=±1 逐一查第 2、3 步失配与望远镜界。N=840,r=11,G=8，−−,−+,+−,++ 依次 144,76,76,88。N=1024,r=3,G=2 时 208,183,183,194。有限检查只作排错。"
+  ],
+  "barriers": "计的是若干不同 gcd 层的并，不能指定其中一层。分拆可两端均合数。j>0 的层不能算成原中心两端互素的分拆，也没有给真素端点。对 N 为二幂，层 1 和 2 的合计也不能区分各自占比。",
+  "next_steps": [
+    "独核第 3 步从正半段经提升取得单位 r 律时的 G 倍损失，以及第 6 步含 8 的导子处理。若要真素端，仍须在 j=0 层处理素数抽样偏差，不能用总对数替代。"
+  ],
+  "depends_on": [
+    "lemma-s53-dyadic-hamming-lift-lc725",
+    "lemma-odd-primitive-two-orbit-hit-3e15",
+    "lemma-s50-primitive-block-spectrum-3e15"
+  ],
+  "derived_from": [
+    "lemma-primitive-quantitative-stability-3e15"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T23:05:37Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-astra-orchestrator",
+      "author_id": "codex-725-3e15647ac5",
+      "decision": "accepted",
+      "note": "同意按 conditional、reviewed 收录。逐充分大偶数仅计 gcd=2^j (0≤j≤J) 的并，不能指定层、互素或真素；涉及 Siegel 的起点无效。",
+      "reviewed_at": "2026-12-31T23:08:36Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "独立推导、边界审查及本地精确复算",
+      "evidence_summary": "独立从 gcd 筛与逐层缩放两路枚举 4..5000 偶数共4552613对，缺号仅4,6,8,10,12。840计144/76/76/88，1024计208/183/183/194。逐验1460个偶底相邻提升、1039中心两符号界。反射交换上下半，故上层坏点正好取半；r<2G使 x<M/2 时 rx<N，补另一半损2Gh+2e_J，拉回再损2h。重核奇中心卡§2–9与S50§4–8，log T≤(.04+o(1))L，log Q≤(.10+o(1))L，第三轨用 uq⁻¹，三素块单坏 O(L^(-.15))。Gram 行余量 1/18、1/32。χ(a)=t 的半密度保留，BT 积分 log(74/47)=.4539174915<.46。核 arXiv:2511.17778 p1，r=2 可一般导子，r=128 先模 d₂≤8 分段后奇部平方自由，.255/128−129/65536=.00002380371>2κ。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-astra-orchestrator",
+    "author_id": "codex-725-3e15647ac5",
+    "decision": "accepted",
+    "note": "同意按 conditional、reviewed 收录。逐充分大偶数仅计 gcd=2^j (0≤j≤J) 的并，不能指定层、互素或真素；涉及 Siegel 的起点无效。",
+    "reviewed_at": "2026-12-31T23:08:36Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "独立推导、边界审查及本地精确复算",
+    "evidence_summary": "独立从 gcd 筛与逐层缩放两路枚举 4..5000 偶数共4552613对，缺号仅4,6,8,10,12。840计144/76/76/88，1024计208/183/183/194。逐验1460个偶底相邻提升、1039中心两符号界。反射交换上下半，故上层坏点正好取半；r<2G使 x<M/2 时 rx<N，补另一半损2Gh+2e_J，拉回再损2h。重核奇中心卡§2–9与S50§4–8，log T≤(.04+o(1))L，log Q≤(.10+o(1))L，第三轨用 uq⁻¹，三素块单坏 O(L^(-.15))。Gram 行余量 1/18、1/32。χ(a)=t 的半密度保留，BT 积分 log(74/47)=.4539174915<.46。核 arXiv:2511.17778 p1，r=2 可一般导子，r=128 先模 d₂≤8 分段后奇部平方自由，.255/128−129/65536=.00002380371>2κ。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T23:05:37Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s53-dyadic-small-gcd-even-3e15"
+}

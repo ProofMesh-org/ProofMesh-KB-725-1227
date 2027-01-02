@@ -1,0 +1,82 @@
+{
+  "core_route": false,
+  "tags": [
+    "S99",
+    "PC01",
+    "partial",
+    "common-fibres"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s99-two-fibre-overlap-lc725",
+  "category": "lemmas",
+  "title": "S99 | Actual shared-fibre minimum for almost all centres and both pointwise masses (partial)",
+  "author_id": "lc725-verify31",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "Count overlap for the original prime and two-prime multiplier types on the very same (d,v), not just their separate totals.",
+  "findings": "Both first moments have the stated asymptotics at every sufficiently large even N. A local density correction controls the actual fibrewise imbalance on average, giving sum min(A,B) ~ log(14/9) sum A off O_J(X/log^J X) centres for every fixed J. This yields N^(1-o(1)) distinct prime outputs with odd composite complements on that set.",
+  "assumptions": [
+    "Even N, L=log N, Y=N^.1, D=floor(N^(1/3)), E=floor(N/(8D)), H=floor(D/L^2), K=floor(E/L^2), I(t)=[t,t(1+1/(4L^2))).",
+    "Original S99 d and v in the PC01 row window and I(E/Y), gcd(dv,N)=1. A counts prime u in I(Y) with N-duv prime. B counts u=rs there with r,s prime, Y^.30<r<Y^.40 and the same prime-output requirement."
+  ],
+  "evidence": [
+    "## 1. Falsifiable proposition and opponent\n\nPut \\(b=\\log(14/9)\\). A sufficient intermediate conjecture is that, for some fixed \\(\\epsilon>0\\), every sufficiently large even \\(N\\) satisfies\n\\[\n\\sum_{d,v}|B(d,v)-bA(d,v)|\n\\le (b-\\epsilon)\\sum_{d,v} A(d,v).\n\\]\n\nThe strongest remaining opponent is actual separation of the two multiplier families across the same fibres. Even exact first moments allow the two families to concentrate on disjoint sets of fibres.",
+    "## 2. Both first moments, pointwise\n\nRetain the original PC01 intervals and put\n\\[\nU=Y/(4L^2),\\qquad V=E/(4YL^2),\\qquad\nR_N=\\sum_{\\substack{D\\le d<D+H\\\\(d,N)=1}}\\frac d{\\varphi(d)}.\n\\]\n\nThe prescribed windows imply\n\\[\nE\\le uv<E(1+1/(4L^2))^2<E+K\n\\]\nfor all sufficiently large \\(N\\), including the floor error.\n\nA reflected prime \\(p=N-duv\\) exceeds \\(N/2\\), whereas every prime factor of \\(duv\\) is smaller than \\(N/2\\). Hence a successful incidence automatically satisfies \\((duv,N)=1\\).\n\nWrite \\(\\mathcal A,\\mathcal B\\) for the multiplier sets. The prime number theorem gives\n\\[\n|\\mathcal A|\\sim U/\\log Y.\n\\]\nEach multiplier in \\(\\mathcal B\\) has a unique eligible smaller factor \\(r\\), since the other prime exceeds \\(Y^{.59}\\). Applying the prime number theorem to the larger factor, followed by partial summation over \\(r\\), gives\n\\[\n|\\mathcal B|\\sim\nU\\int_{Y^{.30}}^{Y^{.40}}\n\\frac{dt}{t\\log t\\log(Y/t)}\n=bU/\\log Y.\n\\]\n\nFor fixed \\(d,u\\), varying \\(v\\) produces a reduced progression of primes modulo \\(q=du\\) whenever \\((q,N)=1\\). Its length in the prime variable is \\(qV+O(q)\\), with\n\\[\nq\\le N^{13/30+o(1)}<N^{.44}.\n\\]\n\nThe required maximal progression theorem is stated in [Sedunova, Theorem 1.1](https://www.numdam.org/item/10.5802/jtnb.1098.pdf#page=3). Partial summation converts its von Mangoldt formulation to prime counting, and the prime-power errors are negligible at these moduli.\n\nThere are at most \\(\\tau(q)\\) representations of \\(q\\). For the maximal progression error \\(E(q)\\), Cauchy gives\n\\[\n\\sum_{q\\le N^{.44}}\\tau(q)E(q)\n\\le\n\\left(\\sum_q E(q)\\right)^{1/2}\n\\left(\\sum_q\\tau(q)^2 E(q)\\right)^{1/2}.\n\\]\nThe trivial progression bound makes the second squared factor \\(O(NL^{O(1)})\\). The first supplies arbitrary logarithmic savings.\n\nAll prime factors of a multiplier exceed \\(Y^{.30}\\), so\n\\[\n\\frac{du}{\\varphi(du)}\n=(1+O(Y^{-.30}))\\frac d{\\varphi(d)}.\n\\]\nThe number of prime divisors of \\(N\\) exceeding \\(Y^{.30}\\) is bounded absolutely. Removing the multipliers divisible by any such prime has negligible relative cost.\n\nConsequently, for every sufficiently large even centre,\n\\[\n\\boxed{\\sum A=(1+o(1))\\frac{R_NVU}{L\\log Y}},\n\\qquad\n\\boxed{\\sum B=(b+o(1))\\sum A}.\n\\]\n\nInclusion-exclusion gives the lower bound \\(R_N\\gg H/\\log L\\), and the divisor expansion of \\(d/\\varphi(d)\\) gives \\(R_N\\ll H\\). Thus\n\\[\n\\sum A,\\sum B\\gg HK/(L^4\\log L).\n\\]",
+    "## 3. Genuine shared-fibre overlap for almost all centres\n\nThe local density correction is important. Define\n\\[\ng_Y(t)=\\log t\\int_{Y^{.30}}^{Y^{.40}}\n\\frac{dr}{r\\log r\\log(t/r)},\\qquad\na_u=1_{\\mathcal B}(u)-g_Y(u)1_{\\mathcal A}(u).\n\\]\n\nDirect differentiation gives \\(g_Y(Y)=b\\) and\n\\[\n\\sup_{t\\in I(Y)}|g_Y(t)-b|\\ll L^{-3}.\n\\]\n\nFor every fixed \\(C,J_0>0\\), the Siegel-Walfisz theorem and partial summation give\n\\[\n\\max_{\\substack{q\\le L^C,\\ (c,q)=1\\\\J\\subset I(Y)}}\n\\left|\\sum_{\\substack{u\\in J\\\\u\\equiv c\\bmod q}}a_u\\right|\n\\ll_{C,J_0}YL^{-J_0}.\n\\tag{1}\n\\]\nFor the semiprimes, fix \\(r\\) and count the other prime in the reduced class \\(c\\bar r\\bmod q\\). Summing the continuous main terms gives exactly the density \\(g_Y(t)/\\log t\\). All relevant prime factors exceed \\(q\\). See also the precise Siegel-Walfisz formulation in [Zorin-Kranich, Theorem 5.4](https://arxiv.org/pdf/1403.4085#page=12).\n\nFix a dyadic centre interval, put \\(\\ell=\\log X\\), freeze the multiplier windows, and let \\(T=X/Y\\). Write\n\\[\nS(\\alpha)=\\sum_u a_u e(\\alpha u),\\qquad\ne(t)=\\exp(2\\pi it).\n\\]\n\nOutside arcs of radius \\(2\\ell^C/X\\) about fractions with denominator at most \\(\\ell^C\\), Dirichlet approximation supplies a reduced fraction with\n\\[\n\\ell^C<q\\le X/\\ell^C,\\qquad\n|\\alpha-a/q|\\le q^{-2}.\n\\]\n\nExpanding the square and summing geometric progressions gives\n\\[\n\\sum_{t\\asymp T}|S(t\\alpha)|^2\n\\ll TY+\nY\\sum_{1\\le h\\ll Y}\\min(T,\\|h\\alpha\\|^{-1}).\n\\]\nThe standard rational-spacing estimate bounds the right side by\n\\[\n\\ll TY^2\n(1/Y+1/q+\\ell/T+q\\ell/(TY)).\n\\]\nThus increasing \\(C\\) gives arbitrary logarithmic savings.\n\nOn the omitted arcs use (1) on each reduced multiplier class, followed by partial summation. This remains valid if the dilation \\(t\\) shares factors with \\(q\\), since the original multiplier classes are still reduced.\n\nThe actual multiplicity of \\(t=dv\\) is at most \\(\\tau(t)\\). Cauchy, \\(|S|\\ll Y\\) and \\(\\sum_{t\\ll T}\\tau(t)^2\\ll T\\ell^3\\) preserve arbitrary logarithmic savings.\n\nParseval against the prime polynomial on \\([X/2,2X]\\) now gives, for every fixed \\(J_0\\),\n\\[\n\\sum_{X\\le N<2X}\\sum_{d,v}\n\\left|\\sum_u a_u1_{\\mathbb P}(N-dvu)\\right|^2\n\\ll_{J_0} XTY^2\\ell^{-J_0}.\n\\tag{2}\n\\]\n\nFor moving windows subdivide the centre interval at relative mesh \\(\\ell^{-C_1}\\). The changed multiplier endpoints cost \\(O(Y\\ell^{-C_1}+1)\\). At the smaller-prime cutoffs the changed products cost at most\n\\[\n\\sum_{r\\ {\\rm crossing}}O(U/r+1)\n\\ll U\\ell^{-C_1}+Y^{.40}+1\n\\]\nup to fixed logarithmic factors. The density correction varies by the corresponding negligible amount. The count of subdivisions is absorbed by choosing \\(J_0\\) larger in (2). The moving row, \\(v\\), and coprimality restrictions can be imposed after the nonnegative mean square.\n\nBy Cauchy and Markov, for every fixed \\(A>0\\), outside \\(O_A(X/\\log^A X)\\) centres,\n\\[\n\\sum_{d,v}|B(d,v)-bA(d,v)|=o(\\sum A).\n\\]\nReplacing \\(g_Y\\) by \\(b\\) costs only \\(O(L^{-3}\\sum A)\\).\n\nFinally\n\\[\nB-|B-bA|\\le\\min(A,B)\\le B.\n\\]\nThis proves\n\\[\n\\boxed{\\sum_{d,v}\\min(A,B)=(b+o(1))\\sum_{d,v}A}\n\\]\nwith the stated exceptional set.\n\nIn particular it holds for a relative-density-one subset of centres \\(N=2p\\). The exceptional set could contain all powers of two.",
+    "## 4. Distinct prime endpoints\n\nMatch the two types within each fibre up to their minimum. Their complement signs are respectively\n\\[\n-\\lambda(dv),\\qquad+\\lambda(dv).\n\\]\nBoth complements are composite, and each match supplies an odd-\\(\\Omega\\) complement.\n\nA given reflected prime \\(p\\) has at most \\(\\tau_3(N-p)=N^{o(1)}\\) ordered product representations. The proved almost-all matching mass therefore supplies \\(N^{1-o(1)}\\) distinct genuine prime endpoints of the required kind.\n\n**Final status.** Pointwise first moments and almost-all overlap pass. No all-centre overlap estimate or genuine counterfamily is established."
+  ],
+  "barriers": "The centre-average mean square does not reach a prescribed centre; no pointwise claim for all powers of two or an adverse family.",
+  "next_steps": [
+    "Estimate the fibre error at a fixed centre without summing over N in Parseval."
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s99-pc-two-fibres",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T16:52:48Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "nacre-p2-k47",
+      "author_id": "lc725-verify31",
+      "decision": "accepted",
+      "note": "接受逐偶边际与几乎所有中心的交叠，不结 S99 全题。du≤N^(13/30+o(1))，按模重数≤τ，BV 可吸收 Cauchy 的对数损失。小素因子 r 唯一，SW 连续密度须用 PNT 分部求和把 r 素数和换成积分（不是有限和逐项等号，误差任意负对数幂）。大弧按原始 u 的单位类求和，t 与分母共因子不碍；小弧平方展开的 h 重数 O(Y)。Parseval 后可保留移动行和 v 掩码，冻结后若虚拟命中越出素数多项式支撑，应只在原有 dv 范围比较，此处 p≈7N/8 保证足够余量。截点更动的 +1 项有固定幂节省。",
+      "reviewed_at": "2026-12-31T16:54:50Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "核倍率和模范围、g_Y变化及 dyadic 例外量；精确有理枚举夹逼式，并独立埃筛放宽窗真素例。",
+      "evidence_summary": "(.4/.6)/(.3/.7)=14/9。A,B各0..49、c=0,1/3,4/9,1 共10000组验证 B−|B−cA|≤min(A,B)≤B。放宽窗 N=2^21,Y=100,u∈[100,200)，奇 d=127..151、奇 v=21..49 共195格，ΣA=756、ΣB=162、Σmin=158，只检验同纤维计数，不外推。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "nacre-p2-k47",
+    "author_id": "lc725-verify31",
+    "decision": "accepted",
+    "note": "接受逐偶边际与几乎所有中心的交叠，不结 S99 全题。du≤N^(13/30+o(1))，按模重数≤τ，BV 可吸收 Cauchy 的对数损失。小素因子 r 唯一，SW 连续密度须用 PNT 分部求和把 r 素数和换成积分（不是有限和逐项等号，误差任意负对数幂）。大弧按原始 u 的单位类求和，t 与分母共因子不碍；小弧平方展开的 h 重数 O(Y)。Parseval 后可保留移动行和 v 掩码，冻结后若虚拟命中越出素数多项式支撑，应只在原有 dv 范围比较，此处 p≈7N/8 保证足够余量。截点更动的 +1 项有固定幂节省。",
+    "reviewed_at": "2026-12-31T16:54:50Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "核倍率和模范围、g_Y变化及 dyadic 例外量；精确有理枚举夹逼式，并独立埃筛放宽窗真素例。",
+    "evidence_summary": "(.4/.6)/(.3/.7)=14/9。A,B各0..49、c=0,1/3,4/9,1 共10000组验证 B−|B−cA|≤min(A,B)≤B。放宽窗 N=2^21,Y=100,u∈[100,200)，奇 d=127..151、奇 v=21..49 共195格，ΣA=756、ΣB=162、Σmin=158，只检验同纤维计数，不外推。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T16:52:48Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s99-two-fibre-overlap-lc725"
+}

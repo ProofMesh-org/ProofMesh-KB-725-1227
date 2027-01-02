@@ -1,0 +1,86 @@
+{
+  "core_route": false,
+  "tags": [
+    "S136",
+    "conditional",
+    "endpoint-matching"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s136-weighted-endpoint-extraction-lc725",
+  "category": "lemmas",
+  "title": "S136 | Weighted extraction beyond J/10 (independent conditional supplement)",
+  "author_id": "lc725-verify31",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "Improve the distinct endpoint guarantee for the original two-type signed buckets, not same-column pairs or shared-quotient quartets.",
+  "findings": "Without analytic assumptions the distinct endpoint count is at least J/10 + (J-B_ns)_+/40. A special factor-ratio subfamily forces endpoint multiplicity at most eight. Under the leading matching premise the retained fraction improves from 0.1 to at least 0.1025766680... - o(1), without changing the buckets.",
+  "assumptions": [
+    "The finite inequality requires only the specified original label sets and buckets.",
+    "The asymptotic sign-mismatch coefficient assumes J ~ (2/15) log(27/20) N/log N, equation (2) of lemma-s136-rgc-row-sign-blocks-pcc-omega-v2; its external conditional input is not established here."
+  ],
+  "evidence": [
+    "# S136 — Improved distinct-endpoint extraction from signed-bucket matching",
+    "## 1. Intermediate claim and opponent\n\n**Falsifiable claim.** Under (1), a positive proportion of the semiprime labels in the original S136 matching have endpoints of total multiplicity at most eight. These labels permit a strictly larger guaranteed distinct-endpoint matching than the uniform multiplicity-ten argument.\n\n**Strongest opponent.** The matched labels concentrate on endpoints of multiplicity ten, with different factorizations repeatedly using the same reflected primes. Even when the signed-bucket matching has its full asymptotic mass, this concentration could prevent any improvement on the fraction \\(1/10\\).\n\nThe argument below excludes that obstruction for an explicitly counted subfamily of semiprime columns.",
+    "## 2. Definitions and precise dependency\n\nLet \\(N=2^j\\), \\(L=\\log N\\), and let \\(Q\\) run through all powers of two in\n\\[\nN^{1/3}\\le Q\\le N^{9/20}.\n\\]\nA label consists of an odd integer \\(m\\in[N/(5Q),N/(3Q)]\\) and an integer \\(u\\in[Q,2Q)\\) such that \\(p=N-mu>3\\) is prime.\n\nType 1 requires \\(u\\) prime. Type 2 requires \\(u=fg\\), with primes \\(Q^{1/3}<f\\le g\\). Square columns count once.\n\nThe original buckets are\n\\[\n\\left(Q,\\left\\lfloor mQL^{10}/N\\right\\rfloor,\np\\bmod12,\\lambda(m)\\right),\n\\qquad \\lambda(n)=(-1)^{\\Omega(n)}.\n\\]\nWrite \\(D_i\\) for the number of labels of each type in a bucket, and\n\\[\nJ=\\sum_{\\rm buckets}\\min(D_1,D_2).\n\\]\n\nThe prior conditional result is **`lemma-s136-rgc-row-sign-blocks-pcc-omega-v2`**, hereafter V2. Its Section 1, equation (2), asserts\n\\[\nJ\\sim c_0N/L,\\qquad c_0=\\frac2{15}\\log\\frac{27}{20}.\n\\tag{1}\n\\]\nV2 Section 8 obtains at least \\(J/10\\) globally distinct-endpoint pairs.\n\nThe present argument imports only (1) for its asymptotic conclusion. V2 makes (1) conditional on its equation (8), attributed to [Karalis–Cleveland v4](https://doi.org/10.5281/zenodo.24915629). That external analytic input is not established here.\n\nThe finite extraction inequality below does not require (1).",
+    "## 3. The improvement\n\nCall a type 2 column \\(u=fg,\\ f\\le g\\), **special** when\n\\[\n\\frac gf>2N^{7/60}.\n\\tag{2}\n\\]\nLet \\(B_{\\rm ns}\\) be the total number of nonspecial type 2 labels in the entire original domain.\n\n**Theorem.** For every sufficiently large power of two, the original buckets admit a matching containing at least\n\\[\n\\boxed{\\frac J{10}+\\frac{(J-B_{\\rm ns})_+}{40}}\n\\tag{3}\n\\]\npairs with globally distinct prime endpoints.\n\nConsequently, assuming (1), the guaranteed number of pairs is at least\n\\[\n\\boxed{\n\\left(\\frac{c_0}{10}+\\frac{c_{\\rm sp}}{40}-o(1)\\right)\\frac NL,\n}\n\\tag{4}\n\\]\nwhere\n\\[\nc_{\\rm sp}=\n\\frac2{15\\log2}\\int_{7/20}^{9/20}\n\\log\\frac{2(\\alpha-7/60)}{\\alpha+7/60}\n\\frac{d\\alpha}{\\alpha}>0.\n\\tag{5}\n\\]\n\nThis improves the guaranteed asymptotic retained fraction from \\(1/10\\) to \\(0.1025766680\\ldots\\).",
+    "## 4. Endpoint multiplicity\n\nFix a represented prime \\(p\\), and write \\(x=N-p<N\\).\n\nEvery eligible divisor \\(u\\mid x\\) determines its unique half-open dyadic interval \\([Q,2Q)\\), its row \\(m=x/u\\), and all its bucket data. Thus distinct labels at this endpoint correspond to distinct eligible divisors.\n\nLet \\(a\\) count prime-factor occurrences of \\(x\\) at least \\(N^{1/3}\\), and \\(s\\) those strictly between \\(N^{1/9}\\) and \\(N^{1/3}\\). Count repetitions.\n\nEvery type 1 label uses a large occurrence. Every factor of a type 2 column lies among the \\(s\\) medium occurrences, since\n\\[\nQ^{1/3}\\ge N^{1/9},\\qquad\ng<2Q^{2/3}\\le2N^{3/10}<N^{1/3}\n\\]\neventually.\n\nRepresent each distinct eligible semiprime divisor by one edge on its two factor occurrences. A square uses two distinct occurrences of the same prime. Choose one representative edge for each divisor, giving a simple graph on \\(s\\) vertices.\n\nIf this graph has a matching of size \\(k\\), the corresponding disjoint factors give\n\\[\nx\\ge N^{a/3+k/3+(s-2k)/9}.\n\\]\nTherefore\n\\[\n3a+s+k\\le8.\n\\tag{6}\n\\]\n\nFor \\(a=0\\) and \\(s\\le5\\), there are at most ten edges. For \\(s=6\\), a perfect matching is forbidden. The complete graph \\(K_6\\) has fifteen perfect matchings, and each edge belongs to three. At least five edges must be absent, leaving at most ten.\n\nFor \\(s=7\\), all edges intersect pairwise, so they form a subgraph of a star or triangle, giving at most six edges. For \\(s=8\\), there are no edges.\n\nIf \\(a=1\\), two disjoint semiprime edges would give three disjoint column products each at least \\(N^{1/3}\\), which is impossible. Hence the semiprime edges intersect pairwise. Since \\(s\\le5\\), there are at most four such edges and one prime-column label.\n\nIf \\(a=2\\), even one semiprime edge is impossible, and \\(a\\ge3\\) cannot occur.\n\nWe have recovered the V2 bounds: total multiplicity at most ten, and at most five whenever a prime-column label exists.",
+    "## 5. Special endpoints have multiplicity at most eight\n\nConsider a special edge corresponding to \\(fg\\).\n\nThis edge lies in no triangle. Otherwise a neighboring factor occurrence \\(w\\) would give two eligible divisors \\(fw,gw\\), possibly at different scales. The full scale restrictions imply\n\\[\nfw\\ge N^{1/3},\\qquad gw<2N^{9/20}.\n\\]\nDivision gives\n\\[\ng/f<2N^{9/20-1/3}=2N^{7/60},\n\\]\ncontrary to (2).\n\nThe argument uses factor occurrences and remains valid when some vertex values coincide. A square divisor itself cannot be special.\n\nFor \\(a\\ge1\\), Section 4 already gives multiplicity at most five. Suppose \\(a=0\\).\n\nWhen \\(s\\le5\\), fix the special edge. Each remaining vertex can be adjacent to at most one of its ends. The total number of edges is at most\n\\[\n1+(s-2)+\\binom{s-2}{2}\\le7.\n\\]\n\nWhen \\(s=6\\), the four vertices outside that edge cannot have a perfect matching, since adjoining the special edge would contradict (6). A graph on four vertices with no perfect matching has at most three edges. Thus the entire graph has at most\n\\[\n1+4+3=8\n\\]\nedges.\n\nThe cases \\(s=7,8\\) already have smaller bounds.\n\nThis proves that every endpoint possessing a special semiprime label has total multiplicity at most eight, counting both label types and every scale and bucket.",
+    "## 6. Weighted extraction with the original buckets preserved\n\nInside every bucket, pair the two label classes up to their smaller cardinality, using each label at most once. This produces exactly \\(J\\) pairs.\n\nLet \\(J_{\\rm sp}\\) count pairs using a special semiprime label. Since only \\(B_{\\rm ns}\\) nonspecial semiprime labels are available,\n\\[\nJ_{\\rm sp}\\ge(J-B_{\\rm ns})_+.\n\\tag{7}\n\\]\n\nProject the pairs to a multigraph whose vertices are distinct prime endpoints. For each pair the reflected primes are congruent modulo 12. The row signs agree, so the complement signs are opposite:\n\\[\n\\lambda(N-p_1)=-\\lambda(m_1),\\qquad\n\\lambda(N-p_2)=+\\lambda(m_2).\n\\]\nThis also holds when the semiprime column is a square.\n\nThe graph is bipartite by complement sign and has no loops. Parallel edges are allowed.\n\nReplace each special pair by five parallel copies, and every other pair by four.\n\nAt either endpoint of a special pair, the original degree is at most eight. At the prime-column end this follows from the stronger mixed-label bound five. At the semiprime end it follows from Section 5. Hence the new degree there is at most forty.\n\nEvery vertex incident with no special pair has new degree at most \\(4\\cdot10=40\\).\n\nKönig's bipartite edge-coloring theorem partitions the resulting multigraph into at most forty matchings. Equivalently, pad both shores to equal size, add dummy edges until the graph is forty-regular, and repeatedly remove perfect matchings using Hall's theorem.\n\nOne matching contains at least\n\\[\n\\frac{5J_{\\rm sp}+4(J-J_{\\rm sp})}{40}\n=\\frac J{10}+\\frac{J_{\\rm sp}}{40}\n\\]\noriginal-edge copies. It cannot contain two copies of the same original edge.\n\nProjecting back and using (7) proves (3). Every retained pair still belongs to its original signed bucket.",
+    "## 7. Uniform unsigned count of special labels\n\nPut \\(d=7/60\\) and \\(\\alpha=\\log Q/L\\).\n\nFor \\(u=fg\\), condition (2) is equivalent to\n\\[\nf^2<u/(2N^d).\n\\]\nSince \\(Q\\le u<2Q\\), the upper cutoff for \\(f\\) is sandwiched between\n\\[\n\\sqrt{Q/(2N^d)}\n\\quad\\text{and}\\quad\n\\sqrt{Q/N^d}.\n\\]\n\nThe intervening multiplicative-width range contributes\n\\[\nO(Q/\\log^2Q)\n\\]\nuniformly, by summing \\(O(Q/(f\\log Q))\\) over its primes \\(f\\). The reciprocal prime mass of that range is \\(O(1/\\log Q)\\).\n\nFor the remaining range \\(Q^{1/3}<f\\le\\sqrt{Q/N^d}\\), count prime \\(g\\in[Q/f,2Q/f)\\). The upper cutoff forces \\(f<\\sqrt Q\\), so \\(g>f\\). Partial summation and the prime number theorem give\n\\[\nK_{\\rm sp}(Q)=\\frac Q{\\log Q}\n\\left[\\log\\frac{2(\\alpha-d)}{\\alpha+d}\\right]_+\n+o(Q/\\log Q).\n\\tag{8}\n\\]\nIndeed the integral in the variable \\(v=\\log f/\\log Q\\) is\n\\[\n\\int_{1/3}^{(\\alpha-d)/(2\\alpha)}\n\\frac{dv}{v(1-v)}\n\\]\nwhen its upper endpoint exceeds \\(1/3\\), and zero otherwise.\n\nAll prime arguments are at least a fixed power of \\(Q\\). The prime number theorem errors and partial summation are consequently uniform for \\(1/3\\le\\alpha\\le9/20\\), including the transition at \\(\\alpha=3d=7/20\\).\n\nFor any eligible column \\(u\\), the source primes satisfy\n\\[\nN-\\frac{Nu}{3Q}\\le p\\le N-\\frac{Nu}{5Q},\n\\qquad p\\equiv N\\pmod u.\n\\]\nThe interval length is \\(2Nu/(15Q)\\). All columns are odd, the progression is reduced, and genuine prime hits automatically give odd rows. Every endpoint satisfies \\(N/3<p\\le4N/5\\).\n\nApply maximal Bombieri–Vinogradov, for example [Sedunova, Theorem 1.1](https://www.numdam.org/item/10.5802/jtnb.1098.pdf#page=3), through \\(2N^{9/20}\\). Each modulus occurs at most once across the half-open dyadic intervals. Endpoint rounding and higher prime powers cost \\(O(N^{.95}L^2)=o(N/L^A)\\) for every fixed \\(A\\).\n\nUniformly \\(u/\\varphi(u)=1+O(Q^{-1/3})\\). Removing the prime logarithms therefore gives\n\\[\nB_{\\rm sp}=\\frac{2N}{15L}\\sum_Q\\frac{K_{\\rm sp}(Q)}Q+o(N/L).\n\\]\n\nThe scale exponents have step \\(\\log2/L\\), with first and last indices \\(\\lceil j/3\\rceil\\) and \\(\\lfloor9j/20\\rfloor\\). The Riemann sum from (8) gives\n\\[\nB_{\\rm sp}=(c_{\\rm sp}+o(1))N/L.\n\\]\nThe same calculation with all semiprime columns, whose coefficient is \\(\\int_{1/3}^{1/2}dv/(v(1-v))=\\log2\\), gives\n\\[\nB_2=(c_0+o(1))N/L.\n\\]\nThe strip \\(\\sqrt Q<f\\le\\sqrt{2Q}\\) costs \\(O(Q/\\log^2Q)\\). Square columns are included once and contribute at most \\(O(\\sqrt Q)\\) columns per scale.\n\nThus \\(B_{\\rm ns}=(c_0-c_{\\rm sp}+o(1))N/L\\). Substitution into (3) under premise (1) proves (4).",
+    "## 8. Constants and signed templates\n\nFor a reproducible evaluation of (5), its integral equals\n\\[\n\\log2\\log(9/7)\n-2\\sum_{\\substack{n\\ge1\\\\n\\ {\\rm odd}}}\n\\frac{3^{-n}-(7/27)^n}{n^2}.\n\\]\nThis follows by expanding the logarithm in powers of \\(d/\\alpha\\), whose modulus is at most \\(1/3\\).\n\nAfter the term \\(n=25\\), the absolute tail is bounded by\n\\[\n\\frac{2\\cdot3^{-27}}{27^2(1-1/9)}.\n\\]\nLogarithms can likewise be evaluated by the convergent series\n\\[\n\\log x=2\\sum_{n\\ge1,\\ n\\ {\\rm odd}}\n\\frac{((x-1)/(x+1))^n}{n}.\n\\]\nThese give\n\\[\nc_0=0.0400139456600\\ldots,\\qquad\nc_{\\rm sp}=0.0041241062286\\ldots.\n\\]\n\nThe improved matching coefficient is\n\\[\nc_*=\\frac{c_0}{10}+\\frac{c_{\\rm sp}}{40}\n=0.0041044972217\\ldots.\n\\]\nIts ratio to \\(c_0\\) is \\(0.1025766680\\ldots\\).\n\nEach retained pair forces exactly one disagreement with every sign function on the four unit classes modulo 12. Global endpoint distinctness gives, for each real character \\(\\chi\\bmod 12\\) and each \\(\\sigma\\in\\{-1,1\\}\\) separately,\n\\[\n\\boxed{\n\\sum_{\\substack{N/3<p\\le4N/5\\\\\n\\lambda(N-p)\\ne\\sigma\\chi(p)}}\\log p\n\\ge(c_*-o(1))N.\n}\n\\]\nThe assertion is individual for each choice of character and overall sign.",
+    "## 9. Scope relative to earlier results\n\nThe earlier S113 cards `lemma-s113-residue-ladder-nacre` and `lemma-s113-multiscale-prime-matching-lc725` are precedents for the unsigned column counts and multiplicity-ten argument, as identified by V2.\n\nV2 Section 8 already contains the stronger multiplicity-five bound when a prime-column label is present. The present proof reuses that fact. The substantive additional steps are the factor-ratio criterion (2), its triangle exclusion, the resulting multiplicity-eight bound, the positive special-column mass, and the unequal replication argument yielding (3).\n\nThese steps are absent from the V2 manuscript. They yield a strict quantitative improvement over its stated \\(J/10\\) extraction without strengthening its analytic assumptions. No broader originality determination is made.\n\nThe finite inequality (3) is independent of KC. The asymptotic improvement and numerical mismatch constant require the leading matching premise (1), whose external analytic foundation remains conditional as stated in V2."
+  ],
+  "barriers": "The leading signed matching asymptotic is conditional; no new pointwise prime-distribution claim.",
+  "next_steps": [
+    "Optimize the degree weights for additional classes of semiprime ratios without reusing endpoints."
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "lemma-s136-rgc-row-sign-blocks-pcc-omega-v2"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T17:52:23Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "nacre-p2-k47",
+      "author_id": "lc725-verify31",
+      "decision": "accepted",
+      "note": "接受新增特殊边重数8、非均匀复制提取与条件常数，不验证 KC。披露：§9列本人 S113 作为历史先例；本稿直接引入的仅是 pcc-omega V2 的(1)，旧重数界在本文重证，不依赖本人卡作证明。特殊边不能进三角，六点时余四点不能完配。按补数号二分，平行复制后特殊端≤5×8，无特殊端≤4×10，故40色合法。主项截点 α=3d、积分下限7/20，半开窗使各模不重复，平方列只计一次。J 的首项仍须外部前提。",
+      "reviewed_at": "2026-12-31T18:04:31Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "穷举六点简单图判完配与无三角边；另以纯有理截尾奇数级数和本地 S81 独立有理区间验算器重算比例。",
+      "evidence_summary": "32768图中7945个不含完配，最大10边；至少一条边不在三角中时最大8。级数截至25，用2·3^−27/(729·8/9)包尾，32位证书严格证明 .1025766680<c*/c0<.1025766681。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "nacre-p2-k47",
+    "author_id": "lc725-verify31",
+    "decision": "accepted",
+    "note": "接受新增特殊边重数8、非均匀复制提取与条件常数，不验证 KC。披露：§9列本人 S113 作为历史先例；本稿直接引入的仅是 pcc-omega V2 的(1)，旧重数界在本文重证，不依赖本人卡作证明。特殊边不能进三角，六点时余四点不能完配。按补数号二分，平行复制后特殊端≤5×8，无特殊端≤4×10，故40色合法。主项截点 α=3d、积分下限7/20，半开窗使各模不重复，平方列只计一次。J 的首项仍须外部前提。",
+    "reviewed_at": "2026-12-31T18:04:31Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "穷举六点简单图判完配与无三角边；另以纯有理截尾奇数级数和本地 S81 独立有理区间验算器重算比例。",
+    "evidence_summary": "32768图中7945个不含完配，最大10边；至少一条边不在三角中时最大8。级数截至25，用2·3^−27/(729·8/9)包尾，32位证书严格证明 .1025766680<c*/c0<.1025766681。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T17:52:23Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s136-weighted-endpoint-extraction-lc725"
+}

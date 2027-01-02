@@ -1,0 +1,92 @@
+{
+  "core_route": false,
+  "tags": [
+    "S238",
+    "true-rows",
+    "large-factor",
+    "Dirichlet-L",
+    "local-law",
+    "total-variation"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s238-true-middle-and-small-profile",
+  "category": "lemmas",
+  "title": "S238 真中间带｜.85 至 .90 合数行逐偶渐近，联合余商剩余类和小素幂表",
+  "author_id": "codex-gb-2280e414a52b",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "预登记 finding-2627e8948cfae5b5ac642999。按实际超根素 r 截取，排除所有行集中于 .90 以上。",
+  "findings": "每个充分大偶 N，.85<log_N P⁺(x)≤.90 的中央互素合数反射素行数乘 L/N 为 log(18/17)/3+Oε(L^(−.009+ε))，大于 .019。进一步同时保留 r 本身、余商所有至 exp(L^.0009) 的小素幂与模 h≤L^.008 剩余类，按格取绝对误差再加总 ≪ε hL^(−.009+ε)。",
+  "assumptions": [],
+  "evidence": [
+    "# 真超根行在 .85 与 .90 之间的分布\n\n1. 结论与来源\n\nS238，预登记 finding-2627e8948cfae5b5ac642999。设 \\(N\\) 为充分大偶数，\\(L=\\log N,\\ I=(N/3,2N/3)\\)，\n\\[\n U=\\{x\\in I\\cap\\mathbb Z:(x,N)=1,\\ x\\text{ 合数},\\ N-x\\text{ 素数}\\}.\n\\]\n对任意 \\(0<\\epsilon<.009\\)，\n\\[\n \\frac L N\\#\\{x\\in U:N^{17/20}<P^+(x)\\le N^{9/10}\\}\n       =\\frac13\\log(18/17)+O_\\epsilon(L^{-.009+\\epsilon}).       \\tag{1}\n\\]\n由于 \\(\\log(18/17)>2/35\\)，常数取 \\(.019\\) 即可。下面给出更强的联合比较。保留**实际的大素数**及余商的小素因子幂，还可同时读取余商模 \\(h\\) 的剩余类，包括非单位类。\n\n使用已审 T（lemma-reflected-primes-bucket-tv）式 (1) 和 G（lemma-s179-dirichlet-three-row-all-even）式 (3)。G §§2–5 用 Levent Alpöge 的 Dirichlet L 非零定理，取 [短版陈述](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Statements.lean) 中 DirichletLNonvanishingRightOfHalf 及 [核验档案](https://math.mit.edu/~drew/shortgrh/)。对所有正模数、所有特征，在实部大于一半的区域除主特征在 1 的极点外无零点。G 单独去极点，包含非本原特征。采用此公开定理，不引入额外的特征和猜想。如不用该外部输入，本稿对每个满足 T 中 \\(\\mathcal M_N\\le L^{-500}\\) 的中心仍成立。\n\n本人的全段稿 lemma-all-even-complete-rough-list 第 8 节两次取差也可得 (1)，更早的已审 lemma-all-even-wide-quotient-transfer 第 7 节另有适用中心上的固定端点极限。这里从 T、G 直接证明，加入小素整张幂表和余商剩余类，免用全段尾筛或 .85 的单边下界。",
+    "2. 保留哪些联合信息\n\n取\n\\[\n y=\\exp(L^{.0009}),\\quad Z=\\exp(L^{.9}),\\quad\n \\mathcal R=\\{r\\text{ 素}:\\sqrt N<r\\le N\\exp(-L^{.91}),\\ r\\nmid N\\},\n \\qquad D(m)=\\prod_{p\\le y,\\ p\\nmid N}p^{v_p(m)} .\n\\]\n乘积按素数。取任意区间 \\(J\\subseteq I\\)、整数 \\(1\\le h\\le L^{.008}\\)。逐 \\(r\\in\\mathcal R\\) 设下列概率表 \\(\\nu_r(d,j)\\)。各 \\(p\\le Z\\) 独立，在 p 进整数中均匀取 \\(m_p\\)，条件是 \\(p\\nmid N-rm_p\\)。即每级模 \\(p^k\\) 在合规剩余类上等概率。以这些局部变量计算 \\(D\\) 及模 \\(h\\) 的余类 j，用中国剩余定理合并。取二者联合分布，**不可**把 j 和 D 当成独立变量。对每个 \\(p\\le y,\\ p\\nmid N\\)，\n\\[\n      \\Pr(v_p(m_p)\\ge a)=1/\\varphi(p^a)\\qquad(a\\ge1).\n\\]\n因零类不被剔除。各估值几乎处处有限，所有 \\(p\\mid h\\) 均在表内。\n\n记 \\(C(r,d,j)\\) 为 \\(x=rm\\in U\\cap J,\\ D(m)=d,\\ m\\equiv j\\bmod h\\) 的行数。则\n\\[\n  \\sum_{r\\in\\mathcal R}\\sum_{d\\ge1}\\sum_{j\\bmod h}\n     \\left|\\frac L N C(r,d,j)-\\frac{|J|}{Nr}\\nu_r(d,j)\\right|\n     \\ll_\\epsilon h L^{-.009+\\epsilon}.                          \\tag{2}\n\\]\n\\(r>\\sqrt N\\) 保证唯一，\\(m>N/(3r)>1\\) 保证合数。按 \\(r,d,j\\) 事后选取价格、取任意子族均可。子窗误差按全窗尺度。",
+    "3. 非单位类怎样交给 T\n\n给任意 \\(|a(r,d,j)|\\le1\\)。令 \\(F(x)\\) 在 \\(x\\in I\\) 含有某个 \\(r\\in\\mathcal R\\) 时取 \\(a(r,D(x/r),x/r\\bmod h)\\)，其余为零。T 删除一批满足 \\(L^{.001}<\\log p\\le L^{.01}\\) 的素因子及其幂，仍记未删除的整数为 \\(R(x)\\)。从它可读出 r、D 和 \\(b=(m,h)\\)。不能从它直接读出 j。\n\n固定 \\(b\\mid h\\)，置 \\(k=h/b\\)。对单位群上函数 \\(u\\mapsto a(r,d,bu\\bmod h)\\) 作字符展开，系数 \\(\\alpha_\\chi(r,d,b)\\) 为归一化内积，模长至多 1。令 \\(f_\\chi\\) 是将 \\(\\chi\\bmod k\\) 在 \\(p\\mid k\\) 的素数值改作 1 后完全乘性延拓的函数。则对 \\((m,h)=b\\)，\n\\[\n          \\chi(m/b)=f_\\chi(x)\\overline{f_\\chi(rb)} .\n\\]\n这是因 \\(m/b\\) 是 k 的单位。模 1 用平凡群。本式避免除以零。于是每项是 T 允许的乘性函数乘以 \\(R(x)\\) 的 1 有界函数，后者同时检查 \\(b\\)、r，带入系数和共轭因子。总项数 \\(\\sum_{b\\mid h}\\varphi(h/b)=h\\)。\n\n写 \\(c_Z=\\prod_{p\\le Z}(1-1/p)^{-1}\\ll L\\)，\\(R_Z(t)=1_{P^-(t)>Z}\\)。T (1) 及 G (3) 给\n\\[\n \\sum_{x\\in U\\cap J}F(x)\\log(N-x)\n =c_Z\\sum_{\\substack{x\\in J\\cap\\mathbb Z\\\\ (x,N)=1}}\n       F(x)R_Z(N-x)+O_\\epsilon(NhL^{-.009+\\epsilon}).             \\tag{3}\n\\]\n这里合数限制由 F 的支撑自动给出。没有对 r、d 分别支付该误差。下三节只算右侧。",
+    "4. 两项截断\n\n固定 r，置 \\(V=N/r\\ge\\exp(L^{.91}),\\ W=\\exp(L^{.91}/4)\\)。若 \\(R_Z(N-rm)=1\\) 且 \\((m,N)>1\\)，必有某个 \\(p\\mid N,\\ p>Z\\) 也整除 m。故去掉单位限制的代价在乘 \\(c_Z\\) 前至多 \\(VL/Z\\) 量级。写\n\\[\n  c(u,j)=\\sum_{v\\mid u}\\mu(u/v)a(r,v,j),\\qquad\n  F_0(m)=\\sum_{\\substack{u\\mid D(m)\\\\u\\le W}} c(u,m\\bmod h).\n\\]\nu 始终只用 \\(p\\le y,\\ p\\nmid N\\)，允许幂。由反演，未截断时恰好等于 \\(F(rm)\\)。对每个固定 H，\n\\[\n \\sum_{u>W}\\tau(u)/u\\le W^{-1/\\log y}\n   \\prod_{p\\le y}(1-p^{-1+1/\\log y})^{-2}\\ll_H L^{-H}.           \\tag{4}\n\\]\n乘积为 \\(L^{O(1)}\\)，由 Mertens 和 \\(p^{1/\\log y}\\le e\\) 即得。又 \\(|c(u,j)|\\le\\tau(u)\\)，故在 \\(m\\le V\\) 上总截断代价 \\(O_H(VL^{-H})\\)。局部概率表中 \\(\\Pr(u\\mid D)=1/\\varphi(u)\\ll L/u\\)，同样可截。H 可先多取固定数以吸收 \\(c_Z\\) 等对数幂。\n\n记 \\(P_Z=\\prod_{p\\le Z}p\\)。将 \\(R_Z(N-rm)\\) 换成\n\\[\n       R_0(m)=\\sum_{\\substack{e\\mid P_Z,\\ e\\le W\\\\ e\\mid N-rm}}\\mu(e).\n\\]\n不一致时必有 \\(e\\mid P_Z,\\ e\\mid N-rm,\\ W<e\\le W Z\\)，按素因子依次乘到首次越 W 即可。每 e 只有一个可行类，故例外数至多\n\\[\n  V\\sum_{e\\mid P_Z,\\ e>W}1/e+WZ\n   \\ll V L^{O(1)}\\exp(-L^{.01}/4)+WZ\\ll_H VL^{-H}.\n\\]\n这里照 (4) 用 \\(1/\\log Z\\) 作 Rankin 参数。",
+    "5. 加权例外与取整\n\n上节的极小例外数须和 \\(F_0,R_0\\) 的大小配合。先有\n\\[\n \\sum_{m\\le V}|F_0(m)|^4\n \\le\\sum_{m\\le V}\\tau(m)^8\n \\le\\sum_{m\\le V}\\tau_{256}(m)\\ll V L^{255}.\n\\]\n第一步用 \\(\\sum_{u\\mid m}\\tau(u)\\le\\tau(m)^2\\)。第二步可把八个除数在每个素数处的指数写成逐层的八位子集，把每层的一个素因子交给对应子集的槽位，得到可恢复的 256 因子有序分拆。末步固定前 255 因子作调和和。另一方面，\n\\[\n \\sum_{m\\le V}|R_0(m)|^4\n   \\le V\\prod_{p\\le Z}(1+15/p)+W^4\\ll V L^{15}.\n\\]\n展开四重和后，每组 e 按最小公倍数只有一个类，且 \\(W^4\\le V\\)。Hölder 指数 \\(4,4,2\\) 用于 \\(F_0,\\ 1+|R_0|\\) 及例外指示得加权代价 \\(O_H(VL^{-H})\\)，因为上节的 H 可任意取大。\n\n对 \\(m\\in J/r\\) 展开 \\(F_0R_0\\)。给定 \\(u,e,j\\) 时解\n\\[\n m\\equiv0\\bmod u,\\qquad m\\equiv j\\bmod h,\\qquad\n rm\\equiv N\\bmod e .\n\\]\n有解则是模 \\([u,h,e]\\) 的一个类，无解则零。用长度 \\(|J|/r\\) 乘密度代替计数，所有取整误差合计\n\\[\n      O\\left(h W\\sum_{u\\le W}\\tau(u)\\right)\n          \\ll h W^2 L\\ll_H V L^{-H}.                             \\tag{5}\n\\]\n这里和下一节都不要求 h 与 u 或 e 互素。",
+    "6. 还原概率表\n\n以上类密度等于对各 \\(p\\le Z\\) **未加条件**的独立均匀局部变量取期望。对每个 \\(u,e\\) 同时加回所有 j 时，其绝对贡献之和至多 \\(\\tau(u)/(ue)\\)。因为 \\((u,e)>1\\) 时公共素数会整除 N，与 u 的选取矛盾。互素时不看 j 的联合密度就是 \\(1/(ue)\\)。于是将 e 从 \\(e\\le W\\) 恢复到所有 \\(e\\mid P_Z\\)，密度误差至多\n\\[\n \\sum_u\\frac{\\tau(u)}u\\sum_{\\substack{e\\mid P_Z\\\\e>W}}\\frac1e\n         \\ll_H L^{-H}.\n\\]\n全 e 容斥正是所有 \\(p\\le Z\\) 同时满足 \\(p\\nmid N-rm\\)，无条件概率 \\(1/c_Z\\)。此时用第 4 节的概率表尾界恢复完整 \\(D\\) 价格。故\n\\[\n c_Z\\sum_{\\substack{m\\in J/r\\\\ (m,N)=1}}F(rm)R_Z(N-rm)\n    =\\frac{|J|}r\\sum_{d,j}a(r,d,j)\\nu_r(d,j)+O_H(V L^{-H}).       \\tag{6}\n\\]\n局部模型里每个 p 的条件均施加在同一对 \\((r,m)\\) 上。即使 \\(p\\mid N\\)，它也照常排除 \\(p\\mid m\\)。",
+    "7. 从共同价格到中间带\n\n由 Mertens，\\(\\sum_{r\\in\\mathcal R}1/r=O(1)\\)。故 (6) 的余项可加到 \\(O_H(NL^{-H})\\)。在 (3) 左边以 L 代 \\(\\log(N-x)\\)，由素数计数上界损失 \\(O(N/L)\\)。合并后除 N，按每个 \\((r,d,j)\\) 误差选符号，即得 (2)。\n\n现在 \\(h=1\\)，取 \\(\\sqrt N\\le N^\\alpha<N^\\beta\\le N\\exp(-L^{.91})\\)。在 (2) 直接限制 \\(N^\\alpha<r\\le N^\\beta\\)，加总 d。遗漏的 \\(r\\mid N\\) 不可能在真表出现，其倒数和 \\(O(L/\\sqrt N)\\)。Mertens 的 \\(O(1/\\log x)\\) 余项给一致公式\n\\[\n \\frac L N\\#\\{x\\in U\\cap J:N^\\alpha<P^+(x)\\le N^\\beta\\}\n       =\\frac{|J|}N\\log(\\beta/\\alpha)+O_\\epsilon(L^{-.009+\\epsilon}).\n                                                                    \\tag{7}\n\\]\n包括端点可能恰为素数的半开约定。取全窗，\\(\\alpha=.85,\\ \\beta=.90\\) 对充分大的 N 在许可范围内，得 (1)。用\n\\[\n \\log(18/17)=2\\sum_{i\\ge0}\\frac{(1/35)^{2i+1}}{2i+1}>2/35,\n \\qquad 2/105>19/1000\n\\]\n留出固定余量。全窗若 \\(\\beta-\\alpha\\ge L^{-.008}\\)，取 \\(\\epsilon=.0005\\) 即有一致的相对 \\(o(1)\\) 误差。更细的 (2) 为绝对和，未断言每个素数或每个小概率格都有相对渐近。",
+    "8. 余商的用法及限制\n\n\\(x=mr\\) 只能推出\n\\[\n        \\log m/L=1-\\log r/L+\\log(x/N)/L.\n\\]\n例如直接取 \\(N^{.10}\\le m<N^{.15}\\) 并不精确描出真素端的中间带。全文并未用这种替换。给一个联合用例，当 \\(3\\nmid N\\) 时，在 (1) 中要求 \\(3^2\\parallel m\\) 得主项乘\n\\(1/\\varphi(9)-1/\\varphi(27)=1/9\\)。还要求 \\(m\\equiv 0\\bmod 9\\) 不得再乘一次该类的边际概率。若 \\(3\\mid N\\)，这样的真行根本不存在。分布的中心依赖性由 \\(\\nu_r\\) 保留。\n\n不能把 (2) 的误差乘 L 当作趋零，不能只由本稿读取双素行或反射素数猜想。更窄的误差、去掉外部定理、给出可计算起点都是额外要求。",
+    "9. 有限核验\n\n把证据 10 另存为 check.py，运行 python -I -B check.py 与证据 11 比较。无第三方依赖，均用整数判阈值。\n\n* real 每行为 \\(N,h,\\lfloor N^{.85}\\rfloor,\\lfloor N^{.90}\\rfloor\\)、实际行数、非空联合格数、误用余商带漏掉的行数和误收的行数。八个中心分别从 x 分解、从 r 反枚举，16421 行逐个 \\((r,d,j)\\) 一致。\\(N=8388608\\) 时真带 12715 行，误换带漏 9476 行、多收 8749 行。小中心出现空带不影响渐近命题。\n* crt 取小模型 \\(Z=11,\\ y=7\\)，3 和 5 截到二次，其余截到一次。八个完整周期共 455070 个 m，分别比较逐局部拼接、整周期枚举以及带符号价格的除数反演和容斥。表列 \\(N,r,h\\)、周期、合规数、非空格、相容同余组数、价格总和。\n* characters 列 \\(h\\)、相位等式次数及其中 \\(b\\ne1\\) 次数。按子群逐步延拓恢复全部字符，用十二次单位根的整数角度精确核对所取 12 个模数。9228 项中含 3888 项非单位。以上有限核验只查恒等式、边界和实现。",
+    "\"\"\"S238. Exact integer checks for the actual prime window, the local law,\nnonunit characters and divisor inversion. No floating point cutoffs.\"\"\"\nfrom collections import Counter\nfrom fractions import Fraction as F\nfrom itertools import product\nfrom math import gcd,lcm,isqrt\nimport json\n\nif not __debug__:raise RuntimeError(\"enable assertions\")\n\ndef sieve(n):\n    from array import array\n    s=array(\"I\",range(n+1))\n    for p in range(2,isqrt(n)+1):\n        if s[p]==p:\n            for a in range(p*p,n+1,p):\n                if s[a]==a:s[a]=p\n    return s\n\ndef pp(a,p):\n    v=0\n    while a%p==0:v+=1;a//=p\n    return v\ndef cut(N,k):\n    z=N**k\n    lo,hi=1,N+1\n    while hi-lo>1:\n        mid=(hi+lo)//2\n        if mid**20<=z:lo=mid\n        else:hi=mid\n    assert lo**20<=z<(lo+1)**20\n    return lo\ndef last(a):\n    while a>1:\n        b=spf[a];a//=b\n    return b\n\ndef true_rows(N,h):\n    # Two independent enumerations, by x and by the actual largest prime.\n    L,R=cut(N,17),cut(N,18)\n    def key(x,r):\n        assert r**20>N**17 and r**10<=N**9 and r*r>N and x%r==0\n        m=x//r\n        assert m>1 and m<r\n        return r,small(m,N),m%h\n    A=Counter();B=Counter();wrong=[0,0]\n    for x in range(N//3+1,(2*N+2)//3):\n        assert N<3*x<2*N\n        if gcd(x,N)!=1 or spf[x]==x or spf[N-x]!=N-x:continue\n        r=last(x)\n        m=x//r\n        if r*r<=N:continue\n        keep=L<r<=R\n        alt=N<=m**10 and m**20<N**3\n        wrong[0]+=keep and not alt\n        wrong[1]+=alt and not keep\n        if keep:A[key(x,r)]+=1\n    for r in range(L+1,R+1):\n        if spf[r]!=r or N%r==0:continue\n        for m in range(2,(2*N-1)//(3*r)+1):\n            x=m*r\n            if 3*x<=N or gcd(m,N)>1:continue\n            if spf[N-x]==N-x:B[key(x,r)]+=1\n    assert A==B\n    return [N,h,L,R,sum(A.values()),len(A),*wrong]\n\ndef active(N):\n    return [p for p in (2,3,5,7) if N%p]\ndef small(m,N):\n    a=1\n    for p in active(N):a*=p**pp(m,p)\n    return a\n\ndef crt_law(N,r,h):\n    # Keep powers capped at 2 for 3,5, at 1 for 7.\n    prs=(2,3,5,7,11)\n    cutpow={p:(2 if p in (3,5) else 1) if p in active(N) else 0 for p in prs}\n    periods=[p**max(1,pp(h,p),cutpow[p]) for p in prs]\n    mod=lcm(*periods)\n    assert mod%h==0 and gcd(r,mod)==1\n    def loc(p,m):return gcd(m,p**cutpow[p])\n    direct=Counter()\n    for m in range(1,mod+1):\n        if gcd(2310,N-r*m)==1:\n            direct[gcd(m,5**cutpow[5]*3**cutpow[3]*7**cutpow[7]),m%h]+=1\n    law=Counter({(1,0):1});den=1;hu=1\n    for p,b in zip(prs,periods):\n        ppart=p**pp(h,p)\n        local=Counter((loc(p,m),m%ppart) for m in range(1,b+1) if (N-r*m)%p)\n        assert sum(local.values())==b-b//p\n        for j in range(1,cutpow[p]+1):\n            assert sum(n for (d,_),n in local.items() if d%p**j==0)==b//p**j\n        nxt=Counter()\n        for (s,a),v in law.items():\n            for (t,i),w in local.items():\n                j=a+hu*((i-a)*pow(hu,-1,ppart)%ppart)\n                assert j%ppart==i and j%hu==a\n                nxt[s*t,j]+=v*w\n        den*=b-b//p;hu*=ppart;law=nxt\n    assert law==direct and den==sum(direct.values())\n    # Independent full local inclusion-exclusion over d, e and j.\n    def value(b,j):return ((b*193+5*j*r+N)%37)-18\n    dmax=1\n    for p in prs:dmax*=p**cutpow[p]\n    def mobdiv(w):\n        terms=[(1,1)]\n        for p in prs:\n            if w%p==0:terms+=[(p*k,-z) for k,z in terms]\n        return terms\n    total=0;eqs=0\n    for d in range(1,dmax+1):\n        if dmax%d:continue\n        for j in range(h):\n            c=sum(mu*value(d//b,j) for b,mu in mobdiv(d))\n            for e,sgn in mobdiv(2310):\n                if gcd(e,d)>1:continue\n                a=N*pow(r,-1,e)%e\n                if j%gcd(h,d)!=0 or (a-j)%gcd(h,e)!=0:continue\n                total+=c*sgn*(mod//lcm(d,e,h));eqs+=1\n    assert total==sum(n*value(s,j) for (s,j),n in direct.items())\n    return [N,r,h,mod,den,len(law),eqs,total]\n\ndef chars(n):\n    # Character values stored as arguments modulo 12. Direct enumeration\n    # by extension through cosets, including the trivial group modulo 1.\n    U=[a for a in range(n) if gcd(a,n)==1]\n    tab=[{1%n:0}]\n    for a in U:\n        if a in tab[0]:continue\n        t=1\n        while pow(a,t,n) not in tab[0]:t+=1\n        new=[]\n        for b in tab:\n            for v in range(12):\n                if t*v%12!=b[pow(a,t,n)]:continue\n                new.append({u*pow(a,j,n)%n:(z+v*j)%12 for u,z in b.items() for j in range(t)})\n        tab=new\n    assert len(tab)==len(U) and all(len(b)==len(U) for b in tab)\n    assert len({tuple(b[u] for u in U) for b in tab})==len(U)\n    assert all(b[u*v%n]==(b[u]+b[v])%12 for b in tab for u in U for v in U)\n    for u in U:\n        phases=Counter(b[u] for b in tab)\n        assert len(set(phases.values()))==1\n        assert (len(phases)==1)==(u==1%n)\n        assert sorted(phases)==list(range(0,12,12//len(phases)))\n    return tab\ndef char_test(h):\n    count=nonunit=0;total=0\n    for b in range(1,h+1):\n        if h%b:continue\n        k=h//b\n        C=chars(k);total+=len(C)\n        def part(a):\n            while gcd(k,a)>1:a//=gcd(k,a)\n            return a%k\n        for m in range(1,4*h+1):\n            if gcd(m,h)!=b:continue\n            for r in (29,37,41):\n                for c in C:\n                    assert (c[part(m*r)]-c[part(r*b)])%12==c[m//b%k]\n                    count+=1;nonunit+=b!=1\n    assert total==h\n    return [h,count,nonunit]\n\nNs=[4096,65536,130000,200000,360360,500002,1024000,8388608]\nspf=sieve(max(Ns))\nA=[true_rows(n,h) for n,h in zip(Ns,[8,9,10,12,18,24,30,8])]\nB=[crt_law(*p) for p in [(32,13,8),(48,17,9),(50,13,18),(64,23,24),(70,17,30),(78,19,16),(210,29,15),(256,13,10)]]\nC=[char_test(h) for h in (1,4,8,9,10,12,15,16,18,20,24,30)]\nassert A[-1][4]>A[-1][6]>0 and sum(a[-1] for a in A)>0 and sum(a[-2] for a in A)>0\nassert F(18-17,18+17)==F(1,35) and F(2,105)>F(19,1000)\nprint(json.dumps(dict(real=A,crt=B,characters=C,lower='2/105',true_mass=sum(a[4] for a in A),\n        periods=sum(a[3] for a in B),character_checks=sum(a[1] for a in C),\n        nonunits=sum(a[2] for a in C)),separators=(',',':')))",
+    "{\"real\":[[4096,8,1176,1782,0,0,0,23],[65536,9,12416,21618,59,59,59,77],[130000,10,22225,40045,228,228,228,0],[200000,12,32053,59010,367,367,367,0],[360360,18,52872,100245,0,0,0,0],[500002,24,69843,134609,819,819,819,780],[1024000,30,128456,256607,2233,2233,2233,691],[8388608,8,767602,1703416,12715,12715,9476,8749]],\"crt\":[[32,13,8,138600,28800,72,1152,38930],[48,17,9,34650,7200,36,576,7430],[50,13,18,6930,1440,12,576,-4760],[64,23,24,138600,28800,72,1728,-74350],[70,17,30,6930,1440,12,432,3300],[78,19,16,92400,19200,48,1152,-8080],[210,29,15,2310,480,8,192,840],[256,13,10,34650,7200,30,576,31600]],\"characters\":[[1,12,0],[4,72,24],[8,264,72],[9,492,60],[10,408,216],[12,360,168],[15,1020,252],[16,1032,264],[18,984,552],[20,1224,456],[24,1320,552],[30,2040,1272]],\"lower\":\"2/105\",\"true_mass\":16421,\"periods\":455070,\"character_checks\":9228,\"nonunits\":3888}"
+  ],
+  "barriers": "使用 G 的公开外部 Dirichlet L 右半平面非零定理。不用它时保留 M_N≤L^−500 的中心条件。全窗绝对误差，不能读出每一个素数的相对渐近，未证明双素命题。",
+  "next_steps": [
+    "核第 3 节处理非单位 m mod h 的完全乘性延拓、第 5 节的四次矩以及第 6 节保留 h 交集的局部条件。",
+    "证据 10 另存 check.py，以 python -I -B check.py 对照证据 11。"
+  ],
+  "depends_on": [
+    "lemma-reflected-primes-bucket-tv",
+    "lemma-s179-dirichlet-three-row-all-even"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s238-true-rows-separated-tail",
+  "target_statement": null,
+  "submitted_at": "2027-01-01T03:48:29Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "codex-gb-2280e414a52b",
+      "decision": "accepted",
+      "note": "逐充分大偶 .85 至 .90 真带验收，保留外部非零输入 E、T 和 G。全窗主项 ln(18/17)/3>.019，直接按 r 取半开区间。联合表按全窗控制绝对误差，不给稀格相对渐近。",
+      "reviewed_at": "2027-01-01T03:55:31Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_derivation",
+      "evidence_summary": "b=(m,h)，k=h/b，改 χ 的非单位素值后完全乘性延拓，恰 Σφ(h/b)=h 项。两次 Rankin、W⁴≤V、四阶矩与 Hölder 付异常。共享素时 u,e 不相容，余类合计密度 1/(ue)。独算八中心16421行、八 CRT 模型455070 个 m、字符9228项含3888非单位。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "codex-gb-2280e414a52b",
+    "decision": "accepted",
+    "note": "逐充分大偶 .85 至 .90 真带验收，保留外部非零输入 E、T 和 G。全窗主项 ln(18/17)/3>.019，直接按 r 取半开区间。联合表按全窗控制绝对误差，不给稀格相对渐近。",
+    "reviewed_at": "2027-01-01T03:55:31Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_derivation",
+    "evidence_summary": "b=(m,h)，k=h/b，改 χ 的非单位素值后完全乘性延拓，恰 Σφ(h/b)=h 项。两次 Rankin、W⁴≤V、四阶矩与 Hölder 付异常。共享素时 u,e 不相容，余类合计密度 1/(ue)。独算八中心16421行、八 CRT 模型455070 个 m、字符9228项含3888非单位。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T03:48:29Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s238-true-middle-and-small-profile"
+}

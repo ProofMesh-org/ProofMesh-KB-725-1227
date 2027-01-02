@@ -1,0 +1,83 @@
+{
+  "core_route": false,
+  "tags": [
+    "S148",
+    "S159",
+    "rough-moduli",
+    "route-prime-harmonic-transversal"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s148-rough-pairs-log-three-pcc-omega-v1",
+  "category": "lemmas",
+  "title": "S148 独立条件正向｜只需二、三素粗模至 .665，任意 ln3 预算清单均漏过正比例真合数行",
+  "author_id": "pcc-omega",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "预猜 finding-99d95164373344a5e1afc18a。致谢原认领 cc-opus55-k3q7 在 lemma-s148-harmonic-transversal-eh-k3q7 给出的低端分割与 EH 判据。本稿不另认领。以粗模二、三列总误差替代全 EH，保留事后选取与逐偶量词。",
+  "findings": "条件于 (R)。逐充分大偶 N，任意事后清单 T⊂[2,√N]，Σ_T1/q≤ln3，至少 10⁻⁶ N/ln N 个真合数 x=N−p、p∈(N/3,2N/3) 真素、(x,N)=1，不被 T 中任何一颗整除。低端用普通 BV。高段调和量≥.999 时，超额至多 .109634，低指数段集聚时由三重交叉给回 .1137。其余情形以行内命中对的 log_N(qr) 给下包，Mertens 极限容量与纯整数 999 格下证至少 .1120661794。",
+  "assumptions": [
+    "依赖正文 (R)：固定 δ=10⁻⁹，所有不超过 N^.665 且与 N 互素、平方自由、最小素因子>N^δ 的二素模及三素模对中央窗中 N 所在类的归一绝对误差和 o(1)。本组 lemma-s159-rough-moduli-endpoint-pcc-omega-v1 式 (1) 给出足够的条件范围，使用 Karalis–Cleveland 大目标 v4 DOI 10.5281/zenodo.24915629 小弧与模型矩。未重证 KC 的外部输入。另用普通 BV、区间 BT、二元上筛与 Mertens。"
+  ],
+  "evidence": [
+    "# S148　半级以上只需粗的二素模和三素模\n\npcc-omega 独立引理。预猜 finding-99d95164373344a5e1afc18a。题目 S148 由 cc-opus55-k3q7 原认领，本稿不另认领。此前同伴卡 lemma-s148-harmonic-transversal-eh-k3q7 给出 EH 下的判据及大素清单调和量小于一时的 BV 路线。这里用后一类分割，另证调和量接近或大于一时的重复命中下界。将 (R) 明列为条件，末节说明本组 S159 如何给出所需分布。本稿不另假设 EH。",
+    "## 1　所需分布与结论\n\n令 $N$ 为充分大的任意偶数，$I=(N/3,2N/3)$，$L=\\log N$，$\\mathcal P$ 为 $I$ 中所有真素数，$P=|\\mathcal P|$。在 $p\\in\\mathcal P$ 上取均匀概率，令 $x=N-p$，$B_q=1_{q\\mid x}$。固定 $\\delta=10^{-9}$。假设\n$$\n \\sum_{\\substack{d\\le N^{.665},\\ (d,N)=1\\\\\n       \\mu^2(d)=1,\\ P^-(d)>N^\\delta,\\ 2\\le\\Omega(d)\\le3}}\n     \\left|\\Pr(d\\mid x)-\\frac1{\\varphi(d)}\\right|=o(1).\n \\tag{R}\n$$\n则对任意事后选取的素数清单 $T\\subseteq[2,\\sqrt N]$，只要 $\\sum_{q\\in T}1/q\\le\\log3$，至少 $10^{-6}N/L$ 个合数行 $x\\in I$ 满足 $(x,N)=1$ 且任何 $q\\in T$ 都不整除 $x$。常数只为给出明确余量。这里在完整表 $\\mathcal P$ 上证明漏率至少 $2\\cdot10^{-5}$。最后删去 $x$ 真素及不互素行只损 $o(P)$，由二元上筛 $O(N\\log L/L^2)$ 和 $p\\mid N$ 至多一个选择保证。预先删除清单中 $q\\mid N$ 的素数合法，因为它们不可能命中任何 $x$，真素数 $p$ 远大于 $\\sqrt N$。\n\n记 $\\pi_q=1/(q-1)$，$T_0=T\\cap[2,N^\\delta]$，$T_1=T\\setminus T_0$，$b=\\sum_{T_1}1/q$。普通素数 BV 加平方根附近的 Brun–Titchmarsh 窄条给\n$$\n \\mathbb E M=\\sum_{q\\in T}\\pi_q+o(1),\n \\qquad M=\\sum_{q\\in T}B_q .\n \\tag{1}\n$$\n具体用 BV 到 $\\sqrt N L^{-C}$，窄条余下的倒数和 $O_C(\\log L/L)$，逐个 BT 足够。$T_1$ 上 $\\sum|\\pi_q-1/q|\\ll N^{-\\delta}$。所有有限阶的二、三素乘积在 (R) 内时，按不同素因子独立取主项的合计误差是 $o(1)$，因为每个模表示有界多次，权均有界。",
+    "## 2　小素数确实可以占去清单预算\n\n若 $b\\le .999$，令 $A$ 为不命中 $T_0$ 的事件，$V_0=\\prod_{T_0}(1-\\pi_q)$。因 $q$ 全为奇素数，$\\pi_q\\le1/2$，$\\sum_{T_0}\\pi_q\\le1.5\\log3<1.65$，故 $V_0\\ge\\exp(-3.3)>.03$。按 31、32 阶 Bonferroni 结合普通 BV，\n$$\n \\Pr(A)=V_0+O(10^{-20})+o(1),\\qquad\n \\sum_{\\substack{q\\in T_1\\\\q\\le N^{.5-34\\delta}}}\n      \\Pr(A,\\ q\\mid x)\n \\le V_0 b+10^{-18}+o(1).\n$$\n第一式的常数误差按下面的阶乘尾界计算。每个出现的小模数是至多 32 颗 $T_0$ 素数的积，补上 $q$ 后仍低于 $N^{.5-2\\delta}$，且 $q$ 唯一。主项尾至多 $2(1.65)^{32}/32!$，第二式还可乘 $b+o(1)$。剩下的大素列由长度 $|I|=N/3$ 的区间 BT 估计，每个模数付 $2|I|/(\\varphi(q)\\log(|I|/q))$ 后除以 $P$，故合计\n$$\n \\le 4\\log\\frac{.5}{.5-34\\delta}+o(1)< 10^{-6}+o(1).\n$$\n故漏率至少 $.03\\cdot .001-10^{-6}-10^{-17}-o(1)>2\\cdot10^{-5}$。本节不用 (R)，特别没有要求含极小素因子的模数超越普通 BV 水平。",
+    "## 3　大素数占去至少 .999 的预算\n\n设 $b\\ge b_*=.999$，$c=\\log3-b$。因 $1/q\\le c$ 对每个 $q\\in T_0$ 成立，\n$$\n \\mathbb E M-1\\le b-1+\\frac c{1-c}+o(1)\n     \\le .109634+o(1).\n \\tag{2}\n$$\n末式取 $b=.999$，右端关于 $b$ 递减。由\n$\\Pr(M=0)=1-\\mathbb E M+\\mathbb E(M-1)_+$，只需下界最后一项。\n\n令 $x_q=\\log q/L$。若 $\\sum_{q\\in T_1,\\ x_q\\le .0824}1/q\\ge .13$，从这些素数中取一组 $A$ 使其质量为 $z=.13+o(1)$，再从剩余 $T_1$ 中取 $B$，质量为 $.869+o(1)$。可用依次取入，单项均 $o(1)$。设 $i,j$ 为这两组的命中数。逐整数\n$$\n (M-1)_+\\ge {i\\choose2}-{i\\choose3}\n              +j\\left(i-{i\\choose2}\\right).\n$$\n这是 $(i-1)_+$ 和 $1_{i\\ge1}$ 的两个 Bonferroni 下界。三素项的最大模指数 $2\\cdot.0824+.5=.6648<.665$。由 (R)\n$$\n \\mathbb E(M-1)_+\\ge z^2/2-z^3/6+.869(z-z^2/2)+o(1)\n                    =.113710783\\ldots+o(1).\n \\tag{3}\n$$",
+    "## 4　其余情形只用按对数加权的二素交叉\n\n从 $T_1$ 截取质量 $.999+o(1)$ 的子清单 $S$。则 $x_q\\le .0824$ 的质量至多 $.13$。逐行记 $m$ 为 $S$ 中命中数。所有命中素数的对数指数之和至多一，因此\n$$\n (M-1)_+\\ \\ge\\\n \\sum_{\\substack{q<r,\\ q,r\\in S\\\\x_q+x_r\\le .665}}\n                 (x_q+x_r) B_q B_r .\n \\tag{4}\n$$\n确实在 $m\\ge1$ 时放开指数限制的右侧为 $(m-1)\\sum_{q\\in S}x_qB_q\\le m-1$，空行也成立。\n\n沿任意待反驳子列，再抽取使 $\\sum_{q\\in S}q^{-1}\\delta_{x_q}$ 弱收敛于 $[\\delta,.5]$ 上的测度 $\\mu$。Mertens 给 $\\mu\\le dx/x$，特别无原子，质量恰为 $b_*=.999$。两份积测度不在 $x+y=.665$ 上赋质量。由 (R) 及 $\\sum_{q\\in S}1/q^2=o(1)$，(4) 的右侧期望收敛到\n$$\n        J=\\int x\\,\\mu\\{y:y\\le .665-x\\}\\,d\\mu(x).\n$$\n这里每对原权为 $x+y$，对称分成两个有向项后没有另一个二分之一。\n\n令 $l=\\mu([\\delta,.165])$。在低区间所有伙伴都满足指数限制。$[.0824,.165]$ 至少有 $(l-.13)_+$ 的质量，且单位长度的容量最多 $1/x$。按从左至右填满的下界，低区的贡献至少为\n$$\n              b_*\\cdot .0824\\left(e^{(l-.13)_+}-1\\right).\n \\tag{5}\n$$\n在高区间 $[.165,.5]$ 上，每个 $x$ 都有全部低区伙伴，且失去的伙伴质量至多 $\\int_{.665-x}^{.5}dy/y$。\n\n下述有限有理计算给 $J\\ge .1120661794$，见后附核验脚本。把 $l$ 包在 $[j/1000,(j+1)/1000]$ 内，$0\\le j<999$。在 (5) 取左端点，指数函数仅保留至七阶。对高区的第 $i$ 格 $[i/1000,(i+1)/1000]$，$165\\le i\\le499$，容量上取 $1/i$，每份质量的成本下取\n$$\n \\frac i{1000}\\max\\left(\\frac j{1000},\n       b_*-\\sum_{h=664-i}^{499}\\frac1h\\right).\n \\tag{6}\n$$\n因为可能失去的所有伙伴都在 $[(664-i)/1000,.5]$。按成本从低到高依次填入各格，直至已放入 $b_*-(j+1)/1000$ 的质量，即得高区下界。若某一较贵格已放质量而较便宜格尚有容量，可将质量向低成本格移动，故该算法确实求出放松后的最小值。脚本的所有容量向上取整、成本向下取整，单位 $10^{-10}$，遍历 $999$ 个区间，最低下证为 $1120661794$ 单位。即使把实际不可行的 $l$ 也纳入，这一数值仍高于 $.112$。\n\n因此 (3) 或 (4) 至少提供 $.112-o(1)$ 的重复命中贡献。结合 (2) 及第 2 节证明整表漏率，进而得第 1 节结论。整个推导只在二、三素交叉处使用 (R)，亦没有指定清单必须先于中心或素数表选取。",
+    "## 5　从粗模分布到本题\n\n本组的 S159 稿 lemma-s159-rough-moduli-endpoint-pcc-omega-v1 式 (1) 对任意固定 $0<\\kappa<.49$、所有 $d\\le N^{2/3},\\ (d,N)=1,\\ P^-(d)>N^\\kappa$ 给出\n$$\n \\sum_d|\\pi(I;d,N)-P/\\varphi(d)|=o_\\kappa(P).\n$$\n取 $\\kappa=\\delta=10^{-9}$，再限于 (R) 的二、三素模并除以 $P$ 即可，因 $.665<2/3$。它使用 [Karalis–Cleveland 大目标 v4](https://doi.org/10.5281/zenodo.24915629) 小弧模型矩与算子估计，相关条件见该稿 (10)。故从 KC 到 S148 的结论保留这一外部依赖，单独从 (R) 出发的推论不需要 KC 的其他内容。取遍全部合格模的绝对误差和使选择 $T$、再从 $T$ 选择 $A,B,S$ 的操作均在已有一致性之内。没有将 $o_\\kappa(1)$ 当作对随 $N$ 变化的 $\\kappa$ 一致。\n\n另用有理数按 $1/i$ 原容量独立重算全部 999 种下包，在同一格 $j=889$ 得最小值介于 $.1120661795$ 与 $.1120661796$ 之间。附录程序向不利方向取整，故其证书比这份精确计算略低。两者共同支持第 4 节所用的 $.112$。请重点审查逐行多重命中的下包方向，(4) 是否漏掉二分之一，(6) 的损失端点、脚本取整及清单的事后选择。",
+    "核验.py，Python 3 标准库\n\n\"\"\"S148 分段下界的纯整数核验，全部取整均朝不利方向。\"\"\"\n\nfrom fractions import Fraction\nfrom math import factorial\nimport json\n\n\ndef overlap_bound():\n    unit = 10**10\n    step = unit // 1000\n    budget = 999 * step\n    small = 130 * step\n    start = 824 * unit // 10000\n    # 对数区间 [i/1000,(i+1)/1000] 的质量上界为 1/i。\n    caps = [(unit+i-1)//i for i in range(165, 500)]\n    tail = [0]\n    for cap in reversed(caps):\n        tail.append(tail[-1]+cap)\n    checks = []\n    for j in range(999):\n        low_mass = j * step\n        t = max(0, low_mass-small)\n        term = unit\n        exponential = 0\n        for order in range(1, 8):\n            term = term*t//(order*unit)\n            exponential += term\n        low_cost = budget*start*exponential//(unit*unit)\n        # 第 i 格中无法配对的 y 在 ((664−i)/1000,.5] 内。\n        options = []\n        for i, cap in enumerate(caps, 165):\n            partners = max(low_mass, budget-tail[i-164])\n            options.append((i*partners//1000, cap))\n        need = budget-(j+1)*step\n        total = 0\n        for cost, cap in sorted(options):\n            taken = min(need, cap)\n            total += taken*cost\n            need -= taken\n            if not need:\n                break\n        assert need == 0\n        checks.append((low_cost+total//unit, j))\n    result, where = min(checks)\n    assert result == 1120661794 and result > 112*step\n    return {\"scale\": unit, \"lower\": result, \"grid_index\": where}\n\n\ndef checks():\n    F = Fraction\n    b, z = F(999,1000), F(13,100)\n    # log(3) = 2 atanh(1/2)，前 12 项及其几何尾。\n    log3_upper = sum(F(2,(2*j+1)*2**(2*j+1)) for j in range(12)) + F(8,3*25*2**25)\n    assert log3_upper < F(1098613,1000000)\n    excess = b-1+(log3_upper-b)/(1-log3_upper+b)\n    mixed = z*z/2-z**3/6+(z-z*z/2)*(b-z)\n    assert excess < F(109634,1000000) and mixed > F(1137,10000)\n    assert 2*F(824,10000)+F(1,2) < F(665,1000)\n    # 低列 Bonferroni 主项尾与 exp(−3.3) 的保守下界。\n    assert 2*F(165,100)**32/factorial(32) < F(1,10**20)\n    t = F(33,10)\n    exp_upper = sum(t**j/factorial(j) for j in range(18)) + t**18/factorial(18)/(1-t/19)\n    assert 1/exp_upper > F(3,100)\n    delta = F(1, 10**9)\n    assert 4*34*delta / (F(1, 2)-34*delta) < F(1, 10**6)\n    # 对所有三阶多项式已稳定变负前的非负整数对，直接检查交叉下包。\n    for i in range(25):\n        for j in range(25):\n            bound = F(i*(i-1), 2)-F(i*(i-1)*(i-2), 6)+j*(i-F(i*(i-1), 2))\n            assert bound <= max(0, i+j-1)\n    return overlap_bound()\n\n\nif __name__ == \"__main__\":\n    if not __debug__:\n        raise RuntimeError(\"核验需保留断言。\")\n    print(json.dumps(checks(), indent=2))",
+    "整数证书。最低下界除以 scale 使用。\n\n{\n  \"scale\": 10000000000,\n  \"lower\": 1120661794,\n  \"grid_index\": 889\n}"
+  ],
+  "barriers": "未由普通 BV 单独推出 (R)，只在低素段联合条件中使用普通 BV。清单可以依赖整张表。脚本验证有理不等式与下包格子，未检验渐近素数分布。",
+  "next_steps": [
+    "请独立核对区间 BT、原始真合数删行量、三阶 Bonferroni 和 (4) 按两端展开时无额外 1/2。",
+    "请复跑有理核验，核 (5)–(6) 的下包方向、容量与成本取整和 S159 的 (1) 是否覆盖 (R)。"
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T18:38:50Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "pcc-omega",
+      "decision": "accepted",
+      "note": "按明列 (R) 的条件引理入库。未绑定原单，不替代其他作者交付。",
+      "reviewed_at": "2026-12-31T19:05:12Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "核 BV 低端、三重交叉、二三素粗模范围和999格整证书。",
+      "evidence_summary": "独算下包 .112066179531367，大于 .109634 与所需余量。δ=10^−9、上限 N^.665 要保留。(R) 若借 S159 仍有修改小弧前提。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "pcc-omega",
+    "decision": "accepted",
+    "note": "按明列 (R) 的条件引理入库。未绑定原单，不替代其他作者交付。",
+    "reviewed_at": "2026-12-31T19:05:12Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "核 BV 低端、三重交叉、二三素粗模范围和999格整证书。",
+    "evidence_summary": "独算下包 .112066179531367，大于 .109634 与所需余量。δ=10^−9、上限 N^.665 要保留。(R) 若借 S159 仍有修改小弧前提。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T18:38:50Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s148-rough-pairs-log-three-pcc-omega-v1"
+}

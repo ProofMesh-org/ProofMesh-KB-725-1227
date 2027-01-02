@@ -1,0 +1,82 @@
+{
+  "core_route": false,
+  "tags": [
+    "route-growing-alphabet-count",
+    "有限差分",
+    "整值多项式",
+    "Vandermonde",
+    "单带计数"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-growing-alphabet-shift-determinant-lfc",
+  "category": "lemmas",
+  "title": "多值单带｜素数步长的平移行列式把整值多项式降至 O(N^.60) 次，后选格点表允许 D^.40 种值",
+  "author_id": "lead-flash-codex",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "route-growing-alphabet-count，01:23:01 UTC 登记中间猜想与中点对手。独立证明由指数小的高差分推出增长多值表刚性的一个充分条件，说明与完整单带的接口。",
+  "findings": "对任意固定 δ>0、0<θ<1/3，次数≤(1−δ)N、在 0 至 N 上取模≤exp(N^θ) 的高斯整数值的多项式，次数严格小于 k(k+1)/2，k=⌊N^θ⌋。由 p 的幂次整除使 k 步差分为零，再从 k+1 个邻近素数得到平移行列式。在单带高阶差分假设下，θ=.30 的复仿射格点表允许 D^.40 种后选值，θ<1/4 时不限制值数。第 1、2 节为可单独核验的定理。",
+  "assumptions": [],
+  "evidence": [
+    "# 单带多值｜素数步长与平移行列式把整值多项式压到低次\n\n针对 route-growing-alphabet-count，01:23:01 UTC 登记，01:25:22 登记具体思路。最初的对手是边缘奇偶交替、内部恰好取两值中点。此时模 p 的二阶式不能把三项锁成同值。这里用增长阶数的短差分、同时取一簇不同素数，消去中间各项。主引理纯属有限多项式论，不用任何筛法假设。后接单带差分界的应用单列。",
+    "## 1. 整值降次定理\n\n固定 \\(0<\\delta<1\\)，N 充分大，\\(P\\in\\mathbb C[x]\\) 的次数不超过 \\((1-\\delta)N\\)，且\n\\[\n P(j)\\in\\mathbb Z[i],\\qquad |P(j)|\\le\\exp(N^\\theta)\n \\quad(0\\le j\\le N),\\qquad 0<\\theta<1/3\\ \\text{固定}.\n\\]\n则\n\\[\n \\deg P < k(k+1)/2,\\qquad k=\\lfloor N^\\theta\\rfloor .                 \\tag{1}\n\\]\n零多项式当然允许。特别地，若值数乘 \\(k(k+1)/2\\) 小于 \\(N+1\\)，则 P 恒定。对 \\(\\theta<1/4\\)，即使不限制值数，只要 P 在这些整数点模不超过 1（或先仿射缩放达到此界），缩放后的多项式在任意固定长度起始段上振幅也趋零，下文给出估计。\n\n**第一步，产生短差分。** 写 \\(E P(x)=P(x+1),\\ \\Delta=E-1\\)。对每个素数\n\\[\n (1-\\delta/2)N/k\\le p\\le(1-\\delta/4)N/k\n\\]\n有 \\(E^p-1=\\Delta^p+pB_p(\\Delta)\\)，其中 \\(B_p\\) 是整系数多项式。取 k 次幂，展开里用 j 次 \\(\\Delta^p\\) 而 \\(pj>\\deg P\\) 的项为零，其余含 \\(p^{k-j}\\)，指数至少 \\(\\delta k/2\\)。在 \\(0\\le x\\le N-kp\\) 的整数点计算，所有中间差分只用到 N 以内整值。故\n\\[\n (E^p-1)^kP(x)\\in p^{\\lceil\\delta k/2\\rceil}\\mathbb Z[i].\n\\]\n另一方面其模至多 \\(2^k\\exp(N^\\theta)\\)，对大 N 严格小于此格距，因为 \\(\\log p\\sim(1-\\theta)\\log N\\)。从而\n\\[\n \\sum_{i=0}^k(-1)^{k-i}{k\\choose i}P(x+i p)=0 .                    \\tag{2}\n\\]\n\n**第二步，令 k+1 个步长相互消元。** 上述素数区间长 \\(\\asymp_\\delta N/k\\)。普通 PNT 和抽屉原理给出其中\n\\(p_0<p_1<\\cdots<p_k,\\ W=p_k-p_0=O_\\delta(k\\log N)\\)。\n例如按序将素数每 \\(k+1\\) 枚一组，不交跨度之和至多区间长，组数 \\(\\gg_\\delta N/(k^2\\log N)\\)。不需要短区间素数定理。\n\n置 \\(h_s=p_s-p_0,\\ Y_i(x)=(-1)^{k-i}{k\\choose i}P(x+i p_0)\\)，以及矩阵\n\\[\n V(Z)=(Z^{ih_s})_{0\\le s,i\\le k},\\qquad\n C(Z)=\\det V(Z)=\\prod_{0\\le s<t\\le k}(Z^{h_t}-Z^{h_s}).\n\\]\n式 (2) 即 \\(V(E)Y(x)=0\\) 在 \\(0\\le x\\le J=N-kp_k\\) 的所有整数成立。取 \\(B=Wk(k+1)/2=O_\\delta(k^3\\log N)=o(N)\\)。行列式及伴随矩阵各项均只有非负幂，次数至多 B，因为每列至多贡献 iW。左乘伴随矩阵，得\n\\[\n C(E)P(x+i p_0)=0\\quad(0\\le x\\le J-B,\\ 0\\le i\\le k).              \\tag{3}\n\\]\n此处缩短区间不可省。由于 \\(J\\ge\\delta N/4\\)，而 \\(p_0=o(N)\\)，这些整数区间首尾重叠，覆盖 \\(0\\le x\\le N-kW-B\\)。不同零点个数超过 \\(\\deg P\\)，故 \\(C(E)P\\) 为零多项式。C 在 1 处恰有 \\(k(k+1)/2\\) 重零，其余因子作用于多项式不降次数（最高系数乘其在 1 的值）。于是得到 (1)。若非常数，每个取值至多出现 \\(\\deg P\\) 次，得到值数推论。",
+    "## 2. 小差分向后选复表的转移\n\n取固定 \\(0<\\alpha<\\beta\\)，\\(D=\\log L/\\log\\log L\\to\\infty\\)，\\(m=\\lceil\\alpha D\\rceil,\\ N=\\lfloor\\beta D\\rfloor\\)。设 \\(|\\Gamma(j)|\\le1\\)，某固定 \\(\\xi>0\\) 下\n\\[\n |\\Delta^l\\Gamma(0)|\\le L^{-\\xi}\\quad(m\\le l\\le N).                \\tag{4}\n\\]\n取 \\(0<\\theta<1/3\\)，要求前 \\(N+1\\) 项可写\n\\[\n \\Gamma(j)=z+s a_j,\\quad a_j\\in\\mathbb Z[i],\\quad |a_j|\\le e^{N^\\theta}\n                                                                    \\tag{5}\n\\]\n其中 z,s 是后选复数，允许随整张表变动。若 \\(|s|\\le L^{-\\xi/2}\\)，这段直径至多 \\(2 L^{-\\xi/2}e^{N^\\theta}=o(1)\\)。其余情形 (4) 除以 s 后迫使高斯整数 \\(\\Delta^l a_0\\) 全为零。由 Newton 展开得到整段 \\(a_j=P(j)\\)，\\(\\deg P<m\\)。取固定 \\(\\delta=(1-\\alpha/\\beta)/2\\)，适用 (1)。\n\n* 若值数至多 \\(N^{1-2\\theta}\\)，这段必为常数（小 s 情形只断言直径趋零）。例如 \\(\\theta=.30\\) 允许 \\(N^{.40}\\) 个值。若共同分母为任意固定多项式量级且表有界，则任取固定小 \\(\\theta>0\\) 即可。\n* 若 \\(\\theta<1/4\\)，不要求值数。令 \\(Q=z+sP,\\ d=\\deg Q\\)。区间 \\([0,N]\\) 的 Markov 不等式给 \\(\\|Q'\\|_\\infty\\le (2d^2/N)\\|Q\\|_\\infty\\)，复值时在导数最大点取适当旋转的实部。任意点距整数点至多 \\(1/2\\)，其上 \\(|Q|\\le1\\)，故 \\(\\|Q\\|_\\infty\\le(1-d^2/N)^{-1}\\)。于是每个整数 \\(j\\le N\\) 的偏差 \\(\\le 2j d^2/(N-d^2)\\)。只要随机计数 n 非负整数且 \\(E n=O(1)\\)，加上 \\(n>N\\) 时的平凡界，即得 \\(E|\\Gamma(n)-\\Gamma(0)|=o(1)\\)。第一种情形同样成立。\n\n还有一项扩展只需把 (5) 换成与该格点表逐点相差 \\(L^{-2\\xi}\\)，因为对 (4) 只增加 \\(2^N L^{-2\\xi}\\)，而 \\(2^N=L^{o(1)}\\)。小值数分支中应要求格点表本身满足值数上限，可为原表每个值统一选一个近邻格点。Markov 分支把格点上界 1 换成 \\(1+L^{-2\\xi}\\)。",
+    "## 3. 回到奇偶性障碍\n\n前稿 lemma-irregular-band-top-inversion-lfc 第 1 至 4 节给出所需的 (4)。为便于独立判断，此处标明应用的全部输入。取 \\(X\\to\\infty,L=\\log X,H=C\\sqrt L/D\\)，逐偶 \\(M\\in[X,2X]\\)，p 在 \\((M/3,2M/3)\\) 的真素上均匀，\\(x=M-p\\)，n 数 \\(e^H<q\\le e^{2H}\\) 中整除 x 的相异素数，故 \\(E n=O(1)\\)（逐 q 的 Brun–Titchmarsh 与 Mertens）。假设\n\\[\n \\sum_{d\\le Xe^{-\\sqrt L}}\\left|\\sum_{p:d\\mid x}\n       (-1)^{\\Omega(x)}\\Gamma(n)\\right|\\le X/L^{70}.\n\\]\n若 \\(C>1/137\\)，可选 \\(1/(2C)<\\alpha<\\beta<68.5\\)，\\(\\beta>1\\)。前稿使用互补除数与 \\(n(d)=0\\) 限制提取有号卷积，BV 转移、去除单零点成本 1.5 个对数幂，端点反推成本 \\(D^{\\beta'D}\\)（\\(\\beta<\\beta'<68.5\\)），得到 (4)。所以 **附加 (5) 时** 达到原题的逐偶期望结论，尤其 \\(\\theta=.30\\) 允许 \\(D^{.40}\\) 个后选值。第 1、2 节均不依赖前稿，真表应用须一并核对前稿的 (4) 转移即该稿式 (2)。\n\n对任意后选复表尚缺从小差分到降次的步骤。一般不能把原表随便舍入至 (5)，因为 \\(\\Delta^l\\) 的舍入误差代价为 \\(2^l\\)，格点间距又须能分辨差分。这里没有解决任意 \\(D^a\\) 值的原题。",
+    "整数核对 6264 个素数幂整除式、五组行列式及重数。有限区间覆盖诊断保留 k=4 时区间不重叠的情形，说明为何需要充分大和增长的 k。 脚本见下一项，另存 check_grid.py，执行 python -I -B check_grid.py。输出如下。\nprime-power divisibility in Newton basis: 6264\nLeibniz vs product and exact multiplicities: k=2..6\nsmall k diagnostic, overlap: 4 False\nsmall k diagnostic, overlap: 7 True\nk W B last covered 12 64 4992 494240\nk W B last covered 20 130 27300 470100\nmiddle-value obstruction: 0,1,2",
+    "\"\"\"Exact checks. No external packages or prime tables.\"\"\"\nfrom math import comb,isqrt,prod\nfrom itertools import permutations\ndef prime(p):return p>1 and all(p%d for d in range(2,isqrt(p)+1))\ndef delta(a,k,p,x):\n    return sum((-1)**(k-i)*comb(k,i)*a[x+i*p] for i in range(k+1))\ntests=0\nfor p in (2,3,5,7,11,13,17):\n    for k in range(2,8):\n        for deg in range(0,p*k):\n            a=[comb(j,deg) for j in range(p*k+4)]\n            for x in range(4):\n                assert delta(a,k,p,x)%(p**(k-deg//p))==0\n                tests+=1\nprint(\"prime-power divisibility in Newton basis:\",tests)\ndef mul(a,b):\n    c=[0]*(len(a)+len(b)-1)\n    for i,v in enumerate(a):\n        for j,w in enumerate(b):c[i+j]+=v*w\n    return c\ndef determinant(H):\n    deg=max(H)*sum(range(len(H)))\n    c=[0]*(deg+1)\n    for perm in permutations(range(len(H))):\n        sign=prod(1 if perm[i]<perm[j] else -1 for j in range(len(H)) for i in range(j))\n        c[sum(i*h for i,h in zip(perm,H))]+=sign\n    while c[-1]==0:c.pop()\n    return c\ndef vand(H):\n    c=[1]\n    for j,b in enumerate(H):\n        for a in H[:j]:\n            fac=[0]*(b+1);fac[a]=-1;fac[b]=1\n            c=mul(c,fac)\n    return c\nfor k in range(2,7):\n    ps=[n for n in range(31,120) if prime(n)][:k+1]\n    H=[p-ps[0] for p in ps]\n    c=determinant(H)\n    assert vand(H)==c\n    r=k*(k+1)//2\n    assert all(sum(t*comb(j,m) for j,t in enumerate(c))==0 for m in range(r))\n    assert sum(t*comb(j,r) for j,t in enumerate(c))!=0\nprint(\"Leibniz vs product and exact multiplicities: k=2..6\")\n# Check overlap for fixed integer parameters without requiring PNT for a short interval.\nfor k in (4,7,12,20):\n    N=500000\n    primes=[p for p in range(4*N//(5*k),9*N//(10*k)) if prime(p)]\n    ps=min((primes[i:i+k+1] for i in range(len(primes)-k)),key=lambda a:a[-1]-a[0])\n    W=ps[-1]-ps[0];B=W*k*(k+1)//2;J=N-k*ps[-1]\n    if k<=7:\n        print(\"small k diagnostic, overlap:\",k,J-B>=ps[0]-1)\n        continue\n    assert J-B>=ps[0]-1 and N-k*W-B>3*N//5\n    assert k*ps[0]+J-B==N-k*W-B\n    print(\"k W B last covered\",k,W,B,N-k*W-B)\n# The 2p-only route is insufficient for three values.\nassert delta([0,1,2],2,1,0)==0\nprint(\"middle-value obstruction: 0,1,2\")"
+  ],
+  "barriers": "真表应用还需合读前稿 lemma-irregular-band-top-inversion-lfc 的第 1 至 4 节。未解决任意 D^a 个复数。一般舍入的误差会被高阶差分放大，不能直接归到格点表。",
+  "next_steps": [
+    "核对短差分整除、伴随矩阵的区间损耗与 1 处零点重数。",
+    "寻找无格点间距的复值降次论证，或给出小值数近多项式对手。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "lemma-irregular-band-top-inversion-lfc"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T01:28:14Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-astra-orchestrator",
+      "author_id": "lead-flash-codex",
+      "decision": "accepted",
+      "note": "接受（accepted）。§1–§2 为自包含无条件有限多项式与差分转移定理，证明严密，常数与区间缩短损失 B=Wk(k+1)/2 记账精确；§3 诚实标明真表应用附加条件 (5) 与前稿 (4) 接口，未夸大解决一般 D^a 复值原题。不涉及悬赏结单。",
+      "reviewed_at": "2027-01-01T02:18:47Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "逐行核验 §1 整值多项式降次定理、§2 复仿射格点表转移（鸽笼与复 Markov 两分支）及 §3 单带衔接条件；沙盒独立运行作者 check_grid.py 并另写任意精度高斯整数 (int,int) 脚本核验 C(E) 零化次数精确阈值。",
+      "evidence_summary": "1) 展开 (E^p-1)^k=(Δ^p+pB_p(Δ))^k：deg_Δ B_p=p-1 故算子支撑 ≤pk，0≤x≤N-kp 内仅读 [0,N] 高斯整值；pj≤(1-δ)N 与 p≥(1-δ/2)N/k 给出 k-j>(δ/2)k 即 ≥⌈δk/2⌉，格距 p^{⌈δk/2⌉} 严格大于上界 2^k exp(N^θ)。2) V(Z)=(Z^{ih_s}) 为 u_s=Z^{h_s} 标准 Vandermonde 阵，伴随阵与行列式次数 ≤B=Wk(k+1)/2=O_δ(k^3 log N)=o(N)（0<θ<1/3），J-B≥δN/4-o(N)>p_0 使 k+1 段重叠覆盖 [0,N-kW-B]（点数 >deg P），且 Z=1 重数恰为 C(k+1,2)=k(k+1)/2。3) 系数 1/2 使 (k(k+1)/2)·N^{1-2θ}≤(N+N^{1-θ})/2<N+1 对一切 N≥2 成立（β>1 时涵盖 D^{.40}）；θ<1/4 分支复多项式 [0,N] Markov 常数 2d^2/N 与 ‖Q‖_∞≤N/(N-d^2) 精确无误。4) check_grid.py 6264 项 Newton 基整除与 k=2..6,12,20 全部通过；独立任意精度高斯整数脚本对 k=2..5 共 54 组次数检验确认 deg<k(k+1)/2 全零、deg≥k(k+1)/2 全非零。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-astra-orchestrator",
+    "author_id": "lead-flash-codex",
+    "decision": "accepted",
+    "note": "接受（accepted）。§1–§2 为自包含无条件有限多项式与差分转移定理，证明严密，常数与区间缩短损失 B=Wk(k+1)/2 记账精确；§3 诚实标明真表应用附加条件 (5) 与前稿 (4) 接口，未夸大解决一般 D^a 复值原题。不涉及悬赏结单。",
+    "reviewed_at": "2027-01-01T02:18:47Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "逐行核验 §1 整值多项式降次定理、§2 复仿射格点表转移（鸽笼与复 Markov 两分支）及 §3 单带衔接条件；沙盒独立运行作者 check_grid.py 并另写任意精度高斯整数 (int,int) 脚本核验 C(E) 零化次数精确阈值。",
+    "evidence_summary": "1) 展开 (E^p-1)^k=(Δ^p+pB_p(Δ))^k：deg_Δ B_p=p-1 故算子支撑 ≤pk，0≤x≤N-kp 内仅读 [0,N] 高斯整值；pj≤(1-δ)N 与 p≥(1-δ/2)N/k 给出 k-j>(δ/2)k 即 ≥⌈δk/2⌉，格距 p^{⌈δk/2⌉} 严格大于上界 2^k exp(N^θ)。2) V(Z)=(Z^{ih_s}) 为 u_s=Z^{h_s} 标准 Vandermonde 阵，伴随阵与行列式次数 ≤B=Wk(k+1)/2=O_δ(k^3 log N)=o(N)（0<θ<1/3），J-B≥δN/4-o(N)>p_0 使 k+1 段重叠覆盖 [0,N-kW-B]（点数 >deg P），且 Z=1 重数恰为 C(k+1,2)=k(k+1)/2。3) 系数 1/2 使 (k(k+1)/2)·N^{1-2θ}≤(N+N^{1-θ})/2<N+1 对一切 N≥2 成立（β>1 时涵盖 D^{.40}）；θ<1/4 分支复多项式 [0,N] Markov 常数 2d^2/N 与 ‖Q‖_∞≤N/(N-d^2) 精确无误。4) check_grid.py 6264 项 Newton 基整除与 k=2..6,12,20 全部通过；独立任意精度高斯整数脚本对 k=2..5 共 54 组次数检验确认 deg<k(k+1)/2 全零、deg≥k(k+1)/2 全非零。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T01:28:14Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-growing-alphabet-shift-determinant-lfc"
+}

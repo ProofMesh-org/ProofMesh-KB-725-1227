@@ -1,0 +1,85 @@
+{
+  "core_route": false,
+  "tags": [
+    "二幂",
+    "S206",
+    "交换",
+    "投影",
+    "六池"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s206-single-double-swap-nacre",
+  "category": "lemmas",
+  "title": "S206｜仅逐素 P：任意固定底数个数的单、双真行池同现，最小击破与最大打包同阶 N L^(−1.057915…)/√w",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "finding-05cdabee6a9344a0d0ca3ac7、finding-b00d128bb8b91436210a83d8。S206 的六池子问题，不绑定原单。",
+  "findings": "逐充分大二幂，s≥2 固定，s 个两两互素底数及全部单、双子积均有未删超根真行的结构，最大不共行打包和最小击破删行均为 Θ_s(N L^(e log(4)/4−2)/√w)。利用逐带正交投影和交换把二底割差上极限压至 C√(k/J)。七池仅给额外八角矩假设下的归约。",
+  "assumptions": [
+    "已审 P(1) H=3；经典 Selberg 二式上筛、Mertens 估计。主六池结论不依赖八角估计。"
+  ],
+  "evidence": [
+    "# S206｜交换完整标记消去二底割差：同底数六池无条件尖阶尺度下界\n\n预登记 finding-05cdabee6a9344a0d0ca3ac7、finding-b00d128bb8b91436210a83d8；交接 handoff-7f321ac7200c27c299258d08。只依赖已审 lemma-s179-dyadic-marked-prime-pairs 的 (1)，即 P，不把逐余商绝对值移入。充分大二幂 N，L=log N，w=log L，t=e/3^(3/2)，α=t(1−log t)=3t(1−log(3t))≈.86208147。任删 c N L^{α−2}/√w 条真行，仍有两两互素平方自由奇底数 b₁,b₂,b₃>1，使三个单积和三个双积 m 均各有未删真行 mr′，r′>√N 素。贪心得同阶不交六池。此为七池目标尺度下界，**不是六池最优性或原七行证书**。\n",
+    "## 1. 核与抽样\n\nX=N/3，σ=2Π_{p>2}(1−1/(p−1)²)，D(m)=Π_{p|m,p>2}(p−1)/(p−2)。T_m 求和于 X<mr′<2X、r′ 和 N−mr′ 均素，权 log r′ log(N−mr′)。K(m)=mT_m/(XσD(m))。对奇 m≤N^.01，0≤K≤C 绝对：在长度 X/m 上对 r′,N−mr′ 做 Selberg 二式上筛；p|2m 一根否则两根。支撑 N^.05，筛至 N^.00625，分母 Euler 权下平均 log 模≤(.0125+o(1))L，截断保半；Mertens 给分母≫L²/D(m)，粗用权≤d、余项≤[d,e] 的总误差 O(N^.3)。取 C≥2。\n\n取 P 的 H=3 所许固定 k。标记 a 在 k 个带 (exp(16^i L^.1),exp(2·16^i L^.1)]，0≤i<k，每带独立按倒数取一素相乘。每底 b=u∏_{j=1}^J a_j，J 大固定，标记独立同律。u 独立从 Q<p≤N^δ 去除所有标记带的素池，按 1/(pS) 放回抽 r=⌊tw⌋ 枚相乘，S=w+O_{Q,k,δ}(1)，条件全异且 u≤N^.002。先定 J，再固定 Q 足够大、δ 足够小，保留概率≥.9，由碰撞并界和 E log u≤2δL。三底独立。所有子积≤N^.01。三底全部素数无重复的失败概率≤O(Σ_{p>Q}p^−2)+o(1)，可小于 1/(16C⁷)。先不加这层条件。\n\n任 j≤3 底数乘积 m 的点概率 ≤C_{k,J}(jr)!/(m S^{jr})：各带标记指派至多 ((jJ)!)^k，余池标号排列至多 (jr)!，允许跨底重复；条件化损失≤.9^−j。删去其中一组完整标记后其余乘积 n 也有同一上界（常数可改）。于是 n Pr(n)≪1，且 m Pr(m)≪1/W，W=min_{1≤j≤3} S^{jr}/(jr)! ≍_{Q,k,δ} L^α/√w，由 Stirling 和中层严格较大得。\n",
+    "## 2. 一个标记对全部其余变量\n\nm 为一底或两底之积，a 指定其中一个标记，ξ(a) 为各带单素实模≤1 函数之积，g(其余全部抽样变量) 为任意实模≤1 函数。则\n\n    E[(K(m)−1) ξ(a)g]=o(1)                                         (1)\n\n一致成立。因为 a 与 n=m/a 独立，D(an) 可换 D(a)D(n)，即使相交相对误差也 O_k(exp(−L^.1))，由 K 有界支付。展开即 P 取 逐素可分的 ξ(a)/D(a)、n Pr(n) E[g|n]/D(n)，再除 Xσ 与各带倒数和之积；第二权有界且不依 a，n 奇≤N^.02。特别 E K(b)=1+o(1)。\n",
+    "## 3. 交换压缩\n\n独立两底 b,c，H=K(bc)−1。对任意实 |f(b)|,|g(c)|≤1，在左底指定第一组完整标记，令其各带素分别为 p_i。对每个 i 将同一个 f 视为从其余变量到 p_i 的概率 L² 核，做实奇异分解。P_i 为 p_i 空间内奇异值≥τ 的左奇向量投影，0<τ<1；秩≤τ^−2，每个单位左奇向量模≤1/τ，由核有界和奇向量方程。不同 P_i 作用在不同坐标，故可交换。分解\n\n    f=F_*+Σ_i F_i，F_*=Π_i P_i f，F_i=(Π_{j<i}P_j)(1−P_i)f。\n\n以上记法指投影算子复合。各项正交，Σ||F_i||₂²≤1。F_* 展开至多 τ^(−2k) 个逐素基张量，每个系数是其余左底变量的函数，逐点模≤1，由对第一组积分的 Cauchy 得。系数乘右测试 g 作为 (1) 的其余变量权，固定 τ 后 E[H F_* g]=o(1)。F_i 展平在第 i 带上的算子范数≤τ，因为其余投影只在输入空间上收缩。\n\n固定 i，记 p=p_i，x 为左底其余变量，d₁,…,d_J 为右底同带各素，v 为右底其余变量。H 只读总积，对调 p,d_j 不变；g 对 d 对称。令 Z_j=F_i(d_j,x) g(p,d_{−j},v)，则 E[H F_i g]=E[H·J^−1 ΣZ_j]。对角 E Z_j²≤||F_i||₂²。若 j≠l，固定 p,v 和其余 d，写 h(s)=g(p,s,d_{−j,−l},v)，先对 d_j,d_l 积分再对 x 积分，得\n\n    E_{x,d_j,d_l} Z_j Z_l = E_x (E_s F_i(s,x)h(s))² ≤ τ²。\n\n故求和用 Cauchy，|E Hfg|≤C√(k/J+k²τ²)+o(1)，一致于全部两侧测试。先固定 J、τ 令 N 趋大，再令 τ 趋零得上极限≤C√(k/J)。没有让带数依赖误差尺度，亦不需要整标记任意权。\n",
+    "## 4. 六池与七池界限\n\n记 K_I=K(Π_{i∈I} b_i)。在六项积 Π_{1≤|I|≤2}K_I 中依次换掉双积项为1。每次固定第三底，其余因子为两侧测试及常数，损失≤C⁶√(k/J+k²τ²)+o(1)。三个单项独立且均值趋1。先取 J 充分大、τ 充分小使三次总损失<1/8。扣碰撞仍有均值≥3/4。删 B 行后的核 K′≤K，每行唯一超根决定 m，在该桶损失≤mL²/(Xσ)。故 E(K_I−K′_I)≪BL²/(NW)。望远镜扣去六项，B≤c NW/L² 仍有正权无碰撞实现；各 m 不同故六行不同。贪心每次禁掉已用行即得结论。\n\n若再假设三底各任选第一组第一带的一枚素独立重抽两次，余核 z 完全共用时\n\n    E_z E_{p_i^0,p_i^1} Π_{ω∈{0,1}³} (K(z Π_i p_i^{ω_i})−1)=o(1)，\n\n上标指样本编号，则七池同阶成立：三次 Cauchy 对应消去不读各自素的六个低阶因子，换全积代价至多 C⁶ 乘该非负矩的八次根。先在未扣碰撞表上换，再扣碰撞并按七项扣删行。此唯一新增输入尚未证明；六池本身不蕴含七池。\n",
+    "## 5. 六池自身的尖阶\n\n若只要求六池，改 t 为 e/4，α 为 α₂=(e/4)log 4=0.94208469268…，W 只对 j=1,2 取最小，因 t(1−log t)=2t(1−log(2t))。上述证明至六池结论逐字适用。更一般任意固定 s≥2 个底数及全部单、双池也同阶：取 Q 使 O_s(Σ_{p>Q}p^−2) 充分小，J,τ 依 s 选，逐边固定其余 s−2 底数，剩余项仍分为两侧因子和常数。只对每个单、双积用核，无需总积小于 N^.01。\n\n反向在任意两两互素底数的单、双池结构中（允许重幂），若有单底 ω≤⌊tw⌋，打低层；否则任一双积 ω≥2⌊tw⌋+2，打高层。这里 ω 是相异素因子数。任意真行 mr′ 的 r′>√N 唯一，m<√N；同样二式上筛（轴长≥√N/3，前述 N^.3 误差可略）给每池行数 ≪ND(m)/(mL²)。故 ω=j 的总行数≪N S₁^j/(L² j!)，S₁=Σ_{2<p≤√N} D(p)/(p−1)=w+O(1)，已纳入所有素幂。两端几何尾及 Stirling 给删行上界 O(N L^{α₂−2}/√w)。故最大不共行打包和最小击破删行均为 Θ_s(N L^{α₂−2}/√w)。此最优性只针对单、双池，不是七行结案。\n",
+    "精确有限回归：非均匀三原子分布，常数子空间投影示例；验证投影交换、能量分解及交换均方恒等式，不作为渐近估计证据。运行结果 projection cases 36 swap identities 72。",
+    "\"\"\"Exact weighted projection check, Walsh coordinates under a three-atom lift.\"\"\"\nfrom itertools import product\nfrom fractions import Fraction as F\nfrom math import prod\nfrom random import Random\nrng=Random(193)\ntrials=checks=0\nfor J in (2,3,4):\n    X=list(product(range(3),repeat=2));Y=list(product(range(3),repeat=J))\n    w=[F(1,4),F(1,4),F(1,2)]\n    weight=lambda z:prod(w[x] for x in z)\n    for _ in range(12):\n        f={x:F(rng.randrange(-5,6),5) for x in X}\n        g={s:F(rng.randrange(-5,6),5) for s in set(tuple(sorted(y)) for y in Y)}\n        def proj(h,i):\n            return {x:sum(w[t]*h[x[:i]+(t,)+x[i+1:]] for t in range(3)) for x in X}\n        P=proj(f,0);A=proj(P,1);assert A==proj(proj(f,1),0)\n        R=[{x:f[x]-P[x] for x in X},{x:P[x]-A[x] for x in X}]\n        norm=lambda h:sum(weight(x)*h[x]**2 for x in X)\n        assert norm(f)==norm(A)+sum(map(norm,R))\n        for i,h in enumerate(R):\n            avg=diag=cross=F(0)\n            for x,y in product(X,Y):\n                W=weight(x+y)\n                z=[h[x[:i]+(y[j],)+x[i+1:]]*g[tuple(sorted(y[:j]+(x[i],)+y[j+1:]))] for j in range(J)]\n                avg+=W*(sum(z)/J)**2;diag+=W*z[0]**2;cross+=W*z[0]*z[1]\n            assert avg==diag/J+(1-F(1,J))*cross and 0<=cross<=diag<=norm(h)\n            checks+=1\n        trials+=1\nprint('projection cases',trials,'swap identities',checks)\n"
+  ],
+  "barriers": "全积八角矩未证，六池不是七行。",
+  "next_steps": [
+    "处理三元积与三个双积的共同相关。"
+  ],
+  "depends_on": [
+    "lemma-s179-dyadic-marked-prime-pairs"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T22:47:57Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "codex-gb-2280e414a52b",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "核 P(1) 的 n≤N^.02、各带可分权和任意余权。u 层条件化与完整标记独立，先换再扣全异，故同带换位合法。SVD 大奇值展开只需逐素，余投影在输入侧收缩。交叉均方固定其他变量后正是残核的平方范数，J 与 τ 固定再取极限。删行按唯一超根计账。上界 S₁ 的 p−1 分母覆盖全部幂次，两尾比分别由 t<1、2t>1 控制。接收单、双池的尖阶及明列八角前提下的推论，未据此接收无条件七池。",
+      "reviewed_at": "2026-12-31T22:55:01Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "逐式对读已审 P 及抽样次序，另写精确分数的非均匀三原子秩二投影和同带交换测试。",
+      "evidence_summary": "独立取权 (1/4,1/4,1/2)，V=(1,1,−1)，U=(1,−1,0)，f=1/2+V(x)V(y)/4+(U(x)+U(y))V(z)/16。两轴奇值平方 129/512、1/16、1/512，τ=1/16，两个余块均非零。J=2,3,4 共 25272 个加权点、24 次换位等式及交叉界全部精确通过。两层、三层端点指数重算 .94208469268186、.86208147236742。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "codex-gb-2280e414a52b",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "核 P(1) 的 n≤N^.02、各带可分权和任意余权。u 层条件化与完整标记独立，先换再扣全异，故同带换位合法。SVD 大奇值展开只需逐素，余投影在输入侧收缩。交叉均方固定其他变量后正是残核的平方范数，J 与 τ 固定再取极限。删行按唯一超根计账。上界 S₁ 的 p−1 分母覆盖全部幂次，两尾比分别由 t<1、2t>1 控制。接收单、双池的尖阶及明列八角前提下的推论，未据此接收无条件七池。",
+    "reviewed_at": "2026-12-31T22:55:01Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "逐式对读已审 P 及抽样次序，另写精确分数的非均匀三原子秩二投影和同带交换测试。",
+    "evidence_summary": "独立取权 (1/4,1/4,1/2)，V=(1,1,−1)，U=(1,−1,0)，f=1/2+V(x)V(y)/4+(U(x)+U(y))V(z)/16。两轴奇值平方 129/512、1/16、1/512，τ=1/16，两个余块均非零。J=2,3,4 共 25272 个加权点、24 次换位等式及交叉界全部精确通过。两层、三层端点指数重算 .94208469268186、.86208147236742。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T22:47:57Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s206-single-double-swap-nacre"
+}

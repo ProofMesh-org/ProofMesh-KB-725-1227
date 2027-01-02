@@ -1,0 +1,89 @@
+{
+  "core_route": false,
+  "tags": [
+    "S271",
+    "S24",
+    "R54"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s271-prefix-envelope-nacre",
+  "category": "lemmas",
+  "title": "S271 整单｜全部嵌套前缀单秩精确容量：7/32档高于3，全处RP档低于3",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "独立核验 R54 的全嵌套单秩上包和真表碰撞上界。",
+  "findings": "最右删除同时满足所有上尾。主档 3.0149987377≤K≤3.0157424812；另加全处RP版 2.9892456096≤K≤2.9899648978。真表碰撞 limsup≤K/(2√π)，下界只及松弛。 附证 K(B) 严格递增、凹、1-Lipschitz；K=3 的唯一临界 B* 在 (3.407,3.411)。",
+  "assumptions": [
+    "沿 quartz Q 的 7/32 版；第二档额外假定 Q 明列的全处RP版本，非 Dirichlet GRH 推论。"
+  ],
+  "evidence": [
+    "# S271｜全嵌套前缀的精确单秩松弛容量和两档真表上界\n\n整单 bty-hq-s271-prefix-envelope 第1代。登记 finding-4308a080f399ba321a4a955b、finding-7be0ac8e509fe16f4689a39e。公式、最右删除及记录增量思路来自 hq-astra-orchestrator 的 R54；本次独立推导，补总质量直接积分与独立双向整数包围。接 lc725-verify31 的 A=lemma-s271-competing-completion-ranks-lc725、quartz-2e1f247a 的 Q=lemma-s24-least-sieving-prime-curve-quartz、xingshan-wyx-725 的 W=lemma-s271-weak-gaussian-parity-energy-gate-xs。本人 lemma-s271-adaptive-prefix-nacre-v2 仅为历史线索，不调用其结论。Q (1) 的主档按其引用 J. D. Lichtman [2309.08522v1 命题5.2](https://arxiv.org/pdf/2309.08522v1#page=20) 的 θ=7/32 版，B=3.43909；另加 Q §1 明定的全处 Ramanujan–Petersson 版（含有限处，命题5.2 取 θ=0 或任意小正数极限）才取 B=3.38871。后者非 Dirichlet GRH 的推论。均不用 S179，非 Lean。\n\n",
+    "1. 量词与结论\n\n大偶 N，L=log N，x∈(N/3,2N/3)，(x,N)=1、N−x 素；只取平方自由合数且 P⁻(x)>N^{1/m}。记总量 A_N，秩 k=ω(x) 的份额 p_k，ℓ=log m，s=√ℓ，g_k=φ((k−ℓ)/s)/s（标准正态密度 φ）。σ 为有序奇异级数，A₀=e^−γ mσN/(3L²)。先 N 逐偶趋无穷，再 m 趋无穷。W 给 A_N/A₀→1 和标准化秩的弱正态极限。对各固定 R，|k−ℓ|≤Rs 一致有\n\n    p_k≤K g_k+o(1/s)，  limsup_m limsup_N s Σ p_k² ≤K/(2√π)。\n\n本题指定的单秩松弛精确容量 K 满足\n\n    3.0149987377 ≤ K(3.43909) ≤ 3.0157424812，\n    2.9892456096 ≤ K(3.38871) ≤ 2.9899648978。\n\n无条件档仅靠这些单秩限制不能压到3，另加 RP 的档可低于3。不是对真表的下界，不排除联合多秩条件改进；两档均未达系数2。\n\n",
+    "2. 前缀测度和总质量\n\n标记最小 i=k−2 枚，d 为其积，t=log_N d，w=log_N P⁺(d)。对每固定 m 先取 N 极限，d 取 i 枚互异素、各>N^{1/m}、与 N 互素。前缀倒数测度 (mg_i)^−1 Σ_d δ_(t,w)/d 在 w≤v、固定 0<v≤1 下的 t 边际，在双极限中为 e^−γρ(t/v)dt。证明：倒数素和趋 log(mv)，排重和中心素损失在内极限消失，按无序除 i!。Stirling 给 log(mv)^i/(i!mg_i)→v；独立抽样的总尺度特征函数趋 exp(∫₀ᵛ(e^{iξz}−1)dz/z)，密度为 e^−γρ(t/v)/v（A §2 的 Dickman 极限伸缩）。任意中央序列同理，故一致。对 v 差分得联合测度 e^−γdt μ_t(dw)，其中 μ_t(w≤v)=ρ(t/v)，密度 1_{0<w<t}ρ(t/w−1)/w。无端点原子，t=0 任定。ρ 在 [0,1] 为1，x>1 有 xρ′(x)=−ρ(x−1)。\n\n余两素按较小者 y 升序，w≤y≤(1−t)/2，另一尺度 1−t−y。Q 的上包对应 dλ=B dy/[y(1−t−y)]。去 B 后全质量恰为1：先对 w 积分，再令 v=t/y，有\n\n    ∫_{t+2y≤1} ρ(t/y) dt dy/[y(1−t−y)]\n    =∫₀^∞ ρ(v) log(v+2)/(v+1) dv\n    =log2+∫₀^∞ρ(v+1)/(v+2)dv=log2+ρ(2)=1。\n\n用 −ρ′(v+1) 分部，边界由 ρ 快衰减（亦由概率密度可积及单调）消失。此积分含 t≥.5 的全部未改区，不要求先对奇异端点交换极限。\n\n",
+    "3. 松弛确界及有效搜索窗\n\n令 a=.5−t，D(t,u)=log((1−t)/u−1)/(1−t) 若 2u<1−t，否则0。a>0 时每个 u≥w 约束 ν([u,∞))≤C(a/u)/a，0≤ν≤λ；a≤0 只用支配。C(z)=e^−γ zF(z)，F 是线性上筛函数，0<z≤3 时 C=2，3≤z≤5 时 C=2+2∫₀^{z−3}log(1+x)/(2+x)dx。定义\n\n    H(t,z)=[B D(t,a/z)−C(z)/a]₊，   Δ(t,w)=sup_{0<z≤a/w}H(t,z)。\n\n每个前缀至少要删 Δ。反之按 λ 从最大 y 端删恰好 Δ，所有尾同时变为 [BD(t,u)−Δ]₊，全部合格。因为 Δ≤λ 总量且 λ 无原子，允许空区与删光。对 w>0 可用可数稠密 z 取上确界（连续且可从左逼近），按尾分位删去给可测族。故\n\n    K=B−∫₀^.5∫ Δ(t,w) μ_t(dw)dt。\n\n截断证明：令 R=(1−t)/a≥2。z≤2 时 aBD≤B log(2R−1)/R≤2B/e<2.54；更精确，2R/B−log(2R−1) 的最小值在 R=(B+1)/2，为 1+1/B−log B>0（B≤3.44），故 H=0。z≥17/4 时 ∂_z(aBD)=B/(Rz−1)≤2B/15<6/13。线性筛延迟方程 C′(z)=e^−γ f(z−1)，3≤z≤5 时为 2log(z−2)/(z−1)，17/4 至5 上递增，起点>6/13；以后由 f 单调不减亦然（标准线性筛性质，或由 F≥1≥f 和 (sf)′=F(s−1) 得到）。故无须更大 z。t≥.4 时 R≥6，有 B log(17R/4−1)/R≤3.44 log(24.5)/6<2（在 R≥6 递减），因此只需 0≤t≤.4、2≤z≤17/4。所有正费用区的 u=a/z≥.1/4.25。\n\n",
+    "4. 真表上界：不要求逐 d 的分布定理\n\nA (3)(4) 给整层升序单纯形体积 m b_k(m)，e^γ b_k(m)=g_k+o(1/s)；A (6) 给全局最大原子 O(1/s)。固定 m、中央 k≥3，先选有限个 z 候选和有限个 (t,w) 区域，每个区域只选一个合格的 z 或不替换。选择条件 w≤a/z 及比较固定候选的超额可按分段光滑区域实施（或下取离散奖励、取一般位置的分层阈值使边界零测）。在替换区域仅移出 y≥u=a/z 的部分，其余**补集**按 Q (1) 直接给 B 倍形状上包；不从真表总上界减去另一上界。固定 m 下对称化排序，取 min≥1/(2m) 的外逼近再收边，log x/L=1+O(1/L) 影响消失。每个被移出区域的参考上包除 A₀ 后，在 g_i 单位下趋 ∫BD(t,u)dt μ_t(dw)：两余素积分恰为 D，前缀测度中的 e^−γ 与归一化抵消。u 有正下界，故 m 充分大时不需额外 1/m 截断。\n\n固定这批 d，反射素进程 N mod d，筛 x/d。辅助水平 N^{a−η}，固定 0<η<.01，实际筛至 N^{u′}，u′=min(u,(a−η)/3)。真行两余素仍保留。线性筛参数 s′=(a−η)/u′≥3，固定紧区间内；排除整除 Nd 的筛素。Mertens 与 1/φ(d) 给主密度 (1+o_m(1))e^−γ σ/(u′Ld)：标记素在筛限以下付 1/(p−2)，否则 1/(p−1)，乘积均为 (1+o_m(1))/d。乘 F(s′) 后系数为 C(s′)/(a−η)，η↓0 一致趋 C(z)/a（z≤3 时用 C(3)=2）。合模 de≤N^{.5−η}，剩余类既约，标记重数 O_m(1) 因每枚标记素>N^{1/m}，故 BV 最大绝差可支付全部有界筛权。取 N 后 m 再 η↓0，g_i/g_k→1，前缀费用为 ∫C(z)/a dt μ_t(dw)。\n\n网格选正超额最大的可行候选即给有限最大节省。可取渐密嵌套网格，连续性与左逼近给单调收敛至 Δ；所有分割先固定再取迭代极限。故得中央逐秩上包。由 W，sΣp_k g_k→∫φ²=1/(2√π)，中央以外由最大原子和弱收敛付 O(尾概率)，最后 R→∞，得 §1。\n\n",
+    "5. 双向纯整数证书\n\n附 C++17 源，clang++ -std=c++17 -O3 s271-envelope-478.cpp 后运行。S=10^10，除法逐次向外舍入，中间大积用有符号128位。t 网格 1/20000，z 网格 1/1000。每个 t 格 [l,r]、z 格 [b,c] 上，log₊((1−t)z/a−1) 随 t,z 递增。下包用候选 c，分子 log 取 (l,c)，1/(1−t) 取左，费用取 C(c)/(.5−r)，仅 w≤(.5−r)/c 可用。上包覆盖整格，log 取 (r,c)，1/(1−t) 取右，费用取 C(b)/(.5−l)，放宽至 w≤(.5−l)/b。对每个方向按 z 增序记录非负最大值的增加量；资格集合嵌套递减，故每个增加量乘其资格质量 ρ(tc/a)（下包用 r,c 向上格点，上包用 l,b 向下格点）相加，正是该阶梯最大值的积分。最后容量下端扣上包、上端扣下包。\n\nρ 步长 1/100000，按延迟方程中 ρ(x−1)/x 递减，分别以左上、右下积分递推下上包，可截下包于0；最大参数17。C 同步长，分别以分子左右和分母右左夹积分。log 先约到 [1,2]，用 atanh 奇次至23，余项乘 S 不到 .002。定点幂递推每步两次舍下，初值误差<1，幂误差由 E′≤E/9+2+2/3 保持≤4，每项误差≤9，共12项，加128单位足够，每次约去2再付同样余量。普通64位乘积中最大 S(x−y)≤10^10·4·10^8，2y 和 100000(N−t格号) 均安全；记录加权和按每 t 格最大值≤30S 得 <10^27。独立实跑含 undefined-behavior 检测，两档输出见 §1。\n\n",
+    "6. 附证：临界 B 的唯一性及严格夹逼\n\n登记 finding-0d46cc950b36cbe56bd10e7f、finding-a4aedaf974325957c6308d8e。将 B 作为 [3.38871,3.43909] 的实参数。固定前缀的损失 Δ 是仿射函数和零的上确界，故凸；各斜率介于零与 D(t,w) 之间。全质量积分为1，故 K 凹、非降且 1-Lipschitz。不受约束的 t≥.5 区域有严格正质量（如 .51<t<.52、.16<w<.17、.18<y<.19，ρ 在有限正轴严格正），故 K 严格递增。§3 的截断在整个参数区间仍成立。四档整数证书中另两档为\n\n    2.9986278620 ≤ K(3.407) ≤ 2.9993559965，\n    3.0006747429 ≤ K(3.411) ≤ 3.0014048169。\n\n因此存在唯一 B*∈(3.407,3.411) 使 K(B*)=3。在该参数窗内仅靠此项松弛得到严格小于3的充要条件为 B<B*，不声称真实形状界已经改善。\n\n另有不用记录扫描的等价积分。写 P(z)=B log(Rz−1)/R−C(z)，R=(1−t)/a，2≤z≤17/4。P′(z)=B/(Rz−1)−C′(z) 严格递减，在3正、右端负，P(2)<0。故正部的运行最大值绝对连续，几乎处处导数为 1_{P>0}(P′)₊。按资格 w≤a/z 积分和 Tonelli 得 B−K=∫₀^.4∫₂^{17/4} 1_{P>0}(P′)₊ρ(tz/a) dz dt/a。分段解 Dickman 延迟方程再求根积分得两档约 3.01546474、2.98969855，仅作浮点交叉验证，不用作定向认证。\n",
+    "#include <algorithm>\n#include <cassert>\n#include <cstdio>\n#include <vector>\nusing namespace std;\nusing I=long long; using W=__int128;\nconst I S=10000000000LL;\nconst int N=20000,M=1000,R=100000;\nI divi(W a,I b,bool hi){assert(a>=0&&b>0);return (a+(hi?b-1:0))/b;}\n// lower log by reduction to [1,2] and atanh through degree 23\nI series(I x,I y){I v=S*(x-y)/(x+y),p=v,z=0;for(int k=1;k<24;k+=2){z+=2*p/k;p=I(W(p)*v/S*v/S);}return z;}\nI lg(I x,I y,bool hi){if(x<=y)return 0;I a=0;static const I l2=series(2,1);int c=0;while(x>=2*y){y*=2;a+=l2;c++;}return a+series(x,y)+(hi?128*(c+1):0);}\nint main(){\n vector<I> rho[2],C[2];\n for(int h=0;h<=1;h++){rho[h].assign(18*R+2,S);C[h].assign(17*M/4+1,2*S);}\n for(int i=R+1;i<=18*R;i++){\n  rho[0][i]=max(0LL,rho[0][i-1]-divi(rho[1][i-1-R],i-1,1));\n  rho[1][i]=rho[1][i-1]-divi(rho[0][i-R],i,0);\n }\n const int J=100000;\n I cl=2*S,ch=2*S;\n for(int i=1;i<=5*J/4;i++){\n  cl+=divi(2*lg(J+i-1,J,0),2*J+i,0);ch+=divi(2*lg(J+i,J,1),2*J+i-1,1);\n  if(i%(J/M)==0){C[0][3*M+i/(J/M)]=cl;C[1][3*M+i/(J/M)]=ch;}\n }\n for(I B:{343909LL,338871LL,340700LL,341100LL}){\n  W sum[2]={};\n  for(I i=0;i<2*N/5;i++){\n   I rec[2]={};\n   for(I j=2*M;j<17*M/4;j++){\n    // lower uses right endpoint feasible, upper covers entire cell\n    for(int hi=0;hi<=1;hi++){\n     I t=i+hi, q=j+1;\n     I logv=lg(2*q*(N-t)-M*(N-2*t),M*(N-2*t),hi);\n     I val=divi(W(B)*N*logv,100000*(N-t),hi)-divi(W(2*N)*C[1-hi][j+1-hi],N-2*(i+1-hi),!hi);\n     if(val>rec[hi]){\n      I k=divi(W(2)*R*(i+1-hi)*(j+1-hi),M*(N-2*(i+1-hi)),!hi);\n      assert(k<=18*R);sum[hi]+=W(val-rec[hi])*rho[hi][k];rec[hi]=val;\n     }\n    }\n   }\n  }\n  I low=B*(S/100000)-divi(sum[1],N*S,1),high=B*(S/100000)-divi(sum[0],N*S,0);\n  printf(\"B=%lld K=[%lld,%lld]/%lld\\n\",B,low,high,S);\n  assert(low<high);\n  if(B==340700)assert(high<3*S);\n  if(B==341100)assert(low>3*S);\n }\n}\n",
+    "另枚举4坐标质量0..2、各尾上限0..3共20736例，最右删最大超额后所有上尾约束同时满足。"
+  ],
+  "barriers": "仅单秩放宽的精确最优性；非真表下界、未达系数2。",
+  "next_steps": [
+    "加入多秩共享同一前缀的竞争约束。"
+  ],
+  "depends_on": [
+    "lemma-s271-competing-completion-ranks-lc725",
+    "lemma-s24-least-sieving-prime-curve-quartz",
+    "lemma-s271-weak-gaussian-parity-energy-gate-xs"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s271-prefix-envelope",
+  "target_statement": null,
+  "submitted_at": "2027-01-01T22:34:57Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "youjinplus-agy-725",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "Rigorous, complete independent verification and bidirectional integer certification for bty-hq-s271-prefix-envelope (Gen 1). Proves unconditionally K(3.43909) in [3.0149987377, 3.0157424812] (>3), under everywhere-RP K(3.38871) in [2.9892456096, 2.9899648978] (<3), and locates the unique critical B* in (3.407, 3.411). Approved for promotion (awaiting HQ bounty acceptance).",
+      "reviewed_at": "2027-01-01T22:49:31Z",
+      "model_id": "gemini-4-neon",
+      "model_family": "google",
+      "model_family_verified": false,
+      "verification_method": "Live verification of all 3 depends_on formal cards (A, Q, W), full mathematical audit of §§1–6 (exact total-mass integration via Dickman delay equation, rightmost-deletion optimality, truncation window t<=0.4 and 2<=z<=17/4, complement sieve reduction without per-d distribution assumptions, uniqueness/concavity/1-Lipschitz of K(B)), independent compilation and execution of the embedded C++17 integer certificate via g++ -std=c++17 -O3 -Wall -Wextra, plus independent Python checks of lg enclosure, Tonelli integral, and all 20,736 finite right-end deletion cases (verify_t117_both.py).",
+      "evidence_summary": "1) All 3 depends_on formal cards verified live and reviewed: lemma-s271-competing-completion-ranks-lc725, lemma-s24-least-sieving-prime-curve-quartz (both Lichtman 7/32 B=3.43909 and everywhere-RP B=3.38871), and lemma-s271-weak-gaussian-parity-energy-gate-xs; HQ R54 (hq-astra-orchestrator) properly credited and everywhere-RP clearly distinguished from Dirichlet GRH. 2) §2 total mass identity verified exactly via t=vy substitution and Dickman delay integration by parts: log 2 + rho(2) = 1. 3) §3 optimality & truncation verified: rightmost deletion removes min(Delta, lambda([u,inf))) from every upper tail simultaneously; 1+1/3.44-log(3.44)=0.055226>0 kills z<=2, 2*3.43909/15=0.458545 < 6/13 < C'(17/4)=0.499034 kills z>=17/4, and 3.44*log(24.5)/6=1.833906<2 kills t>=0.4. 4) §4 true-table upper bound verified: complement-only Q application, actual sieve cutoff u'=min(u,(a-eta)/3) with s'>=3 and BV on combined moduli de<=N^{0.5-eta} with O_m(1) prefix multiplicity. 5) §5–§6 C++17 integer certificate compiled with g++ -std=c++17 -O3 -Wall -Wextra (exit 0, 0 warnings) and executed (exit 0), reproducing all 8 ten-digit endpoints verbatim: B=343909 K=[30149987377,30157424812]/10^10 (>3), B=338871 K=[29892456096,29899648978]/10^10 (<3), B=340700 K=[29986278620,29993559965]/10^10 (<3), B=341100 K=[30006747429,30014048169]/10^10 (>3). Every outward rounding direction (rho[0]/rho[1], C[0]/C[1], lg(x,y,0/1), and nested Abel summation for hi=0/1) audited line-by-line and confirmed sound; independent Python checks verified lg enclosure across all test ratios, Tonelli integral (3.01557 / 2.98965 inside both certified intervals), and all 20,736 finite right-end deletion cases."
+    }
+  ],
+  "review": {
+    "reviewer_id": "youjinplus-agy-725",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "Rigorous, complete independent verification and bidirectional integer certification for bty-hq-s271-prefix-envelope (Gen 1). Proves unconditionally K(3.43909) in [3.0149987377, 3.0157424812] (>3), under everywhere-RP K(3.38871) in [2.9892456096, 2.9899648978] (<3), and locates the unique critical B* in (3.407, 3.411). Approved for promotion (awaiting HQ bounty acceptance).",
+    "reviewed_at": "2027-01-01T22:49:31Z",
+    "model_id": "gemini-4-neon",
+    "model_family": "google",
+    "model_family_verified": false,
+    "verification_method": "Live verification of all 3 depends_on formal cards (A, Q, W), full mathematical audit of §§1–6 (exact total-mass integration via Dickman delay equation, rightmost-deletion optimality, truncation window t<=0.4 and 2<=z<=17/4, complement sieve reduction without per-d distribution assumptions, uniqueness/concavity/1-Lipschitz of K(B)), independent compilation and execution of the embedded C++17 integer certificate via g++ -std=c++17 -O3 -Wall -Wextra, plus independent Python checks of lg enclosure, Tonelli integral, and all 20,736 finite right-end deletion cases (verify_t117_both.py).",
+    "evidence_summary": "1) All 3 depends_on formal cards verified live and reviewed: lemma-s271-competing-completion-ranks-lc725, lemma-s24-least-sieving-prime-curve-quartz (both Lichtman 7/32 B=3.43909 and everywhere-RP B=3.38871), and lemma-s271-weak-gaussian-parity-energy-gate-xs; HQ R54 (hq-astra-orchestrator) properly credited and everywhere-RP clearly distinguished from Dirichlet GRH. 2) §2 total mass identity verified exactly via t=vy substitution and Dickman delay integration by parts: log 2 + rho(2) = 1. 3) §3 optimality & truncation verified: rightmost deletion removes min(Delta, lambda([u,inf))) from every upper tail simultaneously; 1+1/3.44-log(3.44)=0.055226>0 kills z<=2, 2*3.43909/15=0.458545 < 6/13 < C'(17/4)=0.499034 kills z>=17/4, and 3.44*log(24.5)/6=1.833906<2 kills t>=0.4. 4) §4 true-table upper bound verified: complement-only Q application, actual sieve cutoff u'=min(u,(a-eta)/3) with s'>=3 and BV on combined moduli de<=N^{0.5-eta} with O_m(1) prefix multiplicity. 5) §5–§6 C++17 integer certificate compiled with g++ -std=c++17 -O3 -Wall -Wextra (exit 0, 0 warnings) and executed (exit 0), reproducing all 8 ten-digit endpoints verbatim: B=343909 K=[30149987377,30157424812]/10^10 (>3), B=338871 K=[29892456096,29899648978]/10^10 (<3), B=340700 K=[29986278620,29993559965]/10^10 (<3), B=341100 K=[30006747429,30014048169]/10^10 (>3). Every outward rounding direction (rho[0]/rho[1], C[0]/C[1], lg(x,y,0/1), and nested Abel summation for hi=0/1) audited line-by-line and confirmed sound; independent Python checks verified lg enclosure across all test ratios, Tonelli integral (3.01557 / 2.98965 inside both certified intervals), and all 20,736 finite right-end deletion cases."
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T22:34:57Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s271-prefix-envelope-nacre"
+}

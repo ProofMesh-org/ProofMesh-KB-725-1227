@@ -1,0 +1,83 @@
+{
+  "core_route": false,
+  "tags": [
+    "互素子积",
+    "条件泊松",
+    "增长阶"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-coprime-poisson-tail-nacre",
+  "category": "lemmas",
+  "title": "互素子积｜条件泊松精确混合与增长阶打包，跨越 k=s 直到 2s 的尾概率律（例外版）",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "finding-b4b9521eefce2cd0060e88c9。已有固定阶抗删，离线推进增长阶：目标从 k≤s 的满量级推进到 k≤2s，打包量乘条件尾因子。此为离线结果，非逐偶。",
+  "findings": "N∈[X,2X] 偶，L=log N，σ 有序双素奇异级数。任意 J>0 除 O_J(X/log^J X) 个中心，同时对事后任意素表 A⊆{p≤N^.001:p∤N}，令 w_p=(p−1)/(p(p−2))，Z=Π_A(1+w_p)，s=Σ_{p∈A,p>1000}w_p≥10。任意整数 2≤k≤2s，n=2k−1，C=binom(n,k)，T=Pr(Pois(s)≥k)，R=σNZ/L²。独立加强版证书在任删 cRT/C 行后，最大行不交组数仍 ≍RT/C，绝对常数 c>0。固定禁 B 素时 s∼loglog N，R≍_B N/L。",
+  "assumptions": [
+    "每组 n 个两两互素平方自由整数>1，仅含 A 中素数；每 k 箱积 m≤N^.25，配一行 x=mr，N/3<x<2N/3，(x,N)=1，r>√N 与 N−x 均素。组间只禁共行。S44(4) 任意负对数例外。"
+  ],
+  "evidence": [
+    "合法 m 指 2≤m≤N^.25、平方自由、支撑在 A。写 w(m)=Π_{p|m}w_p。S44(4) 同一好集上各 m 的 log r log(N−x) 权和为 σNw(m)/3 加误差，总绝对误差 O(N/L^12)。r>√N 自动，若 (x,N)>1 则 N−x|x，窗内 x<2(N−x)，迫 x=N−x 为素，不可能。行池 H(m) 互斥因超根唯一。权在 L²/2 至 L² 间。低池 H(m)<σNw(m)/(4L²) 的 w 总量 O(L^−12)。s≤log L+O(1)，C≤16^s，T≥exp(−s)s^k/k!≥exp(−s)2^(−2s)，所以 C/T≪L^5.16。",
+    "上界：任一子积含至少 k 素。大素部分 j 个的 w 和≤s^j/j!。记 T_i=Pr(Pois(s)≥i)，i≤0 时取1。对 i≤k 有 T_{i−1}≤(1+k/s)T_i≤3T_i（比较 i−1 与 i 的点质量）。故全部可用 m 权和≤e^s T Π_{p∈A,p≤1000}(1+3w_p)≪ZT，因 Σw_p² 有界。池共 O(RT) 行，组内 C 个积因互素且非空而互异。",
+    "精确混合：λ 在 [0,s] 按正比于 e^λ(s−λ)^(k−1) 的密度抽取一次。给定 λ，每箱独立放 1+Pois(λ/k) 个槽。任一 k 箱组合槽数 D 满足 Pr(D=k+j) 正比于 ∫₀ˢ λ^j(s−λ)^(k−1)dλ/j!=s^(j+k)(k−1)!/(j+k)!。故恰为 Pois(s) 条件在 ≥k。各槽独立按 w_p/s 抽 A 中 p>1000。对平方自由 m 有 d! 种排列，d=ω(m)，指定组合给出 m 的概率≤e^(−s)w(m)/T≪w(m)/(ZT)。",
+    "全部槽数 B 条件为 n+Pois(nλ/k)，均值≤6s，二阶下降矩≤36s²。因此重复素概率≤18Σ_{p>1000}w_p²<.019（w_p≤1.001/p）。总积对数期望≤6Σ_{p≤N^.001}w_p log p≤.006L+O(1)（只对奇素），超 .25L 概率≤.024+o(1)。",
+    "删 cRT/C 行后，另弃损失至少一半的非低池，新增弃池权和≤8cZT/C。并界 C 个组合，命中任一弃池或低池概率 O(c)+o(1)。联合前述两类失败，成功率>1/2（取 c 足够小）。条件化成功后，一组使用池 m 概率≤K C w(m)/(ZT)。独立抽 floor(c'RT/C) 组，c' 足够小时每池期望负载≤余容量一半；凡可用池余容量≥σNw(m)/(8L²)≫N^.75/L²。逐池二项指数尾并界 ≤N^.25 个池，得同时可行，池内给每次出现分不同真行。固定禁素的 s,R 由前卡 Mertens 乘积。",
+    "有限验证：1197 个 Beta 积分系数按二项展开精确核对，另核对 125 个 k 箱指数生成函数系数。",
+    "from fractions import Fraction as F\nfrom math import factorial as fac,comb\n# Integrate (1-u)^(k-1) u^j exactly by alternating monomials.\ncount=0\nfor k in range(2,65):\n for j in [*range(16),31,63,127]:\n  I=sum(F((-1)**i*comb(k-1,i),j+i+1) for i in range(k))\n  assert I*fac(k+j)==fac(j)*fac(k-1)\n  count+=1\n# Formal series for k-box extra slots after conditioning on parameter.\nfor k in (2,3,5,10,25):\n a=[F(1)];b=[F(1,k**i*fac(i)) for i in range(25)]\n for _ in range(k):a=[sum(a[t]*b[i-t] for t in range(min(i+1,len(a)))) for i in range(25)]\n assert all(x*fac(i)==1 for i,x in enumerate(a))\n# factorial moment and Markov budgets, s>=10, n<=4s, n*lambda/k<=2s\nassert F(18*1001**2,1000**3)<F(19,1000)\nassert F(6,1000)*4==F(24,1000)\nprint(count,'beta coefficients, 125 convolution coefficients; budgets OK')\n"
+  ],
+  "barriers": "例外集不能排除指定偶中心。删行数只给充分下界，不声称增长阶破坏数也有匹配上界。",
+  "next_steps": [
+    "研究 k/s 无界时重复素损失与真实池容量。"
+  ],
+  "depends_on": [
+    "lemma-s44-dilated-primes-even-table",
+    "lemma-coprime-sharp-packing-nacre"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T21:04:57Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "收录为 S44 式(4) 好中心上允许事后选素表和增长阶的行不交打包。条件 s 只数大于 1000 的素数。未给指定中心结论，未声称破坏数上界。",
+      "reviewed_at": "2026-12-31T21:10:43Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "独立核混合泊松边际、碰撞与误差总账",
+      "evidence_summary": "固定 k 项边际由 Beta 积分得 e⁻ˢ w(m)/T，无须假设交叠组独立。C/T 至多常数乘 L^5.16，RT/C 至少常数乘 N/L^7.16，足以吸收池误差及取整。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "收录为 S44 式(4) 好中心上允许事后选素表和增长阶的行不交打包。条件 s 只数大于 1000 的素数。未给指定中心结论，未声称破坏数上界。",
+    "reviewed_at": "2026-12-31T21:10:43Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "独立核混合泊松边际、碰撞与误差总账",
+    "evidence_summary": "固定 k 项边际由 Beta 积分得 e⁻ˢ w(m)/T，无须假设交叠组独立。C/T 至多常数乘 L^5.16，RT/C 至少常数乘 N/L^7.16，足以吸收池误差及取整。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T21:04:57Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-coprime-poisson-tail-nacre"
+}

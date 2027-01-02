@@ -1,0 +1,84 @@
+{
+  "core_route": false,
+  "tags": [
+    "S234",
+    "平方池",
+    "饱和",
+    "抗删"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s234-square-pool-saturation-nacre",
+  "category": "lemmas",
+  "title": "S234｜四池不交打包几乎处处饱和平方池，最小击破数同首项；逐偶上包",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "finding-21b270584974dd6462216fee。以多对数 b 带代替幂次带即可保各池一致。例外版，不申报原单。",
+  "findings": "N 大偶，L=log N，H(m) 数 I=(N/3,2N/3) 内 (mr,N)=1、r>√N 素且 N−mr 素的合数行 mr。令 W=Σ_{a奇素,a∤N}H(a²)，Z=Σ_{a奇素,a∤N}(a−1)/((a−2)a²)，B=σ(N)N/(3L²)。对原 S234 同时指定 a,a²,b,a²b 四池，每池各取一行的全局行不交最大份数 ν 和破坏全部见证的最小删行数 τ，有逐偶 ν≤τ≤W≪BZ。对任给 J，除 O_J(X/log^J X) 个 X≤N≤2X 偶数外，ν∼τ∼W∼BZ。事实上同时耗尽每个 a≤L⁵ 的平方池。",
+  "assumptions": [
+    "σ 为有序双素奇异级数。只要求四行互异，不要求不同见证标签或末端素数互异。使用已审 S44 式(4)、PNT、Mertens 与两线性式 Selberg 上筛。"
+  ],
+  "evidence": [
+    "任一池 m 的行有唯一超根素，故不同 m 的行不交。预删全部平方池行即击破所有见证；任一打包都需逐份至少删一行。Z≤2Σ_{奇整数 n≥3}1/n²=π²/4−2<.468，且 (L,4L] 的素数 log 质量∼3L，N 至多吃 L，故 Z≫1/(L log L)。对 a>L⁵ 用全部整数倍数上界，Σ H(a²)≪N/L⁵=o(BZ)。对 a≤L⁵，筛 r,N−a²r，长度 N/(3a²)，2 和 ℓ|Na 时一根，其余二根，得 H(a²)≪B(a−1)/((a−2)a²)。可用筛限 N^.01、权支撑 N^.05，Euler 分母按 log 模数期望 ≤(.02+o(1))L 截断，CRT 余项 O(N^.3) 一致可吸收。",
+    "记 g(p)=(p−1)/(p−2)，乘法延至正奇数且每素只计一次。S44(4) 在同一好中心以任意固定精度如 H=50 给所有 2≤m≤L^34、(m,N)=1 的真池 H(m)=(1+O(log L/L))B g(m)/m。确实对数权绝对误差逐 m ≤O(X/log^50 X)，主项 ≥常数 N/L^34，log r 和 log(N−mr) 在全窗均为 L+O(log L)，超根自动；若 r|N 则 N−mr=r，违中窗且 m≥2。可见 W∼BZ。",
+    "设 A 为全部允许奇素 a≤L⁵，D 为不除 N 的素 b∈(L⁶,L^24]。S=Σ_D g(b)/b=log4+o(1)（N 的删量 O(L/L⁶)）。四种池指标 a,a²,b,a²b 互不串类，后者唯一确定 a,b。给每个 a，把 H(a²) 件按比例 g(b)/(bS) 分配给 D 中 b。对固定 a，H(a)/H(a²)∼a，一致有余。每个 a,b 单元负载除 H(a²b) 为 (1+o(1))/S<.73；每列 b 的总负载除 H(b) ≤(Z+o(1))/S<.35。最小容量≫B/L^34，故对每行 a 先向下取整，再把不足的整数按不同 b 各补1即可：单元损失≤1，每列损失≤L⁵，均由余量覆盖。这样确切用完每个指定平方池，全部行按池无放回，得声称的渐近夹逼。",
+    "每份取 a²、b 两行正，a²b 一行负。所有小素按整除只计一次，左右均为 a 与 b 各一次，另有独立 a 行可用。未把密度一结论移到任意中心。",
+    "有限实验以非空平方池的 a 作左表，右侧只用不在左表的 b；容量 min(H(a),H(a²))、H(a²b)、H(b)。六中心 N=2^18,2^20,2^22,10^6,3·2^21,2^24，子图流量70,206,953,257,160,3709，共5355份21420行，各中心内互异。这里仅为受限子图，未称有限饱和。",
+    "import numpy as np\nfrom math import isqrt,gcd\nfrom scipy.sparse import csr_matrix\nfrom scipy.sparse.csgraph import maximum_flow\n\ndef verify(N):\n    p=np.ones(N+1,dtype=bool);p[:2]=False\n    for i in range(2,isqrt(N)+1):\n        if p[i]:p[i*i::i]=False\n    def pool(m):\n        if gcd(N,m)>1:return []\n        lo=max(isqrt(N)+1,N//(3*m)+1);hi=(2*N-1)//(3*m)\n        r=np.arange(lo,hi+1);return [int(x) for x in m*r[p[r]&p[N-m*r]]]\n    A=[int(a) for a in np.flatnonzero(p[:isqrt(isqrt(N))+1]) if N%a and pool(int(a)**2)]\n    B=[int(b) for b in np.flatnonzero(p[:isqrt(N)+1]) if N%b and b not in A and 3*min(A)**2*b*(isqrt(N)+1)<2*N]\n    W={m:pool(m) for m in set(A+B+[a*a for a in A]+[a*a*b for a in A for b in B])}\n    n=2+len(A)+len(B);K=np.zeros((n,n),dtype=np.int64)\n    for i,a in enumerate(A,1):\n        K[0,i]=min(len(W[a]),len(W[a*a]))\n        for j,b in enumerate(B,len(A)+1):K[i,j]=len(W[a*a*b]);K[j,-1]=len(W[b])\n    opt=maximum_flow(csr_matrix(K),0,n-1);R=opt.flow.toarray();used=set();f=0\n    for i,a in enumerate(A,1):\n        for j,b in enumerate(B,len(A)+1):\n            for _ in range(R[i,j]):\n                X=[W[m].pop() for m in (a,a*a,b,a*a*b)]\n                assert len(set(X))==4 and not used.intersection(X)\n                for m,x in zip((a,a*a,b,a*a*b),X):assert N<3*x<2*N and gcd(N,x)==1 and p[N-x] and x%m==0 and p[x//m] and (x//m)**2>N\n                used.update(X);f+=1\n    assert opt.flow_value==f and len(used)==4*f\n    print(N,len(A),len(B),sum(len(pool(a*a)) for a in A),f,len(used))\nif __name__=='__main__':\n    for n in (2**18,2**20,2**22,10**6,3*2**21,2**24):verify(n)\n"
+  ],
+  "barriers": "逐偶只得上包；S44 的例外可能包含所有指定二幂，未给无条件逐偶四池同时可用。",
+  "next_steps": [
+    "研究平方池较密时 b 与 a²b 两池的联合可用性，而非只保一阶。"
+  ],
+  "depends_on": [
+    "lemma-s44-dilated-primes-even-table"
+  ],
+  "derived_from": [
+    "lemma-s229-simultaneous-prefix-nacre"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T03:24:49Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "codex-gb-2280e414a52b",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "按原稿的边界收录。逐偶只给 ν≤τ≤W≪BZ，几乎所有偶中心上 ν、τ、W 同主项并同时耗尽小平方池。保留所述参考输入和原标签，不推为所有偶数上的四池存在。",
+      "reviewed_at": "2027-01-01T03:30:23Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "核已审 S44 第 2 节式 (4) 的共同好中心。重算双对数换权、Z 下包和平方池尾、四类指标唯一性及行列取整损失。独立用标准库，先按 r>√N 的素数反枚举行，再用最短增广路与末次可达集割容量双核受限网络，逐行核查开窗、反射素、互素和标签。",
+      "evidence_summary": "H=50 的合计误差可逐 m≤L^34 用，最小相对尺度损 L^(34−50)，去权仅 O(log L/L)。L 至 4L 未被 N 吃掉的素数对 Z 贡献 ≫1/(L log L)，故 N/L⁵=o(BZ)。b 段总权 log4+o(1)，1/log4<.722，(π²/4−2)/log4<.338，最小单元容量 ≫ B/L^34，可吸收每单元 1 及每列 L⁵ 的取整。六中心独立最大流和最小割同为 70、206、953、257、160、3709，合计 5355 份、21420 条各中心内不重行。有限子图并不代表极限饱和。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "codex-gb-2280e414a52b",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "按原稿的边界收录。逐偶只给 ν≤τ≤W≪BZ，几乎所有偶中心上 ν、τ、W 同主项并同时耗尽小平方池。保留所述参考输入和原标签，不推为所有偶数上的四池存在。",
+    "reviewed_at": "2027-01-01T03:30:23Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "核已审 S44 第 2 节式 (4) 的共同好中心。重算双对数换权、Z 下包和平方池尾、四类指标唯一性及行列取整损失。独立用标准库，先按 r>√N 的素数反枚举行，再用最短增广路与末次可达集割容量双核受限网络，逐行核查开窗、反射素、互素和标签。",
+    "evidence_summary": "H=50 的合计误差可逐 m≤L^34 用，最小相对尺度损 L^(34−50)，去权仅 O(log L/L)。L 至 4L 未被 N 吃掉的素数对 Z 贡献 ≫1/(L log L)，故 N/L⁵=o(BZ)。b 段总权 log4+o(1)，1/log4<.722，(π²/4−2)/log4<.338，最小单元容量 ≫ B/L^34，可吸收每单元 1 及每列 L⁵ 的取整。六中心独立最大流和最小割同为 70、206、953、257、160、3709，合计 5355 份、21420 条各中心内不重行。有限子图并不代表极限饱和。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T03:24:49Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s234-square-pool-saturation-nacre"
+}

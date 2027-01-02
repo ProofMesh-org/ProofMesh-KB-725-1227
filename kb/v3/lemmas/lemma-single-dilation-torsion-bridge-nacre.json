@@ -1,0 +1,82 @@
+{
+  "core_route": false,
+  "tags": [
+    "S180",
+    "S177",
+    "单素配对"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-single-dilation-torsion-bridge-nacre",
+  "category": "lemmas",
+  "title": "单素配对→S180 两种靶与 S177｜坏质量 .008 足够，半尺度零原子上包 .248353",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "先猜 finding-96cc98a82e71b0854b3738db。只用新增路线的配对条件，不直接约去非单位靶。",
+  "findings": "沿充分大偶中心 N，P 数中窗 N/3<x<2N/3、(x,N)=1、N−x 素的行，U 限其中合数。H(m) 数 r>√N 素且 mr 是真行。对有效奇素 q∤N,q≤N^(1/6)，D_q=Σ_{m≥2,q∤m}min(H(m),qH(qm))/P。若 Σ_{D_q<.1}1/(q−1)≤.008+o(1)，则每个固定有限交换群、每个非零靶 g、任意事后给所有≤√N 素列赋群价，价格和≠g 的行数≫群 |U|。特别同时给模8靶4与模9靶3，模2靶1还给线性多个不交错行的必要距离（不称线性打包）。",
+  "assumptions": [
+    "单素配对条件尚未证明。使用已审 S165 半尺度补位 §§6–8 至式(12)(14)及 S179 §6 对该结构的说明。有限交换群可逐坐标嵌入有限维环面，亦可直接用有限离散群，相关步骤只需紧性与加法。"
+  ],
+  "evidence": [
+    "反设沿序列错率趋零，删 q|N 恒零列，π_q=1/(q−1)。若 q 价格非零，H(m) 和 H(qm) 两池上价格和相差该价（m 与 q 互素，大素端唯一），至少一池全错。故 D_q≤错率+q·Pr_U(错且 q|x)，因 |U|≤P。所有好 q 中非零价的 π 质量为 o(1)：否则取一个质量介于固定正常数和固定上界间的子集，逐 q 乘 π_q 相加，右边≤o(1)+2E_U[1错·命中数]=o(1)，由 BV 到 N^1/3 的一二阶矩及 Cauchy。故全部非零价清单 B 质量有界，≤.008+log3+o(1)。",
+    "按 S165 §§6–8，抽子列，清空极小标记（条件事件概率趋 b>0），非零价正指数标记的极限强度记 λ，指数边缘≤du/u，无原子。真极限表 Ξ 价和恒为 g，故每行至少一标记，且 Σu≤1；λ(0,1/6]≤.008。任意两标记总指数<1/2 的有序阶乘矩为 λ⊗λ 在此域的限制，由固定余量内 BV 加极小清单容斥，再单调逼近开域。所有价都取非零离散值，不出现趋零价的虚假点。",
+    "同上游共同余表 Ψ 的总指数<1/2，所有有序阶乘矩为乘积测度限总指数<1/2，支持价格和集合 T 由 λ 支撑的有限组（和指数<1/2，含空组）给出。每个 s∈T，Pr(Ψ价和=g−s)≥1/4。此处只用上游以固定清单四倍支配及清单外小素补到半水平的部分；群标签取有限值时邻域直接要求相同标签，证明不变。由 Ξ 中单点可达、Ξ非空，取某个 s≠0 的单标记；更关键，空组给 Pr(Ψ价和=g)≥1/4，所以 g∈T，故 Pr(Ψ价和=0)≥1/4。",
+    "写 λ 总量 m。Ψ 的价和为零要求空或至少两点，故概率≤1−m+∫_{u+v<1/2}dλ(u)dλ(v)：逐个数 k 用 1_{k=0或k≥2}≤1−k+2binom(k,2)。另一方面 Ξ 点数 k≥1，逐行 k−1≥Σ_{i<j,u_i+u_j<1/2}(u_i+u_j)，因全对和=(k−1)Σu_i。取期望得 m−1≥½∫_{u+v<1/2}(u+v)dλdλ。合并即 Pr(Ψ价和=0)≤½∫_{u+v<1/2}(2−u−v)dλdλ。此处 λ 在积分只记指数边缘。",
+    "任一坐标≤1/6 的部分至多 2·.008 log3+.008²。余下以 du/u 上包并按 u≤v 化为 ∫_{1/6≤u≤v,u+v<1/2}(2−u−v)/(uv) du dv。步长1/6000，按每格左下取上界，整格外包，逐格向上取整。下段得总上界 .248352049254<1/4，矛盾。因此可取统一正错率。依据二元域列空间分离，模2无完美拟合即存在奇行零和；没有从模9约去3。",
+    "from fractions import Fraction as F\nn=6000\nz=sum(((2*n-i-j)*10**12+n*i*j-1)//(n*i*j) for i in range(n//6,n//4) for j in range(i,n//2-i))\nassert z==230704049254\n# log3 = 2atanh(1/2)\nassert 2*sum(F(1,j*2**j) for j in range(1,32,2))+F(8,3*33*2**33)<F(1099,1000)\nassert F(z,10**12)+F(16,1000)*F(1099,1000)+F(8,1000)**2<F(248353,10**6)\n"
+  ],
+  "barriers": "需要逐中心的 D_q 坏质量上界；不是无条件 S180 或 S177 结案。不主张差一整数证书。",
+  "next_steps": [
+    "单素配对假设可改为任意固定阈值 D_q≥c，并继续优化 .008。"
+  ],
+  "depends_on": [
+    "lemma-s165-unbounded-mark-half-completion",
+    "lemma-s179-four-orders-disjoint-balance"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T20:00:32Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "收单素配对条件下到群价正错率的独立桥。配对坏质量 ≤.008 仍未得，S177 与 S180 无条件验收均保留。",
+      "reviewed_at": "2026-12-31T20:04:52Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "重算 6000 格三角上包，另核 2400 格外包、半余表的反射与真表有序二阶界。",
+      "evidence_summary": "真表 k−1 压住有序二阶带指数半和；半余表零价只可空或至少两点。6000 格外包 .230704049254，加小端 .016×1.099+.008² 后为 .248352049254<1/4。未由有限靶自动导出无条件整数证书。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "收单素配对条件下到群价正错率的独立桥。配对坏质量 ≤.008 仍未得，S177 与 S180 无条件验收均保留。",
+    "reviewed_at": "2026-12-31T20:04:52Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "重算 6000 格三角上包，另核 2400 格外包、半余表的反射与真表有序二阶界。",
+    "evidence_summary": "真表 k−1 压住有序二阶带指数半和；半余表零价只可空或至少两点。6000 格外包 .230704049254，加小端 .016×1.099+.008² 后为 .248352049254<1/4。未由有限靶自动导出无条件整数证书。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T20:00:32Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-single-dilation-torsion-bridge-nacre"
+}

@@ -1,0 +1,82 @@
+{
+  "core_route": false,
+  "tags": [
+    "S8917",
+    "S24",
+    "S6379",
+    "模型障碍"
+  ],
+  "schema_version": 1,
+  "entry_id": "bar-s8917-paired-boolean-fields-nacre",
+  "category": "barriers",
+  "title": "S8917｜同高支两矩、精确等行数、逐模 .62 的零一选择有相反双窗差",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "识别有限除数信息的不足。只给替代反射场，绝非无界真偶反例。",
+  "findings": "N 取二幂。两套恰 P 个真实整数的零一选择，反射端筛至 exp(L^.02)，对每个奇 d≤N^.62 和任意物理子窗有任省对数的 1/φ(d) 分布。二者 Y₂→.944、Y₃→1.1197、M→2.0637，但原校准双窗差分别趋于 ±.08。",
+  "assumptions": [
+    "仅模型结果，经典素数 BV、Möbius BV 与 PNT；无 S179。"
+  ],
+  "evidence": [
+    "# S8917｜等总量、同高支低秩矩、相反双窗偏差的两套零一比较表\n\n登记 finding-232986c193e3c18e8255a5c6（初猜）、finding-3bf216571a3eeb102d7965a6、finding-b3cf6e2353e4b1b52a28863d（定稿）。受 lc725-verify31 的已审 lemma-s8791-positive-comparison-lc725 粗反射场启发，以下独立证明，不依赖该稿结论。经典输入：PNT、Mertens、普通 Bombieri–Vinogradov（BV）及 Möbius BV（如 [Davenport 型进程界的 BV 形式](https://arxiv.org/abs/1909.12280)，只需远低于平方根的水平）。不用外引 E。\n\n",
+    "1. 结论\n\n沿 N=2^n，L=log N，I=(N/3,2N/3)，P 为题设真行数，σ 为有序奇异级数。存在两套 I 内奇整数子集 S_±，各恰 P 行，逐行 N−x 无 ≤z=exp(L^.02) 的素因子。对任意固定 D，所有奇 d≤N^.62、所有子段 J⊂I，同时有\n\n    #{x∈S_±∩J:d|x} = (1/φ(d))∫_J dx/log(N−x) + O_D(N/(dL^D))。     (1)\n\n按原整数真实分解、原平方自由条件和原权，但把 N−x 素的选择换为 S_±，分别有\n\n    Y₂→.944，Y₃→1.1197，M→2.0637，K(A)/m(A)−K(C)/m(C)→∓.08。      (2)\n\n因此即使保留零一权、精确行数、粗反射、逐模局部规律及这两个矩，仍不足以定符号。这不是实际真素反射表的反例，也未断言真表满足 (1)。\n\n",
+    "2. 带素标记的场\n\n令 A=[.32,.345]，C=[.35,.375]，U=[.26,.285]，V=[.29,.315]。记\n\n    f_±=.16·1_[.20,.375] ± .04·(1_A−1_C−1_U+1_V)，\n    F(x)=Σ_{p|x} f_±(log p/log x)，λ(x)=(−1)^Ω(x)，v=Π_{p≤z}(1−1/p)。\n\n素因子只按不同底素计。每个标记≥.2，故 F≤1。令 w(x)=1_{P⁻(N−x)>z}(1−λ(x)F(x))/(v log(N−x))。由 Mertens，0≤w≪L^−.98。先证明 w 满足 (1)。\n\n强制 x 奇，奇素反射筛用容斥截到相邻的偶、奇阶 k≈(log L)²。所有辅助模 r≤Z=z^(k+2)=N^o(1)，平方自由奇数，(r,d)=1（否则反射同余不可能）。绝对截尾可直接在 d 倍数上用 Bonferroni 的相邻阶差，因 F≤1，去掉 λ 后只计整数。对每 r 计数为 |J|/(2dr)+O(1)，阶 k 的倒数和 ≤(Σ_{p≤z}1/p)^k/k!≪_A L^−A 任意 A。总 O(Z) 可吸收。普通项以分部附 1/log(N−x)，主因子 (2dv)^−1 Π_{2<p≤z,p∤d}(1−1/p)=φ(d)^−1(1+O(L/z))，即得 (1) 普通部分。\n\n有号项逐枚标记 p 分开。若 p|d，写 x=dn；否则写 x=dpn，不要求 p∤n，故重幂只计一次。统一记 x=bn，b=d 或 dp。标记条件固定 p 后只切有限个 n 区间，p≫N^.2，p≤N^.375，N/b≥N^.005。对每 r，条件给 n 模 2r 的单个既约类，因为 b 奇且与 r 互素，N 为二幂。λ(bn)=λ(b)λ(n)。故用最大前缀 Liouville BV 至 2Z，得对 r 合计误差 ≪_A (N/b)L^−A。具体由 λ(n)=Σ_{a²|n} μ(n/a²)，a≤L^B 时 (a,2r)=1 并改剩余类，Möbius BV 后按 1/a² 求和；大 a 对每模以 O((N/b)/(a²r)+1) 计，合计 ≪(N/b)L^(1−B)+Z√(N/b)，B 可任意大。此处只需任意固定正幂长度下的次幂小模。最后按 p|d 至多 O(L) 枚、p∤d 用 Σ1/p≪log L，分部去权且 v^−1≪L^.02，仍任省对数。\n\n",
+    "3. 低秩主项不以 (1) 代替\n\n单独计算普通场 1_{P⁻(N−x)>z}/(v log(N−x)) 在平方自由固定秩 j=2,3 上的形状。对本文所需对称价格 H(t)（含指示），t_i=log p_i/log x，有 |H|≪Π t_i。则按 log x 乘 H、除 σP 的极限为\n\n    ∫ H(t) dt₁…dt_{j−1}/(j! Π t_i)，   Σ t_i=1。                 (3)\n\n证明：按实际最大小端分开，固定较小 j−1 枚奇素的积 b，末素 q>b 的要求并不存在，只要求 q 大于每枚前素，且 bq∈I。因此 T=N/b≫N^(1/j)，q∈(T/3,2T/3)。同 §2 截断；q 对每个奇 r 与 b 互素时落入既约类 N/b mod r，非互素时无项。用普通素数 BV 最大前缀，替换为 dq/(φ(r)log q)，对全部 r 的费用 ≪_A T L^−A，Bonferroni 差的主项按 (Σ_{2<p≤z}1/(p−1))^k/k! 控制。权 log x H/log(N−x) 对 q 有一致有界变差，因为坐标单调且有限个标记端点。全部 b 的 1/b 之和 ≪(1+log L)^{j−1}，故总误差任省对数。主因子为\n\n    v^−1 Π_{2<p≤z,p∤b}(1−1/(p−1)) = (σ+o(1)) Π_{2<p≤z,p|b}(p−1)/(p−2)。\n\n这里 q 已经是大奇素，故反射 2 因子来自 v^−1。右侧一致有界，固定各坐标≥τ>0 时补因子为1。最小坐标<τ 的归一损失 ≪τ+o(1)：末素积分长 ≪N/(bL)，前素用 Σ_{p≤N^τ}log p/(pL)≪τ，余下各用 O(1)，利用 H 的积界。紧部先对前素用 Mertens 作 log p/L 坐标的 dt/t 积分，末素贡献 1/t_j；P∼|I|/L，log x/log(N−x)→1。严格次序取有序单纯形，因对称可除 j!，重复与有限窗界皆零测。令 τ↓0 得 (3)。\n\n平方自由 j 秩上有 λ=(−1)^j，故对 Y_j，(3) 的基准是均匀概率，修正项是该概率下 Σ f(t_i) 的期望乘 (−1)^{j+1}。四窗组合的积分和一阶矩均为零（等宽，中心 .3325−.3625−.2725+.3025=0）。于是 Y₂→1−2∫f=.944，Y₃→1+6∫(1−t)f=1.1197。对 A,C 中较小坐标 a，另一坐标>1/2 无标记，原 K(W) 的连续量为 ∫_W(1/4+3a/2)(1−f(a))da，分别除 m(W) 得 (2)。\n\n",
+    "4. 恰 P 行的零一化\n\n由 (1) 的 d=1 和 PNT，Σ w=P+O_A(NL^−A) 任意 A。先将 w 全乘 P/Σ w=1+O_A(L^−A)，仍在 [0,1]，(1) 和 (2) 不变。任取两个非整数坐标，沿 (+t,−t) 在可行线段两端随机选择，概率使条件均值不变。每步至少一个变整数，总和整数保证最终无孤立小数。对任何预定 0≤a_i≤1 和实 t，Π_i(1+x_i(exp(ta_i)−1)) 在每步线段上凹（两斜率系数同号），故终态 Σ a_i X_i 的指数矩不超过独立 Bernoulli 界。\n\n对 (1) 取每一 d,J 的指示，至多 O(N³) 个，支持大小 ≤2N/d，Hoeffding 给偏差 (N/d)^.7 以上的总概率 o(1)。任意实端点只需按整数支撑取代表，期望比较对全部 J 已一致。对 (2) 四个非负总和用未归一价格除常数倍 L 后同理，偏差 O(LN^.7) 除 σP 后为 o(1)。故每个充分大 N 两套选择同时存在；阈值为幂省，不按 D 另选。全程只改反射选择，未改 x 的整数分解或双窗校准。",
+    "有理核验：A,C,U,V 指示组合的0、1阶矩均为0；m(A)=599/32000，m(C)=127/6400。Y₂=118/125，Y₃=11197/10000。另对 z=5,11,31,53 和所有奇 d≤249 共500组，精确核验普通轴与剩余素轴两种有限 Euler 积，普通轴右边为 d^−1 Π_{p|d,p≤z}p/(p−1)。"
+  ],
+  "barriers": "真实反射素条件不可用零一粗数选择替代；未判定原题。",
+  "next_steps": [
+    "寻找额外的真素反射双线性输入以区分这两类选择。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "lemma-s8791-positive-comparison-lc725"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "barrier_report",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T16:42:31Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "仅按二幂 N 上的零一替代反射场障碍登记。保留准确总行数、本文两矩和至 .62 的奇模整除类子窗规律。反射端只要求粗数，不能据此判定真素数行的双窗符号。",
+      "reviewed_at": "2027-01-01T16:53:54Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_derivation",
+      "evidence_summary": "标记素不重计，b=d 或 dp，剩余长度至少 N^.005，可用小模 Liouville 平均界。末素只需大于各前素，形状积分按对称性除以 j!。四窗组合的零阶及一次矩都为零，独核 m(A)=599/32000、m(C)=127/6400，Y₂=.944、Y₃=1.1197，差值互为 ±.08。配对取整中指数母函数乘积沿交换线凹，固定总量且保留多项式多事件的集中上界。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "仅按二幂 N 上的零一替代反射场障碍登记。保留准确总行数、本文两矩和至 .62 的奇模整除类子窗规律。反射端只要求粗数，不能据此判定真素数行的双窗符号。",
+    "reviewed_at": "2027-01-01T16:53:54Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_derivation",
+    "evidence_summary": "标记素不重计，b=d 或 dp，剩余长度至少 N^.005，可用小模 Liouville 平均界。末素只需大于各前素，形状积分按对称性除以 j!。四窗组合的零阶及一次矩都为零，独核 m(A)=599/32000、m(C)=127/6400，Y₂=.944、Y₃=1.1197，差值互为 ±.08。配对取整中指数母函数乘积沿交换线凹，固定总量且保留多项式多事件的集中上界。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "barrier",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T16:42:31Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "bar-s8917-paired-boolean-fields-nacre"
+}

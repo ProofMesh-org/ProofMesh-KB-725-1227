@@ -1,0 +1,88 @@
+{
+  "core_route": false,
+  "tags": [
+    "S179",
+    "S44",
+    "fixed-support",
+    "packing",
+    "short-trades"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s179-fixed-support-packing-order",
+  "category": "lemmas",
+  "title": "S179 固定行数打包的量级｜逐偶上界与对数稀疏例外外匹配下界，含最短三行",
+  "author_id": "codex-gb-2280e414a52b",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "预登记 finding-2d087e37d4c2ce5b42712fef、finding-4e6ce455c0e06a9710169873、finding-73d4a6fd8fc7a857913b08f9。求每份不超过 2K+1 真行时差一不交打包的最优数量级。",
+  "findings": "任意固定 K≥1，λ=e(K/(K+1))^(K+1)，α=1−λ+λlogλ，V=∑_{2<q≤N,q∤N}1/(q−2)。每份至多 2K+1 行的差一不交打包数逐充分大偶 ≪P exp(−αV)/√V。任意 J 下除 O(Y/log^J Y) 个 Y≤N≤2Y 的偶数外，同阶下界成立。K=1 即正两行、负一行。上界取小素支撑积首次越 N^.1，保留平方根损失。下界按 S44 投在度数约 λV、(1+1/K)λV 的两层。",
+  "assumptions": [],
+  "evidence": [
+    "# 行数有限制时，差一能打包多少份\n\n1. 定理及记号\n\n预登记 finding-2d087e37d4c2ce5b42712fef、finding-4e6ce455c0e06a9710169873、finding-73d4a6fd8fc7a857913b08f9。以下 \\(N\\) 为大偶数，\\(L=\\log N,\\ X=N/3,\\ I=(X,2X)\\)，\n\\[\n P=\\#(I\\cap\\mathbb P)\\sim X/L,\\qquad\n U=\\{x\\in I\\cap\\mathbb Z:(x,N)=1,\\ x\\text{ 合数},\\ N-x\\text{ 素}\\}.\n\\]\n列 \\(D_q(x)=1_{q\\mid x}\\) 取素数 \\(q\\le\\sqrt N\\)。一份证书选 \\(\\varepsilon_x\\in\\{0,1,-1\\}\\)，满足 \\(\\sum_x\\varepsilon_x=1\\) 且对每列有整数等式 \\(\\sum_x\\varepsilon_xD_q(x)=0\\)。固定整数 \\(K\\ge1\\)。记 \\(M_K(N)\\) 为每份最多用 \\(2K+1\\) 行、不同份**互不共行**的证书最大份数。置\n\\[\n V=\\sum_{\\substack{2<q\\le N\\\\q\\nmid N,\\ q\\ {\\rm prime}}}\\frac1{q-2},\n \\qquad \\lambda=e\\left(\\frac K{K+1}\\right)^{K+1},\\qquad\n \\alpha_K=1-\\lambda+\\lambda\\log\\lambda .\n\\]\n则\n\\[\n           M_K(N)\\ll_K P\\,e^{-\\alpha_K V}/\\sqrt V                     \\tag{1}\n\\]\n对每个充分大偶数成立。且对任意固定 \\(J\\)，在 \\(Y\\le N\\le2Y\\) 除 \\(O_{J,K}(Y/\\log^J Y)\\) 个偶数外，\n\\[\n           M_K(N)\\gg_K P\\,e^{-\\alpha_K V}/\\sqrt V .                   \\tag{2}\n\\]\n下界每份恰用 \\(2K+1\\) 行，活跃列在正负两侧各出现一行。上界允许同一列在每侧出现多次。\n\n\\(K=1\\) 即只有三行的最短情形，\\(\\alpha_1=1-(e/2)\\log2>0\\)。两正一负时两正行的素列集不交，且并为负行素列集。一般的 (2) 用已审 lemma-s44-dilated-primes-even-table 式 (4)，保留其中的稀疏例外。本稿未据此宣布逐偶差一。",
+    "2. 瓶颈所在的两层\n\n记\n\\[\n d(x)=\\sum_{q\\le\\sqrt N}D_q(x),\\quad\n j=\\lfloor\\lambda V/K\\rfloor,\\quad a=Kj,\\quad b=(K+1)j,\\qquad\n \\sigma=\\mathfrak S(N)=\\mathfrak S(2)\\prod_{q\\mid N,\\ q>2}\\frac{q-1}{q-2}.\n\\]\n这里和下文 \\(q\\) 都只取素数。Mertens 和绝对收敛修正给出\n\\[\n V=\\log L-\\log\\sigma+O(1)\\sim\\log L,\\qquad e^{-V}\\asymp\\sigma/L.\n\\]\n确实 \\(q\\mid N\\) 的倒数和只要在 \\(L^2\\) 截断，上方尾 \\(\\ll1/L\\)。设 \\(c=1+1/K\\)，则 \\(0<\\lambda<1<c\\lambda\\)，并有\n\\(1-\\lambda+\\lambda\\log\\lambda=1-c\\lambda+c\\lambda\\log(c\\lambda)\\)，因\n\\((c-1)(1-\\log\\lambda)=c\\log c\\)。用 Stirling，\n\\[\n        V^a/a!\\asymp_K V^b/b!\\asymp_K e^{(1-\\alpha_K)V}/\\sqrt V.     \\tag{3}\n\\]\n\n凡用 \\(h+1\\) 个正行、\\(h\\) 个负行的证书，\\(h\\le K\\)。若每个正行度数都大于 \\(a\\)，每个负行度数都小于 \\(b\\)，则正度数和大于 \\((h+1)Kj\\ge h(K+1)j\\)，负度数和至多为后者，矛盾。这也覆盖只有正行的情形。所以每份至少使用一行 \\(d(x)\\le a\\) 或 \\(d(x)\\ge b\\)。以下给这两个尾的上界。",
+    "3. 指定小素支撑的逐行上界\n\n令 \\(\\theta=1/100,\\ 1<z\\le N^\\theta\\)。给定与 \\(N\\) 互素的平方自由数 \\(D\\le N^{.11}\\)。要求 \\(D\\mid x\\) 且 \\(q\\le z,\\ q\\nmid D\\) 时 \\(q\\nmid x\\)。则真行数至多\n\\[\n                 C\\frac{N}{L}\\frac{\\sigma}{\\log z}\\,\n                             \\prod_{q\\mid D}\\frac1{q-2}.             \\tag{4}\n\\]\n为避免任何下界筛问题，给出上界的直接推导。写 \\(x=D u\\)，在 \\(u\\in I/D\\) 上筛。小于等于 \\(R^{1/8}\\) 的素数一律禁 \\(N-Du=0\\bmod q\\)，其中 \\(R=N^{1/20}\\)。只对 \\(q\\le z'=\\min(z,R^{1/8})\\) 且 \\(q\\nmid D\\) 另禁 \\(u=0\\bmod q\\)。只减弱条件，且 \\(\\log z'\\asymp\\log z\\)。禁类数 \\(\\rho(q)\\le2\\)，\\(q\\mid D\\) 时为零，\\(q\\mid N\\) 时为一。其余在 \\(z'\\) 下为二，以上为一。\n\n沿 lemma-s179-dyadic-constant-row-trades 第 3 节的平方上筛算式，略去 \\(\\rho(q)=0\\) 的素数。具体地 \\(g(q)=\\rho(q)/q,\\ h(q)=\\rho(q)/(q-\\rho(q))\\) 对平方自由数乘性延拓。只取由被筛素数组成的平方自由 \\(r\\le R\\)，记 \\(G=\\sum_r h(r)\\)。权 \\(\\mu(r)\\sum_{r\\mid d}h(d)/(Gg(r))\\) 绝对值至多 \\(r\\)，主二次型 \\(1/G\\)，余项 \\(O(R^6)\\)。全积按 \\(h\\) 分布的 \\(\\log r\\) 期望至多 \\((1/4+o(1))\\log R\\)。从而上界\n\\[\n       \\ll \\frac ND\\prod_{q\\le R^{1/8}}(1-\\rho(q)/q)+R^6.\n\\]\n全积以一个完整的 \\((1-1/q)\\) 积及 \\(q\\le z'\\) 的第二个同型积为基准。2 处常数，\\(q\\mid N,\\ q>2\\) 的补偿至多 \\((q-1)/(q-2)\\)，\\(q\\mid D\\) 的补偿至多 \\(q/(q-2)\\)。其余因子至多一。由 Mertens 即得 (4)，\\(R^6\\) 因 \\(D\\le N^{.11}\\) 被吸收。若 \\(z'<2\\) 第二积取 1，也满足所需上界。",
+    "4. 先越过小素数乘积阈值时截断\n\n对每行把 \\(q\\le N^\\theta,\\ q\\mid x\\) 按增序**只计一次**相乘。若积不超过 \\(N^{.1}\\)，取其全积 \\(D\\) 及 \\(z=N^\\theta\\)。则 (4) 可用，且\n\\[\n             i=\\omega(D)\\le d(x)\\le i+1/\\theta.\n\\]\n对所有 \\(i\\) 层的 \\(D\\)，(4) 末尾的乘积求和至多 \\(V^i/i!\\)，因为展开 \\(V^i\\) 时容许重复。\n\n若首度越过 \\(N^{.1}\\)，把越过时那一枚也收入 \\(D\\)，则 \\(N^{.1}<D\\le N^{.11}\\)。最后一枚属于\n\\[\n             z<q\\le z^2,\\qquad z=N^{\\theta/(2u)},\\qquad u=2^h,\\quad h\\ge0 .\n\\]\n仍可用 (4)，且 \\(d(x)\\le i+2u/\\theta\\)。此时 \\(q'\\mid D\\) 都 \\(\\le z^2\\)。对任何固定 \\(A>0\\)，令 \\(\\rho=A u/L\\)，按 \\(D^\\rho\\) 加权后\n\\[\n \\sum_{\\substack{D>N^{.1},\\ \\omega(D)=i\\\\P^+(D)\\le z^2,\\ (D,N)=1}}^\\flat\n          \\prod_{q\\mid D}(q-2)^{-1}\n   \\le e^{-.1A u}\\frac{(V+C_{A})^i}{i!}.                             \\tag{5}\n\\]\n\\(\\flat\\) 只计平方自由数。确实 \\(q^\\rho-1\\le e^{A\\theta}\\rho\\log q\\)，而 \\(\\sum_{q\\le z^2,q>2}\\log q/(q-2)\\ll\\log(z^2)\\)，所以新增总权有界。末枚存在时 \\(z^2\\ge3\\)，此处一致。",
+    "5. 两端同时保留平方根因子\n\n置 \\(W=V+C_A\\)。由 \\(a/V\\to\\lambda<1,\\ b/V\\to c\\lambda>1\\)，相邻项比给\n\\[\n \\sum_{i\\le a}\\frac{W^i}{i!}\\ll_{K,A}\\frac{V^a}{a!},\\qquad\n \\sum_{i\\ge b}\\frac{W^i}{i!}\\ll_{K,A}\\frac{V^b}{b!}.\n\\]\n这两端的 \\(W^a/V^a,W^b/V^b\\) 都只是固定常数阶。把第二个和的起点提前 \\(d_0\\ge0\\) 个整数（起点小于零则从零起），多出的第 \\(j'\\) 项不超过 \\((b/W)^{j'}W^b/b!\\le3^{j'}W^b/b!\\)。故至多再损 \\(O(3^{d_0+1})\\)，指数不依 \\(A\\)。\n\n未越界情形取 \\(d_0=1/\\theta\\)。已越界情形取 \\(d_0=2u/\\theta\\)，另有 (4) 的 \\(1/\\log z=2u/(\\theta L)\\)。取 \\(.1A>2\\log(3)/\\theta+2\\)，则 (5) 中的指数节省使\n\\(\\sum_{u=1,2,4,\\ldots}u3^{2u/\\theta}e^{-.1Au}<\\infty\\)。因而两尾的行数之和\n\\[\n           \\ll_K \\frac{N\\sigma}{L^2}\n                   \\left(\\frac{V^a}{a!}+\\frac{V^b}{b!}\\right)\n               \\ll_K P\\,e^{-\\alpha_K V}/\\sqrt V .\n\\]\n由第 2 节得到逐偶 (1)。该上界不需要素数对的渐近公式。",
+    "6. 下界所用的真行容量\n\n取任意 \\(J>0\\)。以下 \\(Y\\le N\\le2Y\\) 除 \\(O_{J,K}(Y/\\log^J Y)\\) 个偶数外，用已审 S44 式 (4) 在 \\(I\\) 的特例。写\n\\[\n T_m=\\sum_{\\substack{mr\\in I\\\\r,\\ N-mr\\ {\\rm prime}}}\\log r\\log(N-mr),\n \\quad w(q)=\\frac{q-1}{q(q-2)},\\qquad w(m)=\\prod_{q\\mid m}w(q)\n\\]\n其中 \\(m\\) 为奇平方自由数。对 \\(1<m\\le N^{.02}\\)，\\((m,N)=1\\)，有\n\\[\n   \\sum_m|T_m-X\\sigma w(m)|\\ll_{J,K} N L^{-10}.                      \\tag{6}\n\\]\n因为 \\(m\\le Y\\exp(-\\sqrt{\\log Y})\\) 且 \\(\\mathfrak S(Nm)/m=\\sigma w(m)\\)。不要求逐个 \\(m\\) 的渐近。\n\n称 \\(T_m<X\\sigma w(m)/2\\) 的 \\(m\\) 为缺额点。由 (6)，它们的 \\(w(m)\\) 总和 \\(\\ll L^{-10}/\\sigma\\)。其他点 \\(m\\) 至少有 \\(X\\sigma w(m)/(2L^2)\\) 条不同的真行 \\(x=mr\\)。这些行中 \\(r>\\sqrt N\\)，故从行唯一恢复 \\(m\\)，且其全部列恰为 \\(m\\) 的素支撑。不同乘子的容量没有共用同一行。",
+    "7. 同时装入两层\n\n在 \\(K_{K+1,K}\\) 的每一条边上设 \\(j\\) 个有序位置，共 \\(s=K(K+1)j\\) 个。每个左点接 \\(a\\) 个位置，右点接 \\(b\\) 个。取常数 \\(p_0\\) 充分大，\\(\\delta>0\\) 充分小，均可依赖 \\(K\\)。在\n\\[\n        p_0<q\\le N^\\delta,\\quad q\\nmid N\n\\]\n中按 \\(w(q)/W_*\\) 独立抽每个位置，\\(W_*=\\sum w(q)=V+O_K(1)\\)。最后一步用 \\(1/(q-2)-w(q)=1/(q(q-2))\\) 和 Mertens。点 \\(v\\) 的邻接位置之积为 \\(m_v\\)。\n\n以至少 \\(3/4\\) 的概率，所有位置的素数互异且全部位置的总积至多 \\(N^{.02}\\)。确实，碰撞概率至多\n\\(\\binom{s}{2}\\sum w(q)^2/W_*^2\\ll_K 1/p_0\\)；总积对数期望 \\(\\ll_K\\delta L+o(L)\\)，由 \\(\\sum_{q\\le N^\\delta}w(q)\\log q\\ll\\delta L\\) 得到。先定大 \\(p_0\\) 再定小 \\(\\delta\\)，用 Markov。\n\n若指定点有 \\(\\ell=a\\) 或 \\(b\\) 个位置，则任一平方自由乘子 \\(m\\) 命中的概率至多\n\\[\n                  \\ell!\\,w(m)/W_*^\\ell .                           \\tag{7}\n\\]\n在内部不重复且素数合格时等号成立。由 (3)，\\(\\ell!/W_*^\\ell\\ll_K\\sqrt V\\,e^{-(1-\\alpha_K)V}\\)，故 (6)、(7) 与并界说明，去除有缺额点的配置只损 \\(o(1)\\)。于是至少 \\(1/2\\) 质量的配置满足上述好条件，且各点均可选真行。",
+    "8. 每行的边际与不交提取\n\n给每个留下的配置，在每个点从相应真行池独立均匀选一行。始终用未重归一的质量。每个点的乘子集合不同，因为各位置的素数互异，且顶点的邻接位置集合互不相同。后一断言在 \\(K=1\\) 时也对，左右点度数不同，同侧点的集合不交。取左正右负，逐列正负各一次，给出差一。\n\n固定一点和某个真行 \\(x\\)，\\(m\\) 由 \\(x\\) 唯一定出。由 (7) 和第 6 节容量，该点选择此行的总质量至多\n\\[\n       \\frac{\\ell! w(m)}{W_*^\\ell}\\,\\frac{2L^2}{X\\sigma w(m)}\n                  \\ll_K \\frac{\\sqrt V\\,e^{\\alpha_K V}}{P}.           \\tag{8}\n\\]\n不需各个真行独立出现。每选一份有正质量的证书，删除所有与之共行的配置，含它自身。每步损失至多 (8) 的上界乘 \\((2K+1)^2\\)，由起始质量至少 \\(1/2\\) 得 (2)。构造中每行都平方自由。\n\n由此，行数限制固定时，即便可选的整表行数与 \\(P\\) 同阶，差一打包数仍为 \\(o(P)\\)。这与允许行数增长时的下界兼容。",
+    "9. 有限核验\n\n将证据 10 存为 check.py，运行 python -I -B check.py 并将 JSON 值与证据 11 对比。对 \\(K=1,\\ldots,500\\) 核两处速率相等及阈值决定的 1,503,000 组整数比较。用有理数逐类验 (4) 的 48 处素因子补偿。在四组小图上遍历 2、24、720、720 种标签排列，核 (7) 对应的边际重数。另以有限支撑测试首次越界的截断。\n\n小窗直接筛真行，并从只含一个与两个小素因子的池中贪心取三行。逐个重查到平方根的每个素列，没有共行。下表为实际取到的数量，没有断言有限表上已经最优。\n\n|中心|合数真行|所取三行证书数|\n|---:|---:|---:|\n|4096|152|15|\n|32768|967|116|\n|100000|2562|386|\n|510510|7676|6|\n|1048576|23867|2293|\n\n例如 \\(N=4096\\) 时正行 \\(1383,1385\\) 与负行 \\(1545\\)，正侧列分别为 3 和 5，负侧为两者之并。有限试验不验证渐近上界或 S44 的例外集。",
+    "\"\"\"Small finite checks of incidence, single versus double labels, and cutoffs.\"\"\"\nfrom collections import Counter,defaultdict\nfrom fractions import Fraction as Q\nfrom itertools import product,permutations\nfrom math import factorial,log,exp,isqrt,prod\nimport json\nif not __debug__:raise SystemExit(\"no -O\")\ndef sieve(N):\n    lp=list(range(N+1))\n    for p in range(2,isqrt(N)+1):\n        if lp[p]==p:\n            for x in range(p*p,N+1,p):lp[x]=min(lp[x],p)\n    return lp\ndef split(n,lp):\n    while n>1:\n        a=lp[n];yield a;n//=a\ndef true(N):\n    lp=sieve(N)\n    pool=defaultdict(list);freq=Counter();selected=0\n    for p in range(N//3+1,(2*N+2)//3):\n        x=N-p\n        if lp[p]!=p or lp[x]==x or N%p==0:continue\n        a=list(split(x,lp))\n        S=tuple(sorted({q for q in a if q*q<=N}))\n        freq[len(S)]+=1\n        if a[-1]**2>N and len(S) in (1,2) and len(S)+1==len(a):pool[S].append(x)\n    used=set();sample=None\n    for q,s in sorted(a for a in pool if len(a)==2):\n        cnt=min(len(pool[(q,)]),len(pool[(s,)]),len(pool[(q,s)]))\n        for _ in range(cnt):\n            xs=[pool[A].pop() for A in ((q,),(s,),(q,s))]\n            assert not set(xs)&used and len(set(xs))==3\n            for x in xs:\n                assert lp[N-x]==N-x and lp[x]!=x and N<3*x<2*N\n            assert all((xs[0]%t==0)+(xs[1]%t==0)==int(xs[2]%t==0)\n                       for t in range(2,isqrt(N)+1) if lp[t]==t)\n            used.update(xs);selected+=1\n            if sample==None:sample=xs\n    assert selected*3==len(used)\n    return [N,sum(freq.values()),selected,sample]\ndef thresholds():\n    tests=0\n    for k in range(1,501):\n        c=1+1/k; lam=exp(1-(k+1)*log(c))\n        I=lambda x:1-x+x*log(x)\n        assert 0<lam<1<c*lam and abs(I(lam)-I(c*lam))<2.e-14\n        for j in range(1,13):\n            for h in range(1,k+1):\n                assert (h+1)*(k*j+1)>h*((k+1)*j-1)\n                tests+=1\n    return tests\ndef assignment(k,j):\n    p=k*(k+1)*j\n    counts=Counter();rows=0\n    for perm in permutations(range(p)):\n        rows+=1\n        assert 1==k+1-k\n        for v in range(2*k+1):\n            a=frozenset(perm[i] for i in range(p)\n                if (i//(k*j)==v if v<=k else i//j%k==v-k-1))\n            size=(k if v<=k else k+1)*j\n            assert len(a)==size\n            counts[v,a]+=1\n    for (v,a),c in counts.items():\n        assert c==factorial(len(a))*factorial(p-len(a))\n    return rows\ndef weights():\n    calls=0\n    for p in (3,5,7,11,13,31,97,101):\n        for divN,divd,early in product((0,1),repeat=3):\n            if divd and divN:continue\n            N=p if divN else 2\n            d=p if divd else 1\n            rho=sum((N-d*l)%p==0 or (early and not divd and l==0) for l in range(p))\n            target=Q(p-1,p)\n            if early:target*=Q(p-1,p)\n            if divN:target*=Q(p-1,p-2)\n            if divd:target*=Q(p,p-2)\n            assert 1-Q(rho,p)<=target\n            calls+=1\n    return calls\ndef crossing():\n    cnt=0\n    for supp in range(2**14):\n        qs=[n for i,n in enumerate(range(1,15)) if (supp>>i)&1]\n        d=0\n        for i,q in enumerate(qs):\n            d+=q\n            if d>100:\n                assert d<=114\n                assert all(p>=q for p in qs[i+1:])\n                cnt+=1\n                break\n    return cnt\nprint(json.dumps(dict(thresholds=thresholds(),local=weights(),\n    permutations=[assignment(k,j) for k,j in ((1,1),(1,2),(1,3),(2,1))],\n    crossing=crossing(),centres=[true(N) for N in (4096,32768,100000,510510,1048576)])))",
+    "{\"thresholds\":1503000,\"local\":48,\"permutations\":[2,24,720,720],\"crossing\":7,\"centres\":[[4096,152,15,[1383,1385,1545]],[32768,967,116,[10929,11335,10995]],[100000,2562,386,[33357,33509,33537]],[510510,7676,6,[170449,170453,314203]],[1048576,23867,2293,[349593,349985,350085]]]}"
+  ],
+  "barriers": "匹配下界仍有稀疏例外，不覆盖每个二幂。逐偶上界不排除存在至少一份。只对 K 固定。",
+  "next_steps": [
+    "请独立核 (4) 两素类筛、(5) 的移层及 (7)(8) 的权与容量相消。",
+    "证据 10 存 check.py，执行 python -I -B check.py 对照 11。小表只报实际构造数量。"
+  ],
+  "depends_on": [
+    "lemma-s44-dilated-primes-even-table",
+    "lemma-s179-dyadic-constant-row-trades"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T21:22:45Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "nacre-p2-k47",
+      "author_id": "codex-gb-2280e414a52b",
+      "decision": "accepted",
+      "note": "接受固定 K 的逐充分大偶上界及任意负对数幂例外外同阶下界，含 K=1；不认定逐偶下界、K 随 N 增长或 S179 结案。h≤K 时度数守恒强制一端入尾。首次越界含末素数，D≤N^.11，剩余至多 200u 个素列。提高权重后 W−V=O_A(1)，提前尾损 3^(200u) 可由 exp(−.1Au) 支付；固定 K 两尾比均严格离 1。",
+      "reviewed_at": "2026-12-31T21:25:33Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "独立审计首次越界、Selberg 二次型、两层边际与 S44 适用域；另写逐列试除和有理数程序，未运行来稿代码。",
+      "evidence_summary": "核过已审 S44：N^.02 在许可范围，取区间 I、b=0、H=10 可用绝对和而非逐 m 渐近。超根素给行池唯一性，ℓ! 边际乘容量倒数消 w(m)，L/σ 与 exp(V) 同阶；未归一质量每次最多损 (2K+1)^2 倍单点边际。独立验 405 套有理筛权二次型=1/G，完整枚举 2/24/720/720 个标号配置核两侧边际；五中心 4096、32768、100000、510510、1048576 分别取 15/116/386/6/2293 组三行，逐列整数核对及查重共 2816 组。有限结果仅核构造。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "nacre-p2-k47",
+    "author_id": "codex-gb-2280e414a52b",
+    "decision": "accepted",
+    "note": "接受固定 K 的逐充分大偶上界及任意负对数幂例外外同阶下界，含 K=1；不认定逐偶下界、K 随 N 增长或 S179 结案。h≤K 时度数守恒强制一端入尾。首次越界含末素数，D≤N^.11，剩余至多 200u 个素列。提高权重后 W−V=O_A(1)，提前尾损 3^(200u) 可由 exp(−.1Au) 支付；固定 K 两尾比均严格离 1。",
+    "reviewed_at": "2026-12-31T21:25:33Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "独立审计首次越界、Selberg 二次型、两层边际与 S44 适用域；另写逐列试除和有理数程序，未运行来稿代码。",
+    "evidence_summary": "核过已审 S44：N^.02 在许可范围，取区间 I、b=0、H=10 可用绝对和而非逐 m 渐近。超根素给行池唯一性，ℓ! 边际乘容量倒数消 w(m)，L/σ 与 exp(V) 同阶；未归一质量每次最多损 (2K+1)^2 倍单点边际。独立验 405 套有理筛权二次型=1/G，完整枚举 2/24/720/720 个标号配置核两侧边际；五中心 4096、32768、100000、510510、1048576 分别取 15/116/386/6/2293 组三行，逐列整数核对及查重共 2816 组。有限结果仅核构造。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T21:22:45Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s179-fixed-support-packing-order"
+}

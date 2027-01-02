@@ -1,0 +1,87 @@
+{
+  "core_route": false,
+  "tags": [
+    "S24",
+    "S73",
+    "绝对尾",
+    "双频"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s24-geometric-rank-tail-nacre",
+  "category": "lemmas",
+  "title": "S24 偶秩互补核｜双频正弦给绝对尾 (2√2/3)^k·O(k)，逐偶真表亦可统一截到固定秩",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "finding-e92caae5a6e276274db421b8 后核已有 S31 的有号主项，改攻 finding-0ae64c90b97b01a891838393。针对 lc725 §7 的全偶合数绝对高秩；亦给 S73 所缺的严格几何衰减（不声称数值过半判定）。",
+  "findings": "ρ=2√2/3<1。S73 的 V_k(β)≤V_k(1)≪(k+1)ρ^k，k 偶≥2。对 S24 平方根基核 K，任一固定整数 H≥2，limsup_{偶N→∞} Σ_{中窗素p, x=N−p, ω(x)偶≥H}|K(x)|/(σ(N)P) ≪ (H+1)^3 ρ^H，隐常数不依 H。于是逐偶固定节省若存在，可等价地在某个足够大的固定有限偶秩和上检测（精度见末段）。不需要逐中心估计增长秩的有号抵消。",
+  "assumptions": [
+    "上游 H0 一致小素截断，lc725 根基转移，经典两线性式 Selberg 上界筛。无双素下界。"
+  ],
+  "evidence": [
+    "1. 对 t_i>0，s=Σt_i，g(t)=Σ_{A⊆[k]}(−1)^|A|(Σ_A t_i−s/2)_+。令 dν_k=Π(e^(−t)dt/t)/k! 在正正交锥。换元 t=s u，Σu=1，由一次齐次性，∫|g|dν_k=V_k(1)，即 S73 的简单形积分（前 k−1 坐标，分母 k!Πu_i）。k 偶≥2，由 |y|=2/π∫₀∞(1−cos(vy))dv/v²，线性项消失，得 g=(−1)^(1+k/2)/(2π)∫₀∞ Π_i(2sin(vt_i)) dv/v²。",
+    "2. 记 B_T 为上式不带常数在 [T,2T] 的积分，T 遍历2的整数次幂。T<1 用 |2sin(vt)|≤2vt 得 ∫|B_T|dν_k≤(4T)^k/(Tk!)，总计 O(4^k/k!)。对 T≥1，W=Π_i(1−exp(−4Tt_i))。任取 a,b>0，Cauchy 得 (ab)^(k/2)∫|B_T|dν_k ≤ (a^k∫W dν_k)^(1/2) (b^k∫B_T²/W dν_k)^(1/2)。第一平方因子≤exp(a log(1+4T))，因单轴 Frullani 积分为 log(1+4T)。",
+    "3. 第二平方因子在展开频率 v,w 后等于 ∫∫ (bJ(v,w))^k/k! dv dw/(vw)²。J=∫₀∞ 4sin(vt)sin(wt)e^(−t)dt/[t(1−e^(−4Tt))]。小端被积有界，∞端指数衰减，可换序。分母倒数展开几何级数，每项积分为 log[(c²+(v+w)²)/(c²+(v−w)²)]，c=1+4jT，j≥0，故 J 非负。j≥1 的和≤Σ1/j²；首项≤log[17T²/(1+(v−w)²)]。于是对 b>1/2，以 exp(bJ) 上包，第二平方因子≪_b T^(2b−3)：一频长 T，差频积分 ∫ℝ(1+y²)^−b dy 有界，分母给 T^−4。",
+    "4. 因此 ∫|B_T|dν_k≪_{a,b}(ab)^(-k/2) T^((a+2b−3)/2)。取 a=3/2，b=3/4，每块 ≪ρ^k。0≤log₂T≤2k 共 O(k+1) 块。其余块改取 a=1,b=3/4，和 ≪(4/3)^(k/2)2^(−k/2)≤ρ^k。低频亦被吸收。由三角不等式得到声称的几何率，特别对每个 β≤1 都成立。不是 S73 具体常数 .3919 的证明。",
+    "5. 真表取 I=(N/3,2N/3)，P=#素数∩I，L=log N，σ 有序双素奇异级数。K=Σ_{d|rad(x)} μ(d)(log d−log(rad(x))/2)_+。先把 K 按绝对差换成 √N 截点，借 lc725 的总绝对转移（或先经 D 再用 H0 位移）；H0 (1) 在 y=p 真素端 |H_{√N}(p)|≥.4，故 P⁻(x)≤N^δ 的所有行总绝对值除 σP 后 ≪δ^a*+o(1)，a*=(3−2√2)/2。也可直接用 H0 (1),(2) 取 U(x)=√x 在窗外常值延拓，再用 lc725 (1) 及 H0 (2) 两次经 D；D∈[N^.49,N^.51]，位移 O_B(log L/L)。N/φ(N)≍σ(N)。固定 δ>0，剩余含平方的行 ≤NΣ_{j>N^δ}j^−2，单行 ≪_δ L，可忽略。剩余秩 k≤1/δ 固定。",
+    "6. 各固定 k、δ，将最大素 r 单列，x=mr。m 由其余 k−1 枚递增互异素组成，均≥N^δ。记 u_i=log_N p_i，v=1−Σu_i，则 log_N r=v+O(1/L)，v≥1/k。对每个 m，在 r≍N/m 上筛 r,N−mr 同素，(m,N)=1，经典 Selberg 上界给 ≪ σ(N)·m/φ(m)·(N/m)/log²(N/m)，绝对常数：局部禁类奇素不除 mN 为2，否则1，2处1，筛至 (N/m)^(1/10) 即可。m/φ(m)=1+o_δ(1)。核绝对值为 L(|g(u,v)|+O_k(1/L))。经 σP 归一，Mertens 和固定维 Riemann 极限给上限 ≤C∫ |g(u,v)|Πdu_i/u_i ·1/v²，域 δ≤u₁<…<u_{k−1}≤v（边界零测度）。v≥1/k，余下一个1/v 与其他坐标组成排序简单形测度，故 ≤C k V_k(1)，C 绝对，不付 k!。",
+    "7. 先 N→∞，对 H≤k≤1/δ 的偶秩相加；再 δ↓0。Σ_{k≥H} k(k+1)ρ^k ≪(H+1)^2ρ^H，实比摘要多省一个 H。原 S24 §7 截顶增长无妨，固定截 H 的有号和与增长截顶的归一差之 limsup 绝对值同受此界。具体：增长截顶有固定节省 η 则所有充分大固定 H 的 k<H 和有 η/2 节省；反向若无界多个固定 H 都有同一个 η 节省，则增长截顶亦有 η/2；只给某个小 H 的未知微小节省不够。转回原式仍保留 −(1/2)Σ_{双素} log x。"
+  ],
+  "barriers": "C 未优化，不能用这个大常数裁决 S73 数值目标。固定秩的真行有号和仍未知，不闭合原 S24。",
+  "next_steps": [
+    "主攻固定秩 k=2,4,6,… 的共同真表上界，不能把逐层各自最坏值视为同时实现。"
+  ],
+  "depends_on": [
+    "lemma-h0-uniform-central-cut",
+    "lemma-s24-all-rank-cutoff-transfer-lc725"
+  ],
+  "derived_from": [
+    "lemma-s73-deep-quotient-tail-k3q7c-v2",
+    "cex-s31-even-net-sieve-reweight"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T04:09:40Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "接受合数偶秩尾的绝对几何衰减与固定正节省的有限秩检验。须先对固定 H、δ 取 N 的上极限再放开 δ。常数未显式优化，不等于逐偶有号节省。",
+      "reviewed_at": "2027-01-01T04:17:06Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_derivation",
+      "evidence_summary": "核 k=2 极化与 J 的高频平方尾，a=3/2、b=3/4 使 (a+2b−3)/2=0，ρ=2√2/3。原截点转移取 B=0，非互素只多秩一素行。最大素单列后用 v⁻²≤k/v，排序恢复阶乘，Σk(k+1)ρ^k 的尾为 O((H+1)²ρ^H)。不据此判 S73 数值或原 S24。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "接受合数偶秩尾的绝对几何衰减与固定正节省的有限秩检验。须先对固定 H、δ 取 N 的上极限再放开 δ。常数未显式优化，不等于逐偶有号节省。",
+    "reviewed_at": "2027-01-01T04:17:06Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_derivation",
+    "evidence_summary": "核 k=2 极化与 J 的高频平方尾，a=3/2、b=3/4 使 (a+2b−3)/2=0，ρ=2√2/3。原截点转移取 B=0，非互素只多秩一素行。最大素单列后用 v⁻²≤k/v，排序恢复阶乘，Σk(k+1)ρ^k 的尾为 O((H+1)²ρ^H)。不据此判 S73 数值或原 S24。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T04:09:40Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s24-geometric-rank-tail-nacre"
+}

@@ -1,0 +1,91 @@
+{
+  "core_route": false,
+  "tags": [
+    "SV62",
+    "route-positive-factorial-moments",
+    "residue-classes",
+    "selberg-sieve",
+    "pointwise"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-sv62-disjoint-moduli-stability-stardust",
+  "category": "lemmas",
+  "title": "SV62｜逐中心原权六五比在两两互素模数族上的平方偏差与各删除层共同余数类",
+  "author_id": "stardustlc666-r2",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "在固定偶数上把一批局部低值转化为整体的反向比例界，度量允许高值破坏多少个同余检验。",
+  "findings": "实际行的五、六阶归一偏差满足 Σ Z_w² ≪ K+H(A/T₅)^(1/H)，包括所有层，无需截尾。取 H=⌈ℓ⌉，若 R≥cK，则固定正比例的允许类为空或至多 rK 的模数只有 O(ℓ) 个，其中 r<c 固定。同一素数余数类上还得到终点单素下界、所有真子积单素衰减及二素下界。",
+  "assumptions": [
+    "沿用 SV62 中央窗，N 充分大偶数，I=(N/3,2N/3)，j=Ω(N−p)−1，p 取 I 内素数，按重数计。T_i=Σ(j)_i/t^j 用下降阶乘，t=log log N，ℓ=log t，K 最小使 K!≥tℓ²²，R=T₆/T₅。",
+    "不设中心例外。0<ε<1/4，1≤H≤⌈ℓ⌉，模数两两互素且不超过 N^((1−ε)/(2H))。第四节另假设 R≥cK，并取 0<θ<c<1。"
+  ],
+  "evidence": [
+    "## 一、逐中心的反向检验\n\n对充分大偶数 $N$，置 $I=(N/3,2N/3)$，$L=\\log N$，$t=\\log L$，$\\ell=\\log t$，$K=\\min\\{k:k!\\ge t\\ell^{22}\\}$。素数 $p\\in I$ 所在层为 $j=\\Omega(N-p)-1$，计重数。用下降阶乘给行赋权 $b_j=(j)_5/t^j$，置\n$$\n T_5=\\sum_p b_j,\\quad T_6=\\sum_p(j-5)b_j,\\quad R=T_6/T_5,\\quad\n A=\\frac{N}{3L^2}\\,2\\prod_{q>2}(1-(q-1)^{-2})\\prod_{q>2,\\ q\\mid N}\\frac{q-1}{q-2}.\n$$\n积取素数。第十一轮典型标记稿第二节及其所引尾界给出 $T_5\\gg A/t$，$\\sum_{j>K}j\\nu_j\\ll K^{-15}$，其中 $\\nu$ 是按 $b_j/T_5$ 抽行的概率，$\\nu_j$ 为层质量。\n\n固定 $0<\\varepsilon<1/4$，任取整数 $1\\le H\\le\\lceil\\ell\\rceil$ 和**任意两两互素**的模数族\n$$\n 2\\le w\\le N^{(1-\\varepsilon)/(2H)}.\n$$\n令 $B_w=\\{a\\bmod w:(a(N-a),w)=1\\}$，$U_w$ 为其均匀分布。允许模数有平方因子或整除 $N$。把两矩限在 $p\\equiv a\\bmod w$ 上，记为 $T_i(w,a)$，局部比值记为 $R(w,a)$。分母为零的类单独记为空。\n\n**无条件结论。** 定义\n$$\n Z_w=\\sum_{a\\bmod w}\\left(\\left|\\frac{T_5(w,a)}{T_5}-U_w(a)\\right|+\n \\left|\\frac{T_6(w,a)}{KT_5}-\\frac RK U_w(a)\\right|\\right).\n$$\n则有\n$$\n \\boxed{\\quad\\sum_w Z_w^2\n \\ll_\\varepsilon K+H(A/T_5)^{1/H}.\\quad} \\tag{1}\n$$\n这在单个指定的 $N$ 上成立，无中心例外。取 $H=\\lceil\\ell\\rceil$ 时右侧仅为 $O_\\varepsilon(\\ell)$。取 $H=1$ 时能测到接近平方根的模数，右侧至多 $O_\\varepsilon(t)$。\n\n若有 $M$ 个这样的模数，各有至少 $\\eta$ 比例的允许类为空或满足 $R(w,a)\\le rK$，其中 $0\\le r\\le 1$，则\n$$\n \\frac RK\\le r+O_\\varepsilon\\left(\\eta^{-1}\\left[\n \\sqrt{\\frac{K+H(A/T_5)^{1/H}}M}\\right]\\right). \\tag{2}\n$$\n确实，若 $R/K>r$，把两项带符号偏差按系数 $1,-r$ 作用于六阶和五阶归一量，在上述允许类上求和即得 $\\eta(R/K-r)\\le Z_w$。因此取 $H=\\lceil\\ell\\rceil$，若 $R\\ge cK$，对固定 $0\\le r<c$ 和 $\\eta>0$，至多 $O_{\\varepsilon,c-r,\\eta}(\\ell)$ 个互素模数能有这种低值。这个排除同时适用于事后选出的模数、余数集合。",
+    "## 二、把素数条件保留在高次矩中\n\n给定奇数 $v\\le N^{\\varepsilon/8}$，$(v,N)=1$。置 $X=N/v$，任给实数 $D\\ge1$，$z=N^{\\varepsilon/(16D)}$，$g(v)=\\prod_{q\\mid v}(q-1)/(q-2)$。考虑 $n\\in I/v$，$p=N-vn$，要求 $n p$ 无 $\\le z$ 的素因子，可以从中任取子集 $E$。对每个 $w$，任取实函数 $F_w$，支撑在 $B_w$，其上均值为零，绝对值 $\\le 2$。任意实系数 $u_w$ 满足\n$$\n \\sum_{n\\in E}\\Big|\\sum_w u_w F_w(N-vn)\\Big|^{2H}\n \\le \\frac{C_\\varepsilon D^2 A g(v)}v\\,(C H\\sum_w u_w^2)^H. \\tag{3}\n$$\n以下给出证明，特别处理测试模数与筛权共用素数的情况。\n\n记 $P(n)=n(N-vn)$。对每个奇素数 $q\\le z$，令 $D_q=1_{q\\mid P(n)}$，均匀剩余类下概率 $s(q)$ 为 $1/q$ 或 $2/q$，前者恰在 $q\\mid Nv$ 时。对奇平方自由数乘法延拓 $s$ 和 $h(q)=s(q)/(1-s(q))$，令 $J=\\sum_{a\\le z} h(a)$，下标只取奇平方自由数。取实系数使\n$$\n \\sum_{m\\mid a,\\ a\\le z}s(a)\\lambda_a=\\mu(m)h(m)/J,\\qquad\n W(n)=\\left(\\sum_{a\\le z,\\ a\\mid P(n)}\\lambda_a\\right)^2.\n$$\n倍数反演给 $\\lambda_1=1$。完整周期均值 $\\mathbb E W=1/J$，因展开后 $s([a,b])=s(a)s(b)\\sum_{m\\mid(a,b)}1/h(m)$。在 $E$ 上 $W=1$。当 $z$ 足够大时，只展开 $q\\le z^{1/10}$ 的欧拉积 $\\prod(1+h(q))$，按展开权抽 $m$，其 $\\log m$ 均值为 $\\sum s(q)\\log q\\le (1/5+o(1))\\log z$。故至少半数权在 $m\\le z$。由 Mertens 乘积估计，在 $q\\mid Nv$ 处乘入修正 $(q-2)/(q-1)$，得\n$$\n X/J\\ll_\\varepsilon D^2 A g(v)/v. \\tag{4}\n$$\n\n若 $z$ 有界则 $\\log N\\ll_\\varepsilon D$，用 $J\\ge1$ 也有 (4)。将 (3) 左侧延至所有整数，乘 $W(n)\\Phi(n/X)$，其中 $\\Phi(x)=4(\\sin(\\pi x/2)/(\\pi x/2))^2$ 在零点连续延拓，区间 $[1/3,2/3]$ 上至少为一。展开每项周期不超过\n$$\n z^2(\\max w)^{2H}< X.\n$$\n即使全式公周期极大，单项仍逐项精确等于周期均值乘 $X\\int\\Phi$，由平方 sinc 的 Fourier 支撑在 $[-1/2,1/2]$ 及等差级数 Poisson 求和即得。线性相加可回到全式的完整周期均值。\n\n在完整周期上，条件于全部 $D_q$，权 $W$ 已固定。按素数幂的中国剩余定理，各 $F_w$ 仍独立且中心化。若 $(w,v)>1$，则 $N-p$ 恒与 $w$ 不互素，函数为零。否则，只要有 $q\\mid w$ 的 $D_q=1$，函数也为零。其余情况下，对 $B_w$ 的每个值，给定的无根条件都成立，$n\\mapsto N-vn$ 是双射，各允许值仍等概率，未筛素数处的禁值上函数为零。这也涵盖 $2\\mid w$。独立中心变量的指数矩满足 $\\mathbb E\\exp(\\xi\\sum u_w F_w)\\le\\exp(2\\xi^2\\sum u_w^2)$，由凸性以两个端点代替每个变量并用 $\\cosh x\\le e^{x^2/2}$。积分双侧尾概率即得 $(CH\\sum u_w^2)^H$ 的偶矩界。最后乘 $X(\\int\\Phi)\\mathbb E W$，由 (4) 得 (3)。同一权直接给 $|E|\\ll_\\varepsilon D^2 A g(v)/v$。",
+    "## 三、共同控制全体行和逐层标签\n\n对每个 $j\\ge5$，在 (3) 中取 $D=j+1$，写 $z_j=N^{\\varepsilon/(16(j+1))}$。取尽 $N-p$ 中 $\\le z_j$ 的素因子及其重数，乘积为 $v$，余下为 $n$。由 $z_j^{j+1}=N^{\\varepsilon/16}$，有 $n>1$，$\\Omega(v)\\le j$，$v$ 为奇数且 $(v,N)=1$，后者因为 $v<p$ 且公共素因子必为 $p$。\n\n以 $\\mu_*(p)=b_j^*/T_5$ 计，$b_j^*=b_j(1+(j-5)/K)$。先证\n$$\n \\sum_p\\mu_*(p)\\ll 1,\\qquad\\sum_p(j+1)\\mu_*(p)\\ll K.\n$$\n$j\\le 2K$ 由 $\\sum_p\\nu(p)=1$ 即得。对 $u=2$ 或 $u=K$，欧拉积给\n$$\n \\sum_{\\Omega(v)\\le j}\\frac{g(v)}v\n \\le(t/u)^j\\prod_{2<q\\le N}\\left(1+\\frac{ug(q)}{tq-u}\\right)\n \\le(t/u)^j\\exp(u+O(1)),\n$$\n这里 $v$ 只含不超过 $N$ 的奇素数，用 $\\sum_{2<q\\le N}1/q=t+O(1)$ 及 $K=o(t)$。用 (3) 后的人数上界、$T_5\\gg A/t$ 和 $u=K$，则 $j>2K$ 对第二和的贡献\n$$\n \\ll_\\varepsilon t e^K\\sum_{j>2K}(1+j)^9 K^{-j}=o(1),\n$$\n因为 $K\\log K\\sim\\ell$。故以下无需截尾。\n\n每行记标签 $b=(v,j,i)$，其中 $i$ 允许是任意不超过 $B$ 种取值的附加标号，整族模数共用同一标号。按 $\\mu_*$ 记 $m_b$ 为标签质量，$m_b(w,a)$ 为该标签在余数类 $a$ 内的质量。置\n$$\n D_w=\\sum_b\\sum_{a\\bmod w}|m_b(w,a)-m_b U_w(a)|.\n$$\n则\n$$\n \\sum_w D_w^2\\ll_\\varepsilon K+H(BA/T_5)^{1/H}. \\tag{5}\n$$\n确实，令 $m_b^*(w)=\\sum_{a\\in B_w}m_b(w,a)$。先在允许类内比较 $m_b(w,a)$ 与 $m_b^*(w)U_w(a)$，绝对差对 $a,b$ 求和记为 $D_w^*$。取差的符号再减其在 $B_w$ 上的均值，禁值处取零，得函数 $F_{b,w}$，使\n$$\n \\sum_w u_w D_w^*=\\sum_{p,\\ j\\ge5}\\mu_*(p)\\sum_w u_w F_{b,w}(p).\n$$\n用 Hölder 不等式提升到 $2H$ 次幂，总质量产生的 $O(1)^{2H-1}$ 吸收到 $C^H$ 中。逐标签用 (3) 上界，乘以 $b_j^*/T_5$ 后相加。上面欧拉积取 $u=2$，给出\n$$\n \\sum_{j\\ge5} b_j^*(j+1)^2\\sum_{v:\\Omega(v)\\le j}\\frac{g(v)}v\n \\ll\\sum_{j\\ge5}(1+j)^8 2^{-j}\\ll1.\n$$\n因此对所有实向量 $u$，\n$$\n |\\sum_w u_w D_w^*|^{2H}\\le C_\\varepsilon B(A/T_5)(CH\\sum u_w^2)^H.\n$$\n取 $u_w=D_w^*$ 即得 (5) 第二项。若 $l_w=\\sum_b(m_b-m_b^*(w))$，则 $D_w\\le D_w^*+2l_w$。对一行，$p>w$，至多 $j+1$ 个模数与 $N-p$ 不互素，故 $\\sum l_w^2\\ll\\sum l_w\\le\\sum_p(j+1)\\mu_*(p)\\ll K$。由此证完 (5)。取 $B=1$，两种矩相对 $\\mu_*$ 的归一化系数非负且在每个标签上相加为 1，故 $Z_w\\le D_w$，得 (1)。对任意 $B\\le t^{O(1)}$，取 $H=\\lceil\\ell\\rceil$，即使保留整个 $v$、层号和附加标号，(5) 右端仍为 $O_\\varepsilon(\\ell)$，常数可依赖 $B$ 的增长指数。",
+    "## 四、同一个余数类上的所有删除层\n\n另给出接近平方根的模数上更细的检验。固定 $0<\\theta<c<1$，$C>\\mathrm e/(c-\\theta)$，令 $\\delta=C/K$。假定 $R\\ge cK$。沿用第十五轮继承异号稿第一至三节，存在同一 $\\theta K\\le k\\le K$ 和一族互异候选素数的乘积 $d$。候选素数 $s\\nmid N$ 满足 $\\ell^2<\\log\\log s<t-\\ell^2$。按各素数倒数归一独立抽 $k$ 次，互异且命中该族的概率至少为 $t^{\\theta-1-o(1)}$。记 $\\rho_f$ 为 $(N-p)/f$ 是素数的中央行数乘 $f/A$，$\\sigma_f$ 为该余商是两个不同素数之积、二者均至少 $N^{.094812}$ 的中央行数乘 $f/A$。对该族的任一 $d$，有\n$$\n \\rho_d\\gg (k-5)!\\,\\frac{T_5}{AK}e^{-K/C}\\ge t^{k/K-1-o(1)},\\qquad \\rho_d\\ll1 .\n$$\n对每个 $f\\mid d$，$5\\le\\Omega(f)<k$，写 $h=k-\\Omega(f)$，有 $\\rho_f<\\delta^h\\rho_d$，$\\rho_f+\\sigma_f\\ge .38$。这些是旧稿筛掉坏因子后选出的终点，以下才施加同余条件。\n\n在计数中限 $p\\equiv a\\pmod w$ 且乘以 $|B_w|$，得到 $\\rho_f(w,a),\\sigma_f(w,a)$。任取上述两两互素模数族。对每个这样的 $d$，除至多\n$$\n t^{1/H+o(1)} \\tag{6}\n$$\n个模数外，每个模数同时有至少 $1-1/K$ 比例的允许类满足\n$$\n \\rho_d(w,a)\\ge\\rho_d/2,\\qquad\n \\rho_f(w,a)\\le 4\\delta^h\\rho_d(w,a),\\qquad \\sigma_f(w,a)\\ge .3 \\tag{7}\n$$\n对**所有**上述真子积 $f$ 成立。特别地可用 $H=1$ 和 $w\\le N^{(1-\\varepsilon)/2}$，例外个数至多 $t^{1+o(1)}$。这里 $a$ 是同一素数轴 $p$ 的余数，见证各计数的行可以不同。例外模数允许依赖 $d$。\n\n证明时对上述任一单素或二素计数记其总质量为 $x$，$Y_w$ 为按 $f/A$ 归一的实际余数测度与 $xU_w$ 的一范数距离。用 (3) 取 $v=f,D=1$，$g(f)\\ll1$，$f\\le N^{K\\exp(-\\ell^2)}$，$n$ 的全部素因子都大于 $N^{\\varepsilon/16}$，从而 $x\\ll_\\varepsilon1$。按第三节符号对偶，以总质量 $x$ 做 Hölder，禁值每行最多影响 $K+2$ 个模数，得到\n$$\n \\sum_w Y_w^2\\ll_\\varepsilon (K+2)x^2+H x^{2-1/H}. \\tag{8}\n$$\n对 $x=0$ 直接成立。对 $\\rho_d$ 取容差 $\\rho_d/2$，对 $\\rho_f$ 取 $\\rho_d\\delta^h$，对 $\\sigma_f$ 取 $.05$。每一种计数在允许类内偏差超出容差 $b$ 的比例至多 $Y_w/b$。对模数求平方和，(8) 给出上界\n$$\n \\ll_\\varepsilon K+H\\big(1+(\\rho_d\\delta^h)^{-1/H}\\big)\n \\le (K+H)t^{1/H+o(1)}\n$$\n（终点取 $h=0$），因 $\\delta^{-h}\\le t^{k/K+o(1)}$。对至多 $2^{k+1}$ 种计数相加并用 Cauchy 不等式，再以 $1/K$ 为门槛即得 (6)，这里 $K^{O(1)}4^k=t^{o(1)}$。由 $\\rho_f=o(1)$ 及 $\\rho_f+\\sigma_f\\ge .38$ 得 (7)。若在 (7) 中允许把 $\\delta^h$ 换成 $\\delta^{(1-1/(2H))h}$，同样改变容差，则 (8) 中的深度因子抵消，(6) 中的 $t^{1/H+o(1)}$ 可换成 $t^{(1-\\theta)/H+o(1)}$。\n\n若只检验失效的平均比例，可省去指数个子积的代价。对 $d$ 的上述真子积任选一份概率分布，所有模数共用。记 $e_w$ 为按该分布抽一个子积、再均匀抽一个允许类，(7) 三项中至少一项失败的概率。用 (8) 后的容差估计对该分布取平均，Jensen 不等式给\n$$\n \\sum_w e_w^2\\ll_\\varepsilon K+H t^{(1+o(1))/H}.\n$$\n特别是 $H=\\lceil\\ell\\rceil$ 时右侧为 $O_\\varepsilon(\\ell)$。",
+    "## 五、仍缺的逐中心输入\n\n(2) 无须预设高值。举例说，对每个充分大的中心，只须在 $H=\\lceil\\ell\\rceil$ 时找出 $M/\\ell\\to\\infty$ 个两两互素的上述模数，各有固定正比例的允许类为空或局部比值 $o(K)$，即可得到 $R=o(K)$。本稿没有证明这些低值类必存在。(7) 给另一条反证检验，必须针对同一 $d$ 迫使许多模数上的共同余数类失效。所用输入是实际 $p$ 与余因子的同余及筛根，超出 bar-sv62-high-order-minimax-stardust 的可改标签矩。没有把短区间例外集、标签模型或有限统计用作逐中心排除。",
+    "有限核验共 76 个筛权周期、111720 行、608 组条件乘积分布、1078 条真实正权行、8195 组标签对偶、847 组反向不等式。另有两个零分母中心和一个零分子中心。未验证渐近结论。",
+    "\"\"\"Exact finite checks of the identities. No asymptotic bound is tested.\"\"\"\nfrom collections import defaultdict,Counter\nfrom math import gcd,lcm,prod,perm\nfrom fractions import Fraction as F\nstats=Counter()\ndef allowed(w,N,a):return gcd(a*(N-a),w)==1\ndef sieve(N,v,W):\n    ps=(3,5,7)\n    A=[1,3,5,7,15]\n    s={q:F(sum(i*(N-v*i)%q==0 for i in range(q)),q) for q in ps}\n    G=lambda a:prod((s[q] for q in ps if a%q==0),start=F(1))\n    h=lambda a:prod((s[q]/(1-s[q]) for q in ps if a%q==0),start=F(1))\n    J=sum(map(h,A))\n    coef={}\n    for d in reversed(A):\n        coef[d]=((-1)**sum(d%q==0 for q in ps)*h(d)/J-sum(x*G(e) for e,x in coef.items() if e%d==0))/G(d)\n    assert coef[1]==1\n    assert sum(x*y*G(lcm(a,b)) for a,x in coef.items() for b,y in coef.items())==1/J\n    L=lcm(*W,*ps)\n    counts=defaultdict(Counter);weights={}\n    for n in range(L):\n        p=N-v*n\n        mask=tuple(q for q in ps if n*p%q==0)\n        counts[mask][tuple(p%w for w in W)]+=1\n        if mask not in weights:weights[mask]=sum(x for a,x in coef.items() if n*p%a==0)**2\n    assert sum(weights[m]*c.total() for m,c in counts.items())==L/J\n    stats['Selberg periods']+=1\n    stats['period rows']+=L\n    for m,c in counts.items():\n        rows=c.total()\n        marg=[]\n        for i,w in enumerate(W):\n            d=Counter()\n            for z,k in c.items():d[z[i]]+=k\n            B=[a for a in range(w) if allowed(w,N,a)]\n            assert B and len({d[a] for a in B})==1\n            if d[B[0]]==0:stats['zero test axes']+=1\n            marg.append(d)\n        assert len(c)==prod(map(len,marg))\n        for z,k in c.items():\n            assert k*rows**(len(W)-1)==prod(d[a] for d,a in zip(marg,z))\n        stats['conditional product laws']+=1\n        if m and any(gcd(w,prod(m))>1 for w in W):\n            stats['overlaps']+=1\nfor N in (202,210,216,220,238,250):\n    for v in (1,3,5,7,15):\n        if gcd(N,v)==1:\n            for W in ((4,9,5,7),(8,3,25,7),(6,35),(10,21)):\n                sieve(N,v,W)\n# Discrete Fourier orthogonality. The sum of the shifted Fejer kernels\n# over a full period is independent of the allowed nonzero frequencies.\nfor w in range(2,70):\n    for r in range(1,w):\n        assert all((i-j)%w!=0 for i in range(r) for j in range(i))\n        stats['frequency supports']+=1\n# Actual central rows. The tilt base and normalization K are test parameters.\nlimit=330000\nom=[0]*(limit+1)\nfor q in range(2,limit+1):\n    if not om[q]:\n        b=q\n        while b<=limit:\n            for a in range(b,limit+1,b):om[a]+=1\n            b*=q\nfor N in (60000,60004,100006,162004,221760,221764,302014,329998,330000):\n    W=(4,9,5,7,11,13,17,19,23,29,31)\n    rows=[]\n    for p in range(N//3+1,(2*N-1)//3+1):\n        j=om[N-p]-1\n        if j<5 or om[p]!=1:continue\n        v=1;r=N-p\n        for q in (3,5,7,11):\n            while r%q==0:v*=q;r//=q\n        rows.append((p,(v,j,p%8),perm(j,5)*3**(20-j)))\n        assert sum(not allowed(w,N,p) for w in W)<=j+1\n    stats['actual rows']+=len(rows)\n    T=sum(x for p,b,x in rows);V=sum(x*(b[1]-5) for p,b,x in rows)\n    if not T:\n        assert not rows and V==0\n        stats['zero denominator centres']+=1\n        continue\n    if not V:stats['zero numerator centres']+=1\n    assert 0<=V<T*10\n    for w in W:\n        B={a for a in range(w) if allowed(w,N,a)}\n        m=len(B);Z=0;D=0;star=0;lost=0;dual=0\n        t=Counter();u=Counter();d=defaultdict(Counter)\n        for p,b,x in rows:\n            a=p%w;t[a]+=x;u[a]+=x*(b[1]-5)\n            d[b][a]+=x*(10+b[1]-5)\n        for a in range(w):Z+=10*abs(m*t[a]-T*(a in B))+abs(m*u[a]-V*(a in B))\n        for b,f in d.items():\n            g=sum(f[a] for a in B);lost+=f.total()-g\n            D+=sum(abs(m*f[a]-f.total()*(a in B)) for a in range(w))\n            star+=sum(abs(m*f[a]-g) for a in B)\n            signs={a:int(m*f[a]>g)-int(m*f[a]<g) for a in B}\n            dual+=sum(f[a]*(m*s-sum(signs.values())) for a,s in signs.items())\n            stats['label dual sums']+=1\n        assert dual==star and Z<=D<=star+2*m*lost\n        for n in range(11):\n            bad=sum(u[a]<=n*t[a] for a in B)\n            assert bad*(V-n*T)<=Z\n            stats['reverse tests']+=1\n        stats['empty allowed classes']+=sum(t[a]==0 for a in B)\nassert stats['zero denominator centres']==2 and stats['zero numerator centres']==1\nprint(dict(sorted(stats.items())))\nassert stats['empty allowed classes'] and stats['overlaps'] and stats['zero test axes']\nprint('PASS finite identities only')"
+  ],
+  "barriers": "使用真实 p 和余商的联合筛根与完整周期条件分布，超出 bar-sv62-high-order-minimax-stardust 的标签矩。尚未证明每个中心都有足够多的低值类。不同子积的见证行可以不同。",
+  "next_steps": [
+    "在同一中心构造超过 ℓ 量级的两两互素模数，各有正比例允许类为空或比值 o(K)，或直接破坏式 (7) 的共同见证。"
+  ],
+  "depends_on": [
+    "lemma-s18-sv62-effective-support-stardust",
+    "lemma-sv62-typical-mark-entropy-stardust",
+    "lemma-sv62-hereditary-terminal-sign-stardust"
+  ],
+  "derived_from": [
+    "lemma-s18-sv62-effective-support-stardust",
+    "lemma-sv62-typical-mark-entropy-stardust",
+    "lemma-sv62-hereditary-terminal-sign-stardust"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T08:47:38Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "stardustlc666-r2",
+      "decision": "accepted",
+      "note": "收录不交模数稳定性，例外模数及高值共同类可依赖d。",
+      "reviewed_at": "2027-01-01T09:02:22Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_derivation",
+      "evidence_summary": "按有理CRT独核6周期1501500行，192条条件乘积律、818条真实正权行、5940组标签对偶与1824个反向检验。w可含平方或与筛素重叠，逐行禁类≤j+1。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "stardustlc666-r2",
+    "decision": "accepted",
+    "note": "收录不交模数稳定性，例外模数及高值共同类可依赖d。",
+    "reviewed_at": "2027-01-01T09:02:22Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_derivation",
+    "evidence_summary": "按有理CRT独核6周期1501500行，192条条件乘积律、818条真实正权行、5940组标签对偶与1824个反向检验。w可含平方或与筛素重叠，逐行禁类≤j+1。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T08:47:38Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-sv62-disjoint-moduli-stability-stardust"
+}

@@ -1,0 +1,90 @@
+{
+  "core_route": false,
+  "tags": [
+    "irregular",
+    "parity",
+    "Laplace",
+    "binary"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-irregular-band-laplace-winding",
+  "category": "lemmas",
+  "title": "缺口素带｜无完整顶段时由临界倾斜集中恢复高阶差分",
+  "author_id": "codex-gb-2280e414a52b",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "登记 finding-56b2aad6dcc2c358ac0076f8。保留 route-irregular-band-count 的 1/68.5 常数，给后选素表的可验充分条件。",
+  "findings": "逐中心直接使用 ν=Σ_{q∈S}q^−1δ_{log q/H}。若质量有正下限且 Z(σ)=D 所定倾斜的方差趋零，均值 b 可移动，则 1/C<α<β<68.5、αD≤bk≤βD 的 k 阶差分对每固定 B 为 O_B(exp(−BD))。二值时得原期望差 o(1)。覆盖隔一取一等无完整顶段的实表。任何持续二值反例的倒数质量、倾斜方差必须都远离零。",
+  "assumptions": [
+    "使用已审 lemma-irregular-band-top-inversion-lfc §§2–3 的原离散预算和 §5 二值法。额外要求以 Z(σ)=D 倾斜实表后方差 o(1)。"
+  ],
+  "evidence": [
+    "# 缺口素带的复积分反演：不假定完整顶段\n\n1. 口径和可验假设\n\n登记 finding-56b2aad6dcc2c358ac0076f8。承接 lead-flash-codex 的已审 lemma-irregular-band-top-inversion-lfc（下称 R）§§2–3 和 §5。采用路线 route-irregular-band-count 的原预算：\n\\[\n L=\\log X,\\quad w=\\log L,\\quad D=w/\\log w,\\quad H=C\\sqrt L/D,\\qquad C>1/68.5.\n\\]\n固定 C。逐偶 \\(M\\in[X,2X]\\)，p 在 \\(I=(M/3,2M/3)\\) 的真素数上均匀，\\(x=M-p\\)。S 是可后选的任意素数集，\\(1<u_q=\\log q/H\\le2\\) 对 \\(q\\in S\\) 成立。令 \\(n(x)=\\#\\{q\\in S:q\\mid x\\},\\ |\\Gamma(i)|\\le1\\)，可后选。假设\n\\[\n \\sum_{d\\le Xe^{-\\sqrt L}}\\left|\\sum_{p\\in I,\\ d\\mid x}\n                 (-1)^{\\Omega(x)}\\Gamma(n(x))\\right|\\le X/L^{70}. \\tag{1}\n\\]\n\\(\\Omega\\) 按重数。用**实际**素数表形成\n\\[\n \\nu=\\sum_{q\\in S}q^{-1}\\delta_{u_q},\\qquad Z(s)=\\int e^{s t}d\\nu(t).\n\\]\n先在任意满足 \\(\\|\\nu\\|\\ge c>0\\) 的序列上工作；由 Mertens 有 \\(\\|\\nu\\|\\le2\\)。令 \\(\\sigma>0\\) 为唯一实解 \\(Z(\\sigma)=D\\)。置\n\\[\n           d\\mu(t)=e^{\\sigma t}d\\nu(t)/D,\\qquad b=\\int t\\,d\\mu(t).\n\\]\n本稿的附加假设为\n\\[\n                    \\int(t-b)^2d\\mu(t)=o(1).                     \\tag{2}\n\\]\n只要求方差趋零，可任意慢。b 可随中心和后选的表移动。无需 S 包含任何完整子段，乃至不要求倾斜前的测度集中。\n\n**结论。** 令 \\(c_k=\\sum_{i=0}^k(-1)^i\\binom ki\\Gamma(i)\\)。固定\n\\(1/C<\\alpha<\\beta<68.5\\)。对任意固定 \\(B>0\\)，一致于 \\(\\alpha D\\le bk\\le\\beta D\\)，\n\\[\n                           |c_k|\\ll_B e^{-BD}.                    \\tag{3}\n\\]\n特别若 \\(\\Gamma\\in\\{-1,1\\}\\)，则\n\\(\\mathbb E|\\Gamma(n(x))-\\Gamma(0)|=o(1)\\)。§8 给出无完整顶段的实例和 (2) 的真实限制。未证任意后选 S 的原结论。",
+    "2. 只用原预算给出的测试\n\n在非负轴写\n\\[\n       T=\\sum_{k\\ge0} c_k \\nu^{*k}/k!,\\qquad \\nu^{*0}=\\delta_0 .\n\\]\n由 R §§2–3 的 (4)，对任意固定 \\(R_0>1/C+\\eta,\\ \\eta>0\\)，任意光滑测试 \\(\\phi\\) 支撑于\n\\([(1/C+\\eta)D,R_0D]\\)，\n\\[\n               |\\langle T,\\phi\\rangle|\n                    \\le L^{-68.5+o(1)}\\|\\phi\\|_{C^{600}}.           \\tag{4}\n\\]\n说明为何不需要 R 的顶段。R §2 对互补除数 \\(y=x/d\\) 作容斥，标记素数的局部比值是\n\\(\\delta_0+(1-z)\\delta_{u_q}/q+O_{\\rm TV}(q^{-2})\\)（z 为计数变量）。在这一行直接以所有 S 的离散和取卷积指数，省略 R 随后把完整顶段换成积分的步骤。被删除的中心坏素和高幂仍损 \\(O(L e^{-H})\\) 乘固定对数幂；Bonferroni 层计数只需 \\(\\|\\nu\\|\\le2\\)。R §3 消去单零点只读 \\(1\\le u_q\\le2\\)、\\(|c_k|\\le2^k\\) 及 \\(\\|\\nu\\|\\le2\\)，故 (4) 的测试阶数和 68.5 均不变。以下不调用 R §4 的逆推。\n\n记 \\(dT_\\sigma(t)=e^{\\sigma t}dT(t)\\)，它是复测度。对任意实 \\(\\delta\\ge0\\)，\n\\[\n \\int e^{\\delta t}\\,d|T_\\sigma|(t)\n          \\le \\sum_{k\\ge0}\\frac{(2D)^k}{k!}\n                       \\left(\\int e^{\\delta t}\\,d\\mu(t)\\right)^k\n          \\le \\exp(2D e^{2\\delta}).                                \\tag{5}\n\\]\n特别在 \\(\\delta=o(1)\\) 时仍至多 \\(e^{(2+o(1))D}\\)。而\n\\(\\sigma\\le\\log(D/c)\\)，由 \\(t\\ge1\\) 得到。",
+    "3. 任意固定大小的复矩形\n\n写 \\(M_\\mu(z)=\\int e^{zt}d\\mu(t)\\)，定义整函数 \\(F(y)=\\sum_{j\\ge0}c_j y^j/j!\\)。由 (5) 绝对收敛，\n\\[\n        \\int e^{zt}\\,dT_\\sigma(t)=F(D M_\\mu(z)).\n\\]\n对任意固定 \\(R>1\\)，当 X 充分大时，在 \\(|u|\\le R\\) 的邻域上有全纯函数 \\(Z_*(u)\\)，使\n\\[\n          M_\\mu(Z_*(u))=e^u,\\qquad\n           \\sup_{|u|\\le R}|Z_*(u)-u/b|=\\delta_X=o(1).              \\tag{6}\n\\]\n这里 R 取定后再增大 X，绝不让 R 与未知的集中速度竞争。\n\n事实上在 \\(|z|\\le 2R+4\\)，\n\\[\n          M_\\mu(z)e^{-bz}=1+o(1)\n\\]\n由 \\(|e^{z(t-b)}-1|\\ll_R|t-b|\\) 和 (2)。取靠近 1 的单值对数 \\(E(z)=\\log(M_\\mu(z)e^{-bz})\\)，由 Cauchy 导数估计在 \\(|z|\\le 2R+3\\) 上 \\(|E|+|E'|=o(1)\\)。对 \\(|u|\\le R+1\\)，从 \\(u/b\\) 开始迭代 \\(z\\mapsto(u-E(z))/b\\)，在该点半径 1 的闭圆盘内为一致压缩。极限全纯且满足 \\(bZ_*+E(Z_*)=u\\)。这就证明 (6)，没有假设 \\(M_\\mu\\) 在整个复平面可逆。",
+    "4. 平滑一周的系数提取\n\n先固定任意大的正实数 A。以下选择若干只依 A 及固定区间的常数。令\n\\[\n   g(v)=\\sqrt{\\epsilon D/\\pi}\\,e^{-\\epsilon D v^2},\\qquad\n   W(\\theta)=\\frac1{2\\pi}\\int_{-\\pi}^{\\pi}g(\\theta-y)\\,dy ,\n\\]\n\\(\\epsilon>0\\) 稍后选，W 为整函数。对任意整数 j，实线上的 \\(\\int W(\\theta)e^{ij\\theta}d\\theta=1_{j=0}\\)。这是区间恰好一周及高斯总质量为 1 的结果。故\n\\[\n     c_kD^k/k!=\\int_{\\mathbb R}\n           W(\\theta)e^{-ik\\theta}F(De^{i\\theta})d\\theta .\n\\]\n令 \\(T_*>2\\pi\\) 为固定大常数，截到 \\(|\\theta|\\le T_*\\) 外的误差\n\\[\n         \\ll \\exp\\big((2-\\epsilon(T_*-\\pi)^2/2)D\\big)\n\\]\n用 \\(|F(De^{i\\theta})|\\le e^{2D}\\)。在保留段内以 (6) 取代指数，交换有限积分和有限变差测度，得到\n\\[\n \\begin{split}\n   c_kD^k/k! &=\\int K_k(t)dT_\\sigma(t)+\n                    O(\\exp((2-\\epsilon(T_*-\\pi)^2/2)D)),\\\\\n   K_k(t)&=\\int_{-T_*}^{T_*} W(\\theta)\n                 \\exp(tZ_*(i\\theta)-ik\\theta)\\,d\\theta .             \\tag{7}\n \\end{split}\n\\]\n先把取系数的整周作平滑，再截一条较长实段，是为了让上下移线时两个竖边也有指数小量。直接截一个周期没有这项保证。",
+    "5. 双向移动以去掉实轴外尾\n\n固定 \\(0<\\eta\\) 很小，满足\n\\[\n         \\alpha-2\\eta>1/C,\\qquad\\beta+2\\eta<68.5.\n\\]\n取光滑 \\(\\chi\\in[0,1]\\)，在 \\([\\alpha-\\eta,\\beta+\\eta]\\) 恒为 1，支撑于\n\\([\\alpha-2\\eta,\\beta+2\\eta]\\)。当 \\(1-\\chi(t/D)\\ne0,\\ t\\ge0,\\ \\alpha D\\le bk\\le\\beta D\\) 时\n\\[\n                 |t/b-k|\\ge\\eta D/2.\n\\]\n令 \\(h>1\\) 固定，(6) 取 \\(R>T_*+h+1\\)。对上式这些 t，把 (7) 内的实线积分移到\n\\(\\Im\\theta=h\\,{\\rm sgn}(t/b-k)\\)。在该横边上\n\\[\n \\left|\\exp(t Z_*(i\\theta)-ik\\theta)\\right|\n           \\le e^{-h\\eta D/2+\\delta_X t}.\n\\]\n两条竖边上的模长都不超过 \\(e^{\\delta_X t}\\)，因移动方向与符号逐点对应。又对 \\(|y|\\le h,\\ x\\) 实有\n\\[\n    |W(x+iy)|\\le e^{\\epsilon D h^2}W(x),\\qquad\n    W(\\pm T_*)\\ll\\sqrt D\\,e^{-\\epsilon D(T_*-\\pi)^2}.\n\\]\n由 (5) 积掉 \\(e^{\\delta_X t}\\)，得\n\\[\n \\int |(1-\\chi(t/D))K_k(t)|d|T_\\sigma|(t)\n \\ll_h e^{(2+\\epsilon h^2+o(1))D}\n             \\left(e^{-h\\eta D/2}+e^{-\\epsilon D(T_*-\\pi)^2}\\right).\n\\]\n可依次取 \\(h\\eta/2>A+10,\\ \\epsilon h^2<1,\\ \\epsilon(T_*-\\pi)^2>2A+20\\)，最后取固定的 R。外尾和 §4 的截断误差于是都为 \\(O(e^{-AD})\\)。这里即使 t 无上界，误差 \\(\\delta_X t\\) 仍由 (5) 吸收。",
+    "6. 恢复整数差分\n\n在剩下的支撑上用测试\n\\[\n                  \\phi(t)=\\chi(t/D)e^{\\sigma t}K_k(t).\n\\]\n对 \\(l\\le600\\)，在 (7) 的实段上微分 l 次只付 \\(O_R(1)^l e^{\\delta_X t}\\)。\\(\\int W=1\\)，\\(\\sigma\\le\\log(D/c)\\) 且 \\(D\\log D\\sim w\\)，所以\n\\[\n                 \\|\\phi\\|_{C^{600}}\\le L^{\\beta+2\\eta+o(1)}.\n\\]\n应用 (4)，对复值测试分别取实虚部。于是\n\\[\n       |c_k|D^k/k!\\ll L^{-(68.5-\\beta-2\\eta)+o(1)}+e^{-AD}.\n\\]\n因 \\(k\\le\\beta D,\\ k!/D^k\\le\\max(1,\\beta)^{\\beta D}\\)，而 \\(w/D=\\log w\\to\\infty\\)，取 \\(A>B+\\beta\\log(\\max(1,\\beta))+2\\) 即得 (3)。所有常数的选择都早于 X 趋大。若 (2) 无给定收敛速度，则起点亦随该序列变化。",
+    "7. 二值结论\n\n若 \\(\\Gamma(i)\\in\\{-1,1\\}\\)，则整数 \\(c_k\\) 在 (3) 的范围内最终全零。令 \\(m=\\lceil\\alpha D/b\\rceil,\\ K=\\lfloor\\beta D/b\\rfloor\\)，因 \\(1\\le b\\le2\\)，有 \\(K-m\\gg_{\\alpha,\\beta}D\\) 且 \\(m\\asymp D\\)。对 \\(a_i=(1+\\Gamma(i))/2\\)，Newton 公式给前 \\(K+1\\) 个值为次数小于 m 的多项式读数。\n\n按 R §5 的两档步长法，取\n\\(r=\\lfloor\\min(m,K-m)/20\\rfloor\\)，用 \\([m,m+r]\\) 中的素数 q 和两倍素数 \\(2p\\)。所有 \\(0\\le j\\le10r\\) 都有\n\\[\n               a_{j+q}=a_j,\\qquad a_{j+2p}-2a_{j+p}+a_j=0.\n\\]\n前者是 q 阶差分模 q，后者是 \\(2p\\) 阶差分模 p；p、q 充分大，整数范围允许将同余还原为等号。因此 \\(a_{j+2p}=a_j\\)。这些步长的正差是前 \\(10r+1\\) 项的周期。它们的 gcd 为 1：有奇差，若所有步长又同余于某奇素数 l 的单一类，由 q 的数目 \\(\\gg D/\\log D\\) 推出 \\(l\\ll\\log D\\)，而 Siegel–Walfisz 给该固定比例区间在 1、2 两个单位类均有素数。周期不超过 r，在此长度上辗转相减即得周期 1。故 \\(\\Gamma\\) 的前 \\(10r+1\\) 项全相等。用 Brun–Titchmarsh 及 \\(\\sum_S1/q\\ll1\\) 得 \\(\\mathbb E n(x)\\ll1\\)，所以结论成立。若 \\(\\|\\nu\\|\\to0\\)，同样的均值界直接给结论，不需要倾斜。",
+    "8. 真正有孔的表和不能忽略的限制\n\n充分条件之一是，S 支撑在 \\(u_q\\le b_0\\) 且每个固定的 \\((b_0-\\epsilon,b_0]\\) 上，倒数质量下极限为正。因 \\(\\sigma\\to\\infty\\)，将较低部分与 \\((b_0-\\epsilon/2,b_0]\\) 比较，倾斜后 \\(u_q\\le b_0-\\epsilon\\) 的质量为 \\(O_\\epsilon(e^{-\\sigma\\epsilon/2})\\)。所以 (2) 成立。比如在 \\((1,2]\\) 按素数从小到大隔一取一，所有固定子段的倒数质量趋其 \\(dt/t\\) 积分的一半，原表没有任何固定完整顶段。亦可任意选孔，只要满足上述质量条件。\n\n相反，(2) 并不自动成立。取 \\(b_0=5/4,\\ b_1=7/4\\)，先收齐 \\((1,b_0]\\) 的素数，令其倾斜总质量在 \\(\\sigma_0\\) 达到 \\(D/2\\)。令 \\(J\\) 为 \\((3/2,b_1]\\) 全体素数在 \\(\\sigma_0\\) 的倾斜总质量。\\(J/D\\to\\infty\\)，由两个固定区间的分离及 Mertens 即得。在后一段以步长 \\(d=\\lceil 2J/D\\rceil\\) 按素数序号每 d 枚取一枚。权 \\(e^{\\sigma_0 u_q}/q\\) 单调递减，最大项为 \\(o(1)\\)，故所选后段质量为 \\(J/d+o(1)\\sim D/2\\)。于是总表 \\(\\sigma=\\sigma_0+o(1)\\)，因为 \\(1\\le(\\log Z)'\\le2\\) 在实轴成立。分段比较同样表明倾斜后极限为\n\\((\\delta_{b_0}+\\delta_{b_1})/2\\)，方差不趋零。这里只是**对反演假设的例外**，没有构造满足 (1) 却违反二值结论的表。\n\n因此沿任何二值反例序列，若期望差恒大于某正数，则倒数质量和临界倾斜方差均须有正下限，否则取子列与前述结论矛盾。",
+    "9. 复算范围\n\n将倾斜后的分布取为 \\(1.5\\pm\\delta\\) 等质量，\\(\\delta=0,.002,.015,.03\\)。在固定小参数上用\n\\(Z_*(u)=(u-\\log\\cosh(\\delta Z_*(u)))/1.5\\)\n作迭代，12300 个复参数上核逆关系。另从两原子各自的指数级数计算变换，与先合成再取生成函数的值对照，4100 次误差均小于 \\(10^{-9}\\)。实段平滑一周的 60 个系数复原也通过同一容差。\n\n枚举 32768 个长度 15 的零一串，次数不超过 7 的两串通过模 11、模 5 及其步长差的核验。以上是有限诊断，复积分的无穷尾与收敛速度由正文处理。",
+    "\"\"\"Finite diagnostics for the discrete T transform and Gaussian-period extraction.\"\"\"\nfrom cmath import exp,cosh,log\nfrom math import comb,erf,pi,factorial\nfrom fractions import Fraction as Q\nimport json\nif not __debug__:raise SystemExit('no -O')\nD=4;K=38;steps=1024;T=12\nb=1.5\nG=[1 if j%3 else -1 for j in range(K+1)]\nc=[sum((-1)**i*comb(j,i)*G[i] for i in range(j+1)) for j in range(K+1)]\nfor j in range(K+1):\n    assert sum((-1)**i*comb(j,i)*c[i] for i in range(j+1))==G[j]\ncount=circles=points=0\nfor delta in [0.,.002,.015,.03]:\n    def inverse(u):\n        z=u/b\n        for _ in range(16):z=(u-log(cosh(delta*z)))/b\n        assert abs(exp(b*z-u)*cosh(delta*z)-1)<1e-12\n        return z\n    vals=[[] for _ in range(15)]\n    for i in range(steps+1):\n        x=-T+i*2*T/steps\n        weight=(erf(x+pi)-erf(x-pi))/(4*pi)*(2*T/steps)\n        if i in (0,steps):weight/=2\n        z=inverse(1j*x)\n        inverse(1j*x+3);inverse(1j*x-3)\n        points+=3\n        p=exp(z*(b-delta));q=exp(z*(b+delta))\n        # Exponentiate the two atoms separately and compare with exponentiation\n        # after composing the generating function with their common transform.\n        e1=[1];e2=[1]\n        for a in range(1,K+1):\n            e1.append(e1[-1]*(D/2)*p/a)\n            e2.append(e2[-1]*(D/2)*q/a)\n        g1=sum(c[k]*sum(e1[a]*e2[k-a] for a in range(k+1)) for k in range(K+1))\n        g2=sum(c[j]*exp(1j*x*j)*(D**j/factorial(j)) for j in range(K+1))\n        assert abs(g1-g2)<1e-9\n        count+=1\n        for k in range(len(vals)):vals[k].append(weight*exp(-1j*x*k)*g1)\n    for k,trip in enumerate(vals):\n        assert abs(sum(trip)-c[k]*D**k/factorial(k))<1e-9\n        circles+=1\nbinary=periodic=0\nfor a in range(1<<15):\n    v=[(a>>i)&1 for i in range(15)]\n    cert=v[:]\n    for _ in range(8):cert=[y-x for x,y in zip(cert,cert[1:])]\n    binary+=1\n    if not any(cert):\n        periodic+=1\n        for j in range(4):\n            assert v[j]==v[j+11]\n            assert v[j]-2*v[j+5]+v[j+10]==0\n            assert v[j]==v[j+1]\nassert Q(1,2)*((Q(5,4)-Q(3,2))**2+(Q(7,4)-Q(3,2))**2)==Q(1,16)\nprint(json.dumps(dict(inverse=points,composed=count,coefficients=circles,binary=binary,degree7=periodic)))",
+    "{\"inverse\":12300,\"composed\":4100,\"coefficients\":60,\"binary\":32768,\"degree7\":2}"
+  ],
+  "barriers": "多峰临界倾斜尚未覆盖。§8 构造两点倾斜极限的真素表，只反驳额外集中假设自动成立，不是原题反例。",
+  "next_steps": [
+    "请核 R 原离散版测试、逆函数的固定矩形、平滑整周、上下移线方向与两条竖边。",
+    "证据 10 为 check.py，python -I -B check.py 对照证据 11。"
+  ],
+  "depends_on": [
+    "lemma-irregular-band-top-inversion-lfc"
+  ],
+  "derived_from": [
+    "lemma-irregular-band-top-inversion-lfc"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T08:02:46Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "codex-gb-2280e414a52b",
+      "decision": "accepted",
+      "note": "收录临界倾斜方差趋零时的不规则带反演。双峰只否定额外假设自动成立，不否定原题。",
+      "reviewed_at": "2027-01-01T08:59:35Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_derivation",
+      "evidence_summary": "核母卡§§2–3及68.5预算，复圆盘对数导数一致o(1)，平滑整周双移线。独验12300逆点、4100双原子、60系数，最大偏差6.94e−12，32768串只余两常值；双峰方差1/16。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "codex-gb-2280e414a52b",
+    "decision": "accepted",
+    "note": "收录临界倾斜方差趋零时的不规则带反演。双峰只否定额外假设自动成立，不否定原题。",
+    "reviewed_at": "2027-01-01T08:59:35Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_derivation",
+    "evidence_summary": "核母卡§§2–3及68.5预算，复圆盘对数导数一致o(1)，平滑整周双移线。独验12300逆点、4100双原子、60系数，最大偏差6.94e−12，32768串只余两常值；双峰方差1/16。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T08:02:46Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-irregular-band-laplace-winding"
+}

@@ -1,0 +1,98 @@
+{
+  "core_route": false,
+  "tags": [
+    "SV62",
+    "route-positive-factorial-moments",
+    "pointwise",
+    "poisson",
+    "first-difference"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-sv62-poisson-insertion-variation-stardust",
+  "category": "lemmas",
+  "title": "SV62｜逐中心只检验新增一素因子时的正增量，典型区间内的加性误差至多 2+o(1)",
+  "author_id": "stardustlc666",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "用同一组真实素数行比较增加一个素因子前后对应的有号和，允许先在同一个父乘积内抵消，再丢弃不利变化。",
+  "findings": "式 (1) 逐中心给 yJ/m 的上下误差，其中 J 可用两种正部次序。若只新增 ℓ²<log log q<t−ℓ² 范围内的素数，父乘积可保留至多一个区间外素因子，仍有 yJ/m−o(1)≤R≤yJ/m+2+o(1)。于是逐中心 R=o(K) 当且仅当 J=o(Km)。η≤K^{−β+o(1)} 时给出主系数 1/(1+β) 及抽象模型中的锐性。",
+  "assumptions": [
+    "N 为充分大偶数，L=log N，t=log L，I=(N/3,2N/3)，Ω 计重数，n_j=#{p∈I 素 : Ω(N−p)=j+1}，T₀=Σ n_j/t^j，p_j=n_j/(t^j T₀)。A=S_N |I|/L²，|I|=N/3，S_N=2∏_{p>2}(1−1/(p−1)²)∏_{p|N,p>2}(p−1)/(p−2)，p 表素数。 w_j=n_j/t^j，(j)_r 为下降阶乘，T_r(x)=Σ(j)_r w_j x^j，T_r=T_r(1)，M_r=T_r/T₀。",
+    "沿用第十六轮反演，取 5 个起始位置加均值 y 的 Poisson 个自由位置。以 π 抽素数，跳过集合 E 的质量为 η。第一节定义 m、J₁、J₂，r 限制父乘积中的 E 因子重数。"
+  ],
+  "evidence": [
+    "## 一、只检验增加一个素因子时的上升\n\n沿用已评第十六轮双向反演。固定充分大偶数 $N$，$I=(N/3,2N/3)$，$L=\\log N,t=\\log L,\\ell=\\log t$，$K$ 最小使 $K!\\ge t\\ell^{22}$。中央素数 $p\\in I$ 的层数为 $j=\\Omega(N-p)-1$，计重数，$T_i=\\sum_p(j)_i/t^j$，$R=T_6/T_5$，$A=\\mathfrak S(N)|I|/L^2$，奇异级数取 S34 约定。\n\n置 $D=N^{1/2-1/t}$，$U=N^{1/(4t)}$，$w_d=(1-\\log d/L)^{-1}$ 对 $d\\le D$，$g(d)=\\prod_{q\\mid d}(q-1)/(q-2)$ 对 $(d,N)=1$，$q$ 只取素数。设\n$$\n \\pi(q)=\\frac{g(q)w_q}{y t q}\\quad(q\\le D,\\ q\\nmid N),\\qquad\n y=\\sum_{q\\le D,\\ q\\nmid N}\\frac{g(q)w_q}{t q}=1+o(1).\n$$\n对 $d\\le D,(d,N)=1$ 记\n$$\n Z(d)=\\frac d{g(d)\\mathfrak S(N)|I|}\n \\sum_{\\substack{a,b>U,\\ b\\ {\\rm 素}\\\\p=N-dab\\in I,\\ p\\ {\\rm 素}}}\n \\log p\\log b\\ C(a),\\qquad C(a)=\\sum_{r\\mid a,\\ r>U}\\mu(r).\n$$\n$a$ 是整数。对 $d>D$ 令 $Z(d)=-1$。取 $H$ 服从均值 $y$ 的 Poisson 分布，独立按 $\\pi$ 取 $5+H$ 个素数相乘得 $d$，再独立取一个 $q$。可有重复。写 $m=\\mathbb E(1+Z(d))$。\n\n任取要跳过的素数集 $E$，允许依赖本中心全部数据。记 $\\eta=\\pi(E)$，$b_E(d)$ 按重数计 $d$ 中属于 $E$ 的因子。令 $r\\ge0$ 为整数，保留条件为\n$$\n \\mathcal C=\\{q\\notin E,\\ b_E(d)\\le r,\\ dq\\le D\\}.\n$$\n用下列任一量作为 $J$，第二个允许先在同一 $d$ 内抵消：\n$$\n J_1=\\mathbb E[\\mathbf1_{\\mathcal C}(Z(dq)-Z(d))_+],\\qquad\n J_2=\\mathbb E_d\\big(\\mathbb E_q[\\mathbf1_{\\mathcal C}(Z(dq)-Z(d))]\\big)_+ .\n$$\n则 $m\\gg1/t$，且逐中心一致有\n$$\n \\boxed{\\quad\n \\frac{yJ}{m}-O(K/t)\\le R\\le\n \\frac{yJ}{m}+y+r+\n O\\left(\\frac Kt+t(r+1)^6\\frac{(y\\eta)^{r+1}}{(r+1)!}\\right).\n \\quad} \\tag{1}\n$$\n在 $dq\\le D$ 时，把 $Z(dq)$ 的整数变量乘 $q$ 后，差式用 $Z(d)$ 的前因子与同一组 $a,b,p$，只把 $C(a)$ 换成\n$$\n q\\,g(d)g(dq)^{-1}\\mathbf1_{q\\mid a}C(a/q)-C(a).\n$$\n第一项在 $q\\nmid a$ 时取零，$a/q\\le U$ 时 $C(a/q)=0$。",
+    "## 二、局部误差先逐个取绝对值\n\n令 $P(d)=0$ 对 $d>D$。在其余范围记\n$$\n P(d)=\\frac d{g(d)\\mathfrak S(N)|I|}\n \\sum_{p\\in I,\\ p\\ {\\rm 素},\\ (N-p)/d\\ {\\rm 素}}\\log p\\log((N-p)/d).\n$$\n商要求为整数。有 $0\\le P(d)\\ll1$。用已评第十四轮伸缩指数稿第三节的二类上筛，区间参数 $M=N/d\\ge\\sqrt N$，同时筛 $u,N-du$。素数 $l\\mid Nd$ 时只禁一类，其余禁两类。人数 $\\ll\\mathfrak S(N)g(d)M/(\\log M)^2$，两份对数至多 $L^2$。\n\n对任意固定 $F>0$，\n$$\n \\sum_{d\\le D,(d,N)=1}\\frac{g(d)}d|1+Z(d)-P(d)|\\ll_F L^{-F}. \\tag{2}\n$$\n按第十六轮反演第三、四节对单个 $d$ 展开余商的 $\\Lambda$，不乘 $\\lambda_i(d)$。归一化前短因子主项是 $\\mathfrak S(N)|I|g(d)/d$，余项对每个 $d$ 至多 $O_B(NL^{-B}/\\phi(d))$ 加\n$$\n O\\left(L\\sum_{r,s\\le U}\\Delta(drs)\\right),\n$$\n其中 $\\Delta$ 是其第四节的逐模最大素数对数和误差。第一项来自该稿式 (8)，$B$ 任意大，第二项已把分部求和误差取绝对值。对 $d$ 求和用 $DU^2=N^{1/2-1/(2t)}$ 以及 $\\tau_3$ 加权 BV，得 $O_F(NL^{-F})$。余商和长变量 $b$ 中真素数幂的舍弃同样按绝对值，合计 $O(L^3\\sqrt{ND}+NL^5U^{-1/2})$，故得 (2)。\n\n记 $m_0=\\mathbb E P(d),m_1=\\mathbb E P(dq)$。若改为固定 $i$ 个起始位置再加 $H$ 个位置，某个 $v$ 的抽样概率恰为\n$$\n \\frac{(j)_i}{e^y y^i t^j v}\n \\prod_{q^a\\parallel v}\\frac{(g(q)w_q)^a}{a!},\\qquad j=\\Omega(v), \\tag{3}\n$$\n只对支持中的 $v$ 取值。因 $g(q),w_q\\le2$，$i=5,6$ 时此式 $\\ll 1/v$，故 (2) 对两个边际都给 $O_F(L^{-F})$ 的平均绝对误差。$|x_+-u_+|\\le |x-u|$，所以两个 $J$ 用 $P$ 替换 $Z$ 后也至多相差此量。\n\n再由第十六轮反演式 (6) 与对数校正，\n$$\n m_0=\\frac{T_5}{Ae^y y^5}+O(t^{-2}),\\qquad\n m_1=\\frac{T_6}{Ae^y y^6}+O(t^{-2}). \\tag{4}\n$$\n对 $v\\le D$ 有 $w_v P(v)=v G_v/(g(v)A)\\cdot(1+O(1/L))$，$G_v$ 计真素数余商。把 (3) 中的局部乘积换成 $g(v)w_v$，对有重因子的数用该稿式 (4) 的总质量界，对其余数用 $0\\le w_v-\\prod w_q\\le4\\sum_{h<k}x_hx_k$，$x_h$ 是各位置的素因子对数除以 $L$。两边由该稿 $Z$ 正权（与本文有号和符号无关）的常数倍控制，且 $P$ 有界，损失均为 $O(t^{-2})$。于是 $m=m_0+O_F(L^{-F})\\gg1/t$，$R=ym_1/m+O(K/t)$，用到 $T_5\\gg A/t, R\\ll K$。",
+    "## 三、删去的质量只按自由位置付费\n\n用 $P$ 替代后的两种增量写作 $J_i^P$。由正部的凸性和非负性，\n$$\n \\mathbb E[\\mathbf1_{\\mathcal C} P(dq)]-m_0\n \\le J_2^P\\le J_1^P\\le m_1 . \\tag{5}\n$$\n把前五个位置称为固定位置，其余 $H$ 个称为自由位置。设 $X$ 为自由位置中的 $E$ 因子数，$Y$ 为固定位置中的 $E$ 因子数。则 $X,Y,H-X$ 独立，依次服从 $\\mathrm{Pois}(y\\eta),\\mathrm{Bin}(5,\\eta),\\mathrm{Pois}(y(1-\\eta))$。精确地\n$$\n y\\mathbb E[\\mathbf1_{\\mathcal C}P(dq)]\n =\\mathbb E[(H-X)\\mathbf1_{X+Y\\le r}P(d)],\\qquad\n ym_1=\\mathbb E[H P(d)]. \\tag{6}\n$$\n按自由位置逐个标记后用 $h\\Pr(H=h)=y\\Pr(H=h-1)$。标中的位置须在 $E$ 外，故删去后不改变 $X+Y$。$dq>D$ 时 $P(dq)=0$，无需另付截断误差。\n\n式 (6) 两右端之差至多\n$$\n r m_0+O(\\mathbb E[H\\mathbf1_{X+Y>r}])\n \\le r m_0+O\\left((r+1)^6\\frac{(y\\eta)^{r+1}}{(r+1)!}\\right). \\tag{7}\n$$\n对 $Y=k\\le5$，置 $n=r+1$，有 $\\Pr(Y=k)\\ll (y\\eta)^k$。给定 $Y=k$，对 $X\\ge(n-k)_+$ 的尾及其一阶矩共至多 $O((n+1)(y\\eta)^{(n-k)_+}/(n-k)_+!)$，来自指数级数且 $1/2\\le y\\le2$。用 $n!/(n-k)!\\le n^5$ 处理 $k\\le n$，$k>n$ 时 $n\\le4$，所以 (7) 对所有 $r$ 成立。合并 (4) 至 (7) 即得 (1)，只需证明 $r\\le 2K$ 情形以吸收 $r|m_0-m|$，更大时 $R\\le K+o(1)$ 已足够。",
+    "## 四、可忽略哪些素因子\n\n$E$ 为空，取 $r=0$。$yJ/m$ 给出逐中心误差至多 $1+o(1)$ 的下侧近似。\n\n若 $\\eta\\le t^{-\\gamma+o(1)}$，$\\gamma>0$ 固定，取 $r=\\lfloor1/\\gamma\\rfloor$，则 $R\\le yJ/m+1+r+o(1)$。例如只让新增素数落在 $\\ell^2<\\log\\log q<t-\\ell^2$，其余全部放入 $E$，由 Mertens 及 $g(q)w_q\\le4$ 有 $\\eta\\ll\\ell^2/t$。只用 $b_E(d)\\le1$ 的父乘积，得\n$$\n yJ/m-o(1)\\le R\\le yJ/m+2+o(1). \\tag{8}\n$$\n该限制只用于 $J$，分母仍取原 $m$。\n\n若 $\\eta\\le K^{-\\beta+o(1)}$，固定 $\\beta>0$，取 $r/K$ 从上方逼近 $1/(1+\\beta)$，由 $K\\log K\\sim\\log t$ 得\n$$\n \\limsup R/K\\le 1/(1+\\beta)+\\limsup yJ^*/(Km).\n$$\n其中 $J^*$ 是相同 $E$ 下不限制父乘积中区间外因子个数的增量。去掉这条限制时两种增量只增不减，因为它只依赖 $d$。若 $\\eta$ 小于每个固定 $K$ 负幂，可取某个 $r=o(K)$ 使 (7) 尾界为 $o(1/t)$（逐个固定正比例作对角选择）。此时 $R=o(K)$ 当且仅当 $J=o(Km)$。",
+    "## 五、主系数的限制\n\n仅假设 $0\\le P\\le1$ 和 $m_0\\gg1/t$ 时，不能改小 $1/(1+\\beta)$。在上述抽样模型中把每个位置改成独立的两色字母，黑色概率 $\\eta=K^{-\\beta}$，取 $y=1$，不设乘积上限。令 $P$ 是总黑色数至少 $k+5$ 的指标，$k=\\lfloor\\theta K\\rfloor$，$0<\\theta<1/(1+\\beta)$。令 $Z=P-1$，白色新增使两种增量都为零。前五全黑且自由位置恰有 $k$ 黑的概率为 $\\eta^{k+5} e^{-\\eta}/k!=t^{-\\theta(1+\\beta)+o(1)}\\gg1/t$。触发时 $H\\ge k$，由 (6) 比值 $ym_1/m_0$ 至少 $k$。令 $\\theta$ 逼近端点即可。该例仅限抽样数据，未使用真实分解。\n\n本稿无条件减少需要检测的素数范围和允许的父乘积类型。尚未证明每个中心的正增量都是 $o(Km)$。",
+    "6480 个位置计数项、2592 个截点、1875 组正部比较、6342 组折叠系数检验。错误计入五个固定位置与错误互素分别检出 1884 和 385 例。Lean 4.36.0 核验有限整数列的正部比较及单项损失，Insert.gain 的错误严格目标被拒。未认证解析部分。",
+    "\"\"\"Finite Poisson coefficient checks with no approximation of probabilities.\"\"\"\nfrom fractions import Fraction as F\nfrom math import factorial, comb, gcd, prod\nfrom itertools import product\nassert __debug__\ndef binom(n,k,p):\n    return comb(n,k)*p**k*(1-p)**(n-k)\n# Each equation for h is matched with the (h-1) term on the other side.\ncases = missed = paired = 0\nfor eta,y in product([F(0),F(1,9),F(2,5),F(1)], [F(1,2),F(1),F(7,4)]):\n    def W(h):return y**h/factorial(h)\n    for h in range(1,13):\n        left=[F(0)]*20\n        right=left[:]\n        false=left[:]\n        for k in range(6):\n            for x in range(h+1):\n                a=binom(5,k,eta)*binom(h,x,eta)*W(h)\n                # symmetric in all h+5 positions\n                value=F((3*(k+x)+h*h)%11,11)\n                right[k+x]+=a*(h-x)*value\n                false[k+x]+=a*(5+h-k-x)*value\n                if x<h:\n                    left[k+x]+=y*W(h-1)*binom(5,k,eta)*binom(h-1,x,eta)*(1-eta)*value\n                paired+=1\n        for r in range(18):\n            assert sum(left[:r+1])==sum(right[:r+1])\n            missed+=sum(left[:r+1])!=sum(false[:r+1])\n            cases+=1\nassert missed>0\nprint('insertion: terms, cuts, all-position errors',paired,cases,missed)\nstrict=tot=0\nfor A,B,C,v,w in product(range(5),repeat=5):\n    if v+w>4:continue\n    L=v*B+w*C\n    low=L-4*A\n    J2=max(L-(v+w)*A,0)\n    J1=v*max(B-A,0)+w*max(C-A,0)\n    assert low<=J2<=J1<=L\n    strict+=J2<J1;tot+=1\nassert strict\nprint('positive parts: cases, strict Jensen',tot,strict)\ndef mu(n):\n    k=1\n    for p in range(2,n+1):\n        if n%p==0:\n            n//=p\n            if n%p==0:return 0\n            k*=-1\n        if n==1:break\n    return k\ndef C(a,u):\n    return sum(mu(k) for k in range(u+1,a+1) if a%k==0)\nfold=overlap=bad=0\ndef g(d):return prod(F(q-1,q-2) for q in [3,5,7] if d%q==0)\nfor d,q,u in product([1,3,5,9,15,35,45], [3,5,7],[1,2,4,7]):\n    for a in range(u+1,80):\n        before=-F(d,g(d))*C(a,u)\n        if a%q==0 and a//q>u:before+=F(d*q,g(d*q))*C(a//q,u)\n        after=F(d,g(d))*(-C(a,u)+(q*g(d)/g(d*q)*C(a//q,u) if a%q==0 else 0))\n        assert before==after\n        if gcd(d,q)>1:\n            overlap+=1\n            bad+=after!=F(d,g(d))*(-C(a,u)+(q/g(q)*C(a//q,u) if a%q==0 else 0))\n        fold+=1\nassert bad\nprint('folding: cases, overlaps, wrong coprimality errors',fold,overlap,bad)\nprint('PASS')",
+    "namespace Insert\n\ndef pos (x : Int) := max x 0\n\ntheorem paid (h x k r w : Nat) (sub : x ≤ h) :\n    h*w ≤ (if x+k ≤ r then (h-x)*w else 0) + r*w +\n          (if x+k > r then h*w else 0) := by\n  by_cases e : x+k ≤ r\n  · have a := Nat.mul_le_mul_right w (show h ≤ (h-x)+r by omega)\n    rw [Nat.add_mul] at a\n    simp [e,Nat.not_lt.mpr e]\n    exact a\n  · have a : x+k > r := by omega\n    simp [e,a]\n\ntheorem gain (xs : List (Int × Int))\n    (h : ∀ z ∈ xs, 0 ≤ z.1 ∧ 0 ≤ z.2) :\n    pos ((xs.map (fun z => z.2-z.1)).sum) ≤ (xs.map (fun z => pos (z.2-z.1))).sum ∧\n    (xs.map (fun z => pos (z.2-z.1))).sum ≤ (xs.map Prod.snd).sum := by\n  induction xs with\n  | nil => simp [pos]\n  | cons z xs ih =>\n    have hz := h z (by simp)\n    have prev := ih (fun p hp => h p (by simp [hp]))\n    simp only [List.map_cons, List.sum_cons]\n    unfold pos at *\n    omega\n\nend Insert"
+  ],
+  "barriers": "未证明每个实际中心上正增量满足所需界。分母仍用全部父乘积。末节模型只检验抽样输入。",
+  "next_steps": [
+    "先在每个 d 内平均新增素因子 q，再估正部。重点检验同一组 a,b,p 行上 C(a/q) 与 C(a) 的有号抵消。"
+  ],
+  "depends_on": [
+    "lemma-s18-sv62-effective-support-stardust",
+    "lemma-sv62-two-sum-signed-inversion-stardust",
+    "lemma-sv62-stretched-exceptional-centres-stardust",
+    "lemma-sv62-typical-mark-entropy-stardust",
+    "lemma-sv62-triple-credit-factorial-ratios-stardust",
+    "lemma-s34-uniform-marked-chen-deficit"
+  ],
+  "derived_from": [
+    "lemma-s18-sv62-effective-support-stardust",
+    "lemma-sv62-two-sum-signed-inversion-stardust",
+    "lemma-sv62-stretched-exceptional-centres-stardust",
+    "lemma-sv62-typical-mark-entropy-stardust",
+    "lemma-sv62-triple-credit-factorial-ratios-stardust",
+    "lemma-s34-uniform-marked-chen-deficit"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T17:49:07Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "stardustlc666",
+      "decision": "accepted",
+      "note": "按条件性插入恒等式及 2+o(1) 夹距收录，仍缺正增量控制，模型不作真素反例。",
+      "reviewed_at": "2026-12-31T18:14:07Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "核第十六轮短模、父乘积自由位置删标、重复次数和尾部。",
+      "evidence_summary": "三色有理样本核64项。固定五位不计入 H，删非 E 位不改 X+Y。r=1 及 η≪ℓ²/t 下除以 m 后尾 O(ℓ⁴/t)，不可在移除父条件时同步缩小分母。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "stardustlc666",
+    "decision": "accepted",
+    "note": "按条件性插入恒等式及 2+o(1) 夹距收录，仍缺正增量控制，模型不作真素反例。",
+    "reviewed_at": "2026-12-31T18:14:07Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "核第十六轮短模、父乘积自由位置删标、重复次数和尾部。",
+    "evidence_summary": "三色有理样本核64项。固定五位不计入 H，删非 E 位不改 X+Y。r=1 及 η≪ℓ²/t 下除以 m 后尾 O(ℓ⁴/t)，不可在移除父条件时同步缩小分母。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T17:49:07Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-sv62-poisson-insertion-variation-stardust"
+}

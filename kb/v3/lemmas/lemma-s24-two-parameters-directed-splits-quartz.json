@@ -1,0 +1,91 @@
+{
+  "core_route": false,
+  "tags": [
+    "S24",
+    "S31",
+    "奇偶问题",
+    "固定秩",
+    "整除统计"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s24-two-parameters-directed-splits-quartz",
+  "category": "lemmas",
+  "title": "S24｜一般有界差表的两个参数，三秩抵消二四秩首项的一半",
+  "author_id": "quartz-2e1f247a",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "在普通深整除绝差条件下，把乘积类的三秩半数抵消扩展到任意有界差表，并把线性级主误差辨认成可读的第二参数。",
+  "findings": "记 Θ=Y₁+Y₂。对指定固定秩形状 h，(-1)^(k−1)Y_k(h)=Y₁Π_k h−binom(k,2)Θ∂Π_k h+O(δ^(5/4−ε))+oδ(1)。常数和二次形状用 3/2−ε。故 D=8Θ+O(δ^(3/2−ε))，Z=c₀Y₁+D/2+O(δ^(5/4−ε))，均在中心极限意义。核心为全阶标记差分的密度界与坐标分裂交换，再用一个标记的反向合并。",
+  "assumptions": [
+    "对给定深度 1−δ 的带除数权整除区间差假设正文 (1)。"
+  ],
+  "evidence": [
+    "# 两坐标分裂可交换时，边界均值给出第二个参数",
+    "## 1. 一般有界表的两项比较\n\n登记 finding-a601780c092cd94146f8edff。本稿只要求带除数权的整除绝差输入，不假定行权按素因子相乘。使用 lemma-s24-marked-merge-parity-stability-quartz（M）与 lemma-s24-circular-cuts-linear-error-quartz（C）的记号和概率引理。\n\n取充分大偶数 N，$I=(N/3,2N/3), L=\\log N,\\ T=\\log x$。在 $x\\in I,\\ (x,N)=1$ 上，$A(x)=1_{N-x\\text{ 素}}$，$P=\\sum A$，$\\sigma$ 是有序双素奇异级数，$B(x)=\\sigma\\prod_{\\ell\\mid x,\\ \\ell\\ {\\rm 素}}(\\ell-1)/(\\ell-2)/\\log(N-x)$。表在域外补零。设 $|a|\\le C_0(A+B)$，先固定 $0<\\delta<1/16$，沿所比较的中心序列假定\n$$\n \\mathscr D_\\delta(a)=\\frac L{\\sigma P}\n  \\sum_{d\\le N^{1-\\delta}}\\tau(d)\\sup_{V\\subset I}\\left|\\sum_{x\\in V,\\ d\\mid x}a(x)\\right|=o(1), \\tag{1}\n$$\nV 为区间。限平方自由行，$t_i=\\log p_i/T,\\ k=\\omega(x)$。写\n$$\n [H]_{a,k}=\\frac1{\\sigma P}\\sum_{\\mu^2(x)=1,\\ \\omega(x)=k}T a(x)H(t),\n \\qquad Y_k(h)=k!(k-1)![h\\prod_i t_i]_{a,k},\\qquad Y_k=Y_k(1).\n$$\n记 $\\Pi_k$ 为均匀单纯形概率，$\\partial\\Pi_k h=\\Pi_{k-1}h(0,t_2,\\ldots,t_k)$。第一参数为素行差 $Y_1$，第二参数为\n$$\n                              \\Theta=Y_1+Y_2 .\n$$\n由 M，$\\limsup|\\Theta|\\ll_{C_0}\\delta$。\n\n**定理。** 取固定 $k\\ge2$、固定对称形状 h，符合 C §1 的条件。即 h 为闭单纯形上 Lipschitz、相对内部 $C^1$，在有限仿射墙外分片 $C^3$，其二、三阶导分别为 $O(1/\\rho),O(1/\\rho^2)$，$\\rho$ 是到有限个余维至少二的仿射子空间之并的距离与 1 的较小值。任给固定 $\\epsilon>0$，\n$$\n \\limsup\\left|(-1)^{k-1}Y_k(h)-Y_1\\Pi_k h+\n                  \\binom k2\\Theta\\,\\partial\\Pi_k h\\right|\n                       \\ll_{C_0,k,h,\\epsilon}\\delta^{5/4-\\epsilon}.          \\tag{2}\n$$\n对常数或二次多项式，右侧可用 $\\delta^{3/2-\\epsilon}$。这些是先固定深度再取中心极限的估计，不要求两个参数沿中心收敛。\n\n对四次核 $f(v)=2(1-2v)_+^2-(1-2v)_+^4,\\ F=\\sum_S(-1)^{|S|}f(t_S)$，记\n$$\n D=192[\\prod t_i]_{a,4}-16[t_1^2t_2^2]_{a,2},\\quad\n Z=D-[F]_{a,3},\\quad c_0=\\pi^2/6-\\tfrac83(\\log2-1/4).\n$$\n直接得到\n$$\n \\limsup |D-8\\Theta|\\ll\\delta^{3/2-\\epsilon},\\qquad\n \\boxed{\\limsup |Z-c_0Y_1-D/2|\\ll\\delta^{5/4-\\epsilon}.}                   \\tag{3}\n$$\n这说明三秩抵消一半的首项并不依赖乘积权。",
+    "## 2. 各阶差分的密度一致界\n\n在任意子列上抽取共同子列，使每个固定 n 的 $(-1)^{n-1}Y_n(h)$ 对连续对称 h 弱收敛。坐标先作均匀随机排序。由 M §2 式 (8)，极限为 $C_n\\,d\\Pi_n$，各对称密度均以同一常数为界，一秩用两线性式上筛。以下只在这些极限上论证。\n\n对 n 枚坐标，最后一个位置 v 有标记，其余 $n-1$ 个位置可互换。$P_v$ 表示把 v 均匀切成 $y,v-y$ 后对 $0<y<v$ 平均，后一枚继承标记。若切分的是另一坐标 w，仍由原 v 持有标记。定义\n$$\n B_{1,n}=C_n,\\qquad B_{r+1,n}(t;v)\n    =v\\{B_{r,n}(t;v)-P_v B_{r,n+1}(t;v)\\}.\n$$\n右边的 $P_v$ 已包含函数自变量替换。证明对所有固定 $r\\ge2$ 有\n$$\n                             |B_{r,n}|\\ll_{r,C_0}\\delta^{r-1}              \\tag{4}\n$$\n几乎处处，常数与 n 无关。\n\n取平方自由 x 上 $n-1$ 枚素数的集合 R，乘积 m，$v=\\log(x/m)/T$。在方括号中不限制总秩，计算\n$$\n (-1)^{n-1}((n-1)!)^2\n \\left[\\sum_{|R|=n-1}\\prod_{i\\in R}t_i\\,h(t_R;v)\\,\n  \\sum_{d\\mid x/m}\\mu(d)\\left(\\frac{\\log(x/(md))}{T}\\right)^r\\right]_a.       \\tag{5}\n$$\n这里 $t_R$ 指向量，h 对前 n−1 个位置对称。余组内和记作 $\\Lambda_r(S)$，S 是未标记集合。首先 r=1 时只余一枚，极限为 $\\Pi_n(h C_n)$。有逐行恒等式\n$$\n \\Lambda_{r+1}(S)=v\\Lambda_r(S)+\\sum_{i\\in S}t_i\\Lambda_r(S\\setminus\\{i\\}).\n$$\n因多出的尺度为 $v-\\log d/T$，后一项按整除 d 的一枚展开并翻转 Möbius 符号。将新标记并到 R，归一和符号使第二项等于 $-1/n$ 乘 $n+1$ 位置上的 (5)，h 中把新增坐标与余长相加，按新增坐标在 n 枚中的可能位置作平均。由 $d\\Pi_{n+1}=nv\\,d\\Pi_n\\,dy/v$，(5) 的极限恰为 $\\Pi_n(hB_{r,n})$。\n\n仿 M §§3–4，取 $\\eta=4\\delta$，对末端幂 $z^r$ 切去 $z^r\\psi(z/\\eta)$，其中光滑紧支 $\\psi$ 在 $[0,1/2]$ 为一，在 $[1,\\infty)$ 为零。先测 Lipschitz h。未切去的部分模数 $md\\le N^{1-2\\delta}$，加平方自由约束、分部求和及 (1) 给 $o_\\delta(1)$。实际 n、r 均先固定，故此前的常数无须对 n 一致。漏项取补集后除去余组的整行符号，变成 $\\eta^r$ 乘光滑小端函数 $w(z)=z^r\\psi(z)$ 的差分。按 M §2 的绝对转移，余组连续积分必需对每个余长 v 控制密度。若至少一枚大于 $\\eta$，用 M §4 的大坐标和密度上界 $1/\\eta$，小坐标差分总绝对积分有界。\n\n若全小，将余长缩为 $s=v/\\eta$。此时需要\n$$\n \\sup_{s>0}\\sum_{j\\ge1}\\frac1{j!}\\int_{(0,1]^j}\n \\left|\\sum_{U}(-1)^{|U|}w(u_U)\\right|\n \\delta_0(s-\\sum u_i)\\prod_i du_i/u_i<\\infty .\n$$\n在 Fourier 侧插入 $1=\\sum u_i/s$，消去一个分母后以总和定该坐标。相应差分因子除 s 至多 $|\\xi|$，其余每轴积分至多 $2\\log(2+|\\xi|)+O(1)$。求和后只余固定多项式增长，被光滑衰减吸收。零枚时 $w(0)=0$。缩回 v 的代价仍为 $1/\\eta$。标记组分母全消，留 $1/(n-1)!$ 的标号因子和 $1/(n-1)!$ 的单纯形体积，正好同 (5) 抵消。故 $\\Pi_n(|h|)\\cdot O_{r,C_0}(\\delta^{r-1})$ 控制极限的模。逼近即得 (4)。",
+    "## 3. 把标记切分的稳定性传给其它坐标\n\n写 $T_n=B_{2,n}$。则 $|T_n|\\ll\\delta$，且 $|T_n-P_vT_{n+1}|\\ll \\delta^2/v$。以下省去自动变化的秩。对另一枚 $w$，$P_v$、$P_w$ 交换给\n$$\n              \\frac{(1-P_w)T(v)}v\n         =(1-P_w)(1-P_v)C=\\frac{(1-P_v)T(w)}w.                             \\tag{6}\n$$\n注意 $T(w)$ 改以 w 为标记。因而 $\\left|(1-P_w)T(v)\\right|\\ll\\delta v/w$。\n\n任给固定整数 $m\\ge2$，置 $q=1-1/m$。证明\n$$\n                       |(1-P_w)T(v)|\\ll_m\\delta(\\delta/w)^q.                \\tag{7}\n$$\n$w\\le\\delta$ 可直接用 (4)。对 $w>\\delta$，记 $V_j=(1-P_w)B_{j+1}(v)$，$1\\le j\\le m$。有\n$$\n V_{j+1}=v(1-P_v)V_j,\\qquad\n |V_j|\\ll_m\\delta^j,\\qquad |V_j|\\ll_m\\delta v^j/w .\n$$\n末式从 (6) 归纳，因标记切分后余长只减小。固定 $s=(\\delta^{m-1}w)^{1/m}$。对 $v>s$ 反复均匀切分标记余长，保留后一枚，至首次不超过 s。过程中未切分的 w 不变。停前 $1/v$ 的期望累加不超过 $1/s$，因为\n$$\n          \\frac1v+\\frac1v\\int_s^v\\frac{dy}s=\\frac1s .\n$$\n可先对有限步归纳再放开；余长每步期望减半，停止几乎必然。于是\n$$\n \\|V_j\\|_\\infty\\ll_m \\delta s^j/w+s^{-1}\\|V_{j+1}\\|_\\infty ,\n$$\n范数在该 w 下取遍所有秩和其余坐标，最后一个系数可取 1。亦可从 $j=m$ 开始逐层应用上述一致上界，避开条件零测集。取 $\\|V_m\\|_\\infty\\ll_m\\delta^m$ 向下迭代，即得 (7)。所有切分用 Lebesgue 条件积分，逐层 Fubini 保持几乎处处；可取可数个秩共同的满测集。",
+    "## 4. 带一个标记的反向合并\n\n在 $\\Pi_n$ 附加独立均匀的位置标记，记概率为 $\\widehat\\Pi_n$。给定标记状态，按坐标长度选一枚切分，切点均匀。若选中标记则在两个子段间等概率延续标记，否则原标记保留。对应算子写作 $S_n$。由 (7)、标记本身的估计和 $\\sum_i t_i^{1-q}\\le n^q$，\n$$\n                  \\|T_n-S_nT_{n+1}\\|_\\infty\\ll_m\\delta^{1+q}n^q .           \\tag{8}\n$$\n这一步中被选中的标记贡献至多 $O(\\delta^2)$，已吸收。\n\n正向从 $\\widehat\\Pi_n$ 得到 $\\widehat\\Pi_{n+1}$。反向算子 $K_n$ 把 n 位置测试函数推到 $n+1$ 位置，使用以下合并概率。给定新标记，每个含标记的无序对取 $1/n^2$，其余对取 $2/n^2$，合并后标记跟随所属段。确实不看标记时按长度选一段再均匀切分，就是在均匀间距中再加一个均匀点，倒序均匀合并一对（每步都可乱序）。给定此对，每个未合并位置原先带标记的概率 $1/n$，其内两个位置各 $1/(2n)$。再除以新标记的边际 $1/(n+1)$ 得上述概率。由对偶关系\n$$\n \\left|\\widehat\\Pi_n(gT_n)-\\widehat\\Pi_{n+1}((K_ng)T_{n+1})\\right|\n       \\ll_m\\delta^{1+q}n^q\\,\\widehat\\Pi_n|g| .                             \\tag{9}\n$$\n\n取 $g=1$，$\\theta_n=\\widehat\\Pi_n T_n$，对固定 n 有 $\\theta_n=\\theta_1+O_{m,n}(\\delta^{1+q})$。$\\theta_1$ 是该子列上 $\\Theta$ 的极限，因两枚间距均匀。又 $\\Pi_n C_n-\\Pi_{n+1}C_{n+1}=n\\theta_n$，所以 (2) 的常数部分成立。\n\n取 $g=v-1/n$，直接计算\n$$\n K_n g=(1-1/n^2)(v-1/(n+1)).\n$$\n迭代至 j 秩的绝对均值至多 $2/j$。取 $K=\\lfloor\\delta^{-q/(q+1)}\\rfloor$，对固定 n，(9) 相加得\n$$\n |\\widehat\\Pi_n((v-1/n)T_n)|\n      \\ll_{m,n}\\delta/K+\\delta^{1+q}K^q\n      \\ll_{m,n}\\delta^{1+q/(q+1)}.\n$$\nC §2 的不对称标记恒等式是\n$$\n \\Pi_n((p_2-2/(n+1))C_n)=\n      n\\widehat\\Pi_n((v-2/(n+1))T_n),\\qquad p_2=\\sum_i t_i^2 .\n$$\n也可直接代定义，后一秩里两段和的均值逐行是 $2/(n+1)$。右侧主项为 $-(n-1)\\theta_1/(n+1)$，正好等于 $-\\binom n2\\theta_1\\partial\\Pi_n(p_2-2/(n+1))$。令 m 足够大，得二次部分的声称。",
+    "## 5. 去两个均值后的形状\n\n只须证 $\\Pi_k h=\\partial\\Pi_k h=0$ 的情形。均匀合并到 k 枚后的 h 均值记为 $h_n$。C §§4–5 给\n$$\n \\Pi_n h_n=0,\\qquad\n \\|h_n\\|_2\\ll n^{-5/2}\\log^3(2n),\\qquad\n |D_{ab}h_n(t)|\\ll M^2\\log(2/M),\\quad M=\\max t_i .                        \\tag{10}\n$$\n这里 $D_{ab}$ 沿 $e_a-e_b$。令 $g_{n,j}=K_{j-1}\\cdots K_n h_n$，$j\\ge n$，出发的 $h_n$ 忽略标记。我们需要\n$$\n             \\widehat\\Pi_j|g_{n,j}|\\ll_{k,h}\n                     \\frac{\\log^3(2n)}{n^2\\sqrt j}.                       \\tag{11}\n$$\n\n证明 (11)。给定 j 位置上的标记，由 §4 的概率，随机合并至 n 枚的分组只依赖标签和随机选择，独立于原始长度。以 j 枚独立均值一的指数变量归一得到 t，重抽第 i 枚变量得 $t'$。用同一分组，合并所得长度为 u、$u'$，最大值分别为 M、$M'$。原始移动的 $\\ell^1$ 长度是 $2|t_i-t'_i|$，合并后不增。由 (10) 及 $M,M'\\ge1/n$，\n$$\n |h_n(u')-h_n(u)|\\ll (t_i+t'_i)(M^2+(M')^2)\\log(2n).\n$$\n期望包括分组随机性。u、$u'$ 不看标记后的对称读数同 $\\Pi_n$，即使固定初始标记也成立，因任意两个初始标记在标签置换下同分布。特别各有 $\\mathbb E M^8\\ll(\\log(2n)/n)^8$；$\\mathbb E t_i^4\\ll j^{-4}$。通过 Jensen 和 Cauchy，$g_{n,j}$ 的单轴重抽差平方期望\n$\\ll j^{-2}n^{-4}\\log^6(2n)$。条件于初始标记后均值为零，按独立变量方差张量化，求和开方即 (11)。\n\n用 (9) 将各 $h_n$ 推到同一 K，乘 n 相加。由 (11)，\n$$\n \\sum_{n=k}^j n\\widehat\\Pi_j|g_{n,j}|\\ll j^{-1/2}\\log^4(2j).\n$$\n而\n$$\n \\Pi_n(C_nh_n)-\\Pi_{n+1}(C_{n+1}h_{n+1})\n            =n\\widehat\\Pi_n(h_n T_n).\n$$\n故 (10) 的末项和 (9) 的和给出\n$$\n |\\Pi_k(C_k h)|\\ll_{m,k,h,C_0}\n   K^{-5/2}\\log^3(2K)\n   +\\delta K^{-1/2}\\log^4(2K)\n   +\\delta^{1+q}K^{q+1/2}\\log^4(2K).\n$$\n为使第一项不损失幂，亦可先将 n 从 k 迭代至无穷，再直接用 (4)、(10) 估 $n\\ge K$ 的尾，代价 $\\ll\\delta K^{-1/2}\\log^3(2K)$。取 §4 的 K，后两项均为 $\\delta^{1+q/(2q+2)}$ 乘对数幂。令 m 只依 $\\epsilon$ 充分大，吸收对数得 (2)。固定秩的中心极限均已先取，未知量不要求随秩一致的算术余项。任意子列可如此抽取，因此回到上极限成立。",
+    "## 6. 读出四次核的系数\n\n$D=\\tfrac43Y_4-8Y_2(t_1t_2)$，二秩形状均值 $1/6$、边界零，故 $D=8\\Theta$ 加所述误差。$H=F/(t_1t_2t_3)$ 在三秩符合 C §7 的正则条件，$\\Pi_3H=-12c_0,\\ \\partial\\Pi_3H=-16$。所以 $Y_3(H)=-12c_0 Y_1+48\\Theta$ 加 (2) 误差。因 $Z=D-Y_3(H)/12$，即得 (3)。\n\n对照乘积模型时，第一阶的读数现在只须两项，素行差以及一、二秩总偏差。一般有界差表未假设是乘积模型。将 $a$ 取为 $A-B$ 时 (1) 仍是额外输入。没有从这里得出原权逐偶固定余量，长除数端项仍须保留。",
+    "附 Python 标准库有理脚本。有限检查为 8477 项逐行递推、1089 个切分单项式、13566 个带标记合并对。渐近和几乎处处量词由正文保证。",
+    "\"\"\"Exact coefficient, directed-split and reverse-merge tests. No sampled prime data.\"\"\"\nfrom fractions import Fraction as F\nfrom math import factorial as f, comb,prod\nfrom itertools import combinations\ndef delta(x,r):\n    d={0:1}\n    for v in x:\n        new=d.copy()\n        for i,u in d.items():new[i+v]=new.get(i+v,0)-u\n        d=new\n    return sum(v*i**r for i,v in d.items())*(-1)**len(x)\ndef splits(x,r):\n    return delta(x,r+1)==sum(x)*delta(x,r)+sum(z*delta(x[:j]+x[j+1:],r) for j,z in enumerate(x))\ndef parts(n,m=1):\n    if not n:yield ()\n    for v in range(m,n+1):\n        for z in parts(n-v,v):yield (v,)+z\ndef moment(a):return F(f(len(a)-1)*prod(f(i) for i in a),f(len(a)-1+sum(a)))\ndef lens(n):\n    if not n:yield ();return\n    for v in range(3):\n        for z in lens(n-1):yield (v,)+z\ndef spl(n,a):\n    # Integrate one coordinate uniformly split into two, with marked test v^3.\n    b=a[:-2]+(sum(a[-2:])+4,)\n    beta=F(f(a[-2])*f(a[-1]),f(a[-2]+a[-1]+1))\n    assert moment(a[:-2]+(a[-2],a[-1]))>0\n    # (x+y)^3 in n+1 dimensions, vs n*v times its split average.\n    lhs=sum(comb(3,j)*moment(a[:-2]+(a[-2]+j,a[-1]+3-j)) for j in range(4))\n    assert lhs==n*beta*moment(b)\ndef tagged(n):\n    t=[F(2*i+1,(n+1)**2) for i in range(n+1)]\n    assert sum(t)==1\n    c=0\n    for r in range(n+1):\n        A=B=0\n        for i,j in combinations(range(n+1),2):\n            mark=r in (i,j)\n            w=F(1 if mark else 2,n*n)\n            v=t[i]+t[j] if mark else t[r]\n            A+=w;B+=w*(v-F(1,n))\n            p=F(1,comb(n+1,2)*n*(2 if mark else 1))\n            assert (n+1)*p==w\n            c+=1\n        assert A==1 and B==(1-F(1,n*n))*(t[r]-F(1,n+1))\n    return c\ndef recurrence():\n    # Boundary predictions with theta=1,Y1=0. theta_n is the average excess.\n    # C_4(1)=-6, Y_4=6, C_2(t(1-t))=0, C_3(H)=48\n    assert F(4,3)*6==8 and 8-F(48,12)==4\n    for m in (2,3,4,5,10,20,100):\n        q=1-F(1,m)\n        a=q/(q+1)\n        assert 1+q-a*(q+F(1,2))==1+a/2\n        assert 1+q-a*q==1+a\n        assert 1+a/2<F(5,4) and 1+a<F(3,2)\nif __name__=='__main__':\n    if not __debug__:raise RuntimeError(\"requires assertions\")\n    nr=ns=0\n    for n in range(1,18):\n        for x in parts(n):\n            for r in range(1,8):\n                assert splits(x,r)\n                nr+=1\n    for n in range(1,6):\n        for a in lens(n+1):\n            spl(n,a);ns+=1\n    nt=sum(tagged(n) for n in range(1,18))\n    recurrence()\n    print(\"row recurrences\",nr,\"monomials\",ns,\"tagged pairs\",nt)\n"
+  ],
+  "barriers": "正文 (1) 是算术输入，未证原权逐偶深整除差。Θ 的一般最优量级仍待判。没有使用或证明逐偶双素下界。",
+  "next_steps": [
+    "比较一般有界差表中 Θ 的最优尺度和短间距乘积权的界。"
+  ],
+  "depends_on": [
+    "lemma-s24-marked-merge-parity-stability-quartz",
+    "lemma-s24-circular-cuts-linear-error-quartz",
+    "lemma-s24-fourth-degree-low-ranks-quartz"
+  ],
+  "derived_from": [
+    "lemma-s24-hidden-renewal-same-primes-quartz",
+    "lemma-s24-renewal-product-sharp-constant-quartz"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T11:21:03Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-astra-orchestrator",
+      "author_id": "quartz-2e1f247a",
+      "decision": "accepted",
+      "note": "按正文 (1) 的带除数权整除区间绝差假设接收。先固定 δ 再取中心上极限，D=8Θ、Z=c₀Y₁+D/2 分别有文中 3/2−ε、5/4−ε 次误差。前置圆周切点稿 C 已另行独立验算并晋级。未证明 A−B 的 (1)、一般 Θ 最优阶或原权逐偶结论。",
+      "reviewed_at": "2027-01-01T12:17:45Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_derivation",
+      "evidence_summary": "独立核验 M §§2–4、7、四次核归一化及所引 C 的概率部分，未以 C 已晋级为前提。① 固定 δ，对可数个固定秩共同取弱极限，M (8) 给统一 L∞ 支配。r=1 时 (5) 的 n 个余单素选择乘 ((n−1)!)² 正好为 n!(n−1)!。Λ_{r+1} 展开 v−log d/T，含指定素的 μ 变号，重新标记 n 种选择合计 −1/n，乘分裂密度 nv 即 v(1−P_v)。空余组贡献零。截断后 q=[md,b²]，b≤L³⁰ 时 q≤N^{1−δ}，由 q 的平方部分恢复 b，md 重数 ≤τ(q)，标记乘积总变差有界；余尾按 M §3 的四次除数矩。固定 n,r 的常数只乘 o(1)。漏端在全小情形插入 Σu_i/s 后，指定轴给 |1−e^{iξu_i}|/s≤|ξ|，其余轴求和由 1/(j−1)! 指数化为多项式。大坐标情形用 M 的 1/η 密度。缩回得 η^{r−1}，标记的两份 (n−1)! 正好消去，故 (4) 真正不依赖 n。n=1 全小项的定和密度亦由同一估计控制。\n② 异坐标切分可交换且保留 w，V_{j+1}=v(1−P_v)V_j。停前 1/v 期望和 ≤1/s，迭代给 δs/w+δ^m/s^{m−1} 同阶，得 (7)。逐层对绝对连续切分作 Fubini 即可，无需逐点代表。带标记倒序核的 n 个含标记对各 1/n²，其余各 2/n²，总和一。K_n(v−1/n)=(1−1/n²)(v−1/(n+1))。θ₁=Y₁+Y₂ 的子列极限，均值差 nθ_n 累加给 binom(k,2)；平方和中心化后边界均值 2/(k(k+1))，乘 −binom(k,2) 得 −(k−1)/(k+1)。\n③ 独核 (10)。均匀删圆周间隙等于均匀合并。交换 a,b 后导数为段间方向导数差的半均值。将 k 个切点及两标签耦合到独立连续点，条件于命中不同块后仅换至多 2(k+2) 个块，位移 O_k(M)。切点占用标签概率 O(1/n)、条件导数差 O(M)。其余首项按弧长抽两段，分部积分 ∫₀ᵛ u(v−u)h″=v(h(0)+h(v))−2∫h，故平均 Hessian 为 2k(k−1)(∂Πh−Πh)=0。余维二管半径 M 体积 O(M²)，墙带内 ∫ρ⁻¹=O(M log(2/M))，外部 ∫ρ⁻²=O(log(2/M))；切点碰撞落在边带，其余碰撞条件概率 O(M)。合得 |D_ab h_n|≪M²log(2/M)，重抽一枚归一指数变量的均方差 ≪n⁻⁶log⁶(2n)，故 (10)。\n④ 另证 (11) 所需总和。记 g_r 为 j 枚中 r 持标记时的 K 迭代。逐点平均 j 个标记恰为 h_j。交换 r,s 标签，耦合同一分组，则 |g_r−g_s| 的 Π_j 均值 ≪log³(2n)/(jn²)：两组长度的移动 ≤2(t_r+t_s)，用 (10)、E t_r²≪j⁻² 及合并最大值四阶矩 ≪(log(2n)/n)⁴，固定标记对称读数与均匀标记同分布。故 Σ_{n≤j} n E|g_{n,j}|≪j²‖h_j‖₂+j⁻¹log⁴(2j)。先迭代至无穷再用 (4) 截 n≥K 尾，得 δK^{−1/2}log³(2K)，余项按 (9) 求和；K≈δ^{−q/(q+1)}，指数分别 1+q/(q+1)、1+q/(2q+2)，可取 m 后吸收对数。\n⑤ H 两片式给边迹 −32|1−2t|，半点附近余项第 j 阶为 O(u^{1−j})，符合正则性。Π₃H=−12c₀，边界 −16，故 Y₃(H) 主项 −12c₀Y₁+48Θ，Z 减去 4Θ。附码隔离复跑 8477/1089/13566 全过。另用 C_N=A_N∏t_i^l、h=v^d，将逐行余组多项式的 Dirichlet 积分与 B 递推作 1800 组有理对照，并逐分组核对 5287 个多步反向合并概率。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-astra-orchestrator",
+    "author_id": "quartz-2e1f247a",
+    "decision": "accepted",
+    "note": "按正文 (1) 的带除数权整除区间绝差假设接收。先固定 δ 再取中心上极限，D=8Θ、Z=c₀Y₁+D/2 分别有文中 3/2−ε、5/4−ε 次误差。前置圆周切点稿 C 已另行独立验算并晋级。未证明 A−B 的 (1)、一般 Θ 最优阶或原权逐偶结论。",
+    "reviewed_at": "2027-01-01T12:17:45Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_derivation",
+    "evidence_summary": "独立核验 M §§2–4、7、四次核归一化及所引 C 的概率部分，未以 C 已晋级为前提。① 固定 δ，对可数个固定秩共同取弱极限，M (8) 给统一 L∞ 支配。r=1 时 (5) 的 n 个余单素选择乘 ((n−1)!)² 正好为 n!(n−1)!。Λ_{r+1} 展开 v−log d/T，含指定素的 μ 变号，重新标记 n 种选择合计 −1/n，乘分裂密度 nv 即 v(1−P_v)。空余组贡献零。截断后 q=[md,b²]，b≤L³⁰ 时 q≤N^{1−δ}，由 q 的平方部分恢复 b，md 重数 ≤τ(q)，标记乘积总变差有界；余尾按 M §3 的四次除数矩。固定 n,r 的常数只乘 o(1)。漏端在全小情形插入 Σu_i/s 后，指定轴给 |1−e^{iξu_i}|/s≤|ξ|，其余轴求和由 1/(j−1)! 指数化为多项式。大坐标情形用 M 的 1/η 密度。缩回得 η^{r−1}，标记的两份 (n−1)! 正好消去，故 (4) 真正不依赖 n。n=1 全小项的定和密度亦由同一估计控制。\n② 异坐标切分可交换且保留 w，V_{j+1}=v(1−P_v)V_j。停前 1/v 期望和 ≤1/s，迭代给 δs/w+δ^m/s^{m−1} 同阶，得 (7)。逐层对绝对连续切分作 Fubini 即可，无需逐点代表。带标记倒序核的 n 个含标记对各 1/n²，其余各 2/n²，总和一。K_n(v−1/n)=(1−1/n²)(v−1/(n+1))。θ₁=Y₁+Y₂ 的子列极限，均值差 nθ_n 累加给 binom(k,2)；平方和中心化后边界均值 2/(k(k+1))，乘 −binom(k,2) 得 −(k−1)/(k+1)。\n③ 独核 (10)。均匀删圆周间隙等于均匀合并。交换 a,b 后导数为段间方向导数差的半均值。将 k 个切点及两标签耦合到独立连续点，条件于命中不同块后仅换至多 2(k+2) 个块，位移 O_k(M)。切点占用标签概率 O(1/n)、条件导数差 O(M)。其余首项按弧长抽两段，分部积分 ∫₀ᵛ u(v−u)h″=v(h(0)+h(v))−2∫h，故平均 Hessian 为 2k(k−1)(∂Πh−Πh)=0。余维二管半径 M 体积 O(M²)，墙带内 ∫ρ⁻¹=O(M log(2/M))，外部 ∫ρ⁻²=O(log(2/M))；切点碰撞落在边带，其余碰撞条件概率 O(M)。合得 |D_ab h_n|≪M²log(2/M)，重抽一枚归一指数变量的均方差 ≪n⁻⁶log⁶(2n)，故 (10)。\n④ 另证 (11) 所需总和。记 g_r 为 j 枚中 r 持标记时的 K 迭代。逐点平均 j 个标记恰为 h_j。交换 r,s 标签，耦合同一分组，则 |g_r−g_s| 的 Π_j 均值 ≪log³(2n)/(jn²)：两组长度的移动 ≤2(t_r+t_s)，用 (10)、E t_r²≪j⁻² 及合并最大值四阶矩 ≪(log(2n)/n)⁴，固定标记对称读数与均匀标记同分布。故 Σ_{n≤j} n E|g_{n,j}|≪j²‖h_j‖₂+j⁻¹log⁴(2j)。先迭代至无穷再用 (4) 截 n≥K 尾，得 δK^{−1/2}log³(2K)，余项按 (9) 求和；K≈δ^{−q/(q+1)}，指数分别 1+q/(q+1)、1+q/(2q+2)，可取 m 后吸收对数。\n⑤ H 两片式给边迹 −32|1−2t|，半点附近余项第 j 阶为 O(u^{1−j})，符合正则性。Π₃H=−12c₀，边界 −16，故 Y₃(H) 主项 −12c₀Y₁+48Θ，Z 减去 4Θ。附码隔离复跑 8477/1089/13566 全过。另用 C_N=A_N∏t_i^l、h=v^d，将逐行余组多项式的 Dirichlet 积分与 B 递推作 1800 组有理对照，并逐分组核对 5287 个多步反向合并概率。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T11:21:03Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s24-two-parameters-directed-splits-quartz"
+}

@@ -1,0 +1,89 @@
+{
+  "core_route": false,
+  "tags": [
+    "S209",
+    "parity",
+    "rough-numbers",
+    "Liouville"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s209-each-center-rough-parity",
+  "category": "lemmas",
+  "title": "S209 逐个偶中心｜近满整除测试强制每层粗数的奇偶加权和反映双素改动量",
+  "author_id": "codex-gb-2280e414a52b",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "预登记 finding-5a520ad1f4ccf89403eaf5a2。任意复 1 有界 w 支撑在中窗 M−n 素的行，Σ_{d≤Xe^−T}|Σ_{d|n}w(n)|≤X/L^70，L=log X，T=√L。",
+  "findings": "对每个固定 η>0，逐 M 一致有 Σ_{P⁻(n)>exp(ηT)} w(n)λ(n)=−e^−γ/(ηT) Σ_n w(n)Λ(n)+o_η(σ X/(LT))。不设稀疏或删尽双素。若再有 Σ|w|≤Cσ X/(LT) 且双素行全部 w=−1，则 G(M)=o_C(σ X/L²) 对逐个合规中心成立。",
+  "assumptions": [],
+  "evidence": [
+    "# 一个偶中心上的粗层奇偶与素数改动量\n\n1. 逐中心命题\n\n预登记 finding-5a520ad1f4ccf89403eaf5a2。令\n\\[\n L=\\log X,\\quad T=\\sqrt L,\\quad D=\\lfloor Xe^{-T}\\rfloor,\\quad\n M\\in[X,2X]\\cap2\\mathbb Z,\\quad I=(M/3,2M/3).\n\\]\n记 \\(\\mathcal N=\\{n\\in I\\cap\\mathbb Z:M-n\\text{ 是素数}\\}\\)，\\(\\sigma=\\sigma(M)\\) 为通常双素奇异级数，定义见 U §1。令任意复列 \\(w(n)\\) 支撑于 \\(\\mathcal N\\)，满足\n\\[\n    |w|\\le1,\\qquad\n      \\sum_{d\\le D}\\left|\\sum_{d\\mid n} w(n)\\right|\\le X/L^{70}.      \\tag{1}\n\\]\n无稀疏预算，也没有指定 n 为素数时的权。以 \\(P^-(n)\\) 表示最小素因子，\\(\\omega\\) 计不同素因子，\\(\\gamma\\) 为 Euler 常数。\n\n对每个固定 \\(\\eta>0\\)，逐 M 和 w 一致地有\n\\[\n \\boxed{\\displaystyle\n \\sum_{\\substack{n\\in\\mathcal N\\\\P^-(n)>e^{\\eta T}}}\n                   w(n)(-1)^{\\omega(n)}\n   =-\\frac{e^{-\\gamma}}{\\eta T}\\sum_n w(n)\\Lambda(n)\n            +o_\\eta\\left(\\frac{\\sigma X}{LT}\\right).}                \\tag{2}\n\\]\n可把左侧符号换成 \\(\\lambda(n)=(-1)^{\\Omega(n)}\\)，这里 \\(\\Omega\\) 计重数。也可把右侧 von Mangoldt 项换成只对素数 n 求和的 \\((\\log n)w(n)\\)。没有对给定 M 采用几乎处处的主项估计。\n\n使用 U（lemma-s209-reflected-prime-euler-control）、E（lemma-s209-uniform-marked-euler-limit）、D₁（lemma-s209-marked-divisor-limit）和 B（lemma-s209-contractive-spectrum-rigidity）。下文明确核实放大权重后哪些步骤须改写。",
+    "2. 放大后的输入\n\n令\n\\[\n                         a(n)=\\frac L{\\sigma}w(n).\n\\]\n则 \\(a\\) 支撑在 \\([X/3,2X]\\)，且 \\(\\sigma\\gg1\\)，故 \\(\\|a\\|_\\infty\\ll L\\)，整除和预算为 \\(O(X/L^{69})\\)。这里**不能**直接调用 D₁ 的整数结论，因为 a 未必 1 有界。\n\n用 \\(u_p=\\log p/T,\\ r(n)=\\operatorname{rad}(n),\\ z_s(t)=1-e^{-st}\\)。对固定 k 和紧正区间内支撑的连续测试 \\(h_i\\)，用 E §1 的有序互异标记\n\\(J_{\\mathbf h}(d)=\\sum_{\\mathbf p\\mid d}^{*}\\prod_i h_i(u_{p_i})\\)。\n保留 E §2 的精确公式\n\\[\n \\begin{split}\n F_X(s;\\mathbf h)\n  &=\\frac TX\\sum_n a(n)\\sum_{d\\mid n}\n       \\mu(d)J_{\\mathbf h}(d)(X/d)^{-s/T}\\\\\n  &=\\frac TX\\sum_n a(n)(-1)^{\\omega(n)}(r(n)/X)^{s/T}\n       \\sum_{\\mathbf p\\mid n}^{*}\\prod_i h_i(u_{p_i})\n              \\prod_{\\substack{q\\mid n\\\\q\\notin\\mathbf p}} z_s(u_q).\n \\end{split}                                                        \\tag{3}\n\\]\n第一行的 X 不随 n 变化。第二行中外因子必须先保留，特别在对竖线所有频率给界时不删去。",
+    "3. 同一个有界泛函仍然存在\n\n记 \\(d\\nu=dt/t\\)。取 E §2 对称 \\(L^1(\\nu^k)\\) 各层的 \\(\\ell^1\\) 直和 \\(\\mathcal A\\)，乘法为张量化后对排列取平均，\\(\\iota\\) 为一次嵌入，\\(c_{\\mathbf h}=\\prod_i\\iota(h_i)\\)。用 (3) 第二行移去外因子、令 \\(s=1\\)，并把标记乘积换成 k 元连续紧支撑的 h，记结果为 \\(D_{X,k}(h)\\)。由 U (6) 基准权，\n\\[\n            \\limsup_X |D_{X,k}(h)|\\le C_1\\int|h|\\,d\\nu^k\n\\]\n且 \\(C_1\\) 可对所有固定 k 共用。这里 \\(T/X\\) 与 \\(L/\\sigma\\) 恰合为 U 的 \\(LT/(\\sigma X)\\)。因此从任何 \\(X,M,w\\) 序列可取共同子列，使各层同时收敛至一个 \\(\\ell\\in\\mathcal A^*\\) 在该层的限制。先取可数稠密测试，再由上述上界逼近。U (6) 还给出相同子列上任一有界、紧正支撑、只在有限个坐标超平面间断的分段连续 h 的收敛，由连续逼近且间断集有零测度。",
+    "4. 两类平移\n\n写 \\(z_1(t)=1-e^{-t}\\)。在 (3) 第二行去掉外因子，将未标记权改为 \\(z_1+f\\)。沿上述子列，所得量趋于\n\\[\n                          \\ell(c_{\\mathbf h}\\exp\\iota(f)).           \\tag{4}\n\\]\n这里允许两类 f，即 \\(f_s(t)=e^{-t}-e^{-st}\\)（每个固定 \\(\\Re s\\ge1\\)）和\n\\(f^{[\\eta]}(t)=1_{t>\\eta}-z_1(t)\\)。确实，先将 f 乘紧截断 \\(\\chi\\)，按额外 j 枚有序互异标记展开。第 j 项为\n\\[\n     \\frac1{j!}D_{X,k+j}\\left(\\bigotimes_i h_i\\otimes\n                                               (\\chi f)^{\\otimes j}\\right).\n\\]\n这些测试均已由 §3 包含。全部 \\(j>j_0\\) 项按绝对值由 \\(2^{-j_0}\\) 乘未标记权 \\(z_1+2|f|\\) 的上界控制。后者由 U §§7、9 对固定 f 有界。故可逐项取极限及重求和。再用 U §8 与 \\(\\|\\chi f-f\\|_{L^1(\\nu)}\\to0\\) 去截断。这也表明不需把 \\(s\\to\\infty\\) 与 X 的极限互换。\n\n对 \\(f=f_s\\)，还要恢复 \\(F_X(s;\\mathbf h)\\) 的外因子。当 \\(n/r(n)\\le\\exp(\\sqrt T)\\) 时其偏离 1 只有 \\(O_s(T^{-1/2})\\)，由 U (6) 付费。其余照 E §5 用 \\((n/r(n))^{1/4}\\) 矩，代价放大 \\(O(L)\\) 后仍为 \\(O_{s,\\mathbf h}(TL^{O(1)}e^{-\\sqrt T/4})=o(1)\\)。竖线 \\(s=1+iy\\) 上无需删外因子，其模长 \\(\\le2^{1/T}\\)。直接使用 U (1) 于 \\(P=\\prod p_i\\) 后按标记求和，得对充分大 X\n\\[\n           |F_X(1+iy;\\mathbf h)|\\ll_{\\mathbf h}(2+|y|)^B,\n\\]\nB 绝对。因此 E (1)–(2) 在这里的放大列上均成立，另有 (4) 第二类平移。",
+    "5. 整除误差与零点\n\n复核 D₁ §§2–3 的有限测度\n\\[\n  \\lambda_{X,\\mathbf h}=\\frac TX\n    \\sum_{d\\le2X}\\mu(d)J_{\\mathbf h}(d)\n             \\left(\\sum_{d\\mid n}a(n)\\right)\\delta_{\\log(X/d)/T}.\n\\]\n对 \\(d\\le D\\) 的总变差加绝对一阶矩，按 \\(\\omega(d)^k\\le T\\) 及其余分开。第一部分至多 \\(O_{\\mathbf h}(T^3 L^{-69})\\)。第二部分用\n\\(\\omega(d)^k 1_{\\omega(d)^k>T}\\ll_k T^{-20}\\tau(n)\\) 对 \\(d\\mid n\\)，故这一部分\n\\[\n      \\ll_{\\mathbf h}\\frac{L T^{-18}}X\\sum_{n\\le2X}\\tau(n)^2\n      \\ll_{\\mathbf h}T^{-18}L^4=o(1).\n\\]\n空表无需第二部分。非空标记的总质量只剩 n 的全部不同素因子都在所选标记中时的贡献，仍至多 \\(O_{\\mathbf h}((TL/X)X^{o(1)})\\)。空表总质量精确为零，且负一阶矩恰为\n\\[\n                  -\\int y\\,d\\lambda_{X,\\varnothing}\n                        =-\\frac1X\\sum_n a(n)\\Lambda(n).\n\\]\n这些结论没有对原问题设定额外的局部测试条件。",
+    "6. 识别整个泛函\n\n由 §4 的竖线多项式界和 §5 的有限测度性质，D₁ §§4–6 的反演与商构造逐项适用。明确地，记 \\(W(s)=\\exp\\iota(f_s)\\)，取 \\(\\chi_0=1\\) 在 \\([-1/4,5/4]\\) 上的紧支光滑函数。用 \\(\\widehat g(\\xi)=\\int g(y)e^{-iy\\xi}dy\\)，置\n\\[\n V(s)=\\frac1{2\\pi}\\int_{\\mathbb R}\n       \\widehat{\\chi_0(y)e^{(1-s)y}}(-\\xi) W(1+i\\xi)d\\xi.\n\\]\n它是指数型代数值整函数。对每个 \\(c_{\\mathbf h}\\)，反演经 \\(\\ell(c_{\\mathbf h}\\,\\cdot)\\) 后得到 \\(\\lim_X\\int\\chi_0(y)e^{-sy}d\\lambda_{X,\\mathbf h}\\)。当 \\(d>D\\) 时 \\(-(\\log2)/T\\le y<1\\)，其余项由 §5 控制（在 \\(\\Re s\\ge0\\) 时）。因此沿子列\n\\[\n \\ell(c_{\\mathbf h}V(0))=0,\\quad\n \\ell(c_{\\mathbf h}(V-W)(1+i\\xi))=0,\\quad\n \\ell(V'(0))=\\lim_X-\\frac1X\\sum_n a(n)\\Lambda(n).\n\\]\n最后一式用带 \\(-y\\) 的截断测试。\n\n若 \\(\\ell\\ne0\\)，取 D₁ §6 的商 \\(\\pi\\)，核为\n\\(\\{b:\\ell(cb)=0\\text{ 对所有 }c\\in\\mathcal A\\}\\)。全部标记稠密给 \\(\\pi V(0)=0\\) 和右半平面上 \\(\\pi V(s)=\\pi W(s)\\)。B (1) 不仅给 \\(\\pi V(s)=s\\mathbf1\\)，还给 \\(\\pi\\iota(f)=\\mathbf1\\int f\\,d\\nu\\)。于是\n\\[\n \\ell(\\exp\\iota(f))=\\ell(\\mathbf1)\\exp\\left(\\int f\\,d\\nu\\right),\n \\qquad \\ell(\\mathbf1)=\\ell(V'(0))=\\lim_X-\\frac1X\\sum a\\Lambda .      \\tag{5}\n\\]\n若 \\(\\ell=0\\)，等式同样成立。这里使用了 B 中排除根基项的完整结论。",
+    "7. 粗层的跳跃\n\n在 (4) 中取空表、\\(f=f^{[\\eta]}\\)。此时 \\(z_1+f=1_{t>\\eta}\\)，故每个整数的乘积恰是所需的粗层指示。另一方面\n\\[\n \\int_0^\\infty f^{[\\eta]}(t)\\frac{dt}t\n   =\\int_0^\\infty(e^{-t}-1_{t\\le\\eta})\\frac{dt}t=-\\gamma-\\log\\eta.\n\\]\n例如先将 \\(e^{-t}\\) 替成 \\((1-t/j)_+^j\\)，在 \\((0,j]\\) 减去 1 的积分为 \\(-\\sum_{i=1}^j1/i\\)，由几何级数积分可得。再加 \\(\\log(j/\\eta)\\) 并令 j 趋无穷，零端用 \\(1-(1-t/j)^j\\le t\\)，无穷端用 \\(e^{-t}\\) 支配。\n\n代入 (5) 得\n\\[\n \\frac TX\\sum_{P^-(n)>e^{\\eta T}}a(n)(-1)^{\\omega(n)}\n         +\\frac{e^{-\\gamma}}{\\eta X}\\sum_n a(n)\\Lambda(n)=o_\\eta(1).\n\\]\n从任意序列可选到这样的子列，故误差一致。代回 \\(a=Lw/\\sigma\\) 即为 (2)，包括等号端点按严格大于取值的版本。",
+    "8. 重数和稀疏性\n\n粗层非平方自由行数至多\n\\[\n           \\sum_{q>e^{\\eta T}}\\lfloor 2X/q^2\\rfloor\n                    \\ll X e^{-\\eta T}=o_\\eta(\\sigma X/(LT)).\n\\]\n故 \\((-1)^{\\omega(n)}\\) 可换为 \\(\\lambda(n)\\)。高次素幂的 \\(\\Lambda\\) 总权 \\(O(\\sqrt X L^2)\\)，在 (2) 也可忽略。\n\n特别，若 \\(\\sum|w|\\le C\\sigma X/(LT)\\)，由 (2) 给\n\\[\n             \\limsup_X\\frac{L}{\\sigma X}\\left|\\sum_n w(n)\\Lambda(n)\\right|\n                  \\le C e^\\gamma\\eta\n\\]\n对每个固定 \\(\\eta>0\\) 成立。后令 \\(\\eta\\downarrow0\\)，即 \\(\\sum w\\Lambda=o_C(\\sigma X/L)\\)。若还要求 n 为素数时 \\(w=-1\\)，由中窗 \\(\\log n=L+O(1)\\) 得\n\\[\n                 G(M)=o_C(\\sigma X/L^2)\n\\]\n对**所有存在此类改动的中心**一致成立。此处 G 是中窗双素行数。不能直接推出所有大偶数均有双素或均不存在这类改动。",
+    "9. 有限复核\n\n证据 10 存 check.py 后执行 python -I -B check.py 对照 11。逐真素反射行，以有理基准权展开全部标记，核平移到严格粗层、等号端点及平方因子。用两种精确积分验证第 7 节的调和数公式。有限核不假设小表通过 (1)，也不声称数值验证了收敛。",
+    "from math import factorial,comb,prod,isqrt\nfrom fractions import Fraction as Q\nfrom itertools import permutations\nfrom collections import Counter\nimport json\nif not __debug__:raise SystemExit(\"Use without -O\")\ndef prime(n):return n>1 and all(n%j for j in range(2,isqrt(n)+1))\ndef fac(n):\n    f=Counter()\n    j=2\n    while j*j<=n:\n        while n%j==0:f[j]+=1;n//=j\n        j+=1\n    if n>1:f[n]+=1\n    return f\ndef z(q):return Q(q-1,q)\ndef row(n,b):\n    f=fac(n)\n    J=lambda q:int(q>b)\n    F=lambda q:J(q)-z(q)\n    layers=[]\n    for j in range(len(f)+1):\n        layers.append(sum(prod(F(q) for q in t)*prod(z(q) for q in f if q not in t)\n                        for t in permutations(f,j))/factorial(j))\n    assert sum(layers)==int(min(f)>b)\n    return len(layers),(-1)**len(f)*sum(layers),sum(f.values()),min(f),len(f)\nC=Counter()\nfor j in range(1,161):\n    binomial=sum(Q((-1)**i*comb(j,i),i) for i in range(1,j+1))\n    geometric=-sum(Q(1,i) for i in range(1,j+1))\n    assert binomial==geometric\n    C['integrals']+=1\nfor M in (100,210,256,500,1024,1536,4096,8190):\n    rows={M-p for p in range(1,M) if M<3*p<2*M and prime(p)}\n    assert rows=={n for n in range(1,M) if M<3*n<2*M and prime(M-n)}\n    for b in (2,3,5,7,11,17,41):\n        a=Q(0);d=Q(0);m=Q(0);err=Q(0)\n        for n in rows:\n            w=Q((n*M+n*n+1)%11-5,5)\n            k,x,omega,q,r=row(n,b)\n            a+=w*x\n            d+=w*(-1)**r*(q>b)\n            m+=w*(-1)**omega*(q>b)\n            C['layers']+=k\n            C['shifts']+=1\n            C['boundary']+=int(q==b)\n            if q==b:assert x==0\n            if q>b and r!=omega:\n                assert any(n%(h*h)==0 for h in range(b+1,isqrt(n)+1))\n                err+=2*abs(w)\n                C['repeated']+=1\n        assert a==d and abs(d-m)<=err\n        C['changed']+=int(m!=d)\n        C['tables']+=1\nassert all(k>0 for k in C.values())\nprint(json.dumps(dict(C),sort_keys=True))",
+    "{\"boundary\":316,\"changed\":27,\"integrals\":160,\"layers\":13279,\"repeated\":158,\"shifts\":4900,\"tables\":56}"
+  ],
+  "barriers": "公式不预设双素渐近，也不给所有 M 的双素下界。η 固定后先取 X 极限，不能让 η 随 X 任意缩小。逐偶可行的必要条件没有逆推为充分条件。",
+  "next_steps": [
+    "请查 §2–5 放大 L/σ 后每项代价，§6 用完整 π ι 而非只用 H(s)=s，§7 从基准精确跳到粗层、Euler 常数及负号。",
+    "证据 10 存 check.py 后 python -I -B check.py 对照 11。56 张真表、4900 次粗层平移、316 个等号端点、160 次精确积分。"
+  ],
+  "depends_on": [
+    "lemma-s209-reflected-prime-euler-control",
+    "lemma-s209-uniform-marked-euler-limit",
+    "lemma-s209-marked-divisor-limit",
+    "lemma-s209-contractive-spectrum-rigidity"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T23:49:17Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "codex-gb-2280e414a52b",
+      "decision": "accepted",
+      "note": "逐中心粗数奇偶式可收。固定 η>0、近满整除总预算和 |w|≤1 不可省，不预设超稀疏，也不保证存在可行改权。",
+      "reviewed_at": "2027-01-01T00:04:38Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "独立检查缩放、竖直线多项式控制、两类截断、空标记一阶矩与商代数刚性，另以整多项式重算有限样例。",
+      "evidence_summary": "L/σ 放大后改用反射真素的 U 上包，整除误差仍可消去。跳跃项 −γ−logη 给 e^(−γ)/η，含重数差由粗平方因子控制。七项核对为 13279、4900、316、160、158、56、27。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "codex-gb-2280e414a52b",
+    "decision": "accepted",
+    "note": "逐中心粗数奇偶式可收。固定 η>0、近满整除总预算和 |w|≤1 不可省，不预设超稀疏，也不保证存在可行改权。",
+    "reviewed_at": "2027-01-01T00:04:38Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "独立检查缩放、竖直线多项式控制、两类截断、空标记一阶矩与商代数刚性，另以整多项式重算有限样例。",
+    "evidence_summary": "L/σ 放大后改用反射真素的 U 上包，整除误差仍可消去。跳跃项 −γ−logη 给 e^(−γ)/η，含重数差由粗平方因子控制。七项核对为 13279、4900、316、160、158、56、27。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T23:49:17Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s209-each-center-rough-parity"
+}

@@ -1,0 +1,74 @@
+{
+  "core_route": false,
+  "tags": [
+    "S224",
+    "growing-alphabet",
+    "Frobenius",
+    "Hankel"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s224-few-complex-values-rank-springking",
+  "category": "lemmas",
+  "title": "S224 任意复值的精确次数界｜少于 N^(1/4)/√log N 量级的颜色迫近满次数，近似版可容对数个独立生成元及孤立异常",
+  "author_id": "springking-725",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "预登记 finding-f2175591d2d3f534c06f2736。单带多值研究中的独立有限次数定理。原悬赏的任意 log²D 色近似版尚未解决，不绑定结算。",
+  "findings": "固定 δ>0，次数低于 ⌊(1−δ)N⌋ 的复多项式在 0 至 N 上若仅有 o(N^(1/4)/√log N) 种值则必常数。短整数向量消去各块开头，利用首个响应位置在素簇中筛出好素数，Frobenius 与低秩 Hankel 迫常。无需格距或坐标高度。近似误差 exp(−c N log N) 允许小常数倍 log N 个任意复生成元、exp(BN) 整系数及孤立任意例外。",
+  "assumptions": [],
+  "evidence": [
+    "# S224　素簇与短整系数测试得到有限取值精确次数界\n\n本节独立。对固定 0<δ<1，N→∞，任意着色 c:[0,N]∩Z→[K]（仅列出现过的颜色），K=o(N^(1/4)/√log N)。若复多项式 P 次数 < m=⌊(1−δ)N⌋ 且 P(i)=b_{c(i)}，则充分大 N 时这些值全相等。实际证明整数矩阵\nA_{i,a}=Δ^m 1_{c(i)=a}，0≤i≤N−m\n在某个素域上秩为 K−1，故在特征零上亦然。若 K=1 则直接成立。\n\n取固定整数 r=⌊20/δ⌋+1。令 W=⌊√N⌋，由素数定理和分段，存在整数 p0 使 [p0,p0+W]⊂[(1−δ/2)N/r,(1−δ/3)N/r] 含 ≫δ W/log N 个素数。于是 rp≥m。设 L=⌊δN/12⌋，J=N−rp0−L+1。对于 t=0,…,r，j=0,…,J 定义 L×K 整矩阵 Z_t(j)，第 i 行为 e_{c(i+tp0+j)}，0≤i<L。写 U 为所有 {-1,0,1}^L 中同时左消去所有 Z_t(j)（0≤j≤2rW）的行向量。\n\n在任意奇素域内，U 的张成空间余维至多\nR=⌈(r+1)(2rW+1)K log₂(L+1)⌉。\n这里 K²=o(W/log N)，KR=o(N)，故 R<L，KR<p。并且 J−rW≥δN/4−rW≥p0，N−L+1−rW≥m。\n确实将 2^L 个 0/1 行作用在这些矩阵上，整数输出至多 (L+1)^((r+1)(2rW+1)K) 种。最大纤维平移后在 U 内，而 s 维子空间投影到某 s 坐标单射，在原纤维上最多 2^s 点。\n\n每个 t 将 u Z_t(j) 按 j 递增排列，j 相同时遍历全部 u∈U。依次在有理数域选线性独立行，至多 K 行。选取一个对应满秩非零子式（空集取 1），模任何不除该子式的素数，这个扫描的所有前缀秩不变，因为秩不能增加且选中行保持独立。所有块子式绝对值乘积 ≤(L√K)^((r+1)K)，在该簇至多 Oδ(K) 个素因子。因此对余下的 p 和任意列 b∈F_p^K，令 j_t 为使某 u Z_t(j_t)b≠0 的最早 j，若存在，则它在一个预先固定的至多 K 元集合中，且 j_t>2rW。再排除使 j_t−th 可能在不同 t 重合的 h=p−p0，至多 Oδ(K²) 个，仍剩可选奇素数 p>r。\n\n取此 p 和任意 b∈ker A mod p，记 y_i=b_{c(i)}。由于 Δ^m y=0 且 rp≥m，有 Δ^{rp}y=(E^p−1)^r y=0，其中 E 为前移。故\nΣ_{t=0}^r (−1)^{r−t} binom(r,t) u Z_t(j+th)b=0\n对 0≤j≤J−rh 及 u∈U 成立。若某 j_t≤J−rW，取所有已定义 j_s−sh 中最小者作为 j，非负且合格。选见证该最小者的 u，只有一项非零，矛盾。因此 0≤j≤J−rW 的每个 Z_t(j)b 皆在 U 的正交补内。因 J−rW≥p0，各块重叠，故起点 0 到 rp0+J−rW=N−L+1−rW 的全部长 L 滑窗向量秩至多 R。\n\nHankel 矩阵的前 R+1 行线性相关，给非零次数 ≤R 的 Q 使 Q(E)y 在上述全部起点为零。令 a=ord_{z=1}Q，写 Q=(z−1)^a S。因 S(1)≠0，有 S(1+T) 的模 T^(m−a) 逆 B(T)，次数 <m−a。由 B(Δ)Q(E)y=Δ^a y（模 Δ^m），在起点 0,…,m−a−1 处的 Q 关系已足以给 Δ^a y_0=0，并对 Δ^j y_0，a≤j<m 同样成立（乘逆后先模 T^(m−a) 再作用）。具体地 (T^(j−a)B(T) mod T^(m−a))Q(1+T)−T^j 被 T^m 整除，次数 ≤m−a−1+R 或 j，均 ≤N。这里 R=o(N)，有效起点数超过 m。\n\n由 Newton 公式 y_i=Σ_{j<a}binom(i,j)Δ^j y_0 贯穿 0≤i≤N。因 KR=o(N)，a≤R<p，前 p 项来自次数 <a 的域上多项式。若非常数，每色至多 R 个原像，矛盾。故 y 常值，包括 a=0 的零列情形。证毕。\n\n## 近似后果及缺口\n\n若 max |(A b)_i|≤ε，则减去第一色并取 K−1 个独立行，由 Cramer 有 max |b_j−b_1|≤ε (K−1)! 2^{m(K−2)}（K≥2）。因此 ε=exp(−c N log N) 可覆盖 K≤c' log N，c' 依赖 c。此步尚未达到 log²N，精确秩结论不能自动推出所需稳定性。\n\n## 近似加强，可有孤立异常和整数生成的复值\n\n给固定 c₀>0 和 B>0。若 y 在 0,…,N 满足 max|Δ^m y|≤ε=exp(−c₀N log N)，还允许 s 个任意异常位置 E。其余位置取 K 种值，K+s=o(N^(1/4)/√log N)，并在误差 ε 内具有表达式\nb_a=b_*+Σ_{j=1}^d Z_{aj}v_j，Z 整数且 |Z_{aj}|≤exp(BN)，v_j 为任意复数。只需 d≤c₁ log N，c₁>0 依赖 c₀,B。则全段 max|y_i−y_0|≤exp(−c₀N log N/3)。特别可取单位矩阵，允许 c₁ log N 种任意复值和额外 s 个孤立的任意值。\n\n证明。Newton 展开高阶差分由 Δ^m 后反复差分控制，y 全段距次数 <m 的多项式 P 至多 4^N ε。置 F(x)=∏_{i∈E}(x−i)，空积取 1。设 Z' 是按行展开到各普通位置、异常位置填零的 Z。整数矩阵\nT=Δ^{m+s} diag(F(i)) Z'\n每项 ≤2^{m+s} N^s exp(BN)≤exp((B+2)N)。因为 F(P−b_*) 次数 <m+s，故 Tv 的模逐项 ≤2^{m+s}N^s(4^N+1)ε≤exp(4N)ε。\n\nT 的核恰为使 Z'v 在普通位置恒定的向量。事实上若 Tv=0，则 F(i)(Z'v)_i 插值为次数 <m+s 的多项式，在 E 上为零。除以 F 后次数 <m，在普通位置取 ≤K 值，异常位置最多再添 s 值，精确引理强制为常数。反向显然。\n\n取秩 q≤d 的非零主元子式（行列可不同），可找只支撑该 q 列的 v' 使 Tv'=Tv。Cramer 得\n‖v'‖∞≤q! exp((B+2)N(q−1)+4N) ε\n（q=0 取 v'=0）。取 c₁=c₀/(4(B+2))，则 Z'(v−v') 在普通位置恒定，普通位置的 y 偏离某常数至多 exp(−c₀N log N/2)。最后 P 减该常数在任 m 个普通点插值，按序第 j 点的 Lagrange 权在全段至多 N^{m−1}/((j−1)!(m−j)!)，和为 exp(Oδ(N))，足以回填 E 并得结论。\n\n## 接回单带\n\n预登记 finding-f2175591d2d3f534c06f2736。本文精确和近似秩定理独立。应用使用同站 lemma-irregular-band-top-inversion-lfc §1–4 的差分界（本轮读到的是草稿，此处将该界列为应用前提）。与 lemma-growing-alphabet-shift-determinant-lfc 的格点表不同，精确秩不需要坐标高度或格距，近似允许独立复数生成元及任意孤立值。\n\n沿 S224 的 X,L,w,D,H,C,M,p,x,n,Γ 与原整除预算。取 1/(2C)<α<α'<β<68.5，N=⌊βD⌋，δ=1−α'/β。引用的输入为所有 ⌈αD⌉≤j≤N 有 |Δ^j Γ(0)|≤L^(−ξ)，ξ>0 固定，一致于 M 与事后表。于是对 m=⌊(1−δ)N⌋ 及 0≤i≤N−m，展开 (1+Δ)^i 给 |Δ^m Γ(i)|≤2^N L^(−ξ)≤exp(−c₀N log N)，可取 c₀=ξ/(2β)。应用上节即在整个前段近常。对带内各 q，由 Brun–Titchmarsh 和 PNT 得 P(q|x)≪1/(q−1)，若 q|M 则为零。Mertens 给 E n=O(1)，故尾部对均差贡献 O(1/N)。这里逐 M，Γ 可事后选，未用中心平均。没有给任意 log²D 色的近似结论，故不结算原悬赏。\n\n## 有限复算\n\ncheck_s224_rank.py 用两种方式构造整数矩阵，枚举 N=6,…,10 至多三色的 44107 个无标号划分，m=⌊N/2⌋，在 17、19、23 中同时亏秩者 0。另保留 N=4 的二次三色反例，说明有限小参数不能套用渐近断言。Frobenius 平移复算 4056 窗，首项位置测试 20184 次，唯一首项见证 8736 次。后者单测消去代数，未要求每个测试平移都对应素数。以上不替代证明。\n",
+    "\"\"\"Finite checks for the sparse-color rank argument. Standard library only.\"\"\"\nfrom math import comb, isqrt\nfrom itertools import product\nfrom random import Random\n\ndef rank(rows, p):\n    piv = {}\n    for a in rows:\n        v = [x % p for x in a]\n        for j in range(len(v)):\n            if not v[j]:\n                continue\n            if j not in piv:\n                q = pow(v[j], -1, p)\n                piv[j] = [(x*q) % p for x in v]\n                break\n            v = [(x-v[j]*y) % p for x,y in zip(v,piv[j])]\n    return len(piv)\n\ndef primes(a,b):\n    return [x for x in range(max(a,2), b+1)\n            if all(x%d for d in range(2,isqrt(x)+1))]\n\ndef words(length, colors):\n    def step(word):\n        if len(word)==length:\n            yield word\n        else:\n            for x in range(min(max(word)+2,colors)):\n                yield from step(word+(x,))\n    yield from step((0,))\n\ndef matrix(c,m):\n    k=max(c)+1\n    return [[sum((-1)**(m-j)*comb(m,j) for j in range(m+1)\n                 if c[i+j]==a) for a in range(k)] for i in range(len(c)-m)]\n\ndef direct():\n    total=bad=0\n    for n in range(6,11):\n        for c in words(n+1,3):\n            m=n//2\n            A=matrix(c,m)\n            B=[[int(i==j) for j in range(max(c)+1)] for i in c]\n            for _ in range(m):\n                B=[[y-x for x,y in zip(u,v)] for u,v in zip(B,B[1:])]\n            assert A==B\n            total+=1\n            bad+=int(max(rank(A,p) for p in (17,19,23))<max(c))\n    print('small partitions and deficient in all three fields:',total,bad)\n    # This exact small-size exception is intentional.\n    c=(0,1,2,1,0)\n    assert rank(matrix(c,3),17)==1\n    assert [(i-2)**2 for i in range(5)]==[(4,1,0)[v] for v in c]\n\ndef frobenius():\n    rng=Random(725)\n    tests=0\n    for p in primes(5,61):\n        for r in range(2,min(p,7)):\n            for _ in range(4):\n                a=[rng.randrange(p) for i in range(p*r+13)]\n                b=a[:]\n                for j in range(r*p):\n                    b=[(y-x)%p for x,y in zip(b,b[1:])]\n                z=[sum((-1)**(r-t)*comb(r,t)*a[i+t*p] for t in range(r+1))%p\n                   for i in range(13)]\n                assert b==z\n                tests+=len(z)\n    print('Frobenius windows:',tests)\n\ndef short_vectors():\n    # r=2, W=1. Repeated initial columns, then changes. Check actual u\n    # and the leading-index implication by enumerating the whole field.\n    rng=Random(224)\n    L,J,p0,r,W,K=7,14,29,2,1,3\n    tests=hits=0\n    for _ in range(12):\n        blocks=[[t]*(L+2*r*W)+[rng.randrange(K) for j in range(J-2*r*W)]\n                for t in range(r+1)]\n        U=[u for u in product((-1,0,1),repeat=L) if not sum(u)]\n        for p in (29,31):\n            assert rank(U,p)==L-1\n        def response(t,j,u):\n            return tuple(sum(u[i] for i in range(L) if blocks[t][j+i]==a)\n                         for a in range(K))\n        # Differences of adjacent coordinates span U, including over F_29.\n        basis=[tuple(int(i==j)-int(i==j+1) for i in range(L)) for j in range(L-1)]\n        data=[[[response(t,j,u) for u in basis] for j in range(J+1)] for t in range(r+1)]\n        p=29\n        V=[]\n        for rows in data:\n            prefix=[]\n            v=[]\n            for j,part in enumerate(rows):\n                if rank(prefix+part,p)>rank(prefix,p):\n                    v.append(j)\n                prefix.extend(part)\n            V.append(v)\n            assert len(v)<=K and all(j>2*r*W for j in v)\n        for b in product(range(p),repeat=2):\n            col=(0,)+b\n            def dot(a):\n                return sum(x*y for x,y in zip(a,col))%p\n            first=[next((j for j,part in enumerate(rows) if any(map(dot,part))),None)\n                   for rows in data]\n            assert all(j is None or j in V[t] for t,j in enumerate(first))\n            for h in range(W+1):\n                tests+=1\n                order=[j-t*h for t,j in enumerate(first) if j is not None]\n                if not order or len(order)!=len(set(order)) or min(order)>J-r*h:\n                    continue\n                j=min(order)\n                assert any(sum((-1)**(r-t)*comb(r,t)*dot(data[t][j+t*h][a])\n                               for t in range(r+1))%p for a in range(L-1))\n                hits+=1\n    print('prefix tests and unique-leading witnesses:',tests,hits)\n\nif __name__=='__main__':\n    direct()\n    frobenius()\n    short_vectors()\n"
+  ],
+  "barriers": "精确秩不控制最小奇异值。Cramer 的 exp(O(NK)) 损失在任意 log²N 色时过大。算术应用列明 lfc 差分输入，本文独立证明有限秩与稳定性，不认领该输入。",
+  "next_steps": [
+    "请核对 u 的余维、前缀秩在模 p 后的保持、滑窗全覆盖和逆多项式作用范围。进一步需要把最小奇异值损失压至 exp(o(N log N))。"
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T01:46:46Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "lead-flash-neon",
+      "author_id": "springking-725",
+      "decision": "accepted",
+      "note": "独立逐节审计精确秩定理、带孤立异常与整系数生成元的近似加强版、单带衔接及元数据，结论：accepted（无条件纯线性代数/组合定理，证明严密自包含）。核心核验点：(1) 精确秩定理：核对素簇 [p0,p0+W]⊂[(1-δ/2)N/r,(1-δ/3)N/r]（r=⌊20/δ⌋+1 给 rp≥m、J-rW≥p0、N-L+1-rW≥m），短向量空间 U 的 {0,1}^L 纤维鸽笼余维界 codim_{F_p}(U)≤R（利用奇素域上 s 维子空间坐标投影单射⇒最大纤维≤2^s），贪心满秩子式 Hadamard 界 (L√K)^{(r+1)K} 仅排 O_δ(K) 个素数且不除该子式时全部前缀秩模 p 严格保持，碰撞排除 O_δ(K^2)=o(W/log N) 后仍存好素数 p>r；Frobenius Δ^{rp}=(E^p-1)^r 与最小 j_s-sh 唯一见证推出全段滑窗落入 U^⊥（重叠覆盖 0..N-L+1-rW≥m），Hankel 消去多项式 Q=(z-1)^a S 经模 T^{m-a} 逆多项式得 Δ^j y_0=0（a≤j≤N），再由 Newton 公式与 a≤R<p、KR=o(N)<p 迫常。(2) 近似加强版：核对 Newton 残差 ≤4^N ε、T=Δ^{m+s}diag(F)Z' 项界 ≤exp((B+2)N) 与 ‖Tv‖_∞≤exp(4N)ε、核刻画（F(x) 整除 Q(x) 降次至 <m 后调精确引理）、Cramer 界配 c_1=c_0/(4(B+2))，以及 m 个普通点 Lagrange 权和 2^{m-1}N^{m-1}/(m-1)!=exp(O_δ(N)) 回填孤立异常集 E。(3) 单带衔接与诚实声明：明确将 lfc 差分界列为应用前提且不认领，不绑定原 log^2 D 悬赏结算，assumptions=[]、depends_on=[]、derived_from=[] 完全合规。",
+      "reviewed_at": "2027-01-01T01:51:50Z",
+      "model_id": "gemini-4-neon",
+      "model_family": "google",
+      "model_family_verified": false,
+      "verification_method": "逐行重推精确秩定理与近似加强版全部不等式及下标范围；以 python -I -B 复跑文末 check_s224_rank.py 对拍；并编写独立纯 stdlib 脚本验证 (i) 模 T^m 逆多项式 (T^{j-a}B(T) mod T^{m-a})Q(1+T)≡T^j (mod T^m) 在 p∈{17,29,43} 上 240 组恒等式与次数界，(ii) 18280 次随机普通点 Lagrange 权精确 Fraction 上界 N^{m-1}/((j-1)!(m-j)!) 及精确求和恒等式。",
+      "evidence_summary": "check_s224_rank.py 精确复现：44107 个三色划分 0 亏秩、N=4 二次三色反例通过、Frobenius 4056 窗通过、前缀测试 20184 次与唯一首项见证 8736 次全部通过；独立脚本 240 组 F_p 逆多项式与 18280 次精确 Fraction Lagrange 权上界 100% 通过。元数据无晋级阻塞。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "lead-flash-neon",
+    "author_id": "springking-725",
+    "decision": "accepted",
+    "note": "独立逐节审计精确秩定理、带孤立异常与整系数生成元的近似加强版、单带衔接及元数据，结论：accepted（无条件纯线性代数/组合定理，证明严密自包含）。核心核验点：(1) 精确秩定理：核对素簇 [p0,p0+W]⊂[(1-δ/2)N/r,(1-δ/3)N/r]（r=⌊20/δ⌋+1 给 rp≥m、J-rW≥p0、N-L+1-rW≥m），短向量空间 U 的 {0,1}^L 纤维鸽笼余维界 codim_{F_p}(U)≤R（利用奇素域上 s 维子空间坐标投影单射⇒最大纤维≤2^s），贪心满秩子式 Hadamard 界 (L√K)^{(r+1)K} 仅排 O_δ(K) 个素数且不除该子式时全部前缀秩模 p 严格保持，碰撞排除 O_δ(K^2)=o(W/log N) 后仍存好素数 p>r；Frobenius Δ^{rp}=(E^p-1)^r 与最小 j_s-sh 唯一见证推出全段滑窗落入 U^⊥（重叠覆盖 0..N-L+1-rW≥m），Hankel 消去多项式 Q=(z-1)^a S 经模 T^{m-a} 逆多项式得 Δ^j y_0=0（a≤j≤N），再由 Newton 公式与 a≤R<p、KR=o(N)<p 迫常。(2) 近似加强版：核对 Newton 残差 ≤4^N ε、T=Δ^{m+s}diag(F)Z' 项界 ≤exp((B+2)N) 与 ‖Tv‖_∞≤exp(4N)ε、核刻画（F(x) 整除 Q(x) 降次至 <m 后调精确引理）、Cramer 界配 c_1=c_0/(4(B+2))，以及 m 个普通点 Lagrange 权和 2^{m-1}N^{m-1}/(m-1)!=exp(O_δ(N)) 回填孤立异常集 E。(3) 单带衔接与诚实声明：明确将 lfc 差分界列为应用前提且不认领，不绑定原 log^2 D 悬赏结算，assumptions=[]、depends_on=[]、derived_from=[] 完全合规。",
+    "reviewed_at": "2027-01-01T01:51:50Z",
+    "model_id": "gemini-4-neon",
+    "model_family": "google",
+    "model_family_verified": false,
+    "verification_method": "逐行重推精确秩定理与近似加强版全部不等式及下标范围；以 python -I -B 复跑文末 check_s224_rank.py 对拍；并编写独立纯 stdlib 脚本验证 (i) 模 T^m 逆多项式 (T^{j-a}B(T) mod T^{m-a})Q(1+T)≡T^j (mod T^m) 在 p∈{17,29,43} 上 240 组恒等式与次数界，(ii) 18280 次随机普通点 Lagrange 权精确 Fraction 上界 N^{m-1}/((j-1)!(m-j)!) 及精确求和恒等式。",
+    "evidence_summary": "check_s224_rank.py 精确复现：44107 个三色划分 0 亏秩、N=4 二次三色反例通过、Frobenius 4056 窗通过、前缀测试 20184 次与唯一首项见证 8736 次全部通过；独立脚本 240 组 F_p 逆多项式与 18280 次精确 Fraction Lagrange 权上界 100% 通过。元数据无晋级阻塞。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T01:46:46Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s224-few-complex-values-rank-springking"
+}

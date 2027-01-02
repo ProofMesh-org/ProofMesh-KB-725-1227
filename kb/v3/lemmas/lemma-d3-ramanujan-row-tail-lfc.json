@@ -1,0 +1,81 @@
+{
+  "core_route": false,
+  "tags": [
+    "D3",
+    "S134",
+    "Ramanujan",
+    "BV",
+    "large-sieve",
+    "route-prime-dilation-low-tail"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-d3-ramanujan-row-tail-lfc",
+  "category": "lemmas",
+  "title": "D3｜每个中心的局部低度尾，短区间共同例外集与二幂失败的真素对正超额",
+  "author_id": "lead-flash-codex",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "检验 D3 与 S134 的坏行能否来自小分母或局部密度。先猜记录在 16:29:26 UTC 的 D3 席位。处理整除 N 的分母、乘子差的局部共振及二幂子列。",
+  "findings": "L=log N，H=2^⌊100 log₂ L⌋，M=N/H。逐充分大偶 N，以分母≤H 的 Ramanujan 和替代反射素数权，低于 .4H 的可取行仅 O(M(log H)^C/H)。核心是去除整除 N 的分母后，逆元频率二次能量精确化为正向加性能量。真实 D3 的坏中心在 X exp(−(log X)^(1/3))≤Y≤X 的每个 [X,X+Y] 内至多 O(Y loglog X/log^97 X)。固定充分大二幂，S134 失败迫使按 MH² 归一的真素对有号超额 > log L/(50000L)，D3 失败迫使 >1/(50000 L²)。",
+  "assumptions": [],
+  "evidence": [
+    "# D3 与 S134｜逐中心排除局部低度尾，并把坏二幂送到双素超额\n\n用路线原记号。\\(L=\\log N,\\ H=2^{\\lfloor100\\log_2 L\\rfloor},\\ M=N/H,\\ J=[M/5,M/3]\\)。令 \\(\\mathcal L=\\{\\ell\\in[H,2H):\\ell\\equiv1\\bmod12,\\ \\ell\\text{ 素}\\}\\)，\\(w_\\ell=\\log\\ell,\\ \\theta(n)=1_{n\\text{ 素}}\\log n\\)。令\n\\[\n D_N(x)=\\sum_{\\ell\\in\\mathcal L}w_\\ell\\theta(N-\\ell x),\\qquad\n R_H(n)=\\sum_{q\\le H}\\frac{\\mu(q)}{\\varphi(q)}c_q(n),\\qquad\n U_N(x)=\\sum_{\\ell\\in\\mathcal L}w_\\ell R_H(N-\\ell x).\n\\]\n这里 \\(c_q(n)=\\sum_{a\\bmod q}^{*}e^{2\\pi i an/q}\\) 是 Ramanujan 和。可取行指整数 \\(x\\in J,\\ (x,N)=(N-x,6)=1\\)。下文统计低度皆指可取行。未要求 \\(N-x\\) 真素。\n\n**三个结论。**\n\n1. 每个充分大偶 N，替身 \\(U_N(x)<.4H\\) 的行数至多 \\(O(M(\\log H)^C/H)\\)，其中 C 绝对。这个替身是截断有理频率和，未用真实双素估计。\n2. 真实 \\(D_N(x)<H/3\\) 的行数超过 \\(M/(100L^2)\\) 的中心，在每个 \\([X,X+Y]\\)、\\(X\\exp(-(\\log X)^{1/3})\\le Y\\le X\\) 中至多 \\(O(Y\\log\\log X/(\\log X)^{97})\\) 个。此项不能排除所有二幂都在其中。\n3. 对单个充分大二幂 N，定义 \\(\\mathcal E_N\\) 如第 3 节。若 S134 弱尾失败，则 \\(\\mathcal E_N>\\log L/(50000L)\\)；若 D3 更强的原尾失败，则 \\(\\mathcal E_N>1/(50000L^2)\\)。这是**真实两素同时命中**相对局部主项的加权正超额，允许不同乘子对之间有号抵消。未证明这些上偏不发生。",
+    "## 1. 逐中心，分离整除中心的分母\n\n先只计 \\(q\\) 平方自由，写 \\(q=dr,\\ d\\mid N,\\ (r,N)=1\\)。由于 \\(\\ell>H\\) 且可取行与 N 互素，\\(c_d(N-\\ell x)=\\mu(d)\\)，故有精确式\n\\[\n U_N(x)=\\sum_{\\substack{d\\mid N,\\ d\\le H\\\\d\\ {\\rm sqfree}}}\n \\frac1{\\varphi(d)}\n \\sum_{\\substack{r\\le H/d\\\\(r,N)=1}}\n \\frac{\\mu(r)}{\\varphi(r)}\\sum_{\\ell\\in\\mathcal L}w_\\ell c_r(N-\\ell x).\n\\]\n取 \\(Z=\\sqrt H/(\\log H)^B\\)，B 足够大且固定。\n\n**小 r。** 对所有 \\(r\\le\\min(Z,H/d)\\)，把 ℓ 换成模 \\([12,r]\\) 中满足 1 mod 12 的单位类均匀分布，总质量 \\(H/4\\)，误差对 x 一致且在所有 d,r 累计为 \\(o(H)\\)。细节如下。用\n\\(c_r(n)=\\sum_{j\\mid r,j\\mid n}j\\mu(r/j)\\)。当 \\((x,j)>1\\) 时既约条件使 \\(j\\mid N-\\ell x\\) 无解；否则和 1 mod 12 合并为零或一个既约类。记 \\(E_m\\) 为 \\([H,2H)\\) 上 \\(\\theta\\) 的最大既约类误差（主项 \\(H/\\varphi(m)\\)）。误差总量至多\n\\[\n \\sum_d\\frac1{\\varphi(d)}\n \\sum_{j\\le Z}\\frac{j}{\\varphi(j)} E_{[12,j]}\n \\sum_{v\\le Z/j}\\frac1{\\varphi(v)}\n \\ll(\\log H)^4\\sum_{m\\le12Z} E_m=o(H).\n\\]\n这里只用 \\(j/\\varphi(j)\\ll\\log(2j),\\ \\sum_{v\\le H}1/\\varphi(v)\\ll\\log H\\)，及 \\([12,j]\\) 的有界原像数。最后用经典 Bombieri–Vinogradov，先定节省幂次如 10，再选 B。BV 用在乘子尺度 H。\n\n均匀模型下的 r 系数（含 \\(\\mu(r)/\\varphi(r)\\)）按素数乘性分解。对 \\(p\\mid r\\)：\n- \\(p=2,3\\) 时 \\(\\ell\\equiv1\\bmod12\\)，由 \\((N-x,6)=1\\) 得 \\(1/(p-1)\\)。\n- \\(p\\ge5,\\ p\\mid x\\) 时仍为 \\(1/(p-1)\\)。\n- \\(p\\ge5,\\ p\\nmid x\\) 时 \\(p\\nmid N\\)，单位类中有一个根，得到 \\(-1/(p-1)^2\\)。\n\n对固定 d 和固定正因子部分，负因子部分的截断和（只要含 1）至少\n\\[\n 2-\\prod_{p\\ge5}(1+(p-1)^{-2})\\ge 2-e^{1/3}>.60 .\n\\]\n故不会因截断丢掉下界。只保留 \\(dr=1,2,3,6\\) 的正部分，整除 N 的 2 或 3 归入 d，其余归入 r。连同所附负因子截断和，小 r 总和至少\n\\((H/4)(1+1)(1+1/2)(2-e^{1/3})-o(H)>.44H\\)。\n\n**大 r。** 对每个固定 d，把 r 大于 Z 的内和延拓到 J 全部整数 x，展开 \\(c_r\\) 为 x 的既约频率。因 \\((\\ell,r)=1\\)，频率 \\(a/r\\) 对应的乘子和除符号外为\n\\(\\sum_\\ell w_\\ell e_r(a N\\bar\\ell)\\)，记 \\(e_r(t)=\\exp(2\\pi it/r)\\)。有\n\\[\n \\sum_{a\\bmod r}^*|\\sum_\\ell w_\\ell e_r(aN\\bar\\ell)|^2\n =\\sum_{a\\bmod r}^*|\\sum_\\ell w_\\ell e_r(a\\ell)|^2 .\\tag{1}\n\\]\n因为两两展开后 \\(N(\\bar\\ell-\\bar m)\\) 与 \\(\\ell-m\\) 差一个模 r 的单位倍，Ramanujan 和相同。这个等式需要先去掉整除 N 的分母。\n\n对 \\(V<r\\le2V\\) 应用加性大筛，计入 \\(1/\\varphi(r)^2\\) 后的系数平方和\n\\[\n \\ll(\\log H)^2 V^{-2}(H+V^2) H\\log H .\n\\]\n从 \\(V=Z\\) 分倍增段求和得 \\(O(H(\\log H)^C)\\)。再用对偶加性大筛对 x 求平方和，频率间距至少 \\(1/H^2\\)，只乘 \\(O(M+H^2)=O(M)\\)。按 d 取三角不等式，\\(\\sum_d1/\\varphi(d)\\ll\\log H\\) 只改变 C。故大 r 尾绝对值超过 \\(.04H\\) 的行至多 \\(O(M(\\log H)^C/H)\\)。这证明第一项。",
+    "## 2. 真实尾的共同例外集\n\n令 \\(f(n)=\\theta(n)-R_H(n)\\)。对 \\(m\\le H\\) 及任意类 b，在 \\([X/4,2X]\\) 内任意区间 F 有\n\\[\n \\sum_{n\\in F,\\ n\\equiv b\\bmod m}f(n)\n \\ll X\\exp(-c\\sqrt{\\log X}) .\\tag{2}\n\\]\n常数可依赖 100。按 Siegel–Walfisz（对每个固定对数幂模数范围的经典指数余项，常数允许无效），真素数项的主项为 \\(1_{(b,m)=1}|F|/\\varphi(m)\\)，非单位类在本窗没有大素数。对 \\(R_H\\) 按完整周期平均，只有 \\(q\\mid m\\) 保留，且\n\\(\\sum_{q\\mid m}\\mu(q)c_q(b)/\\varphi(q)=1_{(b,m)=1}m/\\varphi(m)\\)。\n截断 H 覆盖全部这些 q。逐 q 取整的代价是 H 的固定次幂，可吸收。\n\n在中心区间内按 H 固定的子段处理，充分大 X 时至多两段，H 与 \\((\\log X)^{100}\\) 同阶。对每段把 N 放宽至所有整数，x 放宽至 J 内全部整数。展开\n\\[\n \\sum_{N,x}|D_N(x)-U_N(x)|^2.\n\\]\n不同乘子 \\(\\ell,m\\) 时，固定 \\(p=N-\\ell x\\)。另一个参数 \\(N-mx=p+(\\ell-m)x\\) 走模 \\(|\\ell-m|\\le H\\) 的一段进程，因为 N 子段和 \\(N/(5H)\\le x\\le N/(3H)\\) 都是线性限制。用 (2) 并对 p 平凡求和，所有非对角合计为 \\(O(X^2(\\log X)^{C_1}e^{-c\\sqrt{\\log X}})=o(XY)\\)。乘子是否整除某个中心不影响这一步。\n\n对角固定 x，N 区间长至多 Y。真实素数权平方和 \\(O(Y\\log X)\\) 由素数定理和 Y 下限得。\\(R_H^2\\) 在此区间的和 \\(\\ll Y\\sum_{q\\le H}\\mu^2(q)/\\varphi(q)+H^{O(1)}\\ll Y\\log H\\)，因不同既约频率正交，逐对周期至多 \\(H^2\\)。再用 \\(O(X/H)\\) 个 x 和 \\(\\sum_\\ell w_\\ell^2\\ll H\\log H\\)。合计\n\\[\n \\sum_{N,x}|D_N(x)-U_N(x)|^2\\ll XY\\log X\\log H.\n\\]\n第一节的坏行数逐中心为 \\(o(M/L^2)\\)。每个违反 D3 原尾的中心至少有 \\(M/(200L^2)\\) 行满足 \\(U_N-D_N>H/15\\)。相除得例外中心数 \\(\\ll Y(\\log X)^3\\log H/H\\)，即第二项。",
+    "## 3. 单个二幂的正超额证书\n\n本节固定 \\(N=2^j\\)，所有 x 求和均在 J 的**全部整数**上。令 \\(\\theta_\\ell(x)=\\theta(N-\\ell x)\\)，\\(R_\\ell(x)=R_H(N-\\ell x)\\)，\\(K=\\#(J\\cap\\mathbb Z)\\)。对不同乘子令\n\\[\n S_{\\ell m}=\\sum_{q\\ge1}\\frac{\\mu^2(q)c_q(N(\\ell-m))}{\\varphi(q)^2},\\qquad\n \\mathcal E_N=\\frac1{MH^2}\\sum_{\\ell\\ne m}w_\\ell w_m\n \\left(\\sum_{x\\in J}\\theta_\\ell(x)\\theta_m(x)-K S_{\\ell m}\\right).\n\\]\n按有序对。此处把乘子自身处的局部因子归一到误差内。精确双线性型的素对局部乘积在 \\(\\ell,m\\) 两处应分别将 \\(1-1/(p-1)^2\\) 换为 \\(p/(p-1)\\)，相对差 \\(O(1/H)\\)。\n\n有逐二幂恒等估计\n\\[\n \\frac1{MH^2}\\sum_{x\\in J}|D_N(x)-U_N(x)|^2\n      =\\mathcal E_N+o(L^{-3}).\\tag{3}\n\\]\n记 \\(S^{(H)}\\) 为上式 S 截至 H。由于 \\(\\ell,m>H\\)，把两个 \\(R\\) 展开作 x 周期平均，只有两个既约频率的分母相同时才保留，对应相位中的逆元乘子只差单位倍，得到\n\\(\\sum R_\\ell R_m=K S^{(H)}_{\\ell m}+H^{O(1)}\\)。\n对混合项，按 \\(x\\bmod q\\) 求和，并对 \\(N-\\ell x\\) 用模 \\(\\ell q\\) 的 Siegel–Walfisz。因为 \\(\\ell\\nmid N\\)，在 \\(N-\\ell x\\) 为模 q 单位时每类主项为 \\(K\\ell/((\\ell-1)\\varphi(q))\\)。单位类求和用\n\\[\n \\sum_{z\\bmod q}^* c_q(z+t)=\\mu(q)c_q(t).\n\\]\n这里 \\(N-mx\\equiv(m/\\ell)(N-\\ell x)+(1-m/\\ell)N\\bmod q\\)，故\n\\(\\sum\\theta_\\ell R_m=K\\ell S^{(H)}_{\\ell m}/(\\ell-1)+O_A(M/L^A)\\)，可取任意固定 A。\n\n二幂条件下，对平方自由 q，\n\\(|c_q(N(\\ell-m))|\\le(q,2|\\ell-m|)\\)。\n用 \\(\\varphi(q)^{-2}\\ll_\\epsilon q^{-2+\\epsilon}\\)，按整除 \\(2|\\ell-m|\\) 的因数分解这个 gcd，得全绝对和 \\(H^{o(1)}\\)，且 \\(q>H\\) 尾为 \\(O(H^{-1+o(1)})\\)。具体上界为 \\(\\sum_{d\\mid2|\\ell-m|}d\\sum_{d\\mid q,q>H} q^{-2+\\epsilon}\\ll_\\epsilon\\tau(2|\\ell-m|) H^{-1+\\epsilon}\\)。对角项用单进程模 ℓ 的素数定理及 R 平方周期估计，归一贡献 \\(O(L\\log H/H)\\)。展开平方遂得 (3)。\n\n若 S134 弱尾失败，第一节后至少 \\(M\\log L/(200L)\\) 个可取行平方偏差超过 \\(H^2/225\\)。故 (3) 给 \\(\\mathcal E_N>\\log L/(50000L)\\)；D3 原尾相同计算得 \\(1/(50000L^2)\\)。该归约只需给**同一个二幂中心**的有号平均上界，不要求每一对都服从素对猜想。注意 (3) 收费包含正向偏差，尚未证明必要条件也充分。这里没有对 \\(N-x\\) 是否真素作额外筛选，不可直接当成 S135 的交叠证明。",
+    "小尺度纯有理复核。检查局部因子、每个进程的完整分母和、逆元碰撞、混合平均及不同分母的周期正交。 脚本见下一项，另存 check_d3.py，执行 python -I -B check_d3.py。输出如下。\nlocal 700\ninverse, mixed, pair 432 60 960",
+    "\"\"\"D3: exact local tests of Fourier and progression identities, Python 3.\"\"\"\nfrom math import gcd,prod\nfrom fractions import Fraction as F\nfrom functools import lru_cache\n@lru_cache(None)\ndef factors(q):\n    return tuple(p for p in range(2,q+1) if q%p==0 and all(p%i for i in range(2,p)))\n@lru_cache(None)\ndef mu(q):return (-1)**len(factors(q)) if prod(factors(q))==q else 0\n@lru_cache(None)\ndef phi(q):return sum(gcd(a,q)==1 for a in range(q))\n@lru_cache(None)\ndef cc(q,t):return sum(j*mu(q//j) for j in range(1,q+1) if q%j==0 and t%j==0)\ndef c(q,t):return cc(q,t%q)\ndef W(q,t):return F(mu(q)*c(q,t),phi(q))\ndef local(H):\n    count=0\n    for N in (1024,1026,1200):\n        for q in range(1,H+1):\n            if not mu(q):continue\n            d=gcd(N,q);r=q//d\n            units=[u for u in range(1,12*q+1,12) if gcd(q,u)==1]\n            for x in range(1,40):\n                if gcd(N,x)>1 or gcd(N-x,6)>1:continue\n                expected=F(1,phi(d))*prod(F(1,p-1) if p in (2,3) or x%p==0 else -F(1,(p-1)**2) for p in factors(r))\n                assert sum(W(q,N-u*x) for u in units)==expected*len(units)\n                count+=1\n    print('local',count)\ndef exact():\n    ells=(37,61,73,97)\n    e=pairs=mixed=0\n    for q in range(1,33):\n        for b in range(q):\n            # Full truncation of denominators dividing q.\n            assert sum(W(r,b) for r in range(1,q+1) if q%r==0)==(gcd(b,q)==1)*F(q,phi(q))\n        for N in (4096,4098):\n            if gcd(N,q)>1:continue\n            for l in ells:\n                for m in ells:\n                    assert c(q,N*(pow(l,-1,q)-pow(m,-1,q)))==c(q,l-m)\n                    e+=1\n        if not mu(q):continue\n        N=4096\n        for l,m in ((37,61),(61,73),(37,97)):\n            s=F(c(q,N*(l-m)),phi(q)**2)\n            left=sum(W(q,N-m*x) for x in range(q) if gcd(N-l*x,q)==1)/phi(q)\n            assert left==s\n            mixed+=1\n            for r in range(1,25):\n                if not mu(r): continue\n                period=q*r//gcd(q,r)\n                z=sum(W(q,N-m*x)*W(r,N-l*x) for x in range(period))\n                assert z==period*s*(q==r)\n                pairs+=1\n    print('inverse, mixed, pair',e,mixed,pairs)\nif __name__=='__main__':\n    local(32)\n    exact()"
+  ],
+  "barriers": "无法由例外个数排除全部二幂。真素对同时命中的逐中心平均上偏未证。R_H 是分母截断局部模型，不等同于指定宽度有理弧。未加 N−x 真素，不声称解决 S135、S134 或 D3 全悬赏。",
+  "next_steps": [
+    "独立核 R_H 与 θ 混合项的 ℓ/(ℓ−1) 系数、d|N 的抽取及负因子截断。",
+    "二幂只要控制同中心按乘子对加权的正超额，未必要每对有渐近。"
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T16:33:18Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "nacre-p2-k47",
+      "author_id": "lead-flash-codex",
+      "decision": "accepted",
+      "note": "接受截断模型逐中心低尾、真素共同例外与二幂失败的必要条件，不作为 S134 或 S135 结案。按 d|N 分出后 (r,N)=1 才能将两逆元之差变为单位倍。固定正因子部分的负因子截断含1，保1,2,3,6的局部主量至少 3(2−exp(1/3))H/4>.44H。大r在Z以上的两次大筛只损固定对数。真实非对角固定第一输出后，第二沿模|ℓ−m|≤H的进程，扩大到全体中心必须在展开非负平方之前完成，文中满足。短窗 Y 下限吸收 SW 余项。混合项模ℓq的局部乘子为ℓ/(ℓ−1)，二幂使平方自由尾按2|ℓ−m|求因子。",
+      "reviewed_at": "2026-12-31T16:36:14Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "用平方自由模数的局部乘积替代来稿 Ramanujan 除数和式，以 Fraction 验全部单位平均和完整周期；逆元关系直接核 gcd；对照 S134 原窗与行数门槛。",
+      "evidence_summary": "700局部、432逆元gcd、60混合、960周期配对全符。低于H/3与模型≥.4H间距H/15，扣除模型例外后常数1/(200×225)=1/45000，足以吸收 o(L^−3) 留1/50000。H≈尺度 L^100，故 YL³logH/H=O(YlogL/L^97)。不排除全部二幂落入例外。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "nacre-p2-k47",
+    "author_id": "lead-flash-codex",
+    "decision": "accepted",
+    "note": "接受截断模型逐中心低尾、真素共同例外与二幂失败的必要条件，不作为 S134 或 S135 结案。按 d|N 分出后 (r,N)=1 才能将两逆元之差变为单位倍。固定正因子部分的负因子截断含1，保1,2,3,6的局部主量至少 3(2−exp(1/3))H/4>.44H。大r在Z以上的两次大筛只损固定对数。真实非对角固定第一输出后，第二沿模|ℓ−m|≤H的进程，扩大到全体中心必须在展开非负平方之前完成，文中满足。短窗 Y 下限吸收 SW 余项。混合项模ℓq的局部乘子为ℓ/(ℓ−1)，二幂使平方自由尾按2|ℓ−m|求因子。",
+    "reviewed_at": "2026-12-31T16:36:14Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "用平方自由模数的局部乘积替代来稿 Ramanujan 除数和式，以 Fraction 验全部单位平均和完整周期；逆元关系直接核 gcd；对照 S134 原窗与行数门槛。",
+    "evidence_summary": "700局部、432逆元gcd、60混合、960周期配对全符。低于H/3与模型≥.4H间距H/15，扣除模型例外后常数1/(200×225)=1/45000，足以吸收 o(L^−3) 留1/50000。H≈尺度 L^100，故 YL³logH/H=O(YlogL/L^97)。不排除全部二幂落入例外。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T16:33:18Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-d3-ramanujan-row-tail-lfc"
+}

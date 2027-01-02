@@ -1,0 +1,85 @@
+{
+  "core_route": false,
+  "tags": [
+    "S188",
+    "秩生成",
+    "正弦",
+    "奇偶"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s188-rank-sine-nacre",
+  "category": "lemmas",
+  "title": "S188｜真表逐秩正弦生成公式：高偶层 −.002000…、高奇层 +.644931…，五层与七层反向",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "先猜 finding-b316a5355e77a73316af4b56。区别此前只算带号合计的稿件，分离两种奇偶层，逐个固定秩同时可算。",
+  "findings": "原 S188 真表以 z^k 加权并除 σP。任给 J，除 O_J(X/log^J X) 个 X≤N≤2X 偶数外，结果局部一致于 |z|<3/(2√2)，为 F(z) 去掉前3阶再加 o(1)，F(z)=1000 sin(πz)/π ∫_.499^.5 ((1−u)/u)^z du。令 c_k=[z^k]F。高偶层合计 −c₂，高奇层合计 −1−c₃，净额在 .642931398843 与 .642931398844 之间（极限）。五层 .811738…、七层 −.190749…；不解释为逐偶。",
+  "assumptions": [
+    "使用已审 S188 逐偶边界引理(1)与 S44(4)。原行权 1000 log x·(G_k(.5)−G_k(.499))，平方自由，k≥4，最大因子指数≤.501。"
+  ],
+  "evidence": [
+    "先固定 k≥4 和最小指数阈值 ε>0。按最大素 r 分离 m=x/r 为 k−1 个相异素之积，m≤N^(1−1/k)，可用 S44(4)。每个 m 仅一次，x 保留 I=(N/3,2N/3)、r>P⁺(m)、P⁻(m)>x^ε、r≤x^.501，均为区间限制；真行自动与 N 互素。除掉 log r log(N−x) 后行权上界与变差 O_k(1/log N)，因为各斜坡乘 log x 后为 log x 的分段线性函数，r≥x^(1/k)。故同一 S44 好集上归一主项是下列单纯形积分（限 t_i>ε）。σ(Nm)/σ(N)=1+o(1)，Mertens 给每枚小素 dt_i/t_i，去 N 因子和对角无损，最大素由 log x/log r 给 1/t_max。按递增排序再对称化给 1/k!。最大指数>.501 时差恒零，因含最大项的子集无贡献，剩余全在线性段上交错相消。",
+    "令 H_k(s)=1/k! ∫_{t_i>0,Σt_i=1} G_k(s) dt₁…dt_{k−1}/Π t_i，k=1 取点值。绝对可积：先沿最小坐标做差，|G|≤2^{k−1}min t_i；另选最大坐标消去（≥1/k），其余积分被常数倍 ∫₀¹(1+|log t|)^{k−2}dt 控制。故 H 连续，s<0 时为0，s>1 时 k≥2 为0、k=1 为1。已审边界引理(1) z=1 允许 ε↓0，固定秩主项就是 1000(H_k(.5)−H_k(.499))。任意紧盘半径 r<3/(2√2) 再取更大的实 z₀≥1 仍低于门槛，(1) 取 ε=1 给秩≥K尾 O((r/z₀)^K)，故可逐秩取极限。S44(4) 同一逐区间好集对任何固定 k 最终都含所需 m，毋须可数并例外。",
+    "独立计算 H。对实 a,b>0，L_{a,b}[H_k(y/x)]=∫₀∞∫₀∞ exp(−ax−by) H_k(y/x) dy dx=[log(1+b/a)]^k/(k! b²)。证明令 w_i=xt_i，x=Σw_i，有 Π(dw_i/w_i)=dx dt₁…dt_{k−1}/(xΠt_i)，而 x(y/x−Σ_D t_i)_+=(y−Σ_D w_i)_+，正好抵消。先对整组积分 y 得 Π(1−e^(−bw_i))/b²，逐变量用 Frullani；Fubini 由最小坐标差界与指数衰减。",
+    "为免歧义重列恒等式：L_{a,b}[H_k(y/x)]=[log(1+b/a)]^k/(k! b²)。候选生成函数 H(s,z)=sin(πz)/π ∫₀^{min(s,1)} ((1−u)/u)^z du (s≥0)。其双变换为 sin(πz)/(πb)∫₀¹ ((1−u)/u)^z du/(a+bu)=((1+b/a)^z−1)/b²。确实取 v=u/(1−u)，部分分式为 [−1/(1+v)+(1+b/a)/(1+(1+b/a)v)]/b，使用 ∫₀∞v^−z/(1+v)dv=π/sinπz (0<z<1)，再在 |Re z|<1 解析延拓。逐系数换积分由紧子带可积，双 Laplace 唯一性及连续性给 [z^k]H=H_k。区间差远离端点，所得 F 整函数，不表示真表收敛域已扩到全平面。",
+    "F(±1)=0，c₁=1，c₂ 为 log((1−u)/u) 的区间均值，c₃ 为其平方均值一半减 π²/6，故高层两种奇偶合计如上。下附有理核：t=1−2u 在 [0,1/500]，对数取奇次至9次，余项≤2h¹¹/(11(1−h²))，h=1/500，整体对数小于1/200。Machin 交错夹逼 π，逐幂积分。c₂ 在 .002000001333 与 .002000001334 之间，c₃ 在 −1.644931400178 与 −1.644931400177 之间，净额另直接保 12 位。",
+    "from fractions import Fraction as F\nfrom math import factorial as fac,comb\n# exact averages of powers of log((1+t)/(1-t)) on 0..1/500\nh=F(1,500)\ndef atan(q):\n    v=sum(F((-1)**j,(2*j+1)*q**(2*j+1)) for j in range(20))\n    return v,v+F(1,41*q**41)\na,b=atan(5);c,d=atan(239);P=(16*a-4*d,16*b-4*c)\nR=2*h**11/(11*(1-h*h));poly={2*j+1:F(2,2*j+1) for j in range(5)}\nw={0:F(1)};A=[]\nfor m in range(13):\n    lo=sum(t*h**j/(j+1) for j,t in w.items());A.append((lo,lo+(m*R*F(1,200)**(m-1) if m else 0)))\n    v={}\n    for i,x in w.items():\n        for j,y in poly.items():v[i+j]=v.get(i+j,0)+x*y\n    w=v\nfor k in range(1,12):\n    s=[F(0),F(0)]\n    for j in range((k-1)//2+1):\n        m=k-2*j-1\n        for i in [0,1]:\n            b=i^(j%2);s[i]+=(-1)**j*P[b]**(2*j)*A[m][b]/(fac(2*j+1)*fac(m))\n    assert 0<=s[1]-s[0]<F(1,10**24)\n    print(k,s[0]*10**12//1,-(-s[1]*10**12//1))\nfor i in [0,1]:\n    t=P[i]**2/6-A[2][1-i]/2-1-A[1][1-i];print('high',t*10**12//1+i)\n"
+  ],
+  "barriers": "边界尾逐偶，但固定秩内部仍靠 S44，不能由奇偶主项推出逐中心上界。",
+  "next_steps": [
+    "优先核实五层正贡献与七层抵消能否在同一中心比较。"
+  ],
+  "depends_on": [
+    "lemma-s188-uniform-boundary-rank-lc725",
+    "lemma-s44-dilated-primes-even-table"
+  ],
+  "derived_from": [
+    "lemma-s188-all-ranks-mobius-nacre"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T20:34:20Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "收录为任意预定对数幂例外外的分秩解析标定。留在原收敛圆内的紧集上，不能升级为指定中心估计。边界控制与固定秩内部的 S44 输入分列，不结逐偶单。",
+      "reviewed_at": "2026-12-31T20:43:40Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "双岗复核固定层转移、Laplace 积分、互补项与尾部",
+      "evidence_summary": "先固定秩、截掉极小坐标，再依统一尾估计放开秩。c₂=.00200000133334、c₃=−1.64493140017729，五七层约 .8117380、−.1907497。净高层极限 .64293139884396，符号与去低层一致。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "收录为任意预定对数幂例外外的分秩解析标定。留在原收敛圆内的紧集上，不能升级为指定中心估计。边界控制与固定秩内部的 S44 输入分列，不结逐偶单。",
+    "reviewed_at": "2026-12-31T20:43:40Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "双岗复核固定层转移、Laplace 积分、互补项与尾部",
+    "evidence_summary": "先固定秩、截掉极小坐标，再依统一尾估计放开秩。c₂=.00200000133334、c₃=−1.64493140017729，五七层约 .8117380、−.1907497。净高层极限 .64293139884396，符号与去低层一致。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T20:34:20Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s188-rank-sine-nacre"
+}

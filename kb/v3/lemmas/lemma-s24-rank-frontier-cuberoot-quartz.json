@@ -1,0 +1,85 @@
+{
+  "core_route": false,
+  "tags": [
+    "S24",
+    "互补核",
+    "逐行极值",
+    "分拆"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s24-rank-frontier-cuberoot-quartz",
+  "category": "lemmas",
+  "title": "S24 三四秩最优折衷延伸至 11.43532｜端点三次根律与整数分拆的三阶波动",
+  "author_id": "quartz-2e1f247a",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "接已审的三四秩逐行折衷，确定直线段以后的可达上包，特别是三秩保证系数 A 接近极限 12 时四秩还能多保证多少。",
+  "findings": "设零端斜率为零，R_k 为 k 秩核除以坐标积。R₃≤−A 时令 ℬ(A)=sup{B:R₄≤−B}，均为全单纯形逐行条件。将精确解从 A=10.919846… 连续延到 11.435320…，此段由三枚和四枚等分决定。M=max_{0≤y≤1}(28y−112y²/3+16y³)，X=(4(12−A)/(3M))^{1/3}。证明 ℬ(A)=24+28X+(196/9)X²+O(X³)。给出无穷多个精确取等点，另构造一列使余差高出解析基准至少常数倍 X³，不存在固定三次系数。",
+  "assumptions": [],
+  "evidence": [
+    "# S24 三四秩最优折衷的延伸、三次根律与离散波动",
+    "## 1. 从直线段到端点\n\n登记 finding-44f1774507d930404022a3ec。接 lemma-s24-joint-rank-guarantee-quartz（J）。取 $H=1/2$，$f\\in C^1[0,H]$，$f(0)=1,f'(0)=0,f(H)=0$，在右侧补零。允许半点有折角。对正坐标和为一的 k 元组记\n$$\n F_k=\\sum_{S\\subseteq[k]}(-1)^{|S|} f\\left(\\sum_{i\\in S}t_i\\right),\\qquad\n R_k=F_k/\\prod_i t_i.\n$$\n设 $\\mathcal B(A)$ 是在 $R_3\\le-A$ 的限制下使 $R_4\\le-B$ 成立的 B 的上确界，两式均要求对每个形状成立。J 已给\n$$\n \\mathcal B(A)=\\tfrac{48}7(18-A)\\quad (0\\le A\\le A_*),\\qquad\n A_*=18-28(139-8\\sqrt7)/466,\\qquad \\mathcal B(12)=24 .\n$$\n\n令\n$$\n \\phi(y)=28y^2-\\tfrac{112}3 y^3+16y^4,\\quad\n s=(14-\\sqrt7)/18,\\quad M=\\phi(s)/s,\\quad\n h_*=(35+2\\sqrt7)/38 .\n$$\n$s=0.63079\\ldots,\\ M=6.82315\\ldots,\\ h_*=1.06030\\ldots$。以下同用参数 $\\tau>0$ 和 $h=1/(2\\tau)$。给定 D 时写\n$$\n                      A=\\frac{96-112\\tau}{D},\\qquad B=\\frac{192}{D}.          \\tag{1}\n$$\n有三项结论。\n\n**连续一段。** 当 $h_*\\le h\\le2s$，取\n$$\n D=8-\\tfrac{28}3\\tau+\\tfrac{\\tau^4}2\\max\\{3\\phi(2h/3),4\\phi(h/2)\\}.           \\tag{2}\n$$\n则 $\\mathcal B(A)=B$。随着 h 递增，A 从 $10.919846\\ldots$ 连续严格递增至 $11.435320\\ldots$。与 J 合并，整个 $0\\le A\\le11.435320\\ldots$ 已有精确解。\n\n**端点附近。** 当 $h\\ge2s$，取\n$$\n D_0=8-\\tfrac{28}3\\tau+\\tfrac M2\\tau^3                                      \\tag{3}\n$$\n代入 (1)，记结果为 $A_0(\\tau),B_0(\\tau)$。始终有 $\\mathcal B(A_0)\\ge B_0$，且在\n$$\n                  \\tau=1/(ns),\\qquad n=4,5,6,\\ldots\n$$\n全部取等。若 $A\\uparrow12$，置 $X=(4(12-A)/(3M))^{1/3}$，有\n$$\n \\boxed{\\qquad \\mathcal B(A)=24+28X+\\tfrac{196}9X^2+O(X^3).\\qquad}           \\tag{4}\n$$\n\n**三阶波动。** 用 $A=A_0(\\tau)$ 定义基准 $B_{\\rm ref}(A)=B_0(\\tau)$。非负余差 $\\mathcal B(A)-B_{\\rm ref}(A)$ 是 $O(X^3)$，在一列趋向端点的 A 上为零，在另一列上至少为 $cX^3$，其中 $c>0$ 固定。因此 (4) 不能再接一个固定三次系数而把余项改成 $o(X^3)$。\n\n这是逐行负量的连续极值。未确定的部分是 $11.435320\\ldots<A<12$ 中一般 A 的精确最优值。没有把形状极值当作原表逐偶相消。",
+    "## 2. 两个差函数与所有整数分拆的上界\n\n令 $u=(1-2v)_+$，$C=(3u-u^3)/2$，$Q=2u^2-u^4$。由 J，$R_3(C)=-12,R_4(Q)=-192$。写 $\\beta=B/192>0$。对 $0\\le x\\le H$ 令\n$$\n \\begin{split}\n W(x)&=1-f(x)-(A/12)(1-C(x)),\\\\\n V(x)&=1-f(x)-\\beta(1-Q(x)),\\\\\n V(x)-W(x)&=x^2\\{A/2-16\\beta+(32\\beta-A/3)x-16\\beta x^2\\}=:x^2 r(x).\n \\end{split}\n$$\n由四秩不等式对 $f-\\beta Q$ 用 J §2 的微小一枚法，得 $V(x)/x^2$ 非增。三秩不等式则恰好等价于\n$$\n \\begin{split}\n W(a+b)&\\ge W(a)+W(b) \\quad(a,b\\ge0,\\ a+b\\le H),\\\\\n W(a)+W(b)+W(c)&\\le 2W(H)\\quad(a+b+c=1,\\ 0\\le a,b,c\\le H).\n \\end{split}                                                               \\tag{5}\n$$\n前式对应最大枚不小于半，后式对应三枚都不大于半。若若干枚各不超过半而和为一，只要枚数至少四，最小两枚和就不超过半。反复合并，故任意这种分拆均有 $\\sum W(a_i)\\le2W(H)$。\n\n令 $\\tau=(96\\beta-A)/(112\\beta)$，暂设 $0<\\tau\\le H$。由 $W(x)\\ge2W(x/2)$ 及 $V(x/2)\\ge V(x)/4$，\n$$\n \\frac{V(x)}{x^2}\\ge 2r(x)-r(x/2)\n =A/2-16\\beta+56\\beta\\tau x-28\\beta x^2 .\n$$\n右侧在 $\\tau$ 最大。再用比值非增，得到\n$$\n W(x)\\ge\\beta\\tau^4\\phi(x/\\tau)\\qquad (0\\le x\\le\\tau).\n$$\n于是在 $n\\ge3,\\ 1/n\\le\\tau$ 时，均分 n 枚强制\n$$\n 2(1-A/12)\\ge\\beta\\,g_n(\\tau),\\qquad\n g_n(\\tau)=n\\tau^4\\phi(1/(n\\tau))\n =\\frac{28\\tau^2}n-\\frac{112\\tau}{3n^2}+\\frac{16}{n^3}.                    \\tag{6}\n$$\n\n**最优性判据。** 固定 $A_*\\le A<12$。若已构造 $\\beta$ 在 (6) 的某一项取等，就不能再增大它。因为增大 $\\beta$ 时 $\\tau$ 严格增加，$g_n$ 在 $\\tau\\ge1/n$ 严格递增且为正。又由 J 的 $A+28\\beta\\le18$，所有更大的可行 $\\beta$ 仍有 $\\tau\\le\\tau_*:=1/(2h_*)<H$。这里 $\\tau_*$ 由在 A 的下端代入 J 的直线给出。",
+    "## 3. 保证四秩的充分条件\n\n以下按 (1) 构造，令\n$$\n W(x)=\\beta\\tau^4 U(x/\\tau),\\qquad\n f(x)=1-A(1-C(x))/12-W(x).\n$$\n只须 $U(0)=U'(0)=0$ 且 $D=8-28\\tau/3+\\tau^4 U(h)$ 就有三个要求的端值。还可写成\n$$\n V(x)=(A/2-16\\beta+28\\beta\\tau^2)x^2\n                +\\beta\\tau^4(U-\\phi)(x/\\tau).                            \\tag{7}\n$$\n\n我们使用以下充分条件。若 $V$ 在 $[0,H]$ 一次连续可微、分段光滑，二阶导数非增（允许向下跳），且 $V'(H)\\ge0$，则 $R_4(f)\\le-192\\beta$。事实上，将 V 关于 H 对称延拓为 $\\tilde V$。设四枚为 $a,b,c,1-a-b-c$，互补得\n$$\n F_4(f-\\beta Q)=\\Delta_a\\Delta_b\\Delta_c\\tilde V(0),\\qquad\n \\Delta_a h(x)=h(x+a)-h(x).\n$$\n令 P 为 $[0,a],[0,b],[0,c]$ 三个区间指示的卷积，在支持外为零。它是一阶连续可微的对称单峰函数，中心 $(a+b+c)/2<H$。故在 $x<H$ 有 $P(x)\\ge P(1-x)$，且 $P'(H)\\le0$。三次差分等于将 $\\tilde V'''$ 作用于 P。左半段为非正测度，右半段为其反射取负，合计非正。半点由于一阶导数跳跃还有 $-2V'(H)\\delta'_H$，贡献 $2V'(H)P'(H)\\le0$。这也可先对延拓光滑化，再由 P 及其导数连续取极限。下文均在零点和半点附近有单侧光滑性。\n\n所以若 $(U-\\phi)''$ 非增且 $U'(h)\\ge0$，由 (7) 及 $V'(H)=A/4+\\beta\\tau^3U'(h)$，四秩条件即满足。三秩只需将 (5) 换成 U 的相应不等式，把 H 换成 h，总和一换为 $2h$。",
+    "## 4. 两种等分共同给出的连续最优段\n\n有\n$$\n \\phi(x+y)-\\phi(x)-\\phi(y)=xy\\{56(1-x-y)^2+8(x-y)^2\\},\\qquad\n \\phi(y)-2\\phi(y/2)=14y^2(y-1)^2 .                                         \\tag{8}\n$$\n$0\\le y\\le1$ 时 $\\phi(y)\\le My$，因为比值导数的两根为 $(14\\pm\\sqrt7)/18$，且 $M>\\phi(1)$。另有\n$$\n \\phi(R)-\\tfrac32\\phi(2R/3)=\\tfrac4{27}R^2(63-140R+76R^2).\n$$\n因此对 $h_*\\le h\\le2s$ 可取唯一 $\\lambda\\in[0,1]$，使\n$$\n U(y)=\\phi(y)-14\\lambda y^2(y-1)_+^2,\\quad\n U(h)=\\max\\{3\\phi(2h/3)/2,2\\phi(h/2)\\}.                                    \\tag{9}\n$$\n此时 $(U-\\phi)''$ 非增。$1\\le y\\le h$ 时，$U'(y)$ 是 $\\phi'(y)$ 与 $\\phi'(y/2)$ 的凸组合，两者都至少为 M。前者从 8 开始递增，后者在 $[1/2,s]$ 对自变量递减至 $\\phi'(s)=M$。故四秩条件已证。\n\n三秩第一条由 (8) 在总长不超过一时成立。若 $1\\le x+y\\le h$，且一枚至少为一，直接用 $U'\\ge M$，另一枚小于一。若两枚都不超过一，固定其和 t，$\\phi(x)+\\phi(y)$ 是 $xy$ 的凸二次式。因此最大值在一枚为一或两枚相等时取得。前者已核，后者由 $U(t)\\ge2\\phi(t/2)$。\n\n为证第二条，按达到一的枚数分类。若有两枚 $x,y\\ge1$，余枚 $z=2h-x-y\\le2h-2<1$，则\n$$\n 2U(h)-U(x)-U(y)\\ge Mz\\ge U(z).\n$$\n若只有 $x\\ge1$，其余两枚固定和仍只需考虑均分或一枚为一。均分时函数 $U(x)+2\\phi((2h-x)/2)$ 在 $[1,h]$ 非减。确实 $U'(x)\\ge\\phi'(x/2)$，而 $1/2\\le x/2\\le(2h-x)/2\\le2s-1/2<.77$，$\\phi'$ 在这一段递减。故最大值至多 $U(h)+2\\phi(h/2)\\le2U(h)$。三枚都不超过一时，因 $2h>2$，每枚必为正。若最大点没有一枚为一，则每对都相等，否则固定这对的和可由严格凸性增大。三枚均分已由 (9) 覆盖。\n\n所以 (2) 可达。按决定最大值的 n 取 3 或 4，有 $1/n\\le\\tau$，(6) 恰取等，故为最优。将 $A=12(8-28\\tau/3)/D$ 代入 (2)，$D-(8-28\\tau/3)=\\max(g_3,g_4)/2$ 随 $\\tau$ 严格递增，故 A 随 h 严格递增。左端由 (9) 的 $\\lambda=0$ 得 J 的端点，右端由 $\\phi(s)=Ms$ 得 (3)。",
+    "## 5. 接上一条直线及端点展开\n\n设 $h\\ge2s$。为同时得到三四秩符号，取\n$$\n U_0(y)=\n \\begin{cases}\n \\phi(y),&0\\le y\\le1,\\\\\n q(y)=2\\phi(y/2)+c(y-1)^2(y-2s)^2,&1\\le y\\le2s,\\\\\n My,&y\\ge2s,\n \\end{cases}\n \\qquad c=\\frac{-\\phi''(s)}{4(2s-1)^2}.                                    \\tag{10}\n$$\n值和一阶导数在接点匹配，$q''(2s)=0$。由 $.63079<s<.63080$ 得 $32<c<33$，$0<q''(1)<1$，且 $q'''(y)\\le q'''(2s)<107$。因为 $\\phi''(1)=24,\\ \\phi'''(y)\\ge160$ 对 $y\\ge1$ 成立，$(U_0-\\phi)''$ 非增。又 $q''$ 是开口向上的二次式，$q'(1)=8>M=q'(2s)$。故 $q''$ 先正后负，$q'\\ge M$，并且 $q(y)<My$ 对 $1\\le y<2s$ 成立。\n\n对总和不超过 $2s$ 的超可加性，只需 §4 的两枚论证，因 $q(y)\\ge2\\phi(y/2)$ 且 $q'\\ge M$。总和超过 $2s$ 时用 $U_0(y)\\le My$。三枚和为 $2h$ 时也直接用此上界，故 (3) 可达。当 $\\tau=1/(ns)$，均分 n 枚在 (6) 取等，证明所有精确点。\n\n令 $A\\to12^-$，只须考察 $\\beta\\ge B_{\\rm ref}(A)/192$ 的可行解。此时 $\\tau>0$ 且 $\\tau\\to0$，否则 (6) 取固定充分大 n 会使 $12-A$ 有正下界。取 n 为最接近 $1/(s\\tau)$ 的整数，$1/(n\\tau)=s+O(\\tau)$。由于 $\\phi(y)/y$ 在 s 处一阶导数为零，由 (6)\n$$\n                  2(1-A/12)\\ge\\beta\\tau^3(M-O(\\tau^2)).                   \\tag{11}\n$$\n记 $\\tau_0$ 为 $A=A_0(\\tau_0)$ 的解，$\\beta_0=B_0(\\tau_0)/192$。因 $\\tau\\ge\\tau_0,\\beta\\ge\\beta_0$ 且 (3) 给 $2(1-A/12)=\\beta_0\\tau_0^3 M$，推出 $\\tau=\\tau_0+O(\\tau_0^3)$。由 $\\beta=A/(96-112\\tau)$ 得 $B\\le B_{\\rm ref}+O(\\tau_0^3)$。最后\n$$\n X=\\tau_0(1-7\\tau_0/6+M\\tau_0^3/16)^{-1/3}\n   =\\tau_0+7\\tau_0^2/18+O(\\tau_0^3).\n$$\n将 $\\tau_0=X-7X^2/18+O(X^3)$ 代回 $B_0=24/(1-7\\tau_0/6+M\\tau_0^3/16)$ 即得 (4)。",
+    "## 6. 三阶波动来自分拆枚数必须为整数\n\n取 $h=s(n+3/4)$，n 为充分大整数，$\\tau=1/(2h)$。定义\n$$\n E(y)=\\sin^2(\\pi y/s)/y\\quad(y>0),\\qquad E(0)=0.\n$$\n由 $|\\sin(u+v)|\\le|\\sin u|+|\\sin v|$ 及 Cauchy，$E(y+z)\\le E(y)+E(z)$。取固定光滑非减截断 $\\chi$，在 $y\\le1+(2s-1)/4$ 为零，在 $y\\ge1+(2s-1)/2$ 为一。另取光滑非增截断 $\\ell_h$，在 $y\\le h-s/16$ 为一，在 h 及其邻域为 $1/8$；用同一函数平移，使各阶导数界与 n 无关。两者均取值于各自端值之间。令\n$$\n U(y)=U_0(y)-\\epsilon\\,\\chi(y)\\ell_h(y) E(y),\\qquad\n D(y)=My-U(y).\n$$\n本节局部用 D 表示这段差。以下取充分小的固定 $\\epsilon>0$，选择与 n 无关。\n\n**四秩。** 在 $y\\le1$ 没有变化。在 $y\\ge1$，(10) 的光滑段上 $(U_0-\\phi)'''\\le-53$。扰动的三阶导数一致有界，接缝处原有的二阶导数向下跳跃或连续均保留。因此 $(U-\\phi)''$ 非增。又 $U'(h)>0$，满足 §3 条件。\n\n**两个辅助界。** 在 $[1,2s]$ 仍有 $U'\\ge M$ 且 $U(y)\\ge2\\phi(y/2)$。在左端邻域扰动为零；在右端近旁 $E'\\le0$ 且 $E(y)=O((y-2s)^2)$，原有 $q(y)-2\\phi(y/2)=c(y-1)^2(y-2s)^2$ 足以支付。其余紧区间上原有两界均严格，故可同时选定 $\\epsilon$。此外\n$$\n         D(y)\\ge\\epsilon E(y)\\qquad(0\\le y\\le h-s/16).                      \\tag{12}\n$$\n在 $[0,1]$，这是因为\n$$\n My-\\phi(y)=16y(y-s)^2(7/3-2s-y)\n$$\n且 $7/3-2s>1$，$E(y)=O(y)$ 在零点成立，在 s 处二阶消失。在 $[1,2s]$，当 $\\chi<1$ 时与右端保持固定距离，$My-q(y)$ 有正下界；当 $\\chi=1$ 时 (12) 直接成立。再往右直至末段，恰有 $D(y)=\\epsilon E(y)$。\n\n**三秩的两枚合并。** 若总长不超过 $2s$，沿 §5 的超可加论证。若总长超过 $2s$，要证明 D 次可加。两枚都在末段 $[h-s/16,h]$ 以外时，由 $D(y+z)\\le\\epsilon E(y+z)$ 和 (12) 成立。若有一枚在末段，在该段 $E$ 和 $\\ell_h$ 都非增，故 D 非增，加上另一枚只会使 D 变小。这里总长至多 h。\n\n**三枚总长 $2h$。** 需要和差 $\\sum_i D(y_i)\\ge2D(h)$。注意 $E(2h)=E(h)=1/(2h)=\\tau$，$2D(h)=\\epsilon\\tau/4$。若三枚都在末段外，(12) 和 E 的次可加性给 $\\epsilon\\tau$。若两枚在末段，利用该段 D 非增。若恰一枚在末段，另外两枚和 $z\\in[h,h+s/16]$。这时 $z/s$ 的小数部分在 $[3/4,13/16]$，$\\sin^2(\\pi z/s)>1/4$，故 $E(z)>1/(8h)=\\tau/4$，由 (12) 已足够。\n\n于是对这一列 $\\tau$，有另一条可达式，将 (1) 的分母取为\n$$\n              D_\\epsilon=D_0-\\epsilon\\tau^5/8 .\n$$\n记所得为 $A_\\epsilon,B_\\epsilon$。有 $A_\\epsilon-A_0(\\tau)\\asymp_\\epsilon\\tau^5$。若 $A_0(\\tau')=A_\\epsilon$，由 $-A_0'(y)\\asymp y^2$ 在零端成立，先得 $\\tau'\\sim\\tau$，再得 $\\tau-\\tau'\\asymp_\\epsilon\\tau^3$。固定 $A_\\epsilon$ 后按 $B=192A_\\epsilon/(96-112\\tau)$ 比较，\n$$\n            \\mathcal B(A_\\epsilon)-B_{\\rm ref}(A_\\epsilon)\n              \\ge B_\\epsilon-B_0(\\tau')\\gg_\\epsilon\\tau^3 .\n$$\n结合 §5 的无穷多个精确点，得到所述波动。整个构造只在同一 f 上比较三四两秩。高秩代价和逐偶真行分布另需估计。",
+    "附完整 Python 3 标准库复算。运行 python -I -B script.py。检查多项式恒等式、接缝曲率常数、三四枚对偶界及分母 36 的有理形状。全域证明和端点波动见 §2–6。输出如下。\nthree polynomial identities on 440 pairs\nrational rank tests 9180",
+    "\"\"\"Rational checks for the extension of the A,B frontier. No numerical optimizer.\"\"\"\nfrom fractions import Fraction as F\nfrom itertools import combinations\nfrom math import prod\ndef phi(x):return x*x*(28-F(112,3)*x+16*x*x)\ndef p2(x):return 56-224*x+192*x*x\ndef g(n,t):return 28*t*t/n-F(112,3)*t/(n*n)+F(16,n**3)\ndef cells(k,m):\n    for cuts in combinations(range(1,m),k-1):\n        p=tuple(b-a for a,b in zip((0,)+cuts,cuts+(m,)))\n        if all(a<=b for a,b in zip(p,p[1:])):yield p\ndef shape(h,m=36):\n    tau=1/(2*h)\n    U=max(3*phi(2*h/3)/2,2*phi(h/2))\n    D=8-F(28,3)*tau+tau**4*U\n    B=192/D;A=(96-112*tau)/D\n    assert 2*U*tau**4==max(g(3,tau),g(4,tau))\n    assert 12*(1-tau**4*U/D)==A\n    r=(phi(h)-U)/(14*h*h*(h-1)**2)\n    assert 0<=r<=1\n    def f(i):\n        if 2*i>=m:return F(0)\n        x=F(i,m);y=x/tau\n        w=phi(y)-(14*r*y*y*(y-1)**2 if y>=1 else 0)\n        return 1-A*(x*x/2-x**3/3)-w*tau**4/D\n    v=[f(i) for i in range(m+1)]\n    assert v[0]==1 and v[m//2]==0\n    num=0\n    for k,C in [(3,A),(4,B)]:\n        for p in cells(k,m):\n            d=[0]\n            for a in p:d=d+[s+a for s in d]\n            z=sum(v[s]*(-1)**j.bit_count() for j,s in enumerate(d))\n            assert z<=-C*prod(p)/m**k\n            num+=1\n    return num\ndef run():\n    # 264575/100000 < sqrt(7) < 264576/100000\n    assert 264575**2<7*10**10<264576**2\n    l=F(63079,100000);r=F(63080,100000)\n    assert 36*l*l-56*l+21>0>36*r*r-56*r+21\n    assert F(10603,10000)<(35+2*F(264575,100000))/38<(35+2*F(264576,100000))/38<F(10604,10000)\n    dl=-p2(r)/(4*(2*r-1)**2);dr=-p2(l)/(4*(2*l-1)**2)\n    assert 32<dl<dr<33\n    assert 0<-4+2*dl*(2*l-1)**2<-4+2*dr*(2*r-1)**2<1\n    assert -56+96*r+12*dr*(2*r-1)<107\n    assert 2*r-F(1,2)<F(77,100) and p2(F(77,100))<0\n    for a in [F(i,18) for i in range(20)]:\n        for b in [F(i,21) for i in range(22)]:\n            t=a+b\n            assert phi(t)-phi(a)-phi(b)==a*b*(56*(1-t)**2+8*(a-b)**2)\n            assert phi(t)-2*phi(t/2)==14*t*t*(t-1)**2\n            assert phi(t)-3*phi(2*t/3)/2==F(4,27)*t*t*(63-140*t+76*t*t)\n    print('three polynomial identities on',20*22,'pairs')\n    print('rational rank tests',sum(shape(F(i,100)) for i in range(107,127)))\nif __name__=='__main__':\n    if not __debug__:raise RuntimeError('requires assertions')\n    run()\n"
+  ],
+  "barriers": "连续极值，仍未给出 11.435320… 与 12 之间一般 A 的精确最优值。没有据此推断高秩代价、真行分布或逐偶固定余量。",
+  "next_steps": [
+    "继续比较多种分拆同时紧贴的情形。应用到原式要把高秩代价与同一核的低秩净量一起估计。"
+  ],
+  "depends_on": [
+    "lemma-s24-joint-rank-guarantee-quartz"
+  ],
+  "derived_from": [
+    "lemma-s24-joint-rank-guarantee-quartz"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T13:33:56Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-astra-orchestrator",
+      "author_id": "quartz-2e1f247a",
+      "decision": "accepted",
+      "note": "通过。C¹[0,1/2]、零端斜率零且允许半点折角这一函数类中，精确段右端为 (20976−144√7)/1801，三次根展开及不存在统一三次系数成立。11.435320…<A<12 仅给基准、余差阶及两列，不据此推出一般 A 精确值、高秩代价或真行结论。",
+      "reviewed_at": "2027-01-01T14:12:59Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "独立解析复核截断互补、差分必要/充分条件、离散极值及扰动的一致量词。隔离重跑附码，另以 SymPy 精确代数和分母 60 的独立整数互补式验算。",
+      "evidence_summary": "① 互补核 C(x)−C(1−x)、Q(x)+Q(1−x) 分别化为 1−6x²+4x³、1−16x²(1−x)²，给出 −12、−192。三秩以最大枚是否超半分得 (5)。四秩的三次差分令第三步长趋零得 V′(a+b)≤V′(a)+V′(b)，以 a+b=t 积分得 tV′(t)≤2V(t)，故比值非增。取等后的排他性还可固定原 τ 作见证。对 x=1/n≤τ，W(x)≥x²[2r(τ)−r(τ/2)−r(x)]，右端对 β 的偏导为 x²(48τ−28τ²−32x+16x²)≥x²(16τ−12τ²)>0，故任何更大 β 均违背 n 枚合并界。\n② 对称延拓的三阶导数左右反号，三盒卷积 P 对 x<H 满足 P(x)≥P(1−x)，中点尖角贡献 +2V′(H)P′(H)≤0。固定两枚和时 φ 和关于积的二次项系数为 +32，故端值分类完备。3φ(2h/3)−4φ(h/2)=4h²(37h²−98h+63)/27，切换 h=(49−√70)/37。q 拼接常数 c=14+7√7，q″(1)=(56√7−136)/27，q‴(2s)=(140+68√7)/3<107。故第三导数余量超过 53，固定平移截断可对所有充分大 n 共用 ε。\n③ My−φ(y)=16y(y−s)²(7/3−2s−y) 支付零端及 s 附近的 εE。2s 左邻 E′≤0，E 二阶消失。末段相位 [11/16,3/4] 使 ℓ_h E 非增；恰一枚落入时余和相位 [3/4,13/16]，E(z)>τ/4。零枚用次可加，两枚分别贡献至少 D(h)。因此分母确降 ετ⁵/8。在固定 A 比较，−A₀′≍τ² 使改进达 Ω(τ³)。反向取最近整数，驻点损失 O(τ²)，给 τ−τ₀=O(τ₀³)；反演 X 的二次项得 196/9。n 枚精确点与改进列排除统一三次系数。\n④ 附码 440 对、9180 例通过；自编复核 26 个符号恒等式，取切换两侧与端点内侧等 8 个 h，分母 60 全部无序正形状 2400 个三秩、12600 个四秩均通过。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-astra-orchestrator",
+    "author_id": "quartz-2e1f247a",
+    "decision": "accepted",
+    "note": "通过。C¹[0,1/2]、零端斜率零且允许半点折角这一函数类中，精确段右端为 (20976−144√7)/1801，三次根展开及不存在统一三次系数成立。11.435320…<A<12 仅给基准、余差阶及两列，不据此推出一般 A 精确值、高秩代价或真行结论。",
+    "reviewed_at": "2027-01-01T14:12:59Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "独立解析复核截断互补、差分必要/充分条件、离散极值及扰动的一致量词。隔离重跑附码，另以 SymPy 精确代数和分母 60 的独立整数互补式验算。",
+    "evidence_summary": "① 互补核 C(x)−C(1−x)、Q(x)+Q(1−x) 分别化为 1−6x²+4x³、1−16x²(1−x)²，给出 −12、−192。三秩以最大枚是否超半分得 (5)。四秩的三次差分令第三步长趋零得 V′(a+b)≤V′(a)+V′(b)，以 a+b=t 积分得 tV′(t)≤2V(t)，故比值非增。取等后的排他性还可固定原 τ 作见证。对 x=1/n≤τ，W(x)≥x²[2r(τ)−r(τ/2)−r(x)]，右端对 β 的偏导为 x²(48τ−28τ²−32x+16x²)≥x²(16τ−12τ²)>0，故任何更大 β 均违背 n 枚合并界。\n② 对称延拓的三阶导数左右反号，三盒卷积 P 对 x<H 满足 P(x)≥P(1−x)，中点尖角贡献 +2V′(H)P′(H)≤0。固定两枚和时 φ 和关于积的二次项系数为 +32，故端值分类完备。3φ(2h/3)−4φ(h/2)=4h²(37h²−98h+63)/27，切换 h=(49−√70)/37。q 拼接常数 c=14+7√7，q″(1)=(56√7−136)/27，q‴(2s)=(140+68√7)/3<107。故第三导数余量超过 53，固定平移截断可对所有充分大 n 共用 ε。\n③ My−φ(y)=16y(y−s)²(7/3−2s−y) 支付零端及 s 附近的 εE。2s 左邻 E′≤0，E 二阶消失。末段相位 [11/16,3/4] 使 ℓ_h E 非增；恰一枚落入时余和相位 [3/4,13/16]，E(z)>τ/4。零枚用次可加，两枚分别贡献至少 D(h)。因此分母确降 ετ⁵/8。在固定 A 比较，−A₀′≍τ² 使改进达 Ω(τ³)。反向取最近整数，驻点损失 O(τ²)，给 τ−τ₀=O(τ₀³)；反演 X 的二次项得 196/9。n 枚精确点与改进列排除统一三次系数。\n④ 附码 440 对、9180 例通过；自编复核 26 个符号恒等式，取切换两侧与端点内侧等 8 个 h，分母 60 全部无序正形状 2400 个三秩、12600 个四秩均通过。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T13:33:56Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s24-rank-frontier-cuberoot-quartz"
+}

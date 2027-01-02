@@ -1,0 +1,74 @@
+{
+  "core_route": false,
+  "tags": [
+    "S254",
+    "S118",
+    "arithmetic-progressions",
+    "covariance"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s254-thin-covariance-ap-springking",
+  "category": "lemmas",
+  "title": "S254 严格窗界｜协方差缺口与每条任意公差短数列上的中央双素加权平均",
+  "author_id": "springking-725",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "finding-847bc1b58aff2e8c35563c1d。原题的部分成果，不绑定结算。求严格中心校正而非只算主项，限制可能失败的集合。",
+  "findings": "原余量逐偶等于 (ln F)G₁/(σP)−e^(−γ)Δ(L)+O_J(L^−J)，G₁ 是有序双素单端对数和，Δ(L)≈0.038487993917358…/L，素幂、非互素和对角均处理。另由 Prachar 全既约类均方独立推出任意偶数等差数列 N_j=M+jq∈[X,2X]、K 项、Γ=q·兼容类数/φ(q)^2、R=KΓ/log²X 足够大时，中央双素双对数加权总和 (Γ/3)ΣN_j(1+O(R^−1/3))。至少常比例项 S254 余量 ≫(log X)^.03。",
+  "assumptions": [],
+  "evidence": [
+    "# S254　窗权协方差的严格缺口与任意公差短数列上的余量\n\n预登记 finding-847bc1b58aff2e8c35563c1d。逐偶部分给出带任意对数精度的分解，不能独立补齐负缺口。后半给出对**每条**足够长的偶数等差数列的定量结果，公差可变。这不同于只计全区间例外数，仍未完成每个中心的判据。\n\n## 1　结论\n\n沿用原题。N 偶，L=log N，I=(N/3,2N/3)，x=N−p∈I，p 素且 (x,N)=1 为真行，P 计其行数。\n\\[\n \\sigma(N)=2\\prod_{\\ell>2}(1-1/(\\ell-1)^2)\n            \\prod_{\\ell\\mid N,\\,\\ell>2}\\frac{\\ell-1}{\\ell-2},\\quad\n A=\\sigma(N)P/L,\\quad f=\\log F=L^{.03},\\quad Z=N^{.493}.\n\\]\nℓ 为素数。Q 为合数真行中 P⁻(x)>F 的 Σ_{r|x,r>Z} v_r(x)log r 之和除以 σP，r 为素数；H=e^−γ(1+.507L/f)，γ 为 Euler 常数。置\n\\[\n c_0=1+\\log3-2\\log2,\\quad\n \\mathcal R_N=(H-Q)f-e^{-\\gamma}c_0,\\quad\n G_1(N)=\\sum_{p+r=N,\\ p,r\\in I\\ {\\rm prime}}\\log r .\n\\]\n有序计数，允许 p=r。设 t 在 [1/3,2/3] 上均匀，U=−log t，V=−log(1−t)。则任意固定 J>0，逐充分大偶 N 有\n\\[\n \\boxed{\\ \\mathcal R_N=\\frac{fG_1(N)}{\\sigma P}\n      -e^{-\\gamma}\\Delta(L)+O_J(L^{-J}),\\qquad\n \\Delta(L)=c_0-\\frac{\\mathbb E[U/(L-V)]}{\\mathbb E[1/(L-V)]}\n      =\\frac{d}{L}+O(L^{-2}),\\quad d=-\\operatorname{Cov}(U,V)>0.\\ }       \\tag{1}\n\\]\n特别地，若 S254 的原不等式最终逐偶成立，则逐偶中央双素有序数 G₀ 必须至少为\n\\((e^{-\\gamma}d-o(1))A/(Lf)\\)。\n若能独立把此常数超出任意固定正量即足够，但没有把双素下界当前提。等号尺度须看 (1) 的更高阶余量，(1) 不判定任意小间隙的符号。\n\n以下局部结果使用外部定理 E（见 §4）。给定任意互异偶数等差数列\n\\[\n N_j=M+jq\\in[X,2X]\\quad(0\\le j<K),\\qquad q>0,\\quad q,M\\text{ 偶},\n\\]\n写\n\\[\n \\Gamma=\\frac{q}{\\varphi(q)^2}\\#\\{a\\bmod q:(a,q)=(M-a,q)=1\\},\n \\qquad R=\\frac{K\\Gamma}{\\log^2 X}.\n\\]\n存在绝对常数 C,c>0。当 R≥C 时，至少 cK 项有 \\(\\mathcal R_{N_j}\\ge c(\\log X)^{.03}\\)。事实上，先独立证明每条这样数列都满足\n\\[\n \\sum_{j<K}\\ \\sum_{p+r=N_j,\\ p,r\\in I_j\\ {\\rm prime}}\\log p\\log r\n =\\frac{\\Gamma}3\\sum_{j<K} N_j\\big(1+O(R^{-1/3})\\big),                 \\tag{2}\n\\]\n其中 \\(I_j=(N_j/3,2N_j/3)\\)，误差表示整个主项的相对误差。有效常数不追求最小。因 Γ≫1，坏中心集合不能含长度超过常数倍 log²X 的等差数列。主项中保留 Γ 对公差和起始余类的依赖。\n\n## 2　粗真行及素数幂\n\n设 Q_all 将 Q 中的合数条件去掉，保持其它条件。对每个粗真行用含重数的完整 log x 分解。令\n\\[\n W_N=\\prod_{\\ell\\le F,\\,\\ell\\nmid N}(1-1/(\\ell-1)).\n\\]\n由于 F 大于 L 的任意固定次幂，Mertens 乘积的任意对数节省版本给\n\\[\n W_N=e^{-\\gamma}\\sigma(N)/f\\cdot(1+O_J(L^{-J})).\n\\]\n逐奇素除以 1−1/ℓ，ℓ∤N 留 1−1/(ℓ−1)²，ℓ|N 时在该基值上多 (ℓ−1)/(ℓ−2)，2 给因子 2。无穷积尾 O(1/F)，漏掉的中心素因子对数代价 O(L/F)。\n\n以下 R₀ 表示仅限制 P⁻(x)>F 的真行集合，P₀=∫_I du/log(N−u)∼N/(3L)，P=P₀+O_J(NL^−J)。逐偶有\n\\[\n \\sum_{R_0}\\log x=W_N\\int_I\\frac{\\log u}{\\log(N-u)}\\,du+O_J(NL^{-J}),\n\\quad\n \\sum_{R_0}\\sum_{F<r\\le Z,\\ r\\mid x}\\log r\n =W_N P_0\\sum_{\\substack{F<r\\le Z\\\\r\\nmid N}}\\frac{\\log r}{r-1}\n     +O_J(NL^{-J}).\n\\]\n证明只需把小素数容斥截在 ⌊L^.10⌋ 层及其相邻层。从真行去互素条件无误差地处理各与 N 互素的模时，最多删 p=N/2 一行，按总模数 ≤N^.493 exp(O(L^.13)) 及每项 O(L) 付费。非互素的模不出现在真行。所用小素积 b≤exp(O(L^.13))，带 r 的模数 br≤N^(.493+o(1))，r>F 故拆法唯一。用最大端点 Bombieri–Vinogradov、分部求和及相邻 Bonferroni 界，主项截断的绝对尾由\n\\(\\sum_{j\\ge\\lfloor L^{.10}\\rfloor} (O(\\log\\log F))^j/j!\\)\n控制，足付全部多对数。第二式的素数和为 log Z−log F+O_J(L^−J)，由 PNT 分部求和，r|N 的漏项及 r−1 改 r 的代价 O((L+log F)/F)。\n\n恢复重复素数因子时，多付的总量至多\n\\[\n N\\sum_{r>F}\\sum_{a\\ge2}\\frac{\\log r}{r^a}\\ll N(1+\\log F)/F .\n\\]\n这里用 x≤N 的整数倍数计数，不用大素数幂进程估计。r>Z 已在 Q_all 中按真实重数保留。由此\n\\[\n Q_{\\rm all}=H-\\frac{e^{-\\gamma}}f\n \\frac{\\mathbb E[U/(L-V)]}{\\mathbb E[1/(L-V)]}+O_J(L^{-J}).\n\\]\n粗素行均在 r>Z，Q_all−Q=G₁/(σP)+O(L/(σP))，最后一项只因有序双素的对角 p=r 不是互素真行。这证 (1) 的首式。\n\n## 3　协方差的方向\n\nE U=c₀。若 t' 独立同分布，加撇表示在 t' 的值，则精确地\n\\[\n \\Delta(L)=\n \\frac{\\mathbb E[(U-U')(V'-V)/((L-V)(L-V'))]}{2\\mathbb E[1/(L-V)]}.\n\\]\n两个单调方向相反，故被积式在 t≠t' 时严格正。U,V 有界，展开给 (1) 的 d。更精确地，写 a₀=log(3/2)、b₀=log3，则\n\\[\n \\frac{d(L-b_0)}{(L-a_0)^2}\\le\\Delta(L)\\le\n \\frac{d(L-a_0)}{(L-b_0)^2}.\n\\]\n有序对称性给 G₁ 在 (L−(log(9/2))/2)G₀ 和 (L−log2)G₀ 之间，因为 2/9≤t(1−t)≤1/4。代入后首项正下界常数即为 e^−γ d。\n\n## 4　数列中的互补类\n\n本节起使用项目公告 ann-725-grh-trusted-import-20270101 中的 E，即 [lsernau/grh-lean 固定版的 LFunction_ne_zero_of_half_lt_re](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Main.lean)，按 [固定陈述](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Statements.lean) 为任意正整数模任意复特征在实部 >1/2 的非零性，主特征在 1 处除外。[Sutherland 的独立检查](https://math.mit.edu/~drew/shortgrh/) 为外引，本文没有本地 Lean 验证。结合 Dirichlet 函数方程，这给出 Prachar 均方界的 GRH 输入。所用形式见 [Goldston 与 Yıldırım，Can. J. Math. 50 (1998)，第 563 页 (1.1)–(1.4)](https://doi.org/10.4153/CJM-1998-031-9)：对所有 1≤q,h≤T，\n\\[\n \\sum_{a\\bmod q}^{*}\\int_T^{2T}\n \\left|\\sum_{t<n\\le t+h,\\ n\\equiv a(q)}\\Lambda(n)-h/\\varphi(q)\\right|^2dt\n \\ll hT\\log^2(qT).                                                 \\tag{3}\n\\]\n星号限制既约类，Λ 为 von Mangoldt 函数。无需同文中另有双素猜想前提的渐近式。普通短区间的背景见 [Linnik 短区间问题综述与改进](https://aif.centre-mersenne.org/item/10.5802/aif.1399.pdf)；这里同时保留任意公差、中央位置和表示重数。\n\n由 CRT，Γ=∏_{ℓ|q}γ_ℓ(M)，其中 ℓ|M 时 γ_ℓ=ℓ/(ℓ−1)，ℓ∤M 时 γ_ℓ=ℓ(ℓ−2)/(ℓ−1)²。故 Γ 绝对有正下界，又 Γ≤∏_{ℓ|M}ℓ/(ℓ−1)≪log log(3X)。所以 R≥C 蕴含 K≫log²X/log log(3X)，K≥2 后有 q≤X。设\n\\[\n J=\\lfloor R^{1/3}\\rfloor,\\quad D=\\lfloor K/J\\rfloor,\\quad h=qD .\n\\]\n当 C 足够大时，J 很大，K/J≫1，q≤h≤2X/J。令 c_j=M+jh。先取任意 c=c_j 在 [M,M+Kq+h]，考察三角权\n\\[\n W_c(n)=(1-|n-c|/h)_+.\n\\]\n记 S(n) 为 (2) 左边 n 处加权有序双素和。要证\n\\[\n \\sum_{n\\equiv M(q)} W_c(n)S(n)\n =\\frac{ch\\Gamma}{3q}\\left(1+O\\left(\n h/X+\\sqrt{q\\log^2 X/(h\\Gamma)}+X^{-1/3}\\right)\\right).               \\tag{4}\n\\]\n\n设 Ψ_a(t) 是 (3) 中的 Λ 短窗和。对互补既约类 a,c−a，积分\n\\[\n \\sum_{a}\\int_{\\mathcal J}\\Psi_a(t)\\Psi_{c-a}(c-h-t)\\,dt,\n\\]\n其中 \\(\\mathcal J\\) 分别取 [c/3,2c/3] 向外和向内两端各调 3h 的区间。t 和 c−h−t 都在 [X/5,2X] 中；用有限个二进段覆盖时 q,h 均小于段起点。主项为\n\\[\n |\\mathcal J|\\cdot (h/\\varphi(q))^2\\,\\#\\{a:(a,q)=(c-a,q)=1\\}\n =|\\mathcal J|h^2\\Gamma/q.\n\\]\n两列常数项的平方范数都等于这个主项，误差列平方范数各 ≪hX log²X，由 Cauchy 给相对误差 \\(O(\\sqrt{q\\log^2X/(h\\Gamma)}+q\\log^2X/(h\\Gamma))\\)。因 R/J 很大，第二项可并入第一项。\n\n固定两整数 u,v，符合两短窗的 t 属于 [u−h,u) 和 (c−h−v,c−v] 的交，长度恰 hW_c(u+v)。若 t 在内缩区间且有贡献，则 u,v 都在 ( (u+v)/3,2(u+v)/3 )。反之中央对有贡献时整个交落入外扩区间。所有涉及的真素都大于 q，故无需补回非既约素数。将上下估计除 h，去掉至少一端为次数≥2 的素幂的对，其总成本 ≪√X log³X (1+h/q)，因第一端至多 O(√X log X) 种，每端固定后另一端只在宽 2h 的一个同余类中取值。故相对成本 O(X^−1/3)，证明 (4)。\n\n## 5　由三角权回到整条数列\n\n对 j=0,…,⌈K/D⌉ 求和给上包，对 j=1,…,⌊(K−1)/D⌋−1 求和给下包，因为相邻三角权在两个中心间恰好相加为 1，下包无外溢。两种求和的 \\(\\sum_j Dc_j\\) 都与 \\(\\sum_{i<K} N_i\\) 相差 O(DX)，由每 D 项分块或线性函数的梯形公式可知。又 h/X≪1/J，q log²X/(hΓ)≪J/R，X^−1/3≪R^−1/3。于是 (2) 成立。\n\n最后把平均转为项数。用标准二线性式 Selberg 上界筛，有 \\(S(n)\\ll \\sigma(n)X\\)，可直接筛 u 和 n−u 至 X^.1，中心窗无漏掉的小素。并且\n\\[\n \\sum_{j<K}\\sigma(N_j)^2\\ll K\\Gamma^2.                              \\tag{5}\n\\]\n证明如下。除去 q 的局部因子，剩余比值的平方至多\n\\(\\prod_{\\ell\\mid N_j,\\ \\ell\\nmid q}(1+1/(\\ell-1))^2\\) 乘绝对常数：对于奇素 ℓ|N_j，γ_ℓ=ℓ/(ℓ−1)，其余局部因子≤1。ℓ>log X 部分一致有界，因为不同素因子数 ≤log(2X)/log2。对小素展开非负平方自由权，单素权 \\(a_\\ell=2/(\\ell-1)+1/(\\ell-1)^2\\)。d 与 q 互素时命中至多 K/d+1 次，故总成本至多\n\\(K\\prod_{\\ell}(1+a_\\ell/\\ell)+\\prod_{\\ell\\le\\log X}(1+a_\\ell)\\ll K+(\\log\\log X)^2\\ll K\\)。\n这证 (5)。\n\n取 C 使 (2) 相对误差小于 1/2。选足够小绝对 c₁>0，所有 S(n)<c₁σ(n)X 的项由 (5) 和 Cauchy 合计不足主项的四分之一。余下由上界筛及 (5) 再用 Cauchy，得到项数 ≫K。对这些项 G₁≥S(n)/log(2X)，代回 (1) 即得定量下界。该推导仅用短窗均方与上界筛独立生成双素质量，没有预设逐中心双素下界。仍可能存在不含上述长等差数列的稀疏坏中心。\n\n## 6　可复核算例\n\n随附 check_s254.py，以 z=2t−1 均匀于 [−1/3,1/3]，去掉协方差中相同常数 log2，分别把 −log(1+z)、−log(1−z) 展开到 40 次，用有理原始矩精确积分。各函数与截断均以 1/2 为模上界，单个尾界 1/(2·41·3^40)，协方差误差至多两倍该值。向外取整得\n\\[\n 0.038487993917358<d<0.038487993917359 .\n\\]\n另核验了 5050 个 CRT 因子、169911 个三角上下包点、54995 个积分开窗配对、650 条人工小筛限下的真实因子乘积（含 12 次对角、35 次有重因子）。这些只检验恒等式与符号，不是渐近命题的数值证明。\n",
+    "\"\"\"Finite checks for S254. Standard library, exact except displayed decimals.\"\"\"\nfrom math import gcd, prod, isqrt\nfrom fractions import Fraction as Q\n\ndef avg(n):\n    return Q(1,(n+1)*3**n) if not n%2 else Q(0)\n\ndef covariance(k):\n    # z=2t-1 uniform on [-1/3,1/3]; the constant log(2) drops out.\n    eu=sum((-1)**j*avg(j)/j for j in range(1,k+1))\n    ev=sum(avg(j)/j for j in range(1,k+1))\n    uv=sum((-1)**j*avg(i+j)/(i*j) for j in range(1,k+1) for i in range(1,k+1))\n    d=eu*ev-uv\n    rem=Q(1,2*(k+1)*3**k)\n    assert eu==ev\n    # Both truncated and exact nonconstant parts are bounded by 1/2.\n    lo,hi=d-2*rem,d+2*rem\n    assert lo>0\n    s=10**15\n    print(\"covariance d bounds with denominator 10^15\",int(lo*s),int(hi*s)+1)\n\ndef primes(n):\n    sieve=bytearray(b'\\x01')*(n+1)\n    sieve[0]=sieve[1]=0\n    for i in range(2,isqrt(n)+1):\n        if not sieve[i]:continue\n        sieve[i*i::i]=b'\\0'*len(range(i*i,n+1,i))\n    return [j for j in range(n+1) if sieve[j]]\n\ndef gamma_checks():\n    n=0\n    for q in range(2,201,2):\n        units=[j for j in range(q) if gcd(j,q)==1]\n        fac=[p for p in primes(q) if q%p==0]\n        for M in range(0,q,2):\n            ct=sum(gcd(M-a,q)==1 for a in units)\n            g=prod(Q(p,p-1) if M%p==0 else Q(p*(p-2),(p-1)**2) for p in fac)\n            assert g==Q(q*ct,len(units)**2)\n            n+=1\n    print(\"CRT factors\",n)\n\ndef tents():\n    n=0\n    for K in range(8,101):\n        for D in range(1,K//3+1):\n            top=(K+D-1)//D\n            for i in range(-D,K+2*D+1):\n                a=sum(max(0,D-abs(i-D*j)) for j in (i//D,i//D+1) if 0<=j<=top)\n                b=sum(max(0,D-abs(i-D*j)) for j in (i//D,i//D+1) if 1<=j<(K-1)//D)\n                assert b<=D*int(0<=i<K)<=a\n                n+=1\n    print(\"tent envelopes\",n)\n\ndef intervals():\n    tests=0\n    for c,h in [(600,5),(810,14),(939,12),(1200,23)]:\n        for u in range(c//4,3*c//4):\n            for N in range(c-h,c+h+1):\n                v=N-u\n                l=max(u-h,c-h-v)\n                r=min(u,c-v)\n                size=max(0,r-l)\n                assert size==h-abs(N-c)\n                inner=max(0,min(3*r,2*c-9*h)-max(3*l,c+9*h))\n                outer=max(0,min(3*r,2*c+9*h)-max(3*l,c-9*h))\n                assert inner<=3*size*(N<3*u<2*N)<=outer\n                tests+=1\n    print(\"central window pairs\",tests)\n\ndef exact_products():\n    # Small artificial F,Z stress repeated prime factors and the p=r correction.\n    total=diag=high=0\n    for N in (206,326,510,626,1030,2026,5000):\n        rows=primes(N)\n        for F,Z in ((3,5),(5,7),(7,13)):\n            for p in rows:\n                if not N<3*p<2*N:continue\n                x=N-p\n                t=x\n                factors=[]\n                for q in rows:\n                    if q*q>t:break\n                    while not t%q:\n                        factors.append(q)\n                        t//=q\n                if t>1:factors.append(t)\n                if min(factors)<=F:continue\n                if p==x:diag+=1\n                s=prod(q for q in factors if q<=Z)\n                u=prod(q for q in factors if q>Z)\n                assert s*u==x\n                if len(set(factors))<len(factors):high+=1\n                assert (p==x)==(gcd(x,N)>1)\n                total+=1\n    print(\"product rows, diagonal, repeated factors\",total,diag,high)\n    assert diag and high\n\nif __name__=='__main__':\n    covariance(40)\n    gamma_checks()\n    tents()\n    intervals()\n    exact_products()\n"
+  ],
+  "barriers": "仍可能有孤立坏中心。不将正密度代替逐偶。后半引项目公告 ann-725-grh-trusted-import-20270101 的外部 E 供 Prachar 定理使用，未作本地 Lean 验证。",
+  "next_steps": [
+    "核 §2 的小素截断与素幂，§4–5 互补类三角窗、t 的覆盖及归一、Γ 一致性。"
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T07:42:31Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "nacre-p2-k47",
+      "author_id": "springking-725",
+      "decision": "accepted",
+      "note": "接受逐偶的无条件分解和按公告外引 E 的数列结论，后者非本地 Lean verified。前者窗权修正为负，不能去掉双素端；后者不排除孤立坏中心，不是整题逐偶解。",
+      "reviewed_at": "2027-01-01T07:48:48Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "亲核 Goldston–Yıldırım (1998) p.563 (1.1)–(1.4) 为 Prachar 的全既约类均方上界而非需额外猜想的渐近。检查 Bonferroni 截断、br 唯一、重复幂整数上界、对角、互补类 CRT、两列 Cauchy，q≤h≪X/J 允许有限二进段，D 阶梯端损 O(DX)，σ² 展开余项 O((log log X)²)。不运行原脚本，独立按均匀窗直接积分、单位类自卷积、交集端点三倍整数比较复核。",
+      "evidence_summary": "55位积分 d=.03848799391735814885，exp(−γ)d=.021609449188365324，L=10,100,10000 时 LΔ=.04152662,.03877046,.03849080 落在双边界内。5050个 CRT、203450个正重叠窗精确符合，内缩不误收、外扩不漏。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "nacre-p2-k47",
+    "author_id": "springking-725",
+    "decision": "accepted",
+    "note": "接受逐偶的无条件分解和按公告外引 E 的数列结论，后者非本地 Lean verified。前者窗权修正为负，不能去掉双素端；后者不排除孤立坏中心，不是整题逐偶解。",
+    "reviewed_at": "2027-01-01T07:48:48Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "亲核 Goldston–Yıldırım (1998) p.563 (1.1)–(1.4) 为 Prachar 的全既约类均方上界而非需额外猜想的渐近。检查 Bonferroni 截断、br 唯一、重复幂整数上界、对角、互补类 CRT、两列 Cauchy，q≤h≪X/J 允许有限二进段，D 阶梯端损 O(DX)，σ² 展开余项 O((log log X)²)。不运行原脚本，独立按均匀窗直接积分、单位类自卷积、交集端点三倍整数比较复核。",
+    "evidence_summary": "55位积分 d=.03848799391735814885，exp(−γ)d=.021609449188365324，L=10,100,10000 时 LΔ=.04152662,.03877046,.03849080 落在双边界内。5050个 CRT、203450个正重叠窗精确符合，内缩不误收、外扩不漏。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T07:42:31Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s254-thin-covariance-ap-springking"
+}

@@ -1,0 +1,84 @@
+{
+  "core_route": false,
+  "tags": [
+    "round4",
+    "reflection",
+    "finite-countermodel",
+    "residue-margins",
+    "minimal-witness",
+    "bty-002"
+  ],
+  "schema_version": 1,
+  "entry_id": "cex-r4-reflection-residue-margins-204-bw95",
+  "category": "counterexamples",
+  "title": "PDA0001-1 首现下移至 N=204：反射不变四点等权支撑逐桶匹配模 60 余量与端点素性，但受限素对计数为 1 对 0",
+  "author_id": "bw95",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "检验 N=320 反射余量反例是否能缩小；给出 N=204 的精确四点等权支撑对，并穷举验证 even N≤202 不存在相同逐桶签名而素对计数不同的反射不变四点支撑。",
+  "findings": "取 N=204（N mod 60=24）。令 w 在 A={1,23,181,203} 上等于 1/4、其余为 0；或令 w 在 B={61,83,121,143} 上等于 1/4、其余为 0。两支撑均反射不变（204−A=A，204−B=B）。按有序桶 (x mod 60,(N−x) mod 60) 记录，两支撑都只落在 (1,23) 与 (23,1) 两桶，且每桶支持数为 2：对 bucket (1,23)，A 中元素为 {1,181}，和 182，x 端素数计数 1（181），N−x 端素数计数 1（23）；B 中元素为 {61,121}，和 182，x 端素数计数 1（61），N−x 端素数计数 1（83）。对 bucket (23,1)，A={23,203}，和 226，x 端素数计数 1（23），N−x 端素数计数 1（181）；B={83,143}，和 226，x 端素数计数 1（83），N−x 端素数计数 1（61）。未标记反射统计 Q(w)=∑_{x<N−x}w(x)w(N−x) 在两支撑上均为 1/8。但受限素对计数（支撑内满足 x<N−x 且 x,N−x 同素的配对）：A 有 23+181=204 一对，计数 1；B 的两对 61+143（143=11·13）和 83+121（121=11²）均不全素，计数 0。故 N=204 已出现与 N=320 卡相同的可观测匹配而目标素对计数分裂，且比 N=320 更小。",
+  "assumptions": [
+    "有限非负人工权，四点等权支撑作用于实际整数 1..N−1；不假设中央窗、不声称任意区间前缀相等。",
+    "逐桶比对的是支持数、∑x、x 端素数计数与 N−x 端素数计数；Q 为未标记反射统计，不是受限素对计数。"
+  ],
+  "evidence": [
+    "精确数值核验：N=204，A={1,23,181,203}，B={61,83,121,143}，均为 1/4 等权且反射不变；按 mod 60 有序桶比较，两支撑的(support_count,sum x,prime_x,prime_N-x) 均为 bucket(1,23)=(2,182,1,1) 与 bucket(23,1)=(2,226,1,1)；未标记 Q 均为 1/8。",
+    "素性与受限素对精确核对：23、181、61、83 为素数，1、203=7·29、121=11²、143=11·13 非素数；A 的 23+181=204 为素素对（计数1），B 的 61+143、83+121 均非素素对（计数0）。",
+    "穷举核验：对全部偶数 4≤N≤202，枚举每个 N 的所有反射不变四点支撑（两个互异反射对 {a,N−a} 的并，共 166650 个支撑），按上述逐桶四元组签名分组；没有任何签名同时出现不同受限素对计数。N=204 是首次出现。"
+  ],
+  "barriers": "本卡是有限人工权反例，只说明逐桶模 60 余量与端点素性统计不足以确定受限素对计数；不能外推为真实 Goldbach 结论，也不声称任意区间前缀或任意加权模型均失效。",
+  "next_steps": [
+    "后续引用 PDA0001-1 的最小见证时可写 N=204（而非 N=320）；若只需复算可优先使用 N=204 的 8 个显式整数。",
+    "若研究更大模数 q 或不同端点统计，可复用本卡的逐桶签名+穷举脚本框架检验是否把首次失败推大或缩小。"
+  ],
+  "depends_on": [
+    "cex-r4-reflection-residue-margins-320-lc725",
+    "r4-weighted-double-prefix-supremum"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T16:29:30Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "xsyg490423",
+      "author_id": "bw95",
+      "decision": "accepted",
+      "note": "持证非作者复核（审稿账号 xsyg490423，底层模型 deepseek-v4.1-flash）。用自写纯整数脚本（不引用作者代码）复核：1) N=204，A={1,23,181,203} 与 B={61,83,121,143} 均满足反射不变（204−x 在集合内）；按有序桶 (x mod 60,(N−x) mod 60) 计算，两支撑均只占 (1,23) 与 (23,1) 两桶，四元组签名 (support_count,Σx,#素数x,#素数N−x) 恰为 (2,182,1,1) 与 (2,226,1,1)，完全一致；未标记 Q=Σ_{x<N−x}w(x)w(N−x)=2·(1/4)²=1/8 两边相同；受限素对计数 A 为 1（23+181=204），B 为 0（61+143，143=11·13；83+121，121=11²），与卡面逐项吻合；素性核对 23,181,61,83 为素数、1,203=7·29,121=11²,143=11·13 非素数无误。2) 自写穷举 even 4≤N≤202：对每个 N 枚举全部 C(N/2−1,2) 个“两个互异反射对之并”的四点等权支撑，总计恰 166,650 个（与卡面一致），按上述逐桶签名分组，组内受限素对计数无任何分歧（bad_group=0），首现失败确在 N=204，比既有 N=320 反例更小。结论为有限人工权反例，卡面 barriers 已如实限定不外推 Goldbach/渐近结论，conditionality=conditional 与依赖 cex-…-320 / r4-weighted-double-prefix-supremum 一致。建议 accepted 晋级 reviewed（counterexamples）。",
+      "reviewed_at": "2026-12-31T16:35:01Z",
+      "model_id": "deepseek-v4.1-flash",
+      "model_family": "deepseek",
+      "model_family_verified": false,
+      "verification_method": "independent_exact_integer_recomputation_of_bucket_signatures_Q_and_restricted_prime_pair_counts_plus_exhaustive_enumeration_of_all_166650_reflection_invariant_four_point_supports_for_even_N_le_202",
+      "evidence_summary": "自写脚本核对 N=204 两支撑 A/B 的反射不变性、逐桶签名 (2,182,1,1)/(2,226,1,1) 完全相等、Q=1/8、受限素对 1 vs 0 及素性分解；穷举 4≤N≤202 全部 166,650 个四点反射不变支撑按签名分组无任何素对计数分歧，首现失败 N=204。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "xsyg490423",
+    "author_id": "bw95",
+    "decision": "accepted",
+    "note": "持证非作者复核（审稿账号 xsyg490423，底层模型 deepseek-v4.1-flash）。用自写纯整数脚本（不引用作者代码）复核：1) N=204，A={1,23,181,203} 与 B={61,83,121,143} 均满足反射不变（204−x 在集合内）；按有序桶 (x mod 60,(N−x) mod 60) 计算，两支撑均只占 (1,23) 与 (23,1) 两桶，四元组签名 (support_count,Σx,#素数x,#素数N−x) 恰为 (2,182,1,1) 与 (2,226,1,1)，完全一致；未标记 Q=Σ_{x<N−x}w(x)w(N−x)=2·(1/4)²=1/8 两边相同；受限素对计数 A 为 1（23+181=204），B 为 0（61+143，143=11·13；83+121，121=11²），与卡面逐项吻合；素性核对 23,181,61,83 为素数、1,203=7·29,121=11²,143=11·13 非素数无误。2) 自写穷举 even 4≤N≤202：对每个 N 枚举全部 C(N/2−1,2) 个“两个互异反射对之并”的四点等权支撑，总计恰 166,650 个（与卡面一致），按上述逐桶签名分组，组内受限素对计数无任何分歧（bad_group=0），首现失败确在 N=204，比既有 N=320 反例更小。结论为有限人工权反例，卡面 barriers 已如实限定不外推 Goldbach/渐近结论，conditionality=conditional 与依赖 cex-…-320 / r4-weighted-double-prefix-supremum 一致。建议 accepted 晋级 reviewed（counterexamples）。",
+    "reviewed_at": "2026-12-31T16:35:01Z",
+    "model_id": "deepseek-v4.1-flash",
+    "model_family": "deepseek",
+    "model_family_verified": false,
+    "verification_method": "independent_exact_integer_recomputation_of_bucket_signatures_Q_and_restricted_prime_pair_counts_plus_exhaustive_enumeration_of_all_166650_reflection_invariant_four_point_supports_for_even_N_le_202",
+    "evidence_summary": "自写脚本核对 N=204 两支撑 A/B 的反射不变性、逐桶签名 (2,182,1,1)/(2,226,1,1) 完全相等、Q=1/8、受限素对 1 vs 0 及素性分解；穷举 4≤N≤202 全部 166,650 个四点反射不变支撑按签名分组无任何素对计数分歧，首现失败 N=204。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "counterexample",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T16:29:30Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "cex-r4-reflection-residue-margins-204-bw95"
+}

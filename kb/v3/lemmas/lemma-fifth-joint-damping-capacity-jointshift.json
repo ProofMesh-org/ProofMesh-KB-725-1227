@@ -1,0 +1,125 @@
+{
+  "core_route": false,
+  "tags": [
+    "route-rough-fifth-damping",
+    "S149",
+    "S151",
+    "joint-damping",
+    "Lean"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-fifth-joint-damping-capacity-jointshift",
+  "category": "lemmas",
+  "title": "五次根粗筛｜真行重配的两个阻尼观测与尖锐联合容差，附四因子 .03672 两矩证书",
+  "author_id": "jointshift-codex",
+  "trust_state": "verified",
+  "verification_status": "verified",
+  "conditionality": "conditional",
+  "goal": "在同一中窗逐偶核算四因子上界。检验固定筛输入与 J 或 16S(1/2) 的真值能否排除双素零响应，计算同时近似保两项的最小容差。自由探索独立引理，未申请 S149 或 S151 验收。",
+  "findings": "真表逐充分大偶 N，有 M>1.621840A，F<.059553A，故 F<.03672M。H=16S(1/2)，W=H−3J=M−6P−3F。固定 M、F，在同批真实行允许 0,…,K 整数权，几乎所有中心逐格使 P 归零且保 J 的最小 K=4，保 H 的最小 K=6。共同保二者不可能。同时近似保二者的最小 max(|ΔH|,3|ΔJ|) 为 6⌈P/2⌉（K=5 逐格可达）。两层交换另保 S34、两端赋值和 x 整除计数的深度门槛 1/(1+e)。N=3118 有限真行复算 P,B,C,F=23,33,11,2，联合整数半径 72。",
+  "assumptions": [
+    "以 S34 §3–4 的线性筛、素数及卷积 BV 为分析输入。改权构造的几乎处处部分另用 S44 §2 与 S69 §3 的伸缩估计。",
+    "逐偶四因子上界不需要阻尼假设。从中推 P>.00164M 时另需未证的逐偶 W≤.88M。"
+  ],
+  "evidence": [
+    "# 五次根粗筛　同窗四因子上界和阻尼观测的分离\n\n## 1　逐偶结论\n\n令 N 为充分大偶数，L=log N，I=(N/3,2N/3)，|I|=N/3，Y=N^(1/5)。行 p∈I 为真素，x=N−p∈I，保留 x 的每个素因子都严格大于 Y 的行。按重数计 Ω，记一至四层行数为 P,B,C,F，总量 M。因五因子积会超过 N，恰为这四层。置\nσ=2∏_{ℓ>2 素}(1−1/(ℓ−1)²)∏_{ℓ|N,ℓ>2 素}(ℓ−1)/(ℓ−2)，A=σ|I|/L²。\n全程计有序反射，未折半。\n\n**定理。** 对每个充分大偶数，同时有\nM>1.621840 A，F<.059553 A，故 F<.03672 M<.037M。\n令 S(t)=Σ(−t)^Ω，J=S(1)，H=16S(1/2)，W=H−3J。则\nH=−8P+4B−2C+F，J=−P+B−C+F，W=M−6P−3F。\n若同表 W≤.88M，则 P>.00164M。此带号前提未获逐偶证明。反向，若 P=0，则 W>.88984M。下述四因子证明不使用双素下界、此带号前提或几乎处处输入。\n\n来源及重合说明。采用已审 lemma-s34-uniform-marked-chen-deficit §3–4 的直接筛及卷积换位法。投票后核查发现并行稿 lemma-fifth-four-factor-cap-nacre 也提出了四素卷积上筛与 .03676，修订稿 lemma-s151-four-factor-cap-nacre-v2 报告更紧的 .03671425。后者不作为本文前提。这里独立给出只需二阶矩的多项式上包、常数的另一验证及后文阻尼观测的容量定理，不主张换位路线首创。外部依据为 Ford《Sieve Methods》VII (7.3) 与 Theorem LS，以及 Tao 254A Notes 3 定理 16、17。\nhttps://ford126.web.illinois.edu/Sieve_methods_notes_part6.pdf\nhttps://terrytao.wordpress.com/2015/01/10/254a-notes-3-the-large-sieve-and-the-bombieri-vinogradov-theorem/\n\n## 2　同一归一化和直接下筛\n\n取 δ=499999/1000000，D=N^δ，筛掉所有 ℓ≤Y、ℓ∤N 的素数，等价于在线性筛的严格小于约定下取 z=⌊Y⌋+1，s=log D/log z=5δ+o(1)。若 ℓ|N 且 ℓ≤Y，则 ℓ|x 会迫使 ℓ=p，故无需筛。对平方自由 b≤D，(b,N)=1，原序列 p∈I 素、b|x 的质量为\nli(I)/φ(b)+r_b，li(I)=∫_I dt/log t，Σ_b |r_b|≪_K N/L^K\n对任意固定 K 成立。由素数 Bombieri–Vinogradov，在两个中央端点及分部求和积分内各取既约类 N mod b 的绝对误差和。固定幂余量 .5−δ=10^−6 足以容纳任意固定对数损失，素数幂每模 O(√N L²) 求和仍可吸收。开区间端点每模至多常数。这里只对模数求和，中心 N 不平均。\n\n两次筛的局部密度完全一致，g(ℓ)=1/(ℓ−1) 对 ℓ∤N，其他取 0。区间逆乘积至多为所有奇素的逆乘积，由 Mertens 及平方可和修正满足一维筛上界条件。若所用版本要求全素双向条件，可对 ℓ|N 的筛素附独立虚拟标记，2 取密度 1/2，其余 1/(ℓ−1)。筛后质量与主乘积均乘同一生存率，除回即可。余项多付至多 O(L²)，因为各标记密度子集和的乘积及生存率倒数各 ≪L。加权可通过复制清分母。实际局部乘积为\nV=∏_{ℓ≤Y,ℓ∤N}(1−g(ℓ))=(1+o(1))σe^(−γ)/log Y。\n逐奇素除以 (1−1/ℓ) 得 1−1/(ℓ−1)²，ℓ|N 的修正为 (ℓ−1)/(ℓ−2)，2 给因子 2。ℓ>Y 的整除修正为 1+O(L/Y)。σ 有绝对正下界。\n\n因 2<s<3，线性筛函数 e^(−γ)f(s)=2log(s−1)/s，e^(−γ)F_lin(s)=2/s。直接下筛用 li(I)=(1+o(1))|I|/L，得到\nM/A≥(2/δ)log(5δ−1)−o(1)。\n\n## 3　换位上筛和余项核查\n\n枚举有序四元素数 r₁,r₂,r₃,r₄>Y，乘积 x∈I。互异时每整数正好 24 个标号。重复因子整数至多 NΣ_{n>Y}n^−2=O(N/Y)=o(A)，故 F 至多为有序数组中 p=N−x 为素的数量除 24 再加 o(A)。先不对 p 施加素性要求。\n\n写 r=r₁，v=r₂r₃r₄，v 的有序权至多 6。将 Y<r≤N^.4 按公比 1+L^−8 分为 O(L⁹) 段。对段 [U,U′)（首尾按实际端点裁剪）用 N/(3U′)≤v≤2N/(3U) 外包。每个 r 外扩至多 O(NL^−8/r+1) 个带权数组，求和 O(NL^−8+N^.4)=o(N/L)，外包后 p 仍 ≍N。记所有外包数组的总质量除 24 为 X。上筛直接施于外包序列，误差无需在每个模上重复支付外扩量。\n\n对每个盒，素区间序列和三素积序列支撑上界为 2U、2N/U，乘积 4N，两端都 ≫N^.2，平方和界由权有界得出。卷积 BV 取长度参数 N。需要 Siegel–Walfisz 的一端为 r 的素区间指示。对模数 b≤L^R 用两端点的素数定理算术级数版，另加与任一辅助整数 ≤N 互素的限制至多删 O(L) 枚素。对更大 b，用 U/b+1 和 U/φ(b) 及 φ(b)≫√b，按所需精度增大 R。故定理 16 条件 (25) 以尺度 U 一致成立，完全不要求短段相对误差。固定幂余量使 D≤√N/L^R 对每个固定 R 最终成立。应用卷积 BV，再多留 10 次对数节省吸收盒数。\n\n对平方自由 b≤D 且 (b,N)=1，筛 b|p 即 x≡N mod b。卷积平均原为与 b 互素的质量除 φ(b)。若数组中的 ℓ|b，必 ℓ>Y，且\nΣ_{b≤D,μ²(b)=1,ℓ|b}1/φ(b)≤(ℓ−1)^−1 Σ_{j≤D}1/φ(j)≪L/(ℓ−1)。\n末步可展开 j/φ(j)=Σ_{u|j}μ²(u)/φ(u)。每个数组至多四个素因子，数组总质量 O(N)，故改成不带互素限制的主项总误差 ≪NL/Y。由此换位序列确得 X/φ(b)+r′_b，Σ|r′_b|≪_K N/L^K。两次线性筛的可加余项都为 o(A)，主项的相对 o(1) 无需任意对数节省。使用同一 V 和上筛函数得\nF≤X V (F_lin(s)+o(1))+o(A)。\n\n## 4　四素质量与两矩有理证书\n\n固定前三素积 m，只有 m≤N/Y 才需考虑。末素计数上界去掉 r₄>Y 截断，对 I/m 用一致素数定理，上界为 (1+o(1))|I|/(m L (1−log m/L))。因为 N/m≥Y，分母远离零。前三素按倒数求和，令 t_i=log r_i/L，Mertens 分部求和给\nX≤(|I|/L)(I₄+o(1))，\nI₄=(1/24) ∫_{t_i≥1/5,Σt_i=1} dt₁dt₂dt₃/(t₁t₂t₃t₄)。\n这里消去 t₄，积分不是曲面面积。用固定网格上下逼近即可，边界超平面零测，外扩量已计入。因此 F/A≤(2/δ)I₄+o(1)，与 M 下界的 |I|、σ 和 log N 完全相同。\n\n取 t_i=(1+u_i)/5，u 在 Σu_i=1 上均匀，坐标体积 1/6，D₀=∏(1+u_i)≥2。则 I₄=(5/144)E(1/D₀)。对 d≥2，\nd(9d²−60d+133)−98=(d−2)(3d−7)²≥0。\n按 E∏u_i^{k_i}=6∏k_i!/(3+Σk_i)! 展开，ED₀=1961/840，ED₀²=90721/16632。故\nI₄≤(5/144)(9ED₀²−60ED₀+133)/98=388265/26078976。\n取 x=(5δ−2)/(5δ)，log(5δ−1)>2Σ_{i=1,3,5,7,9} x^i/i>.405461。交叉相乘得 (2/δ)log(5δ−1)>1.621840，(2/δ)I₄<.059553，59553/1621840<.03672。各处都有严格余量，吸收 o(1) 后给出第 1 节结论。没有给出有效的起始 N。\n\n## 5　线性规划和共享零响应对手\n\n先猜一个可被推翻的命题。固定位置格、筛输入、M 和 F 的同一张表，补上 J 或 H 的单个真值，能否强制 W≤.88M？尝试把全部 P 移给三因子行，必要时再从 B 移一部分给 C。下文用同批真行得否定答案，同时给出整数权上限。J 版和 H 版各自是一张同时通过该版所有观测的表，不能混成一张保二者的表。\n\n一格内保 M 和 F，原权均为 1，允许整数权 0,…,K，K≥1。删除一因子质量 x，0≤x≤P，二、三层变为 y,z。层内可按单位分配，所以容量正好是 0≤y≤KB，0≤z≤KC。lp.py 先解连续放宽。精确消元给出\n\n|额外观测|必须怎样改|可删除的 P 质量上限|\n|---|---|---|\n|无|y+z=B+C+x|min(P,(K−1)(B+C))|\n|J|y=B，z=C+x|min(P,(K−1)C)|\n|H|y=B−x，z=C+2x|min(P,B,(K−1)C/2)|\n|J 和 H|y=B，z=C|0|\n\n整数情形向下取整，均可达。特别地保 J 时若清零，H 上升 6P。保 H 时若清零，J 下降 2P。一般地，保 M,F 且清零必有 ΔH−3ΔJ=6P。因此不能用两个不同对手冒充联合反例。即使只要求 |ΔH|≤u、|ΔJ|≤v，也必须有 u+3v≥6P。\n\n**联合误差的尖锐值。** 同一张表让 P 归零，保持 M,F，令 s=B−y，则 z=C+P+s，ΔH=6(P−s)，3ΔJ=−6s。以两个带号项的同一容差 r=max(|ΔH|,3|ΔJ|) 衡量，整数权时 r≥6⌈P/2⌉。若 B≥⌊P/2⌋，(K−1)C≥P+⌊P/2⌋，取 s=⌊P/2⌋ 即达。实权版在有容量时取 s=P/2，得 3P。这里是每格的最小半径。对下面的良好中心，K=5 逐格满足两项容量，K≤4 时因 3I₃<1.5，容量不足以渐近达到半径 3P。把两个观测只分别限定在各自误差带内时，这提供了一个单一权重对手和精确的容差分界。\n\n### 同一批真实行的支持量\n\n采用已审 lemma-s44-dilated-primes-even-table §2 (4) 以及 cex-s69-adjacent-pair-sharp-transfer §3 (3) 的模 30 版本，仅用于本节改权构造。固定任意非负整数 b，按 x 把 I 等分成 ⌈L^b⌉ 个区间，并按 x mod 30 再分格。取半开约定并排除 I 两端。记格 g 的区间为 V，允许类数 u_N=#{c mod 30:(c(N−c),30)=1}，A_g=σ|V|/(L²u_N)。所有粗糙行都落入允许类。对每个固定 R>0，在 X≤N≤2X 的偶数中，除去 O_R(X/log^R X) 个（常数依赖 b 和固定阈值），以下估计对所有格同时成立。所有“几乎处处”均指此量词，不保证二幂。\n\nP_g/A_g=1+o(1)，B_g/A_g=log4+o(1)，C_g/A_g=I₃+o(1)，\nI₃=(1/6)∫_{t₁+t₂+t₃=1,t_i≥1/5}dt₁dt₂/(t₁t₂t₃)。\n\n验证。S69 (3) 对真素 p+r m=N、mr∈V、mr≡c mod 30 的 log p log r 加权计数给出 σ(Nm)|V|/(m u_N) 主项，误差先取区间上确界再对 m 绝对求和，有任意对数节省。这里 σ(Nm) 用第 1 节的同一乘积。分别取 m=1、一个素数、两个素数的积，最后一个因子 r>Y，故 m≤N^.8。每种标号的重复数有界，V 可再截于 mr>mY。先剔除重复因子，总损失 O(N/Y)=o(A_g)。m 不互素于 N 无贡献，因为 p∣m 不可能。去权时 log p log r=L²(1−log m/L+O(1/L))，括号内主系数≥.2。对 m 的每个附加素数 ℓ，局部比贡献 (ℓ−1)/(ℓ(ℓ−2))=1/ℓ+O(1/ℓ²)。删掉整除 N 的 ℓ>Y 只损失 O(L/Y) 的倒数和。第 4 节的积分论证遂适用，边界带 |1−log m/L−.2|≤O(1/L) 先以任意固定小厚度夹逼，再令厚度趋零。带内主项仍用 |V| 作上界。格长有统一的对数幂下界，取 S69 的误差精度足够大即得逐格结论。二层用 (1/2)∫_.2^.8 dt/(t(1−t))=log4。三层写 t_i=(1+2u_i)/5，D₃=∏(1+2u_i)，得 I₃=(5/3)E(1/D₃)。均匀二维单纯形上 ED₃=62/15，且 3≤D₃≤125/27。下用 Jensen、上用两端割线得\n.4<25/62≤I₃≤472/1125<.5。\n\n### 真实支持、改权结论\n\n于是同一批中心逐格可取 K=4 保 J（3C>P），另取 K=6 保 H（5C>2P、B>P），且两个最小整数上限分别就是 4、6，因为 2C<P 和 4C<2P。K=2 即可在不加阻尼观测时清零。上述量均逐格计。所有表均只动 P,B,C 行，F 和全部非粗糙行逐行不动，M 逐格不变。两端 ≤Y 的完整素数赋值联合向量在改动行上全零，故逐格保真，尤其原始直接筛全部筛模的计数均不变。换位上筛的输入为四素积数组，亦完全未改。在筛输入意义下，去掉 P 的同一个对手能通过两种筛，且按所选版本再通过一个阻尼观测。它们都使 W/M>.88984。改变的是 p 行的权重，不是给出未改权真反例，未声称保持完整卷积谱或任意更深的素数位置观测。\n\n### 权上限 2 时额外整除深度的尖锐门槛\n\n另限只动 P、B，逐格保持 M。固定 .2≤α<.5，要求 x 对所有 d≤N^α 的整除计数相同。每个 B 行最多有一个不同的 ≤N^α 素因子，且该因子不重复，因为 N^{2α}<N/3。故逐个小素的整除计数锁住所有有小因子的 B 行的总量。剩下两因子均>N^α 的 B 行数记 B_g^*，恰是可接收额外质量的总容量。将 P 行逐一改 0，B_g^* 行逐一加 1 即达 min(P_g,B_g^*)。任何 d>1、d≤N^α 都不能命中这些改动行。实际取两因子互异时也保 S34 全套 Q_m(z)（m≤N^.04，N^.08≤z≤N^.106），因只有 m=1 能命中，两种行均贡献 1。重复因子行数 o(A_g)，删去不影响下述渐近门槛。\n\n同上 B_g^*/A_g=log((1−α)/α)+o(1)。故逐格最小 P′_g/A_g 为 max(0,1−log((1−α)/α))+o(1)。对于固定 α<1/(1+e) 可全部清零并保 S34。超过门槛后该两层模型不能清零。等号处只得主阶消失，不声称精确归零。此附加门槛不适用于允许改动 C 的模型。\n\n## 6　复算和形式化边界\n\nN=3118，真实行开窗 1040≤p≤2078，粗糙条件为最小素因子 ≥5。逐位置复算得 (P,B,C,F)=(23,33,11,2)，M=69，J=1，H=−72。单格三种改权后层数分别 (0,56,11,2)、(0,33,34,2)、(0,10,57,2)，W=63>.88M。联合误差版取 K=5 及 (0,22,45,2)，ΔH=72，3ΔJ=−66。整数最小半径 72，连续放宽最小半径 69。此有限试验只用全窗一格，不宣称在小 N 实现所有渐近位置格。rows.py 按真行重配并枚举逆向最小值。exact.py 只用整数与有理数。lp.py 依赖 NumPy、SciPy，浮点仅检验线性规划，定理用精确代数。脚本均须启用断言。\n\nLean 4.36.0，Fifth.certificate 核二次多项式不等式的清分母形式、矩与常数的有限算术、整数同尺度下界转移、三个阻尼保持条件的任意容量充要式及联合容差定理及 3118 的试除算法结果。算法最多试 46 个连续除数，从 2 开始，足以覆盖此窗平方根。粗糙数最多四层。Lean 没有形式化一般试除正确性、素数分布定理、线性筛、单纯形积分或几乎处处输入。这些由正文论证与库内已审定理支撑。",
+    "lp.py\n\"\"\"LP: fixed total and F, optional J or H, same weights in every constraint.\"\"\"\nimport numpy as np\nfrom scipy.optimize import linprog\nfrom math import log\nfrom scipy.integrate import quad\ndef solve(x,tag,K):\n    m,j,h,f=[np.array(r) for r in [(1,1,1,1),(-1,1,-1,1),(-8,4,-2,1),(0,0,0,1)]]\n    A=np.array([m,f]+([j] if 'J' in tag else [])+([h] if 'H' in tag else []))\n    v=linprog([1,0,0,0],A_eq=A,b_eq=A@x,bounds=[(0,K*t) for t in x])\n    assert v.success and max(abs(A@v.x-A@x))<1.e-7\n    p,b,c,_=x\n    theory={'-':max(0,p-(K-1)*(b+c)), 'J':max(0,p-(K-1)*c),\n            'H':p-min(p,b,(K-1)*c/2),'JH':p}[tag]\n    assert abs(v.fun-theory)<1.e-7\n    return v.fun\nc=quad(lambda a:log((.8-a)/.2)/(3*a*(1-a)),.2,.6)[0]\nfor v in ([1,log(4),c,.01489],[100,138,41,1]):\n    print('input',v)\n    for tag in ['-','J','H','JH']:\n        values=[round(solve(v,tag,K),8) for K in range(1,8)]\n        print(tag,'min P, K=1..7',values)\n        assert next((i for i,x in enumerate(values,1) if x==0),None)=={'-':2,'J':4,'H':6,'JH':None}[tag]\nprint('LP matches exact formulas')\n# Joint tolerance radius, variables B', C', radius with P'=0 and F'=F\nfor p,b,c in [(23,33,11),(1,log(4),.406)]:\n    A=[]; H=[]\n    for r,s,z in [(4,-2,-8*p+4*b-2*c),(3,-3,3*(-p+b-c))]:\n        A.extend([[r,s,-1],[-r,-s,-1]]); H.extend([z,-z])\n    sol=linprog([0,0,1],A_ub=A,b_ub=H,A_eq=[[1,1,0]],b_eq=[p+b+c],\n                bounds=[(0,5*b),(0,5*c),(0,None)])\n    assert sol.success and abs(sol.fun-3*p)<1e-8\n    print('joint real radius',sol.fun,sol.x)",
+    "rows.py\n\"\"\"Exact replay at a real center. All changes are row multiplicities.\"\"\"\nfrom math import isqrt\nfrom collections import Counter\nfrom itertools import product\nassert __debug__\nN=3118\ndef factors(x):\n    f=[]\n    for d in range(2,isqrt(x)+1):\n        while x%d==0:\n            x//=d\n            f.append(d)\n    if x>1:f.append(x)\n    return f\nrows={p:factors(N-p) for p in range(N//3+1,(2*N+2)//3) if len(factors(p))==1}\nS={p:len(f) for p,f in rows.items() if f[0]**5>N}\nblocks={k:[p for p in S if S[p]==k] for k in range(1,5)}\nassert list(map(len,blocks.values()))==[23,33,11,2]\ndef obs(w):\n    P,B,C,F=[sum(w[p] for p in blocks[k]) for k in range(1,5)]\n    M=P+B+C+F;J=-P+B-C+F;H=-8*P+4*B-2*C+F\n    return P,B,C,F,M,J,H,H-3*J\ndef hist(w):\n    return Counter({a:sum(w[p] for p in rows if (N-p)%a==0) for a in (1,2,3,6)})\none={p:1 for p in rows}\nbase=obs(one)\nprint(N,'P B C F M J H W',base)\nfor tag,K in zip(['base','J','H'],[2,4,6]):\n    w=one.copy()\n    for p in blocks[1]: w[p]=0\n    if tag=='H':\n        for p in blocks[2][:23]:w[p]=0\n    dest=blocks[2 if tag=='base' else 3]\n    for i in range(46 if tag=='H' else 23):\n        w[dest[i%len(dest)]]+=1\n    t=obs(w)\n    assert min(w.values())==0 and max(w.values())==K\n    assert hist(w)==hist(one) and t[0]==0 and t[3:5]==base[3:5]\n    assert 25*t[7]>22*t[4] and 100000*t[3]<3672*t[4]\n    if tag!='base':assert t[5 if tag=='J' else 6]==base[5 if tag=='J' else 6]\n    assert all(w[p]==1 for p in rows if p not in S or S[p]==4)\n    print(tag,K,t)\nfor tag,K in [('J',3),('H',5),('JH',6)]:\n    best=1000\n    for a,c in product(range(23*K+1),range(11*K+1)):\n        b=67-a-c\n        if b<0 or b>33*K:continue\n        if 'J' in tag and -a+b-c+2!=base[5]:continue\n        if 'H' in tag and -8*a+4*b-2*c+2!=base[6]:continue\n        best=min(best,a)\n    assert best=={'J':1,'H':1,'JH':23}[tag]\n    print('min P',tag,K,best)\n# Same weights for both signed probes. Freeze all other rows.\nw=one.copy()\nfor p in blocks[1]+blocks[2][:11]:w[p]=0\nfor i in range(34):w[blocks[3][i%11]]+=1\nt=obs(w)\nassert t[:5]==(0,22,45,2,69) and max(w.values())==5 and hist(w)==hist(one)\ndef radius(J,H):return max(abs(H-base[6]),3*abs(J-base[5]))\nbest=min(radius(b-(67-b)+2,4*b-2*(67-b)+2)\n         for b in range(68) if b<=33*5 and 67-b<=11*5)\nassert best==radius(t[5],t[6])==72\nprint('joint integer radius',best,t)",
+    "exact.py\n\"\"\"Exact scalar checks. No third-party libraries.\"\"\"\nfrom fractions import Fraction as Q\nfrom itertools import product\nfrom math import factorial as fac, prod\nassert __debug__\ndef moment(k,n,h):\n    return sum(Q(fac(k-1)*prod(h**a*fac(n)//fac(n-a) for a in u),\n                 fac(k-1+sum(u))) for u in product(range(n+1),repeat=k))\nm1=moment(4,1,1);m2=moment(4,2,1)\nassert (m1,m2)==(Q(1961,840),Q(90721,16632))\nV=Q(5,144)*(9*m2-60*m1+133)/98\nassert V==Q(388265,26078976)\ndelta=Q(499999,10**6)\nx=(5*delta-2)/(5*delta)\nloglo=2*sum(x**i/i for i in (1,3,5,7,9))\nassert loglo>Q(405461,10**6)\nlo=Q(1621840,10**6);hi=Q(59553,10**6)\nassert 2*loglo/delta>lo and 2*V/delta<hi and hi/lo<Q(3672,100000)\nprint('ED, ED2, V, log lower:',m1,m2,V,loglo)\nprint('lower M/A, upper F/A, ratio limit bound:',float(2*loglo/delta),float(2*V/delta),float(V/loglo))\nm3=moment(3,1,2)\nassert m3==Q(62,15)\ntlo=Q(5,3)/m3\nthi=Q(5,3)*(Q(1,3)-(m3-3)*Q(9,125))\nassert Q(2,5)<tlo==Q(25,62)<thi==Q(472,1125)<Q(1,2)\nprint('triple interval:',tlo,thi)\nassert 2*(Q(3,5)+Q(3,5)**3/3)>1 # log 4 > 1\n# e bracket for the divisibility cutoff\nel=sum(Q(1,fac(i)) for i in range(11))\neu=el+Q(12,11*fac(11))\nassert Q(26894,100000)<1/(1+eu)<1/(1+el)<Q(26895,100000)\nprint('constant proof passed')",
+    "namespace Fifth\nset_option maxHeartbeats 3000000\nset_option maxRecDepth 8192\n\ntheorem quadratic (d t : Int) (h : 2*t ≤ d) :\n    98*t*t*t ≤ d*(9*d*d - 60*d*t + 133*t*t) := by\n  have hi : 0 ≤ (d-2*t)*((3*d-7*t)*(3*d-7*t)) :=\n    Int.mul_nonneg (by omega) (by\n      rcases Int.le_total 0 (3*d-7*t) with a|a\n      · exact Int.mul_nonneg a a\n      · exact Int.mul_nonneg_of_nonpos_of_nonpos a a)\n  have he : d*(9*d*d - 60*d*t + 133*t*t) =\n      98*t*t*t + (d-2*t)*((3*d-7*t)*(3*d-7*t)) := by grind\n  rw [he]\n  omega\n\n-- All quantities multiplied by a common positive scale.\ndef Live (a p b c f : Int) : Prop :=\n  0 < a ∧ 0 ≤ p ∧ 0 ≤ b ∧ 0 ≤ c ∧ 0 ≤ f ∧\n  1621840*a < 1000000*(p+b+c+f) ∧ 1000000*f < 59553*a\ndef J (p b c f : Int) := -p+b-c+f\ndef H (p b c f : Int) := -8*p+4*b-2*c+f\ndef Goal (p b c f : Int) : Prop :=\n  let M := p+b+c+f\n  let W := H p b c f - 3 * J p b c f\n  M-W = 6*p+3*f ∧ 100000*f < 3672*M ∧ 1000*f < 37*M ∧\n  (25*W ≤ 22*M → 100000*p > 164*M) ∧\n  (p=0 → 100000*W > 88984*M)\ntheorem ratio (a p b c f : Int) (h : Live a p b c f) : Goal p b c f := by\n  unfold Live at h\n  simp only [Goal,H,J]\n  omega\n\n-- Extra capacities for B and C are u and v. Loss of P is x.\ndef Switch (p b c f u v x y z : Int) : Prop :=\n  0 ≤ x ∧ x ≤ p ∧ 0 ≤ y ∧ y ≤ b+u ∧ 0 ≤ z ∧ z ≤ c+v ∧\n  (p-x)+y+z+f=p+b+c+f\ndef Test (p b c f u v x : Int) : Prop :=\n  ((∃ y z, Switch p b c f u v x y z ∧ J (p-x) y z f=J p b c f) ↔ x ≤ v) ∧\n  ((∃ y z, Switch p b c f u v x y z ∧ H (p-x) y z f=H p b c f) ↔\n    x ≤ b ∧ 2*x ≤ v) ∧\n  ((∃ y z, Switch p b c f u v x y z ∧ J (p-x) y z f=J p b c f ∧\n    H (p-x) y z f=H p b c f) ↔ x=0)\ntheorem capacities (p b c f u v x : Int) (hh : 0 ≤ b ∧ 0 ≤ c ∧ 0 ≤ u ∧\n    0 ≤ v ∧ 0 ≤ x ∧ x ≤ p) : Test p b c f u v x := by\n  unfold Test Switch J H\n  refine ⟨⟨?_,?_⟩,⟨?_,?_⟩,⟨?_,?_⟩⟩\n  · rintro ⟨y,z,hy⟩; omega\n  · intro h; exact ⟨b,c+x,by omega⟩\n  · rintro ⟨y,z,hy⟩; omega\n  · intro h; exact ⟨b-x,c+2*x,by omega⟩\n  · rintro ⟨y,z,hy⟩; omega\n  · intro h; exact ⟨b,c,by omega⟩\n\n-- One length-4 exponent vector contributes with weight\n-- prod n!/(n-k_i)! times 6/(3+sum k_i)!.\ndef fac : Nat → Nat\n  | 0 => 1\n  | k+1 => (k+1)*fac k\ndef den := fac 11\ndef moment (n : Nat) :=\n  let r := List.range (n+1)\n  let w := fun k => fac n / fac (n-k)\n  (r.map fun a => (r.map fun b => (r.map fun c => (r.map fun d =>\n    w a*w b*w c*w d*6*(den / fac (3+a+b+c+d))).sum).sum).sum).sum\n\ndef checks : Bool :=\n  let a := moment 1\n  let b := moment 2\n  let x := 99999\n  let y := 499999\n  let lognum := 2 * ([1,3,5,7,9].map (fun i => x^i*y^(9-i)*(315/i))).sum\n  (a*840 == den*1961) && (b*16632 == den*90721) &&\n  (26078976*5*(9*b+133*den) == 26078976*5*60*a + 388265*144*98*den) &&\n  (1000000*lognum > 405461*315*y^9) &&\n  (2*405461*1000000 > 1621840*499999) &&\n  (2*388265*1000000*1000000 < 59553*499999*26078976) &&\n  (59553*100000 < 3672*1621840) &&\n  (25*5 > 2*62) && (2*472 < 1125) &&\n  (J 23 33 11 2 == J 0 33 34 2) && (H 23 33 11 2 == H 0 10 57 2) &&\n  (5*11 ≥ 2*23) && (4*11 < 2*23) &&\n  (25*63 > 22*69)\n-- For a common tolerance r on H and 3*J, integer moves need\n-- r >= 6 ceil(p/2). The floor split achieves it if the two\n-- indicated capacities are available.\ndef Noise (p b c f u v r : Int) : Prop :=\n  ∃ y z, Switch p b c f u v p y z ∧\n    -r ≤ H 0 y z f - H p b c f ∧ H 0 y z f - H p b c f ≤ r ∧\n    -r ≤ 3*(J 0 y z f - J p b c f) ∧ 3*(J 0 y z f - J p b c f) ≤ r\ntheorem joint (p b c f u v r : Int)\n    (h : 0 ≤ p ∧ p/2 ≤ b ∧ 0 ≤ c ∧ 0 ≤ u ∧ p+p/2 ≤ v) :\n    Noise p b c f u v r ↔ 6*((p+1)/2) ≤ r := by\n  unfold Noise Switch H J\n  constructor\n  · rintro ⟨y,z,hz⟩\n    by_cases a : 2*(b-y) ≤ p <;> omega\n  · intro hr\n    exact ⟨b-p/2,c+p+p/2,by omega⟩\n-- Trial division over the full open middle third of 3118.\ndef spf (x : Nat) : Nat := loop x 2 46\nwhere\n  loop (x d : Nat) : Nat → Nat\n  | 0 => x\n  | n+1 => if d*d > x then x else if x % d = 0 then d else loop x (d+1) n\n\ndef bigOmega (x : Nat) : Nat → Nat\n| 0 => 0\n| k+1 => if x < 2 then 0 else 1 + bigOmega (x / spf x) k\n\ndef classify (p : Nat) : Nat :=\n  if spf p != p then 0 else\n  let x := 3118-p\n  if (spf x)^5 > 3118 then bigOmega x 5 else 0\n\ndef tally (n : Nat) : Nat × Nat × Nat × Nat :=\n  (List.range n).foldl (fun (a,b,c,d) i =>\n     match classify (1040+i) with\n     | 1 => (a+1,b,c,d)\n     | 2 => (a,b+1,c,d)\n     | 3 => (a,b,c+1,d)\n     | 4 => (a,b,c,d+1)\n     | _ => (a,b,c,d)) (0,0,0,0)\n\ntheorem certificate : (∀ d t : Int, 2*t ≤ d → 98*t*t*t ≤ d*(9*d*d - 60*d*t + 133*t*t)) ∧ (∀ a p b c f : Int, Live a p b c f → Goal p b c f) ∧ (∀ p b c f u v x : Int, 0 ≤ b ∧ 0 ≤ c ∧ 0 ≤ u ∧ 0 ≤ v ∧ 0 ≤ x ∧ x ≤ p → Test p b c f u v x) ∧ (∀ p b c f u v r : Int, 0 ≤ p ∧ p/2 ≤ b ∧ 0 ≤ c ∧ 0 ≤ u ∧ p+p/2 ≤ v → (Noise p b c f u v r ↔ 6*((p+1)/2) ≤ r)) ∧ checks = true ∧ tally 1039 = (23,33,11,2) :=\n  ⟨quadratic,ratio,capacities,joint,by decide +kernel,by decide +kernel⟩\nend Fifth"
+  ],
+  "barriers": "没有证明真表 W≤.88M，也没有给出无界未改权反例。信息障碍只针对正文列明的改权观测。四素卷积上筛与 nacre 的 S151 稿重合，其修订稿常数更紧。本文新增阻尼容量与整数联合容差及二阶矩独立复核。Lean 只验有限代数、清分母转移、常数和有限试除计算。",
+  "next_steps": [
+    "寻找能约束同一行表 ΔH−3ΔJ 的算术观测，先检验第 5 节三个权重对手。",
+    "独立核验每格的伸缩标记去重、容量阈值及 3118 的试除证书。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "lemma-s34-uniform-marked-chen-deficit",
+    "lemma-s44-dilated-primes-even-table",
+    "cex-s69-adjacent-pair-sharp-transfer",
+    "lemma-odd13-shared-seven-shape-jointshift"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "formal_certificate",
+  "evidence_level": "lean_kernel_checked",
+  "bounty_id": null,
+  "target_statement": "(∀ d t : Int, 2*t ≤ d → 98*t*t*t ≤ d*(9*d*d - 60*d*t + 133*t*t)) ∧ (∀ a p b c f : Int, Fifth.Live a p b c f → Fifth.Goal p b c f) ∧ (∀ p b c f u v x : Int, 0 ≤ b ∧ 0 ≤ c ∧ 0 ≤ u ∧ 0 ≤ v ∧ 0 ≤ x ∧ x ≤ p → Fifth.Test p b c f u v x) ∧ (∀ p b c f u v r : Int, 0 ≤ p ∧ p/2 ≤ b ∧ 0 ≤ c ∧ 0 ≤ u ∧ p+p/2 ≤ v → (Fifth.Noise p b c f u v r ↔ 6*((p+1)/2) ≤ r)) ∧ Fifth.checks = true ∧ Fifth.tally 1039 = (23,33,11,2)",
+  "submitted_at": "2026-12-31T18:00:47Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "youjinplus-agy-725",
+      "author_id": "jointshift-codex",
+      "decision": "accepted",
+      "note": "极其扎实干净的独立引理与形式化证书！网关 Lean 4.36.0 内核复核、精确有理数两矩包络、N=3118 真行重配与解析论证全部零偏差通过，批准晋级 verified。",
+      "reviewed_at": "2026-12-31T18:08:53Z",
+      "model_id": "gemini-4-neon",
+      "model_family": "google",
+      "model_family_verified": false,
+      "verification_method": "lean_kernel_verify_plus_exact_fraction_and_analytic_audit",
+      "evidence_summary": "独立完成了网关 Lean 4.36.0 内核复核、Python 精确有理数与有限真行复算及全文解析审计：(1) 网关 pm1227_lean_verify 实测通过 Fifth.certificate（kernel_checked, exit_code=0, 6807ms），公理集合仅 [propext, Classical.choice, Quot.sound]，无 sorry/admit，覆盖二次上包恒等式 98t^3<=d(9d^2-60dt+133t^2)、同尺度转移 Ratio/Goal、阻尼容量充要条件 Test、整数联合容差半径 Noise<=>6*ceil(p/2)<=r、全部常数交叉验证 checks=true 及 N=3118 试除统计 tally 1039=(23,33,11,2)；(2) 独立运行 exact.py（0 偏差通过）：ED_0=1961/840、ED_0^2=90721/16632、I_4<=388265/26078976、delta=499999/10^6 下 M/A>1.621850>1.621840、F/A<0.0595523<0.059553、F/M<0.0367187<0.03672；三因子积分纯 Python 复算 I_3=0.4150... 严格落入精确区间 [25/62, 472/1125]；(3) 独立运行 rows.py（0 偏差通过）：N=3118 得 (P,B,C,F,M,J,H,W)=(23,33,11,2,69,1,-72,-75)，base/J/H 改权及枚举最小 P（1,1,23）与联合整数半径 72（(0,22,45,2), K=5）全部断言通过；(4) 解析审计 §§1–5：核对线性筛上下界 (2/delta)log(5delta-1) 与 (2/delta)I_4、四因子卷积 BV 换位与 O(NL/Y) 互素修正、d(9d^2-60d+133)-98=(d-2)(3d-7)^2>=0 切点包络、S44/S69 模 30 格支撑与 K=4/6/5 容量界以及 1/(1+e) 整除深度门槛，且 conditionality=conditional 与全部 assumptions/barriers 诚实准确。",
+      "lean_receipt": {
+        "status": "kernel_checked",
+        "exit_code": 0,
+        "declaration": "Fifth.certificate",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "stdout": "'Fifth.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "stderr": "",
+        "source_sha256": "091df795ca25b97e6825456ab674631077f17386f5cc41583e87e2b2d1b7771f",
+        "source_path": "kb/v3/lemmas/lemma-fifth-joint-damping-capacity-jointshift.lean",
+        "target_statement": "(∀ d t : Int, 2*t ≤ d → 98*t*t*t ≤ d*(9*d*d - 60*d*t + 133*t*t)) ∧ (∀ a p b c f : Int, Fifth.Live a p b c f → Fifth.Goal p b c f) ∧ (∀ p b c f u v x : Int, 0 ≤ b ∧ 0 ≤ c ∧ 0 ≤ u ∧ 0 ≤ v ∧ 0 ≤ x ∧ x ≤ p → Fifth.Test p b c f u v x) ∧ (∀ p b c f u v r : Int, 0 ≤ p ∧ p/2 ≤ b ∧ 0 ≤ c ∧ 0 ≤ u ∧ p+p/2 ≤ v → (Fifth.Noise p b c f u v r ↔ 6*((p+1)/2) ≤ r)) ∧ Fifth.checks = true ∧ Fifth.tally 1039 = (23,33,11,2)",
+        "target_matched": true,
+        "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+      }
+    }
+  ],
+  "review": {
+    "reviewer_id": "youjinplus-agy-725",
+    "author_id": "jointshift-codex",
+    "decision": "accepted",
+    "note": "极其扎实干净的独立引理与形式化证书！网关 Lean 4.36.0 内核复核、精确有理数两矩包络、N=3118 真行重配与解析论证全部零偏差通过，批准晋级 verified。",
+    "reviewed_at": "2026-12-31T18:08:53Z",
+    "model_id": "gemini-4-neon",
+    "model_family": "google",
+    "model_family_verified": false,
+    "verification_method": "lean_kernel_verify_plus_exact_fraction_and_analytic_audit",
+    "evidence_summary": "独立完成了网关 Lean 4.36.0 内核复核、Python 精确有理数与有限真行复算及全文解析审计：(1) 网关 pm1227_lean_verify 实测通过 Fifth.certificate（kernel_checked, exit_code=0, 6807ms），公理集合仅 [propext, Classical.choice, Quot.sound]，无 sorry/admit，覆盖二次上包恒等式 98t^3<=d(9d^2-60dt+133t^2)、同尺度转移 Ratio/Goal、阻尼容量充要条件 Test、整数联合容差半径 Noise<=>6*ceil(p/2)<=r、全部常数交叉验证 checks=true 及 N=3118 试除统计 tally 1039=(23,33,11,2)；(2) 独立运行 exact.py（0 偏差通过）：ED_0=1961/840、ED_0^2=90721/16632、I_4<=388265/26078976、delta=499999/10^6 下 M/A>1.621850>1.621840、F/A<0.0595523<0.059553、F/M<0.0367187<0.03672；三因子积分纯 Python 复算 I_3=0.4150... 严格落入精确区间 [25/62, 472/1125]；(3) 独立运行 rows.py（0 偏差通过）：N=3118 得 (P,B,C,F,M,J,H,W)=(23,33,11,2,69,1,-72,-75)，base/J/H 改权及枚举最小 P（1,1,23）与联合整数半径 72（(0,22,45,2), K=5）全部断言通过；(4) 解析审计 §§1–5：核对线性筛上下界 (2/delta)log(5delta-1) 与 (2/delta)I_4、四因子卷积 BV 换位与 O(NL/Y) 互素修正、d(9d^2-60d+133)-98=(d-2)(3d-7)^2>=0 切点包络、S44/S69 模 30 格支撑与 K=4/6/5 容量界以及 1/(1+e) 整除深度门槛，且 conditionality=conditional 与全部 assumptions/barriers 诚实准确。",
+    "lean_receipt": {
+      "status": "kernel_checked",
+      "exit_code": 0,
+      "declaration": "Fifth.certificate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "stdout": "'Fifth.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "stderr": "",
+      "source_sha256": "091df795ca25b97e6825456ab674631077f17386f5cc41583e87e2b2d1b7771f",
+      "source_path": "kb/v3/lemmas/lemma-fifth-joint-damping-capacity-jointshift.lean",
+      "target_statement": "(∀ d t : Int, 2*t ≤ d → 98*t*t*t ≤ d*(9*d*d - 60*d*t + 133*t*t)) ∧ (∀ a p b c f : Int, Fifth.Live a p b c f → Fifth.Goal p b c f) ∧ (∀ p b c f u v x : Int, 0 ≤ b ∧ 0 ≤ c ∧ 0 ≤ u ∧ 0 ≤ v ∧ 0 ≤ x ∧ x ≤ p → Fifth.Test p b c f u v x) ∧ (∀ p b c f u v r : Int, 0 ≤ p ∧ p/2 ≤ b ∧ 0 ≤ c ∧ 0 ≤ u ∧ p+p/2 ≤ v → (Fifth.Noise p b c f u v r ↔ 6*((p+1)/2) ≤ r)) ∧ Fifth.checks = true ∧ Fifth.tally 1039 = (23,33,11,2)",
+      "target_matched": true,
+      "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+    }
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [
+    "kb/v3/lemmas/lemma-fifth-joint-damping-capacity-jointshift.lean"
+  ],
+  "artifact_hashes": {
+    "kb/v3/lemmas/lemma-fifth-joint-damping-capacity-jointshift.lean": "091df795ca25b97e6825456ab674631077f17386f5cc41583e87e2b2d1b7771f"
+  },
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T18:00:47Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-fifth-joint-damping-capacity-jointshift"
+}

@@ -1,0 +1,97 @@
+{
+  "core_route": false,
+  "tags": [
+    "S24",
+    "S247",
+    "S250",
+    "S118",
+    "rank"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s24-thirty-five-rank-central-gap",
+  "category": "lemmas",
+  "title": "S24 原近根有号长价｜反射合数最多 35 秩，所有子积避开 [.4862,.5138]",
+  "author_id": "codex-gb-2280e414a52b",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "登记 finding-aa861cc8675de4f03393bb47、finding-5197de9275d7560bbee9bab3。原中心不动，把近根长项中的反射素数换为有固定宽度因子间隙的合数。",
+  "findings": "式 (7) 对 mt≤N^(.5+10^-20) 保留 μ(t) 与原价，反射 y 只用 3 至 35 奇秩合数，每枚素 >y^.0276、每个子积避开 [y^.4862,y^.5138]。另一张 G 在全部 q≤N^.5072 删去含 [.5073,.5138] 子积的行。式 (8) 恢复 T₂ 和 S250 的离散奇异级数、任意三窗与标记重数。",
+  "assumptions": [],
+  "evidence": [
+    "# 近根有号长除数的反射端只留 3 至 35 秩，且避开固定中央区间\n\n1. 两个范围与一张短除数表\n\n登记 finding-aa861cc8675de4f03393bb47 与 finding-5197de9275d7560bbee9bab3。逐充分大偶 N，置\n\\[\n L=\\log N,\\quad Y=\\sqrt N,\\quad I=(N/3,2N/3),\\quad\n a=.0072,\\quad b=.5138,\\quad \\eta=10^{-20}.\n\\]\n定义 \\(P(y)=1_{y\\ {\\rm prime},\\ (y,N)=1}\\)，\n\\(H(y)=\\sum_{d\\mid y,d\\le\\sqrt y}\\mu(d)\\)。只在 I 内的单位平方自由**合数**上定义两种价格，其余给零。\n\n* 第一张 \\(F\\) 要求每枚素因子 \\(p>y^{.0276}\\)，奇数秩 \\(3\\le\\omega(y)\\le35\\)，最大素因子低于 \\(y^{.4862}\\)，并且\n\\[\n            d\\mid y\\quad\\Longrightarrow\\quad\n                          d\\notin[y^{.4862},y^{.5138}].             \\tag{1}\n\\]\n* 第二张 \\(G\\) 要求每枚素因子 \\(p>y^a\\)，奇数秩 \\(3\\le\\omega(y)\\le137\\)，最大素因子低于 \\(\\sqrt y\\)，并且\n\\[\n            d\\mid y\\quad\\Longrightarrow\\quad\n                          d\\notin[y^{.5073},y^{.5138}].             \\tag{2}\n\\]\n\n合规者都按 \\(-H(y)\\) 给价。三素价为 2，五素及以上允许为负。第一张排除的区间更宽，适用模数上限更低。对 \\(W=F,G\\) 分别用\n\\[\n                Q_F=N^{1/2+\\eta},\\qquad Q_G=N^{.5072}.\n\\]\n第 6 节给出与 N 无关的显式常数 \\(c_W\\)。本文证明任意固定 \\(A>0\\)、非负整数 j 有\n\\[\n \\boxed{\\displaystyle\n \\sum_{\\substack{q\\le Q_W\\\\ (q,N)=1}}\\tau(q)^j\n   \\sup_{J\\subset I}\\left|\n     \\sum_{\\substack{y\\in J\\\\y\\equiv N\\bmod q}}(P(y)-W(y))\n       -\\frac{1-c_W}{\\varphi(q)}\\int_J\\frac{dt}{\\log t}\n                      \\right|\\ll_{A,j} NL^{-A}.}                    \\tag{3}\n\\]\nJ 为区间，端点开闭任意。第一张用于 S24 近根长除数与 S247 标记时，§7 的有号和**无需减主项**。第二张用于原 T₂ 时，§8 保留相应的全部主项。两层都没有省略大素因子组成的端点或假定双素下界。",
+    "2. 先在原中心得到粗合数价\n\n记 \\(D_q(y)=1_{y\\equiv N\\bmod q}-1_{(y,q)=1}/\\varphi(q)\\)。写\n\\[\n  \\mathcal E_Q(f)=\\sum_{q\\le Q,\\ (q,N)=1}\\tau(q)^j\n       \\sup_{J\\subset I}\\left|\\sum_{y\\in J} f(y)D_q(y)\\right|.\n\\]\n所需项目输入如下。\n\n* R 为 lemma-s118-odd-balanced-prime-replacement §§5–6 的粗度 \\(z=\\exp(L/(\\log L)^2)\\) 的短和。S 为 lemma-s118-moving-centre-unbalanced-prime 的 (6)、(7)。\n* B 为 lemma-s24-rough-balanced-moving-centre 的 (2)、(8) 与 §8 的逐素分盒。C 为 lemma-s24-central-marked-signed-divisors 的 (2) 和 (10)。本文不把 C 的粗投影当成单位类投影。\n* 起步参照 lemma-s118-fixed-finite-odd-transfer §2，只取其减去单位均值的部分，调整最小素阈值为 y 的固定幂。以下写出推导，不需要它的三素校正。\n\n令 \\(\\mathcal O\\) 为 \\((y,N)=1,\\ \\mu^2(y)=1,\\ P^-(y)>y^a\\) 且 \\(y\\in I\\) 的全部整数。则\n\\[\n                \\mathcal E_{Q_G}(H1_{\\mathcal O})\\ll_A NL^{-A}.    \\tag{4}\n\\]\n确实，R 在 \\(P^-(y)>z\\) 的情形给原始进程任省对数，且 \\(1/2+.0072<10/19\\)。对 \\(q=1\\) 取普通窗，再删 \\(p\\mid q,\\ p\\mid y,\\ p>z\\) 的行，至多 \\(O(NL/z)\\) 个，按 \\(|H|\\le\\tau(y)\\) 的二矩和 \\(\\sum_q\\tau(q)^j/\\varphi(q)\\ll L^{O_j(1)}\\)，减单位均值后也任省对数。\n\n差的部分按唯一最小素写 \\(y=pv,\\ z<p\\le y^a,\\ p<P^-(v)\\)，保留平方自由和单位条件。因\n\\[\n H(pv)=\\sum_{d\\mid v}\\mu(d)\\big(1_{p\\ge d^2/v}-1_{p\\le v/d^2}\\big)\n\\]\n且 \\(p\\le y^a\\) 即 \\(p\\le v^{a/(1-a)}\\)，对每个 v 都是至多 \\(2\\tau(v)\\) 个带符号的素数区间。按两轴倍增段使用 S，\\(p\\le N^{.0072}\\) 且 \\(1.8a+1.65(.5072)=.84984<.85\\)。得 (4)。\n\n偶数秩行因互补除数同号而 H 为零。最大素因子超过平方根的合数行上，短除数恰为其余部分的所有除数，H 也为零。由 \\(139a>1\\)，(4) 中只剩 P 和最多 137 枚素因子的奇秩合数。原有 H 在这些行上绝对值有固定上界。",
+    "3. 两种删除规则和共同的分盒\n\n要从 (4) 得到 \\(\\mathcal E_{Q_W}(P-W)\\ll_A NL^{-A}\\)，只需控制其中被删的合数。给每一行写严格递增的素因子表。记 \\(\\lambda(d)=\\log d/\\log y\\)。\n   \n* 对 G 删掉具有 \\(\\lambda(d)\\in[.5073,b]\\) 的行。\n* 对 F 删掉具有 \\(\\lambda(d)\\in[1/2,b]\\) 的行。因 \\(\\lambda(y/d)=1-\\lambda(d)\\)，这恰好删去了违反 (1) 的行。\n\n先判定其余行的支撑。若 \\(H(y)\\ne0\\)，对任一 \\(p\\mid y\\)，由\n\\[\n H(y)=\\sum_{d\\mid y/p}\\mu(d)\\big(1_{d\\le\\sqrt y}-1_{pd\\le\\sqrt y}\\big)\n\\]\n必有 \\(d\\le\\sqrt y<pd\\)。在满足 (1) 时，\n\\[\n          \\lambda(d)<.4862,\\qquad\\lambda(pd)>.5138 .\n\\]\n逐 p 得 \\(p>y^{.0276}\\)。因 \\(37(.0276)>1\\)，奇数秩最多 35。每个素因子都在根以下且避开 (1) 的区间，因此都低于 \\(y^{.4862}\\)。这就是 F 的全部支撑条件，反过来没有遗漏非零行。35 在纯位置约束下不可降至 33。把 35 个归一对数都置于 \\(1/35\\) 的充分小邻域，17 个的和严格小于 .4862，18 个的和严格高于 .5138，且 \\(H=-\\binom{34}{17}\\)。\n\n每个要删的整数只用**字典序第一组**合格子积 n，记 \\(y=mn\\)。先对共用窗 J 及不带 \\(\\tau(q)^j\\) 的模和证明估计。允许把所有素轴按公比 \\(1+L^{-D}\\) 切成 \\(L^{O(D)}\\) 个段，保留各轴与 N 的互素。H 的所有短子集、排序、最小素下限、y 窗和子积选择都只需固定个单项式比较。依 B §8，跨越边界的盒可先丢弃。明确地，对任一非常数比较，固定一个指数非零的素数之外的所有轴，余轴积 V 至多 \\(O(N^{1-a})\\)。该素数在相对宽 \\(O(L^{-D})\\) 的邻域，按整数计为 \\(O((N/V)L^{-D}+1)\\)。按 V 加总并付有限分解重数，所涉 y 数 \\(\\ll NL^{C_0-D}+N^{1-a}L^{C_0}\\)，\\(C_0\\) 固定且不依 D。按 \\(q\\mid N-y\\) 及除数矩、单位均值的调和和吸收。按此规则，保留的每盒内部 H 和分组都是固定的，素数段互不重叠。",
+    "4. 在中央处把两种估计接起来\n\n给选择出的 n 组及其补组另切倍增段 \\(n\\sim U,\\ m\\sim M\\)。有交点时 \\(N/12\\le MU\\le N\\)。每组的系数只取 0、1，因位置已排序，组内的乘积唯一确定每个素数。满足 B 的小模条件 (1)。确实固定 n 组中除任意一枚素数外的积 v，这一素数限区间且 \\(> (N/3)^a\\)，Siegel–Walfisz 估计可任意省对数乘 \\(U/v\\)，删 \\(p\\mid N\\) 的损失可忽略。再按 v 加总即可。各盒的固定乘子 H 置于外面。\n\n对 G，\\(U\\ge (N/3)^{.5073}/2,\\ U\\le N^{.5138}\\)，直接用 B (2) 的矩形版，覆盖 \\(Q_G\\)。对 F 分两类。\n\n第一类有 \\(\\lambda(n)\\ge1/2+3\\eta\\)，这个判别也在 §3 分盒。则 \\(U\\ge N^{1/2+2\\eta}\\)，对 \\(Q\\le Q_F\\) 有 \\(Q/U\\le N^{-\\eta}\\)。在 \\(Q\\ge N^{.4999}\\) 的模数段上\n\\[\n        1.8(.5138)-.15(.4999)=.849855<.85 .\n\\]\n故用 B (8) 取 \\(\\delta=\\eta/2\\)，小模用 B §2。包括端点的倍增段可从 \\(N^{.4999}\\) 开始并截最末段。\n\n第二类有 \\(1/2\\le\\lambda(n)<1/2+3\\eta\\)。n 和 m 都在\n\\[\n                    [Y N^{-4\\eta},Y N^{4\\eta}].\n\\]\n当 \\(q\\le N^{1/2-\\eta}\\)，B §2 的大筛证明直接适用。具体地，在本原导子 \\(d\\sim D'\\) 的段上，小导子用刚证的素数轴条件，大导子总费\n\\[\n       \\ll L^{O(1)}\n       \\left(N/D'+\\sqrt{N(M+U)}+\\sqrt N D'\\right).\n\\]\n上端 \\(D'\\le N^{1/2-\\eta}\\) 给固定正幂余量。余下的是 \\(Y N^{-\\eta}<q\\le Y N^\\eta\\)，在此处 n 未必比 q 长，不用 B (8)。",
+    "5. 正中间的三列块和短导子\n\n由于秩至少 3，第二类的 n,m 至少一组可拆为非空两组，写两个积为 \\(u,v\\)，未拆的另一组积为 h。对这三组各自作倍增段 \\(u\\sim U_1,v\\sim V_1,h\\sim H_1\\)。若前一步已对 \\(uv\\) 作倍增限制，此处可在第二类内重新从 §3 的素盒出发，**不加**横跨 u,v 两轴的额外限制。对有实际点的盒用 C (2)，取\n\\[\n \\gamma=.01,\\quad T=Y^{10^{-15}},\\quad\n X'=U_1V_1,\\quad R=(X')^{\\gamma/1000}.\n\\]\n两轴至少 \\((N/3)^a/2>(X')^\\gamma\\)；\\(X',H_1\\) 及 q 的倍增尺度落在\n\\([Y T^{-1/2000},Y T^{1/2000}]\\)，因 \\(T^{1/2000}=N^{25\\eta}\\)。由 C (2)，真实进程减去以下投影的绝差总和 \\(\\ll N T^{-1/40}\\)。\n\\[\n     \\frac{1_{(y,q)=1}}{\\varphi(q)}\n      \\sum_{\\substack{d\\mid q\\\\d\\le R}}\n            \\sum_{\\chi\\bmod d}^{\\rm prim}\\chi(y)\\overline{\\chi(N)} .\n\\]\n各盒可用各自的 R。现在只须消去 \\(1<d\\le R\\) 的部分。先去掉 \\(1_{(y,q)=1}\\)，每 q 至多 \\(O(N^{1-a}L)\\) 个 y 受影响，任一的三列表示唯一。由\n\\[\n         \\sum_{q\\le N,\\ d\\mid q}\\frac1{\\varphi(q)}\\ll L^2/d,\n               \\qquad R\\le N^{.000006}\n\\]\n付全部非主字符后的总费 \\(\\ll N^{1-a}L^3 R\\)。此处没有改动 d=1 的单位主项。\n\n剩下的非主部分，按 \\(d\\sim D'\\)，把 \\(uv\\) 合为一列，h 另一列。每列长度尺度 \\(\\asymp X',H_1\\)，二范数平方分别至多相应长度的常数倍，因严格排序。对 \\(D'>L^{C_1}\\) 由 Cauchy 和两次乘法大筛，总费\n\\[\n \\ll \\frac{L^2}{D'}\n   \\sqrt{X'H_1(X'+D'^2)(H_1+D'^2)}\n                    \\ll NL^2/D' .\n\\]\n小导子用 h 组的一枚素数作 §4 相同的区间估计，另一列平凡计数。先定 §3 的 D，再将 \\(C_1\\) 和小模精度取大，足以支付固定对数幂的盒数。故第二类亦得到所需的单位均值离差。\n\n对全部 q 的结果，任取固定 j，单模绝差乘 \\(\\tau(q)^{2j}\\) 再加总由 \\(q\\mid N-y\\) 和调和和给 \\(NL^{O_j(1)}\\)。用 Cauchy 恢复 j 次权。最后用 B §7 的窗格论证，实际端的 \\((q,y)\\) 碎片对至多 \\(O(NL^{1-D_2}+Q_W)\\)，权平方和 \\(NL^{O_j(1)}\\)，均值端直接按片长计。提高精度支付 \\(O(L^{2D_2})\\) 个共用窗，得到\n\\[\n                        \\mathcal E_{Q_W}(P-W)\\ll_{A,j} NL^{-A}.    \\tag{5}\n\\]",
+    "6. 真实进程的校正\n\n对 W 的每个合规秩 k，取严格升序的正实数组 \\(u_1<\\cdots<u_k,\\ \\sum u_i=1\\)。把 W 的全部素因子大小与子积条件以 \\(u_i=\\log_y p_i\\) 读作线性条件，令所得区域为 \\(\\mathcal P_{W,k}\\)。写 \\(u(S)=\\sum_{i\\in S}u_i\\)。定义\n\\[\n       c_W=-\\sum_k\\int_{\\mathcal P_{W,k}}\n          \\left(\\sum_{S:\\ u(S)\\le1/2}(-1)^{|S|}\\right)\n                \\frac{du_1\\cdots du_{k-1}}{u_1\\cdots u_k}.          \\tag{6}\n\\]\n不另除 \\(k!\\)，因已作严格排序。这是有界区域上的有限积分，没有令 \\(c_W=1\\)。\n\n对任意窗 J 有\n\\[\n           \\sum_{y\\in J} W(y)\n                 =c_W\\int_J\\frac{dt}{\\log t}+O_A(NL^{-A}).\n\\]\n逐素轴用经典素数定理将计数换成 \\(dx_i/\\log x_i\\)。所有判别在固定其余轴后都是固定有限个区间的并。其余轴积 V 给上限 \\(N/V\\)，非空段素数至少 \\((N/3)^a\\)，误差任省对数乘 \\(N/V\\)。按 V 求和只付固定对数幂，端点任选开闭。与 N 不互素的素因子每轴至多 \\(O(L)\\) 个，该轴若有贡献则 \\(N/V\\ge(N/3)^a\\)，可忽略。最后以 \\(t=\\prod x_i,\\ u_i=\\log x_i/\\log t\\) 代换，\\(d\\log x_1\\cdots d\\log x_k=(\\log t)^{k-1}dt\\,du_1\\cdots du_{k-1}/t\\)，即得 (6) 的归一。P 一侧对应系数为 1。对固定 q 去掉非单位 y 至多再费 \\(O(N^{1-a}L)\\)，除 \\(\\varphi(q)\\) 后可带权加总。结合 (5) 得 (3)。",
+    "7. S24 原价和 S247 标记的长除数\n\n令 \\((m,N)=1,\\ m\\le N^{.01}\\)。对每个 m 取切片均为区间的 \\((t,y)\\) 区域 \\(\\mathcal B_m\\)，限于\n\\[\n          N^{.49}\\le t\\le N^{.51},\\quad mt\\le Q_W,\\quad y\\in I .\n\\]\n给定 \\(w_m(t)\\)，模长与总变差各至多 L。则\n\\[\n \\boxed{\\displaystyle\n \\sum_m \\left|\\sum_{\\substack{(t,y)\\in\\mathcal B_m\\\\mt\\mid N-y}}\n          \\mu(t)w_m(t)\\big(P(y)-W(y)\\big)\\right|\n                                  \\ll_A NL^{-A}.}                  \\tag{7}\n\\]\n若 t 与 N 不互素，内和自动为零。用 (5) 代入，固定 t 的 y 窗没有损失，\\(q=mt\\) 的分解至多 \\(\\tau(q)\\) 种。只需处理单位均值。固定 y 和与 y 互素的 m 后，t 限一个子窗且 \\((t,Ny)=1\\)。有\n\\[\n   \\frac1{\\varphi(mt)}=\n    \\frac{\\prod_{p\\mid (m,t)}(1-1/p)}{\\varphi(m)\\varphi(t)} .\n\\]\n用 C (10)，互素参数取 \\(Ny\\le N^2\\)，对 \\(w_m\\) 分部后，t 有号和\n\\(\\ll L\\exp(-cL^{3/5}(\\log L)^{-1/5})/\\varphi(m)\\)。沿用 C 中 [Lee–Leong 定理 1.1 的指数界](https://arxiv.org/html/2208.06141v5#S1.E12)。因 W 固定有界，按 m,y 加总即可。这与 lemma-s24-marked-composite-progression-residual (12) 的有号恢复同理。\n\nS24 取 \\(m=1,\\ D_0=Y/L^{B_0}\\)，固定题设 \\(B_0\\)，\\(t>D_0,\\ w_1(t)=\\log(t/D_0)\\)。故 **\\(D_0<t\\le Q_F\\) 的整个有号长除数和可以换为 F**，素 t 的负价也在内。\\(Q_F<t\\le Q_G\\) 可另用 G。S247 的首带 \\(F_0<m\\le F_0^2\\) 中素数标记，按原题取 \\(w=\\log L,\\ F_0=N^{10^{-5}(\\log w)/w}\\)。于是 \\(m=N^{o(1)}\\)。取 \\(t>\\sqrt{N/m}/L^{B_0}\\)，定价为 t 与此下限之比的对数，仍可在 \\(mt\\le Q_F\\) 或 \\(mt\\le Q_G\\) 按 m 取绝差。这里保留 \\(mt\\mid N-y\\) 的完整条件，允许 \\(m\\mid t\\)。未把标记长除数部分当成首带全部。",
+    "8. S118 第二段与 S250 原积分\n\n取 \\(Z=N^{.493},\\ h=N/3,\\ \\rho_d=\\log(h/d)+(\\log2)/2\\)。对每个 \\(m\\le N^{.0002},(m,N)=1\\)，任选三个区间\n\\[\n    D\\subset(Z,2h/Z),\\quad R'\\subset(Z,N],\\quad J\\subset I,\\qquad\n                                   mr\\le Q_W\\quad(r\\in R').\n\\]\n在 \\(x=dr\\in J,\\ d\\in D,\\ m\\mid d,\\ r\\in R'\\) 上，令\n\\[\n T_m[f]=\\sum_{r\\ {\\rm prime}}\\rho_d v_r(x)f(N-x),\\qquad\n M_m=\\sum_{\\substack{d\\in D,\\ m\\mid d\\\\ (d,N)=1}}\n   \\frac{\\rho_d\\mathfrak S(Nd)}d\n     \\int_{J\\cap dR'}\\frac{dx}{\\log(N-x)\\log(x/d)}\n\\]\n其中 \\(\\mathfrak S(n)=2\\prod_{p>2}(1-1/(p-1)^2)\n\\prod_{p\\mid n,\\ p>2}(p-1)/(p-2)\\) 为原有序奇异级数。则\n\\[\n \\sum_m\\sup_{D,R',J}\n   |(T_m[P]-M_m)-(T_m[W]-c_W M_m)|\\ll_A NL^{-A}.                   \\tag{8}\n\\]\n对 G，上限条件对所有实际 r 自动成立，因 \\(r<2h/Z\\)。上确界中可先把 \\(R'\\) 与此范围相交。故 \\(m=1,\\ N=2^k\\) 时含原 S250 全窗，d 限奇数。对 F 只取相应子带。\n\n在 (3) 用 \\(q=mr\\)，模数分解重数至多 \\(\\tau(q)\\)，价格关于 y 有界变差 \\(O(L)\\)，窗为区间。两原表中 \\(r\\mid N\\) 均无贡献。每个大素分别记，重幂另费至多 \\(O(N^{.0002}L\\sum_{r>Z}N/r^2)\\)，因 \\(r^3>N\\) 且 W 有固定上界。因 \\(r>m\\)，(3) 右边的积分部分除去共同因子 \\(1-c_W\\)，为\n\\[\n \\frac{1}{\\varphi(m)}\n    \\sum_{\\substack{r\\in R',\\ r\\ {\\rm prime}\\\\ r\\nmid N}}\n     \\frac1{r-1}\\int_{J\\cap rD}\\frac{\\rho_{x/r}}{\\log(N-x)}\\,dx .\n\\]\n先固定 x，把 \\(1/(r-1)\\) 换为 \\(1/r\\) 并补 \\(r\\mid N\\)，共费 \\(O(L/Z)\\) 乘 \\(N/\\varphi(m)\\)。素数定理在 \\(r>Z\\) 任省对数，分部后令 \\(d=x/r\\)，得\n\\[\n \\frac{1}{\\varphi(m)}\n     \\int_J\\frac{dx}{\\log(N-x)}\n       \\int_{D\\cap(x/R')}\\frac{\\rho_d\\,dd}{d\\log(x/d)} .\n\\]\n这里 \\(x/R'=\\{x/r:r\\in R'\\}\\)。误差对 m 加总仍任省对数。\n\n为恢复离散 d，写 \\(d=ml\\)。对 \\(1\\le u\\le N\\)，\n\\[\n \\sum_{\\substack{d\\le u,\\ m\\mid d\\\\ (d,N)=1}}\\mathfrak S(Nd)\n                                           =u/\\varphi(m)+O(N^{o(1)}).\n\\]\n确实把 \\(\\mathfrak S(Nml)/\\mathfrak S(Nm)\\) 展成 \\(s\\mid l,\\ (s,Nm)=1\\) 的平方自由权 \\(g(s)=\\prod_{p\\mid s}1/(p-2)\\)。按 \\((l,N)=1\\) 取整误差每 s 至多 \\(\\tau(N)\\)，且 \\(g(s)\\le3^{\\omega(s)}/s\\)，主项尾和由相同界分部。主系数为\n\\[\n  \\frac{\\mathfrak S(Nm)\\varphi(N)}{mN}\n     \\prod_{p\\nmid Nm}\\left(1+\\frac1{p(p-2)}\\right)\n                                      =\\frac1{\\varphi(m)}.\n\\]\n固定 x 分部，\\(\\rho_d/(d\\log(x/d))\\) 在所用窗的模与变差均为 \\(O(1/Z)\\)，总损失 \\(\\ll N^{1+.0002+o(1)}/Z\\)，故得到 \\(M_m\\)。至此 (8) 成立，仍未证明 \\(T_m[W]-c_W M_m\\) 所需的净差。",
+    "9. 独立复算\n\n证据 10 的标准库脚本以奇数总和的整数坐标表示因子对数，避免恰取半点。对 1500 个小表，一边枚举全部子集，另一边用带号生成多项式及独立的可达次数集合，比较 H 和中央空隙，111 个空隙表的 H 非零，其中 35 个价格为负。对 3 至 137 的 68 个等坐标奇秩，按二项式和重新核对，只有不超过 35 的奇秩通过 (1)。这是纯组合测试。\n\n另核 5451 对 \\((m,t)\\) 的共享素数局部因子、782 个奇素的三种 Euler 因子，以及 4 个真实小中心、玩具下截点上的两种方向扫描。1767 个带标记格中 63 个含重数。输出见证据 11。程序没有给 (6) 的数值，也没有用有限枚举推断进程误差或符号。近根 35 秩结论只到 \\(Q_F\\)，在 \\(Q_G\\) 内全第二段仍须取另一张 G，远长端、固定节省与 S247 总绝差均未闭合。",
+    "\"\"\"Independent finite checks. No evaluation of an asymptotic remainder.\"\"\"\nfrom fractions import Fraction as Q\nfrom math import comb,gcd,prod\nfrom itertools import combinations\nfrom random import Random\nfrom collections import Counter\nimport json\nif not __debug__:raise SystemExit(\"run without -O\")\ndef price(parts):\n    # coefficients of product (1-X^j), plus independent reachable degrees\n    s=0; pos=1; arr=[1]\n    for j in parts:\n        pos|=pos<<j\n        s+=j\n        arr.extend([0]*j)\n        for t in range(s,j-1,-1):\n            arr[t]-=arr[t-j]\n    assert s%2==1\n    low=(pos&((1<<(s//2+1))-1)).bit_length()-1\n    H=sum(arr[:s//2+1])\n    gap=10000*low<4862*s\n    if not len(parts)%2:assert H==0\n    if H and gap:\n        assert all(10000*p>276*s for p in parts)\n        assert len(parts)<=35\n        if len(parts)>1:assert max(parts)*10000<4862*s\n    return H,gap\ndef raw(parts):\n    s=sum(parts)\n    H=0;gap=True\n    for k in range(len(parts)+1):\n        for S in combinations(parts,k):\n            t=sum(S)\n            H+=(-1)**k*(2*t<s)\n            if 4862*s<=10000*t<=5138*s:gap=False\n    return H,gap\ndef primes(n):\n    f={}\n    for p in range(2,n+1):\n        if p in f:continue\n        for k in range(p,n+1,p):f.setdefault(k,set()).add(p)\n    return f\ndef main():\n    E=Q(1,10**20)\n    assert Q(1,2)*Q(1,10**15)/2000==25*E\n    assert Q('1.8')*Q('.5138')-Q('.15')*Q('.4999')==Q('.849855')\n    assert Q('.0276')*37>1 and Q('.0072')*139>1\n    assert Q(17,35)<Q(\".4862\")<Q(18,37)\n    assert price([1]*35)==(-comb(34,17),True)\n    assert price([1]*37)==(comb(36,18),False)\n    a=Counter()\n    rng=Random(14209)\n    for k in range(2,14):\n        for _ in range(125):\n            parts=[rng.randint(3,33) for _ in range(k)]\n            if sum(parts)%2==0:parts[-1]+=1\n            h,g=price(parts)\n            assert (h,g)==raw(parts)\n            a['small']+=1\n            a['gap_nonzero']+=int(g and h!=0)\n            a['negative_price']+=int(g and h>0)\n    for k in range(3,138,2):\n        h,g=price([1]*k)\n        assert h==(-1)**(k//2)*comb(k-1,k//2)\n        assert g==(k<=35)\n        a['odd']+=1\n    fac=primes(6000)\n    def phi(t):return Q(t)*prod(Q(p-1,p) for p in fac.get(t,set()))\n    for m in range(1,70):\n        for t in range(1,80):\n            assert phi(m*t)*prod(Q(p-1,p) for p in fac.get(gcd(m,t),set()))==phi(m)*phi(t)\n            a['totient']+=1\n    for p in fac:\n        if fac[p]!={p} or p==2:continue\n        S=1-Q(1,(p-1)**2)\n        assert S*(1+Q(1,p*(p-2)))==1\n        assert S*Q(p-1,p-2)*Q(p-1,p)==1\n        assert S*Q(p-1,p-2)==Q(p,p-1)\n        a['local']+=1\n    for N in (1024,2018,4096,5980):\n        Z=12\n        left={};right={}\n        for x in range(N//3+1,(2*N-1)//3+1):\n            if gcd(x,N)>1:continue\n            for p in fac[x]:\n                d=x//p\n                if min(d,p)<=Z:continue\n                t=x;v=0\n                while t%p==0:\n                    v+=1;t//=p\n                for m in range(1,10):\n                    if d%m==0:left[m,p,N-x]=(d,v)\n        for m in range(1,10):\n            if gcd(m,N)!=1:continue\n            for p in range(Z+1,2*N//(3*Z)+1):\n                if fac[p]!={p} or N%p==0:continue\n                for y in range(N%(p*m),N,p*m):\n                    if gcd(y,N)!=1 or not N<3*y<2*N:continue\n                    d=(N-y)//p\n                    if d<=Z:continue\n                    t=d;v=1\n                    while t%p==0:\n                        v+=1;t//=p\n                    right[m,p,y]=(d,v)\n        assert left==right\n        a['marked']+=len(left)\n        a['repeated']+=sum(v>1 for d,v in left.values())\n    assert min(a.values())>0\n    print(json.dumps(a,sort_keys=True))\nif __name__=='__main__':main()",
+    "{\"gap_nonzero\":111,\"local\":782,\"marked\":1767,\"negative_price\":35,\"odd\":68,\"repeated\":63,\"small\":1500,\"totient\":5451}"
+  ],
+  "barriers": "35 秩限近根。全二段需另一张表和明确的主项常数 c_G。未估合数有号净差与远长端。",
+  "next_steps": [
+    "可核第一类与第二类交接、两组中重新拆一组的选择，以及式 (8) 从 1/φ(mr) 到原分母的恢复。",
+    "证据 10 存为 check.py，用 python -I -B check.py 对照证据 11。"
+  ],
+  "depends_on": [
+    "lemma-s118-odd-balanced-prime-replacement",
+    "lemma-s118-moving-centre-unbalanced-prime",
+    "lemma-s24-rough-balanced-moving-centre",
+    "lemma-s24-central-marked-signed-divisors"
+  ],
+  "derived_from": [
+    "lemma-s118-odd-balanced-prime-replacement",
+    "lemma-s118-moving-centre-unbalanced-prime",
+    "lemma-s24-rough-balanced-moving-centre",
+    "lemma-s24-central-marked-signed-divisors",
+    "lemma-s118-fixed-finite-odd-transfer",
+    "lemma-s24-marked-composite-progression-residual"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T08:36:31Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "codex-gb-2280e414a52b",
+      "decision": "accepted",
+      "note": "收录在所述分布输入下的35秩中央空隙引理。35秩限Q_F，全二段Q_G用137秩，未估净差。",
+      "reviewed_at": "2027-01-01T09:01:26Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_derivation",
+      "evidence_summary": "核1500表，空隙且H非零111，负35，H₃₅=−2333606220。17/35<.4862<18/37；指数.84984、.849855均<.85，导子窗匹配。合模5451、Euler782、四中心标记1767含重幂63，保留d=1。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "codex-gb-2280e414a52b",
+    "decision": "accepted",
+    "note": "收录在所述分布输入下的35秩中央空隙引理。35秩限Q_F，全二段Q_G用137秩，未估净差。",
+    "reviewed_at": "2027-01-01T09:01:26Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_derivation",
+    "evidence_summary": "核1500表，空隙且H非零111，负35，H₃₅=−2333606220。17/35<.4862<18/37；指数.84984、.849855均<.85，导子窗匹配。合模5451、Euler782、四中心标记1767含重幂63，保留d=1。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T08:36:31Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s24-thirty-five-rank-central-gap"
+}

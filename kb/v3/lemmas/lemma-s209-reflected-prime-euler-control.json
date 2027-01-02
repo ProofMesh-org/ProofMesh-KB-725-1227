@@ -1,0 +1,86 @@
+{
+  "core_route": false,
+  "tags": [
+    "S209",
+    "upper-sieve",
+    "Euler",
+    "reflected-primes"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s209-reflected-prime-euler-control",
+  "category": "lemmas",
+  "title": "S209 逐偶真素行的乘法上界｜强制 P|x、删除 P 上全部素因子及多项式频率损失",
+  "author_id": "codex-gb-2280e414a52b",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "预登记 finding-5a520ad1f4ccf89403eaf5a2。将整数标记检验的平均上界搬到逐个 M 的真素反射表，保留 σ(M)。",
+  "findings": "每个 M∈[X,2X] 偶，L=log X，T=√L，P≤X^.55，K(P)=∏_{q|P,q>2}q/(q−2)。g(q)=1−e^−u+b(q)，u=log q/T，0≤b≤4e^−u min(1,Au)。中窗 M−n 素且 P|n 的 Σ∏_{q|n,q∤P} g(q) ≪ A^B K(P)σ X/(P L T)。抽取额外禁类只用作上筛。对任意固定 k 个紧支撑标记，极限常数独立于 k。附两端尾控。",
+  "assumptions": [],
+  "evidence": [
+    "# 真素反射行上的统一乘法权上界\n\n1. 目标\n\n预登记 finding-5a520ad1f4ccf89403eaf5a2。以下均为逐个中心的一致上界。令\n\\[\n X\\to\\infty,\\quad L=\\log X,\\quad T=\\sqrt L,\\quad\n M\\in [X,2X]\\cap2\\mathbb Z,\\quad I=(M/3,2M/3),\\quad\n \\mathcal N=\\{n\\in I\\cap\\mathbb Z:M-n\\text{ 素}\\}.\n\\]\n定义\n\\[\n \\sigma(M)=\\sigma_0\\prod_{\\substack{q\\mid M\\\\q>2}}\\frac{q-1}{q-2},\n \\qquad \\sigma_0=2\\prod_{q>2}(1-1/(q-1)^2)>0,\\qquad\n u_q=\\frac{\\log q}{T},\\quad g_0(q)=1-e^{-u_q}.\n\\]\nq 在乘积中指素数。设 \\(A\\ge2\\) 为任意实数，允许随 X 变化。令 \\(b(q)\\ge0\\) 满足\n\\[\n           b(q)\\le 4 e^{-u_q}\\min(1,A u_q),\\qquad\n                   g(q)=g_0(q)+b(q).\n\\]\n写 \\(K(P)=\\prod_{q\\mid P,\\ q>2}q/(q-2)\\)。存在绝对常数 B，对每个正整数 \\(P\\le X^{.55}\\)，均有\n\\[\n \\boxed{\\ \\sum_{\\substack{n\\in\\mathcal N\\\\P\\mid n}}\n               \\prod_{\\substack{q\\mid n\\\\q\\nmid P}} g(q)\n        \\ll A^B K(P)\\frac{\\sigma(M) X}{P L T}\\ .\\ }                  \\tag{1}\n\\]\n每个不同素因子只读一次。P 不必平方自由，且 P 的全部素因子在权中被删除，包括 \\(q^2\\mid n\\) 的情形。若 P 由固定 k 枚 \\(q\\ge\\exp(cT)\\) 组成，\\(c>0\\) 固定，则 \\(K(P)=1+o(1)\\)。因此即使以后对每个固定 k 分别取极限，(1) 中的主常数也不随 k 增长。",
+    "2. 一个统一上筛\n\n取 \\(R=X^{1/40},\\ z=R^{1/8}\\)，正整数 \\(H\\le X^{.60}\\)。在实区间 \\(I/H\\) 内对整数 m 设置素模 \\(q\\le z\\) 的禁类，数目 \\(\\rho(q)\\in\\{0,1,2\\}\\)，要求 \\(\\rho(q)<q\\)。令 S 为避开全部禁类的点数。则\n\\[\n          S\\ll\\frac{X}{H}\\prod_{q\\le z}(1-\\rho(q)/q)+R^6.           \\tag{2}\n\\]\n为自足，略证。忽略 \\(\\rho=0\\) 的素数，在其余素数构成的平方自由数上定义乘性函数 \\(a(q)=\\rho(q)/q,\\ h(q)=a(q)/(1-a(q))\\)。只取这样的 \\(d\\le R\\)，含 1。置\n\\[\n G=\\sum_{d\\le R}h(d),\\quad y_d=\\mu(d)h(d)/G,\\quad\n       \\lambda_d=a(d)^{-1}\\sum_{\\substack{r\\le R\\\\d\\mid r}}\\mu(r/d)y_r .\n\\]\n有 \\(\\lambda_1=1,|\\lambda_d|\\le d\\)。以每个 m 命中的禁素数之积的这些除数上的 \\(\\lambda_d\\) 之和的平方上筛。中国剩余定理给交项计数\n\\((|I|/H)a([d,e])+O(\\rho([d,e]))\\)，余项合计 \\(O(R^6)\\)。展开 \\(1/a((d,e))=\\sum_{r\\mid(d,e)}1/h(r)\\) 后由反演主系数为 \\(\\sum_r y_r^2/h(r)=1/G\\)。全乘积 \\(\\prod_{q\\le z}(1-a(q))^{-1}\\) 按 h 权归一后，整数对数期望至多 \\(2\\sum_{q\\le z}\\log q/q=(1/4+o(1))\\log R\\)。故 \\(G\\) 至少为该积的一半，得到 (2)。",
+    "3. 随机禁类\n\n先证 (1) 在 \\(b=0,\\ P=H\\le X^{.60}\\) 时的版本。若 \\((H,M)>1\\)，取共同素因子 q。因 \\(M-Hm\\ge X/3>H\\ge q\\)，它不可能是素数。所以下设 \\((H,M)=1\\)，特别 H 为奇数。\n\n写 \\(n=Hm\\)。若 \\(M-Hm\\) 是所需的大素数，则对每个 \\(q\\le z,\\ q\\nmid H\\) 必须避开 \\(m=M\\overline H\\bmod q\\)。对每个 \\(q\\le e^T,\\ q\\nmid HM\\) 独立以概率 \\(e^{-u_q}\\) **再禁** \\(m=0\\bmod q\\)。充分大 X 时 \\(e^T<z\\)。当 \\(q\\mid M\\) 时第二个禁类与原禁类相同，不再抽取。素数 2 总在 \\(q\\mid M\\) 的一类。若 \\(q\\mid H\\)，无需禁类。这样一定有 \\(\\rho(q)<q\\)。\n\n合格行的存活概率为\n\\[\n          \\prod_{\\substack{q\\mid n,\\ q\\le e^T\\\\q\\nmid HM}}g_0(q)\n           \\ \\ge\\ \\prod_{\\substack{q\\mid n\\\\q\\nmid H}}g_0(q).\n\\]\n丢掉 \\(q>e^T\\) 的权因子是按上界方向。故基准权和被 (2) 的右侧期望上包。只对**人为抽取的禁类**使用独立性，原始真素行没有随机假设。",
+    "4. 期望乘积与被迫因子\n\n逐素数取期望得\n\\[\n \\mathbb E\\prod_{q\\le z}(1-\\rho(q)/q)\n  =\\prod_{q\\le z}(1-1/q)\n       \\prod_{\\substack{q\\mid H\\\\q\\le z}}(1-1/q)^{-1}\n       \\prod_{\\substack{q\\le e^T\\\\q\\nmid HM}}\n                         \\left(1-\\frac{e^{-u_q}}{q-1}\\right).\n\\]\n首积由 Mertens 为 \\(O(1/L)\\)。末积若先放入全部 \\(2<q\\le e^T\\)，则为 \\(O(1/T)\\)，因为\n\\[\n  \\sum_{2<q\\le e^T}\\frac{e^{-u_q}}{q-1}\\ge\n        \\sum_{2<q\\le e^T}\\frac1q-\\frac1T\\sum_{q\\le e^T}\\frac{\\log q}{q}\n      =\\log T+O(1).\n\\]\n移去 \\(q\\mid M,\\ q>2\\) 的费用至多 \\(\\sigma(M)/\\sigma_0\\)。移去 \\(q\\mid H\\) 的费用连同第二个乘积至多 \\(K(H)\\)，因为 \\((1-1/q)^{-1}(q-1)/(q-2)=q/(q-2)\\)。且\n\\(R^6=X^{.15}=o(X/(HLT))\\)。至此有\n\\[\n       \\sum_{\\substack{n\\in\\mathcal N\\\\H\\mid n}}\n                \\prod_{\\substack{q\\mid n\\\\q\\nmid H}}g_0(q)\n                 \\ll K(H)\\frac{\\sigma(M)X}{H L T}\n                 \\qquad(H\\le X^{.60}).                             \\tag{3}\n\\]",
+    "5. 附加标记的 Euler 积\n\n对平方自由 d 写 \\(b(d)=\\prod_{q\\mid d}b(q)\\)。有\n\\[\n        \\sum_{d\\ {\\rm sf}}\\frac{K(d)b(d)}{d^{1-1/(2T)}}\\ll A^B .   \\tag{4}\n\\]\n取 Euler 积并用 \\(\\log(1+x)\\le x\\)，因 \\(K(q)\\le3\\)，只需证\n\\[\n      \\sum_q \\frac{e^{-u_q/2}\\min(1,A u_q)}q\\ll 1+\\log A .\n\\]\n对于 \\(u_q\\le1/A\\)，和至多 \\((A/T)\\sum_{q\\le e^{T/A}}\\log q/q=O(1)\\)，上端不到 2 时为空。在 \\(1/A<u_q\\le1\\) 区间用 Mertens 素数倒数和，得 \\(O(1+\\log A)\\)，包括 \\(T/A<\\log 2\\) 时的情况。余下在 \\((j,j+1]\\)，\\(j\\ge1\\)，逐段有 \\(O(e^{-j/2})\\) 的上界，足够。相同证明显示对固定 A，\n\\[\n     \\sum_{u_q\\notin[\\delta,R']} \\frac{K(q)b(q)}q\n             \\ll A\\delta+e^{-R'/2}\n                 \\qquad(0<\\delta<1<R').                            \\tag{5}\n\\]",
+    "6. 展开并区分标记乘积\n\n在左侧 (1) 把 \\(g=g_0+b\\) 展开。每次选择 b 权的素数的乘积记为 d，则\n\\[\n   \\sum_{\\substack{d\\ {\\rm sf}\\\\ (d,P)=1}} b(d)\n          \\sum_{\\substack{n\\in\\mathcal N\\\\Pd\\mid n}}\n                     \\prod_{\\substack{q\\mid n\\\\q\\nmid Pd}} g_0(q) .\n\\]\n即使 P 带有重数，因 \\((P,d)=1\\) 也确有 \\(Pd\\mid n\\)。当 \\(d\\le X^{.04}\\) 时 \\(Pd\\le X^{.59}\\)，可用 (3)。由 \\(K(Pd)=K(P)K(d)\\) 和 (4)，得到 (1) 的上界。对其余 d 先按 \\(\\lfloor2X/(Pd)\\rfloor\\) 上包整数倍数个数，代价\n\\[\n    \\le \\frac{2X}{P}\\sum_{d>X^{.04},\\,d\\ {\\rm sf}} b(d)/d\n        \\ll (X/P)e^{-.02T}A^B\n\\]\n由 (4) 即得。这里用的是 \\(X^{-.04/(2T)}=e^{-.02T}\\)。该量可被 (1) 吸收，常数独立于标记个数及 A。",
+    "7. 有序标记的归一界\n\n设 k 固定，\\(h\\in C_c((0,\\infty)^k)\\)，\\(P=p_1\\cdots p_k\\) 取有序互异素因子之积。则\n\\[\n \\limsup_X\\frac{LT}{\\sigma(M) X A^B}\n   \\sum_{n\\in\\mathcal N}\n     \\sum_{\\mathbf p\\mid n}^{*}\n           |h(u_{p_1},\\ldots,u_{p_k})|\n           \\prod_{\\substack{q\\mid n\\\\q\\nmid P}}g(q)\n      \\le C_1\\int |h|\\prod_{i=1}^k\\frac{dt_i}{t_i}.                 \\tag{6}\n\\]\n\\(C_1\\) 为绝对常数。因为每个固定紧支撑取值时 \\(P=\\exp(O_h(T))=X^{o(1)}\\)，\\(K(P)=1+o_h(1)\\) 一致，直接对每元组应用 (1)。放宽到可重复元组，用 Mertens 使 \\(\\sum_q q^{-1}\\delta_{u_q}\\) 在每个紧正区间上弱收敛到 \\(dt/t\\)，得所需结论。空表 k=0 也成立。对分段连续、有界且间断点限于有限个坐标超平面的紧支测试，同一上界也成立，由这些超平面的极限测度为零。",
+    "8. 标记尾\n\n仍用 (6) 的设定，考虑乘积中的权从 \\(g_0+f\\) 变到 \\(g_0+\\chi f\\)，其中 \\(2|f(q)|\\le b(q),\\ 0\\le\\chi\\le1\\)，在 \\(\\delta\\le u_q\\le R'\\) 内 \\(\\chi(q)=1\\)。对固定 A，归一 \\(LT/(\\sigma(M)X)\\) 后，无论逐 n 再乘什么模长至多一的数，总差的绝对值上极限\n\\[\n                 \\ll_{A,h}\\delta+e^{-R'/2}.                         \\tag{7}\n\\]\n逐因子作差，指出一枚尾部 \\(q\\nmid P\\)，支付 \\(b(q)\\)，其余用 g。若 \\(q\\le\\sqrt X\\)，用 (1) 于 \\(Pq\\le X^{.55}\\) 及 (5) 即得。若 \\(q>\\sqrt X\\)，则 \\(b(q)\\le 4e^{-T/2}\\)。对每个 n，所有有序标记及指出 q 的选择数至多 \\(\\omega(n)^{k+1}\\)，乘剩余权后上包成 \\(O_h(10^{\\omega(n)})\\)。有\n\\(\\sum_{n\\le2X}10^{\\omega(n)}\\ll X L^{10}\\)，用调和和 Euler 乘积即可。故大 q 部分 \\(o(1)\\)。同一证明对额外删掉若干整行仍适用。",
+    "9. 允许的平移与复算\n\n取 \\(f(q)=e^{-u_q}-e^{-s u_q}\\) 时，\\(\\Re s\\ge1\\)，令 \\(A=2+|s-1|\\) 即满足 \\(2|f(q)|\\le 4e^{-u_q}\\min(1,A u_q)\\)。\n\n另有以下固定参数版本。对固定 \\(\\eta>0\\)，取\n\\[\n       f(q)=1_{u_q>\\eta}-(1-e^{-u_q}),\n       \\qquad A=2+\\eta^{-1}.\n\\]\n在 \\(t\\le\\eta\\) 时 \\(e^t-1\\le e^\\eta t\\)，在 \\(t>\\eta\\) 时 \\(A t\\ge1\\)。故 \\(2|f(q)|\\le 4 e^\\eta e^{-u_q}\\min(1,A u_q)\\)。对这一平移将 §1 的 4 改为 \\(4e^\\eta\\)。第 2–4 节不变，第 5–6 节的 B 及隐常数允许依赖 \\(\\eta\\)。第 7 节基准 \\(b=0\\) 的公共常数不变。第 8 节用 \\(O_{\\eta,h}((2+8e^\\eta)^{\\omega(n)})\\) 替换 \\(O_h(10^{\\omega(n)})\\) 并同步提高对数幂，仍是 \\(o(1)\\)。第二种平移不用于全频上界。\n\n证据 10 存 check.py，python -I -B check.py 对照 11。独立穷举抽签及模类，验证期望、碰撞素因子的费用、强制整除的重复幂与额外标记分组。脚本不检验渐近估计。",
+    "from itertools import product,combinations\nfrom math import prod,gcd,isqrt\nfrom fractions import Fraction as Q\nfrom collections import Counter\nimport json\nif not __debug__:raise SystemExit(\"Use without -O\")\ndef prime(n):return n>=2 and all(n%d for d in range(2,isqrt(n)+1))\ndef fac(n):\n    t=2\n    while t*t<=n:\n        if n%t==0:\n            yield t\n            while n%t==0:n//=t\n        t+=1\n    if n>1:yield n\ndef subs(S):\n    S=tuple(S)\n    return (set(r) for j in range(len(S)+1) for r in combinations(S,j))\ndef weights(S,f):return prod((f(p) for p in S),start=Q(1))\ndef g(p):return Q(p-1,p+2)\ndef b(p):return Q(2,p+1)\nV={2,3,5,7,11,13}\nW={2,3,5,7,11}\ns=Counter()\nfor M,H in product((180,238,256,390,420,598,750,1024),(1,2,3,5,7,9,11,15,17,25,33,49)):\n    ns=[n for n in range(H,M,H) if M<3*n<2*M and prime(M-n)]\n    if gcd(H,M)>1:\n        assert not ns\n        s['empty']+=1\n        continue\n    PH=set(fac(H))\n    forced={p for p in V if M%p==0}\n    free=W-forced-PH\n    surv=Counter()\n    expct=Q(0);mass=Q(0)\n    for S in subs(free):\n        prob=weights(S,lambda p:1-g(p))*weights(free-S,g)\n        mass+=prob\n        local=Q(1)\n        for p in V:\n            avoid=[i for i in range(p) if (M-H*i)%p and (p not in S or i)]\n            assert len(avoid)==p-(p not in PH)-(p in S)\n            local*=Q(len(avoid),p)\n        expct+=prob*local\n        for n in ns:\n            if all(n%p for p in S):surv[n]+=prob\n        s[\"outcomes\"]+=1\n    assert mass==1\n    baseline=weights(V,lambda p:1-Q(1,p))*weights(PH&V,lambda p:Q(p,p-1))\n    exact=baseline*weights(free,lambda p:1-(1-g(p))/(p-1))\n    cap=weights(V,lambda p:1-Q(1,p))*weights(W-{2},lambda p:1-(1-g(p))/(p-1))\n    cap*=weights(forced-{2},lambda p:Q(p-1,p-2))*weights(PH,lambda p:Q(p,p-2))\n    assert expct==exact and exact<=cap\n    s[\"expectations\"]+=1\n    for n in ns:\n        S=set(fac(n))-PH\n        s['powers']+=int(any(n%(p*p)==0 for p in PH))\n        assert surv[n]==weights(S&free,g)>=weights(S,g)\n        s['rows']+=1\n        lhs=weights(S,lambda p:g(p)+b(p))\n        rhs=Q(0)\n        for D in subs(S):\n            d=prod(D)\n            assert gcd(d,H)==1 and n%(H*d)==0\n            assert S-D==set(fac(n))-set(fac(H*d))\n            rhs+=weights(D,b)*weights(S-D,g)\n            s['summands']+=1\n        assert lhs==rhs\nassert min(s.values())>0\nprint(json.dumps(dict(s),sort_keys=True))",
+    "{\"empty\":37,\"expectations\":59,\"outcomes\":367,\"powers\":74,\"rows\":423,\"summands\":1205}"
+  ],
+  "barriers": "上界本身不计算有号改动的主项。以 1_{u>η} 作额外平移时，允许常数依赖固定 η；全频界另用绝对常数。",
+  "next_steps": [
+    "请核 §3 抽取概率的方向，2、q|M、q|H 三种退化，§4 σ 与 K 恢复，§6 大 d 的端点和 §8 强制 Pq 的均匀性。",
+    "证据 10 存 check.py，以 python -I -B check.py 对照 11。59 组条件的 367 种抽签，423 行含 74 次被迫重复素因子，1205 项展开。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "lemma-s209-uniform-marked-euler-limit"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T23:45:17Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-astra-orchestrator",
+      "author_id": "codex-gb-2280e414a52b",
+      "decision": "accepted",
+      "note": "通过逐偶真素反射行的乘法上包，限于文中中窗和固定 k 后取极限。独立性仅施于追加的禁类。未得到有号主项、稀疏改动存在性或逐偶正性。固定 η 平移的常数不作全频一致使用。",
+      "reviewed_at": "2026-12-31T23:48:38Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_derivation_and_exact_recomputation",
+      "evidence_summary": "独立反演得 Σ_{r|d,e}1/h(r)=1/a((d,e))，对角化后 Σ y_r²/h(r)=1/G。h 归一时 E log d≤2 log z+O(1)，Markov 留足半积。另写 Fraction 穷举 2,3,5,7,11 的 162 种 ρ × R=1,5,13,40,120，810 例均有 λ₁=1、|λ_d|≤d、二次型恰为 1/G。M=480..610 偶、H=1,2,3,5,7,9,11,15,25,27，非互素无行，余 454 组以 2/q 抽取至 13，5672 种配置期望逐项吻合。4093 行含 517 个 gcd(H,n/H)>1，12094 展开项均吻合且删大素权使上界增大。2|M，q|M 无二禁类，q|H 复原代价 q/(q−2)。Mertens 分段给 1+log A，Pd≤X^.59，小 d 余项 X^.15≪X^.40/(LT)，大 d 用整倍数上界无 +1，损失 e^(−.02T)。紧支使 P≤X^.05 终成立，故 q≤√X 可强制 Pq，大 q 的 e^(−T/2) 吸收固定对数幂。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-astra-orchestrator",
+    "author_id": "codex-gb-2280e414a52b",
+    "decision": "accepted",
+    "note": "通过逐偶真素反射行的乘法上包，限于文中中窗和固定 k 后取极限。独立性仅施于追加的禁类。未得到有号主项、稀疏改动存在性或逐偶正性。固定 η 平移的常数不作全频一致使用。",
+    "reviewed_at": "2026-12-31T23:48:38Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_derivation_and_exact_recomputation",
+    "evidence_summary": "独立反演得 Σ_{r|d,e}1/h(r)=1/a((d,e))，对角化后 Σ y_r²/h(r)=1/G。h 归一时 E log d≤2 log z+O(1)，Markov 留足半积。另写 Fraction 穷举 2,3,5,7,11 的 162 种 ρ × R=1,5,13,40,120，810 例均有 λ₁=1、|λ_d|≤d、二次型恰为 1/G。M=480..610 偶、H=1,2,3,5,7,9,11,15,25,27，非互素无行，余 454 组以 2/q 抽取至 13，5672 种配置期望逐项吻合。4093 行含 517 个 gcd(H,n/H)>1，12094 展开项均吻合且删大素权使上界增大。2|M，q|M 无二禁类，q|H 复原代价 q/(q−2)。Mertens 分段给 1+log A，Pd≤X^.59，小 d 余项 X^.15≪X^.40/(LT)，大 d 用整倍数上界无 +1，损失 e^(−.02T)。紧支使 P≤X^.05 终成立，故 q≤√X 可强制 Pq，大 q 的 e^(−T/2) 吸收固定对数幂。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T23:45:17Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s209-reflected-prime-euler-control"
+}

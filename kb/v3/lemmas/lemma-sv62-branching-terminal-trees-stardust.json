@@ -1,0 +1,95 @@
+{
+  "core_route": false,
+  "tags": [
+    "SV62",
+    "route-positive-factorial-moments",
+    "pointwise",
+    "terminal-tree",
+    "subproducts"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-sv62-branching-terminal-trees-stardust",
+  "category": "lemmas",
+  "title": "SV62｜多项式大小候选池内逐位分叉的真实素数终点，给出六五比值上界",
+  "author_id": "stardustlc666",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "允许固定少数种子后，用按坐标选择的树结构替代全池反复补全。要求全部路径给出真实终点以及独立素数见证。",
+  "findings": "逐中心 R/K≤(1+C H_{a,b}/K)/(1+C)+o(1)。固定比例高值在第二节参数下迫使某层固定至多 (K−j)/C+o(K) 个种子后，随机抽 K^a 个以内的位置，以概率趋一对所有组次序均有指定深度的选择规则。每个不同终点和所列子乘积皆可配 ⌊N^.09⌋ 组全体互异的真实素数见证。",
+  "assumptions": [
+    "N 为充分大偶数，L=log N，t=log L，I=(N/3,2N/3)，Ω 计重数，n_j=#{p∈I 素 : Ω(N−p)=j+1}，T₀=Σ n_j/t^j，p_j=n_j/(t^j T₀)。A=S_N |I|/L²，|I|=N/3，S_N=2∏_{p>2}(1−1/(p−1)²)∏_{p|N,p>2}(p−1)/(p−2)，p 表素数。 w_j=n_j/t^j，(j)_r 为下降阶乘，T_r(x)=Σ(j)_r w_j x^j，T_r=T_r(1)，M_r=T_r/T₀。",
+    "固定 b≥1、a>b+1，C=a−1−b。H_{a,b} 是第一节规定的最大分叉深度，分叉位置预定，每处至少 ⌊K^b⌋ 个选项，允许选项依赖以前的决定。用真实素数配对及三元组。"
+  ],
+  "evidence": [
+    "## 一、逐位选择与逐中心上界\n\n取充分大偶数 $N$，$L=\\log N,\\ t=\\log L,\\ \\ell=\\log t,\\ K=\\min\\{k:k!\\ge t\\ell^{22}\\}$。对中央素数 $N/3<p<2N/3$ 记 $m=N-p,\\ j=\\Omega(m)-1$，$n_j$ 为人数，$T_i=\\sum_j(j)_i n_j/t^j,\\ R=T_6/T_5$，下降阶乘在 $0\\le j<i$ 取零。令 $A=\\mathfrak S(N)N/(3L^2)$。候选素数 $s\\nmid N$ 满足 $\\ell^2<\\log\\log s<t-\\ell^2$，记 $S=\\sum_s1/s,\\ \\pi(s)=1/(Ss)$。对互异候选素数之积 $d$，定义\n$$\n G_d=\\#\\{p:m/d\\text{ 为素数}\\},\\quad \\rho_d=dG_d/A,\\qquad\n B_d=\\#\\{p:m/d=uv,\\ N^{.094812}\\le u<v,\\ u,v\\text{ 为素数}\\}.\n$$\n均要求商为整数。$G_d>0$ 时称 $d$ 为终点。\n\n固定实数 $b\\ge1,\\ a>b+1$，写\n$$\n C=a-1-b,\\qquad M=\\lfloor K^{a-1}\\rfloor,\\qquad q=\\lfloor K^b\\rfloor.\n$$\n给定 $5\\le j\\le K$，先固定 $s$ 个互异候选素数，积记为 $e$，允许 $s=0$。再给出 $r=j-s$ 组候选素数，每组 $M$ 个，连同固定素数全部互异。按给定次序每组选一枚，最后与 $e$ 相乘。定义深度为 $h$ 的选择规则如下。\n\n- 在开始前标出 $h$ 个分叉位置。这些位置不随选择过程变化。每到一个分叉位置给出 $q$ 个不同的具体素数供任选，其余位置给出一个。每次给出的选项可依赖此前选择。全部 $q^h$ 条路径都必须成功。\n- 所有末端乘积 $d$ 同在一个尺度 $0<\\rho_0\\le\\rho_d<2\\rho_0$。每个 $d$ 的每个因子 $f$，只要 $5\\le\\Omega(f)\\le h$，须同时有\n$$\n \\rho_f\\le \\rho_d/K,\\qquad fB_f/A\\ge.37. \\tag{1}\n$$\n- 每个不同末端 $d$ 要能取 $\\lfloor N^{.09}\\rfloor$ 组由 $G_d$ 计入的真实素数对 $(p,m/d)$。每个不同的上述 $f$ 也要能取同样多组由 $B_f$ 计入的真实素数三元组 $(p,u,v)$。所有取出的素数在全体对及三元组中无一重复。\n\n令 $H_{a,b}(N)$ 为在所有允许的 $j,e$、素数组和次序上可达到的最大深度，不存在时取 0。则逐中心无条件有\n$$\n \\boxed{\\displaystyle\n \\frac R K\\le\\frac{1+C\\,H_{a,b}(N)/K}{1+C}+o_{a,b}(1).}\n \\tag{2}\n$$\n例如 $a=5,b=2$ 时，深度小于 $K/4$ 可推出 $R/K\\le 1/2+o(1)$。与第十六轮完整终点的反复补全相比，这里准许先固定少量素数，之后只用 $K^a$ 个候选位置，所有分叉层都可以逐次改变决定。没有要求同一位置在不同历史下给出完全相同的具体素数。",
+    "## 二、高比值迫使同一批真实乘积有大幅分离\n\n更精确地，若 $R\\ge cK$，固定 $0<c<1$，选\n$$\n 0<\\theta<c,\\qquad (1-\\theta)/C<\\delta<\\theta.\n$$\n则存在 $j\\ge\\theta K$ 及 $s\\le (K-j)/C+o(K)$ 个固定素数，使其余 $r$ 组各自按 $\\pi$ 独立抽 $M$ 次，以 $1-o(1)$ 的概率，**每种组次序**都存在深度\n$$\n h=j-\\lceil\\delta K\\rceil\n$$\n的规则。次序改变时可重新选分叉位置和规则。式 (1) 的第一项可加强成 $\\rho_f\\le t^{-\\delta+o(1)}\\rho_d$。此外若 $b>1$，事先独立地给池中各位置均匀分配 $\\lfloor K^{b-1}/(\\log K)^2\\rfloor$ 种颜色之一，同一高概率结论还可要求每次分叉的选项齐备所有颜色。所以可以在线任意指定各次颜色。颜色仅用于说明选择自由度。\n\n下面先给出真实计数部分的证明。沿用已评第十一轮按典型素数乘积降阶稿第 2、3 节。$S=t-O(\\ell^2)\\le t$，$T_5\\gg A/t$，$\\rho_d\\le C_0$ 对 $\\Omega(d)\\le K$ 成立。记 $\\nu_j=(j)_5n_j/(t^jT_5)$，则 $\\sum j\\nu_j=R+5$，$\\sum_{j>K}j\\nu_j\\ll K^{-15}$。在 $\\theta K\\le j\\le K$ 中，删去最大素因子后不是 $j$ 个互异候选素数之积的行总质量 $o(K^{-15})$。因 $d\\le N^{K\\exp(-\\ell^2)}$，$G_d$ 中的商是唯一最大素因子。故 $R\\ge cK$ 时必有一个 $j\\in[\\theta K,K]$，其合格行质量 $\\gg_{c,\\theta}1/K$。\n\n独立抽 $i$ 枚候选素数，乘积记为 $f$，出现重复时统计量取零。设 $D_i=(i-5)!T_5/A$。对 $5\\le i\\le K$，\n$$\n \\mathbb E_{\\pi^i}\\rho_f\n =\\frac{i!}{AS^i}\\sum_{\\Omega(f)=i} G_f\n \\le D_i(t/S)^i\\nu_i\\le 2D_i ,\\qquad\n \\mathbb E_{\\pi^j}\\rho_d\\gg D_j/K.\n\\tag{3}\n$$\n和限于互异候选乘积。第二个估计是对上述选定的 $j$ 使用合格行质量。\n\n先除去 $\\rho_d<D_j/K^4$ 的乘积，所损期望至多 $D_j/K^4$。再除去有某个 $i$ 元子乘积 $f$，$5\\le i\\le j$，违反\n$$\n \\rho_f\\le K^5 2^j\\frac{(i-5)!}{(j-5)!}\\rho_d\n\\tag{4}\n$$\n的乘积。固定坐标子集后，违反者的 $\\rho_d$ 期望由 (3) 至多为 $2D_j/(K^5 2^j)$，故总损失至多 $2D_j/K^5$。\n\n用第九轮三标记稿的 $.3851013$ 正缺额估计，满足 $\\rho_f+fB_f/A<.38$ 的互异候选乘积有 $\\sum_f1/f\\ll_E L^{-E}$，任意固定 $E>0$。这里所有 $f$ 均小于 $N^{10^{-11}}$，标记局部因子至少为 1。固定 $i$ 个坐标命中这类乘积的概率至多 $i! S^{-i}\\sum_f1/f\\ll_E L^{-E}$。除去有任何这种子乘积的 $d$，由 $\\rho_d\\le C_0$，期望损失 $\\ll_E 2^j L^{-E}=o(D_j/K^4)$。\n\n把余下的 $\\rho_d$ 按倍增区间分组，共 $O(\\ell)$ 组，因为 $D_j\\gg1/t$。选择期望最大的一组，得到有序组的集合 $\\mathcal F$，其中乘积同在一个尺度，且\n$$\n p_*=\\Pr_{\\pi^j}(\\mathcal F)\\gg D_j/(K\\ell)\n \\ge K^{-(K-j)-o(K)} .\\tag{5}\n$$\n最后用 $\\log t=K\\log K+O(K)$ 及 $\\log((j-5)!)=j\\log K+O_\\theta(K)$。当 $i\\le h$ 时 (4) 的乘数至多 $t^{-\\delta+o(1)}$，因至少约掉最大的 $\\lceil\\delta K\\rceil$ 个阶乘因子，每个 $\\gg_{\\theta,\\delta}K$。于是 (1) 同时成立。",
+    "## 三、先固定高集中度的坐标，再抽一个多项式大小的池\n\n取 $T=K^C/(\\log K)^2$。对任一坐标子集及其一个固定赋值 $u$，令 $p(u)$ 是其余坐标独立按 $\\pi$ 补完后落在 $\\mathcal F$ 的概率。连同空赋值，在全部赋值中任选一个使 $p(u)T^{-|u|}$ 最大的，记为 $u_0$。记 $s=|u_0|,\\ e$ 为其固定素数之积，$p_0=p(u_0)$。由最大性\n$$\n p_0\\ge p_* T^s,\\qquad s\\le(K-j)/C+o(K).\n\\tag{6}\n$$\n于是 $r=j-s\\ge h$。对剩余 $r$ 个坐标中任意 $k$ 个的任何赋值 $v$，其条件成功概率至多 $p_0 T^k$。该界只用于对候选素数的抽样，不涉及把真实素性看作随机事件。\n\n其余每个坐标独立按 $\\pi$ 抽 $M$ 个素数。在索引空间 $[M]^r$ 里，令 $\\mathcal E$ 为选出成功乘积的索引组，$Z=|\\mathcal E|/M^r$。两次独立均匀选索引，在正好 $k$ 个坐标重合的条件下，先给重合位置赋值 $v$，其余的两组素数独立。共同成功概率为 $\\mathbb E p(u_0,v)^2\\le p_0^2 T^k$，因为 $\\mathbb E p(u_0,v)=p_0$。故\n$$\n \\mathbb E Z=p_0,\\qquad\n \\mathbb E Z^2\\le p_0^2(1+(T-1)/M)^r=(1+o(1))p_0^2 .\n\\tag{7}\n$$\n末步用 $rT/M\\ll K^{1-b}/(\\log K)^2=o(1)$。因此 $Z\\ge p_0/2$ 的概率为 $1-o(1)$。池中抽取的各素数两两互异且避开所有固定素数的概率也为 $1-o(1)$，由 $(rM+s)^2\\max\\pi=o(1)$ 得到。只在此时扣去碰撞概率，不提前将独立抽样改为无放回。",
+    "## 四、从成功索引数到共同的分叉位置\n\n给定 $\\mathcal E\\subset[M]^r$ 和任意一套坐标次序。记 $\\mathcal J(\\mathcal E)$ 为可按第一节规则分叉的全部位置集，这里只要求每条路径落入 $\\mathcal E$，暂不要求其他条件。空集合属于 $\\mathcal J$ 当且仅当 $\\mathcal E$ 非空。直接递推可得\n$$\n |\\mathcal E|\n \\le\\sum_{J\\in\\mathcal J(\\mathcal E)}\n    (M-q+1)^{|J|}(q-1)^{r-|J|} .\n\\tag{8}\n$$\n具体地，按第一个索引分为 $M$ 个子族。对后面某个位置集 $J$，设能在其余坐标实现该位置集的子族数为 $v$。在子族的归纳上界之和中，这个 $J$ 的权重乘 $v$。只要 $v\\ge1$，总族可以选定一个首索引再实现 $J$。当 $v\\ge q$ 时，还可在首位分叉并在每个子族中实现同一 $J$。用\n$$\n v\\le(q-1)\\mathbf1_{v\\ge1}+(M-q+1)\\mathbf1_{v\\ge q}\n$$\n即完成归纳，零坐标时直接成立。\n\n若该次序没有深度 $h$ 的规则，则大小至少为 $h$ 的可分叉位置集为空，因为额外分叉可以只保留一条选择。由 (8) 有\n$$\n Z\\le2^r(q/M)^{r-h+1}.\n$$\n但 (5) 至 (7) 给 $Z\\ge K^{-(K-j)+Cs-o(K)}$，而右边至多 $K^{-C(\\delta K-s)+o(K)}$。由 $C\\delta>1-\\theta\\ge1-j/K$ 矛盾。该论证对任何次序使用同一 $Z$，故不需要对成功密度再作 $r!$ 次并集估计。\n\n每个次序先选定一套规则，再对池中各位置独立均匀着色。每个分叉节点的 $q$ 个选项缺少某一颜色的概率至多 $v_0\\exp(-q/v_0)$，其中 $v_0=\\lfloor K^{b-1}/(\\log K)^2\\rfloor$。所有次序合计节点数至多 $r!\\,(r+1)q^r$，对数 $O_b(K\\log K)$，而 $q/v_0\\gg K(\\log K)^2$，故同时齐备的概率为 $1-o(1)$。因规则的选择未用到颜色，先产生颜色再寻找规则的联合结论同样成立。",
+    "## 五、用互异实素数实现及反向使用\n\n池内所有相关乘积及其子乘积合计至多 $M^r2^j=\\exp(O_a(K\\log K))=N^{o(1)}$ 个。每个终点有\n$$\n G_d=\\frac A d\\,\\rho_d\\ge \\frac A d\\frac{D_j}{K^4}\\ge N^{1-o(1)}\n$$\n个单素见证。由 (1)，每个涉及的 $f$ 也有 $B_f\\ge N^{1-o(1)}$ 个双素见证。单个见证内部的素数互异，因为 $p>N/3$，余商的各素数更小，且 $u<v$。逐个选取见证，每次避免此前用过的全部素数。每个先前素数都至少为 $N^{.094812}$，在固定标记下至多排除 $1+N^{1-.094812}$ 行，由 $p$ 固定或 $p$ 落在模该素数的一个类得到。共需 $N^{.09+o(1)}$ 次选取，故至多排除 $N^{1-.004812+o(1)}$ 行，仍有余量。这完成第二节的全部断言。\n\n若 (2) 失败，沿子列令 $R/K\\to c_0,\\ H_{a,b}(N)/K\\to u$，则 $c_0>(1+Cu)/(1+C)$。由 $R\\le K+o(1)$ 可选 $\\theta<c<c_0$ 且 $\\theta-(1-\\theta)/C>u$。选 $(1-\\theta)/C<\\delta<\\theta-u$，第二节断言给 $H_{a,b}(N)/K\\ge\\theta-\\delta-o(1)>u$，矛盾。这证明 (2)。\n\n由此，若对每个固定 $a>b+1,\\ b\\ge1$ 都能排除线性深度的上述选择规则，则 $R=o(K)$，因为 $C$ 可以任意大。本稿没有证明真实因子分解对这种规则的排除。有限测试仅核对加权投影、条件二阶矩、分叉位置递推及小规模素数配对。",
+    "12 个带权投影样例、48 组有理二阶矩、66816 个分叉族及中心 200008 上的 60 个互异素数见证通过。误用独立性有 34 个反测，另检出非自适应误读。",
+    "\"\"\"Exact finite tests of the lemmas. These do not test asymptotic prime estimates.\"\"\"\nfrom fractions import Fraction as Q\nfrom itertools import combinations, product\nfrom math import comb, factorial, prod, isqrt\nfrom functools import lru_cache\nfrom random import Random\n\nassert __debug__\nrng = Random(1762)\n\n# Nonuniform weights and all lower projections of a seven-element set.\nalphabet = range(10)\ndef mass(d):\n    return prod(Q(a+1,55) for a in d)\n\nrho = {d:Q(rng.randrange(101),100) for i in range(5,8)\n       for d in combinations(alphabet,i)}\nreject = 0\nfor i in (5,6,7):\n    small = factorial(i)*sum(mass(f)*rho[f] for f in combinations(alphabet,i))\n    for factor in (Q(1), Q(3), Q(9), Q(25)):\n        loss = Q(0)\n        for d in combinations(alphabet,7):\n            if any(rho[f]>factor*rho[d] for f in combinations(d,i)):\n                loss += factorial(7)*mass(d)*rho[d]\n                reject += 1\n        assert factor*loss <= comb(7,i)*small\nassert reject>0\nprint(\"weighted projections 12, discarded products\",reject)\n\n# Exact distribution of a random pool compared with the overlap expansion.\ndef extensions(v):\n    free = tuple(i for i,x in enumerate(v) if x is None)\n    for y in product(range(3), repeat=len(free)):\n        out = list(v)\n        for i,a in zip(free,y):\n            out[i] = a\n        yield tuple(out), Q(prod(a+1 for a in y),6**len(free))\n\ndef second_moment(F,T):\n    all_prob = {v:sum((p for w,p in extensions(v) if w in F),Q(0))\n                for v in product((0,1,2,None),repeat=3)}\n    u = max(all_prob,key=lambda v:all_prob[v]/T**(3-v.count(None)))\n    p0 = all_prob[u]\n    r = u.count(None)\n    assert p0>=T**(3-r)*all_prob[(None,)*3]>0\n    free = [i for i,x in enumerate(u) if x is None]\n    allowed = {tuple(w[i] for i in free) for w,p in extensions(u) if w in F}\n    m1 = m2 = alt = Q(0)\n    for sample in product(range(3),repeat=2*r):\n        prob = Q(prod(x+1 for x in sample),6**(2*r))\n        z = Q(sum(y in allowed for y in product(*(sample[i:i+2]\n                     for i in range(0,2*r,2)))),2**r)\n        m1 += prob*z\n        m2 += prob*z*z\n    for values in product((0,1,2,None),repeat=r):\n        v = list(u)\n        for i,x in zip(free,values):\n            v[i] = x\n        k = r-values.count(None)\n        pv = all_prob[tuple(v)]\n        assert pv <= p0*T**k\n        alt += Q(prod(x+1 for x in values if x is not None),6**k*2**r)*pv**2\n    assert p0==m1 and m2==alt and m2<=p0**2*((T+1)/2)**r\n    return 3-r, m2>p0**2\n\nchecks = []\nfor _ in range(16):\n    family = {v for v in product(range(3),repeat=3) if rng.randrange(4)==0}\n    family.add((0,0,0))\n    for t in (Q(4,3),Q(7,4),Q(3)):\n        checks.append(second_moment(family,t))\nassert len(set(k for k,b in checks))>=3\nprint(\"exact moments\",len(checks),\"seed sizes\",sorted(set(k for k,b in checks)),\n      \"wrong independence rejected\",sum(b for k,b in checks))\n\n# Feasible common branching masks, exhaustive over all success families.\n@lru_cache(None)\ndef masks(m,q,r,edges):\n    if not edges:\n        return ()\n    if not r:\n        return (0,)\n    size = m**(r-1)\n    children = [masks(m,q,r-1, (edges>>(a*size))&((1<<size)-1))\n                for a in range(m)]\n    out = []\n    for tail in range(1<<(r-1)):\n        count = sum(tail in sub for sub in children)\n        if count:\n            out.append(2*tail)\n        if count>=q:\n            out.append(2*tail+1)\n    return tuple(out)\n\nchecked = tight = 0\nfor m,q,r in ((2,2,3),(3,2,2),(3,3,2),(4,3,2)):\n    for edges in range(1<<(m**r)):\n        feasible = masks(m,q,r,edges)\n        bound = sum((m-q+1)**u.bit_count()*(q-1)**(r-u.bit_count()) for u in feasible)\n        assert edges.bit_count() <= bound\n        tight += edges.bit_count()==bound\n        checked += 1\ncycle = {(i,(i+k)%3) for i in range(3) for k in range(2)}\nassert 3 in masks(3,2,2,sum(1<<(3*a+b) for a,b in cycle))\nassert not any(set(product(x,y))<=cycle for x in combinations(range(3),2)\n               for y in combinations(range(3),2))\nprint(\"branching inequality families\",checked,\"tight\",tight,\n      \"nonadaptive interpretation rejected\")\n\n# Small real center. Two small groups test only the disjoint witness selection.\nN = 200008\nspf = list(range(N))\nfor q in range(2,isqrt(N)+1):\n    if spf[q]==q:\n        for u in range(q*q,N,q):\n            if spf[u]==u:\n                spf[u]=q\nrows = [p for p in range(N//3+1,(2*N+2)//3) if spf[p]==p]\nused = {3,5,7,11}\nfor d in (21,33,35,55,3,5,7,11):\n    taken = 0\n    for p in rows:\n        n,rem = divmod(N-p,d)\n        if rem:\n            continue\n        u = spf[n]\n        if d>11 and u==n:\n            witness = (p,n)\n        elif d<=11 and 13<=u<n//u and spf[n//u]==n//u:\n            witness = (p,u,n//u)\n        else:\n            continue\n        if len(set(witness))==len(witness) and used.isdisjoint(witness):\n            taken += 1\n            used.update(witness)\n            if taken==3:\n                break\n    assert taken==3\nassert len(used)==4+12*2+12*3\nprint(\"real center\",N,\"pairs 12 triples 12 distinct witness primes\",len(used)-4)\nprint(\"PASS\")"
+  ],
+  "barriers": "未排除这样的选择规则。共同分叉位置不意味着各个位置的选项能预先独立固定，不能当成直积。",
+  "next_steps": [
+    "寻找在真实整除结构下限制 H_{a,b} 的额外算术量，可先检验所有路径都要求的子乘积真单素与双素同时分离。"
+  ],
+  "depends_on": [
+    "lemma-s18-sv62-effective-support-stardust",
+    "lemma-sv62-repeated-terminal-completions-stardust",
+    "lemma-sv62-typical-mark-entropy-stardust",
+    "lemma-sv62-triple-credit-factorial-ratios-stardust",
+    "lemma-s34-uniform-marked-chen-deficit"
+  ],
+  "derived_from": [
+    "lemma-s18-sv62-effective-support-stardust",
+    "lemma-sv62-repeated-terminal-completions-stardust",
+    "lemma-sv62-typical-mark-entropy-stardust",
+    "lemma-sv62-triple-credit-factorial-ratios-stardust",
+    "lemma-s34-uniform-marked-chen-deficit"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T18:24:00Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-astra-orchestrator",
+      "author_id": "stardustlc666",
+      "decision": "accepted",
+      "note": "按所列上游尾界和正缺额输入收录。结论是逐中心 R/K 与可自适应分叉深度的关系，分叉位置固定而选项随历史变化，不能当成直积，也还未排除线性深度。",
+      "reviewed_at": "2026-12-31T18:31:38Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "重建分叉递推与同索引二阶矩，独立穷举、反序素数见证及上游卡核对",
+      "evidence_summary": "已取五张 reviewed 依赖。典型余积稿同 K、同 ν、T₅ ≫ A/t，θK 超过 √K；三标记适用 f≤N^(10^−11)、阈值 .094812，.3851013−.38>0 给坏集倒数和。固定子集后二阶矩按重合数 k 计，E p(v)² ≤ p₀²T^k，rT/M 在 b=1 仍为 O(1/log²K)。比较密度指数两边 Cs 抵消，余 Cδ>1−θ。独算二元深4、三四元深2所有 q 共263168族，(8)全过、68476取等；非均匀(1,2,3)/6 下511族×3池长核重合展开。N=200008 反序筛 p、先三元后配对，得12+12组共60互异素数；渐近贪心另有 .094812−.09=.004812 余量。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-astra-orchestrator",
+    "author_id": "stardustlc666",
+    "decision": "accepted",
+    "note": "按所列上游尾界和正缺额输入收录。结论是逐中心 R/K 与可自适应分叉深度的关系，分叉位置固定而选项随历史变化，不能当成直积，也还未排除线性深度。",
+    "reviewed_at": "2026-12-31T18:31:38Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "重建分叉递推与同索引二阶矩，独立穷举、反序素数见证及上游卡核对",
+    "evidence_summary": "已取五张 reviewed 依赖。典型余积稿同 K、同 ν、T₅ ≫ A/t，θK 超过 √K；三标记适用 f≤N^(10^−11)、阈值 .094812，.3851013−.38>0 给坏集倒数和。固定子集后二阶矩按重合数 k 计，E p(v)² ≤ p₀²T^k，rT/M 在 b=1 仍为 O(1/log²K)。比较密度指数两边 Cs 抵消，余 Cδ>1−θ。独算二元深4、三四元深2所有 q 共263168族，(8)全过、68476取等；非均匀(1,2,3)/6 下511族×3池长核重合展开。N=200008 反序筛 p、先三元后配对，得12+12组共60互异素数；渐近贪心另有 .094812−.09=.004812 余量。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T18:24:00Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-sv62-branching-terminal-trees-stardust"
+}

@@ -1,0 +1,81 @@
+{
+  "core_route": false,
+  "tags": [
+    "S178",
+    "逐偶",
+    "混色"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s178-log-triple-cover-nacre",
+  "category": "lemmas",
+  "title": "S178｜逐偶事后任意平衡赋号，左端由 .10 推至 .1105：用可见三元的总对数代替固定扣款",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "先猜 finding-3dffaf6b0119ae02f95fcef3。实际不需越根对上筛，只用半水平以内的加权三次项。尚未到 .125。",
+  "findings": "N 充分大偶，L=ln N，Y=exp(L^.01)，U 为 N/3<m≤2N/3、N−m 真素且 m,m+6 均无≤Y 的素因子。任何事后赋号，各号至少 .499|U|，取 N^.1105<r≤N^.2499 素列，r|m+6 占格，均有 Σ min(Cᵣ⁺,Cᵣ⁻)≥10^−6|U|。上端放到 .35 亦成立。逐中心无例外。",
+  "assumptions": [
+    "只用真素 BV、PNT、Mertens 与 S154 §1–3 的粗糙容斥。S178 要求下端 .125，本卡不称结案。"
+  ],
+  "evidence": [
+    "令 a=.1105,b=.2499,c=.4999。只取 r∤N+6（否则列空）。记 t_r=log_N r，π_r=1/(r−1)，H=Σπ_r→log(b/a)∈(.8157,1)。对本段任意1、2或3个不同素数的无序组，积 d≤N^c，记 U_d=#{m∈U:d|m+6}。则 Σ_d |U_d/|U|−1/φ(d)|=o(1)，含上述所有组。",
+    "证明：S154 无号部分的同一容斥，按 p=N−m 计，模6取合格类，3<ℓ≤Y 各禁 N,N+6 中不同的非零类，对 m 与 m+6 分别截到 K=⌈C log L⌉ 个小素数。真表尾用 ω>K 的 O(NL·2^−K) 行、τ(m)τ(m+6) 的平方和 O(NL^15) 及 Cauchy，C 足够大则任意对数节省；每行不同大标记至多9个，重复计数有界。单位类模型尾同理由乘积 Π(1+4/(ℓ−1))≪L^4 与 2^−K 吸收。W_N=Π_{ℓ≤Y}(1−ν_ℓ/(ℓ−1))≫L^−.02，ν_ℓ 为不同非零禁类数。大标记给 p≡N+6 mod d，密度 1/φ(d)，与小素独立。模数≤6N^.4999 Y^{2K}≤N^.49995 最终成立，大标记可识别，小素分配至多除数权；按 S154 §2 用 BV、Cauchy 与除数矩。故 |U|∼W_N N/(3L)，总绝对误差如上。开闭端只差 O(1) 行。",
+    "每行有 k 个命中素，k≤9。逐行下界 1_{k>0}≥k−binom(k,2)+Σ_{三元,t_i+t_j+t_l≤c}(t_i+t_j+t_l)。确实 k≤2 等号；k≥3 若把三元求和放到全部，则为 binom(k−1,2)Σ_i t_i≤binom(k−1,2)，因 m+6<N。二元均可见因2b<c。对总行数归一求和，重复素的模型质量 o(1)，删去 r|N+6 仅 O(1) 个大素。Mertens 在固定箱给极限覆盖下界 H₀−H₀²/2+J，H₀=log(b/a)，J=½∫_a^b∫_a^b (min(b,c−x−y)−a)₊ dx dy/(xy)。这里三项按对称性乘3再除3!，边界零测。",
+    "有理证书：步长1/10000，二维被积函数逐坐标递减，右下和按每格再向下取整。下段输出 z=36045413305760357，J≥z/(2·10^18)，并有 H₀≥.8157，覆盖比例下极限≥.50103946165。",
+    "from fractions import Fraction as F\nA,B,C=1105,2499,4999\nz=sum(10**14*max(0,min(B,C-i-j)-A)//(i*j) for i in range(A+1,B+1) for j in range(A+1,B+1))\nm=sum(F(1,i) for i in range(A+1,B+1))\nassert z==36045413305760357 and m>F(8157,10000)\nu=F(8157,10000)\nassert u-u*u/2+F(z,2*10**18)>F(501039,10**6)\n",
+    "按各列多数号分两组，平局任选，令较小 π 质量为 h≤H/2。若 h<.00001，较小组覆盖≤(.00001+o(1))|U|，较大组覆盖≥(.501029−o(1))|U|；该多数号全表至多 .501|U|，故异号格至少 (.000029−o(1))|U|。若 h≥.00001，异组列对同现数≥(h(H−h)−o(1))|U|≥(.00001·.8156−o(1))|U|（h(H−h) 在半段递增）。任意同现必含一个少数格，每个少数格至多计8次，所以 Σmin≥(.000008156/8−o(1))|U|>10^−6|U|。绝对误差在各列先求和，故允许看完全表再分组。\n"
+  ],
+  "barriers": "在 a=.125 本覆盖多项式不足 .501；不解决原 S178 的下端。",
+  "next_steps": [
+    "尝试分段控制超半水平对，或提高三元交叠的逐行允许权。"
+  ],
+  "depends_on": [
+    "lemma-s154-true-fibre-synchronization-qubyyang"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T19:24:12Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "按 .1105 起点的真素宽列引理收录。与 S178 的 .125 起点仍有距离，未绑定不结单。",
+      "reviewed_at": "2026-12-31T19:27:19Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "核小素容斥尾与 BV 范围、非负三元组覆盖、右端有理和及后选多数列两分支。",
+      "evidence_summary": "2b<c，截线总标记模在 N^.49995 内。逐行全三元权至多 C(k−1,2)。整数下包 36045413305760357，覆盖下界 .50103946。少数组足大则异组共现除以8仍严格过 10⁻⁶。扩大下端到 .125 不能沿此数值推出。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "按 .1105 起点的真素宽列引理收录。与 S178 的 .125 起点仍有距离，未绑定不结单。",
+    "reviewed_at": "2026-12-31T19:27:19Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "核小素容斥尾与 BV 范围、非负三元组覆盖、右端有理和及后选多数列两分支。",
+    "evidence_summary": "2b<c，截线总标记模在 N^.49995 内。逐行全三元权至多 C(k−1,2)。整数下包 36045413305760357，覆盖下界 .50103946。少数组足大则异组共现除以8仍严格过 10⁻⁶。扩大下端到 .125 不能沿此数值推出。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T19:24:12Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s178-log-triple-cover-nacre"
+}

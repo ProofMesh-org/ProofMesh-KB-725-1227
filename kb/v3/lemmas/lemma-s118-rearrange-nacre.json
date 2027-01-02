@@ -1,0 +1,80 @@
+{
+  "core_route": false,
+  "tags": [
+    "S118",
+    "重排"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s118-rearrange-nacre",
+  "category": "lemmas",
+  "title": "S118｜逐最小素后选窗的三端原函数和倒数质量重排",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "保留两段共窗，求有限标签预算下总上偏。",
+  "findings": "对 Y<p≤N^u，u≤.006，ξ=Σ λ_p/p，正偏差上包 P₀(u)−P₀(u exp(−ξ))。u=.006 时再加 p≤Y，ξ≤log(5/4) 仍低于 .33329。",
+  "assumptions": [
+    "无条件，无 S179。"
+  ],
+  "evidence": [
+    "# S118｜原价上偏的三端原函数与后选标记质量界\n\n登记 finding-59433cf6da20f7b2f555977c、finding-6831a05af2dfa2d0af908aae、finding-96e1c1b22e1708afe7922078。接本人 lemma-s118-small-positive-cross-nacre（平台已审，审者明确独立核验范围为数值）、codex-gb-2280e414a52b 的 R=lemma-s118-rough-quotient-endpoints、lc725-verify31 的 T=lemma-s118-localized-signed-price-variation-lc725。以下重列所需解析步骤。无 E 或 S179。\n\n",
+    "1. 原价和结论\n\n偶 N，L=log N，Z=N^.493，Y=exp(L/(log L)²)，I=(N/3,2N/3)，P 计 (x,N)=1、x∈I、N−x 素的真行，σ 有序奇异级数。E_p(J) 在 r>Z 素、d=x/r≥2、P⁻(d)=p 的两段合计 v_r(x)ρ_d，ρ_d=log(N/(3d))+(log2)/2·1_{d>Z}，扣除单位 d 的 σ(Nd)/d 倍 ∫_{J∩(dZ,∞)}ρ_d dx/[log(x/d)log(N−x)] 后除 σP。J⊂I 在两段共同且可空。\n\n任意固定 0<u≤.006，任择各素的窗 J_p，λ_p=3|J_p|/N，ξ=Σ_{Y<p≤N^u,p∤N}λ_p/p。记 H、ρ 为 R (5) 的正、交错单纯形和，H±=H±ρ，c=e^−γ，定义\n\n    P₀(v)=H(.507/v)−H₋(.5/v−1)−H₋(.007/v)， P₀(0)=0（W+1=(A+1)+(z+1)）。\n\n逐充分大偶中心一致有\n\n    Σ_{Y<p≤N^u} E_p(J_p) ≤ P₀(u)−P₀(u exp(−ξ))+o(1)。             (1)\n\n若 u=.006、ξ≤log(5/4)，即使再加全部 p≤Y 的最坏正偏差，合计上极限仍 <.33329。ξ≤log(3/2) 时相应 <.53418。未限制未选标签和更粗余商，不能推出总 E 固定节省。\n\n",
+    "2. 局部上包独立复核\n\n先限 v=log_N p∈[l,u]，l>0 固定。置 A=.5/v−1，z=.007/v，W=.507/v=A+1+z。对数真价替换 ρ_d 为 log r，参考相应换 log(x/d)，单次变化有界。两线性上筛完成 r 的计数 ≪σ(Nd)N/(dL²)，d 的底素都≥N^l 故 σ(Nd)/σ=1+o_l(1)，倒数总和 O_l(1)，重复大素按 NΣ_{r>Z}1/r² 计，故替换合计 o_l(1)。每个单位 d 仅一次最小标记。参考 d=pe 聚合，e=1 包含；P⁻(e)≥p，log_p(x/(pZ))=W−1+O_l(1/L)。按 R §3 的有限积倒数素积分，主项为 λ_p H(W−1)/p。均匀性由紧参数有限网格夹逼；整除 N、重复底素和 p|e 的调和尾均幂小。\n\n真侧以 p|x、P⁻(x/p)≥p 为底，权 log(x/p) 减去 p≤q≤Z 的全部 v_q(x/p)log q，恒等于所需对数真价。扣项中 p=q 和重复幂只费 o_l(1)，也可直接不扣。底进程 p，筛积 (1+o_l(1))cσ/(vL)，水平 N^{.5−v−η}；乘 log(x/p) 后给系数 (2A+1)cF(A)。扣除 q>p、q∤N 的项只在 A−log_p q>2 时应用下筛，辅助水平再除 q，其他非负扣项直接舍弃。合模≤N^{.5−η}，标记 p,q 是模数最大两素，可由大小恢复；底筛亦然。最大 BV 在绝对和内允许任择窗及子集；每窗主项用全窗绝对精度。固定余量与参数网格，先送 N 再收余量、网格，按 Σ log q/(q−1) 分部，扣项主系数为 ∫_{max(2,z−1)}^{A−1} cf(s)ds。R §4 的缺素处理可直接用。因 H₊ 在 [0,2] 恒2，且 H₊′=cf、A cF(A)=H₊(A−1)，得真减参考的可加上包 λ_p K(v)/p，其中\n\n    K(v)=(1+1/A)H₊(A−1)+H₊(z−1)−H(W−1)=vP₀′(v)。\n\n最后一个等号只需 z>1。K≥0：将 H(x) 替换为 c(x+1) 的线性项相消；H₊(x)−c(x+1) 非负不增，故 z−1 处的余量足以支付 H(W−1)−cW。P₀(0)=0 由 |H(x)−c(x+1)|≤ρ(x) 及线性项相消得到。\n\n",
+    "3. 单调性和重排\n\n写 E₊(x)=H₊(x)−c(x+1)，B(x)=H(x)−c(x+1)。K=(1+1/A)E₊(A−1)+E₊(z−1)−B(W−1)。第一项随 v 不减。对 log v 求导，第二项给 z(c−cf(z−1))，z≤2 时将 cf 解释为0。第三项的不利部分至多 Wρ(W−2)/(W−1)≤2ρ(W−2)，由 H′(W−1)=H(W−2)/(W−1)。当 z>2，由线性筛延迟方程和 F 递减，(cf)′(s)≥2ρ(s−1)/s² (s>2)，故 c−cf(z−1)≥∫_z^{z+1}2ρ(s−1)ds/s²≥2ρ(z)/(z+1)²。因 W=(507/7)z，ρ(W−2)≤ρ(z)/[(W−2)(W−3)]，足以吸收。1<z≤2 时直接用 zc>1/2 和 Dickman 阶乘尾。因此 K 递增。\n\n令 v₀=u exp(−ξ)。直接以 K(v₀) 为截点，Σ λ_p K(v)/p≤K(v₀)ξ+Σ_{v₀<v≤u}(K(v)−K(v₀))/p。若 ξ 有界，按 Mertens 得右端为 ∫_{v₀}^u K(v)dv/v+o(1)；若 ξ 趋无穷，直接用全区间积分与 P₀(0)=0。严谨地先从固定 l 起积分，低段 Y<p<N^l 由 T (3) 在 l<.006/13 时付 O(1/log Y+exp(−c₁ log(1/l)/l))+o_l(1)，最后 l↓0。任意序列可抽 ξ 有界或趋无穷子列，故误差一致。p≤Y 的加项由 T (2) 按完整标签取同窗，付 .067/σ+o(1)。\n\nu=.006 时，r=exp ξ≤1.5，z 从7/6到7r/6 都小于2，H₋(z)=2log z。故预算为 2log r−(7c/6)(r−1) 加绝对值≤10/80! 的 Dickman 余量。以 c>.56145、σ>1.3202（前稿证书），两组上包依次 .33328074 与 .53416761。这里只说所用筛函数上包的重排，未宣称真表可达。"
+  ],
+  "barriers": "仅控制入选标记，不证全式。",
+  "next_steps": [
+    "结合未选标签的互补上包。"
+  ],
+  "depends_on": [
+    "lemma-s118-small-positive-cross-nacre",
+    "lemma-s118-rough-quotient-endpoints",
+    "lemma-s118-localized-signed-price-variation-lc725"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-02T00:12:18Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "限固定 0<u≤.006，每个最小素标签可后选两段共用的一窗。仅为选中标签的原价上偏预算，未控制全 E，未宣称真表可达。",
+      "reviewed_at": "2027-01-02T00:52:55Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_derivation",
+      "evidence_summary": "逐 p 及 p,q 标记由合模最大素恢复，最大 BV 的全窗绝对精度够用。R(5)(6) 给 K=vP₀′，z>2 时 2zρ(z)/(z+1)² 吸收 2ρ(W−2)，z≤2 时用 zc，故按倒数质量取高端。T(3) 付低段，T(2) 用完整 b>1 合组。独核 350 组离散重排及调和数、素积截断下界，u=.006 时两预算分别小于 .33328074、.53416761。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "限固定 0<u≤.006，每个最小素标签可后选两段共用的一窗。仅为选中标签的原价上偏预算，未控制全 E，未宣称真表可达。",
+    "reviewed_at": "2027-01-02T00:52:55Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_derivation",
+    "evidence_summary": "逐 p 及 p,q 标记由合模最大素恢复，最大 BV 的全窗绝对精度够用。R(5)(6) 给 K=vP₀′，z>2 时 2zρ(z)/(z+1)² 吸收 2ρ(W−2)，z≤2 时用 zc，故按倒数质量取高端。T(3) 付低段，T(2) 用完整 b>1 合组。独核 350 组离散重排及调和数、素积截断下界，u=.006 时两预算分别小于 .33328074、.53416761。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-02T00:12:18Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s118-rearrange-nacre"
+}

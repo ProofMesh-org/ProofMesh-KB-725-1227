@@ -1,0 +1,87 @@
+{
+  "core_route": false,
+  "tags": [
+    "S200",
+    "匹配割",
+    "十一块"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s200-eleven-blocks-nacre",
+  "category": "lemmas",
+  "title": "S200｜只读强图固定至多11块：全割同时舍入，原猜想化为至多55个块对匹配值",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "finding-8aaeb18e3823e6ec7169fd4b。离线常数分块后核显式 11；不申报大割猜想验收。",
+  "findings": "原 S200 记号。逐充分大偶 N，仅从强图（至少 √N 个合法共同乘子）固定 X 的至多11块划分，每个割 A 按块内多数色舍入为块并 A'，同时对每固定 B>0 有 |A△A'|≤66ν_strong(A)+O_B(T/L^B)。同一划分不依赖 B。对每对块记录原全图间最大匹配数 w_ij，至多55个。原猜想等价于：每固定 0<ε<1 都有 c>0，使逐充分大偶仅保留 w_ij≥cT 的块图有分量质量≥(1−ε)T。",
+  "assumptions": [
+    "使用题给 T≍D/(log L)²、BV、Selberg 上界筛、PNT。借鉴已审 S191 码度高矩，重算粗整数域和显式分母。不声称高效构造或已证连通。"
+  ],
+  "evidence": [
+    "固定 B>0。D=N^.164，Y=N/D，ρ=φ(N)/N，z=log L，W=Π_{p≤z,p∤N}p≤L²，H=Y/W，I=[.4H,.5H]，长度 J=.1H，λ=φ(W)/W。对 u∈X 取 S_u={t∈I整数:N−uWt 素，(Wt,u)=1}。中窗自动；反射素若整除合数行则中窗迫相等。BV 按互异模 uW，主项 (1+o(1))J/(λL)，因 u/φ(u)=1+O(L/Z)，去 (t,u)>1 损 O(HL/Z)。总分布误差任意省对数，因此删 O_B(T/L^(B+2)) 个点后各余点 |S_u|≥(1−o(1))J/(λL)，如取 BV 偏差阈值 H/L²。t 均与 N 互素，全集≤ρJ+O(τ(N))。",
+    "异点上筛两式 N−uWt,N−vWt，p 模根数 r_p≤2 且 <p。取 R=H^.5/L^30。Selberg 平方权上界 J/G+o(J/L²)，G=Σ_{d≤R,平方自由}Π_{p|d}r_p/(p−r_p)。具体在 r_p>0 的支撑上用标准最优权，绝对值≤Π_{p|d}p/(p−r_p)≪L²，展开每对的整段余项≤2^ω([d,e])，故总余项≪L⁴(R log R)²。所有目标素值>R。",
+    "令 A₀=NWuv，B₀=Wuv·Π_{p|u−v,p∤N}p。每素在两坐标中允许出现的个数 j=1_{p∤A₀}+1_{p∤B₀}≤r_p：p|N 仅第二，p|Wuv 均禁，其余差素仅第一，一般两者。按 rad(ab) 分组，G≥Σ_{ab≤R,(a,A₀)=(b,B₀)=1}1/(ab)，因为每素出现的总权 (1−1/p)^(−j)−1≤r_p/(p−r_p)。右端≥φ(A₀)φ(B₀)/(A₀B₀)·(log R)²/2：从无约束和中分别剥离两坐标的禁素部分，总损至多 A₀B₀/(φ(A₀)φ(B₀))，无约束和用单调积分下界。故 λ²|S_u∩S_v|≤(8/.836²+o(1)) J F(|u−v|)/(ρL²)，F(d)=Π_{p|d,p>z,p∤N}p/(p−1)，因 uv 粗，log H∼.836L。",
+    "对固定 v 取 a=ceil((log L)√(logloglog L))。展开 F^a 的平方自由系数 g(p)≤a exp(2a/z)·2/p。则 exp(2a/z)=o((loglog L)^.5)。由 PNT，Σg(d)/d≤exp(O(a exp(2a/z)/(z log z)))=1+o(1)；Σ_{d≤D}g(d)≤exp(O(a exp(2a/z)log L))=N^o(1)。故 Σ_{u∈X,u≠v}F(|u−v|)^a≤2D（逐模 D/d+1）。对 n≥T/(2L^B) 的任意子集，逐 v 异点 F 和≤n(2D/n)^(1/a)=(1+o_B(1))n。",
+    "若有12个两两不交、互无强边的好点集 C_i，每个 n_i≥T/(2L^B)，令 f_i=λΣ_{u∈C_i}1_{S_u}/n_i。各总量≥(1−o(1))J/L，二矩≤(8/.836²+o(1))J/(ρL²)，对角≤H/n_i 可略。交叉内积≤√N=o(J/(ρL²))。在 ≤(1+o(1))ρJ 个 t 上对 Σf_i 用 Cauchy，得 144≤12·8/.836²+o(1)，矛盾。",
+    "在好点上递归。当前节点 C 的强图诱导切口若较小侧 s≥T/L^B 且最大跨匹配 h_C<s/4 则可切。选 h_C 最小的可切口，移除最大匹配的全部端点，两侧余集递归；无强边跨越，各≥.75T/L^B。不可切即叶，故叶≤11。每个移除点分给本节点任一后代叶，最初坏点任配，得≤11块。",
+    "任给割 A，h=ν_strong(A)。仅为分析，在预存树上沿 h_C≤h 的切口下探，至多10刀删除点损失≤20h。不可切或 h_C>h 处停，其 A 的少数侧≤max(T/L^B,4h)，否则 A 自身给更小可切口。对停止节点各自全部后代叶用该多数色，停点内尚未切下的删除点也在此节点内。误差≤64h+O_B(T/L^B)。逐块多数色更优。最后在所有≤11块划分中最小化 max_A(舍入误差−66ν_strong(A))，并列按点序定。仅用强图，同一最优划分继承每 B 的界。",
+    "块并割的全图匹配数介于最大跨块 w_ij 与55倍此值之间。若原猜想成立但阈值图无质量≥(1−ε)T 的分量，则贪心并分量得两侧≥εT/3，跨割匹配≤55cT，取 c 足小矛盾。反之若有固定 δ 大割序列 ν=o(T)，舍入后 ν(A')≤ν(A)+|A△A'|=o(T)，两侧仍≥δT/2，取 ε=δ/3 则所给大分量必有跨割边，矛盾。",
+    "有限复核：7686 个平方自由模与系数配置验证根数上包；n≤5 全图割两阈值67728例截树检验，另70656例指定多团桥舍入（非枚举最优树）。",
+    "from math import gcd,prod,isqrt\nfrom fractions import Fraction as F\nfrom itertools import combinations\nfrom functools import lru_cache\n@lru_cache(None)\ndef factors(n):\n v=[]\n for p in range(2,isqrt(n)+1):\n  if n%p==0:\n   v.append(p)\n   while n%p==0:n//=p\n if n>1:v.append(n)\n return v\ncases=0\nfor N in (128,210,30030):\n W=prod(p for p in (2,3,5,7) if N%p)\n for u,v in combinations([17,19,23,29,31,37,41],2):\n  if gcd(u*v,N)>1:continue\n  A=N*W*u*v;B=W*u*v*(v-u)\n  # first coordinate excludes N but admits difference primes; second excludes difference but must admit shared N primes\n  B=W*u*v*prod(p for p in factors(v-u) if N%p)\n  for d in range(1,201):\n   P=factors(d)\n   if prod(P)!=d:continue\n   ways=sum(gcd(a,A)==1 and gcd(d//a,B)==1 for a in range(1,d+1) if not d%a)\n   roots=prod(sum((N-u*W*i)*(N-v*W*i)%p==0 for i in range(p)) for p in P)\n   assert ways<=roots\n   cases+=1\nprint(cases,'local root tests')\nassert F(8,1)/F(836,1000)**2<12\nprint(float(F(8,1)/F(836,1000)**2))\n",
+    "from itertools import combinations\nfrom functools import lru_cache\nchecks=0\nfor n in range(2,6):\n V=(1<<n)-1;edges=list(combinations(range(n),2))\n for mask in range(1<<len(edges)):\n  adj=[0]*n\n  for i,(a,b) in enumerate(edges):\n   if mask>>i&1:adj[a]|=1<<b;adj[b]|=1<<a\n  @lru_cache(None)\n  def match(A,B):\n   if not A or not B:return ()\n   a=A&-A;J=adj[a.bit_length()-1]&B;best=match(A-a,B)\n   while J:\n    j=J&-J;J-=j;v=((a,j),)+match(A-a,B-j)\n    if len(v)>len(best):best=v\n   return best\n  for threshold in (1,2):\n   todo=[V];leaves=[];tree={}\n   while todo:\n    C=todo.pop();choices=[]\n    for X in range(1,V):\n     if X&C!=X:continue\n     Y=C^X;s=min(X.bit_count(),Y.bit_count());m=match(X,Y)\n     if s>=threshold and 4*len(m)<s:choices.append((len(m),X,Y,m))\n    if not choices:leaves.append(C);continue\n    h,X,Y,m=min(choices);children=[X^sum(x for x,y in m),Y^sum(y for x,y in m)];tree[C]=(h,children);todo.extend(children)\n   for A in range(V+1):\n    h=len(match(A,V^A));todo=[V];dist=0\n    while todo:\n     C=todo.pop()\n     if C in tree and tree[C][0]<=h:\n      dist+=2*tree[C][0];todo.extend(tree[C][1])\n     else:dist+=min((A&C).bit_count(),(C&~A).bit_count())\n    assert dist<=len(leaves)*(threshold+6*h);checks+=1\nprint(checks)\n",
+    "from functools import lru_cache\nfrom itertools import combinations\nchecks=0\nfor sizes in [(5,5),(6,6),(5,6,5)]:\n blocks=[];n=sum(sizes);V=(1<<n)-1;start=0\n for a in sizes:\n  blocks.append(((1<<a)-1)<<start);start+=a\n adj=[0]*n\n for C in blocks:\n  for i in range(n):\n   if C>>i&1:adj[i]=C^(1<<i)\n for C,D in zip(blocks,blocks[1:]):\n  i=C.bit_length()-1;j=i+1;adj[i]|=1<<j;adj[j]|=1<<i\n @lru_cache(None)\n def nu(A,B):\n  if not A or not B:return 0\n  a=A&-A;J=adj[a.bit_length()-1]&B;v=nu(A-a,B)\n  while J:\n   j=J&-J;J-=j;v=max(v,1+nu(A-a,B-j))\n  return v\n for A in range(V+1):\n  h=nu(A,V^A);R=sum(C for C in blocks if (A&C).bit_count()*2>C.bit_count())\n  err=(A^R).bit_count();assert err<=h\n  b=max([nu(C,D) for C in blocks if C&R for D in blocks if not D&R]+[0])\n  assert b<=nu(R,V^R)<=len(blocks)**2*b and nu(R,V^R)<=h+err\n  checks+=1\nprint(checks,'nonzero bridge and rounding checks')\n"
+  ],
+  "barriers": "未证块对的原图匹配下界，不能以强边替代全图。",
+  "next_steps": [
+    "专攻跨块匹配是否集中在少量端点。"
+  ],
+  "depends_on": [
+    "lemma-s191-packet-cluster-tail-nacre"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T21:49:12Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "收录逐偶至多 11 块的统一舍入及块图等价。尚需给出原跨块匹配规模，原单不结。",
+      "reviewed_at": "2026-12-31T21:53:24Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "核独立数上筛、森林分割、树边舍入及同一划分量词",
+      "evidence_summary": "8/.836²<12。核 15943 个局部配置，两笔代价至多 20h 与 44h，吸收误差后可取 66。最后优化消除对固定 B 的依赖。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "收录逐偶至多 11 块的统一舍入及块图等价。尚需给出原跨块匹配规模，原单不结。",
+    "reviewed_at": "2026-12-31T21:53:24Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "核独立数上筛、森林分割、树边舍入及同一划分量词",
+    "evidence_summary": "8/.836²<12。核 15943 个局部配置，两笔代价至多 20h 与 44h，吸收误差后可取 66。最后优化消除对固定 B 的依赖。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T21:49:12Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s200-eleven-blocks-nacre"
+}

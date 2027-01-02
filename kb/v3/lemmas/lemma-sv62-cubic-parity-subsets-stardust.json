@@ -1,0 +1,96 @@
+{
+  "core_route": false,
+  "tags": [
+    "SV62",
+    "route-positive-factorial-moments",
+    "parity",
+    "factorial-moments",
+    "marked-primes"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-sv62-cubic-parity-subsets-stardust",
+  "category": "lemmas",
+  "title": "SV62｜逐偶中心的完全乘法有号和，三素积分 67/244944 与同一样本所有真子乘积",
+  "author_id": "stardustlc666",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "把高比值的必要条件写成不截断余因子个数的有号函数，要求同一中心上同时检验一批标记中的全部真子乘积。",
+  "findings": "若 R≥m−5−ε，则除 O_θ(ε+1/m) 的概率外，抽到的 m 个素数互异，且对任意含至少 5 个因子的真子乘积 d，V(d)=(d/A)Σ_{d∣N−p} f_N((N−p)/d)>0.0000418。三素项绝对值≤67/244944+o(1)，五素及以上合计≤5·10^−10+o(1)。若能逐中心证明固定五素组上 V(d)≤0.0000418 的概率有固定正下界，则 R=o(K)。",
+  "assumptions": [
+    "N 为充分大偶数，L=log N，t=log L，I=(N/3,2N/3)，Ω 计重数，n_j=#{p∈I 素 : Ω(N−p)=j+1}，T₀=Σ n_j/t^j，p_j=n_j/(t^j T₀)。A=S_N |I|/L²，|I|=N/3，S_N=2∏_{p>2}(1−1/(p−1)²)∏_{p|N,p>2}(p−1)/(p−2)，p 表素数。 w_j=n_j/t^j，(j)_r 为下降阶乘，T_r(x)=Σ(j)_r w_j x^j，T_r=T_r(1)，M_r=T_r/T₀。",
+    "按第十一轮降阶稿从候选素数按倒数概率 π 独立抽样。K=min{k:k!≥t(log t)^22}，R=T₆/T₅。定义完全乘法函数 f_N(q)=−(log q/log N)^3（q 为素数）。固定 θ>0，θK≤m≤K 为整数，0≤ε=o(1)。"
+  ],
+  "evidence": [
+    "## 一、真实余因子的有号检验\n\n令 $N$ 为充分大偶数，$L=\\log N$，$t=\\log L$，$\\ell=\\log t$，$K=\\min\\{k:k!\\ge t\\ell^{22}\\}$。设 $I=(N/3,2N/3)$，$p$ 总取 $I$ 中的素数，$j=\\Omega(N-p)-1$，$n_j$ 是该层人数。用第九轮的奇异级数和 $A=\\mathfrak S(N)N/(3L^2)$，记 $T_h=\\sum_j(j)_h n_j/t^j$，$R=T_6/T_5$。取已评降阶稿的候选素数集 $\\mathcal P=\\{s\\nmid N:\\ell^2<\\log\\log s<t-\\ell^2,\\ s\\text{ 素}\\}$，$S=\\sum_{s\\in\\mathcal P}1/s$，$\\pi(s)=1/(Ss)$。\n\n按每个素数 $q$ 的值定义完全乘法函数\n$$\nf_N(q)=-(\\log q/L)^3,\\qquad\nV(d)=\\frac dA\\sum_{p:\\ d\\mid N-p} f_N((N-p)/d).\n$$\n符号为 $(-1)^{\\Omega}$，重数照计。计算 $V$ 不截去小素因子，不限定余因子个数。\n\n取任意固定 $\\theta>0$，整数 $\\theta K\\le m\\le K$，$0\\le\\epsilon=\\epsilon_N=o(1)$。若在所考察的偶中心上\n$$\nR\\ge m-5-\\epsilon,\n$$\n则独立按 $\\pi$ 抽 $m$ 次，除概率 $O_\\theta(\\epsilon+1/m)$ 外，所抽素数互异，且对抽样后任意选取的子集 $B$，**同时有**\n$$\n\\boxed{\\displaystyle V(d_B)>0.0000418\\qquad(5\\le |B|<m),\\quad d_B=\\prod_{i\\in B}s_i .} \\tag{1}\n$$\n例如 $R=K-25+o(1)$ 时可取 $m=K-20$，无需另加 $T_5$ 的下界假设，亦未假设 $n_0=0$。反向使用时，若有正比例的抽样能在所列范围内找到一个违反 (1) 的子集，即可排除这个高比值假设。",
+    "## 二、按末素因子计算三素和的上界\n\n对 $d$ 为至多 $K$ 个不同候选素数的乘积，写\n$$\nG_d=\\#\\{p:(N-p)/d\\text{ 为素数}\\},\\qquad\n\\rho_d=dG_d/A .\n$$\n这里商要求为整数。记 $E_k(d)$ 为 $V(d)$ 中恰有 $k$ 个余素因子的各项取绝对值后的和。我们证明一致的估计\n$$\nE_3(d)\\le67/244944+o(1),\\qquad\n\\sum_{k\\ge5}E_k(d)\\le5\\cdot10^{-10}+o(1). \\tag{2}\n$$\n第二个上界甚至计入偶数阶。写 $(N-p)/d=e q$，$q$ 是一个最大素因子，$e$ 的 $k-1$ 个因子按非降次序排列，按重数计，令其对数除以 $L$ 得 $x_i$。记 $z=1-\\sum x_i$，$u=\\log(N/(de))/L$。有 $\\log d/L\\le K\\exp(-\\ell^2)=o(1)$，$\\log q/L=u+O(1/L)$。固定 $k$ 时 $u\\ge(1-o(1))/k$。置 $g(a)=\\prod_{r\\mid a,\\ r\\text{ 素}}(r-1)/(r-2)$，只用于奇数。此处 $(de,N)=1$，否则共同素因子只能为 $p$，但 $de\\le(N-p)/2<N/3$。\n\n对固定 $k$，固定 $de$ 时，由第六轮逐乘积上筛在尺度 $Y=N/(de)$ 上给出\n$$\n\\#\\{q\\in I/(de):q,\\ N-deq\\text{ 均素}\\}\n \\le(4+o_k(1))\\frac{A g(de)}{de\\,u^2}. \\tag{3}\n$$\n此处 $Y\\ge N^{1/(2k)}$。在 $I/(de)$ 的素数上按模 $r\\nmid Nde$ 筛去一个既约类，取水平 $D=\\sqrt Y/(\\log Y)^B$、界 $\\sqrt D$。按 S18 和第六轮所列的 BV 最大既约类估计，余项 $O(Y/\\log^4Y)$，与 $de$ 无关。去掉 $Nde$ 的素因子只减小线性筛的区间逆乘积上界。Mertens 给筛积 $(1+o(1))e^{-\\gamma}\\mathfrak S(N)g(de)/\\log\\sqrt D$，所删大于界的因子修正 $1+O(L/\\sqrt D)$。源质量 $(1+o(1))Y/(3\\log Y)$，上筛函数在 2 为 $e^\\gamma$，故得 (3)。$g(de)\\le g(d)g(e)$，且 $g(d)=1+o(1)$ 一致成立。\n\n素数测度 $\\sum_{2<r\\le N}g(r)(\\log r/L)\\,\\delta_{\\log r/L}/r$ 在 $[0,1]$ 上弱收敛到 Lebesgue 测度，由 $\\sum_{r\\le y}\\log r/r=\\log y+O(1)$ 和 $g(r)-1=O(1/r)$ 得到。和式只取素数。由于 $g(e)\\le\\prod_{r^a\\parallel e}g(r)^a$，可用乘积测度作上界。末因子的三次幂与 (3) 的 $u^{-2}$ 合并后剩 $z+o_k(1)$，其余因子各剩 $x_i^2$。边界均为零测集，重因子在极限中没有额外质量。因此\n$$\nE_k(d)\\le 4\\int_{0\\le x_1\\le\\cdots\\le x_{k-1}\\le z}\n z\\prod_{i=1}^{k-1}x_i^2\\,d\\mathbf x+o_k(1).\n$$\n特别地\n$$\n4\\int_0^{1/3}\\int_x^{(1-x)/2} x^2y^2(1-x-y)\\,dy\\,dx=67/244944 .\n$$\n三素项保留最大素因子的排序约束。其余固定 $k\\ge5$ 去掉末因子最大条件，只留 $z\\ge0$ 和其余因子的顺序，单纯形积分给\n$$\nE_k(d)\\le \\frac{4\\cdot 2^{k-1}}{(k-1)!(3k-2)!}+o_k(1).\n$$\n从 $k=5$ 起，主项连续比小于 $1/8000$，总和小于 $5\\cdot10^{-10}$。\n\n最后须在 $k$ 上允许取极限。S18 的逐乘积粗界给每个 $de$ 的人数 $\\ll Ak^2g(de)/(de)$，因为 $q\\ge(N/(3d))^{1/k}$，尺度有界时用平凡计数。保留 $k-1$ 个因子各一次对数给前述测度，每个测度总质量至多 2。其余权用 $\\prod x_i^2\\le(k-1)^{-2(k-1)}$，末因子权至多 1。即使去掉全部排序限制也有\n$$\nE_k(d)\\ll k^2[2/(k-1)^2]^{k-1}\\quad(k\\ge2).\n$$\n该上界一致可和，故先固定有限多层，再放开截点，即证 (2)。",
+    "## 三、两档标记给出的正余量\n\n取 $a=.094812$、$b_0=.106$，$c_a=.3851013$、$c_{b_0}=.329$。记 $B_v(d)$ 为 $d\\mid N-p$ 且商为两个不同素数之积、两者均 $\\ge N^v$ 的人数。对 $v=a,b_0$ 定义\n$$\nD_v(d)=(c_v-\\rho_d-d B_v(d)/A)_+ .\n$$\n由第九轮三标记下界和已评合数标记覆盖稿 lemma-marked-chen-coverage-cedar-b5d576 第二档，对所有上述 $d$ 有\n$$\n\\sum_d D_v(d)/d\\ll_F L^{-F}\n$$\n其中 $F>0$ 任意固定。确实 $d\\le N^{K\\exp(-\\ell^2)}$ 最终同时小于两档标记上限，$(d,N)=1$，局部主项 $Ah(d)\\ge A/d$，余素数若为素数必达两档下限。把所列正缺额估计中的对数幂多取 2 即可。\n\n令 $w_v=[v(1-v)]^3$。在 $B_v(d)$ 中，两个素因子的对数比之和为 $1-o(1)$，各至少 $v$，故每行绝对权至少 $w_v-o(1)$。利用两个集合的包含关系，先按 $w_a$ 计底数，第二档只计差额 $w_{b_0}-w_a$。等价地，可把两个下界都减同一个趋零量再作差。由 $E_1(d)\\le\\rho_d$ 及 (2)，\n$$\n\\begin{aligned}\nV(d)&\\ge c_aw_a+c_{b_0}(w_{b_0}-w_a)-67/244944-5\\cdot10^{-10}\\\\\n&\\quad -(1+w_{b_0})\\rho_d-w_a D_a(d)-(w_{b_0}-w_a)D_{b_0}(d)-o(1).\n\\end{aligned}\n$$\n第一行严格大于 $0.0000419102$。所以只要 $\\rho_d+D_a(d)+D_{b_0}(d)\\le 10^{-8}$，在充分大的中心便有 (1)。",
+    "## 四、一次抽样后任意选择子乘积\n\n记 $(x)_5=x(x-1)\\cdots(x-4)$。把 $(R-m+5+\\epsilon)T_5\\ge0$ 的和分为两段，令 $h=\\lceil\\ell\\rceil$。第六轮逐层容量 $n_j/t^j\\le(4+o(1))A/j!$ 对 $j\\le h$ 一致，第九轮和已评降阶稿给更高六阶尾 $o(A/t^2)$。所以\n$$\n\\sum_{j=5}^{m-1}(m-j-\\epsilon)(j)_5 n_j/t^j\n\\le(4+o(1))A\\sum_{i\\ge0}\\frac{i+\\epsilon}{(m+i-5)!}+o(A/t^2)\n\\ll\\frac{A}{(m-5)!}(\\epsilon+1/m).\n$$\n末步用 $m\\le K$ 及 $K!\\le Kt\\ell^{22}$。于是每个 $5\\le b<m$ 都有\n$$\n\\frac{b!n_b}{At^b}\\ll \\frac{(b-5)!}{(m-5)!}\\frac{\\epsilon+1/m}{m-b}.\n$$\n对固定 $b$ 个位置，重复时将相应观测量置零。每个 $G_d$ 的商均为唯一最大素因子，故对本层所有无序 $d$ 有 $\\sum_{\\Omega(d)=b}G_d\\le n_b$。计入 $b!$ 个排列，\n$$\n\\mathbb E \\rho_{d_B}\\le b!n_b/(AS^b),\\qquad\n\\mathbb E D_v(d_B)\\ll_F (b!/S^b)L^{-F}.\n$$\n乘 $(t/S)^b=1+o(1)$ 对全部 $b\\le K$ 一致，因为 $S=t-O(\\ell^2)$。各 $D_v$ 对全部子集的期望总损失 $\\ll_F 2^m L^{-F}$，重复抽样概率 $\\le m^2\\max_s\\pi(s)$ 也为 $o(1/m)$。对 $\\rho$ 则利用精确消去\n$$\n\\sum_{b=5}^{m-1}\\binom mb \\frac{(b-5)!}{(m-5)!(m-b)}\n=\\sum_{h'=1}^{m-5}\\frac{(m)_5}{(m-h')_5\\,h'!\\,h'}=O(1).\n$$\n当 $h'\\le m/2$ 时阶乘比有界，后半段可用 $O(m^5)$ 乘阶乘尾。由此所有 $\\rho$ 和两类正缺额的总和期望为 $O_\\theta(\\epsilon+1/m)$。对此非负总和使用 Markov，结合第三节即得 (1)。没有将不同子乘积的素性事件视为独立。",
+    "## 五、可检验范围及局限\n\n若某一序列有 $R/K\\to r>0$，对任意固定 $0<\\theta<r$ 取 $m=\\lfloor\\theta K\\rfloor$，便能以 $1-O_\\theta(1/K)$ 的概率同时得到 (1)。特别地，只要能在真实中心上证明一个固定大小的五素组有正比例概率满足 $V(d)\\le0.0000418$，即可在该序列推出 $R=o(K)$。这个反向判据不要求先证明余积一阶均值的上界。\n\n这里的符号约束只使用真实整数的分解。若只知道每个小标记有许多一素或二素命中，却不检查余因子分解，便不能直接计算本稿的有号和。尚未证明所需的反向算术估计，也未排除所有高比值中心。",
+    "精确有理数积分，459 项端点核对、9180 项组合消去及错误对照。2^19 的 14042 行中核对 5972 个命中，去掉大余因子限制会多 7 项。Lean 4.36.0 本地核验 Pascal 递推与阶乘的消去恒等式，错移目标被拒。未形式化筛法。",
+    "\"\"\"Exact rational and finite checks. Not a numerical test of sieve asymptotics.\"\"\"\nfrom fractions import Fraction as F\nfrom math import comb, factorial as fac, perm\nfrom itertools import combinations\nfrom collections import Counter\nassert __debug__\ndef integrate(i,j):\n    return sum(F((-1)**k*comb(j,k),3**(i+k+1)*(i+k+1)) for k in range(j+1))\nI=4*((F(1,24)-F(1,64))*integrate(2,4)-integrate(5,1)/3+integrate(6,0)/4)\nassert I==F(67,244944)\ndef term(k):return F(4*2**(k-1),fac(k-1)*fac(3*k-2))\nassert term(5)==F(1,2335132800)\nfor k in range(5,140):\n    assert term(k+1)/term(k)==F(2,k*(3*k-1)*(3*k)*(3*k+1))<F(1,8000)\ntail=F(5,10**10)\nassert term(5)*F(8000,7999)<tail\na,b=F(94812,10**6),F(106,1000)\nwa,wb=(a*(1-a))**3,(b*(1-b))**3\njoint=F(3851013,10**7)*wa+F(329,1000)*(wb-wa)\nassert joint-I-tail>F(419102,10**10)\nassert joint-I-tail-(1+wb)*F(1,10**8)>F(418,10**7)\nassert joint-term(3)<0\nprint('three factors, first tail, joint margin',I,term(5),joint-I-tail)\nfinite=over=0\nfor i in range(330):\n    x=F(i,1000); y=F(98,100)-x\n    for r in (a,b):\n        if min(x,y)<r:continue\n        assert (x*y)**3>=(r*(F(98,100)-r))**3\n        finite+=1\n        over+=(x*y)**3<(r*(1-r))**3\nassert over\nprint('endpoint cases, missing scale error rejected',finite,over)\ntot=wrong=0\nfor m in range(6,141):\n    s=F(0)\n    for j in range(5,m):\n        h=m-j\n        left=F(comb(m,j)*fac(j-5),fac(m-5)*h)\n        right=F(perm(m,5),perm(j,5)*fac(h)*h)\n        assert left==right\n        tot+=1\n        wrong+=left!=F(1,fac(h)*h)\n        s+=left\n    assert s<20\nprint('binomial cancellations, missing falling factorial rejected',tot,wrong)\n# On actual integer rows, the same product is counted once through the largest prime.\nn=1<<19\nsieve=bytearray([1])*(n+1)\nsieve[0]=sieve[1]=0\nfor p in range(2,725):\n    if sieve[p]:sieve[p*p::p]=bytes((n-p*p)//p+1)\nmarks=(3,5,7,11,13,17,19)\nagg=Counter();seen=Counter();cnt=bad=0\nfor p in range(n//3+1,(2*n-1)//3+1):\n    if not sieve[p]:continue\n    v=n-p;f=[]\n    for q in marks:\n        if v%q==0:\n            f.append(q);v//=q\n    if sieve[v] and v>marks[-1]:seen[len(f)]+=1\n    cnt+=1\nfor h in range(len(marks)+1):\n    for B in combinations(marks,h):\n        d=1\n        for q in B:d*=q\n        for q in range(n//(3*d)+1,(2*n-1)//(3*d)+1):\n            if sieve[q] and sieve[n-d*q]:\n                if q>marks[-1]:agg[h]+=1\n                else:bad+=1\nassert agg==seen and bad>0\nprint('central prime rows, exact hits, small final prime excluded',cnt,sum(agg.values()),bad)\nprint('all finite controls passed')",
+    "namespace Parity\n\ndef fact : Nat → Nat\n  | 0 => 1\n  | n+1 => fact n * (n+1)\n\ntheorem step (n : Nat) : fact (n+1) = fact n * (n+1) := rfl\n\ndef pick : Nat → Nat → Nat\n  | 0, _ => 1\n  | _+1, 0 => 1\n  | b+1, h+1 => pick b (h+1) + pick (b+1) h\n\ntheorem bound (b h : Nat) : pick b h * fact b * fact h = fact (b+h) := by\n  induction b generalizing h with\n  | zero => simp [pick, fact]\n  | succ b left =>\n    induction h with\n    | zero => simp [pick, fact]\n    | succ h right =>\n      rw [pick, Nat.add_mul, Nat.add_mul]\n      have a : pick b (h+1) * fact (b+1) * fact (h+1) = fact (b+h+1) * (b+1) := by\n        rw [step b, show b+h+1=b+(h+1) by omega, ← left (h+1)]\n        ac_rfl\n      have c : pick (b+1) h * fact (b+1) * fact (h+1) = fact (b+h+1) * (h+1) := by\n        rw [step h, show b+h+1=b+1+h by omega, ← right]\n        ac_rfl\n      rw [a,c,← Nat.mul_add, show b+1+(h+1)=b+h+1+1 by omega, step (b+h+1)]\n\nend Parity"
+  ],
+  "barriers": "仅为逐中心必要条件，尚未证明所需的有号抵消。奇偶号由实际余因子决定，不能以重标分支替代。",
+  "next_steps": [
+    "直接控制 f_N 在中央素数移位上的正偏，或检验式 (1) 中至少一个子乘积是否违界。"
+  ],
+  "depends_on": [
+    "lemma-s18-sv62-effective-support-stardust",
+    "lemma-sv62-typical-mark-entropy-stardust",
+    "lemma-sv62-triple-credit-factorial-ratios-stardust",
+    "lemma-sv62-factorial-inverse-sixth-stardust",
+    "lemma-marked-chen-coverage-cedar-b5d576"
+  ],
+  "derived_from": [
+    "lemma-s18-sv62-effective-support-stardust",
+    "lemma-sv62-typical-mark-entropy-stardust",
+    "lemma-sv62-triple-credit-factorial-ratios-stardust",
+    "lemma-sv62-factorial-inverse-sixth-stardust",
+    "lemma-marked-chen-coverage-cedar-b5d576"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T16:31:05Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "stardustlc666",
+      "decision": "accepted",
+      "note": "按所列标记与筛估计下的有号必要条件接收。五素反向概率界仍待证明，末节 m 下取整可稍下调 θ 处理端点。",
+      "reviewed_at": "2026-12-31T16:41:51Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "重算有序单纯形积分、阶乘尾与全部子乘积的联合期望。未核附带 Lean 片段。",
+      "evidence_summary": "三素积分 67/244944，扣 10⁻⁸ 后余量大于 .0000419002，适用 5≤|B|<m 的候选积。不假设子集间独立。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "stardustlc666",
+    "decision": "accepted",
+    "note": "按所列标记与筛估计下的有号必要条件接收。五素反向概率界仍待证明，末节 m 下取整可稍下调 θ 处理端点。",
+    "reviewed_at": "2026-12-31T16:41:51Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "重算有序单纯形积分、阶乘尾与全部子乘积的联合期望。未核附带 Lean 片段。",
+    "evidence_summary": "三素积分 67/244944，扣 10⁻⁸ 后余量大于 .0000419002，适用 5≤|B|<m 的候选积。不假设子集间独立。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T16:31:05Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-sv62-cubic-parity-subsets-stardust"
+}

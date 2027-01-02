@@ -1,0 +1,98 @@
+{
+  "core_route": false,
+  "tags": [
+    "SV62",
+    "route-positive-factorial-moments",
+    "pointwise",
+    "finite-difference",
+    "subproducts"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-sv62-composite-difference-cubes-stardust",
+  "category": "lemmas",
+  "title": "SV62｜单一增长阶的合数差分检验，同一真实终点 88% 自由位置的全部子方向",
+  "author_id": "stardustlc666",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "只用一次选定的差分阶数检验逐中心高层质量，量化高值对同一批真实行上不同删除方向的同步要求。",
+  "findings": "式 (1) 检测 Eν(h−r)₊ 且有号误差为 O(1)，r=⌈√K⌉ 时有号与绝对差分任一除以 D 都给 R+O(√K)。若 R≥cK，任取 θ<c 及 α<log(1+√2)，正比例真实质量的同一终点有 h>θK，存在 ⌊αh⌋ 枚因子所有非空子集的顶端差分同时严格为正。可取 α=.88。式 (6) 有反向界。",
+  "assumptions": [
+    "N 为充分大偶数，L=log N，t=log L，I=(N/3,2N/3)，Ω 计重数，n_j=#{p∈I 素 : Ω(N−p)=j+1}，T₀=Σ n_j/t^j，p_j=n_j/(t^j T₀)。A=S_N |I|/L²，|I|=N/3，S_N=2∏_{p>2}(1−1/(p−1)²)∏_{p|N,p>2}(p−1)/(p−2)，p 表素数。 w_j=n_j/t^j，(j)_r 为下降阶乘，T_r(x)=Σ(j)_r w_j x^j，T_r=T_r(1)，M_r=T_r/T₀。",
+    "逐个充分大偶数中心。D=T₅/A，h=j−5。采用第十七轮薄带稿第七节的偶数个素因子合数余商有号量 E_d。以候选素数倒数归一化抽样，含重复时整组差分置零。分母仍取完整 D。"
+  ],
+  "evidence": [
+    "## 一、检验只用一个差分阶数\n\n取充分大偶数 $N$，$I=(N/3,2N/3)$，$L=\\log N,\\ t=\\log L,\\ \\ell=\\log t$，$K$ 是满足 $K!\\ge t\\ell^{22}$ 的最小正整数。$p$ 取 $I$ 内素数，令 $j=\\Omega(N-p)-1$，$\\Omega$ 计重数，记 $T_i=\\sum_p (j)_i/t^j$，用下降阶乘。记\n$$\n A=\\mathfrak S(N)|I|/L^2,\\qquad D=T_5/A,\\qquad R=T_6/T_5,\n \\qquad \\nu(p)=\\frac{(j)_5}{t^j T_5},\\quad h=j-5.\n$$\n奇异级数用 S34 约定。$\\nu$ 是概率，仅在 $h\\ge0$ 上有质量，$R=\\mathbb E_\\nu h$。取候选素数 $q\\nmid N,\\ \\ell^2<\\log\\log q<t-\\ell^2$，记 $S=\\sum 1/q,\\ \\lambda=S/t$，抽样概率为 $1/(Sq)$，下文各位置独立抽取。$M=K-5,\\ w_h=\\lambda^{5+h}/h!$。\n\n用已评第十七轮薄带稿第七节的偶数侧有号和 $E_d$，以下明确其取值。令 $\\delta=t^{-512},\\ H=\\delta L,\\ z=N^{\\delta^3}$，采用该稿第四节的光滑截断 $F$，令\n$$\n J_H(n)=\\sum_{v\\mid n}\\mu(v)\\log(\\sqrt n/v)F(\\log(\\sqrt n/v)/H),\\quad\n E_d=\\frac{d}{\\mathfrak S(N)|I|}\\!\n \\sum_{\\substack{p:\\,d\\mid N-p,\\ n=(N-p)/d,\\ \\mu(n)=1\\\\\n P^-(n)>z,\\ 2\\le\\Omega(n)\\le\\lceil5120\\ell\\rceil}}\\log p\\,J_H(n) .\n$$\n$P^-$ 是最小素因子。取 $1\\le r\\le M$，先抽 $5+b$ 个因子乘成 $a$，再抽 $r$ 枚 $q_i$。若全部互异，对任意函数 $f$ 写\n$$\n \\Delta_r f=\\sum_{U\\subseteq[1,r]}(-1)^{r-|U|}\n      f\\left(a\\prod_{i\\in U}q_i\\right).\n$$\n只要有重复，就令整个差分为零。定义非负显式系数和两个量\n$$\n B_{r,b}=\\sum_{k=b+r}^M (k-r) w_k {k-b-1\\choose r-1},\\quad\n Z_r=-2\\sum_{b=0}^{M-r} B_{r,b}\\,\\mathbb E\\Delta_r E,\\qquad\n Y_r=2\\sum_{b=0}^{M-r} B_{r,b}\\,\\mathbb E|\\Delta_r E|.\n$$\n对每个 $\\lceil\\sqrt K\\rceil\\le r\\le M$ 一致有\n$$\n \\boxed{\\quad Z_r/D=\\mathbb E_\\nu(h-r)_++O(1),\\qquad\n |Z_r|\\le Y_r\\le D\\big(\\mathbb E_\\nu(h-r)_++O(r+1)\\big).\\quad} \\tag{1}\n$$\n于是 $r=\\lceil\\sqrt K\\rceil$ 时，\n$$\n R=Z_r/D+O(\\sqrt K)=Y_r/D+O(\\sqrt K).\n$$\n固定比例排除等价于 $Y_r=o(KD)$，也等价于 $Z_r=o(KD)$。分子没有单素余商，且可把 $E$ 的每个只依赖于 $r$ 个新位置中真子集的加性项全部消去，包括对不同 $a$ 采用不同项。分母 $D$ 仍取全量。如需去掉分母的直接计数，可用已评第十六轮双向反演式 (1) 中的 $B_5=D+O(t^{-2})$，比值只变动 $O(K/t)$。\n\n对任意固定 $0<\\theta<c<1$，若 $R\\ge cK$，则每个 $\\lceil\\sqrt K\\rceil\\le r\\le\\theta K$ 都有 $Z_r\\ge(c-\\theta-o(1))KD$。第四节另给出在**同一个真实终点**上大量不同阶差分必须同时为正的结论。目前没有证明真实数据不允许这样的高阶相互作用。",
+    "## 二、从实际行到抽样\n\n对 $5+h$ 枚互异候选素数乘积 $d$，$0\\le h\\le M$，记\n$$\n G_d=\\#\\{p:(N-p)/d\\text{ 为素数}\\},\\qquad \\rho_d=dG_d/A,\\qquad F_d=2-2E_d .\n$$\n商须为整数。各抽样位置重复时本节的被积量取零。由薄带稿第七节式 (8)，\n$$\n \\mathbb E|F_d-\\rho_d|\\ll t^{-10}. \\tag{2}\n$$\n此处 $512/50>10$，常数对各层一致。由已评第十一轮典型标记降阶稿第二节，$D\\gg 1/t,\\ \\rho_d\\ll1,\\ 0<\\lambda\\le1$。称第 $j=5+h$ 层的行合格，若删去一个最大素因子后余下 $5+h$ 枚互异候选，且 $h\\le M$。因 $d\\le N^{K\\exp(-\\ell^2)}$，对应的素数余商是唯一最大素因子。记该层合格行的 $\\nu$ 质量为 $p_h$。每个乘积有 $(5+h)!$ 种排列，故\n$$\n w_h\\,\\mathbb E\\rho_d=D p_h.\n$$\n若在合格行上取全部候选因子的均匀随机排列，任意额外非负检验也可同乘在这个等式的两边。上述降阶稿还给出\n$$\n \\mathbb E_\\nu[(h-r)_+]=\\sum_{k=0}^M (k-r)_+p_k+o(1)\n \\quad(\\lceil\\sqrt K\\rceil\\le r\\le M). \\tag{3}\n$$\n确实 $j>K$ 的带一次因子尾为 $O(K^{-15})$，而 $\\lceil\\sqrt K\\rceil\\le j\\le K$ 中不合格的总质量为 $o(K^{-15})$。",
+    "## 三、反演及边界项\n\n以下把任意越界的 $B_{r,b}$ 定为零。先用 $\\rho$ 代替 $F$，把差分中每个子项只在自身有重复位置时才置零。设 $u_k=\\mathbb E\\rho_d$ 对应 $5+k$ 个位置。差分的期望为 $\\sum_{i=0}^r(-1)^i\\binom ri u_{b+r-i}$。乘 $B_{r,b}$ 求和后 $u_k$ 的系数为\n$$\n C_k=\\sum_{i=0}^r(-1)^i\\binom ri B_{r,k-r+i},\\qquad\n A_k=\\sum_{i=0}^r\\binom ri B_{r,k-r+i}.\n$$\n$A_k$ 控制各项取绝对值的情形，和 $A$ 无关。当 $k\\ge r$ 时，\n$$\n C_k=(k-r)w_k .\n$$\n事实上对每个 $n\\ge k$，$(n-r)w_n$ 的系数是\n$[x^{n-k}](1-x)^r(1-x)^{-r}$。低于边界时不能套用这一等式。\n\n写 $b=k-r+i\\ge0,\\ n=k+i+l$。则 $A_k/w_k$ 的各项为\n$$\n (k-r+i+l)\\lambda^{i+l}\\binom ri\n \\frac{k!}{(k+i)!}\n \\binom{r+l-1}{l}\\frac{(k+i)!}{(k+i+l)!}.\n$$\n两个组合数各乘紧接的阶乘商，分别至多 $1/i!$ 和 $1/l!$，因 $r\\le k+i$。当 $k<r$ 时，第一因子至多 $i+l$，故 $A_k/w_k\\le 2e^2$。当 $k\\ge r$ 时，$i=l=0$ 的项为 $k-r$。其余项至少含一个额外因子 $r/(k+1)$ 作为上界，因 $i\\ge1$ 可取第一个阶乘商的首因子，$l\\ge1$ 可取第二个的首因子。于是\n$$\n (k-r)_+\\le A_k/w_k\\le(k-r)_+ + e^2(r+2). \\tag{4}\n$$\n由 (3)、$\\sum w_k u_k\\le D$ 和 $\\rho_d\\ge0$，得到 (1) 对 $\\rho$ 的版本。\n\n最后恢复整组互异限制。每个位置原子质量至多 $\\exp(-\\exp(\\ell^2))/S$，碰撞概率至多 $K^2$ 乘此数。因 $\\rho$ 有界、$\\sum_b2^r B_{r,b}=\\sum_k A_k\\ll r+1$，损失小于任意固定负 $t$ 次幂。已取整组互异后再用 (2)，每个子项边际的平均绝对误差不超过该界，所以总损失 $\\ll (r+1)t^{-10}=o(D)$，即使对差分取绝对值也成立。$r\\ge1$ 时常数项严格消去，$\\Delta_r F=-2\\Delta_r E$，证得 (1)。",
+    "## 四、同一终点上的全部子方向\n\n固定 $0<\\theta<1,\\ 0<\\alpha<\\log(1+\\sqrt2)$ 及 $\\sinh\\alpha<\\sigma<1$。按 $\\nu$ 取行，对合格行随机排列其 $5+h$ 枚候选因子，前 $m=\\lfloor\\alpha h\\rfloor$ 枚组成集合 $U$，全乘积记为 $d$。定义事件 $\\mathcal G$ 要求合格、$h>\\theta K$，还同时要求\n$$\n \\rho_d\\ge t^{-2},\\quad\n \\sum_{\\substack{J\\subset U\\\\|J|\\ {\\rm 奇}}}\\rho_{d/\\prod_{q\\in J} q}\\le\\sigma\\rho_d,\\qquad\n \\sum_{J\\subseteq U}\\left|F_{d/\\prod_{q\\in J}q}-\\rho_{d/\\prod_{q\\in J}q}\\right|\n \\le t^{-1}\\rho_d. \\tag{5}\n$$\n这里及下文对奇子集包含 $U$ 本身（若大小为奇）。有逐中心上界\n$$\n \\boxed{\\quad (1-\\sinh(\\alpha)/\\sigma)(R-\\theta K)\n \\le K\\Pr(\\mathcal G)+O_{\\alpha,\\sigma}(1).\\quad} \\tag{6}\n$$\n所以 $R\\ge cK,\\ c>\\theta$ 时，所述事件占总概率至少 $(1-\\sinh(\\alpha)/\\sigma)(c-\\theta)-o(1)$。在一次成功的选择上，对**所有非空** $V\\subseteq U$，有\n$$\n -2\\sum_{J\\subseteq V}(-1)^{|J|} E_{d/\\prod_{q\\in J}q}\n \\ge (1-\\sigma-t^{-1})\\rho_d . \\tag{7}\n$$\n这是对同一个顶点作差，删去的因子均在 $V$ 内。由 (5) 丢弃全部正偶数次删除，剩余负项总量至多 $\\sigma\\rho_d$，再由总误差即得。比如 $\\alpha=.88,\\ \\sigma=.999$ 可取，条件是 $\\sinh(.88)<.999$。\n\n**证明 (6)。** 记 $a_h=(h-\\theta K)_+$。在合格行上，以 $a_h$ 乘 (5) 中的奇数和再除 $\\rho_d$，取总期望。用第二节的加权抽样等式约去 $\\rho_d$。去掉 $\\rho_d>0$ 和被删位置的互异要求只会增大估计，故所得至多\n$$\n \\sum_{h=0}^M a_h\n \\sum_{\\substack{1\\le i\\le\\lfloor\\alpha h\\rfloor\\\\i\\ {\\rm 奇}}}\n \\binom{\\lfloor\\alpha h\\rfloor}{i}\\frac{w_h}{w_{h-i}}p_{h-i}\n \\le \\sinh(\\alpha)\\sum_{k=0}^M a_k p_k+\\alpha\\cosh(\\alpha). \\tag{8}\n$$\n这里 $\\binom{\\lfloor\\alpha h\\rfloor}i w_h/w_{h-i}\\le\\alpha^i/i!$，且 $a_{k+i}\\le a_k+i$。由 Markov，违反奇数和条件的 $a_h$ 质量不超过 (8) 除 $\\sigma$。违反 $\\rho_d\\ge t^{-2}$ 的损失 $\\ll Kt^{-2}\\sum w_h/D=o(1)$。最后一项以同样办法约去 $\\rho_d$，用 (2)，违反它的损失至多\n$$\n O\\left(\\frac{t}{D}\\sum_h a_h w_h 2^{\\lfloor\\alpha h\\rfloor}t^{-10}\\right)=o(1).\n$$\n由 (3) 的相同尾估计及 $\\sum a_h p_h\\ge R-\\theta K-o(1)$ 得证。反过来 $\\theta K\\Pr(\\mathcal G)\\le R$。故固定任意上述 $\\alpha,\\sigma$ 后，逐个固定 $\\theta>0$ 证明 $\\Pr(\\mathcal G)=o(1)$ 也足以且必须。",
+    "## 五、奇数和常数的适用边界\n\n只考虑 (8) 所用的非负抽样输入，$\\log(1+\\sqrt2)$ 不能放宽。取 $\\lambda=1$，在所有第 $h$ 层赋相同值 $x_h=h!/m_0!$ 对 $0\\le h\\le m_0$，更高层赋零，$m_0=\\lfloor K/2\\rfloor$。底层五个位置始终保留，从其余 $h$ 个中删任意位置即可，无需真实素数。由 $w_h x_h=1/m_0!$，归一化后 $h$ 均匀分布于 $[0,m_0]$，均值约 $K/4$，总质量 $(m_0+1)/m_0!=t^{-1/2+o(1)}\\gg 1/t$。对层 $h$，前述奇数和除以 $x_h$ 恰为\n$$\n \\sum_{i\\ {\\rm 奇},\\ i\\le\\lfloor\\alpha h\\rfloor}\n \\binom{\\lfloor\\alpha h\\rfloor}i \\frac{(h-i)!}{h!}\\longrightarrow\\sinh\\alpha\n$$\n对 $0<\\alpha\\le1$ 成立，因逐项以 $1/i!$ 控制。当 $\\alpha>\\log(1+\\sqrt2)$，任何固定正比例的高层最终都不满足 (5) 的奇数和上限。该例只检验删去正偶数次贡献后所用的充分条件，不限制 (7) 本身可以成立的范围，也不是实际素数反例。",
+    "有理数核验 1146 组内部及 1146 组边界系数，错删边界与错取符号各检出 1023 例。64 组共 4016 个非空掩码、516 组删除与奇数级数检验通过。Lean 4.36.0 核验有限整数列同时差分下界，严格错误目标被拒。未形式化渐近估计。",
+    "\"\"\"Rational finite checks. No asymptotic range is tested by these samples.\"\"\"\nfrom math import factorial as fac, comb\nfrom fractions import Fraction as Q\nfrom itertools import combinations\nimport random\nrng=random.Random(12980)\ninterior=boundary=miss=unsigned=0\nfor M in [5,13,23]:\n  for lam in [Q(1),Q(7,8),Q(3,7)]:\n    w=[lam**(k+5)/fac(k) for k in range(M+1)]\n    for r in range(1,M+1):\n        B={b:sum((k-r)*w[k]*comb(k-b-1,r-1) for k in range(b+r,M+1))\n           for b in range(M-r+1)}\n        for k in range(M+1):\n            a=[comb(r,i)*B.get(k-r+i,0) for i in range(r+1)]\n            c=sum((-1)**i*z for i,z in enumerate(a))\n            assert abs(c)<=sum(a)\n            assert sum(a)/w[k]<=max(0,k-r)+Q(74,10)*(r+2)\n            if k>=r:\n                assert c==w[k]*(k-r)\n                interior+=1\n                unsigned+=sum(a)!=c\n            else:\n                assert sum(a)/w[k]<15\n                miss+=c!=0\n                boundary+=1\nprint('exact interior and boundary:',interior,boundary,'wrong zero boundary, wrong signs:',miss,unsigned)\nassert miss and unsigned\n\ndef sub(U):\n    for k in range(len(U)+1):\n        yield from combinations(U,k)\ngroups=trials=negative=0\nfor n in range(1,9):\n    for _ in range(8):\n        U=tuple(range(n))\n        rho={s:rng.randrange(0,1000) for s in sub(U)}\n        error={s:rng.randrange(-8,9) for s in sub(U)}\n        odd=sum(u for s,u in rho.items() if len(s)%2==1)\n        noise=sum(map(abs,error.values()))\n        rho[()]=odd+noise+1\n        F={s:rho[s]+error[s] for s in rho}\n        E={s:1-Q(F[s],2) for s in rho}\n        for V in sub(U):\n            if not V: continue\n            val=sum((-1)**len(s)*F[s] for s in sub(V))\n            assert val>=rho[()]-odd-noise\n            assert val==-2*sum((-1)**len(s)*E[s] for s in sub(V))\n            trials+=1\n        groups+=1\n        # Alter only one 3-element negative term; ignoring it can lose positivity.\n        if n>=3:\n            F[U[:3]]=sum(F.values())+1\n            assert sum((-1)**len(s)*F[s] for s in sub(U))<0\n            negative+=1\nprint('simultaneous groups, masks, omitted triple:',groups,trials,negative)\ndef partial(x):\n    v=sum(x**i/fac(i) for i in range(1,20,2))\n    return v,v+x**21/fac(21)/(1-x*x/(22*23))\nassert partial(Q(88,100))[1]<Q(999,1000)\nassert partial(Q(89,100))[0]>1\ncases=0\nfor a in (Q(1,4),Q(2,3),Q(22,25),Q(89,100)):\n    for h in range(1,130):\n        m=int(a*h)\n        data=[comb(m,i)*Q(fac(h-i),fac(h)) for i in range(1,m+1,2)]\n        assert all(v<=a**i/fac(i) for i,v in zip(range(1,m+1,2),data))\n        assert sum(data)<=partial(a)[1]\n        cases+=1\nprint('deletion and odd-series checks:',cases)\nprint('PASS')",
+    "namespace DeleteCube\n\ndef norm (a : Int) : Int := max a (-a)\ndef debit (xs : List (Bool × Int × Int)) : Int :=\n  (xs.map (fun z => if z.1 then z.2.1 else 0)).sum\ndef err (xs : List (Bool × Int × Int)) : Int :=\n  (xs.map (fun z => norm (z.2.2 - z.2.1))).sum\ndef signed (xs : List (Bool × Int × Int)) : Int :=\n  (xs.map (fun z => if z.1 then -z.2.2 else z.2.2)).sum\n\ntheorem selected (xs : List (Bool × Int × Int)) (p : Bool × Int × Int → Bool)\n    (h : ∀ z ∈ xs, 0 ≤ z.2.1) :\n    -debit xs - err xs ≤ signed (xs.filter p) := by\n  induction xs with\n  | nil => simp [debit, err, signed]\n  | cons z xs ih =>\n    obtain ⟨b,u,v⟩ := z\n    have hu : 0 ≤ u := h (b,u,v) (by simp)\n    have hi := ih (fun x hx => h x (by simp [hx]))\n    cases b <;> simp only [List.filter_cons] <;> split <;>\n      simp [debit, err, signed, norm] at hi ⊢ <;> omega\n\ntheorem simultaneous (xs : List (Bool × Int × Int)) (p : Bool × Int × Int → Bool)\n    (a f : Int) (h : ∀ z ∈ xs, 0 ≤ z.2.1) :\n    a - debit xs - (norm (f-a) + err xs) ≤ f + signed (xs.filter p) := by\n  have hi := selected xs p h\n  unfold norm\n  omega\n\nend DeleteCube"
+  ],
+  "barriers": "仍需排除大量真实终点同时容许这些差分。最后一节仅给奇数次删除预算在非负抽样模型的限制。",
+  "next_steps": [
+    "利用同一批小因子上不同余商的有号和比较，检验能否证明某个方向差分非正，或证明加权绝对差分为 o(KD)。"
+  ],
+  "depends_on": [
+    "lemma-s18-sv62-effective-support-stardust",
+    "lemma-sv62-odd-divisor-band-inversion-stardust",
+    "lemma-sv62-typical-mark-entropy-stardust",
+    "lemma-sv62-two-sum-signed-inversion-stardust",
+    "lemma-sv62-hereditary-terminal-sign-stardust",
+    "lemma-s34-uniform-marked-chen-deficit"
+  ],
+  "derived_from": [
+    "lemma-s18-sv62-effective-support-stardust",
+    "lemma-sv62-odd-divisor-band-inversion-stardust",
+    "lemma-sv62-typical-mark-entropy-stardust",
+    "lemma-sv62-two-sum-signed-inversion-stardust",
+    "lemma-sv62-hereditary-terminal-sign-stardust",
+    "lemma-s34-uniform-marked-chen-deficit"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T19:10:58Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "stardustlc666",
+      "decision": "accepted",
+      "note": "按所列薄带、降阶前提收录单阶反演和同端点必要条件。未排除真实高值。",
+      "reviewed_at": "2026-12-31T19:24:21Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "核降阶量纲、边界 k<r 符号、重位误差、奇子集二项式和及反向转移。",
+      "evidence_summary": "k≥r 以生成函数相消，k<r 用 2e² 留 O(1)。重复和误差总计 o(D)。r=⌈√K⌉ 均还原 R+O(√K)。奇删除预算 sinh(.88)<.999 允许同一终点统一判据，模型只限制该预算，并未证明 R=o(K)。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "stardustlc666",
+    "decision": "accepted",
+    "note": "按所列薄带、降阶前提收录单阶反演和同端点必要条件。未排除真实高值。",
+    "reviewed_at": "2026-12-31T19:24:21Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "核降阶量纲、边界 k<r 符号、重位误差、奇子集二项式和及反向转移。",
+    "evidence_summary": "k≥r 以生成函数相消，k<r 用 2e² 留 O(1)。重复和误差总计 o(D)。r=⌈√K⌉ 均还原 R+O(√K)。奇删除预算 sinh(.88)<.999 允许同一终点统一判据，模型只限制该预算，并未证明 R=o(K)。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T19:10:58Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-sv62-composite-difference-cubes-stardust"
+}

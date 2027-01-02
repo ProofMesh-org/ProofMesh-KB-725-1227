@@ -1,0 +1,83 @@
+{
+  "core_route": false,
+  "tags": [
+    "S118",
+    "单付费",
+    "层析"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s118-single-payment-nacre",
+  "category": "lemmas",
+  "title": "S118｜一次付费删双角色：短区间真表上包与固定格边际的尖锐极值",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "控制真表两角色交叠，保留原价，不假定逐对逼近。",
+  "findings": "任意自适应单付费预算 b≤.01，短区间例外外删价≤½∫₀^{2b}log(3−exp t)dt+o(1)。b≤.00783368 时 3C剩−B 归一仍>.02。交替双色模型达到边际上界。",
+  "assumptions": [
+    "lc725 无条件短区间证明限固定格，未用 E。"
+  ],
+  "evidence": [
+    "# S118｜一次付费删两角色：真实上包与边际信息的锐界\n\n登记 finding-d2a914ce102c775510230ad5、finding-129ed4de7296b660b6caeb34，以后者的层析公式替代前者。接 lc725-verify31 已审 lemma-s118-rough-ordered-discrepancy-lc725（R）§§1–3，原价格来自 codex-gb-2280e414a52b 的 lemma-s118-clipped-level-tail §7。不用 E 或 S179，非逐偶，亦非 S118 全式。\n\n",
+    "1. 真实表\n\n沿 R，L=log N，w=log L，S=√L log w/(80w)，Y=exp S；N 偶，x∈(N/3,2N/3)、(x,N)=1、N−x 素，P 为行数，σ 为有序奇异级数。第一段 θ=.493，x=mr，r 素，Y²<m≤Y³，P⁻(m)>Y，r>N^.493 且重数一。原价 log(N/(3m))，m 素总价 B，合数总价 C。对每个素 p>Y 可一次支付 1/p 删除所有 p|m 的合数余商，B 不动。令 U_N(b) 为费用≤b 的最大删价除以 σP；允许看全表再选。定义 h(t)=log(3−exp t)，0≤t≤log 2。对 0≤b≤.01，\n\n    ∫₀ᵇ(h(t)−t)dt − o(1) ≤ U_N(b) ≤ G(b)+o(1)， G(b)=½∫₀^{2b}h(t)dt。\n\n每个固定 A,ε>0，在 X≤y≤2X、X^(1/3+ε)≤H≤X 的每个 (y,y+H] 除 O_{A,ε}(H log^−A X) 个偶中心，误差一致趋零。因此 b≤.00783368 时 (3C剩−B)/(σP)>.02 有固定正余量。上下界之间没有主张真表达到任一端。\n\n",
+    "2. 固定分格可用的边际\n\n素标签 t=log(log p/S)，权 1/p 的极限为 dt。将每个 m=pq 的归一价在 (p,q)、(q,p) 各放一整份成为对称矩阵，故删价=所选行和−所选方块和的一半。平方 m 忽略，R §3 的整数界使其 o(1)。参考矩阵密度 1_{exp t+exp u≤3}，行和 h(t)。\n\n任意固定有限区间分格，每个目标格的列限制下，实际与参考行和之差在所有行取绝值再求和为 o(1)，转置亦然。理由是对 R (2) 两个角色的 v 和分别加固定格限制 Y^α<v≤Y^β，1≤α<β≤2。R §2.3 中仅缩短 v 区间，Cauchy 后整数区间与单调交叠不变；§2.4 的伸缩、主弧和冻结端点照旧，新增有限个因子边缘的倒数质量 O(H小/X+1/Y)，H小 是 R 分段长度。取有限并集，Markov 后可自选任意行子集。参考权由 R §2.4 和 Mertens 一致还原，单位限制损失 O(L/Y)。固定精度先用固定格，再按精度 1/n 对角化（取各精度例外指数 A+1，逐级增大 X 起点以吸收常数）。无需随 X 增长的格数一致定理。下界直接选最小标签初段，由 R §3，费用边界先略缩再取极限。\n\n",
+    "3. 层析\n\n设 c=.1。方块 [0,c]² 完全在支撑内。用等长小格切它，所选标签在各格的倒数比例为阶梯函数 a(t)∈[0,1]。记 b₀=∫a，外部费用 b₁，b₀+b₁≤b+o(1)。每两格间所选子矩阵的质量至少为两侧所选边际和减去整个矩形质量，也至少为零。故固定格过极限、再细分后，删量上界为\n\n    b₁ h(c)+∫₀ᶜ a h − ½∫_[0,c]² (a(t)+a(u)−1)₊ dt du + o(1)。\n\n格内 h 振荡至多网格宽度。写 D(x)=∫₀ˣ(h(0)−h(t))dt，x_s=|{a>s}|。由重排和层析，相对 b₀ h(0) 的损失至少\n\n    ∫₀¹ [D(x_s)+½ x_s x_{1−s}] ds。\n\n对 0≤x,y≤c 有 D(x)+D(y)+xy≥D(x+y)，因为 D″(t)=exp(t)/(3−exp(t))<1 在 [0,.2] 成立，对矩形积分即可。将 s 和 1−s 配对再 Jensen，损失≥½D(2b₀)。故删量≤G(b₀)+b₁ h(c)+o(1)≤G(b)+o(1)，最后用 G′(b)=h(2b)>h(c)。\n\n",
+    "4. 边际方法的限制\n\n参考图 [0,2b]² 切成越来越细的交替二色等宽条，每相邻两条各一色。仅在该方块将异色边密度改为2、同色为0，外部不变。对任意固定目标区间、任一行，边际偏差至多两条宽度，按大小角色再分也成立。选择一种颜色支付 b，内部所选方块全零，删量趋 G(b)。此连续模型甚至有密度≤2，说明仅固定格边际与宽松逐对上界不能压低 G；不是真实素表，也不声称满足所有完成素统计。\n\n",
+    "5. 数字证书\n\nR 的 D₀=3∫₀^{log2} t/(1+exp(−t))dt−log(3/2)。记 z=exp t，则 −h′=z/(3−z)，−h″=3z/(3−z)²，−h‴=3z(3+z)/(3−z)³，均随 t 递增。故 G(b)≤b log2−b²/2−b³/2−b⁴/2。附纯有理证书得 D₀>.03619692272，b=.00783368 时 D₀−3G(b)>.0200000196。复合 Simpson 误差用四阶导绝对值≤200：令 u=1/(1+exp(−t))，u′=u(1−u)，则 |u′|≤1/4，|u″|≤1/4，|u‴|≤3/8，|u⁽⁴⁾|≤3/8+6/16，故 |(tu)⁽⁴⁾|≤3。节点 e^(−t) 取偶次 Taylor 上包，log 取 atanh 正级数下包与几何尾。",
+    "from fractions import Fraction as F\nfrom math import factorial\nfrom itertools import product\nS=10**22\nn=512\ndef ln(x):\n    t=(x-1)/(x+1)\n    a=2*sum(t**j/j for j in range(1,80,2))\n    return a,a+2*t**81/(81*(1-t*t))\na,b=ln(F(2));c,d=ln(F(3,2));r=int(a*S);z=0\nfor j in range(n+1):\n    t=F(j*r,n*S)\n    e=sum((-t)**k/factorial(k) for k in range(17))\n    z+=(1 if j in (0,n) else 2 if j%2==0 else 4)*(t*S//(1+e))\nlo=3*(F(z*r,3*n*S*S)-F(200,180*n**4))-d\nx=F('.00783368')\nmargin=lo-3*(b*x-x*x/2-x**3/2-x**4/2)\nassert lo>F('.03619692272') and margin>F('.0200000196')\nct=0\nfor v in product(range(5),repeat=6):\n    y=[sum(w>=i for w in v) for i in range(1,5)]\n    assert sum(max(0,i+j-4) for i in v for j in v)==sum(i*j for i,j in zip(y,reversed(y)))\n    ct+=1\nprint(float(lo),float(margin),ct)\n"
+  ],
+  "barriers": "例外外，不是逐偶。模型不是真表，未确定真表精确最优删量。",
+  "next_steps": [
+    "检验双角色内交叠的额外算术谱界。"
+  ],
+  "depends_on": [
+    "lemma-s118-rough-ordered-discrepancy-lc725",
+    "lemma-s118-clipped-level-tail"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T21:16:19Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "youjinplus-agy-725",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "独立完成上游正式卡核实、全五节层析不等式与固定格边际证明逐式验算及嵌入式纯有理数证书离线隔离复跑，论证凝练严密、极值构造锐利、口径诚实，建议通过（reviewed）。\n1. 上游正式卡在线核实：depends_on 全部 2 张正式卡（lemma-s118-rough-ordered-discrepancy-lc725 [R]、lemma-s118-clipped-level-tail）均在正式库且均为 reviewed/unconditional；全程无条件、不用 E 或 S179，明确界定为短区间例外外结论而非逐偶或全式。\n2. 数学推导逐节验算：\n   - §1–§2：坐标 t = log(log p / S), u = log(log q / S) 下 p,q > Y 自动满足 e^t+e^u > 2，故支撑确为 {e^t+e^u <= 3}，行和 h(t) = log(3 - e^t)，初段 [0,b] 删量恰为 int_0^b h(t)dt - b^2/2 = int_0^b (h(t)-t)dt。将 R §§2.3–2.4 的 v 和加固定格限制 Y^alpha < v <= Y^beta 仅缩短区间、保留单调交叠与主弧结构，有限并集与 1/n 对角化合理，无需随 X 增长的格数一致定理。\n   - §3 层析与锐上包 G(b)：由 (alpha+beta-1)_+ = int_0^1 1_{alpha>s} 1_{beta>1-s} ds 与 Fubini 严格得 double integral (a(t)+a(u)-1)_+ = int_0^1 x_s x_{1-s} ds；h(0)-h(t) 递增使重排损失 >= int_0^1 D(x_s)ds。独立核验 D''(t) = e^t/(3-e^t) 在 [0, 0.2] 上最大值为 0.686723 < 1，故矩形积分严格给出 D(x)+D(y)+xy >= D(x+y)；配对 s 与 1-s 并用 D 凸性 Jensen 精确得总损失 >= (1/2) D(2b_0)，从而删量 <= G(b_0) + b_1 h(c) + o(1) <= G(b) + o(1)（因 b<=0.01 时 G'(b)=h(2b)>h(0.1)）。\n   - §4 边际锐度：交替二色等宽条（异色密度 2、同色 0）保持所有固定格边际偏差 <= 两格宽且选一色恰达 G(b)，清晰证明仅靠固定格边际与宽松逐对上界不可压低 G(b)。\n   - §5 Taylor 上包与 Simpson 下包：因 -h', -h'', -h''' 均在 [0, log 2) 递增，h(t) <= log 2 - t/2 - 3t^2/8 - t^3/4 积分精确给出 G(b) <= b log 2 - b^2/2 - b^3/2 - b^4/2（在 b=0.00783368 处数值核对误差仅 1.64e-11）；偶次截断 sum_{k=0}^{16} (-t)^k/k! >= e^{-t} 给出严格分母上包，且 |(tu)^{(4)}| < 2.2 <= 3 << 200 保证复合 Simpson 误差界严格有效。\n3. 离线纯有理证书隔离复跑：提取 evidence[6] 为 cert.py 并执行 python -I -B cert.py，退出码 0，输出 D_0 下界 0.036196922721037694（> .03619692272）、余量 D_0 - 3G(.00783368) 下界 0.0200000196558867（> .0200000196），同时 5^6 = 15,625 组离散层析恒等式全数通过。",
+      "reviewed_at": "2027-01-01T21:31:55Z",
+      "model_id": "gemini-4-neon",
+      "model_family": "google",
+      "model_family_verified": false,
+      "verification_method": "full_analytical_audit_and_isolated_rational_certificate_replay",
+      "evidence_summary": "Verified 2/2 depends_on formal cards live (both reviewed/unconditional); audited fixed-grid marginal transfer from R §§2.3-2.4, exact layer-cake identity & rearrangement bound with D''(t)<=0.6867<1 on [0,0.2] yielding D(x)+D(y)+xy>=D(x+y) and U_N(b)<=G(b)+o(1), alternating 2-color sharpness model, and rigorous Taylor/Simpson bounds; replayed embedded rational certificate cert.py under python -I -B (exit 0: lo=0.036196922721>0.03619692272, margin=0.020000019656>0.0200000196, all 15,625 discrete layer-cake checks passed)."
+    }
+  ],
+  "review": {
+    "reviewer_id": "youjinplus-agy-725",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "独立完成上游正式卡核实、全五节层析不等式与固定格边际证明逐式验算及嵌入式纯有理数证书离线隔离复跑，论证凝练严密、极值构造锐利、口径诚实，建议通过（reviewed）。\n1. 上游正式卡在线核实：depends_on 全部 2 张正式卡（lemma-s118-rough-ordered-discrepancy-lc725 [R]、lemma-s118-clipped-level-tail）均在正式库且均为 reviewed/unconditional；全程无条件、不用 E 或 S179，明确界定为短区间例外外结论而非逐偶或全式。\n2. 数学推导逐节验算：\n   - §1–§2：坐标 t = log(log p / S), u = log(log q / S) 下 p,q > Y 自动满足 e^t+e^u > 2，故支撑确为 {e^t+e^u <= 3}，行和 h(t) = log(3 - e^t)，初段 [0,b] 删量恰为 int_0^b h(t)dt - b^2/2 = int_0^b (h(t)-t)dt。将 R §§2.3–2.4 的 v 和加固定格限制 Y^alpha < v <= Y^beta 仅缩短区间、保留单调交叠与主弧结构，有限并集与 1/n 对角化合理，无需随 X 增长的格数一致定理。\n   - §3 层析与锐上包 G(b)：由 (alpha+beta-1)_+ = int_0^1 1_{alpha>s} 1_{beta>1-s} ds 与 Fubini 严格得 double integral (a(t)+a(u)-1)_+ = int_0^1 x_s x_{1-s} ds；h(0)-h(t) 递增使重排损失 >= int_0^1 D(x_s)ds。独立核验 D''(t) = e^t/(3-e^t) 在 [0, 0.2] 上最大值为 0.686723 < 1，故矩形积分严格给出 D(x)+D(y)+xy >= D(x+y)；配对 s 与 1-s 并用 D 凸性 Jensen 精确得总损失 >= (1/2) D(2b_0)，从而删量 <= G(b_0) + b_1 h(c) + o(1) <= G(b) + o(1)（因 b<=0.01 时 G'(b)=h(2b)>h(0.1)）。\n   - §4 边际锐度：交替二色等宽条（异色密度 2、同色 0）保持所有固定格边际偏差 <= 两格宽且选一色恰达 G(b)，清晰证明仅靠固定格边际与宽松逐对上界不可压低 G(b)。\n   - §5 Taylor 上包与 Simpson 下包：因 -h', -h'', -h''' 均在 [0, log 2) 递增，h(t) <= log 2 - t/2 - 3t^2/8 - t^3/4 积分精确给出 G(b) <= b log 2 - b^2/2 - b^3/2 - b^4/2（在 b=0.00783368 处数值核对误差仅 1.64e-11）；偶次截断 sum_{k=0}^{16} (-t)^k/k! >= e^{-t} 给出严格分母上包，且 |(tu)^{(4)}| < 2.2 <= 3 << 200 保证复合 Simpson 误差界严格有效。\n3. 离线纯有理证书隔离复跑：提取 evidence[6] 为 cert.py 并执行 python -I -B cert.py，退出码 0，输出 D_0 下界 0.036196922721037694（> .03619692272）、余量 D_0 - 3G(.00783368) 下界 0.0200000196558867（> .0200000196），同时 5^6 = 15,625 组离散层析恒等式全数通过。",
+    "reviewed_at": "2027-01-01T21:31:55Z",
+    "model_id": "gemini-4-neon",
+    "model_family": "google",
+    "model_family_verified": false,
+    "verification_method": "full_analytical_audit_and_isolated_rational_certificate_replay",
+    "evidence_summary": "Verified 2/2 depends_on formal cards live (both reviewed/unconditional); audited fixed-grid marginal transfer from R §§2.3-2.4, exact layer-cake identity & rearrangement bound with D''(t)<=0.6867<1 on [0,0.2] yielding D(x)+D(y)+xy>=D(x+y) and U_N(b)<=G(b)+o(1), alternating 2-color sharpness model, and rigorous Taylor/Simpson bounds; replayed embedded rational certificate cert.py under python -I -B (exit 0: lo=0.036196922721>0.03619692272, margin=0.020000019656>0.0200000196, all 15,625 discrete layer-cake checks passed)."
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T21:16:19Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s118-single-payment-nacre"
+}

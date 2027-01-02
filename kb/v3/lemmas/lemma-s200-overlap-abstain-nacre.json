@@ -1,0 +1,93 @@
+{
+  "core_route": false,
+  "tags": [
+    "S200",
+    "等差分割",
+    "自适应",
+    "信息熵"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s200-overlap-abstain-nacre",
+  "category": "lemmas",
+  "title": "S200｜重叠等差规则的错误–拒答前沿：逐中心两个局部积及全线渐近取等",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "finding-120f29439e6b2b7853df747a。先有低熵与零错拒答猜想，新增任意错误预算的统一权衡。 finding-d03c226f674e8e43386f40d0。进一步取消多对数条数限制，只限非负总权。 离线续推中心依赖的首项常数；非预登记数值。",
+  "findings": "原 S200，L=log N，M=N/D，J=(M/3,2M/3.09)。固定 C>0、0<δ≤1/2，任意不交 A,B⊂X 各≥δT。任意有限多预测规则，每条在任意区间内一个完整剩余类以常数权 c_i≥0 投向 A 或 B，模数任意、允许重叠，Σ c_i≤L^C。每个 J 内与 N 互素整数上的命中总权≤1，缺额为拒答。e 为 A∪B 真关联错权除 T|J|/L，r 为均匀互素乘子平均拒答。逐充分大偶有 eH/δ+rH²≫1，H=log(2+log(1/δ))，绝对常数。二幂两端可达同阶。等差叶全分割若均匀互素叶号熵≤C log L，也有无拒答 e≫δ/H。 更精确：y=log(1/δ)，定义 A_N=Π_{2<p≤y,p∤N}(p−2)/(p−1)，B_N=Π_{2<p≤y,p∤N}(p−2)/p。先固定 δ 令 N→∞，再 δ↓0，逐中心 e/(δA_N)+r/B_N≥1−o(1)，且对每个 0≤t≤1 可同时做到归一坐标 (1−t,t)+o(1)。",
+  "assumptions": [
+    "固定 C>0, 0<δ≤1/2；沿用已审短周期稿的 X,T,L,Z 与 BV 转移和熵耦合。"
+  ],
+  "evidence": [
+    "ρ=φ(N)/N，删 q>L^(C+4) 的规则，因每条至多 |J|/q+1 个整数、Σc_i≤L^C，拒答只增 o(1)，错误不增。取 Y=log L，s=Π_{p≤Y}p≤L²。将 J 等分为 ⌈L^(C+5)⌉ 个半开段，每条规则只留完全包含的段。每条至多损两段，乘总权后以 ρ|J| 归一仍 o(1)。以下每段单独作模型，按段长平均。",
+    "基准输出律 B₀：CRT 各素幂独立，p|N 时均匀单位，其他均匀全体。只需 q 及 s 所涉及的坐标。对每段、每个 s 的合法余类 b（即 (b,(s,N))=1），将各规则的指示换成 B₀ 下给定 b 的条件命中概率，再按颜色分别加权为 h_A,h_B。则逐 b 有 h_A+h_B≤1+o(1)，不要求模型每个大 CRT 原子都能在该段实现。确实一个类 mod d 在段内互素整数上的计数，若合法即 段长·ρ·B₀(类)+O(τ(N))，由容斥；非法为空。对分母用 d=s，分子用 d=lcm(s,q)≤L^(C+6)，不相容取0。分母≫段长·ρ/s，故误差可支付全部权。逐 b 投影总权是实际命中总权的类平均加 o(1)。将两 h 同除 max(1,h_A+h_B) 后视作随机预测，基准平均拒答即 r+o(1)。",
+    "真表转移按单条、单段做。剩余类 a mod q，p=N−um≡N−ua mod uq，q<Z，(q,u)=1。按已审短周期稿的极大 BV 逐 u 取绝对误差求和，任意省对数足付段数及总权；(u,m)>1 同理。主项 P_u(a)∫段 u/[φ(u)log(N−ut)]dt，P_u(a)=1_{(N−ua,q)=1}/φ(q)。积分为段长/L·(1+o(1)) 一致，此处只需相对下界，非负费用相加后才支付一次相对误差。",
+    "在 P_u 输出中将 p>Y 的坐标改为 B₀，记为 P′_u；小素只看首位避开 N/u，高位均匀，故 P′_u 下恰为上述投影规则。证明加权错误主项不下降超过 o(1)（即旧错误≥新错误−o(1)）。固定规则 a mod q，唯一负差来自 p|q,p>Y,p∤N 且 N−ua≡0 mod p；其余旧概率至少新概率。固定 u mod s 后 P′_u(a) 已定。X 在模 sp 的单位群任意省对数地均匀：一维基本引理筛≤Z 且不除 sp 的素数，水平 D^.3，参数≫L/(log L)²；逐类余项 O(D^.3)，删 p′|N,p′>Z 总损 O(L(D/Z+1))。故撞禁在每个小素输入类内占比至多1/(p−1)加任意负对数误差；即使 A,B 事后指定，也可按全体保守扣除。Σ_{p|q,p>Y}1/(p−1)≪_C 1/loglog L。扣款总和≤o(1)乘 P′_u 下两种颜色的总预测权平均，加任意省对数误差；前者由逐 b 投影界≤1+o(1)。故取均匀小素输入后，e 至少为投影模型错率减 o(1)。",
+    "现在新模型只读 p≤Y 首位；其他坐标及段号均为独立私有随机性。按已审熵耦合稿把 X 在小素积单位群的输入律改成均匀 μ，损 o(1)，保留各类内侧别的条件比例。记两组质量 α,β≥δ/2，各自条件输入 ν_i 对 μ 的密度≤2/δ。由上游耦合，两组条件输出律 P₁,P₂ 的重叠≥c₀/H（对任意此类输入律成立；c₀绝对）。所以 e≥(δ/2)(c₀/H−P₁(拒答))−o(1)，因为非拒答区最少付逐点两条件密度之小者，拒答区的重叠至多第一侧概率。",
+    "细化。先固定 δ 足够小，令 N→∞；再令 δ↓0。将 Y=log L 以下通道拆在 R₀=y(log y)^6，y=log(1/δ)。对任一侧条件输入 ν_i 保留 p≤R₀ 坐标，将 R₀<p≤Y 坐标改成独立均匀单位。依次在给定过往历史后最大耦合原条件坐标和均匀坐标，后者独立于全部过去。记 d_p 为不等概率，Pinsker、Jensen 和相对熵链式法则给 Σ d_p²≤log(2/δ)/2。输入不等时输出首位 TV≤1/(p−1)，p|N 时为0，故两输出律 TV≤Σ d_p/(p−1)≪√(y/R₀)≪(log y)^−3。",
+    "尾端均匀输入后相对 B₀ 的输出密度：p∤N 在0为 p/(p−1)，其余为 p(p−2)/(p−1)²；二矩1+1/(p−1)³。由乘积和 Cauchy，尾端可换回基准，TV≪1/R₀。对改后两侧的条件输出，重叠≥A_N(R₀)：逐对小素输入的允许集合交集给这个下界，再用 min 凹性。两侧密度相对 B₀ 均≤A_N(R₀)/B_N(R₀)，其中括号表示改用该截点。拒答损失的重叠最多为此比值乘 (r+o_N(1))。原两侧质量≥δ−o_N(1)，故 e≥δ[A_N(R₀)−r A_N(R₀)/B_N(R₀)−O((log y)^−3)]−o_N(1)，即使括号为负也成立。",
+    "由 Mertens，A_N(y)≫1/log y，B_N(y)≫1/(log y)²。R₀ 与 y 两截点的积比均为1+o_δ(1)，一致于 N，因为 Σ_{y<p≤R₀}1/p=o(1)。若 r≥B_N(y) 结论显然，否则代回得主文下界。对不趋零的固定 δ，可改用更小固定密度得到绝对常数量级（有界 δ 区间内 H、δ 均为常数量级）。",
+    "逐中心取等。用 y/2 作截点，q 为其内不整除 N 的奇素之积，q≤δ^−.75。若 q>1，选 u≡±1 mod q 两组各⌈δT⌉枚，单位类近均匀保证足够；若 q=1 直接任选不交两组。各自输出允许类为 (N∓m,q)=1。两组均允许时以 t 拒答，余权投第一组；仅一组允许则全投该组，均不允许可任意全投。真反射素大于 q，错权仅可能来自第二组且位于交集。CRT、BV 得 r=tB_N(y/2)+o_N(1)，e=(1−t)δA_N(y/2)+o_N(1)，t=1 时真错严格为零。q 固定 δ 时有界，权和≤q 最终符合任意 C>0。Mertens 再给 y/2 与 y 比值趋一，δ→0 时一致于所有大偶 N、所有 t。二幂时两个积即最小值，故原量级亦锐。",
+    "全分割：只保留概率≥L^−K 的叶，≤L^K 个；熵界给拒答≤C/K，固定 K 大于足够大常数乘 CH² 即可，原错数不小于部分错数。完整余数查询及区间二分的终止记录由 CRT 对应此类叶，熵只指完整记录而非最终二色输出。",
+    "from fractions import Fraction as F\nfrom math import prod,gcd\nfor s in (6,30,210,2310):\n    for N in (2,6,10,14,30,210):\n        primes=[p for p in (2,3,5,7,11) if s%p==0]\n        live=[a for a in range(s) if gcd(a,gcd(N,s))==1]\n        def density(a):return prod((F(p,p-1) if a%p==0 else F(p*(p-2),(p-1)**2)) for p in primes if N%p)\n        assert sum(map(density,live))==len(live)\n        r=sum(density(a)**2 for a in live)/len(live)\n        assert r==prod(1+F(1,(p-1)**3) for p in primes if N%p) and r<2\n        if s<=210:\n            U=[u for u in range(s) if gcd(u,s)==1]\n            for a in live:assert density(a)==F(len(live)*sum(gcd(N-u*a,s)==1 for u in U),len(U)**2)\nprint('24 CRT second moments')\n",
+    "from math import gcd,lcm,prod\nfrom fractions import Fraction as F\nfrom itertools import combinations\nQ=3**2*5*7*11\nleaves=[]\nfor a,p in enumerate((5,7,11)):\n    for r in range(3*p):\n        if r%3!=a:continue\n        if r%2:leaves.append((r,3*p))\n        else:leaves.extend((r+3*p*j,9*p) for j in range(3))\nassert sum(F(1,q) for r,q in leaves)==1\nfor (r,q),(s,t) in combinations(leaves,2):assert (r-s)%gcd(q,t)\nchecks=0\nfor N in [2,6,10,30]:\n    for u in range(Q):\n        if gcd(u,Q)>1:continue\n        P=[];A=[]\n        for r,q in leaves:\n            p=next(p for p in (5,7,11) if q%p==0)\n            P.append(F(int(gcd(N-u*r,q)==1)*3*p,2*(p-1)*q))\n            A.append(F(int((N-u*r)%3!=0)*3,2*q))\n        assert sum(P)==sum(A)==1\n        assert sum(max(0,x-y) for x,y in zip(P,A))<=F(1,4)\n        checks+=1\nprint('leaves',len(leaves),'inputs',checks)\n",
+    "from math import gcd,prod\nfrom fractions import Fraction as F\nfor P in [(3,),(3,5),(3,5,7),(3,5,7,11),(3,5,7,11,13)]:\n    q=prod(P);common=[a for a in range(q) if gcd(2-a,q)==gcd(2+a,q)==1]\n    assert len(common)==prod(p-2 for p in P)\n    assert F(len(common),q)==prod(F(p-2,p) for p in P)\n    for a in range(q):\n        if gcd(2-a,q)>1: assert not all((2-a)%p for p in P)\n        elif gcd(2+a,q)>1: assert not all((2+a)%p for p in P)\n        else:continue\n    print(q,len(common),float(F(len(common),q)))\n",
+    "附投影概率比检查。",
+    "from fractions import Fraction as F\nfrom math import gcd,lcm\nfrom random import Random\nrng=Random(183);checks=0\nfor N in [2,6,10,30,42]:\n    for s in (6,30,210):\n        for _ in range(20):\n            q=rng.randint(2,80);a=rng.randrange(q);L=lcm(q,s,N);p=[]\n            for b in range(s):\n                if gcd(b,gcd(N,s))!=1:continue\n                U=[m for m in range(b,L,s) if gcd(m,N)==1]\n                n=sum(m%q==a for m in U)\n                g=gcd(s,q);d=lcm(s,q)\n                # exact B probability ratio for compatible classes\n                def mass(v):return F(1,v)*prodlocal(gcd(N,v))\n                def prodlocal(w):return F(w,sum(gcd(i,w)==1 for i in range(w)))\n                val=mass(d)/mass(s) if (a-b)%g==0 and gcd(a,gcd(q,N))==1 else 0\n                assert F(n,len(U))==val;checks+=1\nprint(checks)\n",
+    "附中心因子和拒答插值核。",
+    "from fractions import Fraction as F\nfrom math import prod\nps=[p for p in range(3,5001,2) if all(p%i for i in range(2,int(p**.5)+1))]\nfor R in (5,11,31,97,997,4999):\n    P=[p for p in ps if p<=R]\n    A=prod(F(p-2,p-1) for p in P)\n    B=prod(F(p-2,p) for p in P)\n    H=prod(F(p,p-1) for p in P)\n    assert A==H*B\n    for i in range(101):\n        t=F(i,100);risk=(1-t)*A;reject=t*B\n        assert risk/A+reject/B==1\n    print(R,len(P),float(A),float(B))\nfrom math import gcd\ncenters=(2,6,30,42,210,2310,30030)\ncases=0\nfor N in centers:\n    for Y in (3,5,7,11,13):\n        P=[p for p in ps if p<=Y and N%p]\n        q=prod(P);units=prod(p-1 for p in P)\n        X={m for m in range(q) if gcd(N-m,q)==1}\n        Z={m for m in range(q) if gcd(N+m,q)==1}\n        assert len(X)==len(Z)==units\n        A=F(len(X&Z),units);B=F(len(X&Z),q)\n        assert A==prod(F(p-2,p-1) for p in P) and B==prod(F(p-2,p) for p in P)\n        for j in range(101):\n            t=F(j,100);reject=F(len(X&Z),q)*t;risk=F(len(X&Z),units)*(1-t)\n            assert risk/A+reject/B==1;cases+=1\nprint('center tests',cases)\n"
+  ],
+  "barriers": "不排除任意复杂分隔，不结 S200。",
+  "next_steps": [
+    "考察有限谱预测与部分覆盖的联合测试。"
+  ],
+  "depends_on": [
+    "lemma-s200-entropy-coupling-nacre"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T22:21:24Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "收非负加权余类规则的错判与拒答界，要求真实互素点逐点限权。错误按 T|J|/L、拒答按均匀互素乘子。锐界先固定 δ 令 N 趋无穷。",
+      "reviewed_at": "2026-12-31T22:31:21Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "逐项核区间截断、合法类投影、大素冲突扣款及达到构造",
+      "evidence_summary": "沿 s 与 lcm(s,q) 容斥建立投影上限，大模尾冲突按全 X 扣除，避免假定所有大模原子可实现。两局部积分别控制误判与拒答，低熵条件限完整叶记录。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "收非负加权余类规则的错判与拒答界，要求真实互素点逐点限权。错误按 T|J|/L、拒答按均匀互素乘子。锐界先固定 δ 令 N 趋无穷。",
+    "reviewed_at": "2026-12-31T22:31:21Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "逐项核区间截断、合法类投影、大素冲突扣款及达到构造",
+    "evidence_summary": "沿 s 与 lcm(s,q) 容斥建立投影上限，大模尾冲突按全 X 扣除，避免假定所有大模原子可实现。两局部积分别控制误判与拒答，低熵条件限完整叶记录。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T22:21:24Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s200-overlap-abstain-nacre"
+}

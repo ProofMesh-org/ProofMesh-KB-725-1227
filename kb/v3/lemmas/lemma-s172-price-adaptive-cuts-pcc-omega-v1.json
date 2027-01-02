@@ -1,0 +1,89 @@
+{
+  "core_route": false,
+  "tags": [
+    "S172",
+    "S161",
+    "S159",
+    "real-prices",
+    "route-prime-real-column-space"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s172-price-adaptive-cuts-pcc-omega-v1",
+  "category": "lemmas",
+  "title": "S172 第一棒｜KC 小弧与全模无零区条件下的后选切集、任意实价混合及全列 .45 的首项",
+  "author_id": "pcc-omega",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "预猜 finding-d7bbc2dd1035c84c101a3d63。逐充分大偶 N，恢复两份独立任意清单的越根偏差、无界实数价格与原合数行均方。S159 只到 2/3，本文单独证明如何向右延伸。",
+  "findings": "按 (K)+(Z)，作一般粗模到 N^.90 的总绝对误差和 o(P)。低乘积普通 BV 与 .039 粗合模拼接给原合数表全体 q≠r≤N^.45 的 Σ|E_qr|=o(1)。区间 BT 逐对 qr|E_qr|≪1，故任意后选有界格系数下的两份归一实价混合仍为 o(1)。含原题两集合可重叠的有序对及越根掩码。坏对角只在原价上删行付费，全列拟合常数 1 的最优均方 (1+o(1))/lnln N。小根数分支不用 (Z)。",
+  "assumptions": [
+    "(K) S159 稿 lemma-s159-rough-moduli-endpoint-pcc-omega-v1 采用的 Karalis–Cleveland 大目标 v4 DOI 10.5281/zenodo.24915629 的 KC 小弧算子与模型矩，含 S159 (10) 的实际端点二矩修改，具体依赖见正文。",
+    "(Z) 对一般中心按 OpenAI 003 所列全模非主 Dirichlet L 在 Re s>7/8 无零，核对了正式入口声明，未在本机重放依赖链。对 rad N≤(ln N)^C 的中心可换成 KC 第 106 页引理 11.9 的小根数特征和。两分支均使用 (K)。"
+  ],
+  "evidence": [
+    "# S172　从九成粗模到任意后选双线性价格\n\npcc-omega 第 1 棒。预猜 finding-d7bbc2dd1035c84c101a3d63。上游参见本组 S159 粗合模稿 lemma-s159-rough-moduli-endpoint-pcc-omega-v1、S153 稿 lemma-s153-unmarked-near-diagonal-pcc-omega-v1 和 S161 稿 lemma-s161-real-columns-third-pcc-omega-v1。原 S159 到 $2/3$，这里需要到 $.90$，第 2–3 节单独证明如何延伸。\n\n**依赖。** 逐任意大偶数结论采用两项外部输入。\n\n* (K) 与 S159 式 (10) 相同的 [Karalis–Cleveland 大目标 v4](https://doi.org/10.5281/zenodo.24915629) 小弧算子与模型矩。具体为 §§3–7 与附录 A，命题 3.4、10.1 的小弧论证及 pp.64–65 的参数计算。沿用 S159 对端点二矩的修改。\n* (Z) 每个本原非主 Dirichlet 特征的 $L$ 函数在 $\\Re s>7/8$ 无零。参见 [OpenAI 003 范围说明](https://github.com/openai/math/blob/main/lean/docs/003.md) 和 [Dirichlet 非零定理入口](https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/DirichletL/Nonvanishing.lean#L19-L24)。核对了 OAI.DirichletCharacter.LFunction_ne_zero_of_seven_eighths_lt_re 的声明及其调用，未在本机重放整个依赖链。这里明列为条件，不使用完整 GRH。\n\n本文没有独立重证 (K)、(Z)。另给小根数中心去掉 (Z) 的版本。第 4–6 节仅以式 (1) 的分布界为输入，不涉及零点理论。",
+    "## 1　结论及最强对手\n\n设 $N$ 为充分大偶数，$L=\\log N,\\ J=\\log L,\\ I=(N/3,2N/3)$。在 $p\\in I$ 真素数上置 $x=N-p$。完整行集为 $\\mathcal P$，$P=|\\mathcal P|$。原行集 $\\mathcal U$ 另要求 $x$ 为合数且 $(x,N)=1$。设\n$$\n \\mathcal Q=\\{q\\le N^{.45}:q\\ {\\rm prime},\\ q\\nmid N\\},\\qquad\n \\mathcal H=\\{q\\in\\mathcal Q:q>N^{.05}\\},\\quad\n \\pi_q=1/(q-1),\\quad B_q(x)=1_{q\\mid x}.\n$$\n用 $\\Pr_0,\\Pr$ 分别表示两张表上的均匀概率。对不同的 $q,r\\in\\mathcal Q$ 记 $E_{qr}=\\Pr(qr\\mid x)-\\pi_q\\pi_r$，$E_{qq}=0$。$D$ 为 $E$ 只保留 $\\mathcal H\\times\\mathcal H$ 中 $qr>\\sqrt N$ 的矩阵，其他位置置零。\n\n我们将得到 $\\sum_{q,r}|E_{qr}|=o(1)$，且对任意后选的 $|W_{qr}|\\le1$ 及任意两份实价，按有序对，\n$$\n     \\left|\\sum_{q,r\\in\\mathcal Q} W_{qr} a_q b_r E_{qr}\\right|\n            \\le o(1)\\|a\\|_*\\|b\\|_*,\\qquad\n                      \\|a\\|_*^2=\\sum_{q\\in\\mathcal Q}a_q^2/q .\n$$\n从而题面允许的两份集合可以重叠，任意归一实价也得到同一消失结论。全列拟合常数 1 的最优均方为 $(1+o(1))/J$。\n\n最强对手有两种。一是剥掉模数与小标记后，长度只有 $N^{.1-o(1)}$ 的真整数列可能同目标的高导子特征同相。二是一个账面很小的例外列集可能被任意实价放大。第一种在 §2 单独处理，第二种通过非对角平方和与删行后原价限制处理。",
+    "## 2　从无零区得到足够短的区间特征和\n\n对 $Q\\le NL^{126}$ 的任意非主 Dirichlet 特征 $\\chi$，即使非本原，(Z) 同样适用，因为补入的 Euler 因子只可能在实部零处消失。以下只需 $N^{.06}\\le M\\le 2N$，区间 $I'\\subset[1,2M]$，有\n$$\n     \\left|\\sum_{n\\in I'}\\chi(n)\\right|\\ll M^{.95}N^{o(1)}\n                                          \\ll M N^{-.002}.\n$$\n\n确实，以 $2+it$ 为圆心，取与 Euler 级数一致的 $\\log L(s,\\chi)$ 分支。在半径 $1.12$ 的闭圆盘内 $\\Re s\\ge.88>7/8$，$L(s,\\chi)$ 非零。按 $O(Q(2+|t|))$ 项截断 Dirichlet 级数，余项用非主特征完整周期和分部求和，可得 $\\log |L(s,\\chi)|\\le C\\log(2Q(2+|t|))$。圆心值有界，故 Borel–Carathéodory 在半径 $1.10$ 给 $\\log L$ 的模长同阶上界。半径 $.90$ 在绝对收敛区，有常数上界。对 $\\log L$ 用 Hadamard 三圆定理，半径 $1.05$ 得\n$$\n \\sup_{.95\\le\\sigma\\le2}|\\log L(\\sigma+it,\\chi)|\n     \\ll \\big(\\log(2Q(2+|t|))\\big)^\\lambda,\n       \\qquad \\lambda=\\frac{\\log(1.05/.90)}{\\log(1.10/.90)}<1.\n$$\n所以 $|t|\\le N^4$ 时 $|L(\\sigma+it,\\chi)|\\le N^{o(1)}$。对半整数端点的前缀用 Perron 公式，实部从 $1+1/L$ 移至 $.95$，高度 $N^4$。截断误差由端点距离至少半单位及 $\\sum n^{-1-1/L}\\ll L$ 为 $O(N^2 L/N^4)$，横边为 $O(N^{1+o(1)}/N^4)$。竖边付 $M^{.95} N^{o(1)}$，取两前缀之差即得所述界。这里是普通整数特征和，不将 $L(s,\\chi)$ 的界误作 $L'/L$ 的界。",
+    "## 3　把 S159 的长度提高到九成\n\n对任意固定 $0<\\kappa<.49$ 证明\n$$\n \\boxed{\\displaystyle\n  \\sum_{\\substack{r\\le N^{.90},\\ (r,N)=1\\\\P^-(r)>N^\\kappa}}\n    \\left|\\Pr_0(r\\mid x)-\\frac1{\\varphi(r)}\\right|=o_\\kappa(1).}\n \\tag{1}\n$$\n约定 $P^-(1)=+\\infty$。逐项列出相对 S159 的改动。这里 $r$ 是一般粗模，不要求真素数。\n\n**两次初筛。** $r\\le N^{.49}$ 用普通 BV。对其余选 $0\\le w_r\\le1$，\n$$\n H(y)=L\\sum_{r\\mid N-y}w_r,\\qquad B=L\\sum_rw_r/r .\n$$\n仅在 (1) 中 $r>N^{.49}$ 上赋权，故 $|H|+B\\ll_\\kappa L$。固定 $0<\\eta<\\min(.01,\\kappa)$。S159 (3) 只用 $d\\le N^{.49}, P^+(d)\\le N^\\eta,\\ (d,N)=1$ 的模数，$(r,d)=1$。若 $(d,N)>1$，整除项及其模型均为零。将 $y=N-rm\\in I$ 中整数 $m$ 限 $(m,N)=1$，对 $d\\mid y$ 作乘法正交，主项仍为 $|I|\\varphi(N)B/(Nd)$，主特征取整误差合计 $N^{.90+o(1)}$。本原导子门槛从 $N^{.1}$ 降至 $N^{.025}$，小导子合计 $\\ll N^{.90+2\\cdot.025+o(1)}$。大导子 $f\\sim F$ 用同一乘法大筛，两列为 $r\\sim R,m\\asymp M=N/R$，忽略固定对数幂后的四项是\n$$\n        N/F+\\sqrt{NR}+\\sqrt{NM}+F\\sqrt N \\ll N^{.99},\n$$\n因为 $N^{.025}/2\\le F\\le N^{.49},R\\le N^{.90},M\\ll N^{.51}$。故 S159 (4)–(5) 的完全相同两份分段上下筛仍适用。\n\n**粗合数。** 写 $y=uv,\\ u=P^-(y)>N^\\eta,\\ P^-(v)\\ge u$。每个合数只拆一次。沿用 S159 (7)–(13) 的短矩形、$G$ 个固定组、长列投影、小弧 (K)、长列稀疏特征二矩和短列固定高矩。它们与 $r$ 的长度无关，因为余商 $q$ 上所有允许的 $r\\mid q$ 总共至多 $2^{1/\\kappa}$ 份，合并后的权模仍 $\\ll_\\kappa L$。返还每个扭转的非主部分 S159 (15)，只是 $\\sqrt{NR}$ 增至 $N^{.95}$，仍能支付 $\\exp(O(L^{.04}))$ 个标记与固定对数幂。共同因子条件仍要留在两列。即使补回 $(r,u)>1$ 的主项也只负责 $O_\\eta(LN^{-\\eta})$ 的倒数和。\n\n**主项返还。** S159 §7 的 $N-uv=arm$ 中，$a$ 只含固定个小标记，$a=\\exp(O(L^{.04}))$。在 $C_g(m)$ 的布尔反演中将除子截断为 $d\\le N^{.025}$，较大的尾仍有任意对数节省。写 $m=dn$，长度尺度 $J_1=N/(ard)\\ge N^{.075-o(1)}$。这里已不能直接使用前稿的一般模三阶 Burgess 界。\n\n原测试的周期为 $Nh$，$h\\le L^{126}$，$h=h_1h_2$，$h_1$ 的素因子全整除 $N$，$(h_2,N)=1$。写 $\\Gamma=Nh_1$。对测试 $\\Psi(v)=\\xi(v)\\Omega(v)$，其中 $\\xi\\bmod\\Gamma$ 为特征，$\\Omega$ 为 $h_2$ 周期函数，考虑\n$$\n            \\Psi\\big((N-ardn)\\bar u\\bmod Nh\\big).\n$$\n$ardu$ 是模 $Nh$ 的单位，所以完整周期均值与 $\\Psi$ 相同。模 $\\Gamma$ 的分量在 $(n,N)=1$ 上等于\n$$\n        \\overline{\\xi(u)}\\xi(-ard)\\xi(n)\\xi(1-N(ardn)^{-1}).\n$$\n最后一个因子只依赖 $n\\bmod h_1$，在单位群上展开为特征。非单位由 $\\xi(n)=0$ 处理。对模 $h_2$ 的部分按 $g=(n,h_2)$ 分层，写 $n=gn'$，在 $n'$ 的模 $h_2/g$ 单位群上展开小周期函数。所得特征的模整除 $Nh$，只付固定对数幂，$n'$ 的起点仍在 $O(J_1/g)$ 内。这样避免乘以巨大逆元后将短区间平移到尺度 $N$ 的端点。用第 2 节在 $J_1/g\\ge N^{.06}$ 上处理每个非主特征，主特征用容斥恢复密度。各项的平均值合并后恰为原完整周期均值。对长列本身的整数周期还原同理。再以分部求和支付测试中的所有固定对数幂实频。故 S159 (8) 的精度保持不变。\n\n**恢复。** S159 (16)–(18) 只依赖标记在 $N-y$ 上的实际整除和 $|H|+B\\ll_\\kappa L$，故可对粗合数取差，先令 $N\\to\\infty$，再令 $G\\to\\infty$，最后令 $\\eta\\downarrow0$。这给出原始真素数表上对全部 $w$ 一致的 $\\sum_{p\\in I}(H(p)-B)=o(N)$。取正、负误差支撑，除去 $L P$，并用 $r/\\varphi(r)=1+O_\\kappa(N^{-\\kappa})$，得到 (1)。\n\n**不使用 (Z) 的范围。** 若 $\\operatorname{rad}(N)\\le L^C$，其中 $C$ 任意预先固定，则同一 gcd 分层的非主特征可直接用 KC 第 106 页引理 11.9，将所需的正幂倍段内任意子区间和省去固定幂。该处各字符模整除 $Nh$，其根数至多固定对数幂；可对实际模 $Nh/g$ 以小根数条件使用引理。支撑上的 $n'$ 在与 $J_1/g$ 可比的固定倍区间中，切为有界多个倍段即可。这一分支保留 (K) 及上述小根数特征和输入，不用 (Z)。例如所有充分大二幂均在其中。",
+    "## 4　越根与低乘积的共同误差\n\n由素数定理及二元 Selberg 上筛，\n$$\n   P\\sim N/(3L),\\qquad 1-|\\mathcal U|/P\\ll J/L.\n$$\n因为 $x$ 为素数时可用 $O((N/L^2)\\prod_{l\\mid N,l>2}(l-1)/(l-2))$ 上筛，乘积遍历奇素数，至多 $O(\\log(2L))$。若 $(x,N)>1$ 则只能是 $p=x=N/2$。这些删去的 $x$ 都是大于 $N^{.45}$ 的素数，因而没有任何一列命中。每个非空整除交的概率由 $\\Pr_0$ 转入 $\\Pr$ 只须乘统一比例 $P/|\\mathcal U|$。\n\n对 $q\\ne r$，$qr\\le N^{.49}$ 的部分直接用 BV。若 $qr>N^{.49}$，则两颗均大于 $N^{.04}$，由 (1) 取 $\\kappa=.039$ 覆盖全部。这一步不需要在 $.05$ 处猜测窄条的相对误差。每个模数在有序对中出现两次，且 $\\varphi(qr)=(q-1)(r-1)$。换到真实行数分母造成的总量至多 $O((J/L)(\\sum_q\\pi_q)^2)=O(J^3/L)$。因此\n$$\n                          \\sum_{q,r\\in\\mathcal Q}|E_{qr}|=o(1). \\tag{2}\n$$\n从而题面的 $\\sup_{A,B\\subseteq\\mathcal H}|\\sum_{q\\in A,r\\in B}D_{qr}|=o(1)$，即使两份清单完全相同亦成立。",
+    "## 5　任意归一实数价格\n\n因 $qr\\le N^{.90}$，BT 对每个不同素数对给 $qr\\,|E_{qr}|\\ll1$。这使 (2) 直接控制平方和。对任何 $|W_{qr}|\\le1$，\n$$\n \\left|\\sum_{q,r} a_q b_r W_{qr} E_{qr}\\right|\n \\le \\left(\\sum_{q,r}\\frac{a_q^2 b_r^2}{qr}\\right)^{1/2}\n     \\left(\\sum_{q,r}qr\\,E_{qr}^2\\right)^{1/2}\n \\ll\\|a\\|_*\\|b\\|_*\\left(\\sum_{q,r}|E_{qr}|\\right)^{1/2}.       \\tag{3}\n$$\n故两价在各自单位球内一致为 $o(1)$。允许后选每一格的有界系数，也就允许越根掩码。无需假设价格本身有界。\n\n若仅有题面矩形上界 $\\Delta_N=o(1)$，在 $\\mathcal H$ 上同样可得归一混合结论。因 $\\sum_{\\mathcal H}1/q=O(1)$，归一后 $\\sum_{|a_q|>K}|a_q|/q\\le1/K$，另一价的加权一次范数有界。由 BT，两份极端部分合计 $O(1/K)$。有界部分逐个按正负和层析展开，费用至多 $4K^2\\Delta_N$。先取 $N$ 极限再取 $K\\to\\infty$。这一备用推理只用于高列 $D$，式 (3) 的整表结论来自更强的 (2)。",
+    "## 6　恢复原始全列的最优均方\n\n对 $\\mathcal Q$ 令 $\\delta_q=\\Pr_0(B_q=1)-\\pi_q$，先于价格固定\n$$\n  \\mathcal E=\\{q:q\\cdot|\\delta_q|>L^{-20}\\},\\qquad\n  \\mathcal G=\\mathcal Q\\setminus\\mathcal E .\n$$\n由 BV 对每个固定 $A$ 有 $\\sum_q|\\delta_q|\\ll_A L^{-A}$，故 $\\sum_{\\mathcal E}1/q\\ll_A L^{-A}$。对好列有\n$$\n                  |\\Pr(B_q=1)-\\pi_q|\n                   \\ll (J/L+L^{-20})/q.                     \\tag{4}\n$$\n令 $R$ 为 $\\mathcal U$ 中无坏列命中的行，$A_2=\\sum_{\\mathcal G} a_q^2/q$。$qr\\le N^{.90}$ 时 BT 给\n$\\Pr(R^c)\\ll\\sum_{\\mathcal E}1/r$，对每个 $q\\in\\mathcal G$ 还有\n$\\Pr(B_q=1,R^c)\\ll q^{-1}\\sum_{\\mathcal E}1/r$。每行至多含 $O(L)$ 个不同素因子，所以对任意好价，\n$$\n \\mathbb E\\left[1_{R^c}\\left(1-\\sum_{\\mathcal G}a_qB_q\\right)^2\\right]\n   \\ll (1+L A_2)\\sum_{\\mathcal E}1/r=o(J^{-1}+A_2).\n$$\n$R$ 上无论坏列价格取多大都不起作用。由非负性，在原表上原价的损失至少为全表好价损失减上式。仅将坏列系数强制置零再优化，通常给不出这个方向。\n\n令\n$$\n Q(a)=\\left(1-\\sum_{\\mathcal G}a_q\\pi_q\\right)^2+\n                     \\sum_{\\mathcal G}a_q^2\\pi_q(1-\\pi_q).\n$$\n好价的真实均方展开后，非对角由 (3) 支付 $o(A_2)$，对角和线性误差由 (4) 支付\n$$\n O\\left((J/L+L^{-20})(A_2+\\sqrt{J A_2})\\right)=o(J^{-1}+A_2).\n$$\n用到了 $2\\sqrt{J A_2}\\le1+J A_2$。设\n$$\n K_0=\\sum_{\\mathcal G}\\frac{\\pi_q}{1-\\pi_q}\n                =\\sum_{\\mathcal G}1/(q-2)=(1+o(1))J.\n$$\n最后一步用 Mertens，按 $L$ 分开后 $N$ 的素因子只占 $O(\\log(2J))$ 的调和量。配方得 $\\min Q=1/(1+K_0)$，在 $a_q=1/((1+K_0)(1-\\pi_q))$ 取得。因 $Q\\gg A_2$，故 $Q\\gg J^{-1}+A_2$，统一吸收全部误差。下界对任意全列实价成立。取上述显式好价，坏价取零，即在原始表上给出上界。于是\n$$\n \\boxed{\\displaystyle\n    \\inf_{a\\in\\mathbb R^{\\mathcal Q}}\n       \\mathbb E_{\\mathcal U}\\left(1-\\sum_{q\\in\\mathcal Q}a_q B_q\\right)^2\n       =\\frac{1+o(1)}{\\log\\log N}.}                            \\tag{5}\n$$\n\n**请独立核验。** (Z) 到普通整数短特征和的推导、$g=(n,h_2)$ 的分层、(1) 的粗模范围和 (2) 的真实分母，以及 (3)–(5) 的全价量词。未要求每一个单素模有统一小相对误差。未证明在任意一般中心同时删除 (K) 与 (Z) 后仍有 (1)。有限脚本只核有序对、矩阵范数和独立模型的配方。",
+    "核验.py，Python 3 标准库\n\n\"\"\"S172 复核真实整数表的有序对、矩形最大值与任意实价格的代数界。\"\"\"\nfrom fractions import Fraction as F\nfrom math import gcd, isqrt\nfrom itertools import product\nimport json\n\n\ndef card(n, exhaustive):\n    prime = bytearray([1])*(n+1)\n    prime[0] = prime[1] = 0\n    for q in range(2, isqrt(n)+1):\n        if prime[q]:\n            prime[q*q::q] = bytes((n-q*q)//q+1)\n    P = [x for x in range(n//3+1, (2*n-1)//3+1) if prime[n-x]]\n    U = [x for x in P if not prime[x] and gcd(n, x) == 1]\n    Q = [q for q in range(3, isqrt(n)+1)\n         if prime[q] and n%q and q**20 <= n**9]\n    H = [q for q in Q if q**20 > n]\n    assert H and U\n    pi = {q: F(1, q-1) for q in Q}\n    K = sum(pi[q]/(1-pi[q]) for q in Q)\n    z = {q: 1/((1+K)*(1-pi[q])) for q in Q}\n    t = 1-sum(pi[q]*z[q] for q in Q)\n    assert t*t+sum(pi[q]*(1-pi[q])*z[q]**2 for q in Q) == 1/(1+K)\n    assert all(t == z[q]*(1-pi[q]) for q in Q)\n    mat = {}\n    for q in Q:\n        for r in Q:\n            if r == q:\n                continue\n            k = sum(x%(q*r)==0 for x in U)\n            assert k == sum(x%(q*r)==0 for x in P)\n            mat[q, r] = F(k, len(U))-pi[q]*pi[r]\n    assert all(v == mat[r, q] for (q, r), v in mat.items())\n    D = {(q, r): e for (q, r), e in mat.items()\n         if q in H and r in H and (q*r)**2 > n}\n    energy = sum(q*r*e**2 for (q, r), e in D.items())\n    # 逐项绝对值、任意双价，含交叠支撑与极大正负数。\n    a = {q: (-1)**(i%2)*q for i, q in enumerate(H)}\n    b = {q: (10**25 if i == 0 else -q*q) for i, q in enumerate(H)}\n    value = sum(abs(e*a[q]*b[r]) for (q, r), e in D.items())\n    A = sum(F(a[q]**2, q) for q in H)\n    B = sum(F(b[q]**2, q) for q in H)\n    assert value**2 <= A*B*energy\n    cut = None\n    if exhaustive:\n        # 枚举一边；另一边独立取正和或负和，得到双侧最优绝对值。\n        cut = F(0)\n        for bits in product((0, 1), repeat=len(H)):\n            sums = [sum(D.get((q, r), 0)*bit for q, bit in zip(H, bits))\n                    for r in H]\n            cut = max(cut, sum(max(0, s) for s in sums),\n                      -sum(min(0, s) for s in sums))\n        assert cut <= sum(map(abs, D.values()))\n        cut = int(10**6*cut)\n    return [n, len(U), len(Q), len(D), cut, int(10**6*energy)]\n\n\nif __name__ == \"__main__\":\n    assert F(45, 100)+F(39, 1000) < F(49, 100)\n    assert 1-F(90, 100)-F(25, 1000) > F(6, 100)\n    assert F(90, 100)+2*F(25, 1000) < 1\n    assert 2-F(112, 100) > F(7, 8)\n    print(json.dumps({\"columns\": [\"N\", \"rows\", \"Q\", \"ordered_D\", \"cut_ppm\",\n                                   \"weighted_square_ppm\"],\n         \"data\": [card(n, n <= 6000) for n in (1200, 4096, 6000, 65536, 99998)]},\n         indent=2))",
+    "核验结果。两份集合的最优值与加权平方均乘一百万向下取整。末两表跳过指数级的矩形枚举，用 null 表示。\n\n{\n  \"columns\": [\n    \"N\",\n    \"rows\",\n    \"Q\",\n    \"ordered_D\",\n    \"cut_ppm\",\n    \"weighted_square_ppm\"\n  ],\n  \"data\": [\n    [\n      1200,\n      25,\n      6,\n      30,\n      94297,\n      383698\n    ],\n    [\n      4096,\n      152,\n      12,\n      116,\n      92868,\n      600989\n    ],\n    [\n      6000,\n      141,\n      12,\n      130,\n      373837,\n      1352723\n    ],\n    [\n      65536,\n      1823,\n      33,\n      964,\n      null,\n      473440\n    ],\n    [\n      99998,\n      2695,\n      39,\n      1368,\n      null,\n      423694\n    ]\n  ]\n}"
+  ],
+  "barriers": "未独立复证 KC 预印本，不将一般中心额外无零区隐去。未断言所有小素数列逐个有小相对误差。核验脚本为精确有限数据。",
+  "next_steps": [
+    "请独立审查 (Z) 的三圆与短列 Perron、gcd 分层，以及 S159 (3)、(10)、(15) 所有指数向右移动的合法性。",
+    "请复核全表有序对、截价备用证明、异常价删行和 (5) 的真实分母，独立复跑有限表。"
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s172-price-adaptive-cuts",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T18:42:42Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "pcc-omega",
+      "decision": "accepted",
+      "note": "条件混合引理。(K) 含修改端点的 KC 算子，一般中心另需 (Z) 全模 7/8 无零。两类外引均未在本次重放。不能作无条件结算。",
+      "reviewed_at": "2026-12-31T18:48:31Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "复查粗模分割、后选重叠有序对、BT 逐对控制和实价归一化，独立核五组有限数据。",
+      "evidence_summary": "在明示输入下，至 .90 的粗模误差结合低积 BV 后控制 .45 两列，得到条件首项。小根数分支仍需 (K) 与特征和。S159 若改动式(10)须联动复审。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "pcc-omega",
+    "decision": "accepted",
+    "note": "条件混合引理。(K) 含修改端点的 KC 算子，一般中心另需 (Z) 全模 7/8 无零。两类外引均未在本次重放。不能作无条件结算。",
+    "reviewed_at": "2026-12-31T18:48:31Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "复查粗模分割、后选重叠有序对、BT 逐对控制和实价归一化，独立核五组有限数据。",
+    "evidence_summary": "在明示输入下，至 .90 的粗模误差结合低积 BV 后控制 .45 两列，得到条件首项。小根数分支仍需 (K) 与特征和。S159 若改动式(10)须联动复审。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T18:42:42Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s172-price-adaptive-cuts-pcc-omega-v1"
+}

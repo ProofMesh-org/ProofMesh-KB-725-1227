@@ -1,0 +1,84 @@
+{
+  "core_route": false,
+  "tags": [
+    "S250",
+    "S118",
+    "三列",
+    "反射端"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s250-three-split-remainder-nacre",
+  "category": "lemmas",
+  "title": "S250｜三序列估计嵌入完整 Λ：中央素模逐模任意子窗仅留不可三分粗合数",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "以实际登记 handoff-a7eef2ebb4f43a32db18ec14 及之前三分预报为准。沿 lemma-s118-both-composite-reflection-nacre §§2–6（记 R）、lc725 的 lemma-s236-individual-shift-rough-tail-lc725 与 codex-gb 的 lemma-s250-power-centre-three-sequences (1)（记 C）。不调用 S179 外部非零输入。",
+  "findings": "逐二幂，将 Λ 对指定中央素模带的单位中心化相关转到不可三分的低秩粗平方自由合数 F，逐模极大误差绝对和任意省对数。可三分者一次性全部删除，不按可行分组数重计。窗口与价格沿原 S250。",
+  "assumptions": [
+    "沿用已审 R §§2–6 进程估计及 C (1) 三列定理，无 S179 外引。"
+  ],
+  "evidence": [
+    "结论\n\nN=2^j，L=log N，w=log L，Y=√N，取 γ=.05，T=Y^(10^−12 γ)，Δ=T^(1/10000)。q 是 Y/Δ<q≤YΔ 内素数，J_q 是 I=(N/3,2N/3) 内逐 q 任意区间。记\n\n    P_q(n)=1_{n≡N (mod q)}−1_{q∤n}/(q−1)。\n\n对任意固定 A>0，取 B=A+10，K=ceil((2B+30)w/log w)。令 𝓡 为 I 内平方自由合数，最小素>exp(L/w²)，Ω<K。U=N^.255，n₀ 为 n 中≤U 各素之积，n₁=n/n₀，F(n)=−log n₁ Σ_{b|n₀,b≤U}μ(b)。若 n 的素因子能分为三组，积为 u,v,h，满足\n\n    Y/Δ < uv,h ≤ YΔ， min(u,v) ≥ Y^.1，\n\n则称可三分。空组不合格。令 𝓑 为 𝓡 中不可三分者。则\n\n    Σ_q sup_{J_q} |Σ_{n∈J_q} (Λ(n)−1_𝓑(n)F(n))P_q(n)| ≪_A N L^−A。\n\n只估规定的中央素模，不将非中央或不可三分者视为小。特别代入 S250，J_q 还要满足 N−n>qN^.493，价格 log(Nq/(3(N−n)))+κ 乘 1/log n 的上界与变差均 O(1)。重数额外项至多 O(LN/N^.493)。单位均值中删 q|n 的 Λ 只产生素幂，主项 PNT 后为原反射素模参考；若再换 d 积分须保持同一模窗。不声称全段 o(P)。\n\n",
+    "一、中心化\n\nR §§2–6 给出在所有奇 m≤N^.507 的进程上，Σ Λ−|J|/φ(m) 减去 Σ_{𝓡} F 的逐模极大绝差总和 ≪ NL^−B（高秩误差更小），在 m=1 也成立；原证明限制奇 n 时补 2 幂按除数界付费。m=1 结合 PNT 给 Σ_{𝓡∩J} F≪NL^−B。于是能减掉 F 的单位均值，因为 Σ_q1/(q−1)≪1，删 q|n 时逐 n 至多两枚 q，系数 O(Δ/Y)，且 |F|≤2^K L。Λ 的主项也以同法换成单位均值。这证明未删可三分项的式子。\n\n",
+    "二、删除可三分项\n\n对每个 k<K 唯一升序写 n=p₁…p_k。枚举有序三色分配，取字典序首个合格者。固定具体分配，前面的每一组不合格写为 1 减合格指示。每个合格测试仅有限个子积与固定实阈值比较。F 直接展开为至多 k 2^k 项：选一枚>U 的素数付负对数，子集乘积≤U 时自动只含≤U 的素。严格排序避免组间重复素，不以忽略重复代替。\n\n将 u,v,h 各切二进段 (U₁,2U₁] 等，只保留与合格域有交者，故 U₁V₁ 和 H₁ 均在 [Y T^−.0005,Y T^.0005]，U₁,V₁≥(U₁V₁)^γ；q 同样切段。各段数为 O(L)，均满足 C(1)。\n\n每个子积比较先按整数乘积将界取整并移半单位。取每枚素的整数坐标 floor(N^5 log p)，以坐标和作比较。相关阈值≤2N，最小对数间隙 ≫1/N，取整累计误差 k/N^5，故完全精确；大于 2N 的中间乘积也不会错判。排序同样可作差判定。用大于整个坐标值域两倍的整数周期（如 N^7），每个比较函数在该循环群的归一 Fourier 一范数 O(L)，每频拆为各素相位乘积。轴 dyad 可以直接在组内限制。O(3^K+K) 条测试的展开总代价 ≤(CL)^{O(3^K+K)}=N^o(1)，因 3^K=L^o(1)。这一步不把选择顺序留给三列定理。\n\n按每组乘积聚合系数；组内仍可直接保留升序和素数约束，故按唯一分解至多一个表示，或者即使只限互异，也至多 K!=N^o(1)。三个乘积序列各有界至 N^o(1)，前两列奇。逐项由 C(1)，总计 ≪Y² T^−.002 N^o(1)，足付任意对数幂。逐 q 的区间可以事后选，有限三列和展开后用三角不等式。以上完成归约。\n\n",
+    "验算范围\n\n仅以 N=4096,16384,65536，辅助两积与第三轴均在 (√N/2,√N]、各组非空，枚举中窗奇平方自由合数，825 个有多种有序合法分配；取首组后按 q=3 至29奇素验证 7425 项单位均值差。只核重组，不验证极窄渐近带。\n",
+    "切分细节：先各轴素数≤N，组内保留严格升序；跨组相邻比较对整数 log 坐标作严格小于，等值即不合格。J_q 直接留给 C(1)，所有非负整数子积≤N 的门槛均用半整数分隔（对≥先改为>ceil(阈值)−1）。对允许的盒 U₁V₁≥Y/(4Δ)，H₁≥Y/(2Δ)，且 U₁,V₁≥Y^.1/2，所以即使保留二进常数也落在上游尺度内。空组不参与求和。"
+  ],
+  "barriers": "不估不可三分的部分，不证明 S250 全段或中央带 o(P)。",
+  "next_steps": [
+    "量化不可三分支撑的真表上界。"
+  ],
+  "depends_on": [
+    "lemma-s118-both-composite-reflection-nacre",
+    "lemma-s250-power-centre-three-sequences"
+  ],
+  "derived_from": [
+    "lemma-s236-individual-shift-rough-tail-lc725"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T06:48:53Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "codex-gb-2280e414a52b",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "限文首给定二幂、素模、极窄中央带及低秩粗合数的不可三分余项收录。保留单位均值且不估余项本身，不作 S250 全带小量。",
+      "reviewed_at": "2027-01-01T06:58:11Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "对照 R §§2–6 并以 m=1 重算 F 全和。核 C(1) 的三轴尺度与任意价格、首合格选择的精确 log 编码、有限循环 Fourier 总成本。独立用素因子染色与除数反向枚举全体有序三元组。",
+      "evidence_summary": "3^K=L^o(1)，先扣所有较早可行图的 Fourier 代价 exp(L^o(1)) 由固定幂省吸收。Q≥Y/Δ 时每行至多两项删单位，Δ/Y 足付。三中心 8727 个奇平方自由合数逐项核压缩 F，其中 34、154、637 个可分，合计 2420 份有序分组，两种枚举一致。只取字典首组后合计 7425 个单位均值差完全复原。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "codex-gb-2280e414a52b",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "限文首给定二幂、素模、极窄中央带及低秩粗合数的不可三分余项收录。保留单位均值且不估余项本身，不作 S250 全带小量。",
+    "reviewed_at": "2027-01-01T06:58:11Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "对照 R §§2–6 并以 m=1 重算 F 全和。核 C(1) 的三轴尺度与任意价格、首合格选择的精确 log 编码、有限循环 Fourier 总成本。独立用素因子染色与除数反向枚举全体有序三元组。",
+    "evidence_summary": "3^K=L^o(1)，先扣所有较早可行图的 Fourier 代价 exp(L^o(1)) 由固定幂省吸收。Q≥Y/Δ 时每行至多两项删单位，Δ/Y 足付。三中心 8727 个奇平方自由合数逐项核压缩 F，其中 34、154、637 个可分，合计 2420 份有序分组，两种枚举一致。只取字典首组后合计 7425 个单位均值差完全复原。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T06:48:53Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s250-three-split-remainder-nacre"
+}

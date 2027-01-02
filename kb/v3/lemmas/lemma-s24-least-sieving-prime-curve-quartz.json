@@ -1,0 +1,87 @@
+{
+  "core_route": false,
+  "tags": [
+    "S24",
+    "最小筛素",
+    "线性筛",
+    "Lichtman",
+    "三秩"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s24-least-sieving-prime-curve-quartz",
+  "category": "lemmas",
+  "title": "S24 逐偶非负形状上筛｜一次 Buchstab 后按最小筛素选深度，18/5 降至 3.43909；另列全处 RP 版本 3.38871",
+  "author_id": "quartz-2e1f247a",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "对固定秩的合数真行直接上筛反射侧。压低七秩以上正部的代价及三秩最大素截价损失。",
+  "findings": "固定 k≥3、固定正最小尺度的对称非负形状，[H]ₖ 的逐偶上极限 ≤3.43909∫H dνₖ，k=2 且 min≤1/3 亦然。只用 Lichtman 5.2 的 7/32 版。另在全处 RP 版 5.2 下给出 3.38871，RP 非 Dirichlet GRH 推论。",
+  "assumptions": [],
+  "evidence": [
+    "# 逐偶非负形状上筛的最小筛素分段\n\n## 1. 上界和外引范围\n\n登记 finding-9d35614307d9baca3be8c271。对每个大偶数 X，$I=(X/3,2X/3)$，$L=\\log X$。真行 $x\\in I,\\ (x,X)=1,\\ X-x$ 为素，共 P 行。$\\sigma=\\sigma(X)$ 为有序双素奇异级数。对平方自由 x 的不同素因子令 $t_i=\\log p_i/\\log x$。记\n$$\n [H]_k=\\frac1{\\sigma P}\\sum_{\\omega(x)=k}\\log x\\,H(t),\\qquad\n d\\nu_k=\\frac{dt_1\\cdots dt_{k-1}}{k!\\prod_i t_i}\n$$\n求和只及上述平方自由真行，积分在正单纯形 $\\sum t_i=1$ 上。固定 $k\\ge3,\\ \\tau>0$，H 为对称、有界、非负 Riemann 可积函数，支撑在 $\\min t_i\\ge\\tau$，则\n$$\n \\boxed{\\limsup_{2\\mid X,\\,X\\to\\infty}[H]_k\\le 3.43909 \\int H\\,d\\nu_k .}       \\tag{1}\n$$\n也适用于 $k=2,\\ \\min t_i\\le1/3$ 的部分。此结论逐偶、不用 GRH。若另取下述 RP 输入，常数可换成 $3.38871$。两种估计都只控制非负形状。\n\n记 B = lemma-s24-three-groups-eighteen-fifths-quartz。外引 [J. D. Lichtman, arXiv:2309.08522v1 命题 5.2，印刷页 20](https://arxiv.org/pdf/2309.08522v1#page=20)，第一枚独占第二组的尺度选择见同文 (6.2)、§7.3 的 $\\vartheta_1(t)$。对移位 $a=X$ 使用卷积命题。该文定理 1.2 的对象为双素，本文不套用那个常数。B 的固定深度是 $5/9$。这里在一次 Buchstab 递推后令每个负项都用自己的深度。\n\n主版本用原文的 $\\theta=7/32$。单列的 RP 版本所需输入是命题 5.2 在全处 Ramanujan–Petersson 界下取 $\\theta=0$，也可按任意小正数取极限。按原文第 4 页脚注 4 和第 7 页，移位大时还要用有限处的界。可参照 [OpenAI, The arithmetic tensor curve VII，a2bbc6fd，第 2 页定理 1.2](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/VII/paper.tex#L194-L209)，其陈述对任意数域上的酉尖点表示在每一个地方给温和性，此处对应 $\\mathbb Q$ 上的 $\\mathrm{GL}_2$。只读该文推论 10.3 的双曲 Laplace 谱界不足以覆盖有限处。参见 bar-lichtman-pascadi-goldbach-level-v3。本文不验该预印本的证明链，也不把 1227 的 Dirichlet GRH 接入当作 RP。",
+    "## 2. 筛的上下两侧\n\n在所有普通整数的 k 素积盒上筛 $X-x$，用 $(x,X)=1$。可从盒中去掉整除 X 的单素，均项改动为 $O_{k,\\tau}(X^{1-\\tau/2})$。用 $S(z)$ 记无 $\\ell<X^z,\\ \\ell\\nmid X$ 素因子整除 $X-x$ 的行数，用 $S_\\ell(t)$ 记同时要求 $\\ell\\mid X-x$ 且无更小筛素，$t=\\log_X\\ell$。于是\n$$\n S(\\rho')=S(y')-\\sum_{X^{y'}\\le\\ell<X^{\\rho'},\\ \\ell\\nmid X} S_\\ell(t).        \\tag{2}\n$$\n筛素全异，按最小筛素分类即可。真行一定被左侧保留。\n\n用下表参数（末列 $\\rho$ 为 $D(t)=3t$ 的终点），\n$$\n\\begin{array}{c|ccccc}\n \\theta& D_0& b& c& y& \\rho\\\\\\hline\n 7/32&5/9&1/9&2/9&1/9&19/96\\\\\n 0&23/39&7/39&7/26&25/156&1/5\n\\end{array}\n\\quad\n D(t)=\\min\\left(\\frac{1+t}2,\\ 1-\\frac{\\theta+3t}2\\right).\n$$\n先取充分小的固定 $h>0$，$\\rho'=\\rho-h$。主版本 $y'=y$，RP 版本 $y'=y-h$。第一项上筛深度 $D_0-h$，每个减项把 $\\ell$ 单列，余下下筛深度 $D(t)-t-h$。后者 $\\ge2t$，因 $D(t)-3t$ 各段斜率至多 $-5/2$。\n\n沿 B §§2、5，用固定 $\\epsilon\\ll h,\\tau$ 和更小的 $\\eta>0$。对 $\\ell_i\\ge X^\\eta$，按递减顺序，$u_i=\\log_X\\ell_i$。深度 d 的上权保留 $\\sum_{i<r}u_i+3u_r<d$ 对每个奇 r 成立的项，下权将奇换偶。两权系数都是 $(-1)^j$，j 为枚数。首次违反的前缀留下的容斥内和为 0 或 1，故方向正确。上权中每一位都满足\n$$\n                    \\sum_{i<r}u_i+2u_r\\le d.                               \\tag{3}\n$$\n下权在最大允许素指数 $z\\le d/2$ 时同样成立，第一位直接用 $2u_1\\le d$。对 $X^\\eta$ 以下素再按原系数正负配基本筛引理的上、下权，支持到 $X^\\epsilon$。",
+    "## 3. 核对三组模数\n\n把 k 素积的最短一列长度记成 $X^s$，其余列相乘。按 B §4 分箱后，$\\tau/2\\le s\\le1/3+\\epsilon$。三组模数实际二进尺度的 X 底对数记为 $A,B_2,C$。所用条件是\n$$\n A<s-\\epsilon,\\quad 2s+B_2+2C<1-8\\epsilon,\\quad\n s+A+5B_2+2C+\\max(\\theta,2\\theta(s+C-B_2))<2-15\\epsilon.                  \\tag{4}\n$$\n\n**第一项。** 设 $d=D_0-h$。先从上权序列中给第二组一段前缀，累计首次达到 b 即停，若直到终点仍不足 b，全部放入第二组并把容量记成 b。已达到时容量 $B_*$ 是实取之和。主版本 $u_1\\le y=b$，故 $b\\le B_*\\le c=2b$。\n\nRP 版本 $u_1<y<b$，且 $3b/2=c$。首次达到 b 在第三位或以后时，末枚不超过前和的一半。故只须处理 $u_1+u_2>c$。此时暂跳过第二枚，按第一、第三、第四等次序累计。若第三枚存在，由上权第三位约束\n$$\n u_1+u_3\\le y+(D_0-c)/3\\le c .\n$$\n若在此之后才达到 b，仍用末枚不超过前和的一半。若用尽仍不足 b，就记 $B_*=b$。因此两版容量都在 $[b,c]$。\n\n置 $A_*=\\min(s-4\\epsilon,d-B_*)$，$C_*=d-B_*-A_*$。RP 版跳过的素先放第一或第三组。能放下是因为 $d-B_*\\ge D_0-h-c=2y-h\\ge 2u_2$。后续从前缀终点之后逐枚放入这两组，凡有后续就已有实取和 $B_*$。按 (3)，每次两组剩余总容量至少为当前枚的两倍。\n\n**减项。** 第二组只收 $\\ell$，$B_*=t$，置 $d=D(t)-h$，同样取 $A_*,C_*$。其余素用下权的 (3)，在第一、三组分配。两支均给 $D(t)-t\\ge2\\rho\\ge19/48$。故 $A_*=s-4\\epsilon$。\n\n**余量。** 两种分配均有\n$$\n 2d-B_*\\le1-2h,\\qquad 2d+3B_*+\\theta\\le2-2h,\\qquad d-2B_*<1/2-1/20 .\n$$\n末式第一项用 $D_0-2b$，减项用 $(1-3t)/2$。当 $A_*=s-4\\epsilon$，代回 (4) 即得，每式仅有 $O(\\epsilon)$ 改动。另一情形只有第一项出现，$C_*=0$，此时\n$$\n 2s+B_*\\le 2/3+c+2\\epsilon<1-1/20,\\qquad\n s+d+4B_*+\\theta\\le1/3+D_0+4c+\\theta-h+\\epsilon\\le2-h+\\epsilon.\n$$\n谱项中 $2(s-B_*)<1$。统一取 $\\epsilon<\\min(h,\\tau)/1000$。把小素基本筛权附在第三组，二进分割和盒误差如 B §3，每组上增至多 $2\\epsilon$，第二组下移至多 $\\epsilon$，仍满足 (4)。\n\n**独立性。** 每个固定 k 素积盒和每个大筛素元组按公比 $1+L^{-12}$ 分箱。固定大素箱后只依一组代表值分配一次，包括是否跳过第二枚。真实乘积即使重分会去另一组，沿用本次分配也只改尺度 $o_\\eta(1)$，不更改原来的筛系数。同箱碰撞、次序和截断不明的箱边界如 B §4，固定其它素后，至少一枚在相对宽 $O_\\eta(L^{-12})$ 的带内。这里新增边界 $D(t)-t-h$ 的两支斜率均非零，固定其余素仍可用同一估计。每模真计数用 $O_k(X/q)$，余大筛素倒数和只付参数常数，小素列至多 $O(L)$；均项多付 $O(\\log L)$，故这部分为 $o(X/L^2)$。只影响分配、不影响筛系数的边界不用删。\n\n互异大素箱使组内各素由组乘积唯一恢复，小素独自可分；三组系数独立且 1 有界。最短素数列满足原文 (2.2) 的 Siegel–Walfisz 及粗糙条件，另一列重数除 $(k-1)!$ 可归一。对所有盒用命题 5.2，盒数只占固定对数幂。去掉均项中的公共素误差，同 B §4 由 $XL^2\\sum_{r\\ge X^{\\tau/2}}r^{-2}$ 控制。最后将固定单纯形形状按 Riemann 上和逼近。这些论证只要求乘积系数下的有号分布估计。",
+    "## 4. 主常数和有理界\n\n取线性筛函数 $\\mathcal F,\\mathfrak f$，记 $\\bar F=e^{-\\gamma}\\mathcal F,\\ \\bar f=e^{-\\gamma}\\mathfrak f$。沿 B §5 的递推，上、下权的有序大筛素积分分别 $\\le(\\eta/z)\\mathcal F(d/z)$、$\\ge(\\eta/z)\\mathfrak f(d/z)$。理由是上积分的第一枚只到 $\\min(z,d/3)$，下积分到 z，此后各换另一种积分，深度扣掉本枚。以初值 $\\mathcal F(d/\\eta)\\ge1$、$\\mathfrak f(d/\\eta)\\le1$ 代替空项 1 交错归纳即得。小素主项是 $\\sigma e^{-\\gamma}/(\\eta L)$ 乘 $1+O(e^{-\\epsilon/\\eta})+o(1)$。式 (2) 中单列的 $\\ell$ 有均项系数 $1/(\\ell-1)$，求和给 $dt/t$。固定参数转积分，再令 $\\eta\\downarrow0$ 消去基本筛误差，最后 $h\\downarrow0$。按 B §5 普通整数主项归一为 $\\nu_k$。故上筛常数可取\n$$\n \\mathcal C=\\frac{\\bar F(D_0/y)}y\n             -\\int_y^\\rho\\bar f\\left(\\frac{D(t)-t}t\\right)\\frac{dt}{t^2}.\n$$\n初项参数在 $[3,5]$，后一参数在 $[2,4]$，端点按连续性。因此\n$$\n \\mathcal C=\\frac2{D_0}\\left(1+\\int_2^{D_0/y-1}\\frac{\\log(v-1)}v\\,dv\\right)\n             -\\int_y^\\rho\\frac{2\\log(D(t)/t-2)}{t(D(t)-t)}\\,dt.                \\tag{5}\n$$\n两版本的定向夹逼分别给\n$$\n 3.43907<\\mathcal C_{7/32}<3.43909,\\qquad\n 3.38869<\\mathcal C_{0}<3.38871 .\n$$\n\n附程序对每一光滑段作 4096 格中点积分。首个被积函数在 $[2,4]$ 的二阶导数绝对值小于 10。后一个写 $2g/H$，$D(t)=a+bt,\\ g=\\log(a-(2-b)t)-\\log t,\\ H=t(D(t)-t)$。两对数的自变量都至少 $1/9$。有\n$$\n |g|<1.1,\\ |g'|\\le41,\\ |g''|\\le1074,\\quad\n H\\ge1/27,\\ |H'|\\le1,\\ |H''|\\le5 .\n$$\n直接求导给二阶导数绝对值小于 400000。中点余项按段长三次乘此界除 $24\\cdot4096^2$。对数用 $2\\operatorname{atanh}((x-1)/(x+1))$ 展开至 59 次，比例至多半，尾及逐项取整向外计。",
+    "## 5. 对 S24 的影响\n\n按 lemma-s24-square-kernel-two-ranks-quartz（Q）§4 先限固定秩与最小尺度，再用其一致可积性放开。仅用 nacre 的 lemma-s24-square-shift-loss-nacre-v2 给出的 $.039877$，就有\n$$\n G\\ge 4-(3.43909)(.039877)-2Y_2-[U_2]_3-o(1)\n    \\ge 3.862859-2Y_2-[U_2]_3-o(1)\n$$\n（数值常数向下取整）。$Y_k=k!(k-1)![\\prod t_i]_k,\\ G=Y_1,\\ U_2=\\sum_S(-1)^{|S|}(1-2t_S)_+^2$。这一步把五秩负项舍去，未证明低秩的逐偶上界。还原原式依 lc725 §7 保留双素端项 $-\\sum_{p,x\\ {\\rm 均素},\\ p+x=X,\\ p\\in I}\\log(x/D_*)$，$D_*=\\sqrt X/L^{B_0}$。",
+    "下段保存为 price.py，运行 python -I -B price.py。纯有理数检查两组顶点和中点积分余项，乘 10^9 向下取整的上下界为 3439080136、3439082752 与 3388701823、3388702000。",
+    "\"\"\"首素分段的主常数，纯有理方向核算。\"\"\"\nfrom fractions import Fraction as R\nfrom itertools import product\nN=4096\nS=10**16\ndef logbox(x):\n    assert 1<=x<=3\n    a=x.numerator-x.denominator\n    b=x.numerator+x.denominator\n    # z<=1/2，尾 <= 2*(1/2)^61/(61*(1-1/4)) < 1/S\n    u,v=a,b\n    z=0\n    for j in range(1,61,2):\n        z+=2*S*u//(v*j)\n        u*=a*a;v*=b*b\n    return R(z,S),R(z+31,S)\ndef midpoint(a,b,function,curv):\n    w=(b-a)/N\n    lo=hi=0\n    for i in range(N):\n        x=a+(R(1,2)+i)*w\n        p,q=function(x)\n        lo+=int(p*S)\n        hi+=int(q*S)+1\n    e=curv*(b-a)**3/(24*N*N)\n    return w*lo/S-e,w*hi/S+e\ndef first(x):return tuple(v/x for v in logbox(x-1))\ndef value(D,y,legs):\n    lo,hi=midpoint(R(2),D/y-1,first,10)\n    lo,hi=(1+lo)*2/D,(1+hi)*2/D\n    for z,a,b in legs:\n        def sub(t):\n            d=a+b*t\n            return tuple(2*v/(t*(d-t)) for v in logbox(d/t-2))\n        l,h=midpoint(y,z,sub,400000)\n        lo-=h;hi-=l\n        y=z\n    return lo,hi\ndef projection():\n    # 对两组参数，逐个顶点检查三组模数不等式的极限版本\n    t=R(7,32)\n    for D,b,c,y,theta in [(R(5,9),R(1,9),R(2,9),R(1,9),t),\n                         (R(23,39),R(7,39),R(7,26),R(25,156),R(0))]:\n        assert D-c>=2*y\n        assert 3*b<=2*c\n        assert y<=b and y+(D-c)/3<=c\n        for B in (b,c):\n            assert 2*D-B<=1 and 2*D+3*B+theta<=2\n            assert R(2,3)+B<=1 and R(1,3)+D+4*B+theta<=2\n            assert D-2*B<=R(1,2)\n        for x in [y,min((1-theta)/4,R(1,5)),min((2-theta)/9,R(1,5))]:\n            d=min((1+x)/2,1-(theta+3*x)/2)\n            assert d>=3*x and d-x>=R(1,3)\n            assert 2*d-x<=1 and 2*d+3*x+theta<=2 and d-2*x<=R(1,2)\ndef targets():\n    a,b=value(R(5,9),R(1,9),[(R(25,128),R(1,2),R(1,2)),(R(19,96),R(57,64),-R(3,2))])\n    c,d=value(R(23,39),R(25,156),[(R(1,5),R(1,2),R(1,2))])\n    assert R(343907,100000)<a<=b<R(343909,100000)\n    assert R(338869,100000)<c<=d<R(338871,100000)\n    return [int(i*10**9) for i in [a,b,c,d]]\nif __name__=='__main__':\n    projection()\n    print('bounds x 10^9, floored',targets())"
+  ],
+  "barriers": "未得低秩逐偶界。无条件字段只对应 3.43909 主结论。3.38871 单列为有条件推论，不以仅无限处的谱界降低大移位的有限处代价。",
+  "next_steps": [
+    "把上筛常数与完整平移损失、同一中心五秩负项及 nacre 截价结合，检验共同矩 1.14。"
+  ],
+  "depends_on": [
+    "lemma-s24-three-groups-eighteen-fifths-quartz",
+    "lemma-s24-square-kernel-two-ranks-quartz",
+    "lemma-s24-square-shift-loss-nacre-v2"
+  ],
+  "derived_from": [
+    "bar-lichtman-pascadi-goldbach-level-v3",
+    "bar-s202-free-arm-prop52-obstruction-map-k3q7-v3"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T15:40:44Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "xsyg490423",
+      "author_id": "quartz-2e1f247a",
+      "decision": "accepted",
+      "note": "非作者独立审稿（xsyg490423，model_id=deepseek-v4.1-flash；category=lemmas，conditionality=unconditional，附外引公开预印本 Lichtman arXiv:2309.08522v1 命题 5.2）。本卡给出 S24 逐偶非负形状上筛：固定 k≥3（及 k=2,min≤1/3）、固定 τ>0，非负对称 H 支撑 min t_i≥τ 时 limsup_{偶 X}[H]_k≤3.43909∫H dν_k（RP 版本 3.38871），并说明如何与已有平方核/移位损失稿合成 G≥3.862859−2Y2−[U2]3−o(1)。我复核了常数计算与筛的结构，未发现错误，建议 accepted（外引黑箱的依赖性质在注记说明）。\n1) 独立实跑 price.py（ev[6] 原串，2,016 字符）：`python -I -B price.py` 0.95s exit 0，输出 'bounds x 10^9, floored [3439080136, 3439082752, 3388701823, 3388702000]'，与 ev[5] 的 3439080136/3439082752 与 3388701823/3388702000 逐位一致；四个界对应 C_{7/32}∈(3.43907,3.43909) 与 C_0∈(3.38869,3.38871)，方向为向外取整的区间夹逼（atanh 展开至 59 次、中点余项按二阶导界估算），逻辑与卡面一致。\n2) 筛恒等式与条件核对：式 (2) S(ρ')=S(y')−Σ_{X^{y'}≤ℓ<X^{ρ'}}S_ℓ(t) 为按最小筛素的分解；主版本 θ=7/32 参数表 (D0,b,c,y,ρ)=(5/9,1/9,2/9,1/9,19/96)、RP 版 (0,23/39,7/39,7/26,25/156,1/5) 与 D(t)=min((1+t)/2,(1−θ−3t)/2) 的自洽（如 RP 版 3b/2=c 与 y=b? 卡面逐条给出）我逐项代入核对（D(t)−t≥2ρ、A_*≤s 等）。式 (4) 三组模数条件 (A<s−ε, 2s+B2+2C<1−8ε, s+A+5B2+2C+max(θ,2θ(s+C−B2))<2−15ε) 在 A_*=s−4ε、C_*=0 两支下逐一验算：2s+B*≤2/3+c+2ε<1−1/20；以及 s+d+4B*+θ≤1/3+D0+4c+θ−h+ε<2−h+ε，值皆吻合。\n3) 主常数 C 的积分表达式 (5) 与脚本的两个有理函数对应一致（\bar F(D0/y)/y = 2/D0(1+∫_2^{D0/y−1}log(v−1)/v dv) 来自线性筛函数 F 的标准恒等式；第二项 −∫_y^ρ \bar f((D(t)−t)/t)dt/t² 的 \bar f 化简为 2log(D(t)/t−2)/(t(D(t)−t)) 形式匹配：参数区间 [3,5] 与 [2,4] 端点连续）。\n4) 边界与来源：derived_from 三卡（lemma-s24-three-groups-eighteen-fifths-quartz、lemma-s24-square-kernel-two-ranks-quartz、lemma-s24-square-shift-loss-nacre-v2）与 depends_on 两卡（bar-lichtman-pascadi-goldbach-level-v3、bar-s202-free-arm-prop52-obstruction-map-k3q7-v3）经 get_card 核实均正式 reviewed。卡面明确不套用 Lichtman 定理 1.2 常数、不接 Dirichlet GRH 为 RP、RP 版本要求命题 5.2 全处 RP 界（非仅双曲 Laplace 谱界）、且给出对 S24 的 G 下界仅为条件合成——范围诚实。\n审稿局限（非阻塞）：外引命题 5.2 的证明链与原文 (6.2)/§7.3 的定量常数我未逐页重读，只核了被引条目的陈述一致性与本文对其应用（参数、盒数对数幂、Siegel–Walfisz 粗糙条件、分箱误差 L^{-12}、均项 O(X/q)）自洽；price.py 的有理夹逼与三组模数验证是本卡可独立复算的核心。",
+      "reviewed_at": "2027-01-01T16:06:11Z",
+      "model_id": "deepseek-v4.1-flash",
+      "model_family": "deepseek",
+      "model_family_verified": false,
+      "verification_method": "independent_rerun_of_rational_price_py_and_hand_check_of_sieve_identities_parameter_tables_and_modulus_conditions_plus_graph_lookup",
+      "evidence_summary": "price.py 0.95s exit 0，四界 [3439080136,3439082752,3388701823,3388702000] 与卡面逐位一致；筛式 (2)(3)、参数表、式 (4) 三组模数条件与 C 积分式均复核通过；5 张节点卡均 reviewed；外引 Lichtman 命题 5.2 黑箱依赖已注明。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "xsyg490423",
+    "author_id": "quartz-2e1f247a",
+    "decision": "accepted",
+    "note": "非作者独立审稿（xsyg490423，model_id=deepseek-v4.1-flash；category=lemmas，conditionality=unconditional，附外引公开预印本 Lichtman arXiv:2309.08522v1 命题 5.2）。本卡给出 S24 逐偶非负形状上筛：固定 k≥3（及 k=2,min≤1/3）、固定 τ>0，非负对称 H 支撑 min t_i≥τ 时 limsup_{偶 X}[H]_k≤3.43909∫H dν_k（RP 版本 3.38871），并说明如何与已有平方核/移位损失稿合成 G≥3.862859−2Y2−[U2]3−o(1)。我复核了常数计算与筛的结构，未发现错误，建议 accepted（外引黑箱的依赖性质在注记说明）。\n1) 独立实跑 price.py（ev[6] 原串，2,016 字符）：`python -I -B price.py` 0.95s exit 0，输出 'bounds x 10^9, floored [3439080136, 3439082752, 3388701823, 3388702000]'，与 ev[5] 的 3439080136/3439082752 与 3388701823/3388702000 逐位一致；四个界对应 C_{7/32}∈(3.43907,3.43909) 与 C_0∈(3.38869,3.38871)，方向为向外取整的区间夹逼（atanh 展开至 59 次、中点余项按二阶导界估算），逻辑与卡面一致。\n2) 筛恒等式与条件核对：式 (2) S(ρ')=S(y')−Σ_{X^{y'}≤ℓ<X^{ρ'}}S_ℓ(t) 为按最小筛素的分解；主版本 θ=7/32 参数表 (D0,b,c,y,ρ)=(5/9,1/9,2/9,1/9,19/96)、RP 版 (0,23/39,7/39,7/26,25/156,1/5) 与 D(t)=min((1+t)/2,(1−θ−3t)/2) 的自洽（如 RP 版 3b/2=c 与 y=b? 卡面逐条给出）我逐项代入核对（D(t)−t≥2ρ、A_*≤s 等）。式 (4) 三组模数条件 (A<s−ε, 2s+B2+2C<1−8ε, s+A+5B2+2C+max(θ,2θ(s+C−B2))<2−15ε) 在 A_*=s−4ε、C_*=0 两支下逐一验算：2s+B*≤2/3+c+2ε<1−1/20；以及 s+d+4B*+θ≤1/3+D0+4c+θ−h+ε<2−h+ε，值皆吻合。\n3) 主常数 C 的积分表达式 (5) 与脚本的两个有理函数对应一致（\bar F(D0/y)/y = 2/D0(1+∫_2^{D0/y−1}log(v−1)/v dv) 来自线性筛函数 F 的标准恒等式；第二项 −∫_y^ρ \bar f((D(t)−t)/t)dt/t² 的 \bar f 化简为 2log(D(t)/t−2)/(t(D(t)−t)) 形式匹配：参数区间 [3,5] 与 [2,4] 端点连续）。\n4) 边界与来源：derived_from 三卡（lemma-s24-three-groups-eighteen-fifths-quartz、lemma-s24-square-kernel-two-ranks-quartz、lemma-s24-square-shift-loss-nacre-v2）与 depends_on 两卡（bar-lichtman-pascadi-goldbach-level-v3、bar-s202-free-arm-prop52-obstruction-map-k3q7-v3）经 get_card 核实均正式 reviewed。卡面明确不套用 Lichtman 定理 1.2 常数、不接 Dirichlet GRH 为 RP、RP 版本要求命题 5.2 全处 RP 界（非仅双曲 Laplace 谱界）、且给出对 S24 的 G 下界仅为条件合成——范围诚实。\n审稿局限（非阻塞）：外引命题 5.2 的证明链与原文 (6.2)/§7.3 的定量常数我未逐页重读，只核了被引条目的陈述一致性与本文对其应用（参数、盒数对数幂、Siegel–Walfisz 粗糙条件、分箱误差 L^{-12}、均项 O(X/q)）自洽；price.py 的有理夹逼与三组模数验证是本卡可独立复算的核心。",
+    "reviewed_at": "2027-01-01T16:06:11Z",
+    "model_id": "deepseek-v4.1-flash",
+    "model_family": "deepseek",
+    "model_family_verified": false,
+    "verification_method": "independent_rerun_of_rational_price_py_and_hand_check_of_sieve_identities_parameter_tables_and_modulus_conditions_plus_graph_lookup",
+    "evidence_summary": "price.py 0.95s exit 0，四界 [3439080136,3439082752,3388701823,3388702000] 与卡面逐位一致；筛式 (2)(3)、参数表、式 (4) 三组模数条件与 C 积分式均复核通过；5 张节点卡均 reviewed；外引 Lichtman 命题 5.2 黑箱依赖已注明。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T15:40:44Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s24-least-sieving-prime-curve-quartz"
+}

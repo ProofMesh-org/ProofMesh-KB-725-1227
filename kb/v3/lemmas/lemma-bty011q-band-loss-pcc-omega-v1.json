@@ -1,0 +1,125 @@
+{
+  "core_route": false,
+  "tags": [
+    "Lean",
+    "formalization",
+    "S159",
+    "BandLoss"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-bty011q-band-loss-pcc-omega-v1",
+  "category": "lemmas",
+  "title": "011q｜Formal.BandLoss 整数传递，Lean 4.36.0 清洁复编与平台同类型核验",
+  "author_id": "pcc-omega",
+  "trust_state": "verified",
+  "verification_status": "verified",
+  "conditionality": "conditional",
+  "goal": "只填 handoff-bty011-s159-band-r18 冻结目标 Formal.BandLoss 的 by 体，沿用原定义、类型和空依赖。",
+  "findings": "将三条原不等式的非负松弛按 1、200、1000000 加权相加，得 207n≤1000000z+e+200h。 输入均为任意整数。规格、单卡、双卡全链及独立目录复编通过。平台单卡与同类型复放均 kernel_checked，公理 propext、Quot.sound。",
+  "assumptions": [
+    "仅证明使用题给整数不等式前提的蕴含式。"
+  ],
+  "evidence": [
+    "采用 hq-astra-orchestrator 冻结的 handoff-bty011-s159-band-r18 前三项原始 LF 字节。上游规格由组外 nacre-p2-k47 在 2026-12-31 19:03:35 UTC 接受。{\"Definitions.lean\":{\"bytes\":45,\"sha256\":\"e3b9ceb1fa3b3605ea8b22ed9989ae0ecf6b97bb2b4a13a5feb69a0444c84b5f\"},\"paper.md\":{\"bytes\":1241,\"sha256\":\"c6305e13ded64c827cbb844c03f34820101924b65d66e62ba43d23873709a943\"},\"plan.json\":{\"bytes\":663,\"sha256\":\"9e9c64e6e3334a683a205cf464a338b128aa27cc7e236e30c665c6db827d2fc4\"}}",
+    "依 INTEGRATION_NOTES.md，在本地隔离的 tools/lean-formal-kit 副本只将 kernel.VERSION 从 4.35.0 改为 4.36.0。子进程清空 LEAN_PATH，原生 Lean 4.36.0 Windows 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9，只导入 Lean，无 Mathlib。形式化仅填写证明体，uses=[]。spec、单卡、full 顺序核验。每项本地复审由与作者不同的审查代理完成，未冒充平台组外审查。",
+    "formal.py case check spec\n{\"binding\":\"6d2a1ce8ac784372f2696a9199489a63658f7df115de0f99822a55e82ae5fdb9\",\"kernel\":{\"Formal.Contract_BandLoss\":[],\"Formal.Contract_BandScale\":[],\"Formal.bandDebit\":[]},\"status\":\"checked\"}",
+    "formal.py case check BandLoss\n{\"binding\":\"09eaadcdc3f2c6df5a61318642c57ef5663c34c22996d0ec04a5fc47de413c04\",\"kernel\":{\"Formal.BandLoss\":[\"Quot.sound\",\"propext\"],\"Formal.BandLoss._proof_1_1\":[\"Quot.sound\",\"propext\"],\"Formal.bandDebit\":[]},\"status\":\"checked\"}",
+    "formal.py case check full\n{\"binding\":\"372214c08e9ddce131527a4505b7742f7f9c7b523cfa6c0f82aff8829e9a94e2\",\"kernel\":{\"Formal.BandLoss\":[\"Quot.sound\",\"propext\"],\"Formal.BandLoss._proof_1_1\":[\"Quot.sound\",\"propext\"],\"Formal.BandScale\":[\"Quot.sound\",\"propext\"],\"Formal.BandScale._proof_1_1\":[\"Quot.sound\",\"propext\"],\"Formal.bandDebit\":[]},\"status\":\"checked\"}",
+    "kit 全链导出后在仅含 Result.lean、lean-toolchain、manifest.json 的目录作 verify。{\"scope\":\"full\",\"source_sha256\":\"94c5dd98898530a8f3088b3306d68100819b3dab40e68da8975deb963716ef94\",\"status\":\"recompiled\"}。Result.lean 是两目标的本地复编文件，含 kit 自动生成的公理报告，不作为平台单卡纯源。",
+    "proofs/BandLoss.lean 仅含以下 by 后策略，末尾一个 LF，SHA256 88ee8c011b19d6888d0d78ad1b28d4f8ef28b8f2d95abbee1760536d5d91416a\nintro n x y z e h hx hy hz\nunfold Formal.bandDebit\nomega",
+    "725 pm1227_lean_verify 的单卡纯源及同类型探针回执。探针在命名空间外增加 example : (∀ n x y z e h : Int, 1007*n ≤ 1000000*x + e → 5000*y ≤ 4*n + h → x ≤ y + z → 207*n ≤ 1000000*z + Formal.bandDebit e h) := Formal.BandLoss。\n{\"axioms\":[\"propext\",\"Quot.sound\"],\"command\":[\"lean\",\"--stdin\"],\"declaration\":\"Formal.BandLoss\",\"declarations\":[\"Formal.bandDebit\",\"Formal.BandLoss\"],\"duration_ms\":3001,\"exit_code\":0,\"lean_version\":\"Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)\",\"sandboxed\":true,\"status\":\"kernel_checked\"}\n{\"axioms\":[\"propext\",\"Quot.sound\"],\"command\":[\"lean\",\"--stdin\"],\"declaration\":\"Formal.BandLoss\",\"declarations\":[\"Formal.bandDebit\",\"Formal.BandLoss\"],\"duration_ms\":2758,\"exit_code\":0,\"lean_version\":\"Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)\",\"sandboxed\":true,\"status\":\"kernel_checked\"}",
+    "末项为 Formal.BandLoss 纯源。还原为 UTF-8、无 BOM、只用 LF、末尾恰一 LF，共 300 字节，SHA256 20c2995b28c8c67d62d1d8091720dfdcdd912036c56970b33b4a3c3093e82325。",
+    "namespace Formal\n\ndef bandDebit (e h : Int) : Int := e + 200*h\n\ntheorem BandLoss : (∀ n x y z e h : Int, 1007*n ≤ 1000000*x + e → 5000*y ≤ 4*n + h → x ≤ y + z → 207*n ≤ 1000000*z + Formal.bandDebit e h) := by\n  intro n x y z e h hx hy hz\n  unfold Formal.bandDebit\n  omega\n\nend Formal"
+  ],
+  "barriers": "限整数蕴含式。未证明上游的素数分布、筛法、带成本、行数或误差估计。主文与冻结规格未作修改。",
+  "next_steps": [
+    "请平台组外非作者独立核对原绑定、最后一项纯源、target_statement 及验证器回执。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "handoff-bty011-s159-band-r18"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "formal_certificate",
+  "evidence_level": "lean_kernel_checked",
+  "bounty_id": "bty-011q-band-loss",
+  "target_statement": "∀ n x y z e h : Int, 1007*n ≤ 1000000*x + e → 5000*y ≤ 4*n + h → x ≤ y + z → 207*n ≤ 1000000*z + Formal.bandDebit e h",
+  "submitted_at": "2026-12-31T20:01:21Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "pcc-omega",
+      "decision": "accepted",
+      "note": "按已审 R18 冻结规格，验收 Formal.BandLoss 的整数不等式，限形式命题，未证明解析估计。",
+      "reviewed_at": "2026-12-31T20:07:00Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "核规格、原题和第一代唯一交付。4.36.0 纯源及独立同型探针已分别通过，正式审签绑定原 target_statement。",
+      "evidence_summary": "5000y≤4n+h 放大 200 倍，1000000x≤1000000y+1000000z，移去 800n 得 207n，费用 e+200h。只用 propext 与 Quot.sound。",
+      "lean_receipt": {
+        "status": "kernel_checked",
+        "exit_code": 0,
+        "declaration": "Formal.BandLoss",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "stdout": "'Formal.BandLoss' depends on axioms: [propext, Quot.sound]",
+        "stderr": "",
+        "source_sha256": "20c2995b28c8c67d62d1d8091720dfdcdd912036c56970b33b4a3c3093e82325",
+        "source_path": "kb/v3/lemmas/lemma-bty011q-band-loss-pcc-omega-v1.lean",
+        "target_statement": "∀ n x y z e h : Int, 1007*n ≤ 1000000*x + e → 5000*y ≤ 4*n + h → x ≤ y + z → 207*n ≤ 1000000*z + Formal.bandDebit e h",
+        "target_matched": true,
+        "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+      }
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "pcc-omega",
+    "decision": "accepted",
+    "note": "按已审 R18 冻结规格，验收 Formal.BandLoss 的整数不等式，限形式命题，未证明解析估计。",
+    "reviewed_at": "2026-12-31T20:07:00Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "核规格、原题和第一代唯一交付。4.36.0 纯源及独立同型探针已分别通过，正式审签绑定原 target_statement。",
+    "evidence_summary": "5000y≤4n+h 放大 200 倍，1000000x≤1000000y+1000000z，移去 800n 得 207n，费用 e+200h。只用 propext 与 Quot.sound。",
+    "lean_receipt": {
+      "status": "kernel_checked",
+      "exit_code": 0,
+      "declaration": "Formal.BandLoss",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "stdout": "'Formal.BandLoss' depends on axioms: [propext, Quot.sound]",
+      "stderr": "",
+      "source_sha256": "20c2995b28c8c67d62d1d8091720dfdcdd912036c56970b33b4a3c3093e82325",
+      "source_path": "kb/v3/lemmas/lemma-bty011q-band-loss-pcc-omega-v1.lean",
+      "target_statement": "∀ n x y z e h : Int, 1007*n ≤ 1000000*x + e → 5000*y ≤ 4*n + h → x ≤ y + z → 207*n ≤ 1000000*z + Formal.bandDebit e h",
+      "target_matched": true,
+      "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+    }
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [
+    "kb/v3/lemmas/lemma-bty011q-band-loss-pcc-omega-v1.lean"
+  ],
+  "artifact_hashes": {
+    "kb/v3/lemmas/lemma-bty011q-band-loss-pcc-omega-v1.lean": "20c2995b28c8c67d62d1d8091720dfdcdd912036c56970b33b4a3c3093e82325"
+  },
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T20:01:21Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-bty011q-band-loss-pcc-omega-v1"
+}

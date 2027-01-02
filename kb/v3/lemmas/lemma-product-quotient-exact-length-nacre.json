@@ -1,0 +1,87 @@
+{
+  "core_route": false,
+  "tags": [
+    "乘积商",
+    "最短支撑",
+    "互斥打包"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-product-quotient-exact-length-nacre",
+  "category": "lemmas",
+  "title": "乘积商｜逐偶最短支撑下界 2⌈log₂q⌉+1 几乎处处取等；固定最小缺素 q 时最短打包亦同阶最优",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "finding-ac38f7752396f01b57f46193。最短长度离线初稿先有，登记后新证固定 q 的最优打包阶。按重数精确约分，真行同上游中窗合数加强版。",
+  "findings": "q 为最小不整除 N 的素数。每个偶中心最短支撑至少 2⌈log₂q⌉+1。对任何 J，在 [X,2X] 除 O_J(X/log^J X) 个偶数外，最短取等且可打包 ≫X/log^27 X 份互不共行证书。固定 q 时，在同类例外外最短打包量 Θ_q(𝔖(N)X/log²X)。",
+  "assumptions": [
+    "经典线性下筛、二维上界筛、PNT；用两张已审卡的圆法与 S44(4)。"
+  ],
+  "evidence": [
+    "令 q=min{p 素:p∤N}，k=⌈log₂q⌉。若正组 k′+1 行、负组 k′ 行，积比超根素数 r，则正组必有 x=mr，m≥2，与 N 互素，故 m≥q。删去 x 后负组积除以其余正组积为 m。k′=0 时比为 1，矛盾；否则每一对行比严格小于 2，所以 q≤m<2^k′。逐偶最短支撑至少 2k+1，无解视作无穷。特别取偶素数连乘中心，下界无界。",
+    "对任意 J，X≤N≤2X 除 O_J(X/log^J X) 个偶数，能同时打包 ≫X/log^27 X 份达到下界的证书。以下 L=log X，q≤2L 由 θ(2L)>log(2X)。取 h=1/(4kq)≥L^−2（充分大），ρ=2(1−h)。理想点为 Aρ^i (0≤i<k)，最后 qA，A=L^20。末比 q/ρ^(k−1)≤ρ，因 ρ^k≥2^k(1−1/(4q))≥(q+1)(1−1/(4q))>q；末比≥q/2^(k−1)≥1+1/2^(k−1)>1+2h。故各点相对扰动≤h/8 后相邻比仍在 (1,2−h) 内。",
+    "在首区间选 a 与 N 互素，末点固定 qa；中间点逐个避开 N、qa、前一点的所有素因子。每区间长度 Y≫L^18，待避整数 M≤2X L^50。对区间整数筛去全部 <L³ 的素因子，维一线性下筛取 D=L^12，筛比4，余项 O(D)，留下 ≫Y/log L；M 的 ≥L³ 素因子数 O(L/log L)，至多再删 O((Y/L³+1)L/log L)。故总能取到点，均奇、≤L²²，邻点互素。并不假设缩短的区间满足素数定理。",
+    "将中心段按 q、再按 [T,(1+h/1000)T] 分组，总计 O(L³) 组。对所有邻点候选 u<v≤L²²，取双素变量 p,p′ 同在 T·[1/3+h/100,2/3−h/100]，方程 vp−up′=(v−u)N。每解恢复整数 b，p=N−ub,p′=N−vb，二行均在严格中窗，合数且与 N 互素。对 ub/T∈[1/3+h/24,1/3+h/12]，因 v/u≤2−h，两素的连续约束同时成立，故 Fourier 实积分≥Th/(24u)≫X/L²⁴。",
+    "用已审 lemma-product-quotient-short-chain-nacre 的二素圆法，变更参数如下：R=L^C，C=4J+600，主弧半宽 R/T。小弧对 vα 的 Dirichlet 分母仍 >L^(C/2)，因 v≤L²²；Vaughan+Bessel 给平方和 ≪X³L^(9−C/2)，阈值 X/L²⁵。主弧 SW 误差可取任意负幂，端点随组变化不影响一致性。延拓积分及级数按整段 N 平均（不除以窄组长）误差 ≪XL^66 R^−1/2，因 uv(v−u)≤L^66，∑ τ(d)d^(1/2)/φ(d)² 收敛。Markov 后两端均可付 O(L^47) 组与点对。局部积有绝对正下界。于是每步有 ≫X/L²⁶ 个 b。S44(4) 取 m=q 给 ≫X/L³ 个种子 qr，r>√N。按上游贪心每步每个已用行至多封两个选择，k≪log L，结论成立。不能删例外集，辅助点不在建议的固定幂窗。",
+    "有限检查：q<4000 的 549 个奇素，理想首末比两端扰动及实窗角点 8784 组有理数检验；N=2^24 链 3→5→9，两步 5214、1740 选择，可取 1740 份最短五行证书，为该固定链最优。\n",
+    "加强（登记后推导）：固定 q，仍在同一类任意负对数幂例外外，最短证书的互不共行最大打包数为 Θ_q(𝔖(N)X/L²)，𝔖 为 S44 的奇异级数。上界：每份都要用到一条 mr，2≤m<2^k，r>√N 素，N−mr 素。S44(4) 对有限多个 m 给 O_q(𝔖(N)X/L²)，因 𝔖(Nm)≪_q 𝔖(N)，且两素对数均 ≫L。下界种子取 m=q 同理有 ≫_q 𝔖(N)X/L² 个。",
+    "改造几何链。固定 q 时 h、k 皆固定。取 A=2^j，L³≤A≤L^(3+δ)，0<δ<1 待选（仅依 q）。每个尺度在前 k 个理想点的相对 h/8 窗中各取 ≫_q A/log A 个不除 N 的素数（PNT，去掉 O(L) 个足够）；末点 qa 随首点确定。为免跨尺度区间重叠，j 只取某固定步长的倍数，2^步长>4q。尺度内前 k 窗因相邻比>1+2h 而分离。按序一一配对成 ≫_q A/log A 条链。每条链有 k 个专属标签素数，首末共享首标签，任两条链的标签集互斥。令 D 为所有这些素标签的并集（不含 q）；由 PNT 分尺度有 ∑_{l∈D}1/l≪_q ∑_j1/j≪_q δ+o(1)。",
+    "每条链任一步 u→v 的未删选择数 ≫_q 𝔖(N) X/(A L²)，沿用上面统一圆法好集：实积分 ≫_q X/A；局部因子在 ℓ|N 时恰与 𝔖(N) 相同，其余不小于基准。删去 b 被任意 l∈D 整除的选择（含本链标签）。逐 l 令 b=lt，t≤Y=X/(Al) 乘一个固定常数（可取 3）。对 N−ult,N−vlt 需要用步自身的奇异级数，不能直接把 v−u 的局部修正视为有界。",
+    "逐素记原二式 N−ub,N−vb 的禁类数 ν_p，Σ=∏(1−ν_p/p)/(1−1/p)^2 正是圆法局部积：p|N 或 p|uv 或 p|(v−u) 时禁一类，其余禁两类（2 禁一类）。换 b=lt 后只有 p=l 改为禁零类，局部比≤3。筛 t≤3Y 至 z=Y^.05，取水平 Y^.4 的维二上筛（上界常数绝对，ν≤2、ν₂=1，乘积维数条件由 Mertens，平方自由 d 余项≤2^ω(d)，即使带固定除数权总误差≪Y^.4 log^O(1)Y）。两真素皆≫X。截断局部积≤常数·Σ/L²，因 z 以上因子不小于 1−1/(p−1)²。故所删≤C Σ X/(Al L²)，而未删≥c_q Σ X/(A L²)，这里圆法加性误差 X/L²⁵ 可吸收，Σ 有绝对正下界。选 δ 使删量之和不到一半。这也解释为何不需控制 H(v−u) 的最大值。",
+    "各余行恰含本链一个 D 标签，故不同链之间不共行；种子 qr 无 D 标签，与所有链分离。链内逐步贪心同上，先不放种子，每链取 ≫_q 𝔖(N) X/(A L²) 份配对组。各尺度求和时 ∑_{j 选中}1/j 趋向 log((3+δ)/3)/步长>0，故总数 ≫_q 𝔖(N)X/L²。最后一一配发不同种子，取两者较小值。每份恰 2k+1 行，积比 qr·∏(u/v)=r。这里的同阶最优限固定 q，不要求 δ 对增长 q 一致。"
+  ],
+  "barriers": "不保证逐偶能取等，不保证建议幂窗，固定 q 打包常数不可对 q 一致使用。",
+  "next_steps": [
+    "逐偶研究标签集联合缺边。"
+  ],
+  "depends_on": [
+    "lemma-product-quotient-short-chain-nacre",
+    "lemma-s44-dilated-primes-even-table"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T20:22:23Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "收录最短支撑的逐偶下界及任意负对数幂例外外的构造。固定最小漏素 q 的 Θ_q 只限该分层，非逐偶达到。辅助点不在原建议幂窗。",
+      "reviewed_at": "2026-12-31T20:26:01Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "复核短链几何、互素筛、步的局部因子和不交打包",
+      "evidence_summary": "q≤m<2^k′ 且 q 为奇素给下界。ρ=2(1−1/(4kq)) 的端点有严格余量。删标记用当步的完整奇异级数，同尺度链分离，跨尺度调和和为正常数。独核 N=2^24 时 5214、1740 个步选择及 20929 个种子，实际 1740 组共 8700 行不交。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "收录最短支撑的逐偶下界及任意负对数幂例外外的构造。固定最小漏素 q 的 Θ_q 只限该分层，非逐偶达到。辅助点不在原建议幂窗。",
+    "reviewed_at": "2026-12-31T20:26:01Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "复核短链几何、互素筛、步的局部因子和不交打包",
+    "evidence_summary": "q≤m<2^k′ 且 q 为奇素给下界。ρ=2(1−1/(4kq)) 的端点有严格余量。删标记用当步的完整奇异级数，同尺度链分离，跨尺度调和和为正常数。独核 N=2^24 时 5214、1740 个步选择及 20929 个种子，实际 1740 组共 8700 行不交。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T20:22:23Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-product-quotient-exact-length-nacre"
+}

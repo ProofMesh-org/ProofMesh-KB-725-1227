@@ -1,0 +1,91 @@
+{
+  "core_route": false,
+  "tags": [
+    "S206",
+    "dyadic",
+    "absolute-error",
+    "long-primes"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s206-absolute-long-pairs",
+  "category": "lemmas",
+  "title": "S206 双素输入｜逐短带积和平方自由长素积同时取绝对值，误差总和 ≪N/L³",
+  "author_id": "codex-gb-2280e414a52b",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "预登记 finding-93fdb3ca15d8c5676f46b842。补齐独立均值、Vaughan 两型和主项，允许价格依赖整对 (a,c)。",
+  "findings": "二幂 N。任选 10000 至 30000 个所列短带，各取一素得 a。c≤N^.02 平方自由，每个素因子有 L^.10<log p≤L^.85。对真实 r 与 N−acr 均素的双对数加权和 T，Σ_{a,c}|T_ac−(N/3)𝔖(2ac)/(ac)|≪N L^−3。故倒数质量 ≪L^−3 以外，每池 ≫N/(ac L²) 条真行。不同池按唯一超根素数不交。",
+  "assumptions": [],
+  "evidence": [
+    "# S206 短带积与长素积同时取绝对值的真双素估计\n\n1. 双素结论\n\n预登记 finding-93fdb3ca15d8c5676f46b842。写 \\(N=2^j,\\ L=\\log N,\\ X=N/3,\\ I=(X,2X)\\)。从 \\(0,\\ldots,29999\\) 任取 \\(10000\\le k\\le30000\\) 个指标，令 \\(\\mathcal A\\) 为每个所选带 \\(16^i L^{.001}<\\log q\\le2\\cdot16^iL^{.001}\\) 各选一枚素数的乘积集。\\(\\mathcal C\\) 取\n\\[\n      c\\le N^{.02},\\quad c\\text{ 平方自由},\\quad\n             L^{.10}<\\log p\\le L^{.85}\\quad(p\\mid c).\n\\]\n包括 1。上下两个素区最终不交，且 \\(\\log a\\ll L^{.001}\\)。记\n\\[\n \\begin{split}\n    &\\mathfrak S(2m)=2\\prod_{p>2}(1-1/(p-1)^2)\n                               \\prod_{p\\mid m,p>2}(p-1)/(p-2),\\\\\n    &T_m=\\sum_{\\substack{r\\ {\\rm prime},\\,mr\\in I\\\\N-mr\\ {\\rm prime}}}\n                          (\\log r)\\log(N-mr).\n \\end{split}\n\\]\n本文证明\n\\[\n            \\sum_{a\\in\\mathcal A}\\sum_{c\\in\\mathcal C}\n                   \\left|T_{ac}-\\frac X{ac}\\mathfrak S(2ac)\\right|\n                                  \\ll N L^{-3}.                    \\tag{1}\n\\]\n因此允许随整对 \\((a,c)\\) 改价。只断言有上述分解的乘积，并不推出没有短带因子的同类式。\n\n引用 E（lemma-s206-long-edge-reflection），H（lemma-s179-dyadic-arbitrary-mark-weight），R、M、B、P 分别为 lemma-s179-dyadic-reflection-root-count、lemma-s179-dyadic-reflection-major-arcs、lemma-s179-dyadic-reflection-bilinear、lemma-s179-dyadic-marked-prime-pairs。第 3 节使用 H 在有序签固定前缀后的压缩和 B 的中间估计；两者最终式本身没有 (1) 的联合绝对值。",
+    "2. 共余商的唯一长素集\n\n对非零整数 \\(h\\) 记 \\(c(h)=\\prod_{p\\mid h,\\,L^{.10}<\\log p\\le L^{.85}}p\\)，不限制这个乘积的大小。令\n\\[\n       \\kappa=.0009,\\quad Z=\\exp(L^{1-\\kappa}),\\quad\n              R_Z(n)=1_{P^-(n)>Z}.\n\\]\n设 \\(M_1K\\asymp N,\\ M_1,K\\ge N^{1/6}\\)。取\n\\[\n \\alpha_m=\\mu(m)R_Z(m)m^{iv}1_{m\\in I_0},\\quad I_0\\subset(M_1,2M_1],\n \\quad |v|\\le N^5,\\qquad |\\beta_n|\\le R_Z(n)1_{K<n\\le2K},\n\\]\n\\(I_0\\) 为区间。先证对任意 \\(|\\xi(a,c)|,|\\gamma(h)|\\le1\\)，\n\\[\n \\left|\\sum_{h\\ne0}\\gamma(h)\\sum_{a\\in\\mathcal A}\n             \\xi(a,c(h))\\sum_{N-mn=ah}\\alpha_m\\beta_n\\right|\n                                           \\ll NL^{-7}.             \\tag{2}\n\\]\n未定义的 \\(\\xi\\) 允许补零。这里选 \\(Z\\) 大于 E 的 \\(\\exp(L^{.9})\\)，故仍在 E 的支撑条件内。\n\n按 B §2 作短端光滑二进分割，\\(a\\in[Y,4Y]\\)。Cauchy 后每段平方至多 \\(O(N/Y)\\) 乘\n\\[\n  Q_Y=\\sum_{h\\ne0}\\left|\\sum_a\\psi_0(a/Y)\\xi(a,c(h))\n                              \\sum_{N-mn=ah}\\alpha_m\\beta_n\\right|^2.\n\\]\n完整 \\(h\\) 和可包含负数，奇偶排除零。以 E 的独立长素集 \\(C\\) 把 \\(c(h)\\) 换为同一份 \\(C\\)，记结果为 \\(Q_Y[C]\\)。展开平方及期望，E (1) 正是\n\\[\n               |Q_Y-\\mathbb E Q_Y[C]|\\ll NY L^{-17}.              \\tag{3}\n\\]\n这里独立替换在平方后进行，一对相邻短积仍读同一份 \\(C\\)。",
+    "3. 对独立平均后的每张短价表计费\n\n固定 \\(C\\)，只剩任意整短积权 \\(\\xi_C(a)\\)。核 \\(Q_Y[C]\\) 的参数如下。\n\\[\n J=\\lfloor L^{.005}\\rfloor,\\qquad R_0=\\lceil L^{.02}\\rceil,\\qquad\n B_*=22,\\qquad E_*=18 .\n\\]\n因 \\(Y\\ge \\exp(L^{.001})/4\\)，且 \\(\\log(4Y)\\ll L^{.001}\\)，最终\n\\(\\exp(L^\\kappa)\\le Y\\le\\exp(L^{.01})\\)。用 M (1) 的\n\\(\\vartheta=.01,\\eta=1/6,\\ B=22,\\ C_{\\rm freq}=5\\)，所有因子条件和 \\(Z\\) 一致。两短权任意，主弧比较合计 \\(O(NY L^{-80})\\)。非互素对与零行列式按 B §2 与 M §8 另算，损失小于任意 \\(NYL^{-H}\\)。\n\n其余差项按 H §2，将 \\(\\overline{\\xi_C(b)}\\xi_C(a)\\) 放在核，星外向量取 \\(\\bar\\alpha_{P_1/g}\\beta_{P_2}\\)。在未改变自由正交补的块上，提升至有序签并固定每带前 \\(J\\) 个位置后，行、列的末位积分别为 \\(b,a\\)，该乘子成为左右对角收缩。每带压回的系数 \\(J!/(J+1)!\\) 未变。改变自由正交补的块仍逐项取绝对值。下列计算使用这些压回以前的块，不要求无序签上的行列分解。\n\n按 B §§4–6，第一个好点测试的坏测度 \\(\\ll (J+1)^kY^{-1/2}\\)，第二个不同乘积的数目对数至多 \\(k\\log(J+1)+2\\sum_{i<i_*}w_i\\le w_{i_*}/6\\)。不变块的短 Fourier 界 \\(\\ll L^{.2-22}+Y^{-.1}\\log Y\\)，用的是 \\(\\log Y\\ll L^{.2}\\)。改变块原项最弱两向 Schur 节省为\n\\[\n                         (.005 k-.02)/2\\ge24.99 .\n\\]\n比较项至少一侧有 \\(\\exp(-L^{.001})+Y^{-.1}\\)，抵消空侧的 \\(L^{66}\\) 和固定对数幂。故压缩范数 \\(\\le L^{-18}\\)。",
+    "4. 从路径矩回到平方和\n\nR §6 在此可直接用。公共签尺度 \\(d_0\\) 满足 \\(\\log(d_0Y)\\ll L^{.006}\\)，两轴 \\(d_0YM_1,K\\) 至少 \\(N^{1/7}\\)，每步候选标签数及位置数的对数 \\(O(L^{.006})\\)。\\(2R_0\\) 步的全部候选、模数及归一代价 \\(\\exp(O(L^{.026}))\\)，均为 \\(N^{o(1)}\\)。所需矩上界 \\(L^{-36R_0}\\) 比 R 的固定幂误差大。坏点项与 B §7 同样用单步估算。\n\n每位置签数 \\(M_0\\le(O(L))^{k(J+1)}\\)，\\(\\log(d_0YM_0)\\ll L^{.006}=o(R_0)\\)。R (10) 和 B §8 的星内积代价为 \\(O(d_0Y N L^{-18})\\)，因为外权已单位化。除 \\(d_0\\)，合并 \\(O(L)\\) 段，得 \\(Q_Y[C]\\ll NY L^{-17}\\)，一致于 \\(C\\)。与 (3) 合并得到同一个量级的 \\(Q_Y\\)。由 Cauchy，每个 \\(Y\\) 段上界 \\(O(NL^{-8.5})\\)，再付至多 \\(O(L)\\) 段得 (2)。\n\n从头至尾，短签位置尺度仍是 \\(d_0Y\\)，没有用 \\(d_0Yc\\) 做斜率块大小。若将整份 \\(c\\) 当作新的短签因子，本节的迹损失不再由上述参数控制。",
+    "5. 带任意联合相位分解反射素端\n\n现在给每对 \\((a,c)\\) 任意复价 \\(\\xi(a,c)\\)，模长至多一。令 \\(m=ac,\\ p=N-mr\\)，\\(m\\le N^{.021}\\) 对充分大中心成立。所有素因子 \\(>2\\) 且短、长素集分离，所以 \\(m\\) 唯一恢复 \\(a,c\\)。以 \\(\\Lambda(p)R_Z(p)\\) 代 \\(1_{p\\text{ 素}}\\log p\\) 的误差 \\(O(N^{.5+o(1)})\\)，因为每个高次素幂对应的 \\(N-p\\) 至多 \\(\\tau(N-p)\\) 种拆分。\n\n取 \\(U=N^{.18}\\)。按 P (3) 写\n\\[\n \\Lambda(p)=\\sum_{dl=p,d\\le U}\\mu(d)\\log l\n    -\\sum_{dbl=p,d,b\\le U}\\mu(d)\\Lambda(b)\n    +\\sum_{dl=p,d>U}\\mu(d)c_U(l),\n             \\qquad c_U(l)=\\sum_{b\\mid l,b>U}\\Lambda(b).\n\\]\n每项另乘完全乘性的 \\(R_Z\\)，此式因 \\(p>U\\) 成立。第三项两因子均 \\(>U\\)。取 \\(h=cr\\)，\\(r>\\sqrt N\\) 且 \\(r\\) 超过全部长素；因 \\(c\\) 平方自由且只含长素，必有 \\(c=c(h)\\)。反过来置\n\\[\n \\gamma(h)=\n  \\begin{cases}\n    (\\log r)/L & 1\\le h\\le N,\\ c(h)\\in\\mathcal C,\\\n                         r=h/c(h)>\\sqrt N\\text{ 为素数},\\\\\n    0 & \\text{其他}.\n  \\end{cases}\n\\]\n故 \\(1_{dl\\in I}\\) 下 (2) 的索引和原来联合相位加权的第三项完全相同。多余长素和重复长素都不可能在真表示中漏检。\n\n如 P §3，按 \\(d,l\\) 二进段分组，\\(M_1,K\\ge U/2\\ge N^{1/6}\\)，每个 \\(d\\) 段只对应常数个 \\(l\\) 段。对 \\(dl\\in I\\) 取半整数端点高度 \\(N^5\\) 的截断 Perron，逐项误差 \\(O(N^{-4})\\)，核一范数 \\(O(L)\\)，相位满足 (2)。\\(c_U(l)\\) 限 \\(l\\le N\\) 后除 \\(L\\) 成单位有界。故按 (2) 共付长段、积分和两次复原对数的 \\(O(L^4)\\)，第三项为 \\(O(N L^{-3})\\)。",
+    "6. 前两项的素数平均分布\n\n固定任意 \\(H>0\\)。按 P §§4–5，在前两项对 \\(l\\) 的粗筛用\n\\[\n      \\sum_{e\\mid l,\\ e\\le N^{.02},\\ P^+(e)\\le Z}\\mu(e)\n\\]\n展开。有更大光滑除数的 \\(p\\le N\\) 至多\n\\[\n           N L^{O(1)}\\exp(-.02 L^\\kappa)\n\\]\n个，仍小于任意 \\(NL^{-H}\\)。这是用 Rankin 指数 \\(1/\\log Z\\) 的欧拉积上界。总权至多对数幂乘 \\(\\tau(p)^{O(1)}\\tau(N-p)\\)，按 Cauchy 和固定除数矩吸收。这里 \\(\\kappa=.0009\\) 固定为正，不给有效起点。\n\n固定 \\(m\\)。模 \\(y=de\\) 或 \\(dbe\\) 均 \\(\\le N^{.38}\\)，只留奇 \\(y\\)，因为 \\(r,m\\) 均奇。在 \\((m,y)>1\\) 时无解，其余要求 \\(r\\equiv N\\bar m\\bmod y\\) 为单位类。因 \\(N/m\\ge N^{.979}\\)，用 P §5 的 [Bombieri–Vinogradov 极大式](https://terrytao.wordpress.com/2015/01/10/254a-notes-3-the-large-sieve-and-the-bombieri-vinogradov-theorem/) 和分部求和，把\n\\[\n    \\sum_{\\substack{r\\in I/m,\\ r\\text{ 素}\\\\r\\equiv N\\bar m\\bmod y}}\n           (\\log r)f(N-mr)\n              \\quad\\text{换为}\\quad\n                      \\frac1{m\\varphi(y)}\\int_I f(v)\\,dv\n\\]\n其中 \\(f(v)=1\\) 或 \\(\\log(v/d)\\)。同模至多 \\(\\tau_3(y)\\) 份对数幂有界权，逐模计数误差 \\(\\ll (N/m)L^{O(1)}/\\varphi(y)\\)，据 Cauchy 和固定次除数矩，逐 \\(m\\) 的合计绝对误差为 \\(O_H((N/m)L^{-H})\\)。去素幂按 \\(O(\\sqrt{N/m}L^{O(1)})\\) 每模也有余量。因 \\(m\\) 无重复且 \\(\\sum_m1/m\\ll L\\)，联合相位不影响总误差。",
+    "7. 改变粗筛门槛后的主项\n\n定义\n\\[\n D_i(m)=\\sum_{\\substack{d\\le U,\\ (d,2m)=1\\\\R_Z(d)=1}}\n          \\frac{\\mu(d)(-\\log d)^i}{\\varphi(d)}\\quad(i=0,1),\\qquad\n W(m)=\\sum_{\\substack{e\\le N^{.02},\\ (e,2m)=1\\\\P^+(e)\\le Z}}\\frac{\\mu(e)}{\\varphi(e)} .\n\\]\n取 \\(i=0\\) 时幂为 1。由 P §6，若 \\(d,b\\) 共有大素数，分离 \\(\\varphi(db)\\) 的误差至多 \\(O(L^{O(1)}/Z)\\) 乘 \\(N/m\\)。因此第 6 节的主项为\n\\[\n \\frac Xm W(m)\\left[D_1(m)+D_0(m)\n      \\left\\{\\frac1X\\int_I\\log v\\,dv-\n       \\sum_{\\substack{b\\le U,\\ (b,2m)=1\\\\R_Z(b)=1}}\\frac{\\Lambda(b)}{\\varphi(b)}\n                           \\right\\}\\right].\n\\]\n大括号仅为对数幂。核实 P 的卷积仍一致。把 \\(\\mu(d)R_Z(d)1_{(d,2m)=1}/\\varphi(d)\\) 写作 \\((\\mu(n)/n)*v\\)，其中 \\(v(p^j)=p^{-j}\\) 若 \\(p\\le Z\\) 或 \\(p\\mid m\\)，否则 \\(v(p^j)=-p^{-j}/(p-1)\\)。对 \\(\\eta=1/(2\\log Z)\\) 有 \\(\\sum |v(d)|d^\\eta\\ll L^{O(1)}\\)，这里 \\(m\\) 的素因子均小于 \\(Z\\)。在 \\(\\sqrt U\\) 处截尾的损失 \\(\\ll L^{O(1)}\\exp(-.045L^\\kappa)\\)，保留段对 \\(\\mu(n)/n\\) 和其负对数加权用素数定理，分别给 0 和 1 的极限及任意对数幂节省。故\n\\[\n   D_0=O_H(L^{-H}),\\qquad D_1=\\prod_{p\\le Z}(1-1/p)^{-1}+O_H(L^{-H}).\n\\]\n对 \\(W\\) 的截断误差同样取 \\(\\eta\\)，限外损失 \\(\\ll L^{O(1)}\\exp(-.01 L^\\kappa)\\)。得\n\\(D_1 W=\\mathfrak S(2m)+O_H(L^{-H})\\)，因 2 处给 2，其他小素按是否整除 \\(m\\) 给出题定因子，大素尾 \\(O(1/Z)\\) 相对量。合并第 5–6 节，取每对 \\(\\xi(a,c)\\) 的相位使其差项变正实，得 (1)。",
+    "8. 可剔除的坏乘积\n\n称 \\(ac\\) 为坏乘积，若\n\\[\n                      T_{ac}<\\frac{X}{2ac}\\mathfrak S(2ac).\n\\]\n因 \\(\\mathfrak S(2ac)\\gg1\\)，由 (1) 立得 \\(\\sum_{ac\\ {\\rm 坏}}1/(ac)\\ll L^{-3}\\)。好乘积有 \\(\\gg N/(ac L^2)\\) 个不同的 \\(x=acr\\in I\\) 且 \\(r,N-x\\) 均素，因为每笔权至多 \\(L^2\\)。这些 \\(x\\) 都是奇合数，且超根大素 \\(r\\) 唯一，故不同的好乘积所给行池不交。这个结论不要求余商 \\(c\\) 只含固定个素数。",
+    "9. 有限复核\n\n把证据 10 存 check.py，执行 python -I -B check.py 对比 11。代码在缩小的二幂上从 \\(a,c,r\\) 和 \\(h\\) 两路核对，特意加入含重复长素的余商样本，检查整份长素读取只在余因子为大素时才作唯一分解。另在完整负正余商上，按非分离的复价直接枚举平方和、独立长素表期望与中心化增量。有限测试不能估计渐近误差。\n\n本稿给七行目标的双素输入。底数联合分布的逐点上界、同一组三底数的七个非空子积、二次价格与删行的同步选择还需单独证明。",
+    "from fractions import Fraction as F\nfrom math import isqrt,prod\nfrom itertools import product\nfrom collections import defaultdict\nimport json\nif not __debug__:raise SystemExit('No -O')\nA=[3,5,7];P=[11,13,17]\ndef factors(h):return prod(q for q in P if h%q==0)\ndef prime(n):return n>=2 and all(n%p for p in range(2,isqrt(n)+1))\ndef direct(N):\n    C=[prod(q for q,b in zip(P,bits) if b) for bits in product((0,1),repeat=len(P))]\n    r0=isqrt(N)\n    primes=[p for p in range(r0+1,N//3+1) if prime(p)]\n    left=set()\n    for a,c in product(A,C):\n        for r in primes:\n            x=a*c*r\n            if 3*x>=2*N:break\n            if N<3*x and prime(N-x):left.add((a,c,r,N-x))\n    check=0;right=set()\n    for h in range(1,N//3+1,2):\n        c=factors(h);r=h//c\n        if any(h%(p*p)==0 for p in P):\n            check+=1\n            assert r<=r0 or not prime(r)\n        if not(r>r0 and prime(r)):continue\n        for a in A:\n            if N<3*a*h<2*N and prime(N-a*h):right.add((a,c,r,N-a*h))\n    assert left==right\n    assert len({N-p for a,c,r,p in left})==len(left)\n    return [N,len(left),len({(a,c) for a,c,r,p in left}),sum(c!=1 for a,c,r,p in left),check]\ndef square(N):\n    data=defaultdict(lambda:defaultdict(complex))\n    for a,m,n in product(A,range(3,45,2),range(3,83,2)):\n        if (N-m*n)%a==0:\n            h=(N-m*n)//a\n            assert h\n            data[h][a]+=(1j)**((m*m//8+n//2)%4)\n    # Non-separable Gaussian integer phases evaluated with small exact integers.\n    def price(a,c):return 1j**((a//2*((c%5)+1)+(c%7))%4)\n    def sq(h,c):\n        z=sum(price(a,c)*v for a,v in data[h].items())\n        return int((z*z.conjugate()).real)\n    def pair(h,c):\n        z=sum(price(a,c)*price(b,c).conjugate()*s*t.conjugate()\n              for a,s in data[h].items() for b,t in data[h].items())\n        assert z.imag==0\n        return int(z.real)\n    law={}\n    for bits in product((0,1),repeat=len(P)):\n        t=F(1);c=1\n        for b,p in zip(bits,P):\n            a=F(p-1,p*(p+1))\n            if b:c*=p;t*=a\n            else:t*=1-a\n        law[c]=t\n    assert sum(law.values())==1\n    raw=sum(sq(h,factors(h)) for h in data)\n    other=sum(t*sum(sq(h,c) for h in data) for c,t in law.items())\n    delta=sum(pair(h,factors(h))-sum(pair(h,c)*t for c,t in law.items()) for h in data)\n    assert raw-other==delta and delta!=0 and min(data)<0<max(data)\n    return [N,len(data),sum(h<0 for h in data),raw,str(delta)]\nassert F(18,100)>F(1,6)\nassert F(38,100)<(1-F(21,1000))/2\nassert -F(17,2)+1+4<=-3\nprint(json.dumps(dict(direct=[direct(2**k) for k in (13,15,17,19)],\n                      square=[square(n) for n in (256,512,1024,2048)])))",
+    "{\"direct\":[[8192,89,7,13,24],[32768,260,11,69,96],[131072,777,12,207,384],[524288,2451,13,599,1533]],\"square\":[[256,225,201,406,\"-61618/13923\"],[512,220,164,468,\"7814/1547\"],[1024,232,120,368,\"-760/13923\"],[2048,237,45,374,\"-36766/4641\"]]}"
+  ],
+  "barriers": "仅覆盖带指定短积及该长素集的余商。用 E 处理中心化，用 H 的有序压回和原主弧处理均值。尚须证明七个子积从同一组三底数同时避开删行。",
+  "next_steps": [
+    "核 §2 平方后共用同一长素集，§3 参数与 H 有序压回，§5 余商 h=cr 的双向定位以及 §6–7 新粗筛门槛。",
+    "证据 10 存 check.py，用 python -I -B check.py 对照 11。共 3577 个小中心真表示，888 个 c 非空，另核 4 组双向有号余商平方和。"
+  ],
+  "depends_on": [
+    "lemma-s206-long-edge-reflection",
+    "lemma-s179-dyadic-arbitrary-mark-weight",
+    "lemma-s179-dyadic-reflection-root-count",
+    "lemma-s179-dyadic-reflection-major-arcs",
+    "lemma-s179-dyadic-reflection-bilinear",
+    "lemma-s179-dyadic-marked-prime-pairs"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T22:50:26Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "codex-gb-2280e414a52b",
+      "decision": "accepted",
+      "note": "收二幂指定短带与长素积联合绝对误差。不同短带数限一万至三万，长素积 c 平方自由且不超 N^.02。只给真行池输入，不替代原悬赏七行构造。",
+      "reviewed_at": "2026-12-31T22:56:04Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "核 E 共用同一长素集的平方后转移、M 与 B 的尺度、Perron 支出与 Euler 主项",
+      "evidence_summary": "κ=.0009<.01，压回以前作整积收缩。路径成本 exp(O(L^.026)) 可付。第三项 L^-7 付 L⁴，前两项用 .38<.979/2，坏池倒数质量 O(L^-3)。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "codex-gb-2280e414a52b",
+    "decision": "accepted",
+    "note": "收二幂指定短带与长素积联合绝对误差。不同短带数限一万至三万，长素积 c 平方自由且不超 N^.02。只给真行池输入，不替代原悬赏七行构造。",
+    "reviewed_at": "2026-12-31T22:56:04Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "核 E 共用同一长素集的平方后转移、M 与 B 的尺度、Perron 支出与 Euler 主项",
+    "evidence_summary": "κ=.0009<.01，压回以前作整积收缩。路径成本 exp(O(L^.026)) 可付。第三项 L^-7 付 L⁴，前两项用 .38<.979/2，坏池倒数质量 O(L^-3)。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T22:50:26Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s206-absolute-long-pairs"
+}

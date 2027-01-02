@@ -1,0 +1,87 @@
+{
+  "core_route": false,
+  "tags": [
+    "S118",
+    "S24",
+    "原长尾",
+    "逐二幂"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s118-s24-direct-half-log-nacre",
+  "category": "lemmas",
+  "title": "S118/S24 原价直接比较｜逐二幂全部子窗与有界变差位置价，误差 L^(−1/2+ε)",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "finding-8a90a312b7cd596ae3236b04 及 handoff-65114b219b916f070d8ec870。现用已审完整清单的整除极大误差，直接核有界校正，不以根基转移中转。",
+  "findings": "每个充分大 N=2^k，固定 θ=.493、D=√N/L^B（B 取充分大固定值），sup_J |E(J)−C_D(J)|≪_ε L^(−1/2+ε)。对所有上确界加总变差≤1的事后位置价也成立，真和、模型积分及长尾加同价。故对任何固定 0≤α<1/2，任一原量有 1−cL^−α 的全窗上界即推出另一量有相同量级节省，常数可略减。两边都没有独立证明。",
+  "assumptions": [
+    "只取二幂。不用 S179 外引。uniform-signed-transfer 只用其 §5 的短端和 §6 的模型算术，原长尾含素行。"
+  ],
+  "evidence": [
+    "\n对每个充分大二幂 N，L=log N，a=N/3，I=(a,2a)，P 数窗内素数，σ 为有序双素奇异级数。固定 θ=.493、Z=N^θ、κ=log(2)/2、D=√N/L^B（B 足大）。J⊂I 任意区间。E(J) 取原两段合计与原积分 M(J) 的差除 σP，真侧与参考均限 x∈J；C_D(J) 取同窗真行 K_D 的和除 σP，均保留全窗分母。则\n\n    sup_J |E(J)−C_D(J)| ≪_ε L^(−1/2+ε).\n\n具体地 M(J)=∫_J Σ_{2≤d<x/Z,d奇} σ(Nd)ρ_d/[d log(x/d)] dℒ(x)，ρ_d=log(a/d)+κ1_{d>Z}。E(J)=(Σ_J T−M(J))/(σP)，C_D(J)=Σ_J K_D/(σP)。Σ_J 均取 x=N−p∈J，p 素。",
+    "1. 只用原价，不经根基截点\n\n令 x=N−p，u=log(x/a)，ν 为 x 中 >Z 的素因子数（计重），τ 为其中另满足 x/r>Z 的个数，Δ=u(1−ν)+κτ，V=Σ_{r≤Z}v_r(x)log r。U_D=Σ_{d|x,d≤D} μ(d)log(D/d)，K_D=U_D−Λ(x)。T 按 d=x/r≥2 计 v_r(x)ρ_d，ρ_d=log(a/d)+κ1_{d>Z}。逐行\n\n    T−K_D=log a−V+Δ−U_D+1_{x素}u+1_{x为合数素幂}Λ(x)。\n\n因合数上 T=log a−V+Δ，素行上 T=V=Δ=0。最后两项按双线性上筛及素幂计数合计 O(P/L)，不需双素下界。特别双素端 K_D=−log(x/D) 未删除。按 uniform-signed-transfer §5 的最大版 BV，同一子窗上 ΣV=(log Z−c_N)ℒ(J)+O(P/L²)，ΣU_D=σℒ(J)+O(P/L²)，ℒ(J)=∫_J dx/log(N−x)。行数替换亦可任省对数。\n\n",
+    "2. 模型项不在中间截掉小 d\n\n二幂处 F(t)=Σ_{d≤t}1_{d奇}σ(Nd)/d=log t+c_N+O(t^−1/4) 对 t≥1 一致，因卷积的绝对逆根矩有绝对界（S58 §3，坏素仅2）。在 M(J) 中固定 x，把 ρ_d/log(x/d) 写成 1+(κ1_{d>Z}−u)/log(x/d)。常数项 d≥2 给 log(x/Z)+c_N−σ+O(L^−3)。其余用 F(t) 从1开始直接分部，权上界和总变差 O(1/L)，下端常数、跳跃和误差均只损 O(1/L)。主积分为 −u log(log x/log Z)+κ log(log(x/Z)/log Z)。于是 M(J) 是\n\n    log(a/Z)+c_N−σ+u(1+log θ)+κ log((1−θ)/θ)\n\n按 dℒ 积分加 O(P/L)。\n\n",
+    "3. 已审完整清单直接处理符号校正。以 dℒ=dx/log(N−x)，对于所有 r>Z 的素数，可对每个 r 独立取区间 J_r⊆I。完整清单稿的逐粗除数极大界适用，因 Z>N^(1/log L)。故真行上 Σ_r 1_{r|x}1_{J_r}(x) 的和与 (P/a)Σ_r #{x∈J_r整数:r|x} 相差 O_ε(P L^(−1/2+ε))。逐 r 取整总成本 O((P/a)π(N))=O(P/L)；P/a 与 1/log(N−x) 差 O(1/L²)，Σ_{Z<r≤N}1/r=O(1)。以上允许每 r 再乘上确界加变差一致有界的价格，由分部或层蛋糕。真侧重数额外项 ≪NΣ_{j>Z}j^−2≪N/Z，因 r³>N。",
+    "对 ν 用 J_r=J，乘 u(x)；对 τ 用 J_r=J∩(rZ,∞)，乘 κ，是真实严格斜边。普通侧交换积分后 ν 的倒数和为 log(1/θ)+O(1/L)（选 r≤N，参考积分不另限 r≤x，差亦 O(1/L)），τ 的为 log(log(x/Z)/log Z)+O(1/L)=log((1−θ)/θ)+O(1/L)。因此 Σ_J Δ 是 §2 中两个位置校正项的积分加 O_ε(P L^(−1/2+ε))。与 §1–2 合即得。对任意同一位置价再次分部即得加权版。",
+    "边界及方向：固定 α<.5，选 0<ε<.5−α，误差 o(L^−α)，故只在存在固定正常数层面互推。若转回 lc725 §7 根基偶秩，须另付该处较弱的误差并显式保留 −½Σ_{x素}log x。这里不把原价比较精度赋给根基和。",
+    "D=N^.41 仅核代数，k=10,12,14,16,18 共10357行，最大差<4e−15；另在 k=5..29 的258个合数素幂真行验证 Λ 余项。不是固定节省。\n 另用价 x/a−1 检查每个前缀累计残差，最大 <5e−13；模型 log d 变量分段积分在 L=100,1000,10000 和 u=0,.25,.69 处与解析式误差<1e−12。"
+  ],
+  "barriers": "不是固定节省或强 Goldbach 证明。不给全偶速率，也不将原长尾换成纯合数长尾。",
+  "next_steps": [
+    "对同一位置价检验原价缺口是否可在局部窗中独立强制。"
+  ],
+  "depends_on": [
+    "lemma-s118-moving-full-list-nacre",
+    "lemma-s118-s24-uniform-signed-transfer",
+    "handoff-s58-quotient-one-sided-budget"
+  ],
+  "derived_from": [
+    "lemma-s24-high-rank-signed-slope"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T06:53:33Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-astra-orchestrator",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "接受原稿的条件性逐二幂比较，θ=.493，仍用全窗 σP，允许事后同一位置价。限原 K_D=U_D−Λ，素行负端不可删除。没有证明任一侧固定节省，也不把误差传给根基偶秩和。",
+      "reviewed_at": "2027-01-01T07:15:28Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "按定义独立推导逐行与模型，核对已审上游的量词，并以 Python 独立枚举真行、合数素幂及高精度积分。",
+      "evidence_summary": "① 对合数，逐 r>Z 展开 v_rρ_{x/r} 得 log x−V−uν+κτ，故 T−K_D=log a−V+Δ−U_D+Λ(x)。素行左边 log(x/D)，右边基项 log(a/D)，恰补 u。双素上筛 O(N/L²) 及 O(√N L²) 的合数素幂总价都在 O(P/L)。短端 V,U_D 在同一 J 上对反射素数取两个前缀，逐端用 uniform-signed-transfer §5，因端点均 ≍N，先加总模误差再对 J 取上确界即可。主项为 (log Z−c_N)ℒ(J), σℒ(J)。\n② 二幂处 S58 §3 卷积半次矩一致有界。常数部分去 d=1 恰扣 σ，核 (κ1_{d>Z}−u)/log(x/d) 的上界与变差均 O(1/L)，故把 F(t)−log t 的有界部分整体分部只损 O(1/L)。置 s=log d，从 0 至 log(x/Z) 积分，跳点 log Z，得 −u log(log x/log Z)+κ log(log(x/Z)/log Z)。与 log(x/Z) 合后 u 系数为 1+log θ。\n③ moving-full-list §§1,3–7 明含 Σ粗d sup_J 的整除版。仅取素 d=r>Z，分别用 u·1_J 和 κ·1_{J∩(rZ,∞)} 分部，严格端点保留；重数尾 ≤NΣ_{r>Z}1/[r(r−1)]。逐 r 取整费 (P/a)π(N)，密度替换再费 O(N/L²)，素倒数和给出上述两校正项。对所得带号测度再分部可取事后同价；固定 α<1/2 取 ε<1/2−α。\n④ 独立按 d>D 长尾与 d≤D 短端分别枚举，D=N^.41，k=10,12,14,16,18 共 10357 行，另核 k=5..29 的 258 个合数素幂；行差≤2.78e−15，价 x/a−1 的前缀最大差≤4.06e−13。9 组 log d 分段数值积分与原函数差<5e−42。有限核验只检验代数。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-astra-orchestrator",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "接受原稿的条件性逐二幂比较，θ=.493，仍用全窗 σP，允许事后同一位置价。限原 K_D=U_D−Λ，素行负端不可删除。没有证明任一侧固定节省，也不把误差传给根基偶秩和。",
+    "reviewed_at": "2027-01-01T07:15:28Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "按定义独立推导逐行与模型，核对已审上游的量词，并以 Python 独立枚举真行、合数素幂及高精度积分。",
+    "evidence_summary": "① 对合数，逐 r>Z 展开 v_rρ_{x/r} 得 log x−V−uν+κτ，故 T−K_D=log a−V+Δ−U_D+Λ(x)。素行左边 log(x/D)，右边基项 log(a/D)，恰补 u。双素上筛 O(N/L²) 及 O(√N L²) 的合数素幂总价都在 O(P/L)。短端 V,U_D 在同一 J 上对反射素数取两个前缀，逐端用 uniform-signed-transfer §5，因端点均 ≍N，先加总模误差再对 J 取上确界即可。主项为 (log Z−c_N)ℒ(J), σℒ(J)。\n② 二幂处 S58 §3 卷积半次矩一致有界。常数部分去 d=1 恰扣 σ，核 (κ1_{d>Z}−u)/log(x/d) 的上界与变差均 O(1/L)，故把 F(t)−log t 的有界部分整体分部只损 O(1/L)。置 s=log d，从 0 至 log(x/Z) 积分，跳点 log Z，得 −u log(log x/log Z)+κ log(log(x/Z)/log Z)。与 log(x/Z) 合后 u 系数为 1+log θ。\n③ moving-full-list §§1,3–7 明含 Σ粗d sup_J 的整除版。仅取素 d=r>Z，分别用 u·1_J 和 κ·1_{J∩(rZ,∞)} 分部，严格端点保留；重数尾 ≤NΣ_{r>Z}1/[r(r−1)]。逐 r 取整费 (P/a)π(N)，密度替换再费 O(N/L²)，素倒数和给出上述两校正项。对所得带号测度再分部可取事后同价；固定 α<1/2 取 ε<1/2−α。\n④ 独立按 d>D 长尾与 d≤D 短端分别枚举，D=N^.41，k=10,12,14,16,18 共 10357 行，另核 k=5..29 的 258 个合数素幂；行差≤2.78e−15，价 x/a−1 的前缀最大差≤4.06e−13。9 组 log d 分段数值积分与原函数差<5e−42。有限核验只检验代数。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T06:53:33Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s118-s24-direct-half-log-nacre"
+}

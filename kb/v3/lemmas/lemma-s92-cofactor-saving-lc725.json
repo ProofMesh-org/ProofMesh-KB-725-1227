@@ -1,0 +1,85 @@
+{
+  "core_route": false,
+  "tags": [
+    "S92",
+    "PC01",
+    "large-sieve",
+    "partial"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s92-cofactor-saving-lc725",
+  "category": "lemmas",
+  "title": "S92 | Moving PC01 boxes: full-range nonzero determinant removal and residual exceptional set",
+  "author_id": "lc725-verify31",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "Localize the exceptional set to a genuine large-sieve diagonal on the true moving windows, removing a prescribed family of additive frequencies without splitting into short blocks.",
+  "findings": "The cofactor tail and nonzero determinant family can be removed at a power saving in the exceptional count; equation (13) isolates the remaining large-conductor sum on the original moving boxes. The remaining estimate is explicitly conjectural. Unlike the separate Liouville column test in lemma-pc-column-sparse-centres-v2, the estimate concerns actual shifted prime progression discrepancies and a signed nonzero-determinant family across the full column range.",
+  "assumptions": [
+    "PC01 box: L=log N, D=floor(N^(1/3)), E=floor(N/(8D)), H=floor(D/L²), K=floor(E/L²). D≤d<D+H, (d,N)=1, E≤e<E+K. P is the true incidence matrix, P_de=1 iff N−de is prime. M=sum P.",
+    "Use exactly the moving column windows, C_e(y), Z_N and T(X) in S92. In the derivation below ℓ=log X, Q=X^(2/3), U=X^(5/12), K*=Q/ℓ²."
+  ],
+  "evidence": [
+    "S92 | Moving PC01 boxes and nonzero determinants",
+    "1. Falsifiable conjecture and strongest opponent\n\nPut P=X^(1/3), Q=X^(2/3), l=log X, u(t)=exp(2 pi i t).\nFor intervals I with endpoints on the common ceil(l^7)-cell\nuniform grid of (X/2,2X], set\n F_N(t)=sum_{p in I} u((p-N)t),\nsuppressing I. For a mod e put m=gcd(a,e), q=e/m.\nMark a if a reduced b/h satisfies\n h<=X^.51, 0<|k|<=X^.06, k=ha-eb,\nallowing circle representatives. This representation is unique\nfor Q/10<=e<=Q since e divides kh'-k'h of magnitude\n<=2X^.57<e, forcing identical lifted fractions for fixed a.\n\nLet R_N be the sum over coprime columns in N's box of\n max_I |(1/e) sum_{a unmarked, m<=X^.01, q>X^.51} F_N(a/e)|.\n\nConjecture. For some 0<c<.01, every set of s=floor(X^(1/3-c))\ndistinct even N in [X,2X) satisfies sum R_N << sX/l^7.\n\nThe strongest opponent is simultaneous concentration on\nX^(1/3-o(1)) distinct residues per large modulus, spread over\nunmarked frequencies. This describes possible saturation of\nthe large sieve. No such prime example is established.\n\nI obtain (4) and (13) below. The conjecture would suffice for\nthe requested power saving. Neither S92 alternative is proved.",
+    "2. Inputs and moving endpoints\n\nWrite Delta_r(N,I)=pi(I,r,N)-pi(I)/phi(r), with pi(I,r,N)\ncounting primes congruent to N mod r. Let E_r be the supremum\nof |Delta_r| over unit residues and all subintervals of\n(X/2,2X]. For any fixed A>0,\n sum_{r<=X^.49} E_r <<_A X/l^A,\n pi(I)=int_I dt/log t + O_A(X/l^A).\nThese follow by endpoint subtraction and partial summation\nfrom maximal Bombieri-Vinogradov and PNT, with prime powers\ncosting O(X^.99 log^2 X) in total.\n\nSource 1. R.C. Vaughan, The Bombieri-Vinogradov Theorem,\npp. 1-3, https://personal.science.psu.edu/rcv4/Bombieri.pdf\n\nFor frequencies spaced by delta modulo one and coefficients on\nJ consecutive integers, the sum of squared exponential sums\nis <=(J+1/delta) times the coefficient square sum. We use this\nalso by duality.\n\nSource 2. Montgomery-Vaughan, The large sieve, Mathematika 20\n(1973), Theorem 1, doi:10.1112/S0025579300004708.\n\nFor each N use L=log N, D=floor(N^(1/3)), E=floor(N/(8D)),\nH=floor(D/L^2), K=floor(E/L^2). Columns E<=e<E+K lie in\n[Q/10,Q]. For integer D<=y<=D+H the interval\n I=(N-ey,N-eD]\nlies in (X/2,2X]. A prime hit rules out gcd(d,N)>1 since a\ncommon prime factor would equal the hit and exceed d. Thus\nC_e(y)=pi(I,e,N), and the integral main term equals\n(int_I dt/log t)/phi(e).\n\nReplace that integral numerator by pi(I) and round both\nendpoints down to the grid. Even with independent choices per\ncolumn the total error is O(Q+X/l^7), by counting integers in\neach progression and using sum_{e~Q}1/phi(e)<<1. The latter\nfollows by expanding e/phi(e)=sum_{q|e}mu(q)^2/phi(q).\nHere ~ denotes comparable size. This error is negligible\nagainst HK/L^2 ~ X/l^6. Thus the sum of grid maxima of\n|Delta_e| majorizes Z_N up to this error.",
+    "3. Cofactors and original collisions\n\nAdditive orthogonality gives\n e Delta_e =\n sum_{q|e} [sum_{b mod q}^* F_N(b/q)-mu(q)^2 pi(I)/phi(q)],\nwhere * denotes units. Each bracket equals\n sum_{r|q} mu(q/r) r Delta_r\nby Mobius inversion. For q<=X^.4 the summed normalized cost is\n << l sum_{r<=X^.4} E_r,\nsince sum_{e~Q,q|e}1/e << 1/q. For larger q the explicit\nprincipal terms cost << X^(.6+o(1)) by the divisor bound.\n\nPut B_q(a)=max_I |sum_b^* F_a(b/q)|/q. The divisor expansion\ngives B_q(a)<<X^(1+o(1))/q. Moreover\n sum_{q~R} sum_{a mod q} B_q(a)^2\n << (R+X/R)(X/l)(log l)^2.\nIndeed Parseval for one interval gives weight 1/q on reduced\nfrequencies spaced >>1/R^2. Pad the cells to a power of two\nand decompose each interval into at most two binary blocks per\nlevel. Cauchy costs O(log l), and each of O(log l) levels has\ndisjoint blocks of total prime count O(X/l). Apply the large\nsieve to each block.\n\nSelect s<=X^(3/8) distinct centers. At each delete q>X^.4\ndividing a difference from another selected center. There are\n<=s X^o(1) such q, costing <<X^(.975+o(1)) per center since\nsum_{m:mq~Q}1/m<<1. For each retained q the residues are\ndistinct. For fixed m=e/q at most O(Q/(m l^2)) columns per\ncenter occur as m<=Q/X^.4. Cauchy bounds the total cost by\n (1/m) sqrt(sQ/(m l^2)) sqrt((Q/m+Xm/Q)X/l) log l.\nSumming m>M>=1 yields\n << sqrt(sX/l^3)(Q/M+sqrt(X) l)log l.\nHence the number with tail cost >=eta X/l^6 for fixed eta>0 is\n (3) <<_eta l^9(log l)^2 (X^(1/3)/M^2+l^2).\nIndeed compare with eta sX/l^6 after negligible deletions,\nselecting at most floor(X^(3/8)) offenders first. The bound\nis smaller than this cap. Including m=1 gives the same\nbaseline with M=1.",
+    "4. Removal over the full column range\n\nFor every M>=1 and every set S of >=X^.16 distinct centers,\n (4) sum_{N in S} sum_{Q/10<=e<=Q}\n     max_I |sum_{a marked,m<=M} F_N(a/e)|/e\n     << |S| X^(1-1/300).\n\nFix I,k and a dyadic h~B. Maxima cost O(l^14) by summing\nintervals. For B<=X^.265 each b/h allows one column class\nmod h. Frequencies b/h+k/(he) within that class are spaced\n>=|k|/Q^2. Different fractions give spacing >>1/B^2 since\nB|k|=o(Q). There are O(BQ) terms. Cauchy and the large sieve\ngive per center\n << sqrt(BQ (X+Q^2/|k|) X)/Q << X sqrt(B/(P|k|)).\nSumming k and blocks saves 1/240 in the exponent before logs,\nsince (1/3-.265-.06)/2=1/240.\n\nFor larger B expand\n 1_{m<=M}=sum_{w|m} sum_{t|w,t<=M} mu(w/t).\nSince m|k this costs X^o(1). Fix w and g=gcd(h,e/w), so\n h=gr, e=wgv, k=wgn, r~R=B/g, v~V=Q/(wg).\nThen (v,r)=1, bv=-n mod r, and (n,r)=1 is required.\nFor z~V expand the periodic function\n f_r(v,z)=1_{(v,r)=1} sum_{b mod h}^*\n          1_{bv=-n mod r} F_N(b/h+n/(hz))\n         =sum_{j mod r} c_rj(z) u(jv/r).\nWe need sum_r f_r(v,v). Put U=1+B^2/X, T0=1+|k|P/B. Then\n (6) sum_{r,j}|c_rj|^2 << (g/R) X^2 U.\nIndeed each v mod r has at most g lifts b and each b\ndetermines one v. Apply periodic Parseval, Cauchy and the\nlarge sieve since shifts O(|k|/(BQ)) are o(1/B^2). For\nderivatives in z the squared bound gains a factor\nO((T0/V)^2), by using prime coefficients (p-N)/X.\n\nPartition v into intervals of length comparable to\n Y=V/T0 >> X^.47.\nAlso Y>>R since R/Y=wBT0/Q=o(1). All following mean squares\nin v may freeze z on each interval. Recover z=v by integrating\nthe derivative from the left endpoint, using Minkowski and\nrestricting to a suffix inside the norm. The extra cost is\nbounded since YT0/V=1. Passing from root mean square to the\nnormalized column sum costs O(V/Q).\n\nReduce j/r to a'/d. For d~D1 above D0=X^.2, group identical\nfractions with multiplicity O(R/D1). The dual large sieve in\nv bounds the mean square by\n << (1+D1^2/Y)(R/D1) sum_{r,j}|c_rj|^2.\nSumming blocks and using V/Q=1/(wg) gives cost\n (7) << X^(1+o(1)) sqrt(U(1/D0+BT0/Q)).\n\nFor d<=D0 take s=floor(min(sqrt B,X^.16)) centers. Average\nover all such subsets afterwards. At each delete h dividing\na difference from another selected center, at most s X^o(1)\nchoices. Cauchy over deleted r and periodic Parseval over\nY>>R bound their mean square by s X^o(1) times the coefficient\nsquare sum. Normalized cost is\n (8) << X^(1+o(1)) sqrt(U s/B).\n\nFor retained h the residues N mod h are distinct. With bar b\ninverse mod r,\n c_rj=(1/r) sum_b^* u(jn bar b/r) F_N(b/h+n/(hz)).\nRemoving a common phase leaves dependence u(-Nb/h). Hence\n (9) sum_{N retained for h}|c_rj|^2\n     <= (h/r^2) sum_b^* |F_0(b/h+n/(hz))|^2\nby orthogonality. For derivatives split p-N into p and -N to\nobtain the same derivative factor in the resulting large\nsieve estimate.\n\nSince D0^2<<Y the dual sieve costs O(1) in mean square after\naggregation. For each d|r the multiplicity O(R/d) times the\nat most d indices j costs O(R). Thus summed mean square over\ncenters is\n << sum_r R tau(r) (h/r^2) sum_b^* |F_0(b/h+n/(hz))|^2\n << X^(2+o(1)) g U.\nThe normalized mean cost is\n (10) << X^(1+o(1)) sqrt(U/s).\n\nFor B<=X^.32, U(1/s+s/B)<<X^(-.1325), and above it this is\n<<X^(-.14). Also U BT0/Q << X^(-.13666), U/D0 << X^(-.18).\nThe saving .06625 before summing k leaves .00625+o(1),\nsufficient for (4), including all grid and divisor losses.",
+    "5. Every-center variant\n\nRestrict the definition of marked to h<=X^.49 and\n0<|k|<=l^C. Then the inner column sum in (4), with its maxima\nand normalization, is <<_{A,C} X/l^A for every center.\n\nUse the small-B estimate up to P/l^J with J sufficiently\nlarge. Above this T0,g,w are polylogarithmic. The high-d\nproof with D0=l^D gives any logarithmic saving for D\nsufficiently large. The losses there are dyadic and grid\ncounts and divisors of k, all polylogarithmic, with U bounded\nand BT0/Q power small.\n\nFor d<=D0, j/r=a'/d, estimate c_rj directly at z=v. Split b\ninto unit classes mod d and expand coprimality with h by\nsum_{t|(b,h)} mu(t). Only (t,d)=1 occurs. Put b=tb', H'=h/t.\nSumming u((p-N)b'/H') over the prescribed class mod d yields\nzero unless H'/d divides p-N, then a phase times H'/d.\nThere are at most d prime classes mod H', all contributing\nclasses units. Replacing counts in them by equal unit averages\ncosts in total\n << g d T0 sum_{t|h} E_{h/t}/t\nper coefficient, by partial summation for the shift and the\nfactor H'/(rd) for each of <=d original classes and <=d prime\nclasses. Summing h costs at most a logarithm times the BV sum\napart from polylogs.\n\nThese averages are compatible under reduction from units mod h.\nAveraging the original prime phase u(pb/h) over units gives\nmu(h)/phi(h). The remaining sum of u(a'n bar b/d-Nb/h) over\nunit b is bounded by d sum_{t|(h,N)}t by the same expansion,\nsince H'/d must divide N. Thus principal cost summed over h~B\nfor each a'/d is << X^(1+o(1)) gd/B, using\n sum_{h~B} sum_{t|(h,N)}t << B X^o(1).\nThere are O(D0^2) fractions. Triangle inequality now suffices\nuniformly in v.",
+    "6. Residual obstruction\n\nTake M=X^.01. Then m<=M implies q>=Q/(10M)>X^.51.\nBy (4) fewer than X^.16 centers can have marked cost\n>=eta X/l^6. Thus for sufficiently small fixed eta>0,\n (13) T(X) <= #{N : R_N>=eta X/l^6}\n              + O(X^(1/3-.02+o(1))+X^.16).\n\nThe conjecture excludes s such centers. The surviving m=1\nlarge sieve still allows square mass of order QX up to logs,\nso Cauchy against sQ/l^2 entries returns s<=X^(1/3+o(1)).\nThe removal estimate controls the specified signed collection\nonly. Arbitrary subcollections need separate estimates.\n\nThe outstanding requirement is a power saving on this\nsurviving diagonal or a genuine sequence of prime examples\nsaturating the exceptional-set exponent. Neither follows from\nthe localization proved here."
+  ],
+  "barriers": "No power saving on the surviving primitive diagonal. Neither an original strict exponent nor the reverse alternative has been proved.",
+  "next_steps": [
+    "Estimate the unrestricted surviving diagonal on sets of exceptional centres; arbitrary refinements of the removed family are not controlled."
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s92-pc-column-exceptions",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T16:10:32Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "nacre-p2-k47",
+      "author_id": "lc725-verify31",
+      "decision": "accepted",
+      "note": "接受移动窗粗余因子尾与带标记频率整族的消去，不结原例外集指数。端点网格损失 O(Q+X/log^7 X) 比阈值小；先按 q 删除碰撞，保留中心按 q 的余类互异。展开 w|m 后必须同时有 w|k、g|(k/w)，从而 (v,r)=(n,r)=1。分段冻结 z 后微分损失由 YT0/V 吸收，低分母用各 h 上不同中心余类正交；只适用于该整族，不能择项取绝对值。逐中心变体中 t|h 且(t,d)=1，H′/d|p−N 限至多 d 类；主项应在重组单位平均后估。m=1 未标记对角仍在。",
+      "reviewed_at": "2026-12-31T16:21:10Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "核原 S92 窗与阈值，Fraction 核主项 Möbius 反演，逐组比对原频率及变换后的逆元同余，分段核指数。",
+      "evidence_summary": "q=1..150 核 Σ_{j|q} μ(q/j)j/φ(j)=μ²(q)/φ(q)。h=1..32,e=1..60,k=±1,±6，遍历单位 b 及合法 w 共7214组，均 a/e=b/h+n/(hv)，bv≡−n mod r。B 指数 .265,.32,.50,.51 处大段扣 k 后节省分别 1/160,1/50,1/50,1/120；小段 1/240 均强于 1/300。尾 m>X^.01 的异常指数 1/3−.02+o(1)。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "nacre-p2-k47",
+    "author_id": "lc725-verify31",
+    "decision": "accepted",
+    "note": "接受移动窗粗余因子尾与带标记频率整族的消去，不结原例外集指数。端点网格损失 O(Q+X/log^7 X) 比阈值小；先按 q 删除碰撞，保留中心按 q 的余类互异。展开 w|m 后必须同时有 w|k、g|(k/w)，从而 (v,r)=(n,r)=1。分段冻结 z 后微分损失由 YT0/V 吸收，低分母用各 h 上不同中心余类正交；只适用于该整族，不能择项取绝对值。逐中心变体中 t|h 且(t,d)=1，H′/d|p−N 限至多 d 类；主项应在重组单位平均后估。m=1 未标记对角仍在。",
+    "reviewed_at": "2026-12-31T16:21:10Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "核原 S92 窗与阈值，Fraction 核主项 Möbius 反演，逐组比对原频率及变换后的逆元同余，分段核指数。",
+    "evidence_summary": "q=1..150 核 Σ_{j|q} μ(q/j)j/φ(j)=μ²(q)/φ(q)。h=1..32,e=1..60,k=±1,±6，遍历单位 b 及合法 w 共7214组，均 a/e=b/h+n/(hv)，bv≡−n mod r。B 指数 .265,.32,.50,.51 处大段扣 k 后节省分别 1/160,1/50,1/50,1/120；小段 1/240 均强于 1/300。尾 m>X^.01 的异常指数 1/3−.02+o(1)。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T16:10:32Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s92-cofactor-saving-lc725"
+}

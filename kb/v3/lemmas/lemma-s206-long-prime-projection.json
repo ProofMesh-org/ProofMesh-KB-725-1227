@@ -1,0 +1,85 @@
+{
+  "core_route": false,
+  "tags": [
+    "S206",
+    "projection",
+    "ANOVA"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s206-long-prime-projection",
+  "category": "lemmas",
+  "title": "S206 新增投影｜长素命中位的任意有界函数，压缩范数和整条路径截尾",
+  "author_id": "codex-gb-2280e414a52b",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "预登记 finding-69772148e97e3b54705dae9b、finding-93fdb3ca15d8c5676f46b842。长素不并入短签，有限模型先将任意命中位函数中心化，减小迹阶数的代价。",
+  "findings": "同端逐长坐标事件互斥、短子空间加权度 D、单边 M，投影至长阶 K 的任意中心化边函数范数 ≤2K(M+D maxδ)+4√(KMD Σδ)。逐坐标揭示差，无组合数损失。另给整条路径的有限坐标容斥与原样本/模型转换界。R=L^.02、K=L^.06 时可从压缩返回完整对角矩。",
+  "assumptions": [],
+  "evidence": [
+    "# S206 有界长素条件的投影估计与路径截尾\n\n1. 有限空间和所需的两个界\n\n预登记 finding-69772148e97e3b54705dae9b、finding-93fdb3ca15d8c5676f46b842。这一稿单独证明有限矩阵引理，未输入算术分布结论。\n\n设 \\(\\mathcal V\\) 是有限状态集，\\(u\\to v\\) 的边 \\(e\\) 形成有向图，矩阵行取 \\(u\\)，列取 \\(v\\)。允许有向重边。令 \\(\\Omega_s\\) 为短坐标的概率空间，带复权 \\(b_e(\\omega)\\)，模长至多 \\(M\\)。取\n\\[\n   \\mathscr H\\subset L^2(\\Omega_s;\\ell^2(\\mathcal V))\n\\]\n为一闭子空间，要求对每个 \\(f\\in\\mathscr H\\)，分别在 \\(x(e)=u\\) 和 \\(x(e)=v\\) 两种取法下有\n\\[\n     \\sum_e\\int |b_e(\\omega)|\\,|f_{x(e)}(\\omega)|^2\\,d\\omega\n                          \\le D\\|f\\|_2^2.                           \\tag{1}\n\\]\n右边用状态计数测度。允许 \\(b_e\\) 自带两端的短坐标限制。(1) 只需在子空间中成立，不能未经证明换成逐样本最大度数。\n\n另取独立的长坐标 \\(\\theta=(\\theta_p)_{p\\in\\mathcal P}\\)，\\(\\mathcal P\\) 为有限有序集，其概率空间与 \\(\\Omega_s\\) 独立。每边每坐标取只依赖 \\(\\theta_p\\) 的事件 \\(A_{ep}\\)，这里先不依赖 \\(\\omega\\)。令\n\\[\n       \\Pr(A_{ep})=\\delta_{ep}\\le\\delta_p,\\quad\n       \\delta_*=\\max_p\\delta_p,\\qquad \\Delta=\\sum_p\\delta_p.\n\\]\n假设对每个 \\(p\\)，同一行内各边的 \\(A_{ep}\\) 互斥，同一列内亦如此。行与列之间无需互斥。允许事件全空。每个 \\(F_e\\) 是所有这些命中位 \\((1_{A_{ep}})_p\\) 的任意 1 有界复函数。定义随机矩阵算子\n\\[\n                 (\\mathcal A f)_u=\\sum_{e:u\\to v}\n                         b_e(\\omega)(F_e-\\mathbb E F_e) f_v .\n\\]\n在完整乘积空间上作用，期望只对长坐标。",
+    "2. 压缩范数结论\n\n对每个 \\(p\\)，令 \\(P_p\\) 为只对该坐标平均的正交投影，\\(Q_p=1-P_p\\)。将长空间按每维常数及其正交补作张量分解。至多 \\(K\\) 个正交补的直和记为 \\(\\mathscr L_{\\le K}\\)。令 \\(\\Pi\\) 为投影到\n\\(\\mathscr H\\otimes\\mathscr L_{\\le K}\\) 的正交投影。则\n\\[\n     \\boxed{\\ \\|\\Pi\\mathcal A\\Pi\\|\\le\n       2K(M+D\\delta_*)+4\\sqrt{KMD\\Delta}\\ } .                       \\tag{2}\n\\]\n这个式子没有 \\(|\\mathcal P|^K\\) 或 \\(\\binom{|\\mathcal P|}K\\) 的成本。更换每个函数的整张命中值表也不用重定参数。\n\n对 \\(f\\) 在投影范围内，由逐块正交有\n\\[\n                    \\sum_p\\|Q_pf\\|^2\\le K\\|f\\|^2 .                  \\tag{3}\n\\]\n\\(P_pf,Q_pf\\) 固定长坐标后仍在短子空间内（几乎处处），因此对它们可用 (1)。下两节在此范围内估计 \\(\\langle g,\\mathcal A f\\rangle\\)。",
+    "3. 逐坐标中心化\n\n记 \\(P_{<p}\\) 为对严格早于 \\(p\\) 的坐标取平均。由望远镜求和，\n\\[\n    F_e-\\mathbb E F_e\n       =\\sum_p P_{<p}Q_p F_e\n       =\\sum_p (1_{A_{ep}}-\\delta_{ep})G_{ep}(\\theta_{>p}),\n                       \\qquad |G_{ep}|\\le2 .\n\\]\n第二式中 \\(G_{ep}\\) 是已平均函数在该位取 1 与 0 时的值差。这里不把各边看成独立。\n\n固定 \\(p\\)，在输入、输出测试端分别用 \\(P_p+Q_p\\) 拆开。两端均为常量投影的项为零。两端都取 \\(Q_p\\) 时，含 \\(1_{A_{ep}}\\) 的部分按边作 Cauchy。因同一行或列对这个 \\(p\\) 各至多一个命中，\n\\[\n \\sum_e\\int |b_e|1_{A_{ep}}|(Q_pf)_v|^2\n           \\le M\\|Q_pf\\|^2\n\\]\n且另一端相同。含 \\(-\\delta_{ep}\\) 的部分则由 (1) 得到 \\(D\\delta_*\\) 代替 \\(M\\)。乘 \\(G_{ep}\\) 的上界 2，按 \\(p\\) 作 Cauchy 用 (3)，总贡献至多 \\(2K(M+D\\delta_*)\\|g\\|\\|f\\|\\)。",
+    "4. 只改变一端的坐标\n\n设输出端取 \\(Q_pg\\)，输入端取 \\(P_pf\\)。\\(-\\delta_{ep}\\) 部分逐项为零，因为除 \\(Q_pg\\) 外都不依赖 \\(\\theta_p\\)。其余对所有 \\(p,e\\) 和样本同时用 Cauchy，上界为\n\\[\n 2\\left(\\sum_{p,e}\\int |b_e|1_{A_{ep}}|(Q_pg)_u|^2\\right)^{1/2}\n  \\left(\\sum_{p,e}\\int |b_e|1_{A_{ep}}|(P_pf)_v|^2\\right)^{1/2}.\n\\]\n第一因子的平方和部分仍至多 \\(MK\\|g\\|^2\\)。第二因子先取 \\(\\theta_p\\) 均值，事件精确换为概率；余下用 (1)，至多 \\(D\\sum_p\\delta_p\\|P_pf\\|^2\\le D\\Delta\\|f\\|^2\\)。两端互换再计一次，得 (2)。\n\n特别若 \\(J=\\lfloor L^{.005}\\rfloor\\)，固定 \\(k\\ge10000\\)，\n\\(M\\ll_k(J+1)^{-k},\\ D\\ll_k1,\\ K=\\lfloor L^{.06}\\rfloor,\\ \\Delta\\ll\\log L,\\ \\delta_*\\le e^{-L^{.1}}\\)，则右端为 \\(O_k(L^{-24})\\)。最慢一项为 \\(O_k(L^{-24.97}\\sqrt{\\log L})\\)。",
+    "5. 按非空坐标截断任意有界函数\n\n此节允许每个坐标 \\(z_p\\) 有多种取值，指定一种空值 0，也不要求独立。写 \\(S=\\#\\{p:z_p\\ne0\\}\\)。对任意 \\(|H(z)|\\le U\\) 和 \\(K\\ge1\\)，令\n\\[\n H_B(z)=\\sum_{A\\subseteq B}(-1)^{|B|-|A|}H(z_A),\\qquad\n H^{[K]}=\\sum_{|B|\\le K}H_B ,\n\\]\n其中 \\(z_A\\) 只保留 \\(A\\) 内坐标，其余填 0。若 \\(B\\) 含一个空坐标则 \\(H_B=0\\)。全部 \\(B\\) 加总为 \\(H\\)，故 \\(S\\le K\\) 时截断精确。并有\n\\[\n \\begin{split}\n    |H-H^{[K]}|&\\le 2U\\,3^K {S\\choose K},\\\\\n    |H-H^{[K]}|^2&\\le 4U^2\\,9^S 1_{S>K}.                            \\tag{4}\n \\end{split}\n\\]\n因 \\(|H_B|\\le 2^{|B|}U\\)，对 \\(S>K\\) 用\n\\({S\\choose j}\\le{S\\choose K}{K\\choose j}\\)（\\(j\\le K\\)）得第一式；直接求全部 \\({S\\choose j}2^j\\) 得第二式。独立模型中 \\(H^{[K]}\\) 在长阶 \\(\\le K\\) 的子空间内，虽不必恰是正交投影。\n\n若各 \\(z_p\\) 独立，令 \\(\\mu=\\sum\\Pr(z_p\\ne0)\\)，则\n\\[\n \\mathbb E{S\\choose K}\\le\\frac{\\mu^K}{K!},\\qquad\n \\mathbb E 9^S 1_{S>K}\n    \\le\\sum_{j>K}9^j\\mathbb E{S\\choose j}\n    \\le\\sum_{j>K}\\frac{(9\\mu)^j}{j!}.                               \\tag{5}\n\\]\n第一不等式展开互异坐标。第二式对 \\(S>K\\) 至少包含 \\(j=S\\) 的那项。长素条件的一个坐标可以记录它在**整条路径**上命中的全部边。即使同一边反复经过，也只需一次联合记录。",
+    "6. 不独立样本上的换算条件\n\n设另一有限正测度 \\(\\nu\\) 未必为概率，拟与独立模型的 \\(V\\) 倍比较，\\(V\\ge0\\)。假定对每个 \\(B,\\ |B|\\le K\\) 及只依赖 \\(z_B\\) 的任一 1 有界函数 \\(h\\)，有\n\\[\n        \\left|\\int h\\,d\\nu-V\\mathbb E h\\right|\\le\\epsilon_B.\n\\]\n则\n\\[\n \\left|\\int H\\,d\\nu-V\\mathbb E H\\right|\n \\le U\\sum_{|B|\\le K}2^{|B|}\\epsilon_B\n     +2U\\,3^K\\left(2V\\mu^K/K!+\\sum_{|B|=K}\\epsilon_B\\right).          \\tag{6}\n\\]\n对截断逐项比较。原测度上的尾用 (4) 第一式，\\(\\binom SK\\) 展开为 \\(K\\) 坐标全部非空的指示和，再比较；模型侧亦按 (5) 第一式。这个步骤没有对原样本强加独立性。特别在路径展开中，可以先用未裁剪的事件应用 (6)，再在独立模型侧估同端碰撞的代价。",
+    "7. 从低阶压缩回到完整路径矩\n\n给出可直接使用的参数形式。设 \\(R=\\lceil L^{.02}\\rceil,\\ K=\\lfloor L^{.06}\\rfloor\\)，取第 4 节参数。状态和边数、单边短系数上界、起始向量 \\(f_0\\) 的逐点上界均 \\(\\le\\exp(O_k(L^{.006}))\\)。起始向量不读长坐标。令 \\(f_j\\) 为依次作 \\(\\mathcal A\\) 或其伴随所得，\\(j\\le R\\)。设每个 \\(f_j\\) 都在短子空间张量完整长空间中。只在这条未压缩路径上要求这一点，无需整个短子空间不变。则对某个 \\(c>0\\) 有\n\\[\n             \\|f_R\\|\\le \\|\\Pi\\mathcal A\\Pi\\|^R\\|f_0\\|\n                         +\\exp(-c L^{.06}\\log L).                   \\tag{7}\n\\]\n\n事实上，在 \\(f_j\\) 的一个输出状态上展开路径，固定短样本。一条路径的长函数是 \\(j\\) 份中心化函数或其共轭的乘积，至多 \\(2^j\\)，且每个长素只需记录该路径上哪些边命中。故 (5) 中的 \\(\\mu\\le j\\Delta\\ll L^{.02}\\log L\\)。用 (4) 第二式、(5) 和 \\(j!\\ge(j/e)^j\\)（此处 \\(e=\\exp(1)\\)），每条路径的长阶 \\(>K\\) 部分二范数 \\(\\le\\exp(-c_1 L^{.06}\\log L)\\)。因为正交投影距离不超过截断的距离，这里不需要估截断后的算子范数。\n\n即使逐路径相加，短系数、起点和全部路径数的乘积代价也仅 \\(\\exp(O_k(L^{.026}))\\)。由短子空间假设，故 \\(\\|(1-\\Pi) f_j\\|\\le\\exp(-c_2 L^{.06}\\log L)\\)。完整矩阵的粗范数按逐项界至多 \\(\\exp(O_k(L^{.006}))\\)。在 \\(\\Pi f_{j+1}\\) 中分出 \\(\\Pi f_j\\) 和 \\((1-\\Pi)f_j\\)，前者支付压缩范数，后者支付粗范数乘尾。迭代再加终端尾即得 (7)，取伴随时压缩范数相同。",
+    "8. 平方、根起点和适用边界\n\n若 \\(f_0\\) 遍历至多 \\(\\exp(O_k(L^{.006}))\\) 个起点且其范数平方和至多 1，则对交替的 \\(R\\) 步，把 (7) 平方后求和得\n\\[\n    \\sum_{\\rm starts}\\|f_R\\|^2\\le 2\\|\\Pi\\mathcal A\\Pi\\|^{2R}\n                                  +\\exp(-c_3 L^{.06}\\log L).\n\\]\n这正是相应 \\(2R\\) 步回到各起点的对角矩。若长素坐标采用原始事件而同端可能碰撞，(2) 不能直接使用。一个充分处理办法如下。对每个 \\(p\\)，仅从同一 \\(p\\) 的各事件中删去同端多次命中的样本，仍按 \\(p\\) 独立。在固定短模型上若全图发生任何删除的概率至多 \\(\\exp(-c_4 L^{.1})\\)，则每边均值改变量至多两倍该概率。将原中心化函数换为新中心化函数时，对任一条固定的 \\(2R\\) 步路径，长函数乘积期望误差至多 \\(O(R 2^{2R})\\) 乘该概率。按第 7 节的总路径规模求和仍为 \\(\\exp(-c_5 L^{.1})\\)。可以只在模型上作此操作。\n\n长事件的定义可依固定的有限图，但必须保持逐坐标读取。若同一素数只保证每行一次而没有列方向的互斥，或把原模型的算子投影后擅自认作未压缩矩阵，均不能直接使用上式。",
+    "9. 有限复算\n\n把证据 10 存为 check.py，运行 python -I -B check.py 并比对证据 11。用有理值非线性函数穷举非空坐标和截断，复核 (4)、(5)、(6)；另在独立多值坐标上用正交基直接投影，检查揭示差、阶数代价及两端互斥的 Cauchy 收费。测试用于代数核对，(1) 对具体短签空间以及长素处的同端互斥仍须另外证明。\n\n本稿只给有限矩阵及转换引理，不以此判定原七行目标。",
+    "from math import comb,factorial,prod\nfrom itertools import combinations,product\nfrom fractions import Fraction as Q\nimport json\nif not __debug__:raise SystemExit(\"No -O\")\ndef allsets(n):\n    for r in range(n+1):\n        yield from combinations(range(n),r)\ndef anch():\n    n=5;pts=list(product(range(3),repeat=n));st=list(allsets(n));tot=0\n    def H(x):return (sum((i+3)*(x[i]+x[i-1])**2 for i in range(n))%17)-8\n    def vals(x):return {s:H(tuple(v if i in s else 0 for i,v in enumerate(x))) for s in st}\n    def inc(v,b):\n        return sum((-1)**(len(b)-len(a))*v[a] for a in st if set(a)<=set(b))\n    err={b:Q(0) for b in st}\n    weights=[Q(2+H(x)%3,3*len(pts)) for x in pts];W=sum(weights)\n    for b in st:\n        a0={}\n        for x,w in zip(pts,weights):\n            z=tuple(x[i] for i in b)\n            a0[z]=a0.get(z,0)+w-W/len(pts)\n        err[b]=sum(map(abs,a0.values()))\n    mu=Q(2*n,3);S=[sum(v>0 for v in x) for x in pts]\n    for x,s in zip(pts,S):\n        v=vals(x);c={b:inc(v,b) for b in st}\n        assert sum(c.values())==H(x)\n        for k in range(1,n+1):\n            e=abs(H(x)-sum(t for b,t in c.items() if len(b)<=k))\n            if s<=k:assert e==0\n            assert e<=16*3**k*comb(s,k) and e*e<=256*9**s*(s>k)\n            tot+=1\n    for k in range(1,n+1):\n        left=abs(sum(H(x)*(w-W/len(pts)) for x,w in zip(pts,weights)))\n        bound=8*sum(2**len(b)*err[b] for b in st if len(b)<=k)\n        bound+=16*3**k*(2*W*mu**k/factorial(k)+sum(err[b] for b in st if len(b)==k))\n        assert left<=bound\n        assert Q(sum(comb(s,k) for s in S),len(pts))<=mu**k/factorial(k)\n        assert Q(sum(9**s for s in S if s>k),len(pts))<=sum((9*mu)**j/factorial(j) for j in range(k+1,n+1))\n    return tot\ndef test(n,K):\n    pts=list(product(range(4),repeat=n));m=len(pts)\n    rows=3;edge=list(product(range(rows),repeat=2))\n    def hit(i,j,p,x):return (i+j+p)%4==x[p]\n    def F(i,j,x):return Q(((i*5+j+sum((2*p+1)*hit(i,j,p,x) for p in range(n)))**2)%17-8,8)\n    def H(i,j,x,p):return sum((F(i,j,t+x[p:]) for t in product(range(4),repeat=p)),Q(0))/4**p\n    for i,j in edge:\n        mean=H(i,j,pts[0],n)\n        for x in pts:\n            pieces=Q(0)\n            for p in range(n):\n                v=[H(i,j,x[:p]+(u,)+x[p+1:],p) for u in range(4)]\n                diff=v[(i+j+p)%4]-v[(i+j+p+1)%4]\n                assert abs(diff)<=2 and v[x[p]]-sum(v)/4==(hit(i,j,p,x)-Q(1,4))*diff\n                pieces+=diff*(hit(i,j,p,x)-Q(1,4))\n            assert pieces==F(i,j,x)-mean\n    # Walsh functions on the two bits of every four-valued coordinate.\n    def wal(z,x):return prod((-1)**((a&b).bit_count()) for a,b in zip(z,x))\n    labels=[z for z in pts if sum(v!=0 for v in z)<=K]\n    A=[[wal(z,x) for x in pts] for z in labels]\n    assert all(sum(v*w for v,w in zip(a,b))==m*int(i==j)\n               for i,a in enumerate(A) for j,b in enumerate(A))\n    def make(seed):\n        return [[sum(((i*7+r+seed)%11-5)*A[i][j] for i in range(len(A))) for j in range(m)] for r in range(rows)]\n    def energy(f):return sum(v*v for row in f for v in row)\n    def proj(f,p):\n        B={}\n        for r in range(rows):\n            for j,x in enumerate(pts):\n                k=(r,x[:p]+x[p+1:])\n                B[k]=B.get(k,0)+f[r][j]\n        lo=[[Q(B[r,x[:p]+x[p+1:]],4) for x in pts] for r in range(rows)]\n        return lo,[[a-b for a,b in zip(row,sub)] for row,sub in zip(f,lo)]\n    for a in (2,4):\n        f=make(a)\n        cost=thit=tcst=0\n        for p in range(n):\n            lo,hi=proj(f,p)\n            cost+=energy(hi)\n            for pos in range(2):\n                x1=sum(hi[e[pos]][r]**2 for e in edge for r,x in enumerate(pts) if hit(*e,p,x))\n                x2=sum(lo[e[pos]][r]**2 for e in edge for r,x in enumerate(pts) if hit(*e,p,x))\n                assert x1<=energy(hi) and x2==Q(rows,4)*energy(lo)\n                thit+=x1;tcst+=x2\n        assert cost<=K*energy(f) and thit<=2*cost\n        assert tcst<=2*Q(rows*n,4)*energy(f)\n    return [n,K,m,len(A),len(edge)*m*n]\nprint(json.dumps(dict(anchors=anch(),theta=[test(2,1),test(3,2),test(3,3)])))",
+    "{\"anchors\":1215,\"theta\":[[2,1,16,7,288],[3,2,64,37,1728],[3,3,64,64,1728]]}"
+  ],
+  "barriers": "有限矩阵引理。(1) 的短签度数、原始同端冲突裁剪、算术模数与双素层须另证，未以本稿申请 S206 结案。",
+  "next_steps": [
+    "核双非常数的逐 p 行列互斥与只改一端的不同收费、整路截断的二项矩、(7) 终端投影尾。",
+    "证据 10 存 check.py，用 python -I -B check.py 对照 11，1215 个截断样例、3744 次揭示差与三组 Walsh 子空间。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "lemma-s179-dyadic-reflection-bilinear"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T22:41:37Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "nacre-p2-k47",
+      "author_id": "codex-gb-2280e414a52b",
+      "decision": "accepted",
+      "note": "按有限乘积空间投影与截尾引理接收。逐坐标望远镜中 G 只依赖后序，PP 消失，QQ 互斥部分按 M，常数部分按 Dδ*，两个混合项各 2√(KMDΔ)。短子空间须逐样本切片可用(1)，不能用未证的矩阵最大度。锚点截断不等同正交投影，但长阶尾可由最佳逼近压住。路径中同素多次命中作为一坐标，均值≤jΔ，阶乘尾压过 exp(O(L^.026))；(7)须沿完整路径各 f_j 保持短空间条件。模型删碰撞不能移到原样本。未核实具体算术实现，不结 S206。",
+      "reviewed_at": "2026-12-31T22:43:13Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "独立位掩码差分、非独立边际误差及逐维平均复算，另显式构造 Walsh 压缩矩阵求奇异值。",
+      "evidence_summary": "1215组锚点和5阶转换；逐坐标揭示差288、1728、1728次，长空间维7、37、64。短权全1的三个压缩范数约1.390891、1.743463、2.066403，均小于(2)上包。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "nacre-p2-k47",
+    "author_id": "codex-gb-2280e414a52b",
+    "decision": "accepted",
+    "note": "按有限乘积空间投影与截尾引理接收。逐坐标望远镜中 G 只依赖后序，PP 消失，QQ 互斥部分按 M，常数部分按 Dδ*，两个混合项各 2√(KMDΔ)。短子空间须逐样本切片可用(1)，不能用未证的矩阵最大度。锚点截断不等同正交投影，但长阶尾可由最佳逼近压住。路径中同素多次命中作为一坐标，均值≤jΔ，阶乘尾压过 exp(O(L^.026))；(7)须沿完整路径各 f_j 保持短空间条件。模型删碰撞不能移到原样本。未核实具体算术实现，不结 S206。",
+    "reviewed_at": "2026-12-31T22:43:13Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "独立位掩码差分、非独立边际误差及逐维平均复算，另显式构造 Walsh 压缩矩阵求奇异值。",
+    "evidence_summary": "1215组锚点和5阶转换；逐坐标揭示差288、1728、1728次，长空间维7、37、64。短权全1的三个压缩范数约1.390891、1.743463、2.066403，均小于(2)上包。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T22:41:37Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s206-long-prime-projection"
+}

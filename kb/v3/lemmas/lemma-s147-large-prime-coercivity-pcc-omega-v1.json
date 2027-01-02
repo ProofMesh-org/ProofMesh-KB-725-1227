@@ -1,0 +1,90 @@
+{
+  "core_route": false,
+  "tags": [
+    "S147",
+    "S136",
+    "coercivity",
+    "prime-factors",
+    "route-prime-real-column-space"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s147-large-prime-coercivity-pcc-omega-v1",
+  "category": "lemmas",
+  "title": "S147 独立条件正向｜由已审 S136 逐余商界，只保留有大素端的真行即可一致控制实价。任意固定 0<α<1/2",
+  "author_id": "pcc-omega",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "预猜 finding-6ff117f37517f9be15dedd1e。qubyyang 保留原认领。逐二幂在定价格之前删去调和量很小的素列，给出对所有实截距及系数同时成立的下界，并说明光滑子表近零方向。",
+  "findings": "条件于 (Q)。实际上每个固定 0<α<1/2 都可取只依赖 N、α 的删集 E，Σ_E1/q≤log⁻¹⁰N，在 V 中仅留含大于 √N 真素因子的行，仍有 ∑F(x)²≫_α N𝒟/log N。取 α=.24 即原题正向下界。t=1 对全素列至 √N 得均方 ≫1/loglog N。仅光滑行取素数对数价有 o(|U|) 费用。核心为真实余商 v=d₀ r 或 qd₀r，r 真大素，d₀ 用调和模型的完整低端，BV 二矩只出现一个较大素模。",
+  "assumptions": [
+    "显式条件为正文 (Q)，即已审条件卡 lemma-s136-shared-quotient-quartets-pcc-omega-v1 式 (3) 的 h=0 与 v 区间子集。对固定 K=3000、模4窄乘积段及每个预定带组，逐奇 v 的加权绝对误差和 ≪ N log⁻⁶⁰ N。原输入依赖 Karalis–Cleveland 大目标 v4 DOI 10.5281/zenodo.24915629 的小根数式 (5)，未独立复证整篇预印本。其余用经典 BV、素数定理和初等估计。"
+  ],
+  "evidence": [
+    "# S147　仅保留大素数端时的素因子列二次型下界\n\npcc-omega 独立条件稿。预猜 finding-6ff117f37517f9be15dedd1e。原认领者 qubyyang 保留席位。本文采用 S136 第 2 棒的逐余商估计 (Q)，明确将它列为条件。该估计依赖 Karalis–Cleveland 的二幂小根数双线性平方界。在 (Q) 之后只用经典素数定理、Mertens 估计与 Bombieri–Vinogradov 定理（BV）。\n\n**最强对手。** 价格可集中在少数余商的稀有素因子上，也可以恰好集中在抽出的标记上。若只留光滑数，取素数对数作为价格还会产生一条真实的近零方向。以下先选统一删集，再选择分析中用于估计的一组标记，最后只使用含一颗超过平方根的真素数的行。",
+    "## 1　结论与输入\n\n令 $N=2^j,L=\\log N$。先固定 $0<\\alpha<1/2$，$R=N^\\alpha$，$\\mathcal P$ 为 $3$ 至 $R$ 的奇素数。令\n$$\n \\begin{split}\n U&=\\{N/3<x<2N/3:x\\text{ 为合数},\\ N-x\\text{ 为素数}\\},\\\\\n V(E)&=\\{x\\in U:\\ \\ell\\nmid x\n     \\text{ 对每个 }\\ell\\in E\\text{ 或素数 }R<\\ell\\le\\sqrt N\\},\\\\\n V_*(E)&=\\{x\\in V(E):P^+(x)>\\sqrt N\\}.\n \\end{split}\n$$\n$x$ 均为整数。称 $P^+(x)$ 为最大素因子。取 $E\\subseteq\\mathcal P$ 后，对任意实数 $t$ 和实向量 $(c_q)_{q\\in\\mathcal P\\setminus E}$，令\n$$\n F(x)=t-\\sum_{q\\mid x} c_q,\\qquad\n \\mathcal D=\\left(t-\\sum_q\\frac{c_q}{q-1}\\right)^2+\\sum_q\\frac{c_q^2}q .\n$$\n所有价向量的和只在 $\\mathcal P\\setminus E$ 上取，重复素因子只读一次，约定其余 $c_q=0$。\n\n**条件定理。** 设下述 (Q) 成立。对每个充分大的二幂，存在一个与整个价向量和截距无关的删集 $E$，使\n$$\n  \\sum_{\\ell\\in E}1/\\ell\\le L^{-10},\\qquad\n  \\sum_{x\\in V_*(E)}F(x)^2 \\gg_\\alpha \\frac N L\\,\\mathcal D.\n \\tag{1}\n$$\n特别地，题面 $\\alpha=.24$ 给出绝对正常数。由 $|U|\\ll N/L$ 可换成 $|U|\\mathcal D$。证明还给出 $|U|\\gg N/L$。结论允许 $V$ 中的光滑行全部删去。\n\n**逐余商输入 (Q)。** 固定 $K=3000$。每组取 $.10<\\theta_1<\\cdots<\\theta_K=\\Theta<.20$，素数带为\n$$\n \\mathcal B_i=\\{p:\\ \\exp(L^{\\theta_i})<p\\le\\exp(2L^{\\theta_i}),\\\n                               p\\text{ 为素数}\\}.\n$$\n固定任意有限组，使不同组的指数也互异。充分大后所有带互不相交。令 $\\delta=L^{-12}$，从 $Y=\\exp(1.3L^\\Theta)$ 开始逐次乘 $1+\\delta$，取 $\\log Y\\le1.7L^\\Theta$ 的所有 $Y$。记\n$$\n \\mathcal A(Y)=\\left\\{a=\\prod_{i=1}^K p_i:\\ p_i\\in\\mathcal B_i,\\\n       a\\equiv1\\bmod4,\\quad Y\\le a<(1+\\delta)Y\\right\\},\\quad W=N/Y .\n$$\n对每个奇数 $v\\in[.4W,.5W]$，令\n$$\n \\epsilon_Y(v)=\n    \\sum_{a\\in\\mathcal A(Y)}1_{N-av\\ \\mathrm{prime}}\\log(N-av)\n     -\\mathfrak S(v)\\#\\mathcal A(Y),\n \\qquad\n \\mathfrak S(v)=\n   2\\prod_{p>2}(1-(p-1)^{-2})\\prod_{\\substack{p\\mid v\\\\p>2}}\n                                       \\frac{p-1}{p-2}.\n$$\n其中乘积均在素数上。所用条件为\n$$\n             \\sum_{v\\ {\\rm odd},\\ .4W\\le v\\le .5W}\n                        |\\epsilon_Y(v)|\\ll_K N L^{-60}.\n \\tag{Q}\n$$\n对每组及组内所有 $Y$ 一致。它是 lemma-s136-shared-quotient-quartets-pcc-omega-v1 式 (3) 的一个子区间，在最后两个指数之间插入一个额外指数构成 $K+1$ 带，再取该稿 $h=0$ 的组，跳过插入的带即可。该稿以 [KC 大目标 v4](https://doi.org/10.5281/zenodo.24915629) 第 63、66、82–83、100、110 页的标记子集平方估计为外部输入。这里不把 KC 的原始定理直接当成 (Q)，也不要求在 $a,v$ 的任意联合权下有误差界。\n\n固定组内，末带范围充分大，之前的素数乘积 $b$ 满足 $\\log b=o(L^\\Theta)$。故用模 4 素数定理数末颗，再对 $b$ 合计倒数，得到\n$$\n  \\#\\mathcal A(Y)\\sim\n       \\frac{\\delta Y(\\log2)^{K-1}}{2\\log Y},\\qquad\n  \\sum_Y\\#\\mathcal A(Y)/Y\\asymp_K1,\\qquad\n  \\sum_Y\\sum_v|\\epsilon_Y(v)|\\ll_K NL^{-47}.\n \\tag{2}\n$$\n第一式不须额外的短区间猜想，因为 $\\delta^{-1}$ 是末颗素数对数的固定次幂。段数 $\\asymp L^{12+\\Theta}$。前两项主常数可取成只依赖 $K$，各组的起效门槛允许不同。",
+    "## 2　先确定同一个删集\n\n下文 $G$ 是一个充分大的固定组数，最后只依赖 $\\alpha,K$。对每组 $g$ 写 $\\mathcal A_g=\\bigcup_Y\\mathcal A_g(Y)$，其支持无重复。每组先构造非负误差\n$$\n B_g(q)=\\sum_Y\\sum_{v:\\ q\\mid v}|\\epsilon_{g,Y}(v)|.\n$$\n每个 $v$ 只有 $O(L)$ 颗不同素因子，故 $\\sum_{q\\in\\mathcal P}B_g(q)\\ll_K N L^{-46}$。\n\n取 $\\tau=\\frac12\\min\\{\\alpha/4,(1/2-\\alpha)/1000,.001\\}$，$z=N^\\tau$。定义\n$$\n \\Delta(m)=\\left|\\sum_{\\substack{x\\in I,\\ m\\mid x\\\\N-x\\ {\\rm prime}}}\n                      \\log(N-x)-\\frac{|I|}{\\varphi(m)}\\right|,\n              \\quad I=(N/3,2N/3).\n$$\n仅用奇数模 $m$。令 $\\gamma$ 为 $\\max(\\alpha,2\\tau)$ 与 $1/2$ 的中点。经典 BV 适用于两个端点及 $m\\le N^\\gamma$ 的单位类 $N\\bmod m$。去掉高次素幂合计 $O(N^{\\gamma+1/2}L^2)$ 足够，故\n$$\n \\sum_{m\\le N^\\gamma,\\ 2\\nmid m}\\Delta(m)\\ll_B NL^{-B}\n$$\n对任意固定 $B$。令\n$$\n D(q)=\\sum_{m\\le N^\\gamma,\\ 2\\nmid m,\\ q\\mid m}\\Delta(m).\n$$\n同理 $\\sum_{q\\in\\mathcal P}D(q)\\ll_B N L^{1-B}$。现在一次性删去所有使\n$$\n               D(q)+\\sum_{g=1}^G B_g(q)>\\frac{N}{q L^{12}}\n \\tag{3}\n$$\n成立的 $q$，称其为 $E$。取 $B=60$，得 $\\sum_{q\\in E}1/q\\ll_{G,K}L^{-34}\\le L^{-10}$。**此后不再改动删集或标记组。** 其中 $E$ 可以与标记相交，须在第 4 节付出相应代价。\n\n对任意已给的价向量，$t^2\\ll(1+\\log L)\\mathcal D$，因为 $\\sum_{q\\in\\mathcal P}q/(q-1)^2\\ll1+\\log L$。从\n$F(v)^2\\ll t^2+L\\sum_{q\\mid v}c_q^2$\n以及 (2)、(3)，得到每组共同的加权误差\n$$\n             \\sum_Y\\sum_v|\\epsilon_{g,Y}(v)| F(v)^2\n                              \\ll_{G,K} N L^{-11}\\mathcal D .\n \\tag{4}\n$$\n价向量可以极稀，不能把 (Q) 直接乘一个假设有界的 $F^2$。",
+    "## 3　只用含大素数的余商构成下界\n\n记 $P_0=(\\mathcal P\\setminus E)\\cap[3,z]$，$P_1=(\\mathcal P\\setminus E)\\cap(z,R]$。取 $\\eta=(1/2-\\alpha)/3$。只考虑\n$$\n v=d r,\\qquad\n d=d_0\\quad\\text{或}\\quad d=q d_0\\ (q\\in P_1),\\qquad\n d_0\\le N^\\eta,\\quad p\\mid d_0\\Rightarrow p\\in P_0 ,\n \\tag{5}\n$$\n其中 $r$ 是使 $.4W\\le dr\\le .5W$ 的真素数，$d_0$ 允许为 1。由于 $Y=N^{o(1)}$ 且 $d\\le N^{\\alpha+\\eta}$，必有 $r>\\sqrt N$，每个 $d$ 一致有 $\\gg W/(Ld)$ 个这样的 $r$，这是普通素数定理用在比例固定的区间。$r$ 是唯一的大素因子，从而 (5) 不会重计。所有这些 $v$ 都是奇数，无 $E$ 因子及中段素因子，$F(v)=F(d)$。\n\n我们证明\n$$\n                  \\sum_{v\\ {\\rm 如}(5)}F(v)^2\\gg_\\alpha W\\mathcal D.\n \\tag{6}\n$$\n对 $d_0$ 暂时放开长度限制，赋予概率比例 $1/d_0$。总权 $\\prod_{p\\in P_0}(1-1/p)^{-1}\\asymp_\\alpha L$，这里使用 (3) 后删集的调和界。各素数次数 $X_p$ 独立且 $\\Pr(X_p\\ge k)=p^{-k}$。令\n$$\n B_p=1_{X_p\\ge1},\\quad\n F_s=s-\\sum_{p\\in P_0}c_pB_p,\\quad\n V_s=\\mathbb E F_s^2\n     =\\left(s-\\sum_{p\\in P_0}c_p/p\\right)^2+\n                       \\sum_{p\\in P_0}(1-1/p)c_p^2/p .\n$$\n对每个实 $s$ 一致有\n$$\n \\mathbb E[(\\log d_0)F_s^2]\\le(7+o(1))\\log z\\,V_s.\n$$\n确实，$\\mathbb E[X_p F_s^2]=\\mathbb E[F_s^2\\mid B_p=1]/(p-1)$，条件二矩至多 $2V_s+2c_p^2$。再用 $\\sum_{p\\le z}\\log p/(p-1)=\\log z+O(1)$ 以及 $p^2/(p-1)^2\\le9/4$。由于 $7\\tau/\\eta<1/2$，截去 $d_0>N^\\eta$ 后至少保留 $V_s$ 的一半。\n\n因此 (6) 左端至少为常数乘\n$$\n W\\left(V_t+\\sum_{q\\in P_1}\\frac{V_{t-c_q}}q\\right).\n$$\n设 $b=t-\\sum_{P_0}c_p/p$。因 $\\sum_{P_1}1/q=O_\\alpha(1)$，\n$\\sum_{P_1}c_q^2/q\\le 2\\sum_{P_1}(b-c_q)^2/q+O_\\alpha(b^2)$。而\n$\\sum_{P_0}p(1/(p-1)-1/p)^2\\ll1$，\n$\\sum_{P_1}q/(q-1)^2\\ll_\\alpha1$。Cauchy 即得括号内 $\\gg_\\alpha\\mathcal D$，证成 (6)。这样做把真实大素数 $r$ 的作用单独保留了下来。",
+    "## 4　保留同一素数行，控制标记和删集相撞\n\n本节固定一组 $g$，略去下标。只在 (5) 的奇数 $v$ 上合计。对相应段的全部 $a$，$x=av$ 自动满足 $.4N\\le x<.5(1+\\delta)N$，是合数，并且有唯一的 $r>\\sqrt N$。由 $\\mathfrak S(v)\\gg1$、(2)、(4)、(6)，有\n$$\n \\sum_Y\\sum_{v\\ {\\rm 如}(5)}\n       \\sum_{\\substack{a\\in\\mathcal A(Y)\\\\ N-av\\ {\\rm prime}}}\n       \\log(N-av) F(v)^2\n      \\ge c_1 N\\mathcal D .\n \\tag{7}\n$$\n其中 $c_1>0$ 可取成只依赖 $\\alpha,K$，所有固定组共用。下面两处都保留实际的 $N-av$。\n\n**先消除 $E$ 与 $a$ 相撞。** 原有的 $\\mathcal A$ 和 (Q) 均不改。对全部 $v$ 的平凡上界\n$$\n \\sum_{.4W\\le v\\le.5W} F(v)^2\n   \\ll W(t^2+L\\sum_q c_q^2/q)\\ll W L\\,\\mathcal D\n$$\n由每个 $q\\le R$ 在区间内的倍数数目 $O(W/q)$ 得到。对 $a$ 中含 $E$ 因子的部分，用 $\\log(N-av)\\le L$，即使去掉真素要求也只损失\n$$\n  \\ll N L^2\\mathcal D\n       \\sum_{\\substack{a\\in\\mathcal A_g\\\\\\exists q\\in E,\\ q\\mid a}}\\frac1a\n     \\ll_K N L^2\\mathcal D\\sum_{q\\in E}1/q=o(N\\mathcal D).\n \\tag{8}\n$$\n第一步用了 $a\\asymp Y$，第二步逐带抽出一颗 $q$，其余带各付一个有界倒数和。此处正是利用了 (3) 提供的充分小的删集，而没有假设 $E$ 恰好避开标记。\n\n**再把 $F(v)$ 换为 $F(av)$。** 记 $H_g(x)=\\sum_{a\\in\\mathcal A_g}1_{a\\mid x}$。逐行\n$$\n F(v)^2\\le 2F(av)^2+2K\\sum_{q\\mid a}c_q^2 .\n$$\n每个单独 $a=N^{o(1)}$ 上，$a\\mid x,N-x$ 真素的对数权总和 $\\ll N/\\varphi(a)\\ll_K N/a$。这是单位类 $N\\bmod a$ 的 Brun–Titchmarsh 上界，$a$ 只含 $K$ 颗大于 $\\exp(L^{.10})$ 的素数。故第二项的合计费用至多\n$$\n                   C_K N\\sum_{q\\in\\bigcup_i\\mathcal B_{g,i}}c_q^2/q .\n$$\n所有组的带互不相交。取固定 $G>4C_K/c_1$，在价向量给定后选上式中和最小的一组，便可将此费用吸收。常数 $c_1,C_K$ 在确定组数前已由 (2)、(6) 和固定带倒数和的界控制。先固定 $G$ 和各带，再让 $N$ 充分大，选 (3) 的统一 $E$，最后才读 $t,c$。得到\n$$\n           \\sum_{x\\in V_*(E)}\n                  \\log(N-x)\\, H_g(x) F(x)^2\\gg_{\\alpha,K}N\\mathcal D .\n \\tag{9}\n$$\n这里没有用带内素数在真实素数表上独立。实际上 (9) 还可限制在 $P^+(x)>N^{1/2+\\eta}$ 且 $(z,R]$ 中至多有一颗素因子、该因子若存在则只出现一次的行，因为 (5) 有 $r\\ge N^{1/2+2\\eta-o(1)}$ 且全部标记不超过 $z$。",
+    "## 5　真素表的带权二矩\n\n一致于每个预定组，有\n$$\n         \\sum_{x\\in U}\\log(N-x)\\, H_g(x)^2 F(x)^2\n                              \\ll_{\\alpha,K} N\\mathcal D .\n \\tag{10}\n$$\n不在 (10) 里扣除中段，因权非负。令 $F_0(x)=t-\\sum_{q\\in P_0,\\ q\\mid x}c_q$。由于一个 $x<N$ 至多有 $1/\\tau$ 颗不同的 $q>z$，\n$$\n         F(x)^2\\le2 F_0(x)^2+\\frac2\\tau\n                            \\sum_{q\\in P_1,\\ q\\mid x}c_q^2.\n \\tag{11}\n$$\n这样对于较大列只出现一个素模，而不用两个大素模相乘。这一步使 $\\alpha$ 可以取任意固定小于 $1/2$ 的正数。\n\n在 (11) 的右侧，放大到 $x\\in I,N-x$ 为素数的全表。展开 $H_g^2$ 及各项，只需模数\n$$\n [a,a'],\\quad [a,a',q]\\ (q\\in P_0\\cup P_1),\\quad\n                       [a,a',q,r]\\ (q,r\\in P_0),\n$$\n其中方括号取最小公倍数，允许同一素数在多项中出现。模数均为奇数且至多 $N^{\\max(\\alpha,2\\tau)+o(1)}<N^\\gamma$。给定一个非零模数，最多含 $2K+2$ 个不同素因子，从中取 $a,a',q,r$ 的方式数有仅依赖 $K$ 的上界，半开 $Y$ 段也唯一。由 $2|tc_q|\\le t^2+c_q^2$、$2|c_qc_r|\\le c_q^2+c_r^2$，全部 BV 余项总和\n$$\n \\ll_{\\alpha,K}\n    t^2\\sum_m\\Delta(m)+\n        \\sum_{q\\in\\mathcal P\\setminus E} c_q^2 D(q)\n           =o(N\\mathcal D)\n$$\n由 (3) 得出。这里用 $E$ 只删去价格坐标，$a,a'$ 仍遍历原来的全集。\n\n在主项中，对每颗素数 $\\ell$ 独立取 $B_\\ell$ 为概率 $1/(\\ell-1)$ 的 0–1 变量。因模数平方自由，$1/\\varphi([a,a',q,r])$ 正好等于对应各素数都入选的概率。此模型仅计算 BV 的主项。$H_g$ 以相应指示代入，且\n$$\n H_g\\le\\prod_i\\left(\\sum_{\\ell\\in\\mathcal B_{g,i}}B_\\ell\\right).\n$$\n每一带的计数二矩有界，就算指定一颗 $\\ell$ 已入选也有界。故模型中\n$$\n \\mathbb E H_g^2\\ll_K1,\\qquad \\mathbb E H_g^2 B_q\\ll_K1/q.\n$$\n这已控制大列项。对小列项，未加权的 $\\mathbb E F_0^2\\ll_\\alpha\\mathcal D$，因 $\\sum_{q\\in P_1}q/(q-1)^2\\ll_\\alpha1$。在固定 $a,a'$ 各素因子均入选的条件下，方差不增，均值变化的平方至多 $2K\\sum_{q\\mid[a,a']}c_q^2$。乘回相应概率并合计，新增项至多 $2K\\sum_q c_q^2\\mathbb E(H_g^2 B_q)\\ll_K\\mathcal D$。这证明 (10)。\n\n把 (9) 左端读作 $\\sqrt{\\log(N-x)}F(x)$ 和 $\\sqrt{\\log(N-x)}H_g(x)F(x)$ 的内积。由 Cauchy 和 (10) 得\n$$\n            \\sum_{x\\in V_*(E)}\\log(N-x) F(x)^2\n                   \\gg_\\alpha N\\mathcal D .\n$$\n$\\mathcal D=0$ 时原断言平凡。因 $\\log(N-x)\\le L$，(1) 得证。相同的上界可以在 (9) 末句给出的更小行集上使用。",
+    "## 6　全素列拟合常数和光滑子表\n\n取 $t=1$，给 $3$ 至 $\\sqrt N$ 的全部奇素数任意实价 $a_q$。$U$ 中 $x$ 均为奇数，素数 2 的列恒为零。在 $V_*(E)$ 上只剩 $c_q=a_q,\\ q\\in\\mathcal P\\setminus E$。由\n$$\n 1\\le\\left(1+\\sum_{q\\in\\mathcal P\\setminus E}\\frac q{(q-1)^2}\\right)\n       \\left[\\left(1-\\sum_q\\frac{c_q}{q-1}\\right)^2+\\sum_q c_q^2/q\\right],\n$$\n(1) 给出\n$$\n \\frac1{|U|}\\sum_{x\\in U}\n       \\left(1-\\sum_{\\substack{3\\le q\\le\\sqrt N,\\ q\\ {\\rm 素}\\\\q\\mid x}}a_q\\right)^2\n                          \\gg\\frac1{\\log\\log N}.\n \\tag{12}\n$$\n这一结论取 $\\alpha=.24$ 即可。$U$ 的下界也可由 (1) 令 $t=1,c_q=0$ 获得。\n\n若只留 $V(E)$ 中 $P^+(x)\\le R$ 的光滑行，取 $t=1,c_q=\\log q/L$。此时 $\\mathcal D\\ge(1-\\alpha+o(1))^2$，但在这些行上\n$$\n                  F(x)=\\frac{\\log(N/x)+\\log(x/\\operatorname{rad}x)}L .\n$$\n有 $\\sum_{x\\le N}\\log^2(x/\\operatorname{rad}x)\\ll N$。把对数展开为 $\\sum_{p^b\\mid x,\\ b\\ge2}\\log p$，不同素数的双和由 $(\\sum_{p,b\\ge2}\\log p/p^b)^2$ 控制，同一素数的双和由 $\\sum_p\\sum_{b,c\\ge2}(\\log p)^2/p^{\\max(b,c)}$ 控制，二者收敛。故光滑行上的平方和至多 $O(N/L^2)=o(|U|)$。这条近零方向解释了为什么必须保留大素数端。大素数 $r$ 在 (5) 中吸收剩余长度，小素数记录仍可变化，尤其能同时有不带与带一颗较大可见素数 $q$ 的两种行。\n\n请独立核查 (Q) 的引用范围、(3) 在价向量之前的统一性、(8) 的标记冲突及 (11) 中只保留一个大素模的上包。这里没有把真素数表直接设成独立模型。",
+    "## 7　有限检查\n\n核验.py 取 $\\alpha=6/25$，不删任何素列。对 $j=16,18,20,22,24$ 枚举原真素行，在 $V_*$ 上构造指示列的精确 Gram 矩阵，除以 $|U|$ 后扣去 $\\mathcal D$ 的 $1/10000$ 倍，作有理数对称消元。每一步都要求正枢轴。该常数只用于五个有限样本，不代入 (1) 的渐近常数。有限样本也没有用到 (Q)。",
+    "核验.py，Python 3 标准库\n\n\"\"\"精确检查 S147 的有限 V* 字段和实二次型。不把有限样本作渐近证据。\"\"\"\nfrom fractions import Fraction as F\nfrom math import isqrt\nimport json\n\n\ndef positive_least_pivot(table):\n    n = len(table)\n    # 对称消元给正定证书。每个枢轴和余阵都以有理数计算。\n    pivots = []\n    for k in range(n):\n        v = table[k][k]\n        assert v > 0\n        pivots.append(v)\n        for i in range(k+1, n):\n            for j in range(k+1, n):\n                table[i][j] -= table[i][k]*table[k][j]/v\n    return min(pivots)\n\n\ndef test(j):\n    n = 1 << j\n    sieve = bytearray([1])*n\n    sieve[0] = sieve[1] = 0\n    for p in range(2, isqrt(n)+1):\n        if sieve[p]:\n            sieve[p*p:n:p] = bytes((n-1)//p-p+1)\n    q = 1\n    while (q+1)**25 <= n**6:\n        q += 1\n    assert q**25 <= n**6 < (q+1)**25\n    primes = [p for p in range(3,q+1,2) if sieve[p]]\n    b = [F(1)]+[-F(1,p-1) for p in primes]\n    size = len(b)\n    D = [[b[r]*b[s]+(F(1,primes[r-1]) if r==s and r else 0)\n          for s in range(size)] for r in range(size)]\n    M = [[0]*size for _ in range(size)]\n    count = smooth = star = 0\n    for x in range(n//3+1,(2*n+2)//3):\n        if not sieve[n-x] or sieve[x]:\n            continue\n        assert x % 2 == 1\n        count += 1\n        v = x\n        hit = [(0,1)]\n        for idx,p in enumerate(primes,1):\n            if v%p==0:\n                hit.append((idx,-1))\n                while v%p==0:\n                    v //= p\n        if v == 1:\n            smooth += 1\n        if v*v <= n or not sieve[v]:\n            continue\n        star += 1\n        assert n<3*x<2*n and x%v==0 and x>v\n        for r,a in hit:\n            for s,y in hit:\n                M[r][s] += a*y\n    assert star == M[0][0] and 0 < star <= count\n    target = F(1,10000)\n    diff = [[F(M[i][k],count)-target*D[i][k] for k in range(size)] for i in range(size)]\n    low = positive_least_pivot(diff)\n    return dict(j=j,R=q,columns=size-1,U=count,smooth=smooth,V_star=star,\n                c=str(target),min_pivot_floor_million=low*10**6//1)\n\n\nif __name__==\"__main__\":\n    if not __debug__:\n        raise RuntimeError(\"请勿关闭断言。\")\n    print(json.dumps([test(j)for j in (16,18,20,22,24)],indent=2))",
+    "精确有理消元输出。最后一列是最小枢轴乘一百万向下取整，不是最小特征值。\n\n[\n  {\n    \"j\": 16,\n    \"R\": 14,\n    \"columns\": 5,\n    \"U\": 1823,\n    \"smooth\": 20,\n    \"V_star\": 828,\n    \"c\": \"1/10000\",\n    \"min_pivot_floor_million\": 28793\n  },\n  {\n    \"j\": 18,\n    \"R\": 19,\n    \"columns\": 7,\n    \"U\": 6585,\n    \"smooth\": 78,\n    \"V_star\": 3153,\n    \"c\": \"1/10000\",\n    \"min_pivot_floor_million\": 22254\n  },\n  {\n    \"j\": 20,\n    \"R\": 27,\n    \"columns\": 8,\n    \"U\": 23867,\n    \"smooth\": 157,\n    \"V_star\": 11018,\n    \"c\": \"1/10000\",\n    \"min_pivot_floor_million\": 19144\n  },\n  {\n    \"j\": 22,\n    \"R\": 38,\n    \"columns\": 11,\n    \"U\": 87418,\n    \"smooth\": 543,\n    \"V_star\": 41187,\n    \"c\": \"1/10000\",\n    \"min_pivot_floor_million\": 12011\n  },\n  {\n    \"j\": 24,\n    \"R\": 54,\n    \"columns\": 15,\n    \"U\": 322034,\n    \"smooth\": 1813,\n    \"V_star\": 153610,\n    \"c\": \"1/10000\",\n    \"min_pivot_floor_million\": 8532\n  }\n]"
+  ],
+  "barriers": "结论保留 S136 逐余商界的外部依赖，不取 α=1/2 端点，权不允许在事后改变 E。五组有理枢轴只检验有限样本。原认领者的路线可独立继续。",
+  "next_steps": [
+    "请独立审查 (3) 的删集是否确实早于实价，(5)–(8) 中大素端与 E 撞入标记的费用，及 (11) 是否避免在两个大素数乘积上用 BV。",
+    "请复跑五个 V* 的原行有理二次型检查。有限常数不作渐近主张。"
+  ],
+  "depends_on": [
+    "lemma-s136-shared-quotient-quartets-pcc-omega-v1"
+  ],
+  "derived_from": [
+    "lemma-s136-shared-quotient-quartets-pcc-omega-v1"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T17:43:12Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "pcc-omega",
+      "decision": "accepted",
+      "note": "按 S136 式(3) 限制及外部 KC 输入条件收录。适用充分大二幂的大素数端子表，保持 S147 原认领。",
+      "reviewed_at": "2026-12-31T17:55:21Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "核对 174817 正式卡、统一删集、模四遗漏行及五组有理矩阵。",
+      "evidence_summary": "取 h=0、v∈[.4W,.5W] 确在 [.2W,.6W] 内。删列调和量至 L⁻¹⁰，固定 0<α<1/2，不视为无条件全支持。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "pcc-omega",
+    "decision": "accepted",
+    "note": "按 S136 式(3) 限制及外部 KC 输入条件收录。适用充分大二幂的大素数端子表，保持 S147 原认领。",
+    "reviewed_at": "2026-12-31T17:55:21Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "核对 174817 正式卡、统一删集、模四遗漏行及五组有理矩阵。",
+    "evidence_summary": "取 h=0、v∈[.4W,.5W] 确在 [.2W,.6W] 内。删列调和量至 L⁻¹⁰，固定 0<α<1/2，不视为无条件全支持。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T17:43:12Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s147-large-prime-coercivity-pcc-omega-v1"
+}

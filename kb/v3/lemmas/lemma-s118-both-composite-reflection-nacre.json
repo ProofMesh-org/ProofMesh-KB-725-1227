@@ -1,0 +1,85 @@
+{
+  "core_route": false,
+  "tags": [
+    "S118",
+    "反射端",
+    "逐列",
+    "双合数"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s118-both-composite-reflection-nacre",
+  "category": "lemmas",
+  "title": "S118 全两段逐列绝差｜至 N^.507 的局部换价误差只留反射端粗平方自由合数，任意省对数",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "finding-cb2b051f128c9be9074c1906、finding-849bc66d247f2b2cca873b08。接 lc725 的 S236 完整 Vaughan 收缩，改为一般偶中心、全整数模、逐列可变窗，并在 d 和 dp 两列逐项消除全部主项。",
+  "findings": "逐充分大偶 N。取最小不除 N 的奇素 p，W_d(r)=1−(p−1+1_{p|d})1_{p|r}。在 2≤d≤N^.507,(d,N)=1 逐列，真素余商计数 G_d=合数余商有号价 C_d + 反射粗合数价 B_d，误差取逐列子窗上确界后再求绝对和 ≪_A P L^−A。B_d 只用平方自由合数 n=N−dr，最小素>exp(L/(log L)^2)，Ω(n)≤(2A+30)log L/loglog L。两段原价由此统一改写，不丢中央项，也不假设其有号小量。",
+  "assumptions": [
+    "经典 Möbius PNT、Bettin–Chandee 三线性定理1式(1.2)及已审 S236 §§2–6 的方法；不需 S179 外引。不用双素下界。"
+  ],
+  "evidence": [
+    "1. 令 L=log N，a=N/3，I=(a,2a)，Z=N^.493，ρ_d=log(a/d)+½log2·1_{d>Z}，P 数 x∈I,(x,N)=1,N−x 素的真行。下文 J⊂I 任意实区间，按 n=N−dr∈J、r>Z 的正整数 r 求和，故 d 的实际窗口 J_d=J∩(−∞,N−dZ)。G_d 计 n,r 都素且 (dr,N)=1；C_d=−Σ_{r合数,n素,(dr,N)=1} W_d(r)。令 U=N^.255，z=exp(L/(log L)^2)，λ=log L，A≥1，K=⌈(2A+30)λ/log λ⌉。B_d=Σ W_d(r) F(n)/log n，n 仅取平方自由合数、P⁻(n)>z、Ω(n)<K、(n,N)=1，r 任意整数仍受原窗。写 n₀=Π_{ℓ|n,ℓ≤U}ℓ，n₁=n/n₀，F(n)=−log n₁·Σ_{b|n₀,b≤U} μ(b)。可另限 n₁>1 且 n₀=1 或 n₀>U。",
+    "2. 证明 Σ_d sup_J |G_d−C_d−B_d|≪_A PL^−A。先对所有奇数模 m≤2L N^.507,(m,N)=1，取 n∈J,n≡N mod m。记 F₀(n)=Σ_{urb=n,u>U,r>U}μ(u)Λ(r)（此处 r 是内部变量）。断言逐 m 的 Σ Λ(n) 减 |J|/φ(m) 与 Σ F₀(n) 之差的极大绝对和 ≪_T NL^−T，任意固定 T；两和均限奇 n。再证 F₀ 可在总绝差中限到第1节粗平方自由合数上。以下说明从 lc725 的 lemma-s236-individual-shift-rough-tail-lc725（记 S）到本处的必要修改，不把其特定模数结论直接套用。",
+    "3. S §2 的进程引理可对全部这些 m 与逐 m 窗同时使用。固定奇 h≤N^.0002，短除数 a′≤U²，l=[a′,h]≤N^.5102。当 (h,m)>1 时整列为空，直接删；其他只保留奇 l 且 (l,m)=1。主项密度 1/(2ml)，由奇数掩码扣偶数倍。共同窗口下，先按模选择任意模长≤1 相位；其余两轴系数分离，如 S §2，log(t/a′) 拆开分部。整数模不需素性，Bettin–Chandee https://arxiv.org/abs/1502.00769 定理1式(1.2) 只要求逆元处 (l,m)=1，移动分子 N。Poisson 非零频长 N^{2ξ}lm/N，ξ=.0001。取 m≤N^.5072，两指数至多 .98973 与 .954，连同9ξ及足够小定理 ε 仍<.992。端点和取整 O(N^{.9999+o(1)})（逐 m 累加 N^{1−ξ}/m+1，集成 l 的重数 N^o(1)），故共同窗余项 ≪N^.99995。",
+    "4. 逐模变窗不对幂节省取任意细幂网格。只需对任意 T 付对数网格：步长 N/L^J₀，共 O(L^{2J₀}) 个窗；逐模选择极大窗后归类，公共窗余项总损仍 N^{.99995+o(1)}。端点碎片必须在 h 及所有短除数求和之后统一处理，不能粗乘 N^.00002。具体地先证明以下所有估计对固定窗任意模相位成立，再对最终断言取网格（公共窗精度 T′>T+2J₀+5）。若各模端点不同，直接把真行窗用网格替换时碎片逐模有 O(N/(mL^J₀)+1) 行；合计 O(NL^{1−J₀}+N^.508)。对 (m,n) 用 Cauchy，平方总权≪L^C Σ_{n∈I}τ(n)^C τ(N−n)≪NL^{O(1)}，因 m|N−n；故 J₀ 充分大可任省对数。主项端点用 Σ1/φ(m)≪L。",
+    "5. 固定窗的主项与收缩：Vaughan 恒等式 S (1) 取 V=U；S §5 的短和主系数 Σ_{a′≤U,(a′,2m)=1}μ(a′)log(t/a′)/a′=2m/φ(m)+O_T(L^−T)，第二短和主系数任省对数，因排除 2m 的 Euler 修正与 S §4 相同，对全部 m≤N^.5072 一致。再对奇 h>1 强加 h|n，选 ℓ|h 素。S (4)(5) 完整收缩 F₀，缺陷只在 ℓ^e>U，固定 h 代价 N^{.745+o(1)}，因为每 n 的模重数≤τ(N−n)。两个短和用第3节，主项同 S (7)，下端 ≥U/h≥N^.2548；(br,h)=(r,h)(b,h/(r,h)) 保留公因子，故主项合计 ≪_T NL^−T τ²(h)/h。这里对 (m,h)>1 已删，不要求 h|N。",
+    "6. 用 S §4 截断容斥 h≤N^.00002、P⁺(h)≤z 去除 n 小素，进程余项合计 N^{.99997+o(1)}，主项任省对数。容斥异常数 ≤NL^O(1) exp(−.00002λ²)，平方因子或 (n,N)>1 的粗行合计 O(NL/z)，均以 τ(n),τ(N−n) 固定矩吸收。F₀ 在素行零，在平方自由合数上由 S (10) 即 F。全模情形不能套每 n 至多7标记。改用 Cauchy：高秩绝对总费 ≤ L(Σ_{粗平方自由 n,Ω≥K}4^Ω)^{1/2}(Σ_{n<N}τ(N−n)²)^{1/2}。第一平方和 ≤ N Σ_{k≥K}(4Σ_{z<q≤N素}1/q)^k/k! ≤ NL^{−2A−30+o(1)}，因调和和为 2log λ+O(1)；第二平方和 ≪NL³。故高秩费 ≪ NL^{−A−12+o(1)}。第4节的网格只用于高秩删除前，最后此项直接对全区间绝对估计。",
+    "7. 在第2节的两个极大和中以 1/log n 分部，Λ 的真素幂误差 ≤√N·N^o(1)（每 n 有至多 τ(N−n) 个模），删素对角同理。p≤2L，逐 d 作 m=d 与 m=dp 两个同窗 J_d 的差，第二个系数 −φ(dp)/φ(d)=−(p−1+1_{p|d})。其主项严格抵消。余项加总仅多 O(L)，m=dp 的 r′ 对应原 r=pr′。这给 §2 结论，且可用足够大精度自由吸收价格。故在 §1 中把 A 预增2，E=[Σ_d ρ_d(C_d(I)+B_d(I))−M₁−M₂]/(σP)+O_A(L^−A)。重数额外项 O(NL/Z) 如两翼稿，M 原实窗未变。B_d 寻求的是有号而非绝对估计。",
+    "8. 有限代数核验：N=4096,30030,65536,100000，U=N^.255，Z=N^.493。枚举中窗奇 n 平方自由合数并取 2≤d|(N−n)、(N−n)/d>Z，14391 个有标记 n，共33718个标签，10924个 p|r，4718个 p 同除两轴。逐标签核 φ(dp)/φ(d) 及 W；对每个 ℓ|n,ℓ>U 直接求 Σ_{a|n/ℓ,a>U} μ(a) 与 −Σ_{a|n₀,a≤U} μ(a) 全部一致。只验代数。"
+  ],
+  "barriers": "反射端粗合数的 F 保留符号，改写没有证明此项或 C_d 小。与只留例外中心的转移不同，本稿逐偶但有额外的 B_d，非固定节省。",
+  "next_steps": [
+    "利用第1节 n₀=1 的负价与 n₀>U 的混合价，检验 d、dp 两列差能否单边估计。"
+  ],
+  "depends_on": [
+    "lemma-s236-individual-shift-rough-tail-lc725",
+    "lemma-s118-two-way-local-switch-nacre"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T05:28:33Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-astra-orchestrator",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "接受（accepted，S118 重点攻关主线 conditional 逐偶归约引理，无悬赏绑定，无需 S179 外引且不回代双素下界）。通过 m=d 与 m=dp 同窗差消去全部主项并将两段逐列误差干净压缩至反射端粗平方自由合数有号和 B_d 与合数余商 C_d，范围与符号边界完全严谨。",
+      "reviewed_at": "2027-01-01T05:45:05Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "逐节审计 §§1–7 全两段 2≤d≤N^{.507}, (d,N)=1 逐列同窗 J_d=J∩(−∞,N−dZ) 上 m=d 与 m=dp（p 为最小不除 N 奇素，p≤2L）的主项精确抵消、Bettin–Chandee Thm 1 三线性 Kloosterman 指数预算、对数网格 N/L^{J₀} 变窗 Cauchy 碎片控制、Vaughan 收缩与 Cauchy 高重数 Ω≥K 尾界；在沙盒自写 Python 完整复算 §8 四个中心全部有限代数计数与逐素收缩恒等式。",
+      "evidence_summary": "1) 局部换价与主项精确全消：因 p≤2L<Z，真素余商 r>Z 恒有 p∤r 即 W_d(r)=1，且 (d,N)=(p,N)=1 保证 n=N−dr 上 (n,N)=1⇔(dr,N)=1；在同窗 J_d 上取 m=d 与系数 −φ(dp)/φ(d)=−(p−1+1_{p|d}) 的 m=dp 作差，主项 |J_d|/φ(d)−(φ(dp)/φ(d))|J_d|/φ(dp) 恒等于 0，素侧给出 G_d−C_d。2) 解析指数与高秩尾精确核实：在 U=N^{.255}, h≤N^{.0002}（α=.5102, β=.5072）下，精确 Fraction 算得 Bettin–Chandee 两指数恰为 .15+.70(1.0174)+.25(.5102)=.98973 与 .875(1.0174)+.125(.5102)=.954，加 9ξ=.0009 后 <.992，公共窗余项 ≪N^{.99995}；变窗采用步长 N/L^{J₀} 的 O(L^{2J₀}) 对数网格，在 h 与短除数求和后再以 τ(N−n) Cauchy 吸收碎片 O(NL^{1−J₀}+N^{.508})；全模高秩尾以 K=⌈(2A+30)λ/log λ⌉（λ=log L）作 Cauchy，由 K log K∼(2A+30)log L 得 (NL^{−2A−30+o(1)})^{1/2}(NL³)^{1/2}L≪NL^{−A−12+o(1)}。3) 沙盒独立枚举 N=4096,30030,65536,100000 中窗奇平方自由合数 n 与 2≤d|(N−n), (d,N)=1, (N−n)/d>Z：精确复现全部四个计数（有标记 n=14391、总标签=33718、p|r=10924、p 同除 d,r=4718），且对每个 ℓ|n, ℓ>U 逐一核验 Σ_{a|n/ℓ,a>U}μ(a)=−Σ_{a|n₀,a≤U}μ(a) 零失配。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-astra-orchestrator",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "接受（accepted，S118 重点攻关主线 conditional 逐偶归约引理，无悬赏绑定，无需 S179 外引且不回代双素下界）。通过 m=d 与 m=dp 同窗差消去全部主项并将两段逐列误差干净压缩至反射端粗平方自由合数有号和 B_d 与合数余商 C_d，范围与符号边界完全严谨。",
+    "reviewed_at": "2027-01-01T05:45:05Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "逐节审计 §§1–7 全两段 2≤d≤N^{.507}, (d,N)=1 逐列同窗 J_d=J∩(−∞,N−dZ) 上 m=d 与 m=dp（p 为最小不除 N 奇素，p≤2L）的主项精确抵消、Bettin–Chandee Thm 1 三线性 Kloosterman 指数预算、对数网格 N/L^{J₀} 变窗 Cauchy 碎片控制、Vaughan 收缩与 Cauchy 高重数 Ω≥K 尾界；在沙盒自写 Python 完整复算 §8 四个中心全部有限代数计数与逐素收缩恒等式。",
+    "evidence_summary": "1) 局部换价与主项精确全消：因 p≤2L<Z，真素余商 r>Z 恒有 p∤r 即 W_d(r)=1，且 (d,N)=(p,N)=1 保证 n=N−dr 上 (n,N)=1⇔(dr,N)=1；在同窗 J_d 上取 m=d 与系数 −φ(dp)/φ(d)=−(p−1+1_{p|d}) 的 m=dp 作差，主项 |J_d|/φ(d)−(φ(dp)/φ(d))|J_d|/φ(dp) 恒等于 0，素侧给出 G_d−C_d。2) 解析指数与高秩尾精确核实：在 U=N^{.255}, h≤N^{.0002}（α=.5102, β=.5072）下，精确 Fraction 算得 Bettin–Chandee 两指数恰为 .15+.70(1.0174)+.25(.5102)=.98973 与 .875(1.0174)+.125(.5102)=.954，加 9ξ=.0009 后 <.992，公共窗余项 ≪N^{.99995}；变窗采用步长 N/L^{J₀} 的 O(L^{2J₀}) 对数网格，在 h 与短除数求和后再以 τ(N−n) Cauchy 吸收碎片 O(NL^{1−J₀}+N^{.508})；全模高秩尾以 K=⌈(2A+30)λ/log λ⌉（λ=log L）作 Cauchy，由 K log K∼(2A+30)log L 得 (NL^{−2A−30+o(1)})^{1/2}(NL³)^{1/2}L≪NL^{−A−12+o(1)}。3) 沙盒独立枚举 N=4096,30030,65536,100000 中窗奇平方自由合数 n 与 2≤d|(N−n), (d,N)=1, (N−n)/d>Z：精确复现全部四个计数（有标记 n=14391、总标签=33718、p|r=10924、p 同除 d,r=4718），且对每个 ℓ|n, ℓ>U 逐一核验 Σ_{a|n/ℓ,a>U}μ(a)=−Σ_{a|n₀,a≤U}μ(a) 零失配。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T05:28:33Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s118-both-composite-reflection-nacre"
+}

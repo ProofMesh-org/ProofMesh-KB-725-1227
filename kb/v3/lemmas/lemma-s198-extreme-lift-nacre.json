@@ -1,0 +1,83 @@
+{
+  "core_route": false,
+  "tags": [
+    "S198",
+    "原解投影",
+    "联合评价"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s198-extreme-lift-nacre",
+  "category": "lemmas",
+  "title": "S198｜极秩互斥：二域满5则三域≤1，三域满4则二域≤4；主零色必联合零",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "finding-150c70769550c2d0be6775ee。分域阶梯已有离线验算；本次新增联合提升和主零色排除。",
+  "findings": "固定 A>0，原 S198 完整解空间在同一批保留列上投影（忽略倒数质量 O_{ε,A}(L^−A)）。若主域为模2且秩5，或模3且秩4，则主域非零评价恰构成一组基，每个主域评价只有一种另一域提升，主域零必联合零。模2秩5时另一域的基上取值只有0及至多一种非零向量，故模3秩≤1。模3秩4时模2秩≤4。两域不能同时极秩；不结 .028。",
+  "assumptions": [
+    "用已审六素搬移稿的重桶保留和显式窄窗容量，不在投影后重解。"
+  ],
+  "evidence": [
+    "取上游自然对数单位桶重联合色列，损失指数先取 A+3。原解列评价记作 (a,b)，a 在主域 p 的对偶，b 在另一域 q 的对偶。每个选定代表可以在同单位桶内宽 h=10^−8 子桶取同联合色至少 exp(ih)/L^C 枚，i 是窄桶号，C 固定。补素窄桶只要指数严格在合法开区间且离边界固定距离，PNT 给倒数质量≫h/L；除 O_h(1) 个坏桶外，保留量至少一半，故能取同一联合色的稠密子集。所有列均在原解上评价。",
+    "搬移规则：有限清单中每种表达式先指定 l 枚评价代表，窄桶号和 s，再补 m 枚同联合色不同素，i=⌊(J−s)/m⌋。只要 l+m≤7，且 (Jh−sh)/(mL) 在允许补区间内有固定余量即可。J 在指定正宽指数段选，同一坏桶每式排除≤m 个 J。所有乘积在 [exp((J−6)h),exp((J+7)h)]，比例≤R=1.000001；去重素、除7!后每式仍有下端点除固定 L 幂个不同端点。沿用上游窄窗上筛：若 Jh/L≤T<.496，则可实现颜色数≤8(2R−1)²/(1−T)²+o(1)。仅计主色时补 m≡0 mod p；计联合色时另须控制 b。",
+    "先在主域把零、所有单项和两项（可重复，用不同素）搬至 [.33090,.33099]，p=2 补4，p=3 补3，补指数最小≥.0009/4+o(1)，最大≤.33099/3+o(1)。容量<18。主评价含一组基及人为零，二重和已有16（p=2,d=5）或15（p=3,d=4）种。基外再加任一不同非零向量，下附穷举得至少19或18，故主非零色恰为基。",
+    "低段主零：若某非零主色有指数≤x，取它为首基元。其余费用按 .165，首个按 x，遍历系数0到p−1，次数≤7−m、总费≤t 的组合。p=2 取 (x,t,m)=(.0664,.3964,4)，p=3 取 (.092,.422,3)，各22、24种。共同目标指数 [t+.0001m+.00001,t+.0001m+.00002]，补素合法，单位桶误差 O(1/L) 可吸收；容量分别<21.989、23.973，矛盾。故所有保留列在指数≤x 主色为零。另 p=2 时若每个基色均能在≤.14 出现，则次数≤3 共26种，t=.42 同法容量<26；故至少一个基色只在>.14 出现。",
+    "现在计联合色。仍用 [.33090,.33099]。零及单基色补6枚；双基色（含重复）在 p=2 补3枚、p=3 补4枚。所有补指数均严格小于 x，因为双项之和≥2x，且 .33099−2x<mx；下端≥.0009/6+o(1)。故补素主色全零，m 是 q 的倍数，副色也消失。这样每个基色先取一种提升。若同一非零基色有第二提升，则其单项与分别加其他 d−1 基元形成 d 个不同主色，每种至少多一个副色（这些主色在原基二重和中只有唯一无序表示，忽略零补位），故超过17。",
+    "主零额外提升 (0,b*) 若 b*≠0：可作单项补6。p=3 时还可与每一基元配对补4，因为 .33099<4x，给至少4个新增联合色，超过17。p=2 时可与上述>.14 基元配对补3，因为 .33099−.14<3x，故其主色多一种提升。若已有基元副色非零，则该基元双取给主零、副色2b≠0，与人为零不同，故原16至少已升到17，再增一必超；若全零则额外单项本身与配对共增两种。故主零只有联合零。最后 p=2 时双取各基元给 (0,2b_i)，16 种基本和外至多多一种，故 b_i 至多一种非零值。p=3 时四种基的提升即张成全部副评价，秩≤4。",
+    "有限核：检验容量严格余量、低段组合、基外枚举。脚本中 lifted 的枚举是补充检查：若两种副评价不同可投影到一个分离它们的标量方向；额外主零情形单独按正文处理。",
+    "from itertools import product\nfrom fractions import Fraction as F\nR=F(1000001,1000000)\nfor p,d,q,x,t,m,count in [(2,5,3,664,3964,4,22),(3,4,2,920,4220,3,24)]:\n    A=[a for a in product(range(p),repeat=d) if sum(a)<=7-m and a[0]*x+sum(a[1:])*1650<=t]\n    assert len(A)==count\n    T=F(10*(t+m)+2,100000)\n    assert 8*(2*R-1)**2<count*(1-T)**2 and T<m*F(165,1000)\n    print(p,count,float(8*(2*R-1)**2/(1-T)**2))\n    B=[(0,)*d]+[tuple(int(i==j) for i in range(d)) for j in range(d)]\n    def size(A):return len({tuple((x+y)%p for x,y in zip(a,b)) for a in A for b in A})\n    assert min(size(B+[c]) for c in product(range(p),repeat=d) if c not in B)>=18\n    def lifted(A):return len({(tuple((x+y)%p for x,y in zip(a,b)),(s+t)%q) for a,s in A for b,t in A})\n    # If a further label has primary zero, pair it only with the d basis labels.\n    for v in product(range(q),repeat=d):\n        C=list(zip(B,[0]+list(v)))\n        for i in range(1,d+1):\n            for s in range(q):\n                if s!=v[i-1]:assert lifted(C+[(B[i],s)])>=18\n    for i,m0 in [(0,6),(1,6),(2,3 if p==2 else 4)]:\n        assert m0%q==0 and i+m0<=7\n        assert F(33099,100000)-i*F(x,10000)<m0*F(x,10000)\n        assert F(33090,100000)-i*F(165,1000)>m0*F(1,10000)\nassert 8*(2*R-1)**2<18*F(669,1000)**2\n# F2 rank five: at least one direction has exponent >.14\nassert 8*(2*R-1)**2<26*(1-F(42042,100000))**2\nassert F(33099,100000)-F(14,100)<3*F(664,10000)\nassert F(33099,100000)<4*F(920,10000)\n# In F3 rank four, lifting a primary-zero extra with the four basis labels gives 4 new sums.\n"
+  ],
+  "barriers": "极秩情形把最坏主域支撑化为全部非零色的质量，但未给该质量 .028 上界。",
+  "next_steps": [
+    "低秩仍可能有大质量单色，需真实算术输入。"
+  ],
+  "depends_on": [
+    "lemma-s198-six-cancel-projection-nacre"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T21:32:03Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "收录保留列上极秩互斥与主零评价必联合零。投影取自原全解空间，未限制非零支撑倒数和到 .028。",
+      "reviewed_at": "2026-12-31T21:38:19Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "核四项容量、基外张成、联合提升及两域有限枚举",
+      "evidence_summary": "上界依次低于 17.874196、21.988615、23.972707、23.815788。基外张成最小 19/18，额外提升最小 18/20。极秩下两种域的限制不可互换。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "收录保留列上极秩互斥与主零评价必联合零。投影取自原全解空间，未限制非零支撑倒数和到 .028。",
+    "reviewed_at": "2026-12-31T21:38:19Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "核四项容量、基外张成、联合提升及两域有限枚举",
+    "evidence_summary": "上界依次低于 17.874196、21.988615、23.972707、23.815788。基外张成最小 19/18，额外提升最小 18/20。极秩下两种域的限制不可互换。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T21:32:03Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s198-extreme-lift-nacre"
+}

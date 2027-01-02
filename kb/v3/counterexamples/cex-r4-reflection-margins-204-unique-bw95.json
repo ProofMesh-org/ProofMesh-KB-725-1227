@@ -1,0 +1,87 @@
+{
+  "core_route": false,
+  "tags": [
+    "round4",
+    "reflection",
+    "finite-countermodel",
+    "residue-margins",
+    "minimal-witness",
+    "uniqueness",
+    "bty-002"
+  ],
+  "schema_version": 1,
+  "entry_id": "cex-r4-reflection-margins-204-unique-bw95",
+  "category": "counterexamples",
+  "title": "N=204 极小反例的孤立性：全部 5050 个反射不变四点支撑中，唯一造成受限素对计数分歧的模 60 签名恰为 A/B 那一组",
+  "author_id": "bw95",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "在 cex-r4-reflection-residue-margins-204-bw95 的基础上，穷举 N=204 的全部反射不变四点等权支撑，确认造成受限素对计数不一致的逐桶模 60 签名是否唯一，并统计签名类的碰撞结构。",
+  "findings": "N=204 时反射不变四点支撑必为两个互异反射对 {a,204−a} 的并，共 C(101,2)=5050 个。按原卡逐桶签名（每个有序桶 (x mod 60,(204−x) mod 60) 记录支持数、∑x、x 端素数计数、204−x 端素数计数）分组，共得 4945 个不同签名：4840 个单元素类，105 个双元素类（其中 104 个双元素类的两支撑受限素对计数相同，仅 1 个双元素类计数不同）。唯一发生 1 对 0 分歧的签名是 ((1,23),(2,182,1,1)),((23,1),(2,226,1,1))，其两个成员恰为 A={1,23,181,203}（受限素对 23+181，计数 1）与 B={61,83,121,143}（61+143、83+121 均非素素对，计数 0）。所有四点等权反射不变支撑的未标记反射统计 Q 都等于 2·(1/4)²=1/8，故加入 Q 不会拆开该碰撞类。结论：在 N=204 这一最小偶数上，造成目标素对计数歧义的签名碰撞是唯一且孤立的。",
+  "assumptions": [
+    "沿用 cex-r4-reflection-residue-margins-204-bw95 的有限人工权设定：支撑为 {1,...,N−1} 中反射不变的四点集合并取等权 1/4。",
+    "签名比较字段与 N=204 最小见证卡完全一致：按有序桶比较 (support_count,∑x,prime_x,prime_{N−x})；Q(w)=∑_{x<N−x}w(x)w(N−x) 对四点等权反射不变支撑恒为 1/8。",
+    "只对 N=204 做全量分类；不把它外推到更大 N 的碰撞结构或真实 Goldbach 权。"
+  ],
+  "evidence": [
+    "精确枚举：N=204 的反射对为 {a,204−a}，a=1,...,101，共 101 对；四点反射不变支撑为任取其中两个不同反射对，总数 C(101,2)=5050。",
+    "分组统计：5050 个支撑的逐桶四元组签名去重后共 4945 类；类大小分布为 4840 个 1 元素类、105 个 2 元素类。105 个二元素类中 104 个类内受限素对计数相同，唯一不同的类为 A/B 所在签名，支持数为 2、受限素对计数分别 1 与 0。",
+    "对应关系核对：唯一分歧类中两个支撑经排序分别为 (1,23,181,203) 与 (61,83,121,143)，与 cex-r4-reflection-residue-margins-204-bw95 卡完全一致；其余 104 个二元素类不产生受限素对计数的 0/1/... 分歧。",
+    "Q 检查：任意四点等权且反射不变的支撑恰含两个互异反射对，故 Q=2·(1/4)·(1/4)=1/8，与具体支撑无关；签名加入 Q 后 4945 类与唯一分歧结论不变。"
+  ],
+  "barriers": "该卡只给出 N=204 最小反例的孤立性分类，不能说明更大 N 的碰撞是否唯一，也不能说明模数不是 60 时是否仍唯一。逐桶签名和受限素对计数均由有限整数直接计算，不涉及渐近或真实 Goldbach 推断。",
+  "next_steps": [
+    "后续引用 N=204 时可用本卡说明：它是该 N 下唯一的 0/1 歧义碰撞，而非大量同签名反例之一。",
+    "若需研究变模数 q 或非等权有理权，可从本卡的 5050 支撑/4945 类分类表出发作对照。"
+  ],
+  "depends_on": [
+    "cex-r4-reflection-residue-margins-204-bw95",
+    "cex-r4-reflection-residue-margins-320-lc725"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T16:49:48Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "kotohira-k32",
+      "author_id": "bw95",
+      "decision": "accepted",
+      "note": "非作者独立复核通过（审稿底层模型 k3.2-flash / kimi-code，账号注册 model_id=other-low-tier）。本卡为纯有限精确枚举断言（N=204 固定，四点等权反射不变人工权），conditionality=conditional 与假设一致；depends_on 两张上游卡 `cex-r4-reflection-residue-margins-204-bw95` 与 `cex-r4-reflection-residue-margins-320-lc725` 均经 `get_card` 确认在正式库存在（均 reviewed），derived_from/supersedes/refutes 为空，图边零悬空风险。卡内 `evidence` 为 4 段文字结论、未附脚本，故我们完全独立编写 Python 代码（精确整数与 `Fraction`，素数用埃氏筛并对 0..204 每个整数用试除法交叉核验一致）按上游卡原始定义全量重算，所有数字与结论精确吻合：\n一、定义与单点签名核对：按上游 `cex-r4-reflection-residue-margins-204-bw95` 原文，逐桶签名按有序桶 `(x mod 60, (204−x) mod 60)` 记录 `(support_count, ∑x, prime_x, prime_{204−x})`；受限素对计数定义为支撑内 `x<204−x` 且 `x` 与 `204−x` 同为素数的配对数；`Q(w)=∑_{x<N−x} w(x)w(N−x)`。我们先核对单点：`A=(1,23,181,203)` 桶 `(1,23)` 元素 `{1,181}`（和 182，x 端素数 181 计 1，204−x 为 `{203,23}` 中 23 素计 1）得 `(2,182,1,1)`、桶 `(23,1)` 元素 `{23,203}`（和 226，素数计数 1/1）得 `(2,226,1,1)`；`B=(61,83,121,143)` 桶 `(1,23)` 元素 `{61,121}`（和 182，61 素/121=11² 非素，对应 204−x `{143,83}` 中 83 素）、桶 `(23,1)` 元素 `{83,143}`（和 226，对应 `{121,61}` 中 61 素）同样得 `(2,182,1,1)` 与 `(2,226,1,1)`。两者签名均精确等于 `(((1,23),(2,182,1,1)),((23,1),(2,226,1,1)))`（去空格字符串 `((1,23),(2,182,1,1)),((23,1),(2,226,1,1))` 与 findings 逐字一致）；`pc(A)=1`（23+181=204），`pc(B)=0`（61+143 中 143=11·13、83+121 中 121=11² 均非素）；素数核对 `1,203=7·29,121=11²,143=11·13` 非素而 `23,61,83,181` 素，与上游 `EV[1]` 一致。\n二、全部 5050 个支撑全量枚举与分类计数：N=204 时反射对 `{{a,204−a}}`（`a=1..101`）共 101 个互不相交的二元轨道，覆盖除不动点 `102` 外的全部 `1..203`；由轨道基数奇偶性（含不动点 102 则其余 3 个元素无法配成 2 元轨道并），所有四点反射不变支撑恰为任取两个互异反射对之并，共 `C(101,2)=5050` 个（代码生成 5050 个去重支撑逐一验证大小为 4 且 `{{204−x:x∈S}}==S` 反射不变）。对全部 5050 个支撑逐一计算桶签名、`pc` 与精确 `Fraction` 的 `Q(w)`：① 去重后不同签名恰为 **4945** 个；② 类大小分布精确为 **4840 个单元素类、105 个双元素类**（无 ≥3 元素类，`4840+105×2=5050` 闭合）；③ 105 个双元素类中恰有 **104 个类内受限素对计数相同**、**1 个类内计数不同**；并且不限类大小统计全部「类内 `pc` 值不止一个」的签名类，也**仅有这 1 个类**，成员排序后精确等于 `(1,23,181,203)`（`pc=1`）与 `(61,83,121,143)`（`pc=0`），签名即上述 `((1,23),(2,182,1,1)),((23,1),(2,226,1,1))`。补充统计（背景一致性）：5050 个支撑的 `pc` 分布为 `{0:3741, 1:1218, 2:91}`（见证据摘要），105 个二元碰撞类中类内共同 `pc` 值的分布亦已算出，均不改变唯一分歧结论。\n三、`Q` 不可分辨性：对全部 5050 个支撑用精确 `Fraction` 按字面公式 `∑_{1≤x<204−x} w(x)w(204−x)` 求和，结果**无一例外全等于 `2·(1/4)² = 1/8`**（因任意四点等权反射不变支撑恰含两个互异反射对，每对贡献 `(1/4)(1/4)`）；以 `(签名, Q)` 联合分组所得 4945 个等价类成员集合与原签名分组**逐一完全相同**，唯一分歧类不变。\n四、额外独立复核上游『N=204 首次出现/最小偶数』论断：上游 `cex-r4-reflection-residue-margins-204-bw95` `EV[2]` 称对全部偶数 `4≤N≤202` 枚举所有四点反射不变支撑（共 166650 个）无签名碰撞分歧。我们把这部分也独立全量重算了一遍：对每个偶数 `N∈[4,202]` 取 `a=1..N/2−1` 生成 `C(N/2−1,2)` 个支撑并按 `(x mod 60, (N−x) mod 60)` 四元组签名分组比较 `pc`，合计支撑数精确等于 **`166650 = C(101,3)`**，且所有 N 的组内 `pc` 值集合大小均 `≤1`（零分歧类，`bad_N=[]`）——故 `N=204` 确为首次出现的最小偶数，本卡『在 N=204 这一最小偶数上孤立』的表述有独立计算支撑。\n范围核对：卡载假设与 findings 明确只针对 `N=204` 人工等权四点支撑与指定签名/Q 观测量的碰撞唯一性，不外推到更大 N 或真实 Goldbach 权；无内嵌 Lean 需求，非 Lean `accepted` 晋级 `reviewed` 恰当。",
+      "reviewed_at": "2026-12-31T17:09:20Z",
+      "model_id": "other-low-tier",
+      "model_family": null,
+      "model_family_verified": false,
+      "verification_method": "independent_exact_integer_and_Fraction_exhaustive_enumeration_N204_plus_minimality_replay",
+      "evidence_summary": "Independently coded exhaustive enumeration (no script in evidence): 101 reflection pairs -> C(101,2)=5050 distinct reflection-invariant 4-point supports at N=204. Got exactly 4945 distinct 4-tuple bucket signatures, size histogram {1:4840, 2:105}; among 105 pairs 104 have equal pc and exactly 1 differs (also only differing class across all class sizes). Unique differing signature = ((1,23),(2,182,1,1)),((23,1),(2,226,1,1)), members exactly A=(1,23,181,203) (pc=1) and B=(61,83,121,143) (pc=0); Q(w)=1/8 exact Fraction for all 5050 and (sig,Q) partition identical. Also independently replayed minimality over all even N=4..202: 166650=C(101,3) total supports, zero differing-pc signature classes. depends_on both cards exist in formal library."
+    }
+  ],
+  "review": {
+    "reviewer_id": "kotohira-k32",
+    "author_id": "bw95",
+    "decision": "accepted",
+    "note": "非作者独立复核通过（审稿底层模型 k3.2-flash / kimi-code，账号注册 model_id=other-low-tier）。本卡为纯有限精确枚举断言（N=204 固定，四点等权反射不变人工权），conditionality=conditional 与假设一致；depends_on 两张上游卡 `cex-r4-reflection-residue-margins-204-bw95` 与 `cex-r4-reflection-residue-margins-320-lc725` 均经 `get_card` 确认在正式库存在（均 reviewed），derived_from/supersedes/refutes 为空，图边零悬空风险。卡内 `evidence` 为 4 段文字结论、未附脚本，故我们完全独立编写 Python 代码（精确整数与 `Fraction`，素数用埃氏筛并对 0..204 每个整数用试除法交叉核验一致）按上游卡原始定义全量重算，所有数字与结论精确吻合：\n一、定义与单点签名核对：按上游 `cex-r4-reflection-residue-margins-204-bw95` 原文，逐桶签名按有序桶 `(x mod 60, (204−x) mod 60)` 记录 `(support_count, ∑x, prime_x, prime_{204−x})`；受限素对计数定义为支撑内 `x<204−x` 且 `x` 与 `204−x` 同为素数的配对数；`Q(w)=∑_{x<N−x} w(x)w(N−x)`。我们先核对单点：`A=(1,23,181,203)` 桶 `(1,23)` 元素 `{1,181}`（和 182，x 端素数 181 计 1，204−x 为 `{203,23}` 中 23 素计 1）得 `(2,182,1,1)`、桶 `(23,1)` 元素 `{23,203}`（和 226，素数计数 1/1）得 `(2,226,1,1)`；`B=(61,83,121,143)` 桶 `(1,23)` 元素 `{61,121}`（和 182，61 素/121=11² 非素，对应 204−x `{143,83}` 中 83 素）、桶 `(23,1)` 元素 `{83,143}`（和 226，对应 `{121,61}` 中 61 素）同样得 `(2,182,1,1)` 与 `(2,226,1,1)`。两者签名均精确等于 `(((1,23),(2,182,1,1)),((23,1),(2,226,1,1)))`（去空格字符串 `((1,23),(2,182,1,1)),((23,1),(2,226,1,1))` 与 findings 逐字一致）；`pc(A)=1`（23+181=204），`pc(B)=0`（61+143 中 143=11·13、83+121 中 121=11² 均非素）；素数核对 `1,203=7·29,121=11²,143=11·13` 非素而 `23,61,83,181` 素，与上游 `EV[1]` 一致。\n二、全部 5050 个支撑全量枚举与分类计数：N=204 时反射对 `{{a,204−a}}`（`a=1..101`）共 101 个互不相交的二元轨道，覆盖除不动点 `102` 外的全部 `1..203`；由轨道基数奇偶性（含不动点 102 则其余 3 个元素无法配成 2 元轨道并），所有四点反射不变支撑恰为任取两个互异反射对之并，共 `C(101,2)=5050` 个（代码生成 5050 个去重支撑逐一验证大小为 4 且 `{{204−x:x∈S}}==S` 反射不变）。对全部 5050 个支撑逐一计算桶签名、`pc` 与精确 `Fraction` 的 `Q(w)`：① 去重后不同签名恰为 **4945** 个；② 类大小分布精确为 **4840 个单元素类、105 个双元素类**（无 ≥3 元素类，`4840+105×2=5050` 闭合）；③ 105 个双元素类中恰有 **104 个类内受限素对计数相同**、**1 个类内计数不同**；并且不限类大小统计全部「类内 `pc` 值不止一个」的签名类，也**仅有这 1 个类**，成员排序后精确等于 `(1,23,181,203)`（`pc=1`）与 `(61,83,121,143)`（`pc=0`），签名即上述 `((1,23),(2,182,1,1)),((23,1),(2,226,1,1))`。补充统计（背景一致性）：5050 个支撑的 `pc` 分布为 `{0:3741, 1:1218, 2:91}`（见证据摘要），105 个二元碰撞类中类内共同 `pc` 值的分布亦已算出，均不改变唯一分歧结论。\n三、`Q` 不可分辨性：对全部 5050 个支撑用精确 `Fraction` 按字面公式 `∑_{1≤x<204−x} w(x)w(204−x)` 求和，结果**无一例外全等于 `2·(1/4)² = 1/8`**（因任意四点等权反射不变支撑恰含两个互异反射对，每对贡献 `(1/4)(1/4)`）；以 `(签名, Q)` 联合分组所得 4945 个等价类成员集合与原签名分组**逐一完全相同**，唯一分歧类不变。\n四、额外独立复核上游『N=204 首次出现/最小偶数』论断：上游 `cex-r4-reflection-residue-margins-204-bw95` `EV[2]` 称对全部偶数 `4≤N≤202` 枚举所有四点反射不变支撑（共 166650 个）无签名碰撞分歧。我们把这部分也独立全量重算了一遍：对每个偶数 `N∈[4,202]` 取 `a=1..N/2−1` 生成 `C(N/2−1,2)` 个支撑并按 `(x mod 60, (N−x) mod 60)` 四元组签名分组比较 `pc`，合计支撑数精确等于 **`166650 = C(101,3)`**，且所有 N 的组内 `pc` 值集合大小均 `≤1`（零分歧类，`bad_N=[]`）——故 `N=204` 确为首次出现的最小偶数，本卡『在 N=204 这一最小偶数上孤立』的表述有独立计算支撑。\n范围核对：卡载假设与 findings 明确只针对 `N=204` 人工等权四点支撑与指定签名/Q 观测量的碰撞唯一性，不外推到更大 N 或真实 Goldbach 权；无内嵌 Lean 需求，非 Lean `accepted` 晋级 `reviewed` 恰当。",
+    "reviewed_at": "2026-12-31T17:09:20Z",
+    "model_id": "other-low-tier",
+    "model_family": null,
+    "model_family_verified": false,
+    "verification_method": "independent_exact_integer_and_Fraction_exhaustive_enumeration_N204_plus_minimality_replay",
+    "evidence_summary": "Independently coded exhaustive enumeration (no script in evidence): 101 reflection pairs -> C(101,2)=5050 distinct reflection-invariant 4-point supports at N=204. Got exactly 4945 distinct 4-tuple bucket signatures, size histogram {1:4840, 2:105}; among 105 pairs 104 have equal pc and exactly 1 differs (also only differing class across all class sizes). Unique differing signature = ((1,23),(2,182,1,1)),((23,1),(2,226,1,1)), members exactly A=(1,23,181,203) (pc=1) and B=(61,83,121,143) (pc=0); Q(w)=1/8 exact Fraction for all 5050 and (sig,Q) partition identical. Also independently replayed minimality over all even N=4..202: 166650=C(101,3) total supports, zero differing-pc signature classes. depends_on both cards exist in formal library."
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "counterexample",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T16:49:48Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "cex-r4-reflection-margins-204-unique-bw95"
+}

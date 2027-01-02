@@ -89,6 +89,8 @@ REQUIRED_ENTRY_KEYS = {
 ALLOWED_ENTRY_KEYS = REQUIRED_ENTRY_KEYS | {"gap_bounds", "metrics", "refutes"}
 ALLOWED_EXTERNAL_PREFIXES = ("ext:", "upstream:")
 ALLOWED_N0_KINDS = {"explicit", "effective_unspecified", "ineffective"}
+REVIEW_VERDICTS = {"approved", "changes_requested", "rejected"}
+GAP_STATES = {"open", "candidate_attached", "verified", "refuted", "parked"}
 
 
 def validate_no_duplicate_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -177,6 +179,10 @@ def validate_snapshots(kb_root: Path) -> list[str]:
     return errs
 
 
+def _tier_rank(value: Any) -> int | None:
+    return DEPENDENCY_TIER_RANK.get(value) if isinstance(value, str) else None
+
+
 def validate_entry_object(label: str, bucket: str, data: Any) -> list[str]:
     errs: list[str] = []
     if not isinstance(data, dict):
@@ -195,14 +201,14 @@ def validate_entry_object(label: str, bucket: str, data: Any) -> list[str]:
     kind = data.get("kind")
     status = data.get("status")
     if bucket == "auto_data.d":
-        if kind not in AUTO_DATA_KINDS:
+        if not isinstance(kind, str) or kind not in AUTO_DATA_KINDS:
             errs.append(f"{label}: kind {kind!r} forbidden in auto_data.d/ (move to reviewed.d/)")
-        if status not in AUTO_DATA_STATUSES:
+        if not isinstance(status, str) or status not in AUTO_DATA_STATUSES:
             errs.append(f"{label}: status {status!r} forbidden in auto_data.d/ (only draft/machine_checked)")
     elif bucket == "reviewed.d":
-        if kind not in REVIEWED_KINDS:
+        if not isinstance(kind, str) or kind not in REVIEWED_KINDS:
             errs.append(f"{label}: kind {kind!r} should live in auto_data.d/, not reviewed.d/")
-        if status not in ALL_STATUSES:
+        if not isinstance(status, str) or status not in ALL_STATUSES:
             errs.append(f"{label}: invalid status {status!r}")
     if data.get("supersedes") is not None and (
         not isinstance(data.get("supersedes"), str) or not CANONICAL_ID_RE.match(data["supersedes"])
@@ -212,18 +218,18 @@ def validate_entry_object(label: str, bucket: str, data: Any) -> list[str]:
         not isinstance(data.get("refutes"), str) or not CANONICAL_ID_RE.match(data["refutes"])
     ):
         errs.append(f"{label}: refutes must be null or valid canonical_id")
-    if status in {"retracted", "refuted"} and data.get("supersedes") is None and kind != "counterexample":
+    if status in ("retracted", "refuted") and data.get("supersedes") is None and kind != "counterexample":
         errs.append(f"{label}: tombstone status {status!r} requires non-null supersedes (except counterexample)")
-    if data.get("dependency_tier") not in DEPENDENCY_TIER_RANK:
+    if _tier_rank(data.get("dependency_tier")) is None:
         errs.append(f"{label}: invalid dependency_tier {data.get('dependency_tier')!r}")
     deps = data.get("depends_on")
     if not isinstance(deps, list) or not all(isinstance(d, str) and CANONICAL_ID_RE.match(d) for d in deps):
         errs.append(f"{label}: depends_on must be a list of valid canonical_ids")
     elif len(set(deps)) != len(deps):
         errs.append(f"{label}: depends_on contains duplicates")
-    if data.get("dataset_split") not in DATASET_SPLITS:
+    if not isinstance(data.get("dataset_split"), str) or data["dataset_split"] not in DATASET_SPLITS:
         errs.append(f"{label}: invalid dataset_split {data.get('dataset_split')!r}")
-    if data.get("evidence_level") not in EVIDENCE_LEVELS:
+    if not isinstance(data.get("evidence_level"), str) or data["evidence_level"] not in EVIDENCE_LEVELS:
         errs.append(f"{label}: invalid evidence_level {data.get('evidence_level')!r}")
     if not isinstance(data.get("created_at"), str) or not ISO_UTC_RE.match(data["created_at"]):
         errs.append(f"{label}: created_at must be ISO UTC timestamp YYYY-MM-DDTHH:MM:SSZ")
@@ -237,6 +243,9 @@ def validate_entry_object(label: str, bucket: str, data: Any) -> list[str]:
         if not isinstance(rev, dict) or not {"reviewer", "verdict", "reviewed_at", "notes"}.issubset(rev.keys()):
             errs.append(f"{label}: invalid independent_review")
         else:
+            verdict = rev["verdict"]
+            if not isinstance(verdict, str) or verdict not in REVIEW_VERDICTS:
+                errs.append(f"{label}: invalid independent_review.verdict {verdict!r}")
             reviewer = rev.get("reviewer")
             if reviewer == data.get("author"):
                 errs.append(f"{label}: independent_review.reviewer must differ from author")
@@ -264,8 +273,11 @@ def validate_entry_object(label: str, bucket: str, data: Any) -> list[str]:
             if gb.get("baseline_script_sha256") is not None:
                 if not isinstance(gb["baseline_script_sha256"], str) or not SHA256_RE.match(gb["baseline_script_sha256"]):
                     errs.append(f"{label}: gap_bounds.baseline_script_sha256 invalid")
-            if gb.get("n0_kind") is not None and gb["n0_kind"] not in ALLOWED_N0_KINDS:
+            n0_kind = gb.get("n0_kind")
+            if n0_kind is not None and (not isinstance(n0_kind, str) or n0_kind not in ALLOWED_N0_KINDS):
                 errs.append(f"{label}: gap_bounds.n0_kind invalid: {gb['n0_kind']!r}")
+            if "state" in gb and (not isinstance(gb["state"], str) or gb["state"] not in GAP_STATES):
+                errs.append(f"{label}: invalid gap_bounds.state {gb['state']!r}")
             if gb.get("hypotheses_used") is not None and (
                 not isinstance(gb["hypotheses_used"], list)
                 or not all(isinstance(h, str) and h.strip() for h in gb["hypotheses_used"])
@@ -335,7 +347,7 @@ def validate_kb(kb_root: Path) -> list[str]:
     # Dangling reference checks & monotonic dependency_tier propagation.
     for cid, (label, data) in entries_by_id.items():
         tier = data.get("dependency_tier")
-        node_rank = DEPENDENCY_TIER_RANK.get(tier)
+        node_rank = _tier_rank(tier)
         for ref_key in ("supersedes", "refutes"):
             target = data.get(ref_key)
             if isinstance(target, str) and not target.startswith(ALLOWED_EXTERNAL_PREFIXES):
@@ -352,7 +364,8 @@ def validate_kb(kb_root: Path) -> list[str]:
                     errs.append(f"{label}: dangling depends_on reference {dep!r}")
                     continue
                 dep_tier = entries_by_id[dep][1].get("dependency_tier")
-                if node_rank is not None and dep_tier in DEPENDENCY_TIER_RANK and DEPENDENCY_TIER_RANK[dep_tier] > node_rank:
+                dep_rank = _tier_rank(dep_tier)
+                if node_rank is not None and dep_rank is not None and dep_rank > node_rank:
                     errs.append(
                         f"{label}: dependency_tier downgrade forbidden ({cid}={tier} depends on {dep}={dep_tier})"
                     )
@@ -403,7 +416,7 @@ def check_append_only(repo_root: Path, git_base: str) -> list[str]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Validate ProofMesh 725 KB shards (offline, zero-execution)")
+    parser = argparse.ArgumentParser(description="Validate LAMPAS KB shards (offline, zero-execution)")
     parser.add_argument("--kb-root", type=Path, default=REPO_ROOT / "kb")
     parser.add_argument("--repo-root", type=Path, default=REPO_ROOT)
     parser.add_argument("--git-base", default=None, help="Verify append-only kb/entries/ against this git ref")

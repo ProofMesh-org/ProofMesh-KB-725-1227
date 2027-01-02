@@ -1,0 +1,101 @@
+{
+  "core_route": false,
+  "tags": [
+    "整数平衡",
+    "圆群",
+    "差一"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-integral-balance-triple-rate-nacre-v2",
+  "category": "lemmas",
+  "title": "整数平衡｜差一三行不交打包的尖指数 κ=.0579153…；圆群价格的概率障碍（v2 校正有限截点）",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "先猜 finding-a3dbe5db3149a5fc182da615，强化 finding-474ad188381e8a1fac21e7fd。区分整数差一与二元列和，按真实行计容量。",
+  "findings": "L=ln N,t=ln L，U 是 N/3<x<2N/3、(x,N)=1、x 合数且 N−x 素的行，I(x) 为 q≤√N 的相异素整除列。令 ν 为互不重行的 I(x)+I(y)=I(z) 三元组最大数。λ=e/4，κ=1−λ+λlogλ=1−2λ+2λlog(2λ)。逐大偶 ν≤(N/L)L^(−κ+o(1))。任意固定 J，除 O_J(X/log^J X) 个 X≤N≤2X 偶中心外匹配下界也成立；同批好中心上，任意固定非零 g∈R/Z 有 c_g>0，对全部事后圆群价格，至少 c_g N/L 行有模一误差≥c_g/√t。",
+  "assumptions": [
+    "逐偶上界用经典 BV、Mertens。下界与圆群部分使用 S44 式(4)的好中心，不使用 GRH 或指定中心双素下界。"
+  ],
+  "evidence": [
+    "逐偶上界：只数微素 q≤N^(1/t²)、q∤N 的支持大小 Z。若三行等式成立，Z(x)+Z(y)=Z(z)，故必有一行 Z≤λt 或 Z≥2λt。以全部中央素 p 均匀取 x=N−p。对 s=λ,2λ，E s^Z≤exp((s−1)t+o(t))。证明：置 K 为不小于 20t 的最小偶数，以 Σ_{j≤K}(s−1)^j binom(Z,j) 作近似。s<1 时 Taylor 余项非正；s>1 时对 Z≤K 精确，对 Z>K 只需界概率（上尾事件可直接用非负截断式在 Z=ceil(2λt) 后单调，故这里 s>1 的矩句可仅理解为截断矩；全矩亦由下句补足）。全矩尾 ≤(s/2)^K E2^Z，后者 E2^Z≤平均τ(N−p)≪L²，故尾可忽略。",
+    "每个截断模≤N^{K/t²}<N^.49，权≤1，BV 合并总误差任意负 L 幂。独立模型 π_q=1/(q−1)，Σπ_q=t+O(log t)，Σπ_q²=O(1)。截断与全积差≤Σ_{j>K} (|s−1|Σπ_q)^j/j!≪exp(−20t)，全积为 exp((s−1)t+o(t))。两向 Markov 即得各尾≤exp(−κt+o(t))。每组至少占一个尾行，故上界成立。",
+    "好中心桥：取任意固定 0<δ≤.001，素池 q≤N^δ,q∤N。独立概率 π_q=(q−1)/(q²−q−1)（此后替代上段概率），乘积 m 分布 w_m=h(m)/Z₀，h(m)=𝔖(Nm)/(m𝔖(N))，Z₀≍δL/𝔖(N)，由赔率 π/(1−π)=(q−1)/(q(q−2)) 及 Mertens。限 1<m≤N^.25，若 C_m 数 x=mr∈U 且 r>√N 素，称 C_m<𝔖(N)Nh(m)/(6L²) 的 m 坏。由 S44(4) 取 H=10，坏 m 总 w 概率≪δ^−1 L^−11，因为 log r log(N−mr)≤L²，区长 N/3，互素自动。好池 C_m≫δ(N/L)w_m。大素端唯一，跨池不共行。该 S44 事件独立于 δ。",
+    "取 δ=.001。各素独立，概率 λπ_q 给左一，另 λπ_q 给左二，否则不选；右端取并集，因 2λπ_q<1 合法。三个标签对应的支撑严格整数相加。任一端的边际为 sπ_q，s=λ 或2λ。其对原 w 的似然比对数为 Z′log s−(s−1)t+O(log t+Σ_{q入选}π_q)，Z′为该端大小。均值 Z′=st+O(log t)，方差 O(t)，Σ_{入选}π_q 期望 O(1)。故以概率1−o(1)三个端同时非空且似然比均≤L^{κ+o(1)}，可取各偏差≤t^.75。右端 log m 期望≤(2λδ+o(1))L，超 N^.25 概率<.01；三端坏池概率在典型集上合计 o(1)。成功概率≥.9。",
+    "贪心至无新不交三元组。若已取 g 组，耗尽标签总 w 质量≪gL/(δN)。成功时左侧非空不交、右为并，三标签必异；至少一个耗尽。用典型集似然比并集界 .9≪L^{κ+o(1)}gL/(δN)，得匹配下界。这里 κ 的两表达相等恰因 log(4λ)=1；与只要求模2的三行证书可有线性打包不同。",
+    "圆群版另证：反设沿好中心有价格使误差为 o_P(1/√t)。固定 δ，在独立乘积 w 中坏池和空集概率 o(1)，超截点概率≤4δ+o(1)。故对任意固定 η>0，Pr(‖Σ a_q B_q−g‖>η/√t)≤4δ+o(1)，B_q 为独立入选位；因每个好池真行支撑相同，概率传递损失只为固定 O(1/δ)。令 H=floor(√t)，每频 1≤j≤H 的相位期望与 e(jg) 相差≤2πη+8δ+o(1)，e(z)=exp(2πiz)。先取 η=δ，模长下界1−O(δ)。独立性与 1−|E e(ja_q B_q)|²=2π_q(1−π_q)(1−cos(2πj a_q))，取负对数再平均 j，得 Σπ_q min(1,H²‖a_q‖²)≪δ。频率下界：‖a‖≥1/H 用几何和模≤1/(2‖a‖)，否则只取 H/4≤j≤H/2，用1−cos(2πj a)≫j²‖a‖²。",
+    "所以大于1/H的价被抽中概率 O(δ)，其余按中心代表取实值，由 Cauchy 期望绝对和≤√(Σπ_q)·O(√δ/H)=O(√δ)。得 ‖g‖≪√δ+o(1)（用三角不等式取模一距离期望），隐常数绝对。先过 N 极限再 δ↓0 矛盾。否定统一 c_g 时沿序列取阈值与失败比例同时趋零即得反设。实际只需若干固定 δ，不需移动截点。",
+    "有限校核修订：前版把全窗贪心结果误标成 r≤43。现在用同一真表、每轮独立重置容量；支撑始终按所有≤√N 的素数读取，按数值字典序遍历 q<r，贪心抽 {q},{r},{q,r} 耗至一池空。在 N=4096,16384,65536,262144 上，限制 r≤43 时分别为23,87,308,966组；限制 r≤√N 时分别为23,87,314,982组。都是贪心取得的可行下界，不是最大值。下一项原样保存为 balance-replay.py 用 python3 balance-replay.py 重放。频率 H=2..64、距离 a=1..500 除1000，31500组数值检验平均1−cos≥.02min(1,H²a²)。有限检查只测机制，S44 例外集限制不变。\n",
+    "from math import gcd,isqrt\nfrom itertools import combinations\nfrom collections import defaultdict\nfor N in (4096,16384,65536,262144):\n    p=bytearray([1])*(N+1);p[:2]=bytes(2)\n    for i in range(2,isqrt(N)+1):\n        if p[i]:p[i*i::i]=bytes((N-i*i)//i+1)\n    Q=[q for q in range(3,isqrt(N)+1,2) if p[q]]\n    A=defaultdict(list)\n    for x in range(N//3+1,(2*N+2)//3):\n        if p[x] or not p[N-x] or gcd(x,N)>1:continue\n        A[tuple(q for q in Q if x%q==0)].append(x)\n    for cap in (43,isqrt(N)):\n        pools=defaultdict(list,{k:v.copy() for k,v in A.items()});seen=set()\n        for q,r in combinations([q for q in Q if q<=cap],2):\n            while pools[q,] and pools[r,] and pools[q,r]:\n                x,y,z=pools[q,].pop(),pools[r,].pop(),pools[q,r].pop()\n                assert not seen.intersection((x,y,z)) and len({x,y,z})==3\n                assert all((x%i==0)+(y%i==0)==(z%i==0) for i in Q)\n                seen.update((x,y,z))\n        print(N,cap,len(seen)//3)\n"
+  ],
+  "barriers": "S44 例外可包含全部二幂。逐中心只证三行打包上界，未证逐偶存在。圆群反集中也不等同于有界长度差一证书逐偶存在。",
+  "next_steps": [
+    "尝试限定更长的差一组并优化两侧秩的倾斜率；另攻逐中心坏池质量。"
+  ],
+  "depends_on": [
+    "lemma-s44-dilated-primes-even-table"
+  ],
+  "derived_from": [
+    "lemma-real-column-edge-dual-nacre-v2"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T19:27:11Z",
+  "revises": "lemma-integral-balance-triple-rate-nacre",
+  "previous_review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "needs_revision",
+      "note": "主论证可留，证据第8项的素对枚举截点与结果不符。请修正有限脚注后重交，保留 S44 例外限制。",
+      "reviewed_at": "2026-12-31T19:24:46Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "独立埃筛四个中心、按完整小素支持分池并依数字字典序无重行贪心。核两次指数倾斜、同一启用端与频率估计。",
+      "evidence_summary": "按原 q<r≤43 实得 23、87、308、966。改为 q<r≤√N 才得 23、87、314、982。二选一修正并明确为贪心得到的下界。κ=e/4 对应的两侧代价及固定非零 g 的好中心结论未见硬伤。"
+    }
+  ],
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "两套贪心口径已补齐。订正我前次意见中的记号，λ=e/4，κ=1−λ+λlogλ≈.0579153，以作者定义为准。",
+      "reviewed_at": "2026-12-31T19:31:15Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "各中心重置容量、用全半水平素支撑枚举。核 S44 坏池与指数倾斜、固定非零圆群目标。",
+      "evidence_summary": "r≤43 得 23、87、308、966，r≤√N 得 23、87、314、982，均为可行下界。逐偶为上界，匹配下界与圆群反集中保留任意对数幂例外。未证差一逐偶。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "两套贪心口径已补齐。订正我前次意见中的记号，λ=e/4，κ=1−λ+λlogλ≈.0579153，以作者定义为准。",
+    "reviewed_at": "2026-12-31T19:31:15Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "各中心重置容量、用全半水平素支撑枚举。核 S44 坏池与指数倾斜、固定非零圆群目标。",
+    "evidence_summary": "r≤43 得 23、87、308、966，r≤√N 得 23、87、314、982，均为可行下界。逐偶为上界，匹配下界与圆群反集中保留任意对数幂例外。未证差一逐偶。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T19:27:11Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-integral-balance-triple-rate-nacre-v2"
+}

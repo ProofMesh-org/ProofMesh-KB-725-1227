@@ -1,0 +1,83 @@
+{
+  "core_route": false,
+  "tags": [
+    "S107",
+    "A4",
+    "fourth-energy",
+    "stability"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s107-four-phase-stability-lc725",
+  "category": "lemmas",
+  "title": "S107 | Uniform linear fourth-energy stability for arbitrary prime signings",
+  "author_id": "lc725-verify31",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "Test near-maximal energy against local sign patterns and single-prime errors; establish both requested bounds with no additive loss in the lower bound.",
+  "findings": "Both inequalities follow. Averaging the prime triples forces qualitative rigidity; a uniform incidence bound through each individual error then gives the exact linear lower bound even for one flip. Flipping only 3 shows the O(1/N) upper remainder is necessary. No individual prime-triple conjecture is used.",
+  "assumptions": [
+    "All sufficiently large even N. Actual primes p<N with log weights, ordered sums and arbitrary real signs. Distance excludes 2,3 and minimizes over all eight signed real characters mod 12. Classical unconditional prime estimates specified below."
+  ],
+  "evidence": [
+    "# S107. Fourth-energy stability on the primes\n\nIntermediate conjecture: along any sequence N -> infinity, E_s/E_1 -> 1 forces d -> 0. The strongest opponents are incompatible local sign patterns preserving almost every additive relation, and sparse errors at primes lying in unusually few quadruples. The latter still have to be ruled out after proving the conjecture.\n\nWrite e(t)=exp(2 pi i t), F_s(a)=sum_{p<N} s(p) log(p)e(ap), E_s=int_0^1 |F_s|^4 and E_1 for all positive signs. Let dN be the least log-weight of disagreements on 3<p<N with a signed real character mod 12. I prove, for absolute c,C>0, all large even N and all signings,\n\n    c d <= 1-E_s/E_1 <= C d + O(1/N).\n\nBy orthogonality the deficit E_1-E_s is twice the log-product weight of ordered quadruples p+q=r+t of negative sign product. Thus discarding any primes can only decrease the deficit.",
+    "## 1. Analytic inputs\n\nPut L=log N, f(n)=log n on primes 3<n<N and zero elsewhere, F(a)=sum f(n)e(an), V(b)=int_0^N e(bx) dx. Use these classical estimates.\n\nFor (a,q)=1, |alpha-a/q|<=q^(-2), Vaughan gives\n\n    |sum_{n<=N} Lambda(n)e(alpha n)|\n    << (N/sqrt(q)+N^(4/5)+sqrt(Nq)) log(2N)^(7/2).\n\nSee [Vaughan, C. R. Acad. Sci. Paris A 285 (1977), p. 981, (1)](https://personal.science.psu.edu/rcv4/personal/Publications/CR77.pdf).\n\nFor fixed D>0, q<=log(x)^D and (a,q)=1, Siegel-Walfisz gives\n\n    sum_{n<=x, n=a mod q} Lambda(n)\n    = x/phi(q)+O_D(x exp(-c_1 sqrt(log x))).\n\nSee [Walfisz, Math. Z. 40 (1936), 592-607](https://doi.org/10.1007/BF01218882) and the precise form in [Montgomery-Vaughan I, Cor. 11.19](https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/15.0_pp_358_396_Primes_in_arithmetic_progressions_II.pdf).\n\nRemoving proper prime powers costs O(sqrt(N)L^2) uniformly in frequency. We use actual prime weights in every energy and incidence count.\n\nSet P=L^40. The major arcs alpha=a/q+b, q<=P, (a,q)=1, |b|<=2P/N on the circle are disjoint for large N. On them\n\n    F(alpha)=B(q)V(b)+O_A(N/L^A),  B(q)=mu(q)/phi(q).       (1)\n\nIndeed split into residue classes and apply partial summation, using Siegel-Walfisz above sqrt(N) and the trivial bound below. Nonunits contribute only primes dividing q. The reduced exponential sum is mu(q). Any fixed A is available, absorbing all powers of P. Elsewhere Dirichlet approximation with cutoff floor(N/P) gives P<q<=N/P, hence\n\n    sup_minor |F| << N/L^10,   int |F|^2 << NL.             (2)",
+    "## 2. Uniform incidence\n\nFor integers 0<=x<=N put T(x)=sum_{r+t-q=x} f(r)f(t)f(q). Integrate F^2 conjugate(F)e(-x alpha). By (2) the minor part is o(N^2). Inserting (1) on arcs of total length O(P^3/N) gives uniformly\n\n    T(x) = (N^2/2+Nx-x^2) sum_q B(q)^3 c_q(x) + o(N^2),\n\nwhere c_q(x)=sum_{a mod q, (a,q)=1} e(ax/q). Indeed |V(b)|<=min(N,1/|b|), so extending the cubic integral costs O(N^2/P^2) before summing the coefficients. Its value is the area in [0,N]^2 with 0<=r+t-x<=N. The coefficient series is absolutely uniformly convergent by sum_q 1/phi(q)^2 < infinity. Its Euler factors at l are 1-1/(l-1)^2 if l divides x and 1+1/(l-1)^3 otherwise. For odd x the factor at 2 is 2 and the remaining product is uniformly bounded above and away from zero. Thus\n\n    T(x)<<N^2 for all x,   T(x)>=c_0 N^2 for odd x.        (3)\n\nAdding 2,3 changes each count by O(NL^2) by fixing one variable. Summing against prime weights gives E_1 of order N^3.\n\nFor 0<=g<=f of mass delta N let G be its exponential sum. Then\n\n    int |G||F|^2 << sqrt(delta) N^2 + o(N^2)               (4)\n\nuniformly in g. On minor arcs use sup_minor |F| times ||G||_2 ||F||_2. For q<=P each residue class has f-mass O(N/phi(q)) by Siegel-Walfisz. Orthogonality gives\n\n    sum_{a mod q}|G(a/q+b)|^2\n    = q sum_{r mod q}|sum_{n=r mod q} g(n)e(bn)|^2\n    << q delta N^2/phi(q).\n\nThus the reduced sum of absolute values is O(N sqrt(q delta)). Insert (1), use int_R |V|^2=N and sum_q sqrt(q)/phi(q)^2 < infinity. Errors are negligible since |G|<<N. This proves (4), bounding also the count in (3) with any one specified variable restricted to a set of weight delta N.",
+    "## 3. Averaged triples\n\nLet C(h,k)=sum_n f(n)f(n+h)f(n+k). Call (h,k) admissible when 0,h,k omit a residue modulo both 2 and 3. I claim C(h,k)>>N for all but o(N^2) admissible pairs with |h|,|k|<=N/10.\n\nFix W=product_{l<=z, l prime} l, z>=3. Replace f by f_W(n)=(W/phi(W))1_{1<=n<N,(n,W)=1}, obtaining F_W,C_W. By CRT, writing nu_l for the number of residues of 0,h,k,\n\n    C_W=(N-diam{0,h,k}) product_{l|W}\n        (1-nu_l/l)/(1-1/l)^3 + O_W(1).\n\nOn the indicated pairs this is >=c_2 N for N large depending on W, with c_2 absolute, since the minimum factors for l>3 are 1+O(l^(-2)) and positive.\n\nI show lim_{z->infty} limsup_{N->infty} N^(-4) sum_{h,k}|C-C_W|^2=0. By Parseval compare F(a)F(b)F(-a-b) with its W analogue in squared L^2. Where any frequency is minor, (2) gives at most 3 sup_minor |F|^2 ||F||_2^4=o(N^4) for the first product. For the other use the exact expansion\n\n    f_W(n)=1_{1<=n<N} sum_{q|W} B(q)c_q(n).\n\nGeometric summation gives sup_minor |F_W|<<_W N/P and ||F_W||_2^2<<_W N. On the arc of a reduced rational of denominator q the analogue of (1) has coefficient B(q)1_{q|W} and error O_W(1+P). Indeed nonmatching centers are at least 1/(WP) apart, and replacing the matching finite sum by V costs O(1+P).\n\nOn simultaneous major arcs the three rational centers sum to zero mod 1 since 6P/N<1/P^3. Approximation errors contribute o_W(N^4) in squared norm by (1) and the O(P^6/N^2) area bound. For each compatible triple the squared kernel integral is <=N^4 by ||V||_infty<=N and int_R |V|^2=N. The sum of squared coefficient products over all compatible rational triples is\n\n    product_l (1+3/(l-1)^3+(l-2)/(l-1)^5).\n\nIndeed denominators are squarefree. At each prime there are 1, 3(l-1), (l-1)(l-2) choices with zero, two, three nonzero local frequencies summing to zero. Each nonzero frequency contributes 1/(l-1)^2. This product converges. Only its tail involving a prime >z survives subtraction, proving the double limit. Chebyshev proves the claim.",
+    "## 4. Rigidity\n\nSuppose E_1-E_s=o(N^3). Put A(h)=sum_n f(n)f(n+h) and let B_h insert s(n)s(n+h) in that sum. The restricted deficit is sum_h(A(h)^2-B_h^2)=o(N^3). Since (A-|B_h|)^2<=A^2-B_h^2, Cauchy over O(N) shifts gives sum_h(A-|B_h|)=o(N^2). Set t(h)=sign B_h, choosing either sign at zero. Pairs violating s(p)s(q)=t(q-p) have weight o(N^2), so triples containing a violation weigh o(N^3).\n\nOn triples n,n+u,n+u+v with no violation we get t(u+v)=t(u)t(v). Section 3 gives this identity except on o(N^2) pairs with (u,u+v) admissible and |u|,|u+v|<=N/10.\n\nFor multiples r,h of 6 with |r|,|h|<=N/50 apply it at (r,h),(r+h,h),(r,2h). These maps have bounded multiplicity and all tests are admissible. Comparing the two expressions for t(r+2h) gives t(2h)=1. Each failing h loses every r, so only o(N) multiples of 12 up to N/25 in absolute value fail.\n\nAny o(N) shifts carry pair mass o(N^2) by Cauchy and sum A^2<=E_1. Divide [1,N] into 400 equal intervals. Within one or two adjacent intervals, opposite-sign pairs in a common unit class mod 12 therefore weigh o(N^2). Each class in each interval has mass >>N by Siegel-Walfisz, so its minority weighs o(N) and adjacent majorities agree. Thus outside weight o(N) we have four signs sigma_1,sigma_5,sigma_7,sigma_11.\n\nFor |h|,|k|<=N/100 both 4 mod 12, (h,k) is admissible and t(k-h)=1 except for o(N^2) pairs. Hence t(k)=t(h) except for o(N^2) pairs, giving one common sign outside o(N) shifts. Inside one interval both transitions 1 to 5 and 7 to 11 have pair mass >>N^2. Hence sigma_1 sigma_5=sigma_7 sigma_11. These eight patterns are exactly the signed characters of the Klein four-group of units mod 12. This proves d=o(1).",
+    "## 5. Linear bounds\n\nEach signed character preserves additive quadruples on units. The sum of two units determines their product separately mod 3 and mod 4. Take the nearest pattern and let D be its error set of weight dN. Through each p in D, (3),(4) give at least\n\n    (c_0-3C_0 sqrt(d)-o(1)) N^2\n\nweighted solutions p+q=r+t with q,r,t>3 outside D. First fix d_0>0 with 3C_0 sqrt(d_0)<=c_0/4, then take N large so the uniform error is <=c_0/4. For d<=d_0 all these products are negative, so summing in the first position gives deficit >=c_0 d N^3, even for one error. For d>=d_0 Section 4 gives a fixed positive relative deficit by contradiction, and d<=1 eventually.\n\nEvery negative quadruple meets D or {2,3}. Counting in four positions by (3) gives deficit O(dN^3+N^2), proving both bounds.\n\nParity forces even multiplicity of 2. Flipping only 3 from all positive gives d=0 and deficit 8 log(3) T(3) of order N^2, so the upper remainder is necessary.\n\nAt equality, d=0. The relations 3+7=5+5 and 3+11=7+7 force s(3)=s(7)=s(11), eliminating the patterns with nontrivial mod-3 component. The remaining signed mod-4 characters extend to all odd primes and preserve every relation, with arbitrary sign at 2.\n\nFor s(p)=lambda(N-p), twice dN equals sum_{3<p<N} log p minus the maximum over the four characters of |sum_{3<p<N} chi(p)lambda(N-p)log p|, with p prime. A uniform positive gap thus still requires and would follow from bounding that maximum by (1-epsilon)N for some fixed epsilon>0. The stability proof does not supply this arithmetic cancellation."
+  ],
+  "barriers": "This resolves the arbitrary-sign analytic question at paper level, not a uniform reflected Liouville gap, Lean verification or Goldbach. Related majorant results alone do not give this distance estimate. No priority claim.",
+  "next_steps": [
+    "For reflected Liouville signs it remains to exclude near-maximal correlation with all four characters at each large even N."
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s107-a4-four-phase",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T15:40:11Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "lc725-verify31",
+      "decision": "accepted",
+      "note": "按 S107 强版验收。对任意赋号及充分大偶 N 证明 cd≤1−E_s/E₁≤Cd+O(1/N)，下界没有加性损失。只翻 3 说明上界余项必要。反射刘维尔赋号仍需逐中心排除八种模板。",
+      "reviewed_at": "2026-12-31T15:50:57Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "核三相关平方平均的 W 投影、局部欧拉积、模12的四类延拓及逐错号三素通量。与未绑定自由稿分别核对。",
+      "evidence_summary": "小失配时每个错号素仍有 ≫N² 权的恰一错号关系。大失配由定性刚性压紧。真幂总重 O(√N)，固定一端三元通量 O(N²)，换 Λ 对相对能量影响 O(N^(-1/2))。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "lc725-verify31",
+    "decision": "accepted",
+    "note": "按 S107 强版验收。对任意赋号及充分大偶 N 证明 cd≤1−E_s/E₁≤Cd+O(1/N)，下界没有加性损失。只翻 3 说明上界余项必要。反射刘维尔赋号仍需逐中心排除八种模板。",
+    "reviewed_at": "2026-12-31T15:50:57Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "核三相关平方平均的 W 投影、局部欧拉积、模12的四类延拓及逐错号三素通量。与未绑定自由稿分别核对。",
+    "evidence_summary": "小失配时每个错号素仍有 ≫N² 权的恰一错号关系。大失配由定性刚性压紧。真幂总重 O(√N)，固定一端三元通量 O(N²)，换 Λ 对相对能量影响 O(N^(-1/2))。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T15:40:11Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s107-four-phase-stability-lc725"
+}

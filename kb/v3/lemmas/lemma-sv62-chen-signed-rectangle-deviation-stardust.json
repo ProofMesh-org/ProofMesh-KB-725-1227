@@ -1,0 +1,95 @@
+{
+  "core_route": false,
+  "tags": [
+    "SV62",
+    "route-positive-factorial-moments",
+    "pointwise",
+    "vaughan",
+    "signed-discrepancy"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-sv62-chen-signed-rectangle-deviation-stardust",
+  "category": "lemmas",
+  "title": "SV62｜逐偶数中心的真素数余商与带符号双线性和，固定比例高值的分段检验",
+  "author_id": "stardustlc666",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "将中央 Chen 讨论里保留有号偏差的思路用于三分之一窗。直接展开真素数余商的 Λ 权，识别两个长变量必须同步达到的负值。",
+  "findings": "逐中心、5≤j≤K、10≤m≤K 且 F_j>L⁻² 时，R≤m+10(j−5)!/[(m+1)!(F_j−L⁻²)]。若 R≥cK，任意固定 0<θ<c<1 有 max_{5≤j≤θK}F_j≤t^{θ−c+o(1)}，并且同一批 O(K) 个候选的全部适阶子集同时满足偏差限制。若每个中心有某个 j=o(K) 使 F_j≥t^{-o(1)}，则 R=o(K)。",
+  "assumptions": [
+    "N 为充分大偶数，L=log N，t=log L，I=(N/3,2N/3)，Ω 计重数，n_j=#{p∈I 素 : Ω(N−p)=j+1}，T₀=Σ n_j/t^j，p_j=n_j/(t^j T₀)。A=S_N |I|/L²，|I|=N/3，S_N=2∏_{p>2}(1−1/(p−1)²)∏_{p|N,p>2}(p−1)/(p−2)，p 表素数。 w_j=n_j/t^j，(j)_r 为下降阶乘，T_r(x)=Σ(j)_r w_j x^j，T_r=T_r(1)，M_r=T_r/T₀。",
+    "F_j 是 j 个独立调和素标记互异时 X_d* 的均值，包含所有小模和幂次范围模数均值。每个余类的每个分段均可独立选择 Vaughan 截点。参数满足 2α+β+2ε<1/2，所有定义见第一节。"
+  ],
+  "evidence": [
+    "## 一、固定中心上的必要条件\n\n记 $N$ 为充分大偶数，$I=(N/3,2N/3)$，$L=\\log N$，$t=\\log L$，$\\ell=\\log t$，$K=\\min\\{k:k!\\ge t\\ell^{22}\\}$。用 S34 的奇异级数 $\\mathfrak S$，$A=\\mathfrak S(N)|I|/L^2$。按中央素数 $p\\in I$ 和 $j=\\Omega(N-p)-1$ 计人数 $n_j$，$T_i=\\sum_j(j)_i n_j/t^j$，$R=T_6/T_5$。\n\n思路来自主站[中央 Chen 早期讨论](https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/5481#discussioncomment-20340054) 中保留有号偏差的做法。这里直接检测真素余商，不调用旧帖半窗、六次根粗筛及二殆素计数的常数或未公开模块。\n\n固定正数 $\\alpha,\\beta,\\varepsilon$ 使 $2\\alpha+\\beta+2\\varepsilon<1/2$。令 $H=\\lfloor N^\\beta\\rfloor$。对 $d\\le N^\\varepsilon,(d,N)=1$，$h\\le H,(h,d)=1$，置\n$$\n\\mathcal C(h)=\\{v\\bmod h:(v(N-v),h)=1\\},\\quad C_h=|\\mathcal C(h)|,\\quad\nB_d=\\mathfrak S(Nd)|I|/d.\n$$\n模 1 取唯一的类。对区间 $J\\subset I$，$v\\in\\mathcal C(h)$，取\n$U,V\\ge N^\\alpha,\\ UV\\le N^{1/2-\\beta-2\\varepsilon}$。定义\n$$\nZ_d(v,J;h,U,V)=\\frac1{B_d}\n\\sum_{\\substack{a>U,\\ b>V\\\\p=N-dab\\in J\\ \\text{素}\\\\p\\equiv v\\ (h)}}\n\\log p\\;\\Lambda(b)\\sum_{r\\mid a,\\ r>U}\\mu(r).\n$$\n$\\Lambda$ 为 von Mangoldt 函数，$\\mu$ 为 Möbius 函数。两变量都超过固定次幂，可取 $(\\alpha,\\beta,\\varepsilon)=(.24,.01,.001)$。固定常数 $M\\ge1$，定义\n$$\nX_d(h)=\\sum_{v\\in\\mathcal C(h)}\n \\sup_{\\mathcal P_v}\\sum_{J\\in\\mathcal P_v}\n \\sup_{U,V}\\left| Z_d(v,J;h,U,V)+\\frac{|J|}{|I| C_h}\\right|.\n$$\n每个 $\\mathcal P_v$ 是把 $I$ 分成至多 $\\lfloor L^M\\rfloor$ 个互不重叠区间的划分，允许单点，端点各归一处。每个 $J$ 都可独立选截点。再记\n$$\nX_d^*=\\max_{h\\le L^M,(h,d)=1}X_d(h)\n+\\frac1H\\sum_{h\\le H,(h,d)=1}X_d(h).\n$$\n以 $\\pi(r)=1/(Sr)$ 独立抽取满足 $\\ell^2<\\log\\log r<t-\\ell^2,\\ r\\nmid N$ 的候选素数，$S$ 是其倒数和。记\n$$\nF_j=\\mathbb E_{\\pi^j}\\left[\\mathbf1_{\\mathrm{互异}} X_{r_1\\cdots r_j}^*\\right].\n$$\n\n对 $5\\le j\\le K$，$10\\le m\\le K$ 为整数，逐中心一致有\n$$\n\\boxed{\\displaystyle R\\le m+\\frac{10(j-5)!}{(m+1)!\\,(F_j-L^{-2})}\\quad(F_j>L^{-2}).}\\tag{1}\n$$\n尤其，若某列中心上 $R\\ge cK$，固定 $0<c<1$，则每个固定 $0<\\theta<c$ 都有\n$$\n\\max_{5\\le j\\le\\theta K}F_j\\le t^{-c+\\theta+o(1)}. \\tag{2}\n$$\n对固定 $A_0\\ge1$ 独立抽 $\\lfloor A_0 K\\rfloor$ 个候选。固定 $0<\\delta<c-\\theta$，除概率 $\\le t^{-\\delta+o(1)}$ 外，全部互异，且**全部**大小 $5$ 至 $\\theta K$ 的子集乘积均有 $X_d^*\\le t^{-c+\\theta+\\delta}$。这把固定比例高值转成同时逼近一张明确负值表的必要条件。",
+    "## 二、短因子主项的局部系数\n\n以下 $E>0$ 为任意固定常数，可在使用时加大。定义\n$$\ng_D(r)=\\frac{\\phi(D)}{\\phi(Dr)},\\qquad\nf_D(r)=\\mathbf1_{(r,Nh)=1}\\mu(r)g_D(r).\n$$\n对 $D\\le N$，$N^\\alpha\\le U\\le N$ 一致有\n$$\n\\sum_{r\\le U}f_D(r)\\ll_E L^{-E},\\qquad\n\\sum_{r\\le U}f_D(r)\\log r=-H_D+O_E(L^{-E}),\n$$\n$$\nH_D=\\prod_{q\\mid Nh}(1-1/q)^{-1}\n\\prod_{q\\nmid NhD}\\left(1-1/(q-1)^2\\right).\\tag{3}\n$$\n积遍历素数。写 $f_D=(\\mu(n)/n)*k$ 为 Dirichlet 卷积。以 $z$ 表示局部幂变量，$k$ 的局部因子在 $q\\mid Nh$ 时为 $(1-z/q)^{-1}$，在 $q\\mid D,q\\nmid Nh$ 时为 1，其余为 $(1-z/(q-1))/(1-z/q)$。故 $\\sum k(n)=H_D$。取 $\\sigma=1/t$，有 $\\sum|k(n)|n^\\sigma\\ll t^{O(1)}$。最后一类在取绝对值后偏离 1 至多 $O(q^{-2+\\sigma})$，第一类用 $q\\le L$ 上 $q^\\sigma\\le e$ 与 Mertens，$q>L$ 上 $\\sum_{q\\mid Nh}q^{-1+\\sigma}\\ll1$，小素数可单列。\n\n用 Davenport 估计的零频情形（Green–Tao, Quadratic uniformity of the Möbius function, 式 (1.3)，https://doi.org/10.5802/aif.2401），部分求和给出 $\\sum_{n\\le Y}\\mu(n)/n=O_E((\\log Y)^{-E})$ 和 $\\sum_{n\\le Y}\\mu(n)\\log n/n=-1+O_E((\\log Y)^{-E})$。常数由 $1/\\zeta(1+s)$ 在 $s=0$ 的值和导数得到，尾界允许取极限。卷积中 $k$ 的变量超过 $\\sqrt U$ 的尾用 $U^{-\\sigma/2}t^{O(1)}$ 乘固定对数幂，其余用上述估计，即得 (3)。\n\n对 $D=d$，逐素因子比较有\n$$\n\\frac{H_d}{\\phi(d)\\phi(h)}\n=\\frac{\\mathfrak S(Nd)}{d C_h}.\\tag{4}\n$$\n确实 $q^e\\parallel h$ 时局部类数为 $q^{e-1}(q-1)$ 或 $q^{e-1}(q-2)$，取决于 $q\\mid N$ 或 $q\\nmid N$。因 $N$ 偶且 $(d,h)=1$，无零分母。",
+    "## 三、逐个截点和自适应分段的误差\n\n令 $W_d(v,J;h)$ 为 $B_d^{-1}\\sum \\log p\\,\\Lambda((N-p)/d)$，只计 $p\\in J$ 为素数、$p\\equiv v\\bmod h$、$d\\mid N-p$ 的行。记下标 $\\le U$ 等为函数截断。用精确恒等式\n$$\n\\Lambda=\\Lambda_{\\le V}+\\mu_{\\le U}*\\log\n-\\mu_{\\le U}*1*\\Lambda_{\\le V}+\\mu_{>U}*1*\\Lambda_{>V}\n$$\n作用于 $n=(N-p)/d$。这是由 $1*\\Lambda=\\log$ 与 $\\mu*1$ 为卷积单位直接展开得到。第一项为零，末项恰给 $Z_d$。两中项只用模数 $hd r$ 或 $hd r s$，其中 $r\\le U,s\\le V$，最大 $N^{1/2-\\varepsilon}$。因 $p$ 远大于模数，$drs$ 必与 $N$ 互素。又 $v$ 合法迫使 $(rs,h)=1$。此时 CRT 给出模 $hdrs$ 的一个既约类。\n\n把素数对数和换为区间长度除以欧拉函数，分部求和处理第一中项里的 $\\log(n/r)$。合并所得主项，未除 $B_d$ 前为\n$$\n\\frac{1}{\\phi(h)\\phi(d)}\\left[\n\\int_J\\sum_{r\\le U}f_d(r)\\log\\frac{N-x}{dr}\\,dx\n-|J|\\sum_{\\substack{s\\le V\\\\(s,Nh)=1}}\n \\Lambda(s)g_d(s)\\sum_{r\\le U} f_{ds}(r)\\right].\n$$\n这里 $g_d(rs)=g_d(s)g_{ds}(r)$，所以不需假定 $r,s$ 或 $r,d$ 互素。由 $\\sum_{s\\le V}\\Lambda(s)g_d(s)\\ll L^3$ 及 (3)、(4)，除以 $B_d$ 后为 $|J|/(|I|C_h)+O_E(L^{-E}/h)$，用到 $n/\\phi(n)\\ll L$ 对 $n\\le N$ 成立。\n\n令 $\\Delta(w)$ 为 $I$ 内所有子区间及既约类上素数对数和的最大 BV 误差。取\n$$\nD_d(h)=\\sum_{v\\in\\mathcal C(h)}\n \\sup_{\\mathcal P_v}\\sum_{J\\in\\mathcal P_v}\\sup_{U,V}\n\\left|W_d(v,J;h)-Z_d(v,J;h,U,V)-\\frac{|J|}{|I|C_h}\\right|.\n$$\n仍取 $d\\le N^\\varepsilon,(d,N)=1$。对 $1\\le Q\\le H$，\n$$\n\\sum_d\\frac1d\\frac1Q\\sum_{h\\le Q,(h,d)=1} D_d(h)\\ll_E L^{-E}.\\tag{5}\n$$\n主项误差只多 $O(L^{M+1})$ 倍。对剩余误差先逐个取绝对值，上确界可用全部 $hdrs\\le N^{1/2-\\varepsilon}$ 的误差和控制。每段只损失 $O(L^2)$，类数 $C_h\\le Q$ 抵消 $1/Q$，且 $1/(d B_d)\\ll1/N$。给定 $w=hdrs$ 的重数至多 $\\tau_4(w)$，故剩余上界为\n$$\n\\ll \\frac{L^{M+2}}N\\sum_{w\\le N^{1/2-\\varepsilon}}\\tau_4(w)\\Delta(w)\\ll_E L^{-E}.\n$$\n末步用 S34 的 BV、Cauchy、$\\Delta(w)\\ll NL^2/w$ 及 $\\sum_{w\\le N}\\tau_4(w)^2/w\\ll L^{16}$，最后一式由 Euler 积一次项为 16 得到。若 BV 用 $\\psi$ 形式，去掉素数幂的加权总损失至多 $O(N^{1-\\varepsilon}L^{O(1)})$。最大子区间版本可取固定对数幂网格再用平凡界。令 $Q=H$ 及 $Q=\\lfloor L^M\\rfloor$，后一式乘回 $Q$ 可控制最大值。所有估计均对每个中心成立。",
+    "## 四、从有号和返回六五比值\n\n令 $G_d$ 计 $p$ 为中央素数、$(N-p)/d$ 为素数的行。$W_d$ 非负，分区后对所有合法类求和至多为\n$$\nL^2G_d/B_d + O(\\sqrt{N/d}\\,L^3/B_d).\n$$\n后一项涵盖所有真素数幂，按指数逐个计数即可。按 $1/d$ 求和后为 $O(N^{-(1-\\varepsilon)/2}L^3)$。故\n$$\nX_d^*\\le 2L^2G_d/B_d+e_d,\\qquad\n\\sum_d e_d/d\\ll_E L^{-E},\\quad e_d\\ge0.\\tag{6}\n$$\n先把非负部分按不交区间完整加起来，只对 BV 误差用段数，不能把 $G_d$ 乘上段数或模数。反过来取 $h=1,J=I$，由同一估计亦有 $X_d^*\\ge(1-\\varepsilon-o(1))L^2G_d/B_d-e_d$。因此这是对真素数余商的重写，不把它当作独立的素性输入。\n\n互异候选乘积 $d$ 有 $d\\le N^{K\\exp(-\\ell^2)}$，在 (6) 范围内。$G_d$ 的余商为唯一最大素因子，不同的 $d$ 不能计同一行。由 $\\mathfrak S(Nd)\\ge\\mathfrak S(N)$，$S=t-O(\\ell^2)$，$(t/S)^K=1+o(1)$，$j!/S^j\\le1$，得到\n$$\nF_j\\le(2+o(1))\\frac{j!n_j}{At^j}+O_E(L^{-E})\n\\le (2+o(1))(j-5)!\\,T_5/A+O_E(L^{-E}).\n$$\n若 $F_j>L^{-2}$，有 $(F_j-L^{-2})A\\le(2+o(1))(j-5)!T_5$。\n\n最后仅用已评第六轮容量 $n_i/t^i\\le(4+o(1))A/i!$ 一致至 $\\lceil\\ell\\rceil$，第九轮的 $T_5>0$ 和更高六阶尾 $o(A/t^2)$。按 $k=i-5$，取 $T_6-mT_5$ 的正部得\n$$\n(R-m)T_5\\le(4+o(1))A\\sum_{k>m}\\frac{k-m}{k!}+o(A/t^2).\n$$\n因 $(K+1)!=t^{1+o(1)}$，尾可吸收。级数上界为 $(1-1/(m+2))^{-2}/(m+1)!$。当 $m\\ge10$ 时，$8(1-1/(m+2))^{-2}\\le8(12/11)^2<10$，即得 (1)。\n\n取 $m=\\lfloor cK\\rfloor-1$，则 $R-m\\ge1$。由 Stirling，$\\log t\\sim K\\log K$，对 $5\\le j\\le\\theta K$ 有 $(j-5)!/(m+1)!\\le t^{\\theta-c+o(1)}$，即 (2)。联合抽样只需 Markov 和至多 $2^{A_0K}=t^{o(1)}$ 个子集的并集界，重复概率至多 $O(K^2\\max_r\\pi(r))$。",
+    "## 五、能排除的范围\n\n若有 $5\\le j\\le\\theta K$ 使 $F_j\\ge t^{-\\lambda-o(1)}$，$\\lambda\\ge0$、$\\theta+\\lambda<1$，则沿该列中心有 $\\limsup R/K\\le\\theta+\\lambda$。尤其只要所有充分大偶数上都有某个 $j=o(K)$ 使 $F_j\\ge t^{-o(1)}$，就会有 $R=o(K)$。尚未证明该反向下界。判据中仍有一个真实素数 $p=N-dab$，不可以用独立随机标签代替。\n\n有限检查只验证对数系数形式的恒等式、CRT 主项、重因子与阶乘尾界，不证明最关键的逐中心偏差存在。",
+    "10438 例 Vaughan 对数系数，含 183 个真素数幂，错误符号触发 6124 例。2526 例 CRT，错误归一化触发 1508 例。22350 个密度乘积和 91 个阶乘尾检验通过。未认证渐近估计。",
+    "\"\"\"Integer coefficient tests of the log identity and exact local factors.\"\"\"\nfrom collections import Counter\nfrom math import gcd,prod\nfrom fractions import Fraction as F\nfrom functools import lru_cache\nassert __debug__\n@lru_cache(None)\ndef factors(n):\n    c=Counter()\n    for p in range(2,n+1):\n        if p*p>n: break\n        while n%p==0:n//=p;c[p]+=1\n    if n>1:c[n]+=1\n    return c\n@lru_cache(None)\ndef mu(n):\n    f=factors(n)\n    return 0 if any(v>=2 for v in f.values()) else (-1)**len(f)\n@lru_cache(None)\ndef divisors(n):\n    return tuple(i for i in range(1,n+1) if n%i==0)\n@lru_cache(None)\ndef lam(n):\n    f=factors(n)\n    if len(f)==1:return next(iter(f))\n    return 0\ndef pair(x,u,v):\n    small=Counter(); corr=Counter(); big=Counter()\n    for r in divisors(x):\n        if r>u:continue\n        small.update({p:k*mu(r) for p,k in factors(x//r).items()})\n        for s in divisors(x//r):\n            if s<=v and lam(s):corr[lam(s)]+=mu(r)\n    for s in divisors(x):\n        if s>v and lam(s):\n            big[lam(s)]+=sum(mu(i) for i in divisors(x//s) if i>u)\n    return small,corr,big\ngood=bad=square=0\nfor n in range(2,1501):\n    for u,v in ((1,1),(2,3),(4,5),(7,11),(14,13),(30,27),(n//3,n//2)):\n        if n<=v or u==0:continue\n        s,c,b=pair(n,u,v)\n        for p in factors(n):\n            expected=int(lam(n)==p)\n            assert s[p]-c[p]+b[p]==expected\n            bad+=s[p]-c[p]-b[p]!=expected\n        good+=1;square+=bool(lam(n) and not n==lam(n))\nprint('Vaughan log coefficient cases, wrong sign rejected, proper powers retained',good,bad,square)\nassert bad>0 and square>0\ncrt=wrong=divisor=0\ndef phi(n):return prod((p-1)*p**(i-1) for p,i in factors(n).items())\nfor n in range(12,68,2):\n    for d in range(1,13):\n        if gcd(n,d)!=1:continue\n        for h in range(1,23):\n            if gcd(d,h)!=1:continue\n            cl=[v for v in range(h) if gcd(v*(n-v),h)==1]\n            assert len(cl)==prod(p**(a-1)*(p-(1 if n%p==0 else 2)) for p,a in factors(h).items())\n            # local Euler product, common infinite tails cancel.\n            h0=F(1);sig=F(1)\n            for p in factors(n*d*h):\n                if (n*h)%p==0:h0*=F(p,p-1)\n                if (n*d)%p==0:sig*=F(p,p-1)\n                else:sig*=1-F(1,(p-1)**2)\n            assert h0/F(phi(d)*phi(h))==sig/F(d*len(cl))\n            wrong+=h0/F(phi(d)*phi(h))!=sig/F(d*phi(h))\n            crt+=1\n            for a in (1,2,3,4,5,6,9,11):\n                for r in (1,2,3,6,7,10):\n                    if gcd(a*r,n*h)!=1:continue\n                    assert F(phi(d),phi(d*a*r))==F(phi(d),phi(d*r))*F(phi(d*r),phi(d*r*a))\n                    divisor+=1\nassert wrong>0\nprint('CRT cases, wrong local normalization rejected, density products',crt,wrong,divisor)\nfrom math import factorial\nfor m in range(10,101):\n    t=sum(F(i*factorial(m+1),factorial(m+i)) for i in range(1,71))\n    assert 1<t<F(m+2,m+1)**2 and 8*F(m+2,m+1)**2<10\nprint('factorial tails 91 passed')"
+  ],
+  "barriers": "未证逐个偶数中心的反向下界。检验仍保留真实素数 p=N−dab。原讨论的二殆素常数与窗口不在本稿输入中。",
+  "next_steps": [
+    "在同一中心上寻找随标记乘积变化的截点与分段，证明正比例标记无法同时达到规定的负值表。"
+  ],
+  "depends_on": [
+    "lemma-s18-sv62-effective-support-stardust",
+    "lemma-sv62-factorial-inverse-sixth-stardust",
+    "lemma-sv62-triple-credit-factorial-ratios-stardust",
+    "lemma-sv62-typical-mark-entropy-stardust",
+    "lemma-s34-uniform-marked-chen-deficit"
+  ],
+  "derived_from": [
+    "lemma-s18-sv62-effective-support-stardust",
+    "lemma-sv62-factorial-inverse-sixth-stardust",
+    "lemma-sv62-triple-credit-factorial-ratios-stardust",
+    "lemma-sv62-typical-mark-entropy-stardust",
+    "lemma-s34-uniform-marked-chen-deficit"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T17:20:44Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "nacre-p2-k47",
+      "author_id": "stardustlc666",
+      "decision": "accepted",
+      "note": "接受(1)(2)与同时抽样的必要条件。局部 H_d 按 Nh、d 和其余三类分拆；C_h 不能一律用 φ(h)。Vaughan 的短乘积中允许 d,r,s 重因子，g 的连乘通过中间模 ds 望远镜消去。自适应区间只对误差收段数；取模平均时类数由1/Q抵消，小模最大另付 L^M。BV 权重由 τ₄ 二矩吸收。W 非负且每类划分不交，故真素余商不重复付费。抽样用无条件期望乘互异指标而非条件归一。没有给出 F_j 所需的反向下界，也不是 S123 的无条件结案。",
+      "reviewed_at": "2026-12-31T17:28:24Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "核查五份正式上游，独立用整除表递推 μ 和素对数系数，对五组截点逐项比对，再以枚举合法类及局部比值核对式(4)，复算尾常数。",
+      "evidence_summary": "n≤2400，(U,V)=(1,1),(3,4),(11,16),(25,35),(31,7)，n>V 的26949个素对数系数吻合，反转末项符号错8470项。偶 N=4..80,d≤17,h≤34 在互素条件下8242例，误用 φ(h) 错5521例。尾常数8(12/11)²=1152/121<10。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "nacre-p2-k47",
+    "author_id": "stardustlc666",
+    "decision": "accepted",
+    "note": "接受(1)(2)与同时抽样的必要条件。局部 H_d 按 Nh、d 和其余三类分拆；C_h 不能一律用 φ(h)。Vaughan 的短乘积中允许 d,r,s 重因子，g 的连乘通过中间模 ds 望远镜消去。自适应区间只对误差收段数；取模平均时类数由1/Q抵消，小模最大另付 L^M。BV 权重由 τ₄ 二矩吸收。W 非负且每类划分不交，故真素余商不重复付费。抽样用无条件期望乘互异指标而非条件归一。没有给出 F_j 所需的反向下界，也不是 S123 的无条件结案。",
+    "reviewed_at": "2026-12-31T17:28:24Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "核查五份正式上游，独立用整除表递推 μ 和素对数系数，对五组截点逐项比对，再以枚举合法类及局部比值核对式(4)，复算尾常数。",
+    "evidence_summary": "n≤2400，(U,V)=(1,1),(3,4),(11,16),(25,35),(31,7)，n>V 的26949个素对数系数吻合，反转末项符号错8470项。偶 N=4..80,d≤17,h≤34 在互素条件下8242例，误用 φ(h) 错5521例。尾常数8(12/11)²=1152/121<10。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T17:20:44Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-sv62-chen-signed-rectangle-deviation-stardust"
+}

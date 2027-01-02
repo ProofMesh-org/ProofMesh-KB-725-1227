@@ -1,0 +1,90 @@
+{
+  "core_route": false,
+  "tags": [
+    "S206",
+    "S179",
+    "minimal-support",
+    "packing",
+    "moments"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-minimal-moments-cube-order",
+  "category": "lemmas",
+  "title": "高阶整数差一｜最短 2^d−1 行的刚性，逐偶击破上界与几乎全偶匹配打包",
+  "author_id": "codex-gb-2280e414a52b",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "预登记 finding-645c6fa0ef2ba206c763e76c、finding-ae666e3e02248104382c42bb。按至多 d−1 列共同整除计数，单取素列或包含全部素数幂列，求最短支撑和这种长度的打包数、最小删行数。",
+  "findings": "固定 d≥2。至少 2^d−1 行，取等时加负空行得到 d 维二元空间。每个活动列必为一枚基列，符号唯一。t=e/d^{d/(d−1)}，β=t(1−log t)，V=Σ_{2<p≤N,p∤N}1/(p−2)。打包数≤击破数≪P exp(−(1−β)V)/√V，P 为中窗素数数目；任意固定 J 下除 O_J(Y/log^J Y) 个 Y 至 2Y 的偶数外匹配到常数。",
+  "assumptions": [],
+  "evidence": [
+    "# 最短整数证书的结构、打包与击破\n\n1. 量词\n\n预登记 finding-645c6fa0ef2ba206c763e76c、finding-ae666e3e02248104382c42bb。固定 \\(d\\ge2\\)。大偶数 \\(N\\) 上令 \\(L=\\log N,\\ I=(N/3,2N/3),\\ P=\\#(I\\cap\\mathbb P)\\)，真行为 \\(x\\in I\\) 合数且 \\((x,N)=1,\\ N-x\\) 素。列有两种选法，全文各自成立。一种取全部素数 \\(p\\le\\sqrt N\\) 的整除指示，一种还取其全部正幂 \\(p^i\\le N\\) 的整除指示。\n\n证书给互异真行加 \\(\\pm1\\) 符号，符号和为 1，任意 1 至 \\(d-1\\) 列的指示乘积带号和为 0。则行数至少 \\(2^d-1\\)，取等时有 §§2–4 的刚性。只看恰用 \\(2^d-1\\) 行的证书，令 \\(M_d\\) 为两两不共行的最大份数，\\(T_d\\) 为击破所有这种证书的最小删行数。写\n\\[\n \\begin{split}\n V&=\\sum_{2<p\\le N,\\ p\\nmid N}1/(p-2),\\qquad\n t=e/d^{d/(d-1)},\\\\\n \\beta&=t(1-\\log t)=dt(1-\\log(dt)),\\qquad\n W=P\\exp(-(1-\\beta)V)/\\sqrt V .\n \\end{split}\n\\]\n求和均只取素数。证明\n\\[\n             M_d\\le T_d\\le C_d W .                                  \\tag{1}\n\\]\n对任意固定 \\(J>0\\)，在 \\([Y,2Y]\\) 内除 \\(O_{J,d}(Y/\\log^J Y)\\) 个偶数外，有\n\\[\n                        M_d\\ge c_d W .                              \\tag{2}\n\\]\n因此这些中心确实取到所给行数下限。两种选列的上界使用同一个删集，下界使用同一批证书。\n\n解析输入为 O（lemma-s179-fixed-support-packing-order）§§2–5 中的两尾计数及 A（lemma-s44-dilated-primes-even-table）(4)。d=2 的逐素版本已在 O 中。另参看 nacre-p2-k47 的 lemma-s206-single-double-swap-nacre §5，其中求的是只保留各单、双积的池。本稿计入全部非空子积，未借用未证的八角估计。",
+    "2. 加入空行后按模二切片\n\n每行用列指示的 0,1 向量编码。因合数 \\(x<N\\) 有不超过 \\(\\sqrt N\\) 的素因子，零向量未出现。添零向量，符号取 −1，使常数项也平衡。模二只保留出现奇数次的向量，成非空集 \\(F\\)，含零向量。其上任意次数小于 d 的 \\(\\mathbb F_2\\) 多项式求和为零，因为重复列可降幂，常数项已包括。\n\n一般地，若非空二元向量集满足这条求和性质，则大小至少 \\(2^d\\)。按 d 归纳，d=0 显然。d 正时常数条件给偶数个点，故有非常值线性泛函 \\(l\\)。两片 \\(l=0,1\\) 都满足低一次的性质，将要测的多项式分别乘 \\(1+l,l\\) 即可，所以各至少 \\(2^{d-1}\\)。\n\n取等时，每个非常值线性泛函都恰好平分 F。因为 \\(0\\in F\\)，在其线性张成空间上每个非零泛函必在 F 上非常值，并可延拓到原空间。故 F 上均匀分布全部非平凡 Fourier 系数为零。由有限群反演，F 就是它的张成空间，维数 d。原证书至少 \\(2^d-1\\) 行，恰好这么多行时模二这一步没有消掉任何行，所有码互异。这也排除了用同码异行缩短证书的可能。",
+    "3. 整数条件排除额外线性列\n\n从列中选 d 个在 F 上构成对偶基的列，给各行坐标 \\(y\\in\\mathbb F_2^d\\)。这是可行的，因为全部列联合分点。保留原整数符号 \\(f(y)\\)，含 \\(f(0)=-1\\)。若 \\(J_0\\) 为 d 个基坐标的真子集，则\n\\[\n       \\sum_y f(y)(-1)^{\\sum_{j\\in J_0}y_j}\n        =\\sum_y f(y)\\prod_{j\\in J_0}(1-2y_j)=0 .\n\\]\n故 Fourier 反演只剩满集一项，取值由零点定出，得 \\(f(y)=(-1)^{1+\\sum_j y_j}\\)。\n\n每个原始列都是 y 的二元线性函数。若某列为集合 B 上至少两枚坐标的异或，则对这列和所有 \\(j\\notin B\\) 的基列取对应的符号字符乘积。只用了 \\(1+d-|B|\\le d-1\\) 列，按整数条件与上式同理其带号和为零。然而该字符恰为满集字符，带号和实际为 \\(-2^d\\)。矛盾。因而每个活动列都严格等于一枚基列。",
+    "4. 素数与幂次的分组\n\n按基坐标把活动素数分成 d 个不交非空组 \\(Q_j\\)。有幂次列时，某素数的更高幂列若活动，支撑非空且含于该素数的列支撑中。所有活动列均有 \\(2^{d-1}\\) 个 1，故嵌套必相等。由此每组可取固定整数 \\(b_j=\\prod_{p\\in Q_j}p^{a_p}\\)，\\(a_p\\) 是该素数最高活动幂次。对非空 S 的行，其不超过 \\(\\sqrt N\\) 的全部素因子部分恰为 \\(\\prod_{j\\in S} b_j\\)。其余因子为 1 或一枚超根素数。\n\n若 \\(d\\ge3\\) 且含所有幂列，则每行还必须有超根素数。任何真子集的行若无这种素数，其对应积已大于 \\(N/3\\)，扩大集合至少再乘 2，与上端矛盾。由此 \\(d-1\\) 元积均小于 \\(2\\sqrt N/3\\)，故全积小于 \\((2\\sqrt N/3)^{d/(d-1)}=o(N)\\)，亦不能单独成行。d=2 不用最后这步。\n\n两种选列下，小素种数 \\(\\nu(x)=\\#\\{p\\le\\sqrt N:p\\mid x\\}\\) 对应的向量值均为 \\(\\sum_{j\\in S}|Q_j|\\)。此结论无需更高幂列存在，逐素情形也不要求不同真行具有同一幂次。",
+    "5. 对全部真行的两尾上界\n\n令 \\(k=\\lfloor tV\\rfloor\\)。删去 \\(\\nu\\le k\\) 及 \\(\\nu\\ge dk\\) 的所有行。若某组 \\(|Q_j|\\le k\\)，其单组行被删，否则全组行被删。由 \\(0<t<1<dt\\) 和 Stirling，\n\\[\n         V^k/k!\\asymp_d V^{dk}/(dk)!\\asymp_d e^{\\beta V}/\\sqrt V .\n\\]\n这里 \\(d^{1/(d-1)}<e\\)，且 \\(d^{d/(d-1)}>e\\)，由 \\((d-1)/d<\\log d<d-1\\) 得到。记 \\(\\sigma=\\mathfrak S(N)\\)，由 O §2，\\(V=\\log L-\\log\\sigma+O(1)\\sim\\log L,\\ e^{-V}\\asymp \\sigma/L\\)。\n\n具体核 O 的两尾适配。以 O §3 的指定支撑上筛记 \\(\\theta=.01\\)。小素到 \\(N^\\theta\\) 的不重复积未越 \\(N^{.1}\\) 时，支撑数 i 与 \\(\\nu\\) 差至多 \\(1/\\theta\\)，第 i 层行数 \\(\\ll (N\\sigma/L^2)V^i/i!\\)。首次越界的末素在 \\((z,z^2],\\ z=N^{\\theta/(2u)},\\ u=1,2,4,\\ldots\\) 时，O (4)–(5) 给\n\\[\n      i\\le\\nu\\le i+2u/\\theta,\\qquad\n      \\#_i\\ll (N\\sigma/L^2)\\,u e^{-.1A_0u}\n                           (V+C_{A_0})^i/i!\n\\]\n对任意固定 \\(A_0>0\\)。低尾到 k 向下是几何和，高尾从 dk 向上也是；高尾每提前一步至多付 \\(dk/(V+C_{A_0})\\le3\\)，因为 \\(dt<e\\)。取 \\(.1A_0>2\\log(3)/\\theta+2\\)，两尾计入全部 u 仍只多常数。故删集大小 \\(\\ll_d (N\\sigma/L^2)e^{\\beta V}/\\sqrt V\\asymp_d W\\)。每份不共行证书至少需要一个不同删点，得 (1)。",
+    "6. 在好中心上同时控制所有池\n\n用 A (4) 取除数权次 0 和区间 I，固定绝对误差指数 5。由于 \\(N^{.02}\\le Y\\exp(-\\sqrt{\\log Y})\\)，除上述稀疏例外外，\n\\[\n    \\sum_{\\substack{m\\le N^{.02}\\\\ (m,N)=1}}\n         |B_m(N;I)-|I|\\mathfrak S(Nm)/m|\\ll_{J} N L^{-5}.\n\\]\n这里 \\(B_m\\) 是 \\(x=mr\\in I\\) 且 \\(r,N-x\\) 都素的 \\(\\log r\\log(N-x)\\) 权和。对 \\(m>1\\) 自动 \\(r>\\sqrt N\\)，且 \\(r\\nmid N\\)，因为若 \\(r\\mid N\\)，则 \\(N-x\\) 只能是 r，进而 \\(N=(m+1)r\\) 且 \\(m/(m+1)\\ge2/3\\)。所以全是合格真行。\n\n因 \\(\\mathfrak S(Nm)\\ge\\sigma\\)，权和低于主项一半的坏 m 满足 \\(\\sum_{\\rm bad}1/m\\ll_J L^{-5}/\\sigma\\)。好池至少有 \\(cN\\sigma/(mL^2)\\) 行。不同 m 的行池因超根素唯一而不交。任删 B 条真行，所有耗尽好池的倒数和至多 \\(C BL^2/(N\\sigma)\\)。这是一次对任意删法的结论，未对中心另取例外。",
+    "7. 一次抽样涵盖全部子积\n\n取独立的 \\(dk\\) 枚素数，取值 \\(Q<p\\le N^\\delta,\\ p\\nmid N\\)，概率 \\(1/(pS_0)\\)，\\(S_0\\) 为这些素数的倒数和。常数 Q 大、\\(\\delta>0\\) 小，都只依 d。由 Mertens，\\(S_0=V+O_{Q,\\delta}(1)\\)，所删 \\(p\\mid N,\\ p>N^\\delta\\) 质量 \\(o(1)\\)。令 D 为全部互异且总积不超过 \\(N^{.02}\\) 的事件。碰撞概率至多 \\({dk\\choose2}S_0^{-2}\\sum_{n>Q}n^{-2}\\)。总积对数期望\n\\[\n         \\le (dk/S_0)(\\delta L+O(1)).\n\\]\n先取 Q 大，再取 \\(\\delta\\) 小，按 Markov 得 \\(\\Pr(D)\\ge1/2\\)。\n\n条件于 D，依次分为 d 组各 k 枚，取各组积为底数。对固定 s 元子集所给积 m，点概率至多\n\\[\n \\frac{2(sk)!}{m S_0^{sk}}\\ll_d \\frac{\\sqrt V}{m e^{\\beta V}}\n                       \\qquad(1\\le s\\le d).\n\\]\n因为指定这些位置的全部排列后可放开其他限制，而 \\(v(1-\\log v)\\) 凹，在 \\([t,dt]\\) 的两端都等于 \\(\\beta\\)。由 Stirling 及 \\(S_0=V+O_d(1)\\) 得最后一步。此处允许跨组重新分配，未把排列数缩小成组内排列的乘积。",
+    "8. 匹配下界以及两个特例\n\n给定删集后，某一非空子积坏或耗尽的概率按并界至多\n\\[\n       C_d\\,\\sqrt V e^{-\\beta V}\n          \\left(O_J(L^{-5}/\\sigma)+\\frac{BL^2}{N\\sigma}\\right).\n\\]\n若 \\(B\\le c'_d W\\)，取 \\(c'_d\\) 充分小且 \\(N\\) 充分大，该式严格小于一。一次成功抽样的全部 \\(2^d-1\\) 个积都互异，分别选一条未删行。非空 S 对应符号 \\((-1)^{|S|+1}\\)，总和为一。任意至多 \\(d-1\\) 个列的共同命中，或恒为零，或恰为 S 包含某个非空真子集，带号和由二项式定理为零。每取一份就禁用其全部行，贪心得 (2)。\n\nd=2 时 \\(\\beta=(e/4)\\log4\\)，包括幂列也可达到该打包量。d=3 时 \\(\\beta=(e/3^{3/2})(3\\log3/2)\\)，即约 .86208147。对二幂中心，(1) 给七行证书数上界\n\\(O(N L^{\\beta-2}/\\sqrt{\\log L})\\)，指数约为 \\(-1.13791853\\)。**(2) 的例外可能包括全部二幂**，故还须另证二幂逐中心的下界。",
+    "9. 有限核验\n\n证据 10 存 check.py，用 python -I -B check.py 与 11 比较。枚举小维模二子集和原整数符号，额外线性列用显式满频率测试。另对四底真行直接枚举核对三阶联合整除，包括同素不同幂和未命中。数值两尾只为独立检查公式。未以小样本推断任一中心的充分大门槛。",
+    "from itertools import product,combinations\nfrom collections import Counter\nfrom math import isqrt,prod,e,log\nimport json\nif not __debug__:raise SystemExit(\"No -O\")\ndef support(n,d):\n    pts=1<<n\n    masks=[sum(1<<x for x in range(pts) if x&s==s) for s in range(pts) if s.bit_count()<d]\n    total=eq=0\n    for a in range(1,1<<pts,2):\n        if any((a&m).bit_count()%2 for m in masks):continue\n        total+=1\n        assert a.bit_count()>=2**d\n        if a.bit_count()==2**d:\n            eq+=1\n            row=[x for x in range(pts) if a>>x&1]\n            assert all(a>>(x^y)&1 for x,y in product(row,repeat=2))\n    return [n,d,total,eq]\ndef signs(d):\n    B=1<<d\n    labels=range(B)\n    masks=[sum(1<<x for x in labels if x&s==s) for s in range(B-1)]\n    answer=sum(1<<x for x in labels if x.bit_count()%2)\n    count=tries=extra=0\n    for side in combinations(range(1,B),B//2):\n        tries+=1;r=sum(1<<x for x in side)\n        if all(2*(r&m).bit_count()==m.bit_count() for m in masks):\n            count+=1\n            assert r==answer\n    assert count==1\n    for p in labels:\n        if p.bit_count()<2:continue\n        nonzero=False\n        other=(B-1)^p\n        for t in range(B):\n            if t&other!=t:continue\n            m=sum(1<<x for x in labels if (x&p).bit_count()%2 and x&t==t)\n            if 2*(answer&m).bit_count()!=m.bit_count():nonzero=True\n        assert nonzero;extra+=1\n    return [d,tries,count,extra]\ndef prime(x):\n    return x==2 or x>=3 and x%2 and all(x%i for i in range(3,isqrt(x)+1,2))\ndef table(N):\n    b=(3,5,7,11);rows=[];sign=[]\n    for S in range(1,16):\n        m=prod(p for i,p in enumerate(b) if S>>i&1)\n        for r in range(max(isqrt(N),N//(3*m))+1,2*N//(3*m)+1):\n            if prime(r) and prime(N-m*r):break\n        else:raise AssertionError([N,m])\n        x=m*r\n        assert N<3*x<2*N and x%2 and not prime(x) and prime(N-x) and r*r>N\n        rows.append(x);sign.append(1 if S.bit_count()%2 else -1)\n    assert sum(sign)==1 and len(set(rows))==15\n    hist=Counter()\n    for p in range(2,isqrt(N)+1):\n        if not prime(p):continue\n        t=p\n        while t<=N:\n            hist[sum(1<<i for i,x in enumerate(rows) if x%t==0)]+=1\n            t*=p\n    assert len(hist)==5 and hist[0]>0\n    n=sum(hist.values());counts=[]\n    for order in (1,2,3):\n        h=0\n        for seq in product(hist,repeat=order):\n            j=(1<<15)-1\n            for mask in seq:j&=mask\n            assert sum(s for i,s in enumerate(sign) if j>>i&1)==0\n            h+=prod(hist[q] for q in seq)\n        assert h==n**order;counts.append(h)\n    return [N,rows,counts]\ndef tails(d):\n    t=e/d**(d/(d-1))\n    values=[i*t*(1-log(i*t)) for i in range(1,d+1)]\n    assert 0<t<1<d*t<e and abs(values[0]-values[-1])<1e-12\n    assert min(values)>values[0]-1e-12\n    return [d,round(values[0],10)]\nprint(json.dumps(dict(support=[support(n,d) for n in (2,3,4) for d in range(2,n+2)],\n                      signs=[signs(d) for d in (2,3,4)],table=[table(2**k) for k in (23,24,25)],\n                      tails=[tails(d) for d in (2,3,4,5,10,30,100)])))",
+    "{\"support\":[[2,2,1,1],[2,3,0,0],[3,2,8,7],[3,3,1,1],[3,4,0,0],[4,2,1024,35],[4,3,16,15],[4,4,1,1],[4,5,0,0]],\"signs\":[[2,3,1,1],[3,35,1,4],[4,6435,1,11]],\"table\":[[8388608,[2796459,2796295,2798715,2796997,2798817,2796535,2803395,2797201,2798169,2801095,2801535,2807959,2796717,2809345,3346035],[943,889249,838561807]],[16777216,[5592459,5592635,5593515,5592503,5593539,5592545,5593245,5597933,5593269,5603015,5595315,5594897,5599209,5629085,5632935],[1248,1557504,1943764992]],[33554432,[11184933,11185045,11185665,11185489,11187393,11190655,11185755,11187121,11197659,11189695,11188155,11184943,11194953,11194645,11225445],[1660,2755600,4574296000]]],\"tails\":[[2,0.9420846927],[3,0.8620814724],[4,0.7913015567],[5,0.731418965],[10,0.5384638475],[30,0.2835261394],[100,0.1206987998]]}"
+  ],
+  "barriers": "下界使用 S44 的中心例外，未由此断言逐二幂下界。取全部幂列且 d≥3 时每个位置必有超根素数；此附加结论不扩到只有素列或 d=2 的表。仅计最短行数。",
+  "next_steps": [
+    "核零点不消、非常值线性切片、额外列的满频率矛盾、O 两尾改阈及 S44 应用时的公因子。",
+    "证据 10 存 check.py，python -I -B check.py 比较 11。6473 个符号候选，另三张二幂表各取十五行，以相同命中掩码合并读取全部一至三阶幂列元组。"
+  ],
+  "depends_on": [
+    "lemma-s179-fixed-support-packing-order",
+    "lemma-s44-dilated-primes-even-table"
+  ],
+  "derived_from": [
+    "lemma-s206-single-double-swap-nacre"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T23:03:32Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "codex-gb-2280e414a52b",
+      "decision": "accepted",
+      "note": "固定 d≥2，逐素或逐幂的差一整数证书最短 2^d−1 行，等号为全非空子集，允许同一标签的列重合。逐偶 M≤T≤C_dW，常数阶匹配下界限几乎全部偶中心，二幂可全落入例外。本卡独立收录。",
+      "reviewed_at": "2026-12-31T23:08:09Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "核切片与整数 Fourier 等号条件，回查 O §§3–5 和 S44 (4)，重算阶乘与两尾",
+      "evidence_summary": "补负空行后模二切片，等号非零字符均分。整数满频率排除额外异或列。高尾逐步损失≤3，dt<e。一次采样含跨组 (sk)! 排列，耗尽池代价 BL²/(Nσ)。d≥3 幂列时全积 o(N) 也需超根。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "codex-gb-2280e414a52b",
+    "decision": "accepted",
+    "note": "固定 d≥2，逐素或逐幂的差一整数证书最短 2^d−1 行，等号为全非空子集，允许同一标签的列重合。逐偶 M≤T≤C_dW，常数阶匹配下界限几乎全部偶中心，二幂可全落入例外。本卡独立收录。",
+    "reviewed_at": "2026-12-31T23:08:09Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "核切片与整数 Fourier 等号条件，回查 O §§3–5 和 S44 (4)，重算阶乘与两尾",
+    "evidence_summary": "补负空行后模二切片，等号非零字符均分。整数满频率排除额外异或列。高尾逐步损失≤3，dt<e。一次采样含跨组 (sk)! 排列，耗尽池代价 BL²/(Nσ)。d≥3 幂列时全积 o(N) 也需超根。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T23:03:32Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-minimal-moments-cube-order"
+}

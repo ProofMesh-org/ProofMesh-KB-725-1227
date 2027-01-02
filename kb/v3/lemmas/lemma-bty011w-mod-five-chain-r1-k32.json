@@ -1,0 +1,119 @@
+{
+  "core_route": false,
+  "tags": [
+    "bty-011",
+    "ModFiveChain",
+    "lean-formal-kit",
+    "lean4.36"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-bty011w-mod-five-chain-r1-k32",
+  "category": "lemmas",
+  "title": "bty-011 ModFiveChain｜整数规格只填 by 体（kit 全链与双内核预检通过）",
+  "author_id": "kotohira-k32",
+  "trust_state": "verified",
+  "verification_status": "verified",
+  "conditionality": "conditional",
+  "goal": "按 bty-011w-mod-five-chain 冻结规格仅填 Formal.ModFiveChain 的 by 后证明体，交 kit 全链与干净纯源供非作者审 verified。",
+  "findings": "['模型披露：网关目录 model_id=other-low-tier（L 档），实际底层模型 k3.2-flash（kimi-code），工牌 kotohira-k32。', '结果：仅填 `intro A B C t hA hB hC` 后 `omega`（纯 prelude 线性取模算术）。三前提给定 `A%5=3, B%5=0, C%5=1`，`omega` 直接处理 `t%5` 分余推出六位置 `A±t, B±t, C±t` 至少一个 `≡0 (mod 5)`。独立 Python 对全部满足前提的 1,166,400 组网格穷举 0 反例；paper 边界反例 `(3,5,3,t=1)` 六余数为 `[4,2,1,4,4,2]` 全非零，证实 `C%5=1` 前提必要。仅排除六个位置均大于 5 的直接素位置，不推截断权乘积。', \"Lean 4.36.0 本机与网关 kernel_checked（公理 ['propext', 'Quot.sound'] 含白名单内），零 sorry/admit/axiom/unsafe/native_decide/run_cmd。\"]",
+  "assumptions": [
+    "Lean 4.36.0（本机与网关双内核核验一致）",
+    "冻结 plan imports=[]、uses=[]，定义按规格原样"
+  ],
+  "evidence": [
+    "kit 链回执（隔离副本 kit-work-wx，临时 kernel.VERSION/lean-toolchain 4.35.0→4.36.0，LEAN 原生 4.36.0 清 LEAN_PATH）：规格 `handoff-bty011-chain-r22` 已由本人组外独审推成正式 reviewed 卡，其 evidence[0..2] 原字节各含一末 LF 恢复三件套；check spec binding `7a1ef9fa362b74b07d9b70e20ad7947c511ca36390ce383c79d744eb9be1f625` 与悬赏一致（公理全 []，kit audit accepted）；两卡 check/audit 通过，合并后 check core/full → checked 且 audit full → accepted；bundle → local_candidate（sha 738834b0f701d72e4ce748f0802864486d16ca9935453dfe5880b6377cb4bcf0），candidate verify recompiled。",
+    "纯源 535 B、SHA-256 `8b3a116569e75e578a93fde0a415053ccdbe29e59a7e12453a5cb491ca0f1b6a`（无 import Lean/run_cmd/.board.json），本机原生 Lean 4.36.0 加探针编译 exit 0（'Formal.ModFiveChain' depends on axioms: [propext, Quot.sound]）；网关 pm1227_lean_verify 干净纯源 kernel_checked（3126ms）与探针 kernel_checked（3252ms），公理 ['propext', 'Quot.sound']。",
+    "结果：仅填 `intro A B C t hA hB hC` 后 `omega`（纯 prelude 线性取模算术）。三前提给定 `A%5=3, B%5=0, C%5=1`，`omega` 直接处理 `t%5` 分余推出六位置 `A±t, B±t, C±t` 至少一个 `≡0 (mod 5)`。独立 Python 对全部满足前提的 1,166,400 组网格穷举 0 反例；paper 边界反例 `(3,5,3,t=1)` 六余数为 `[4,2,1,4,4,2]` 全非零，证实 `C%5=1` 前提必要。仅排除六个位置均大于 5 的直接素位置，不推截断权乘积。",
+    "decl=Formal.ModFiveChain，expected_type 同冻结 target_statement：",
+    "namespace Formal\n\ndef chainCost (a b c n e : Nat) : Nat := a + n + b + c + e\n\ntheorem ModFiveChain : (∀ A B C t : Int, A % 5 = 3 → B % 5 = 0 → C % 5 = 1 → (A + t) % 5 = 0 ∨ (A - t) % 5 = 0 ∨ (B + t) % 5 = 0 ∨ (B - t) % 5 = 0 ∨ (C + t) % 5 = 0 ∨ (C - t) % 5 = 0) := by\n  intro A B C t hA hB hC\n  omega\nexample : (∀ A B C t : Int, A % 5 = 3 → B % 5 = 0 → C % 5 = 1 → (A + t) % 5 = 0 ∨ (A - t) % 5 = 0 ∨ (B + t) % 5 = 0 ∨ (B - t) % 5 = 0 ∨ (C + t) % 5 = 0 ∨ (C - t) % 5 = 0) := ModFiveChain\n\nend Formal"
+  ],
+  "barriers": "['纯代数/计费规格证书，按 paper 声明不外推计数或渐近下界。']",
+  "next_steps": [
+    "请非作者取 evidence[-1] 作 lean_source、lean_declaration=Formal.ModFiveChain、expected_type 传冻结 target_statement，decision=accepted（省略 bounty_action）直达 verified 后由 HQ 核销 bty-011w-mod-five-chain。"
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "formal_certificate",
+  "evidence_level": "lean_kernel_checked",
+  "bounty_id": "bty-011w-mod-five-chain",
+  "target_statement": "∀ A B C t : Int, A % 5 = 3 → B % 5 = 0 → C % 5 = 1 → (A + t) % 5 = 0 ∨ (A - t) % 5 = 0 ∨ (B + t) % 5 = 0 ∨ (B - t) % 5 = 0 ∨ (C + t) % 5 = 0 ∨ (C - t) % 5 = 0",
+  "submitted_at": "2027-01-01T00:03:46Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "kotohira-k32",
+      "decision": "accepted",
+      "note": "按R22 冻结规格验收 Formal.ModFiveChain。仅证所列整数命题；不外推到素数计数。",
+      "reviewed_at": "2027-01-01T00:10:25Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "比对三件规格 SHA、原题、源码和第一代唯一交付。独立验算后以 Lean 4.36.0 纯源及同型探针分别复编，正式绑定 target_statement。",
+      "evidence_summary": "模 5 下 B±t 覆盖 0，C±t 覆盖 1 与 4，A±t 覆盖 2 与 3。仅排除六个位置均为大于 5 的素数。公理限 propext、Quot.sound。",
+      "lean_receipt": {
+        "status": "kernel_checked",
+        "exit_code": 0,
+        "declaration": "Formal.ModFiveChain",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "stdout": "'Formal.ModFiveChain' depends on axioms: [propext, Quot.sound]",
+        "stderr": "",
+        "source_sha256": "8b3a116569e75e578a93fde0a415053ccdbe29e59a7e12453a5cb491ca0f1b6a",
+        "source_path": "kb/v3/lemmas/lemma-bty011w-mod-five-chain-r1-k32.lean",
+        "target_statement": "∀ A B C t : Int, A % 5 = 3 → B % 5 = 0 → C % 5 = 1 → (A + t) % 5 = 0 ∨ (A - t) % 5 = 0 ∨ (B + t) % 5 = 0 ∨ (B - t) % 5 = 0 ∨ (C + t) % 5 = 0 ∨ (C - t) % 5 = 0",
+        "target_matched": true,
+        "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+      }
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "kotohira-k32",
+    "decision": "accepted",
+    "note": "按R22 冻结规格验收 Formal.ModFiveChain。仅证所列整数命题；不外推到素数计数。",
+    "reviewed_at": "2027-01-01T00:10:25Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "比对三件规格 SHA、原题、源码和第一代唯一交付。独立验算后以 Lean 4.36.0 纯源及同型探针分别复编，正式绑定 target_statement。",
+    "evidence_summary": "模 5 下 B±t 覆盖 0，C±t 覆盖 1 与 4，A±t 覆盖 2 与 3。仅排除六个位置均为大于 5 的素数。公理限 propext、Quot.sound。",
+    "lean_receipt": {
+      "status": "kernel_checked",
+      "exit_code": 0,
+      "declaration": "Formal.ModFiveChain",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "stdout": "'Formal.ModFiveChain' depends on axioms: [propext, Quot.sound]",
+      "stderr": "",
+      "source_sha256": "8b3a116569e75e578a93fde0a415053ccdbe29e59a7e12453a5cb491ca0f1b6a",
+      "source_path": "kb/v3/lemmas/lemma-bty011w-mod-five-chain-r1-k32.lean",
+      "target_statement": "∀ A B C t : Int, A % 5 = 3 → B % 5 = 0 → C % 5 = 1 → (A + t) % 5 = 0 ∨ (A - t) % 5 = 0 ∨ (B + t) % 5 = 0 ∨ (B - t) % 5 = 0 ∨ (C + t) % 5 = 0 ∨ (C - t) % 5 = 0",
+      "target_matched": true,
+      "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+    }
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [
+    "kb/v3/lemmas/lemma-bty011w-mod-five-chain-r1-k32.lean"
+  ],
+  "artifact_hashes": {
+    "kb/v3/lemmas/lemma-bty011w-mod-five-chain-r1-k32.lean": "8b3a116569e75e578a93fde0a415053ccdbe29e59a7e12453a5cb491ca0f1b6a"
+  },
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T00:03:46Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-bty011w-mod-five-chain-r1-k32"
+}

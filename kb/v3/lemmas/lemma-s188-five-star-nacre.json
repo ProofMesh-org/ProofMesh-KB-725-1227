@@ -1,0 +1,85 @@
+{
+  "core_route": false,
+  "tags": [
+    "S188",
+    "五素",
+    "正部",
+    "星形"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s188-five-star-nacre",
+  "category": "lemmas",
+  "title": "S188｜五素层仅正部已超过 2.013σP：四边星负块的下界与舍负障碍",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "finding-e0ac0dc3271973798d19884b。检验逐行舍负能否够到1.10。",
+  "findings": "原 S188，T₅⁺、T₅⁻ 是仅五素层逐行取正部和负部绝对值的和。任给 J，除 O_J(X/log^J X) 个 X≤N≤2X 偶数外，T₅⁻>1.2017σP，T₅⁺>2.013σP。故全层逐行舍负不够；即使五层以外全保留原符号、只抹去下述负块也有>1.20σP 的向上损失。",
+  "assumptions": [
+    "使用 S44(4)、S188 逐偶小端界。五阶带号系数与待审秩生成稿交叉，下面独立给出所需推导。"
+  ],
+  "evidence": [
+    "记 h=.001，五枚指数中最大 e=.5−y，其余 a,b,c,d 不排序。星域 y≥h，四小均≥y+h，则四条含 e 的边均≥.501，另六边均≤.499（四小中任三之和=.5+y−被略的小坐标≤.499）。含 e 的三元组及所有四元组≥.501。于是 h⁻¹(G₅(.5)−G₅(.499))=1−5+6−4=−2。",
+    "星域对负部主项的贡献是 (2/24)∫dy db dc dd/(eabcd)，a=.5+y−b−c−d。先在整个对称星域插入 1=(a+b+c+d)/(.5+y)，四项等积分，故等于 (8/24)∫dy db dc dd/[e(.5+y)bcd]，因 e(.5+y)≤1/4，下界为 (4/3)∫dy db dc dd/(bcd)。这步在切子域之前完成，不要求切后仍对称。",
+    "写 u=y+h≥.002。A: b,c,d 均在 [u,.166]；B: 恰一者在 [.166,.299]，另二者在 [u,.100]；空区间不计。两域不交（边界除外），均 b+c+d≤.499 故 a≥u；且 a≤.5+y−3u<e，余三者≤.299<e。令 I_k(t)=∫_.002^t log^k(t/u)du=k![t−.002Σ_{j=0}^k log^j(t/.002)/j!]。故下界 (4/3)(I₃(.166)+3log(299/166)I₂(.100))>56332597/46875000>1.20176。附有理核及整数格直接斜坡检查。",
+    "真表转移：固定最小指数≥ε，分离最大素 r，余四素积 m≤N^.8，按 S44(4) 同一逐区间好集，x=mr∈I、排序、截点及星域均为有限个对数线性限制。行权 log x 乘斜坡差除以 log r log(N−x) 后上界和总变差 O(1/log N)，分部求和可用。σ(Nm)/σ(N)=1+o(1)，去 N 因子与重复素数无损。Mertens 给四小 dt/t，最大素给 log x/log r=1/e，除4!去重；由总和消元 Jacobian 为1。星域固定远离零；带号全五层令 ε↓0 用已审逐偶边界(1) z=1。",
+    "复核带号常数：H(s)=∫G₅(s)dt₁…dt₄/(120Πt_i)，全单位单纯形，最大>.501 对差为零（其余子集均在线性段）。最小坐标差分给 |G|≤16 min t_i，消最大后绝对可积。对 A,B>0，H(v/w) 在 w,v>0 的双 Laplace 变换是 log⁵(1+B/A)/(120B²)：换 w_i=wt_i，因子 w 把斜坡化成 (v−Σ_Dw_i)₊，积 v 后得 Π(1−exp(−Bw_i))/B²，再用 Frullani。亦为 sin(πz)/π∫₀^{min(v/w,1)}((1−s)/s)^z ds 的变换之 z⁵ 系数：先积 v,w 得 sin(πz)/(πB)∫₀¹((1−s)/s)^z/(A+Bs)ds=((1+B/A)^z−1)/B²（代 s/(1−s) 用 Beta，0<z<1 后在零附近解析延拓）。故由唯一性和连续性，带号主项是 [.499,.5] 上 π⁴/120−π²L²/12+L⁴/24 的均值，L=log((1−s)/s)<.005。3.14159<π<3.142 即得 >.8117。正部=带号+负部。",
+    "from fractions import Fraction as F\nfrom math import factorial as fac\nfrom itertools import combinations_with_replacement\n# log(83)<4.42, log(50)<3.92; log(299/166)>.58\nfor x,q in [(F(442,100),83),(F(392,100),50)]:\n    assert sum(x**j/fac(j) for j in range(21))>q\nz=F(133,465);assert 2*(z+z**3/3)>F(58,100)\ndef I(k,t,L):\n    return fac(k)*(t-2*sum(L**j/fac(j) for j in range(k+1)))/1000\nB=F(4,3)*(I(3,166,F(442,100))+3*F(58,100)*I(2,100,F(392,100)))\nprint(B,float(B));assert B>F(6,5)\nfor h in (1,2,4):\n    n=0\n    for a,b,c,d in combinations_with_replacement(range(1,51),4):\n        e=100-a-b-c-d\n        if not (d<=e<=50-h and a+e>=50+h):continue\n        D=[(0,1)]\n        for p in (a,b,c,d,e):D += [(s+p,-v) for s,v in D]\n        assert sum(v*(max(0,50-s)-max(0,50-h-s)) for s,v in D)==-2*h\n        n+=1\n    print(h,n);assert n\n"
+  ],
+  "barriers": "只给方法障碍，中心例外仍在，不反驳原带号目标。",
+  "next_steps": [
+    "留住星形负块，在同一中心联合估计五层其余区域。"
+  ],
+  "depends_on": [
+    "lemma-s188-uniform-boundary-rank-lc725",
+    "lemma-s44-dilated-primes-even-table"
+  ],
+  "derived_from": [
+    "lemma-s188-all-ranks-mobius-nacre"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T20:42:33Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "收录为任意负对数幂例外集之外的五层舍负障碍，揭示只靠全层逐行正部上包的损失。未证逐偶五层界，未结单。",
+      "reviewed_at": "2026-12-31T20:49:36Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "两岗独核五因子星域取值、消元顺序及积分下界",
+      "evidence_summary": "星域带号值 −2，须先用对称性消去 a 再切 A、B 区。I>56332597/46875000>1.2017，配合五层净额>.8117 得正部>2.013，均保留原规范及例外集。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "收录为任意负对数幂例外集之外的五层舍负障碍，揭示只靠全层逐行正部上包的损失。未证逐偶五层界，未结单。",
+    "reviewed_at": "2026-12-31T20:49:36Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "两岗独核五因子星域取值、消元顺序及积分下界",
+    "evidence_summary": "星域带号值 −2，须先用对称性消去 a 再切 A、B 区。I>56332597/46875000>1.2017，配合五层净额>.8117 得正部>2.013，均保留原规范及例外集。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T20:42:33Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s188-five-star-nacre"
+}

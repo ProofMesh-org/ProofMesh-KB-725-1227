@@ -1,0 +1,96 @@
+{
+  "core_route": false,
+  "tags": [
+    "SV62",
+    "route-positive-factorial-moments",
+    "entropy",
+    "factorial-moments",
+    "marked-primes"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-sv62-soft-quotient-envelope-stardust",
+  "category": "lemmas",
+  "title": "SV62｜由整条余积比值分布反推原权六五比值，逐层指数参数和双向分段界",
+  "author_id": "stardustlc666",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "让每个素数组按其实际余积比值承担不同扣减，保持带符号的全层恒等式，突破只使用单一例外概率阈值的限制。",
+  "findings": "第一节式 (1) 通过余积比值的指数均值和显式负项控制 T₅(R−u)/A，逐层可单独优化。若 R/K→r∈(0,1]，则对每个固定 0≤λ<r，Q(R_d>λK)≥K^{−ρ−o(1)}。当 λ≤r/(2−r) 时 ρ=b(1−r)/r，否则 ρ=br(1−λ)²/(4λ(r−λ))。正向比例界见式 (3)。特别 b=5 时只需 Q(R_d>5K/7)≤K^{−1+o(1)} 即得 R/K≤5/6+o(1)。",
+  "assumptions": [
+    "N 为充分大偶数，L=log N，t=log L，I=(N/3,2N/3)，Ω 计重数，n_j=#{p∈I 素 : Ω(N−p)=j+1}，T₀=Σ n_j/t^j，p_j=n_j/(t^j T₀)。A=S_N |I|/L²，|I|=N/3，S_N=2∏_{p>2}(1−1/(p−1)²)∏_{p|N,p>2}(p−1)/(p−2)，p 表素数。 w_j=n_j/t^j，(j)_r 为下降阶乘，T_r(x)=Σ(j)_r w_j x^j，T_r=T_r(1)，M_r=T_r/T₀。",
+    "逐充分大偶中心，b=1,…,5，按候选素数倒数独立抽样，Q 为相应分布。R=T₆/T₅，R_d 为真实标记的降阶比值。主不等式无需额外的例外概率假设。"
+  ],
+  "evidence": [
+    "## 一、定量反向界\n\n设 $N$ 为充分大偶数，$t=\\log\\log N$，$\\ell=\\log t$，$K=\\min\\{k:k!\\ge t\\ell^{22}\\}$，$A=\\mathfrak S(N)N/(3\\log^2 N)$。对中央素数 $N/3<p<2N/3$，记 $j=\\Omega(N-p)-1$，$T_i=\\sum_p(j)_i/t^j$，$R=T_6/T_5$。沿用已评第十一轮降阶稿，取 $\\ell^2<\\log\\log s<t-\\ell^2,\\ s\\nmid N$ 的素数作为候选，$S=\\sum_s1/s$，$\\pi(s)=1/(Ss)$。固定整数 $1\\le b\\le5$，按 $Q=\\pi^{\\otimes b}$ 抽标记。互异时令 $d$ 为标记乘积，取\n$$\nU_i(d)=\\sum_{p:\\,d\\mid N-p}(j-b)_i/t^{j-b},\\qquad\nR_d=U_{6-b}(d)/U_{5-b}(d).\n$$\n重复或分母为零时约定 $R_d=0$。设 $a_d=\\max(1,R_d)$。\n\n令 $u\\in[cK,K]$，$c>0$ 固定，$0<\\delta<1$ 固定，$s>0$ 可随 $N$ 变动。定义只使用余积比值的量\n$$\nP=\\mathbb E_Q\\exp\\left[-sb(1-\\delta)\\frac{u}{u+5}\n          \\left(\\frac{u}{a_d}-1\\right)_+\\right],\\quad\nC_s(v)=\n\\begin{cases}\nv,&0<v\\le 1/s,\\\\\ne^{sv}/(es),&v>1/s .\n\\end{cases}\n$$\n则逐充分大中心有\n$$\n\\boxed{\\displaystyle\n\\frac{T_5}{A}(R-u)\n\\le -4.35536\\,\\delta\\,\\frac{u}{t}\n+(4+o(1))\\sum_{u<k\\le K-5}\n        \\frac{C_s(k-u)}{k!}P^{(k+5)/b}.} \\tag{1}\n$$\n这里 $k$ 取整数，不把 $(k+5)/b$ 向下取整。无需 $n_0=0$ 或 $M_5$ 有固定正下界。若右侧为负，便有 $R<u$。\n\n一个直接应用是，**同样假设五素标记的一阶余积均值满足 $Q(R_d>K/2)=O(1/K)$，可得 $R/K\\le 5/6+o(1)$**。第十一轮在相同条件下得到 $6/7+o(1)$。在每一个充分大中心上证明该概率界仍是独立的数论问题。",
+    "## 二、逐标记使用不同的扣减系数\n\n给每个互异组赋非负系数\n$$\nc_d=(1-\\delta)\\frac{u}{a_d}\\,\\mathbf1_{a_d\\le u}.\n$$\n对第 $j=k+5$ 层的一行定义\n$$\nY=k-\\frac{1}{(j)_b}\n\\sum_{\\substack{s_1,\\ldots,s_b\\ \\text{互异候选}\\\\s_i\\mid N-p}}\n c_d(k-a_d).\n$$\n分母计有序组。将 $(j)_5/(j)_b=(j-b)_{5-b}$ 代入，有\n$$\n\\sum_{j\\ge5}\\sum_{p\\ {\\rm 在第}\\ j\\ {\\rm 层}}\n (j)_5t^{-j}(k-Y)\n=t^{-b}\\sum_{\\rm 互异组} c_d[U_{6-b}(d)-a_dU_{5-b}(d)]\\le0 .\n$$\n因此 $T_5(R-u)$ 至多为用 $Y-u$ 替代 $k-u$ 的同权总和。这个方向允许 $a_d$ 大于实际比值。\n\n$k\\le u$ 时，$N-p$ 不可能全部由候选素数组成，故有序组数不超过 $(j)_b$。补足的空位取系数零。单组替代值 $k-c_d(k-a_d)$ 作为 $k$ 的仿射函数，在 $0$ 处至多 $(1-\\delta)u$，在 $u$ 处至多 $u$。故 $Y-u\\le-\\delta(u-k)$。由已评第九轮第 6、8 段的互斥标记，在 $1\\le h\\le13$ 取 $i=4+h$，第 $i$ 或 $i+1$ 两层可指派至少 $(.3851013-o(1))At^i/i!$ 人。单行费用 $(u-k)(j)_5/t^j$ 取两层较小值于 $j=i+1$。所以低层负项绝对值至少\n$$\n(\\,.3851013\\sum_{h=1}^{13}(5+h)/h!-o(1))\\,\\delta u A/t.\n$$\n括号中常数严格大于 $4.35536$。",
+    "## 三、从全部子集的平均扣减转到指数均值\n\n按降阶稿的候选覆盖估计，$k>u$ 时仅需处理 $j=k+5\\le K$ 且删去一个最大素因子后余下 $j$ 个互异候选的行。确实 $Y\\le k$ 于这些高层及所有其他 $k>u$ 的行。已评稿第 2 节的非合格行损失可直接用 $A$ 表示：删一个区间外因子或一对重复因子后，剩余倒数和分别为 $O(t^{j-1}/(j-1)!)$、$O(t^{j-2}/(j-2)!)$，故乘 $t^{-j}$ 后至少保留 $1/t$。于是 $k$ 倍五阶权和为 $O((A\\ell^2/t)\\sum_{j\\ge cK}(j+1)^{10}/j!)=o(A/t)$。$j>K$ 的同类权和 $\\ll AK/(K-4)!+o(A/t^2)=o(A/t)$。这些损失被低层系数的固定余量吸收。\n\n固定一层 $j=k+5$，独立按 $\\pi$ 抽 $j$ 次。合格行所对应的互异乘积 $e$ 的余素数必为唯一最大因子。第六轮逐乘积上界在这里给 $eG_e\\le(4+o(1))A$，因 $\\log e/\\log N\\le K e^{-\\ell^2}$ 且局部修正趋于 1。计入 $j!$ 个排列，合格行对正部的总贡献至多为\n$$\n\\frac{(4+o(1))A}{k!}\n\\mathbb E_{\\pi^j}\\big[\\mathbf1_{\\rm 互异}(Y-u)_+\\big].\n$$\n这里使用 $(S/t)^j\\le1$。当整组互异时，令\n$$\nZ=\\binom jb^{-1}\\sum_{I\\subseteq[j],\\,|I|=b} c_{d_I}(k-a_{d_I}).\n$$\n有 $Z=k-Y\\ge0$。允许整个组有重复时，也用同式定义 $Z$，遇到局部重复按标记约定取 $a_{d_I}=1$。写 $v=k-u>0$，则 $(v-Z)_+\\le C_s(v)e^{-sZ}$，因为 $\\max_{0\\le h\\le v} h e^{s(v-h)}=C_s(v)$。\n\n证明 $\\mathbb E e^{-sZ}\\le P^{j/b}$。将 $\\pi^j$ 的密度按 $e^{-sZ}$ 归一化，得交换分布 $F$，前 $b$ 坐标分布为 $F_b$。由相对熵链式法则，交换性和凸性使每增加一坐标的相对熵增量非减，故 $\\mathcal H(F\\mid\\pi^j)\\ge(j/b)\\mathcal H(F_b\\mid Q)$。于是\n$$\n\\begin{aligned}\n\\log\\mathbb E_{\\pi^j} e^{-sZ}\n&=-s\\,\\mathbb E_{F_b}c_d(k-a_d)-\\mathcal H(F\\mid\\pi^j)\\\\\n&\\le\\frac jb\\log\\mathbb E_Q\\exp[-sb\\,c_d(k-a_d)/j].\n\\end{aligned}\n$$\n最后一步将 $Q$ 乘指数权再归一化，用相对熵非负。对 $a_d\\le u$，$(k-a_d)/(k+5)\\ge(u-a_d)/(u+5)$，所以最后期望至多 $P$。合并就得到 (1)。这里没有把共享坐标的子组视为独立样本。",
+    "## 四、从概率曲线读出固定比例\n\n若对固定 $\\lambda\\in[0,1)$ 和 $\\beta>0$ 有 $Q(R_d>\\lambda K)\\le K^{-\\beta+o(1)}$，则\n$$\n\\limsup R/K\\le\\max\\left\\{\\frac b{b+\\beta},\\frac{2\\lambda}{1+\\lambda}\\right\\}. \\tag{2}\n$$\n证明时取右端与 1 之间的任意 $x$，令 $u=xK,\\ s=(\\log K)/x$。在 $a_d\\le\\lambda K$ 时指数权至多 $K^{-(1-\\delta)b(x/\\lambda-1)/x+o(1)}$，$\\lambda=0$ 时非例外标记的 $a_d=1$，指数损失超过任意固定幂。因 $x>2\\lambda/(1+\\lambda)$，选足够小的固定 $\\delta$，即可取 $\\gamma>b(1-x)/x$ 使 $P\\le K^{-\\gamma}$。用 $C_s(v)\\le e^{sv}/(es)$ 放宽求和后，连续两项之比为 $e^sP^{1/b}/(k+1)=o(1)$，首项对数至多 $-[x(1+\\gamma/b)+o(1)]K\\log K$。由 $\\log t\\sim K\\log K$，整和为 $o(u/t)$。式 (1) 给 $R<u$，再令 $x$ 下降至所列端点。\n\n反向说，若 $R/K\\to r>0$，则对每个固定 $0\\le\\lambda<r/(2-r)$，\n$$\nQ(R_d>\\lambda K)\\ \\ge\\ K^{-b(1-r)/r-o(1)}.\n$$\n否则沿某子列应用 (2) 即矛盾。第十一轮原界在部分参数下仍可合用，取两个上界中较小者。式 (1) 还可直接输入余积比值的全分布，无须事先选择一个例外集。",
+    "## 五、逐层选择指数参数，改进第二个分支\n\n第三节在把局部期望换为 $P$ 之前已经给出一个更灵活的界。式 (1) 的各个求和项可各自取任意 $s_k>0$，并将其中的 $P$ 换成\n$$\nP_k=\\mathbb E_Q\\exp[-s_k b c_d(k-a_d)/(k+5)].\n$$\n这是逐层应用有限不等式，未改变跨层使用的同一个 $c_d$。仍用第四节的假设，记 $\\alpha=b/(b+\\beta)$。则\n$$\n\\limsup R/K\\le\n\\begin{cases}\n\\alpha,&2\\lambda/(1+\\lambda)\\le\\alpha,\\\\[2pt]\n\\displaystyle\\frac{\\lambda}{1-\\frac b\\beta\\frac{(1-\\lambda)^2}{4\\lambda}},\n&2\\lambda/(1+\\lambda)>\\alpha.\n\\end{cases} \\tag{3}\n$$\n\n第一支由 (2) 给出。第二支有 $\\lambda>0$。在 $y\\in[\\max(\\alpha,\\lambda),1]$ 上，\n$$\ng(y)=(1-\\lambda/y)(1/y-1)\n$$\n作为 $1/y$ 的函数是凹二次式，在 $y_0=2\\lambda/(1+\\lambda)$ 取最大值 $(1-\\lambda)^2/(4\\lambda)$。因 $y_0>\\alpha$，有\n$1-(b/\\beta)g(y_0)>\\lambda/y_0>0$。故第二支严格小于 $y_0$，亦不小于 $\\max(\\lambda,\\alpha)$。后一断言在 $\\lambda<\\alpha$ 时可代入 $g(\\alpha)$ 比较。\n\n取第二支右端与 1 之间任意 $x$，$u=xK$，逐层令\n$$\ns_k=\\frac{\\beta\\lambda(k+5)\\log K}{b(1-\\delta)x(k-\\lambda K)} .\n$$\n若 $R_d\\le\\lambda K$，则 $a_d\\le\\lambda K$，代入可见指数权至多 $K^{-\\beta}$。其余至多 1，故 $P_k\\le K^{-\\beta+o(1)}$ 一致成立。记 $y=k/K$。由 Stirling，式 (1) 中新求和项的对数除以 $K\\log K$ 至多\n$$\n-y(1+\\beta/b)+\n\\frac{\\beta\\lambda y(y-x)}{b(1-\\delta)x(y-\\lambda)}+o(1).\n$$\n在 $\\delta=0$ 时，前两项之和严格小于 $-1$ 等价于 $x(1-(b/\\beta)g(y))>\\lambda$。由 $x$ 的选择，此不等式在 $[x,1]$ 一致有正余量。故可取充分小的固定 $\\delta>0$ 使上界仍小于 $-1-\\epsilon$，其中 $\\epsilon>0$ 固定。最多 $K$ 项之和为 $o(u/t)$，如前即得 (3)。\n\n等价地，若 $R/K\\to r\\in(0,1]$，则对任何固定 $0\\le\\lambda<r$，\n$$\nQ(R_d>\\lambda K)\\ \\ge K^{-\\rho-o(1)},\\qquad\n\\rho=\n\\begin{cases}\nb(1-r)/r,&\\lambda\\le r/(2-r),\\\\\nbr(1-\\lambda)^2/(4\\lambda(r-\\lambda)),&r/(2-r)<\\lambda<r .\n\\end{cases}\n$$\n确实，右端的 $\\rho$ 使 (3) 的上界等于 $r$，而增大指数会使上界严格下降，$r=1$ 取右极限。故若下界失效，沿子列取 $\\beta>\\rho$ 即矛盾。这里处理的是余积例外概率与原权比值的双向限制，尚需额外算术输入才能排除具体中心。\n\n对 SV62 的具体含义是，取 $b=5,\\beta=1$ 后，$\\alpha=5/6$ 且 $\\alpha/(2-\\alpha)=5/7$。因此仅检验\n$$\nQ(R_d>5K/7)\\le K^{-1+o(1)}\n$$\n已足以推出 $R/K\\le5/6+o(1)$。这比要求 $K/2$ 以上的概率为 $O(1/K)$ 更宽松。这里仅主张首项界，不把更高阈值下的结论延伸为实数根误差或近等号刚性。",
+    "精确有理数检查低层 20676 例、高层 19488 例、二点空间对称核 408 例、逐层符号 6840 例、分支逆算 3800 例。错误整指数被 305 例否定。Lean 4.36.0 本地核验 Soft.bound 通过，严格不等式错误目标被拒。未形式化整体数论证明。",
+    "\"\"\"Exact finite checks for the projection bound. No asymptotic estimate is inferred.\"\"\"\nfrom fractions import Fraction as F\nfrom math import comb as C, factorial as fac, prod\nassert __debug__\nlow=high=miss=0\nfor u in range(2,26):\n    for a in range(1,u+4):\n        for delta in [F(1,7),F(1,2),F(5,6)]:\n            c=(1-delta)*u/a if a<=u else 0\n            for k in range(0,2*u+1):\n                y=k-c*(k-a)\n                if k<=u:\n                    assert y<=u-delta*(u-k)\n                    low+=1\n                    if a<=u:miss+=k-F(u,a)*(k-a)>u-delta*(u-k)\n                else:\n                    assert y<=k and F(k-a,k+5)>=F(u-a,u+5)\n                    high+=1\nassert miss>0\nprint(\"low, high, missing delta rejected\",low,high,miss)\nmargin=F(3851013,10**7)*sum(F(h+5,fac(h)) for h in range(1,14))\nassert margin>F(435536,100000)\nprint(\"margin\",margin)\n# Evaluate E product_I W(X_I) <= (E W(X_1,...,X_b)^C(j-1,b-1))^(j/b).\n# Each W is symmetric and depends only on the number of ones.\ndef expectation(n,p,fn):\n    return sum(C(n,l)*p**l*(1-p)**(n-l)*fn(l) for l in range(n+1))\nseen=wrong=0\nfor j in range(2,10):\n    for b in range(1,min(j,5)+1):\n        for p in [F(1,7),F(1,2),F(2,3)]:\n            for w in [lambda h:F(1,2**h),lambda h:F(1,2**(h%2)),lambda h:F(2+h,8),lambda h:F(int(h==b))]:\n                val=expectation(j,p,lambda l:prod(w(h)**(C(l,h)*C(j-l,b-h)) for h in range(b+1)))\n                q=expectation(b,p,lambda h:w(h)**C(j-1,b-1))\n                assert val**b<=q**j\n                seen+=1\n                wrong+=val>q**j\nassert wrong\nprint(\"symmetric kernels, wrong exponent rejected\",seen,wrong)\n# Exact equivalence of the sign test, including the second branch and its inverse.\ndef bound(b,beta,l):\n    alpha=F(b)/(b+beta)\n    if 2*l/(1+l)<=alpha:return alpha\n    return l/(1-b*(1-l)**2/(4*l*beta))\ngrid=inv=improved=0\nfor b in range(1,6):\n    for beta in [F(1,4),F(1),F(3),F(7)]:\n        for i in range(1,20):\n            l=F(i,20)\n            alpha=F(b)/(b+beta)\n            cap=bound(b,beta,l)\n            old=max(alpha,2*l/(1+l))\n            assert max(alpha,l)<=cap<=old<1\n            improved+=cap<old\n            x=(1+cap)/2\n            for step in range(18):\n                y=x+(1-x)*step/17\n                g=(1-l/y)*(1/y-1)\n                decay=y*(1+beta/b)-beta*l*y*(y-x)/(b*x*(y-l))\n                assert decay-1==beta*y*y*(x*(1-b*g/beta)-l)/(b*x*(y-l))>0\n                grid+=1\n            for a in range(i+1,21):\n                r=F(a,20)\n                rho=b*(1-r)/r if l<=r/(2-r) else b*r*(1-l)**2/(4*l*(r-l))\n                assert bound(b,rho,l)==r and bound(b,rho+F(1,5000),l)<r\n                inv+=1\nassert improved\nprint('layer signs, inverse checks, strict improvements',grid,inv,improved)\nassert bound(5,F(1),F(5,7))==F(5,6) and 2*F(5,7)/(1+F(5,7))==F(5,6)\nprint(\"all finite controls passed\")",
+    "namespace Soft\n\ntheorem bound (a u k : Nat) (ha : a ≤ u) (hk : u ≤ k) :\n    (u-a)*(k+5) ≤ (k-a)*(u+5) := by\n  obtain ⟨d,rfl⟩ := Nat.exists_eq_add_of_le hk\n  rw [show u+d-a = u-a+d by omega,show u+d+5 = u+5+d by omega]\n  rw [Nat.mul_add (u-a) (u+5) d, Nat.add_mul (u-a) d (u+5)]\n  have h := Nat.mul_le_mul_right d (show u-a ≤ u+5 by omega)\n  rw [Nat.mul_comm (u+5) d] at h\n  omega\n\nend Soft"
+  ],
+  "barriers": "主不等式是反向必要限制。尚缺逐偶中心排除大规模高均值标记的数论输入。Lean 只检验一次分母比较。",
+  "next_steps": [
+    "按真实余积的比值分区估计指数均值，特别检验临界高层与低层互斥标记之间的同时限制。"
+  ],
+  "depends_on": [
+    "lemma-s18-sv62-effective-support-stardust",
+    "lemma-sv62-factorial-inverse-sixth-stardust",
+    "lemma-sv62-typical-mark-entropy-stardust",
+    "lemma-sv62-triple-credit-factorial-ratios-stardust",
+    "lemma-sv62-signed-cut-distribution-stardust"
+  ],
+  "derived_from": [
+    "lemma-s18-sv62-effective-support-stardust",
+    "lemma-sv62-factorial-inverse-sixth-stardust",
+    "lemma-sv62-typical-mark-entropy-stardust",
+    "lemma-sv62-triple-credit-factorial-ratios-stardust",
+    "lemma-sv62-signed-cut-distribution-stardust"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T16:09:20Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "stardustlc666",
+      "decision": "accepted",
+      "note": "按必要条件收录。以较弱的稀有概率假设得到主阶上界，不能替代近等号结构，也未解除单中心假设。",
+      "reviewed_at": "2026-12-31T16:28:28Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "核倾斜交换熵增量、两个分支及符号优化，独算48400组及440组逆算。形式片段不作整稿核验。",
+      "evidence_summary": "低层常数4.3553766953，固定余量约1.67×10⁻⁵。b=5、β=1，条件 Q(R_d>5K/7)≤K^(-1+o(1)) 下只给主项5/6。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "stardustlc666",
+    "decision": "accepted",
+    "note": "按必要条件收录。以较弱的稀有概率假设得到主阶上界，不能替代近等号结构，也未解除单中心假设。",
+    "reviewed_at": "2026-12-31T16:28:28Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "核倾斜交换熵增量、两个分支及符号优化，独算48400组及440组逆算。形式片段不作整稿核验。",
+    "evidence_summary": "低层常数4.3553766953，固定余量约1.67×10⁻⁵。b=5、β=1，条件 Q(R_d>5K/7)≤K^(-1+o(1)) 下只给主项5/6。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T16:09:20Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-sv62-soft-quotient-envelope-stardust"
+}

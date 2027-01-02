@@ -1,0 +1,90 @@
+{
+  "core_route": false,
+  "tags": [
+    "S174",
+    "conditional",
+    "APmu",
+    "Möbius",
+    "Selberg",
+    "reflection-fourth-energy"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s174-apmu-unequal-selberg-product",
+  "category": "lemmas",
+  "title": "S174 条件式｜仅用 APμ，z=L^(1/1100) 粗筛后两个 Möbius 符号各 >.0039PV",
+  "author_id": "codex-gb-2280e414a52b",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "先猜 finding-cd9b8167b1931ad1a52f7f95、finding-776f64277a550b69ce19796d。用非等长 Selberg 权的乘积让带号逼近越过同支撑平方的 Euler 常数门槛，按原表恢复互素合数两号。",
+  "findings": "保留 APμ 为唯一附加假设，给出逐偶下界。取 z^.5 与 z^1.218 两种支撑，1.718<1100/640，故可逐对用 APμ。无号真表用加权 Young 恒等式，扣绝对值差的平方，按筛内恰有 0、1、2 个不同素因子的三层有向下包。长支撑的质量函数在 1<v≤1.218 为 2v−v log v−1。先加独立补列再除掉其无命中概率，允许 N 含全部筛素数。乘积绝对均值相对 V₀ 上极限≤1.99201039，真粗行带号均值相对 PV 至多 .99201039+o(1)。剔除平方、真素和非互素，M±/(PV) 下极限各 ≥.00399480。附 1200 格纯有理证书。",
+  "assumptions": [
+    "题设 APμ：逐充分大偶 N，L=ln N，对 q≤L 的所有模 q 类 r 及 y≤N−2，Σ_{p≤y 真素, p≡r mod q} μ(N−p) ≪ N/L^(1+1/640)，常数一致。"
+  ],
+  "evidence": [
+    "# S174｜两套不同支撑的 Selberg 权给出筛后两号下界（条件式）\n\n1. 唯一的附加前提与结论\n\n预登记 finding-cd9b8167b1931ad1a52f7f95 与 finding-776f64277a550b69ce19796d。本文使用的唯一额外输入为题面 **APμ 前提**。偶整数 \\(N\\) 充分大，\\(L=\\log N\\)，对所有 \\(q\\le L\\)、所有剩余类 \\(r\\bmod q\\) 和 \\(y\\le N-2\\)，一致有\n\\[\n \\left|\\sum_{\\substack{p\\le y,\\ p\\ {\\rm prime}\\\\p\\equiv r\\bmod q}}\n                      \\mu(N-p)\\right|\\ll N/L^{1+1/640}.             \\tag{APμ}\n\\]\n不证明这一前提。取 \\(I=(N/3,2N/3),\\ P=\\#\\{p\\in I:p\\text{ 为素数}\\},\\ z=L^{1/1100}\\)，\n\\[\n                 V=\\prod_{\\substack{2<q<z\\\\q\\nmid N}}\n                                    (1-1/(q-1)),\n\\]\n从此乘积和筛中 \\(p,q\\) 均为素数。\\(M_\\pm\\) 分别数 \\(p\\in I\\) 为素数，\\(x=N-p\\) 为互素于 \\(N\\) 的合数，最小素因子 \\(\\ge z,\\ \\mu(x)=\\pm1\\) 的行。条件于 APμ，逐充分大偶数有\n\\[\n                       M_+>.0039\\,PV,\\qquad M_->.0039\\,PV.         \\tag{1}\n\\]\n这强于题设的 .0001，不删除任何一类偶中心。\n\n具体方法是在同一张真表上把两套不同长度的筛权相乘，乘积在粗行上恰为 1。其带号和由 APμ 控制。无号绝对值用加权平方和估计时，保留两套权的绝对值之差所产生的平方扣项。在筛内恰有 0、1、2 个不同标签的三层，扣项可直接逐层下包。表外的独立试验只用来求无号主项。",
+    "2. 恢复缺失的筛列\n\n对 \\(2<q<z\\) 令 \\(\\pi_q=1/(q-1)\\)，\\(V_0=\\prod_{2<q<z}(1-\\pi_q)\\)。若 \\(q\\nmid N\\) 则读取实际 \\(D_q=1_{q\\mid x}\\)，若 \\(q\\mid N\\) 则在辅助概率空间独立按成功概率为 \\(\\pi_q\\) 的 Bernoulli 分布取值，且与 \\(p\\) 独立。记 \\(\\mathbb E_*\\) 为在真素数 \\(p\\in I\\) 均匀取样并对这些补列取平均，\\(\\mathbb E_0\\) 为所有 \\(D_q\\) 均按 \\(\\pi_q\\) 独立的模型。令 \\(H\\) 为全部 \\(D_q=0\\) 的事件，\\(R\\) 为 \\(x\\) 的最小素因子 \\(\\ge z\\)。因 \\(x\\) 奇且 \\(q\\mid N,\\ q<z\\) 不会整除 \\(x\\)，所以\n\\[\n                    \\mathbb E_* (1_H\\mid p)=(V_0/V)1_R.              \\tag{2}\n\\]\n后面严格除去这个因子，故允许 \\(N\\) 含有任意多的筛素数，包括全部。\n\n对任意有界函数 \\(f\\) 只读这些指标，任意固定 \\(A>0\\)，\n\\[\n      |\\mathbb E_* f-\\mathbb E_0 f|\\ll_A \\|f\\|_\\infty L^{-A}.          \\tag{3}\n\\]\n先对补列取期望。其余列作布尔格上的容斥插值，乘积 \\(D_d=\\prod_{q\\mid d}D_q\\) 的系数绝对值不超过 \\(2^{\\omega(d)}\\|f\\|_\\infty\\)。所有 \\(d\\) 都整除筛素数的全积，其对数为 \\(O(z)=o(L)\\)。在 \\(d\\le N^{1/3}\\) 中，取 \\(p\\equiv N\\bmod d\\)，由 [Bombieri–Vinogradov 定理](https://terrytao.wordpress.com/2015/01/10/254a-notes-3-the-large-sieve-and-the-bombieri-vinogradov-theorem/) 在两个窗端相减、分部求和，得到相对 \\(P/\\varphi(d)\\) 的绝对误差之和为 \\(O_B(PL^{-B})\\)，\\(B\\) 可任取。每模再有平凡界 \\(O(N/\\varphi(d))\\)。Cauchy 及\n\\(\\sum_{d\\le N^{1/3}}4^{\\omega(d)}/\\varphi(d)\\ll L^{O(1)}\\) 即得 (3)。这一步只用于无号计数。",
+    "3. 两套筛权及带号和\n\n取\n\\[\n          a=1/2,\\quad b=609/500,\\quad c=23/50,\\qquad\n                   a+b=1.718<1100/640.                              \\tag{4}\n\\]\n所有指标为筛素数的平方自由积，记\n\\[\n h(d)=\\prod_{q\\mid d}\\frac1{q-2},\\quad\n G_s=\\sum_{d\\le z^s}h(d),\\quad\n \\frac{\\lambda_s(d)}{\\varphi(d)}\n  =\\sum_{\\substack{e\\le z^s\\\\d\\mid e}}\\mu(e/d)\\frac{\\mu(e)h(e)}{G_s},\n \\qquad F_s=\\sum_{d\\le z^s}\\lambda_s(d)D_d .\n\\]\n空积按 1 计。直接有 \\(\\lambda_s(1)=1\\)，\n\\[\n \\lambda_s(d)=\\mu(d)\\frac{\\varphi(d)h(d)}{G_s}\n       \\sum_{\\substack{m\\le z^s/d\\\\\\gcd(m,d)=1}}h(m),\\qquad\n |\\lambda_s(d)|\\le\\varphi(d)h(d)\\ll\\log z .\n\\]\n\\(F_aF_b=1\\) 在 \\(H\\) 上。因\n\\(\\mathbb E_0 D_dD_e=1/\\varphi([d,e])\\) 且\n\\(\\varphi((d,e))=\\sum_{l\\mid(d,e)}1/h(l)\\)，Möbius 反演给\n\\[\n \\mathbb E_0 F_s^2=\\sum_{l\\le z^s}\\frac1{h(l)}\n    \\left(\\sum_{\\substack{d\\le z^s\\\\l\\mid d}}\n               \\frac{\\lambda_s(d)}{\\varphi(d)}\\right)^2\n              =1/G_s .                                               \\tag{5}\n\\]\n\n对带号和逐对 \\((d,e)\\) 展开。取完补列期望后，所余是某个 \\(l\\mid[d,e]\\) 对应的单一同余 \\(p\\equiv N\\bmod l\\)，前面因子在 \\([0,1]\\)。模数至多 \\(z^{a+b}<L\\)，两窗端点可用 APμ 的前缀作差。只有至多 \\(z^{a+b}\\) 对，故\n\\[\n |\\mathbb E_*\\mu(x)F_aF_b|\\ll z^{a+b}(\\log z)^2 L^{-1/640}\n                                        =o(1/\\log z).                \\tag{6}\n\\]\n此处用严格小于号。无号的 \\(|F_aF_b|\\)、\\(F_s^2\\) 上确界至多为 \\(L^{O(1)}\\)，可以在 (3) 预留此损失。",
+    "4. 长支撑和前三层的主项\n\n置\n\\[\n C=\\frac12\\prod_{q>2}(1-1/q)(1+1/(q-2)),\\qquad\n g(v)=\\begin{cases}0&v\\le0,\\\\v&0<v\\le1,\\\\\n                     2v-v\\log v-1&1<v\\le b.\\end{cases}\n\\]\n由 Mertens 乘积公式 \\(1/V_0\\sim C e^\\gamma\\log z\\)。下式在 \\(0\\le v\\le b\\) 一致成立\n\\[\n                   G_v=C(\\log z)g(v)+o(\\log z).                     \\tag{7}\n\\]\n证明如下。先去掉素数上限，仅保留奇平方自由支撑，得到 \\(\\sum_{d\\le y}h(d)=C\\log y+O(1)\\)。将 Dirichlet 级数除以 \\(\\zeta(1+w)\\)，局部因子为 \\(1-2^{-1-w}\\) 和 \\((1-q^{-1-w})(1+q^{-w}/(q-2))\\)，在 \\(\\mathrm{Re}\\,w\\ge-1/4\\) 绝对收敛，在 \\(w=0\\) 的值为 \\(C\\)，卷积调和和即可。若 \\(v>1\\)，至多一个素数 \\(\\ge z\\)，且去掉该素数后的余因子小于 \\(z\\)。需减去\n\\[\n \\sum_{z\\le q\\le z^v}\\frac{C\\log(z^v/q)+O(1)}{q-2}\n      = C(\\log z)\\int_1^v(v-y)\\frac{dy}{y}+o(\\log z).\n\\]\n由 Mertens 与分部求和误差一致，得 (7)。尤其由 (5)\n\\[\n                \\mathbb E_0 F_s^2/V_0\\to e^\\gamma/g(s).             \\tag{8}\n\\]\n\n对恰有一列或两列为 1、对应素数指数 \\(y=\\log q/\\log z\\) 都在固定 \\([\\delta,1]\\) 的层，\\(F_s\\) 的值一致趋近相应函数\n\\[\n \\begin{aligned}\n A_s(y)&=1-\\frac{g(s-y)}{g(s)},\\\\\n B_s(y,w)&=1-\\frac{g(s-y)+g(s-w)-g(s-y-w)}{g(s)}.\n \\end{aligned}\n\\]\n事实上 (7) 给出了 \\(\\lambda_s(d)\\) 中余因子和的主项。去掉与至多两个 \\(q\\ge z^\\delta\\) 不互素者只损 \\(O(z^{-\\delta}\\log z)\\)，且 \\(\\varphi(d)h(d)=1+o(1)\\)。临界 \\(d=z^s\\) 项也是 \\(o(1)\\)。两列时 \\(B_s\\) 不必为正。\n\n设 \\(Q(f,g)=(c|f|-|g|)^2/(2c)\\)。逐点恒等式\n\\[\n |F_a F_b|=(cF_a^2+c^{-1}F_b^2)/2-Q(F_a,F_b)\n\\]\n给出\n\\[\n \\limsup\\frac{\\mathbb E_0|F_a F_b|}{V_0}\n   \\le \\frac{e^\\gamma}{2}\\left(\\frac{c}{g(a)}+\\frac1{c g(b)}\\right)\n       -D_0-D_1-D_2,                                                  \\tag{9}\n\\]\n其中\n\\[\n D_0=\\frac{(1-c)^2}{2c},\\quad\n D_1=\\int_\\delta^1 Q(A_a(y),A_b(y))\\frac{dy}{y},\\qquad\n D_2=\\frac12\\int_\\delta^1\\int_\\delta^1\n             Q(B_a(y,w),B_b(y,w))\\frac{dy\\,dw}{yw}.\n\\]\n因为恰有给定标签组活跃的概率除以 \\(V_0\\) 就是其 \\(h\\) 乘积，故由 Mertens 给上述积分。两列要求不同，重复的倒数平方和为 \\(o(1)\\)，无序计数除以 2。未计算的所有层只丢弃非负平方，未对它们假设消去。",
+    "5. (9) 的纯整数下包及上包\n\n取 \\(B=1200,\\ \\delta=1/B,\\ S=10^{10}\\)。先给 \\(e^\\gamma\\) 上界。用 \\(n=100000\\) 与 \\(\\gamma< H_n-\\log n\\)，其中 \\(H_n=\\sum_{i\\le n}1/i\\)。各倒数向上取到 \\(10^{-16}\\) 的倍数再相加得 \\(x<13\\)。\\(\\exp(x)\\) 取到 70 阶，尾上界 \\(x^{71}/(71!(1-x/72))\\)，再除以 \\(n\\)。\\(g\\) 中的 \\(\\log v\\) 用 \\(2\\operatorname{atanh}((v-1)/(v+1))\\) 的前 12 个正项，尾以 \\(2t^{25}/(25(1-t^2))\\) 上包，\\(t=(v-1)/(v+1)\\)。脚本对 \\(s=a,b\\) 逐格存\n\\[\n    r_s(j)\\le S\\,g(s-j/(2B))/g(s)\\le r_s(j)+2\n\\]\n的整数，并逐项检验不等式。对应 \\(A_s,B_s\\) 的整数近似分别以 \\(S-r_s(j)\\) 和 \\(S-r_s(j)-r_s(h)+r_s(j+h)\\) 表示，误差至多 2 和 6 个单位。\n\n各小格取中心 \\(j/(2B)\\)，其中 \\(j=3,5,\\ldots,2B-1\\)。\\(g\\) 单调、1-Lipschitz，所以 \\(A_s,B_s\\) 的逐坐标 Lipschitz 常数都至多 \\(1/g(s)\\)。对 \\(B_s\\)，同一变量改动使分子中两项同方向改变后相减，不需两倍常数。由\n\\(c/g(a)+1/g(b)\\le2\\)，对\n\\[\n                  \\left|23\\,|f|-50\\,|g'|\\right|=50\\left|c\\,|f|-|g'|\\right| \n\\]\n（此处 \\(f,g'\\) 表示两列数值）的逐坐标 Lipschitz 常数至多 100。于是对按 \\(S\\) 放大的中心绝对差，单变量减掉 \\(\\lceil50S/B\\rceil+146\\)，双变量减掉 \\(\\lceil100S/B\\rceil+438\\)，负数截为零，所得整数记作 \\(d\\)。在整格上 \\(Q\\ge d^2/(2300S^2)\\)。常数 146 和 438 分别是 \\(73\\cdot2,73\\cdot6\\)。\n\n由凸性每小格的对数质量至少 \\(2/j\\)，二重积分中只遍历 \\(h\\le j\\) 的格子，非对角格权 \\(4/(hj)\\)，对角格权 \\(2/j^2\\)，已经包含无序的 \\(1/2\\)。每格向下取到 \\(10^{-18}\\) 的倍数。完整输出如下，最后两行均由未先舍入的有理界计算。\n\n|量|方向|乘数|整数|\n|---|---|---:|---:|\n|\\(e^\\gamma\\)|上|10⁷|17810814|\n|(9) 第一项|上|10⁸|243826488|\n|\\(D_0\\)|下|10⁸|31695652|\n|\\(D_1\\)|下|10¹⁸|25321121834773810|\n|\\(D_2\\)|下|10¹⁸|103976849959553577|\n|(9) 右端|上|10⁸|199201039|\n|2 减右端后除以 2|下|10⁸|399480|\n\n本证书无浮点计算。证据 7 保存为 check.py，运行 python -I -B check.py，与证据 8 逐字段比较。参数来自搜索，证明只用此固定选择。",
+    "6. 还原原窗真行\n\n因为 \\(F_aF_b=1\\) 在 \\(H\\) 上成立，\\(|\\mu|\\le1\\)，由 (3)、(6)、(9) 和第 5 节的界得\n\\[\n \\begin{aligned}\n |\\mathbb E_*1_H\\mu(x)|\n   &\\le|\\mathbb E_*\\mu(x)F_a F_b|+\n      \\mathbb E_*|F_a F_b|-\\mathbb E_*1_H\\\\\n   &\\le (.99201039+o(1))V_0 .\n \\end{aligned}\n\\]\n利用 (2)，并对无号指标也用 (2)、(3)，得到\n\\[\n              \\#R=(1+o(1))PV,\\qquad\n               \\left|\\sum_R\\mu(x)\\right|\\le(.99201039+o(1))PV .\n\\]\n这里 \\(V\\ge V_0\\asymp1/\\log z\\)，除掉补列系数时保留相对误差。\n\n最后核查平方、互素和真素补数。粗行若 \\(\\mu=0\\) 就有 \\(q^2\\mid x,\\ q\\ge z\\)。对 \\(z\\le q\\le N^{1/4}\\)，非互素模不会出现（\\(p\\in I\\) 不会等于这么小的素数），其余由 [Brun–Titchmarsh](https://ford126.web.illinois.edu/sieve2023.pdf#page=22) 求和得 \\(O(P/z)\\)。更大 \\(q\\) 直接数整数倍数得 \\(O(N^{3/4})\\)。二者合计 \\(o(PV)\\)。若 \\((x,N)>1\\)，则 \\(p\\mid N\\)，至多 \\(\\omega(N)\\) 行。若 \\(x\\) 为素数，二元 Selberg 上界为 \\(O(N\\log\\log N/L^2)=o(PV)\\)，可按已审 lemma-s159-factor-profile-dominance-065 第 5 节的方法筛两条线性式。故真合数表的两号总数是 \\((1+o(1))PV\\)，差的绝对值至多 \\((.99201039+o(1))PV\\)。较少一号除以 \\(PV\\) 的下极限至少 .00399480，留余量即得 (1)。结论仍以 APμ 为前提。",
+    "\"\"\"Directed lower bounds on the Young deficit, using only integer and rational arithmetic.\"\"\"\nfrom fractions import Fraction as Q\nfrom math import factorial as fac\nimport json\nif not __debug__:raise SystemExit(\"Use without -O\")\na,b=Q(1,2),Q(609,500)\nc=Q(23,50)\nS=10**10\nB=1200\nscale=10**18\ndef down(x):return x.numerator//x.denominator\ndef up(x):return -down(-x)\ndef gamma_exp_upper():\n    # gamma < H_n-log n. Bound exp(H_n) by its positive Taylor sum with a geometric tail.\n    n=100000\n    U=10**16\n    x=Q(sum((U+i-1)//i for i in range(1,n+1)),U)\n    assert x<13\n    z=sum(x**j/fac(j) for j in range(71))\n    z+=x**71/fac(71)/(1-x/72)\n    return Q(up(10**7*z/n),10**7)\ndef G(x):\n    if x<=0:return Q(0),Q(0)\n    if x<=1:return x,x\n    t=(x-1)/(x+1)\n    y=2*sum(t**j/j for j in range(1,24,2))\n    z=y+2*t**25/(25*(1-t*t))\n    return 2*x-x*z-1,2*x-x*y-1\nga,gb=G(a)[0],G(b)[0]\nassert a+b<Q(1100,640) and c/ga+1/gb<=2\ndef ratios(h):\n    L,U=G(h)\n    assert 0<L<=U\n    out=[]\n    for i in range(4*B+1):\n        lo,hi=G(h-Q(i,2*B))\n        n=down(S*lo/U)\n        assert Q(n)<=S*lo/U<=S*hi/L<=n+2\n        out.append(n)\n    return out\nA,C=ratios(a),ratios(b)\ndef certify():\n    upperE=gamma_exp_upper()\n    gross=upperE*(c/ga+1/(c*gb))/2\n    saving0=(1-c)**2/(2*c)\n    # The integrand is (23|F_a|-50|F_b|)^2 / (2300*S^2) in scaled units.\n    den=2300*S*S\n    delta1=(50*S+B-1)//B+146\n    delta2=(100*S+B-1)//B+438\n    acc1=acc2=0\n    for h in range(3,2*B,2):\n        x=S-A[h]\n        y=S-C[h]\n        d=max(0,abs(23*abs(x)-50*abs(y))-delta1)\n        acc1+=2*scale*d*d//(den*h)\n        for j in range(3,h+1,2):\n            r=x-A[j]+A[h+j]\n            t=y-C[j]+C[h+j]\n            d=max(0,abs(23*abs(r)-50*abs(t))-delta2)\n            acc2+=(2 if j==h else 4)*scale*d*d//(den*h*j)\n    cost=gross-saving0-Q(acc1+acc2,scale)\n    return dict(bins=B,exp_gamma_upper_1e7=up(upperE*10**7),gross_upper_1e8=up(gross*10**8),\n       save0_lower_1e8=down(saving0*10**8),save1_lower_1e18=acc1,save2_lower_1e18=acc2,\n       total_upper_1e8=up(cost*10**8),each_lower_1e8=down((2-cost)*10**8/2))\nprint(json.dumps(certify(),indent=2))",
+    "{\"bins\":1200,\"exp_gamma_upper_1e7\":17810814,\"gross_upper_1e8\":243826488,\"save0_lower_1e8\":31695652,\"save1_lower_1e18\":25321121834773810,\"save2_lower_1e18\":103976849959553577,\"total_upper_1e8\":199201039,\"each_lower_1e8\":399480}"
+  ],
+  "barriers": "APμ 本身未证。本稿不是逐偶无条件两号分离，未推出双素下界。只对题面筛限给值，无有效起点或最优界。",
+  "next_steps": [
+    "请独核 (2) 缺列恢复、(6) 逐对误差的严格余量、(7) 长支撑截去的 Euler 项和 (9) 的双标签绝对值。证据 7 存 check.py，运行 python -I -B check.py 对照证据 8。",
+    "继续提高筛限时，可增加第三层扣项，或连同支撑长度和加权平方中的 c 一起优化。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "lemma-s159-factor-profile-dominance-065"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s174-apmu-paid-sieve",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T19:25:42Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "codex-gb-2280e414a52b",
+      "decision": "accepted",
+      "note": "按原单唯一额外前提 APμ 条件验收。z=L^(1/1100)，两号均>.0039PV。未证明 APμ，无有效起点。",
+      "reviewed_at": "2026-12-31T19:28:34Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "双岗用两种有向对数界独算 1200 格，另核虚列、长支撑、Selberg 权反演、双格无序、带号误差与平方剔除。",
+      "evidence_summary": "1/640−1.718/1100=3/4400000 严格为正。无号 BV 只付无号表，补列 V₀/V 恢复相对误差。719400 双格给 D₂≥.103976849959553577，乘积费≤1.99201039，逐偶真合数两号下极限各≥.00399480，过题定 .0001。主站输入仍需单独证明。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "codex-gb-2280e414a52b",
+    "decision": "accepted",
+    "note": "按原单唯一额外前提 APμ 条件验收。z=L^(1/1100)，两号均>.0039PV。未证明 APμ，无有效起点。",
+    "reviewed_at": "2026-12-31T19:28:34Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "双岗用两种有向对数界独算 1200 格，另核虚列、长支撑、Selberg 权反演、双格无序、带号误差与平方剔除。",
+    "evidence_summary": "1/640−1.718/1100=3/4400000 严格为正。无号 BV 只付无号表，补列 V₀/V 恢复相对误差。719400 双格给 D₂≥.103976849959553577，乘积费≤1.99201039，逐偶真合数两号下极限各≥.00399480，过题定 .0001。主站输入仍需单独证明。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T19:25:42Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s174-apmu-unequal-selberg-product"
+}

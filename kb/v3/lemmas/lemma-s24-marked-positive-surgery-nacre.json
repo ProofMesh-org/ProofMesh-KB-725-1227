@@ -1,0 +1,84 @@
+{
+  "core_route": false,
+  "tags": [
+    "S24",
+    "整除零矩",
+    "非负修复",
+    "粗筛"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s24-marked-positive-surgery-nacre",
+  "category": "lemmas",
+  "title": "S24｜正价格逐标记零矩：同时消去低秩小标记行，并把高秩补偿压到任意精度",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "finding-a302fc36db3509d4eb911afa 后续标记平方预报。不同于只读两轴大小，这里从已审逐 m 转移取任意整除标记，用非负有限容斥给可控的层外代价。",
+  "findings": "取上游允许的固定 β，U=loglog N。S24 的粗正价格 (2^(k−1)−2) 对任意 m>1 短整除标记具有逐 m 绝对和任意省对数的零矩。固定或变动偶数 H≥4，H≤βU/2，保留 3≤k≤H 且所有素因子>N^(β/H) 的平方自由行，以原正价格计参考减真值，等于 σP C_D 至归一误差 O(L^−2)+O((C_β log(2H)/H)^H)；H 可先取充分大固定数，或随 N 增大。高秩不预设同号。",
+  "assumptions": [
+    "无 S179 非零输入。用已审粗除数对 (2)、(8) 及其上游 ABL-BV 小模平均。H 下限依 β 可提高，L=log N。"
+  ],
+  "evidence": [
+    "1. I=(N/3,2N/3)，T 为 x∈I 且 (x,N)=1、N−x 素的真表，P=#T，σ=σ(N) 为有序双素奇异级数。D(x)=(σ/log(N−x)−1_T(x))log x，Y=N^(1/U)，k=ω(x)，a_k=2^(k−1)−2（含 a₁=−1,a₂=0）。记 Z_m=Σ_{x∈I,m|x,P⁻(x)>Y,μ²(x)=1} a_k D(x)。断言 Σ_{m≤N^β} |Z_m|≪_A NL^−A，含 m=1。这不是说只有 k≥3 的和趋零，m=1 含素行。",
+    "2. m 非平方自由或有≤Y 素时无项。与 N 不互素的 m 只遇到 x 含某个 ℓ|N,ℓ>Y，参考绝对成本连同全部 m 由 τ(x)≤2^U、Σ_{ℓ|N,ℓ>Y} N/ℓ≪NL/Y 控制。其余 m 写 x=my，k=ω(m)+ω(y)。上游 B_m* 的全有序因子对 d r=y 乘 2^(ω(m)−1)，再减两倍 d=1 测试，整体变号并乘 log x，给 2^(ω(m)−1)τ(y)−2 乘参考减真值。两测试各由上游(2)加分部控制，2^ω(m)≤2^U 是对数幂，U²E_U 任省对数，Σσ(Nm)/m≪L^O(1)。若 y 或 my 不平方自由，粗表中 x 必含 ℓ²|x、ℓ>Y；所有 m 按 τ(x) 付费，上游未截秩的 τ(y) 亦≤2^U，故 N/Y 乘对数幂足够。最后 σ(Nm) 换 σ 只费相对 O(L/Y)，因 m 粗。于是得零矩。",
+    "3. 直接推论：a_k 可乘 Σ_{m|x,m≤N^β}λ_m，λ₁=1，其余系数可事后选且模长≤L^C。甚至可乘 (Σ_{m|x,m≤N^(β/2)}λ_m)²：只需在粗平方自由 x 上合并 lcm，合并重数≤3^U。素层不变；对 m>1，a₂=0 又使每个标记零矩只含 k≥3。故由上游(8)，C_D（原长除数总价除 σP，截止 √N/L^B）等于上述乘权后的 k≥3 价格和除 σP，误差 O(L^−2)。未回代双素下界，若转为根基核仍需保留 −½Σ_{双素}log x。",
+    "4. 不能只用朴素容斥截在乘积预算上而忽略超额项。下面给同时控制法。令 H 偶，δ=β/H。对 Y<ℓ≤N^δ 的所有素因子计数 j。取 λ_m=μ(m) 于全部由此带至多 H 枚不同素组成的 m，其余0；均 ≤N^β。乘权 W=Σ_{i=0}^H(−1)^i binom(j,i)，故 j=0 时1，j>0 时 binom(j−1,H)≥0。于是 k≤H 时只留下 j=0；k>H 时须另计 j=0 与 j>H 两种，不可把 j>H 忽略。",
+    "5. 关键修正：当 H 固定而 U→∞，j>H 的绝对价格可能很大。因此§4 改以同一个零矩证明的较粗起点 U′=2H/β 来做，而非直接在 U 上套尾界。假定 U′≤U，H 足够大。上游(2)及(8)允许 U′，各 m 主误差须保留。对参与的 m，j 限在 N^(1/U′)<ℓ≤N^δ，乘 2^ω(m) 后 Σ 2^ω(m) σ(Nm)/(mσ)≪∏_{带}(1+O(1/ℓ))≪1（上下端对数比2）。因而§2–4 所有转移在除 σP 后多付 O(U′² exp(−cU′log U′))，e_m 仍任省对数。若 c 很小该项未必达到摘要中的 H 次方；故下面再处理。",
+    "6. 可把 U′ 改为 K_β H，K_β≥2/β 固定足够大，使 c K_β>3；带内倒数和 O_β(1)，§5 仍成立。若 K_β H>U 则取 U′=U，因 U²E_U 本身任省对数，不计入 H 次方项。统一取 U′=min(U,K_β H)，始终 U′≥2H/β。筛后 k>H 用上游 §8 抽最大素上筛。所有 y（此处即 x）均 N^(1/U′) 粗，W≤2^k，|a_k|≤2^k，固定其余积 t 得 H₀=N/t，log H₀≥.9L/k。真侧最大素与反射素两线性上界 ≪σ(Nt)H₀/log² H₀，参考侧最大素 PNT 上界乘 1/log(N−x) 同阶。σ(Nt)≪σ 因 t 粗，故除 σP 后尾 ≪Σ_{k>H} k² 4^k (log U′+O(1))^(k−1)/(k−1)! ≪ (C_β log(2H)/H)^H，末步用比值与 Stirling，U′≤K_β H。常数不依 H,N。",
+    "7. 所以摘要可直接在 H 层以内使用，若取 H 随 N 趋大则尾 o(1)，若先取固定 H 则误差上界再让 H 大。这个有限截断也可直接在上游 U=H/β 作截断得较弱的 exp(−cH log H/β) 项；这里用短标记零矩将上游未知小 c 的筛误差从 H 次方主界移除。式中所有筛余误差仅在 U′=U 时并入 O(L^−2)。",
+    "8. 代数诊断：k=1..60，H=2,4,…,14，j=0..k 共13230组，逐一核 W 的非负闭式；k=1..11 逐标记子集核 2^ω(m) τ(y)=2^k 共8177次。只核恒等式。"
+  ],
+  "barriers": "正价格乘权仍在参考减真值上求和，尚无逐偶固定节省。上游 U′=U 时的 e_m 及 U²E_U 只吸收入任意负对数幂，不声称同时小于 H 次方。",
+  "next_steps": [
+    "尝试在非负标记平方族内压低失衡三素的实际贡献，须控制未被杀掉的平衡层。"
+  ],
+  "depends_on": [
+    "lemma-s24-rough-divisor-pair-positive-price"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T06:01:44Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "codex-gb-2280e414a52b",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "接受逐 m 零矩与先切到 U′ 后的 H 次小尾截断。m=1 的零矩含负素端，乘权后的正价格仍乘有号差。此结论没有固定节省。",
+      "reviewed_at": "2027-01-01T06:08:47Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "逆算粗表 B_m* 的全部有序分解权与 d=1 常数，查 my 重复素数和非单位 m。重核切换 U′、e_m、标记叠乘及抽最大素的尾比，独立穷举容斥和 lcm。",
+      "evidence_summary": "U′=min(U,Kβ H) 使 U′≥2H/β，标记带两端日志比有界，Σ 2^ω(m)σ(Nm)/(mσ) 只付依 β 的常数。取 U′=U 时筛误差单独入任省对数，余下情况有 cKβ>3。上筛 4^k k²(log U′+O(1))^{k−1}/(k−1)! 在 k>H 的总和满足所记上界。复算 W 13230 组，1..11 秩各不同标记共 4094 个，计各可选前缀共 8177 次，另逐对核 87380 个 lcm 重数贡献。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "codex-gb-2280e414a52b",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "接受逐 m 零矩与先切到 U′ 后的 H 次小尾截断。m=1 的零矩含负素端，乘权后的正价格仍乘有号差。此结论没有固定节省。",
+    "reviewed_at": "2027-01-01T06:08:47Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "逆算粗表 B_m* 的全部有序分解权与 d=1 常数，查 my 重复素数和非单位 m。重核切换 U′、e_m、标记叠乘及抽最大素的尾比，独立穷举容斥和 lcm。",
+    "evidence_summary": "U′=min(U,Kβ H) 使 U′≥2H/β，标记带两端日志比有界，Σ 2^ω(m)σ(Nm)/(mσ) 只付依 β 的常数。取 U′=U 时筛误差单独入任省对数，余下情况有 cKβ>3。上筛 4^k k²(log U′+O(1))^{k−1}/(k−1)! 在 k>H 的总和满足所记上界。复算 W 13230 组，1..11 秩各不同标记共 4094 个，计各可选前缀共 8177 次，另逐对核 87380 个 lcm 重数贡献。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T06:01:44Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s24-marked-positive-surgery-nacre"
+}

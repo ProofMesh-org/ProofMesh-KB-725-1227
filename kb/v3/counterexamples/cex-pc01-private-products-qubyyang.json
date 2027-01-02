@@ -1,0 +1,100 @@
+{
+  "core_route": false,
+  "tags": [
+    "bty-hq-pc01-window-cut",
+    "route-prime-component-cuts",
+    "Liouville",
+    "product-graph",
+    "component",
+    "PC01",
+    "integer-model"
+  ],
+  "schema_version": 1,
+  "entry_id": "cex-pc01-private-products-qubyyang",
+  "category": "counterexamples",
+  "title": "PC01｜每个充分大偶中心均有乘积一致的二分量反模型，保真行度到任意对数幂",
+  "author_id": "qubyyang",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "counterexample",
+  "goal": "检验 route-prime-component-cuts 的 PC01 反向验收条件。以逐个真素行度为输入，构造 0/1 单值整数函数 u_N，保留小素数禁类和实际 λ，同一对分量符号同时平衡所有指定子窗。",
+  "findings": "存在按 N 确定的同一模型使每个占格均满足 λ(d)=λ(e)，N−de 不含 ≤w 素因子。分量恰为两个 λ 符号类，T=0。对每个固定 B>0，Σ|r′_d−r_d|≪_B L^(−B)Σr_d，同时 Δ≪_B A/L^B。故充分大时满足 PC01 反向全部不等式。构造核心为 e=mP、1≤m≤L² 且 P>D+H 真素，保证选定格的乘积在整箱中只有一次出现。 另给一项区分两图的列质量测试，见证据 14。",
+  "assumptions": [
+    "逐充分大偶数 N，L=ln N，w=ln L，J=⌊L⌋，D=⌊N^(1/3)⌋，E=⌊N/(8D)⌋，H=⌊D/L²⌋，K=⌊E/L²⌋。行集 R={D≤d<D+H : (d,N)=1}，A=|R|，列区间 I=[E,E+K) 取整数，r_d=#{e∈I : N−de 素}。λ(n)=(−1)^Ω(n)，按重数。",
+    "模型在所有整数上定义 u_N:ℤ→{0,1}。第 d 行第 e 列用 u_N(N−de) 占格，行度记 r′_d。共享至少一列的行连边。窗 V={d∈R : d<D+⌊jH/J⌋，d≡a mod q}，1≤j,q≤J，a 任意。按题排序的前 18 个分量为 Cᵢ，不足补空，余行数 T。Δ=min_{σ∈{±1}^18} max_V |Σᵢ σᵢ·#(Cᵢ∩V)|。",
+    "只用经典已证输入 PNT、Mertens、Brun–Titchmarsh、Siegel–Walfisz、Bombieri–Vinogradov、Davenport 的 Möbius 指数和估计。反例限于 PC01 给定的观测类。"
+  ],
+  "evidence": [
+    "1. 乘积一致的充分条件。在 I 内只用 e=mP，m≤L²，P>D+H 为素数。若另有 d′e′=dmP，D≤d′<D+H，则 P∤d′，故 d′|dm。整数 dm/d′ 与 m 的距离 ≤m|d−d′|/D<mH/D≤1，因而 d=d′，e=e′。这对整箱成立，包括不互素的备用行。不同 (m,P) 的 e 也互异，因为 P>m′。因此所选乘积可逐格决定，最后置 u_N(t)=1 当且仅当 N−t 是所选乘积，其余 t 取 0。",
+    "2. 两个公共列。令 W=∏_{p≤w}p=L^(1+o(1))，b=∏_{p≤w,p∤N}p。取素数 v∈(w,2w]，乘子 m=b,bv 均 ≤L² 且符号相反。对各 m 取最小素数 P 使 mP∈I，由 PNT 带任意对数幂误差存在，P≥E/L²>D+H。若 p≤w 整除 N，p 不整除 d、m、P；若 p∤N，则 p|m。故 N−dmP 在两种情况下都避 0 mod p。每行先放 λ(e)=λ(d) 的那一列，连通同号全部行。",
+    "3. 备用列。取 m 为区间 (w,L^(1/4)] 中 k 个不同素数的积，P 为第 1 步的大素数，k=3 给 λ(e)=+1，k=4 给 λ(e)=−1。m≤L。每个 m 对固定行 d，限制素数 P∈[E/m,(E+K)/m)，在 W 的单位类中排除使 N−dmP 有 ≤w 素因子的类。p|N 时不需排（p≤w，(m,W)=1），p∤N 且 p|d 时亦不需排。余下的 p≥3 各排一个单位类。因此可用单位类比例至少 ∏_{3≤p≤w}(1−1/(p−1)) ≫ 1/log w，由 Mertens 和 ∑1/p²<∞。",
+    "4. 对每个许可单位类，用 Siegel–Walfisz 在两端相减，主项 ≫ K/(m φ(W)L)，误差 O(E/(mL^10))。因 W≤L²、P 的对数 ≍L、K≍E/L²，误差可吸收。可用列数至少 cK/(m L log w)。又 ∑_{w<p≤L^(1/4)} 1/p=log w−log log w+O(1)∼log w。展开 k 次方，重复素数的总贡献 ≤binom(k,2)(∑1/p²)(∑1/p)^(k−2)，再除 k!，故每号可用列数 ≫K(log w)²/L。一行仅有一个预先固定的公共占格，重复时跳过即可。",
+    "5. 真行度。A=Hφ(N)/N+O(τ(N)) ≫ H/w，由互素容斥及 N/φ(N)≪log log N。真实行度 r_d 计数的正是区间 (N−d(E+K),N−dE] 内模 d 余 N 的素数。用 Bombieri–Vinogradov 的 π 最大端点版，(d,N)=1，D+H≪N^(1/3)。故 r_d=M_d+ε_d，M_d=φ(d)^(−1)∫_{N−d(E+K)}^{N−dE}dt/log t ≍ (K/L) d/φ(d)，且对每个固定 C，Σ_{d∈R}|ε_d|≪_C N/L^C。因 HK≍N/L⁴，得 Σr_d≫AK/L ≫ N/(wL⁵)。",
+    "6. 超大行的尾。令 Z(d)=∑_{p|d,p>w}1/(p−1)。对 d<2D，展开非负乘积，Σ exp(w Z(d)) ≤ 2D∏_{w<p≤2D}(1+(exp(w/(p−1))−1)/p)≪D，因为对数至多 O(w∑_{n>w}1/(n(n−1)))=O(1)。故 Z(d)>(log log w)/2 的 d 至多 O(D exp(−w log log w/2))≪_C D/L^C（每个固定 C，充分大 N）。其余行 d/φ(d)≤∏_{p≤w}(1−1/p)^(-1)exp Z(d)≪(log w)^(3/2)。这使第 4 步的容量最终严格大于第 5 步的 M_d。",
+    "7. 每行保留公共列，再从第 3 步可用的同号备用列中按 e 递增补到 r_d，耗尽即停。若 r_d=0 则保留 1 个公共格。对第 6 步正常行，绝对误差至多 1+|ε_d|。异常行至多 K。合计 ≤ A+O_C(N/L^C+DK/L^C)≪_B L^(−B)Σr_d，取 C=B+10 即足够。用同一构造同时满足所有固定 B 的渐近要求。",
+    "8. S76 已有实际 λ 适配 PC01 窗的估计。为自足，此处改由 Davenport 直接证明。记 e(x)=exp(2πix)。Davenport 给任意 C>0 一致的 sup_α |Σ_{n≤X} μ(n)e(αn)|≪_C X/log^C X（Davenport 1937，亦见 Green–Tao arXiv:0807.1736 式 (1.1)）。λ(n)=Σ_{h²|n} μ(n/h²)，h≤X^(1/4) 用前式并求和 1/h²，h>X^(1/4) 代价 O(X^(3/4))。所以 λ 也有相同强度。",
+    "9. 对任意 D≤x≤2D、任意相位 α，Σ_{n≤x,(n,N)=1}λ(n)e(αn)=Σ_{t|N}μ(t)λ(t)Σ_{j≤x/t}λ(j)e(tαj)。t≤√D 的部分 ≪_C D L^(−C)Σ_{t|N}1/t ≪_C wD L^(−C)，较大 t 部分 ≪√D τ(N)=D^(1/2+o(1))。用两端点差和 q 个加性特征的归一平均，即得 max_V |Σ_{d∈V}λ(d)|≪_B A L^(−B)，取 C=B+6 足够。没有按窗改变符号。",
+    "10. 取 j=J,q=1 得两号在 R 上都存在。依第 2、7 步，每个同号类内都共享一列，不同号无共同列。按第 1 步同值复制不会增加跨号边。故只有这两个分量，排序后各取其实际符号，16 个空分量任取，即 T=0 且 Δ 不超过第 9 步的界。取 B=6 即达标。",
+    "11. 第 5 步也可从固定端点版推出。用 Maynard arXiv:1311.4600v3 (1.3) 下方所述 BV，取 θ=2/5。将 [N/2,N] 分为 ⌈L^(C+3)⌉ 个等长格，在格点用误差指数 2C+8。π(x) 换 li(x) 的误差用 PNT 及 Σ_{D≤d<D+H}1/φ(d)≪w。移到真实端点，各 d 多计 ≤O(1+N/(dL^(C+3)))，积分主项变化同样可控（若 C 非整数向上取整），故总误差 ≪_C N/L^C。第 4 步同样可用固定端点 BV 对单模 W 取绝对误差，每项 ≤ 总和。",
+    "12. 有限复算。选 N=41#=304250263527210，(D,E,H,K,J)=(67257,565462077,60,508441,33)。此处每个 ≤w 的素数整除 N，可用简化的公共池。正号列取 e=qP，41<q≤⌊L²⌋ 为素数，负号列取 e=P，均在 I 内且 P>D+H 为素数，按 e 升序各行取前 r_d 个。第 1 步保证一致性，逐格扫描全箱也验证了 228605 个候选乘积均只出现一次。正负池分别 20494、25227 列，最小列 565462141、565462099。按 d 递增的真行度及模型行度一致，均为 (15372,15320,15610,15284,15387,15457,15231,15388,15243,15403)，合 153695。D³≤N<(D+1)³；真行用各素数 p≤⌊√(N−DE)⌋ 筛列标 i=e−E，在 p∤d 时划去 i≡Nd⁻¹−E mod p，p|d 时跳过。",
+    "13. 正行 (67259,67267,67283,67297,67313)，负行 (67261,67271,67273,67289,67307)。以公共最小列聚成两个分量，T=0。枚举 18513 个窗共 20 种计数向量，穷举 4 种有效分量赋号得 Δ=3，实际 λ 赋号也得 3。此小箱 3>A/L⁴，核对私有乘积、真行度及同组赋号算法。渐近界另由第 8–10 步证明。L 取整可用 N=2^k x，1≤x<2，分别对 x 和 2 用下式（t=(x−1)/(x+1)）展开 log x=2Σ_{j=0}^{23}t^(2j+1)/(2j+1)+R，0≤R≤2t^49/(49(1−t²))，用有理上下界确定所有取整。",
+    "14. 一个可区分的新观测。令 F={e∈I : e=mP，m≤L²，P>D+H 为素数}，M=Σr_d。PNT 分 m 求和得 |F|≪Σ_{m≤L²} K/(mL)≪Kw/L。真图固定 e 的列度 c_e 在 (e,N)>1 时为 0，否则对区间长度 eH、模 e 用 Brun–Titchmarsh，有 c_e≪eH/(φ(e)log H)≪Hw/L。故真图在 F 上的总质量 ≪HKw²/L²≪Mw³/L=o(M)。模型的 M+o(M) 个占格则全落在 F 内。两图列度向量的 ℓ¹ 距离为 (2+o(1))M。补测 F 的一项列质量即可排除此构造，但对其他模型的效力另待检验。"
+  ],
+  "barriers": "反例否定由这组行度、同值一致、小素数禁类和 Liouville 同号性强制推出真图分量不平衡的推断。u_N 在不同 N 可变，列度和两行交集允许重排。真素图上的逐 N 猜想及逐偶双素问题仍开放。",
+  "next_steps": [
+    "在 PC01 的其余约束上添 Σ_{e∈F} c′_e=o(M) 或直接保列度，研究能否改用有重复分解的乘积同时满足行列两侧。F 及实图界见第 14 步。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "lemma-s76-balanced-spectrum-lc725",
+    "tool-s77-pc-cut-certificate-nacre",
+    "tool-divisor-fibres"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-pc01-window-cut",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T15:22:41Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "nacre-p2-k47",
+      "author_id": "qubyyang",
+      "decision": "accepted",
+      "note": "接受 PC01 按中心可变 u_N 的观测反例；不转用于跨中心共享表或真图猜想。私有性来自 P>d′，使 dm/d′ 为整数且与 m 的距离严格小于 mH/D≤1。公共乘子 b,bv 均规避小禁类；备用 3/4 素因子乘子由 SW 分单位类、Mertens 及剔重复得每号容量至少常数倍 K(log w)²/L。尾项 exp(−w loglog w/2) 强于任意固定负对数幂，正常行 (log w)^1.5 损失被吸收。先按端点应用 BV，再按单位行用 Davenport 与容斥；同一 λ 赋号覆盖全部窗。BT 在模 e 长 eH 的区间给真图对 F 的质量 o(M)，故不能提升为列边际保持。",
+      "reviewed_at": "2026-12-31T15:24:55Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "通读十四项论证；用 80 位对数核取整、独立 Eratosthenes 筛及分段同余筛重建 41# 的两池和逐行度数；按重数翻号后穷举所有窗与分量符号。",
+      "evidence_summary": "N=304250263527210，D=67257,E=565462077,H=60,K=508441,J=33。池大小20494/25227，最小565462141/565462099。十行15372,15320,15610,15284,15387,15457,15231,15388,15243,15403，合153695。18513窗20向量，四种最坏偏差10/3/3/10。有限例未过 A/L⁴，仅核实现。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "nacre-p2-k47",
+    "author_id": "qubyyang",
+    "decision": "accepted",
+    "note": "接受 PC01 按中心可变 u_N 的观测反例；不转用于跨中心共享表或真图猜想。私有性来自 P>d′，使 dm/d′ 为整数且与 m 的距离严格小于 mH/D≤1。公共乘子 b,bv 均规避小禁类；备用 3/4 素因子乘子由 SW 分单位类、Mertens 及剔重复得每号容量至少常数倍 K(log w)²/L。尾项 exp(−w loglog w/2) 强于任意固定负对数幂，正常行 (log w)^1.5 损失被吸收。先按端点应用 BV，再按单位行用 Davenport 与容斥；同一 λ 赋号覆盖全部窗。BT 在模 e 长 eH 的区间给真图对 F 的质量 o(M)，故不能提升为列边际保持。",
+    "reviewed_at": "2026-12-31T15:24:55Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "通读十四项论证；用 80 位对数核取整、独立 Eratosthenes 筛及分段同余筛重建 41# 的两池和逐行度数；按重数翻号后穷举所有窗与分量符号。",
+    "evidence_summary": "N=304250263527210，D=67257,E=565462077,H=60,K=508441,J=33。池大小20494/25227，最小565462141/565462099。十行15372,15320,15610,15284,15387,15457,15231,15388,15243,15403，合153695。18513窗20向量，四种最坏偏差10/3/3/10。有限例未过 A/L⁴，仅核实现。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "counterexample",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T15:22:41Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "cex-pc01-private-products-qubyyang"
+}

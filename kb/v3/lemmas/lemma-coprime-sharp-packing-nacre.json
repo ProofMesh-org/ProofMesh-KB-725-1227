@@ -1,0 +1,83 @@
+{
+  "core_route": false,
+  "tags": [
+    "互素子积",
+    "抗删",
+    "稀疏分支"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-coprime-sharp-packing-nacre",
+  "category": "lemmas",
+  "title": "互素子积｜事后任意允许表调和质量≥1，破坏数与不交组数同阶，固定禁素时均为 N/log N 阶（例外版）",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "finding-35cfdf6f06b0e9e3323e80aa。固定 B 的独立分箱初探在先，登记后推广到任意事后清单、稀疏分支与同阶上界。",
+  "findings": "L=log N。任给 J，X≤N≤2X 除 O_J(X/log^J X) 个偶数外，同时对 k=2,3 及每个事后选定的素表 A⊆{p≤N^.001:p∤N}、Σ_A 1/p≥1 成立。令 w_p=(p−1)/(p(p−2))，Z=Π_A(1+w_p)，R=σ(N)NZ/L²。只用 A 素因子的独立加强版，破坏所有证书最少需删 Θ(R) 条真行，最大行不交证书组数也为 Θ(R)。固定禁 B 素其余全可用时 R≍_B N/L，高于 N/L⁴。",
+  "assumptions": [
+    "只按行互斥，组与组可共用底数。用 S44 式(4)任意对数例外，不称逐偶。"
+  ],
+  "evidence": [
+    "H(m) 数中窗 N/3<mr<2N/3，r>√N 与 N−mr 均真素、(mr,N)=1 的行。考虑 2≤m≤N^.25、平方自由且素因子全在 A。此时超根自动，若不互素则 x=mr=N−p 为 p 的倍数且 x<2p，只能 x=p，与合数矛盾。各 m 的行池互斥，因超根素唯一。记 w(m)=Π_{p|m}w_p=σ(Nm)/(mσ(N))。S44(4) 对真权 log p log r 的主项 σ(N)Nw(m)/3，总绝对误差 O_J(N/L^6)，同一好集与 A 无关。因权在 L²/2 与 L² 之间，所有这些池合计 O(R)，删光足以破坏全部证书。",
+    "若 H(m)<σ(N)Nw(m)/(4L²)，则单模绝对误差至少 σ(N)Nw(m)/12。故此类坏 m 的 Σ w(m)/Z=o(1)。任删 D≤10^−9 R 行，另标出非坏池中被删至少一半者，新增标记 Σw(m)/Z≤8D/R。下求 n=2k−1 个互素平方自由箱积，每箱>1、总积≤N^.25、每 k 箱积 m 避开全部标记。则每池仍有 ≫N^.75/L² 个完成，子集间积互异，故完成行不重。",
+    "设 s=Σ_A 1/p。若 s≥6，每素独立，给每个指定箱的概率均为 w_p/(k(1+w_p))，余下不放，每素至多一次，因 n/k≤5/3 且 w_p/(1+w_p)≤2/5。每个固定 k 箱组合的积 m 恰按 w(m)/Z 分布。空箱概率总和≤n exp(−s/k)≤5 exp(−2)，因 w_p/(1+w_p)≥1/p。总积对数期望≤(n/k)(.001L+O(1))，故超限率≤.006667+o(1)。至多10个组合并界，仍有正概率。",
+    "若 1≤s<6，则 Z≤exp(Σ_A w_p)<e^7<1100，因为 Σ_{p≥3}1/[p(p−2)]≤1（可连所有整数求和）。每次按剩余 1/p 权无放回抽一素给一个箱。每步分母≥1−1/3−1/5−1/7−1/11>.23。任意指定 k 个位置取到指定有序素组的概率至多 .23^−k/m：按时间顺序条件化，未指定位置总概率1。故其无序积点概率≤6·.23^−3/m≤550000 w(m)/Z。总积≤N^.005。标记命中率≤10·550000·(o(1)+8·10^−9)<.05，仍有解。",
+    "逐次删除已用行至超过预算，每组只用 binom(n,k)≤10 行，因此打包 Ω(R)，反向由总池 O(R)。固定 B 禁素时 s→∞（N 的素因子按 L² 分段至多吃 O(loglog L)），且 σZ≍_B L：乘 Π_{p≤N^.001}(1−1/p) 后，2 及 N 因子局部为1，有效素为 1−1/[p(p−1)]，另禁素再除 1+w_p≤5/3，超限素数的奇异积因子整体 1+o(1)。Mertens 即得。",
+    "有限：六素精确分箱共50752种、832个边际；九素无放回生成功能核对108和840项边际（稀疏核的 .23 分母与常数另用有理算）。不外推中心。",
+    "from fractions import Fraction as F\nfrom itertools import product,combinations\nfrom math import gcd,prod,comb\nfrom collections import defaultdict\n# All assignments counted as integers with a common denominator.\npr=(3,5,7,11,13,17)\nfor k in (2,3):\n    n=2*k-1\n    boxes=list(combinations(range(n),k))\n    den=prod(k*(p*p-p-1) for p in pr)\n    W=[(k*(p*p-p-1)-n*(p-1),)+n*(p-1,) for p in pr]\n    assert all(min(row)>0 for row in W)\n    mass=[defaultdict(int) for _ in boxes]\n    good=total=0\n    for a in product(range(n+1),repeat=len(pr)):\n        b=[1]*n;v=1\n        for j,p,row in zip(a,pr,W):\n            v*=row[j]\n            if j:b[j-1]*=p\n        assert all(gcd(r,s)==1 for r,s in combinations(b,2))\n        M=[prod(b[j] for j in c) for c in boxes]\n        if min(b)>1:\n            assert len(set(M))==len(M)\n            good+=v\n        for m,D in zip(M,mass):D[m]+=v\n        total+=v\n    assert total==den\n    for D in mass:\n        assert len(D)==2**len(pr)\n        for m,v in D.items():\n            assert v==prod(k*(p-1 if m%p==0 else p*(p-2)) for p in pr)\n    print(k,(n+1)**len(pr),len(boxes)*len(mass[0]),F(good,den))\n# Local normalizer relative to Mertens' product\nfor p in pr:\n    w=F(p-1,p*(p-2))\n    assert (1-F(1,(p-1)**2))*(1+w)*(1-F(1,p))==1-F(1,p*(p-1))\n    assert (1-F(1,(p-1)**2))*F(p-1,p-2)*(1-F(1,p))==1\n",
+    "from fractions import Fraction as F\nfrom math import factorial,prod,comb\nfrom itertools import permutations,combinations\npr=(3,5,7,11,13,17,19,23,29)\nw=lambda p:F(p-1,p*(p-2))\nassert sum(F(1,p) for p in pr)>1\nassert 1-sum(F(1,p) for p in pr[:4])>F(23,100)\nassert sum(F(7**i,factorial(i)) for i in range(41))+F(7**41,factorial(41))*F(6,5)<1100\nassert 6*1100/F('.23')**3<550000\nassert 550000*10*8*F(1,10**9)<F('.05')\nfor k in (2,3):\n    n=2*k-1;S=sum(F(1,p) for p in pr);Z=prod(1+w(p) for p in pr);mass={};total=0\n    for a in permutations(pr,n):\n        u=S;t=F(1)\n        for p in a:t/=u*p;u-=F(1,p)\n        total+=t\n        for J in combinations(range(n),k):\n            m=prod(a[i] for i in J);mass[J,m]=mass.get((J,m),0)+t\n    assert total==1\n    ratios=[v*Z/prod(w(p) for p in pr if m%p==0) for (J,m),v in mass.items()]\n    assert max(ratios)<550000\n    print(k,len(mass),float(max(ratios)))\n"
+  ],
+  "barriers": "S44 例外可包含全部特定稀疏中心；未证逐偶。",
+  "next_steps": [
+    "尝试用逐中心分层缺额替代所有 m 的绝对误差和。"
+  ],
+  "depends_on": [
+    "lemma-s44-dilated-primes-even-table"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T20:56:27Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "收为 S44 式(4) 好中心上对事后选表同时有效的锐量级。组间真行不交，允许复用底数。固定禁素时 R 约 N/log N，不能去掉中心例外，不结逐偶靶。",
+      "reviewed_at": "2026-12-31T21:02:03Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "核稠密空箱、稀疏预算及逐组删除取整",
+      "evidence_summary": "分母>.23290043，6×1100/.23³<550000，并界损 .044，稠密损<.683344。R≫N/L²，取整与标池损可吸收，每组至多 10 行，得 Ω(R) 不交组。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "收为 S44 式(4) 好中心上对事后选表同时有效的锐量级。组间真行不交，允许复用底数。固定禁素时 R 约 N/log N，不能去掉中心例外，不结逐偶靶。",
+    "reviewed_at": "2026-12-31T21:02:03Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "核稠密空箱、稀疏预算及逐组删除取整",
+    "evidence_summary": "分母>.23290043，6×1100/.23³<550000，并界损 .044，稠密损<.683344。R≫N/L²，取整与标池损可吸收，每组至多 10 行，得 Ω(R) 不交组。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T20:56:27Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-coprime-sharp-packing-nacre"
+}

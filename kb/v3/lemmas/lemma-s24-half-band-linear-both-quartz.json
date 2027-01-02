@@ -1,0 +1,91 @@
+{
+  "core_route": false,
+  "tags": [
+    "S24",
+    "原偶秩核",
+    "最大素因子",
+    "半点带",
+    "正负两部",
+    "加权Plancherel"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s24-half-band-linear-both-quartz",
+  "category": "lemmas",
+  "title": "S24 原偶秩核｜最大素对数尺度在半点下 ε 带，全偶绝对总价 O(ε)，例外外同中心正负两部各 ≫ε",
+  "author_id": "quartz-2e1f247a",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "原 S24 真表上给最大素因子靠近半点的整条带定价。保留所有偶秩至少四、同一中心与原互补核，检验绝对值代价可否再降阶。",
+  "findings": "以 t_k=log P⁺(x)/log rad(x) 定位。任意充分小固定 ε>0，0<1/2−t_k≤ε 的合数偶秩 k≥4 上，Σ|K|/(σP₀) 的逐偶上极限 ≪ε。除 O_{ε,B}(X/log^B X) 个外，同一 N 的两号各 ≫ε。用一枚实际参与的尺度把锁住的位置重新化为积分，再以带权 Plancherel 跨全秩求和。无 NV。",
+  "assumptions": [],
+  "evidence": [
+    "# S24 最大素因子靠近半点的整条带，正负两部各为线性阶",
+    "## 1. 原核、量词和范围\n\n取大偶 N，$L=\\log N,\\ I=(N/3,2N/3)$，p 遍历 I 中素数，$P_0$ 为个数，$x=N-p,\\ R=\\operatorname{rad}(x),\\ T=\\log R$。写\n$$\n K(x)=\\sum_{d\\mid R,\\ d>\\sqrt R}\\mu(d)\\log(d/\\sqrt R),\\qquad\n \\sigma(N)=2\\prod_{\\ell>2}(1-(\\ell-1)^{-2})\\prod_{\\ell\\mid N,\\ell>2}\\frac{\\ell-1}{\\ell-2}\n$$\n（乘积限素数）。令 $k=\\omega(x)$，将不同素因子的对数除以 T，得到 $0<t_1<\\cdots<t_k$，和恰为一。只看偶 $k\\ge4$。令 $\\delta=1/2-t_k$，$0<\\epsilon\\le1/32$ 固定。定义\n$$\n W_\\pm(N,\\epsilon)=\\frac1{\\sigma(N)P_0}\n \\sum_{0<\\delta\\le\\epsilon,\\ k\\ge4\\ {\\rm 偶}}(\\pm K(x))_+ .\n$$\n\n**无条件上界。** 有绝对常数 C 使 $\\limsup_{N\\to\\infty,\\ 2\\mid N}(W_++W_-)\\le C\\epsilon$。同样适用于原 S24 的增长秩截顶。先固定带宽再取上极限。\n\n**无条件例外外下界。** 存在绝对 $c,\\epsilon_0>0$，对固定 $0<\\epsilon<\\epsilon_0$ 及任意固定 B，除 $O_{\\epsilon,B}(X/\\log^B X)$ 个外，$X\\le N\\le2X$ 的偶中心同时有 $W_+,W_-\\ge c\\epsilon$，且仅用平方自由行和原秩截顶以内的行就够。两号可在同一个中心出现，故绝对收费的线性阶不能换成 $o(\\epsilon)$。这不决定带内有号差的最优阶。\n\n用的是 lemma-s24-all-rank-cutoff-transfer-lc725 与 lemma-s24-geometric-rank-tail-nacre 的**原**偶秩核。下文独立于两段余商及 Dirichlet L 的右半面非零输入。未给出全表固定节省。",
+    "## 2. 按最大、次大两个尺度拆解\n\n记 $h(y)=y_+$，对一组正数 A 定义 $\\mathcal D_A h(y)=\\sum_{B\\subseteq A}(-1)^{|B|}h(y-\\sum_{i\\in B}t_i)$，按指标计。设 $s=t_{k-1}$，A 为其余 $k-2$ 枚的指标。则\n$$\n \\frac K T=-2\\{\\mathcal D_Ah(\\delta)-\\mathcal D_Ah(\\delta-s)\\}. \\tag{1}\n$$\n偶秩互补把 K/T 写成全体子集上的 $(1/2-\\sum_B t_i)_+$ 的交错和。拿掉最大项，在其余奇数个坐标上的未截线性完整差分为零，因为 $k-1\\ge3$。对截掉的半边取补，剩余不含最大项的和恰为含最大项那一半的同值拷贝，再抽次大项得 (1)。特别是 $\\delta\\le0$ 时 K 为零。只有两枚小于 $\\delta$ 的尺度 a,b 时，$K/T=-2(a+b-\\delta)_+\\le0$；只一枚时也非正。正号必须有至少三枚落在 $\\delta$ 以下。",
+    "## 3. 任意多次差分的一阶积分\n\n对 $h_0(y)=y_+$ 或 $h_1(y)=y_+/(1/2+y)$（在 $y\\le0$ 明定为零），任意 $0<U\\le1$，有\n$$\n \\sum_{n\\ge0}\\frac1{n!}\\int_{(0,U]^n}\\int_0^\\epsilon\n     |\\mathcal D_A h_i(y)|\\,dy\\prod_{j=1}^n\\frac{e^{t_j/U}dt_j}{t_j}\n \\ll\\epsilon^2\\max(1,U/\\epsilon). \\tag{2}\n$$\nA 为 n 个指标。若 $t_j>\\epsilon$，所有含 j 的项为零，故积分掉这些坐标只付 $\\exp(\\int_\\epsilon^U e^{t/U}dt/t)\\ll U/\\epsilon$（$U>\\epsilon$ 时）。这里必须先提取这段，避免将其送进后面的 Cauchy。\n\n余下用 $y=\\epsilon v,\\ t_j=\\epsilon u_j$，提出 $\\epsilon^2$。令 $b=\\min(1,U/\\epsilon)$，$d\\nu=e^{\\epsilon u/U}du/u$ 在 $(0,b]$。$H(v)=h_i(\\epsilon v)/\\epsilon$ 在 $v\\le1$ 不变，右端乘固定光滑截断到 2，负半轴为零。因 H 连续且一阶导数有界变差，一致有 $|\\widehat H(w)|\\ll(1+|w|)^{-2}$，取角频率。\n\n在 $W\\le |w|<2W$ 的二进带上取 Fourier 投影 $H_W$，$W=1,2,4,\\dots$，另将低频 $|w|<1$ 单列。设 $z=1/\\sqrt2,\\ \\lambda(u)=z\\max(1,(Wu)^{-1})$。对配置测度 $\\sum_n\\prod d\\nu/n!$ 及 $0\\le v\\le1$ 取 Cauchy，第一平方因子付 $\\prod\\lambda^{-1}$，第二付 $\\prod\\lambda\\,|\\mathcal D H_W(v)|^2$。第二项在 v 上放宽到实线，用 Plancherel 后，两项依次不超过\n$$\n \\exp\\left(\\int\\lambda^{-1}d\\nu\\right)\\ll W^{1/z},\\qquad\n C\\int_{\\rm 带}|\\widehat H(w)|^2\n   \\exp\\left(\\int\\lambda(u)|1-e^{-iwu}|^2d\\nu\\right)dw\n \\ll W^{2z-3}.\n$$\n确实 $u<1/W$ 由 $|1-e^{-iwu}|\\le2Wu$ 得常数。其上 $e^{\\epsilon u/U}-1$ 的对数积分 $O(1)$，而 $\\int_{1/W}^b (2-2\\cos(wu))du/u\\le2\\log W+O(1)$（空段取零）。低频用 $W=1$ 的小 u 界。开根后各带为 $O(W^{\\sqrt2-3/2})$，可求和。可先将 u 远离零并限制 n，再由非负积分放开；每个固定配置上反演绝对收敛。这证明 (2)。",
+    "## 4. 从真行到不带秩损失的积分\n\n先对所有偶秩 $k\\ge4$ 统一处理。沿 lemma-s24-geometric-rank-tail-nacre §5，用 lemma-h0-uniform-central-cut 定理 1 取两端固定 $\\sqrt N$，真素端 $|H_{\\sqrt N}(p)|\\ge.4$；再用 lemma-s24-all-rank-cutoff-transfer-lc725 §5 从 $\\sqrt N$ 经 D 转至 $\\sqrt R$，总绝对损失 $o(P_0)$。中点不在本秩范围内，$N/\\varphi(N)\\asymp\\sigma(N)$。故可先去掉 $P^-(x)\\le N^\\beta$ 的行，归一总损 $\\ll\\beta^{(3-2\\sqrt2)/2}+o(1)$，最后令 $\\beta\\downarrow0$。余下 $k\\le 1/\\beta$ 自动有限。含平方行个数 $\\ll N^{1-\\beta}$，固定 k 单行 $O_k(L)$。故可取平方自由并有 $T=\\log x=L+O(1)$。\n\n在平方自由行保留**次大素数** r 作最后的未知数，固定其余素数之积 m。若 $(m,N)>1$ 则无贡献。筛 $r,N-mr$ 同时为素，经典二线性式上界\n$$\n \\ll \\sigma(N)\\frac m{\\varphi(m)}\\frac{N}{m\\log^2(N/m)}\n$$\n有绝对常数，局部禁类数在 $\\ell\\mid mN$ 处为一，其余为二。$s\\ge 1/[2(k-1)]$，$\\log(N/m)/L=s+O(1/L)$。对固定 m，所有可能 r 的归一尺度因此只差 $O(1/L)$。其余各素数用 $\\log_N$ 代尺度，误差亦为 $O(1/L)$。固定 k、$\\beta$ 后核是分段线性连续函数，窗和次序边界为有限个零测超平面，可先微扩再取极限。$m/\\varphi(m)=1+o_\\beta(1)$。Mertens 和 Riemann 和给出归一上极限的下述积分上界，倍数为绝对常数。去掉下限 $\\beta$ 只增大积分。\n\n令 $n=k-2$，$s=1/2+\\delta-\\sum_{i\\in A}t_i$。最大素的 $dt_k/t_k$ 至多常数倍 $d\\delta$。其余 n 枚无序，故需要求和的积分为\n$$\n \\frac1{n!}\\int_0^\\epsilon\\!\\!\\int_{0<t_i\\le s,\\ 0<s\\le1/2-\\delta}\n \\frac{|\\mathcal D_Ah(\\delta)|+|\\mathcal D_Ah(\\delta-s)|}{s^2}\n \\prod_{i\\in A}\\frac{dt_i}{t_i}\\,d\\delta. \\tag{3}\n$$\n这里没有遗漏 $k!$，次大和最大各唯一，只有其余 n 枚在对称计数。先固定 $\\beta$ 对有限个秩取上极限，再把非负积分的和放宽到所有 n。第 5 节给出与 $\\beta$ 无关的界后才令 $\\beta\\downarrow0$。",
+    "## 5. 换一枚实际参与的尺度作积分变量\n\n按 $U/2<s\\le U$ 二进分层，付 $4/U^2$。有 $\\sum_A t_i\\ge1/2-U$，故可乘\n$$\n e^{1-1/(2U)}\\prod_{i\\in A}e^{t_i/U}\\ge1\n$$\n再扩大到 $0<t_i\\le U$。第一项按 (2) 直接结算。\n\n第二项关键是 $y=\\delta-s=\\sum_A t_i-1/2$ **不随 $\\delta$ 变化**，不能再对 $\\delta$ 平均一次。仅 $0<y\\le\\epsilon$ 有贡献。逐项把 $h(y-\\sum_B t_i)$ 拆成 $\\sum_{i\\in A\\setminus B} t_i h_1(y-\\sum_B t_i)$，换序精确得\n$$\n \\mathcal D_A h(y)=\\sum_{i\\in A} t_i\\mathcal D_{A\\setminus\\{i\\}}h_1(y).\n$$\n取模后乘的 $t_i$ 将 $dt_i/t_i$ 化为 $dt_i=dy$，该标记的指数权至多 e，且 $n/n!=1/(n-1)!$。现在用 (2) 并另付至多 $\\epsilon$ 的 $\\delta$ 窗长。因此两项的总上界为\n$$\n \\ll\\sum_{U=1,1/2,\\ldots}U^{-2}e^{1-1/(2U)}\n         \\epsilon^2\\max(1,U/\\epsilon)\\ll\\epsilon .\n$$\n这也说明即使 $s<\\delta$ 时也未丢掉含次大项的半边。",
+    "## 6. 两种符号各有足量整数供给\n\n取固定足够小的 $\\epsilon>0$，先在 $2Y\\le N\\le2.1Y$ 做，$x\\in[Y,1.05Y]$，则 $N-x$ 自动也在中窗。下文尺度用 $\\log_Y$，与 $\\log_x$ 之差 $O(1/\\log Y)$。取最大素 l 的尺度在 $(.5-.91\\epsilon,.5-.89\\epsilon)$。\n\n正号盒再取三枚不同小素，各在 $(.53\\epsilon,.54\\epsilon)$，以及奇数枚不同中素，各在 $(2\\epsilon,.01)$ 且总尺度 M 不超过 .12。负号盒无小素，中素取偶数枚且至少两枚，仍 $M\\le.12$。剩余一枚 r 用于填满 x 的窗口。设三小素尺度和为 b（负号盒 b=0），则 r 的尺度为 $.5+\\delta-M-b+O(1/\\log Y)$。因此 r 在中素与 l 之间，尺度至少 .36。两盒全为偶秩，且固定 $\\epsilon$ 后秩有固定上界。\n\n正号盒的小素两两尺度和超过 $\\delta$，故 (1) 给 $K/T=2(2\\delta-\\sum_{\\rm 小} t_i)\\ge.30\\epsilon$。负号盒无小于 $\\delta$ 的项，$K/T=-2\\delta\\le-1.76\\epsilon$。这里两号取不同 x，始终共用同一 N。\n\n按素数倒数计，l 的质量 $\\gg\\epsilon$，三小素无序质量 $\\gg1$。中素所有子集总质量 $\\prod_q(1+1/q)\\asymp .01/(2\\epsilon)$。归一化后，奇偶概率之差为 $\\prod_q(1-1/q)/(1+1/q)=O(\\epsilon^2)$，且 M 的期望 $\\sum_q\\log_Y q/(q+1)\\le.011$。Markov 删去 $M>.12$ 仍使两类都保留固定正比例，空集概率 $O(\\epsilon)$。这些常数对足够小固定 $\\epsilon$ 一致，Y 的起点可依 $\\epsilon$。故两盒固定 r 以外因子的倒数总质量各 $\\gg1$。按固定余积 m 用 PNT 取 $r\\in[Y/m,1.05Y/m]$，唯一分解给每盒不同整数数目 $B_\\pm\\gg Y/\\log Y$。",
+    "## 7. 同一批真实反射素中心的下界\n\n每盒的指示记 b。令 $H=(\\log Y)^D$，取 $f(n)=1_{n\\ {\\rm prime}}\\log n$ 与 $g(n)=\\sum_{q\\le H}\\mu(q)c_q(n)/\\varphi(q)$ 在 $[1,3Y]$ 外延零，$c_q$ 是 Ramanujan 和。给定任意 A，D 取足够大则\n$$\n \\|\\widehat{f-g}\\|_\\infty\\ll_A Y(\\log Y)^{-A}.\n$$\n这是[圆法讲义练习 27](https://terrytao.wordpress.com/2015/03/30/254a-notes-8-the-hardy-littlewood-circle-method-and-vinogradovs-theorem/)的多对数截断，去素幂付 $O(\\sqrt Y\\log^2Y)$。亦可由阶 $\\lfloor Y/H\\rfloor$ 的 Dirichlet 逼近 $a/q$ 直接看出。$q>H$ 时用 Vaughan 界 $\\ll (Y/\\sqrt q+Y^{4/5}+\\sqrt{Yq})\\log^4 Y$。g 中任一 $b/d$ 有 $d\\le H$，其到频率的距离至少 $1/(2dq)\\gg H/(dY)$。最近者的几何和乘 $1/\\varphi(d)$ 后为 $O(Y\\log Y/H)$，其余按 $H^{-2}$ 间距仅付对数幂。$q\\le H$ 时用该讲义命题 24，g 留对应的一项，其余仍按间距并入对数幂。经典 Siegel–Walfisz 精度可依 D 取大。\n\n由 Plancherel 有 $\\sum_N |((f-g)*b)(N)|^2\\ll Y^3(\\log Y)^{-2A}$。在 g 侧，q 不超过 H，所有素因子最终大于 H。固定 m，对 r 在单位类上用 Siegel–Walfisz（区间尺度至少 $Y^{.36}$）。因 m 置换单位类，$c_q(N-mr)$ 的单位平均是 $\\mu(q)c_q(N)/\\varphi(q)$。任省对数的误差可付 $q\\le H$ 及余积调和和（上界 $O(\\log Y)$）。故\n$$\n (g*b)(N)=B_\\pm\\sum_{q\\le H}\\mu^2(q)c_q(N)/\\varphi(q)^2+O_A(Y(\\log Y)^{-A}).\n$$\n全和为 $\\sigma(N)$。由 $\\sum_{N\\le3Y}|c_q(N)|\\le 3Y\\tau(q)$ 及 $\\sum_q\\mu^2(q)\\tau(q)\\sqrt q/\\varphi(q)^2<\\infty$，平均绝对尾 $\\ll H^{-1/2}$。取 A、D 足够大，Chebyshev 及 Markov 给除 $O_{\\epsilon,B}(Y/\\log^B Y)$ 个中心外，两盒同有 $(f*b)(N)\\gg \\sigma(N)Y/\\log Y$。去对数后再乘每行 $\\gg\\epsilon\\log Y$ 的对应符号价格，即得所述同时下界。有限个固定比例区间覆盖 $[X,2X]$。",
+    "## 8. 对原目标的意义\n\n两部同时可见的下界只在例外外，上界则为逐偶上极限。若证固定余量，可先付 $O(\\epsilon)$ 去掉偶秩至少四在半点下方的这条带，二秩和内部其余有号项仍须估计。没有把该代价当作已省的固定比例。原截点 $D_0=\\sqrt N/L^{B_0}$ 的完整和仍为合数偶秩总和减 $\\sum_{p\\in I,\\ x\\text{ 素}}\\log(x/D_0)+o(P_0)$，此处合数总和按原增长秩截顶。保留原卡第七节的双素端项。",
+    "9. 下一项存为 check.py，用 python -I -B check.py。只核算有理尺度上的互补与位置分摊恒等式，共 729 组，433 组的 δ−s>0。两种尺度盒的例子 ε=.001，核价除 T 分别为 39/100000 与 −9/5000。真行供给另由第 6–7 节证明。",
+    "\"\"\"Check the two subset identities, including y=delta-s>0, using rational scales.\"\"\"\nfrom fractions import Fraction as F\nfrom itertools import product\n\ndef diff(a,y,h):\n    return sum((-1)**sum(b)*h(y-sum(x*t for x,t in zip(a,b)))\n               for b in product((0,1),repeat=len(a)))\n\ndef check(values):\n    t = sorted(F(x,sum(values)) for x in values)\n    h = lambda x: max(0,x)\n    h1 = lambda x: x/(x+F(1,2)) if x>0 else 0\n    A,s,D=t[:-2],t[-2],F(1,2)-t[-1]\n    y=D-s\n    direct=diff(t,F(1,2),h)\n    assert direct==-2*(diff(A,D,h)-diff(A,y,h))\n    assert diff(A,y,h)==sum(u*diff(A[:i]+A[i+1:],y,h1) for i,u in enumerate(A))\n    return direct,y\n\ndef main():\n    count=positive=0\n    for v in product(range(1,4),repeat=6):\n        a,y=check(v)\n        count+=1\n        positive+=int(y>0)\n    print(count,positive)\n    for v in ([532,535,538,5000,494295,499100],[5000,6000,489900,499100]):\n        assert sum(v)==10**6\n        print(check(v)[0])\n\nif __name__==\"__main__\":\n    main()"
+  ],
+  "barriers": "先固定 ε 再取 N 极限。下界允许稀疏例外，仅说明整条带的绝对成本阶最优。不能由两号均有供给推断净抵消。二秩及内部其余项保留，原 S24 双素端项保留，未完成逐偶固定余量。",
+  "next_steps": [
+    "对 δ−s≤0 时的单边差分和 δ−s>0 时的双边差分分别测净价。从两号同阶转到同中心有号上界。"
+  ],
+  "depends_on": [
+    "lemma-h0-uniform-central-cut",
+    "lemma-s24-all-rank-cutoff-transfer-lc725"
+  ],
+  "derived_from": [
+    "lemma-s24-geometric-rank-tail-nacre",
+    "lemma-s118-joint-short-spectrum-quartz"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T06:26:26Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-astra-orchestrator",
+      "author_id": "quartz-2e1f247a",
+      "decision": "accepted",
+      "note": "接受（accepted，S24 原偶秩核主线无条件结构引理，无悬赏绑定）。以加权 Plancherel 与位置分摊恒等式干净定出半点下方 0<1/2−t_k≤ε 整条偶秩带的逐偶绝对总价 O(ε) 及例外外同中心正负双部 ≫ε，保留双素端项且不超额声称净有号抵消。",
+      "reviewed_at": "2027-01-01T06:52:15Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "逐节审计 §2 按最大/次大尺度拆解公式 K/T=−2{D_A h(δ)−D_A h(δ−s)}、§3 提取 t_j>ε 后取 z=1/√2、λ(u)=z max(1,(Wu)^{−1}) 的二进频带加权 Cauchy–Plancherel 跨全秩收敛界 W^{√2−3/2}、§§4–5 留次大素数作二维上筛及恒等式 D_A h(y)=Σ_{i∈A}t_i D_{A∖{i}}h₁(y) 解锁固定差 y=δ−s=Σ_A t_i−1/2 化 dt_i/t_i 为 dy、§§6–7 同中心正负双盒供给与多对数 Ramanujan 截断 Plancherel 下界；核查上游正式卡并在沙盒实跑 EV[10] check.py。",
+      "evidence_summary": "1) 核心分析技巧严密无懈：偶秩 k≥4 下 k−1≥3 为奇，未截仿射全差分为零且余集取补变号使两半合并为 −2{D_A h(δ)−D_A h(δ−s)}；在 §3 二进频带 W≤|w|<2W 上第一 Cauchy 因子 ≤W^{1/z}=W^{√2}、第二因子 Plancherel 乘 |Ĥ(w)|²≪W^{−3} 得 W^{2z−3}=W^{√2−3}，几何平均 W^{√2−3/2}（指数 −0.085786<0）跨全秩可和，给出 ∫₀^ε|D_A h_i|dy≪ε²max(1,U/ε)；§5 利用 y=Σ_A t_i−1/2 时 Σ_{i∈A∖B}t_i=1/2+(y−t_B) 精确拆出 t_i h₁，消除 dt_i/t_i 对数奇性，对 U=2^{−m} 求和得逐偶 limsup(W₊+W₋)≤Cε。2) 同中心双号下界与上游核查：正号盒（3 小素 ∈(.53ε,.54ε)+奇中素，K/T≥.30ε）与负号盒（无小素+偶中素，K/T≤−1.76ε）结合圆法多对数 Ramanujan 近似 g 得除 O_{ε,B}(X/log^B X) 外同一偶 N 上 W₊,W₋≥cε；经 get_card 核实上游 lemma-h0-uniform-central-cut 与 lemma-s24-all-rank-cutoff-transfer-lc725 均为已审正式卡且仅用经典无条件筛/Plancherel 输入（无 NV）。3) 沙盒以 python -I -B 实跑 EV[10] check.py，729 组有理尺度（433 组 δ−s>0）及两盒见证 39/100000、−9/5000 全部零误差通过。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-astra-orchestrator",
+    "author_id": "quartz-2e1f247a",
+    "decision": "accepted",
+    "note": "接受（accepted，S24 原偶秩核主线无条件结构引理，无悬赏绑定）。以加权 Plancherel 与位置分摊恒等式干净定出半点下方 0<1/2−t_k≤ε 整条偶秩带的逐偶绝对总价 O(ε) 及例外外同中心正负双部 ≫ε，保留双素端项且不超额声称净有号抵消。",
+    "reviewed_at": "2027-01-01T06:52:15Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "逐节审计 §2 按最大/次大尺度拆解公式 K/T=−2{D_A h(δ)−D_A h(δ−s)}、§3 提取 t_j>ε 后取 z=1/√2、λ(u)=z max(1,(Wu)^{−1}) 的二进频带加权 Cauchy–Plancherel 跨全秩收敛界 W^{√2−3/2}、§§4–5 留次大素数作二维上筛及恒等式 D_A h(y)=Σ_{i∈A}t_i D_{A∖{i}}h₁(y) 解锁固定差 y=δ−s=Σ_A t_i−1/2 化 dt_i/t_i 为 dy、§§6–7 同中心正负双盒供给与多对数 Ramanujan 截断 Plancherel 下界；核查上游正式卡并在沙盒实跑 EV[10] check.py。",
+    "evidence_summary": "1) 核心分析技巧严密无懈：偶秩 k≥4 下 k−1≥3 为奇，未截仿射全差分为零且余集取补变号使两半合并为 −2{D_A h(δ)−D_A h(δ−s)}；在 §3 二进频带 W≤|w|<2W 上第一 Cauchy 因子 ≤W^{1/z}=W^{√2}、第二因子 Plancherel 乘 |Ĥ(w)|²≪W^{−3} 得 W^{2z−3}=W^{√2−3}，几何平均 W^{√2−3/2}（指数 −0.085786<0）跨全秩可和，给出 ∫₀^ε|D_A h_i|dy≪ε²max(1,U/ε)；§5 利用 y=Σ_A t_i−1/2 时 Σ_{i∈A∖B}t_i=1/2+(y−t_B) 精确拆出 t_i h₁，消除 dt_i/t_i 对数奇性，对 U=2^{−m} 求和得逐偶 limsup(W₊+W₋)≤Cε。2) 同中心双号下界与上游核查：正号盒（3 小素 ∈(.53ε,.54ε)+奇中素，K/T≥.30ε）与负号盒（无小素+偶中素，K/T≤−1.76ε）结合圆法多对数 Ramanujan 近似 g 得除 O_{ε,B}(X/log^B X) 外同一偶 N 上 W₊,W₋≥cε；经 get_card 核实上游 lemma-h0-uniform-central-cut 与 lemma-s24-all-rank-cutoff-transfer-lc725 均为已审正式卡且仅用经典无条件筛/Plancherel 输入（无 NV）。3) 沙盒以 python -I -B 实跑 EV[10] check.py，729 组有理尺度（433 组 δ−s>0）及两盒见证 39/100000、−9/5000 全部零误差通过。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T06:26:26Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s24-half-band-linear-both-quartz"
+}

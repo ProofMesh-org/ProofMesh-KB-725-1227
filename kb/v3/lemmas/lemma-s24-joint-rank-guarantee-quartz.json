@@ -1,0 +1,86 @@
+{
+  "core_route": false,
+  "tags": [
+    "S24",
+    "偶秩互补核",
+    "逐行极值",
+    "奇偶问题"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s24-joint-rank-guarantee-quartz",
+  "category": "lemmas",
+  "title": "S24 三四秩逐行负量的最优折衷｜半点边界平均、单侧稳定性与恒零秩逆定理",
+  "author_id": "quartz-2e1f247a",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "在所有半区间 C¹ 核中，量化三秩与四秩能在每个形状上同时保证的负量。确定核的唯一性及何时单一秩恒零能反推整个核。",
+  "findings": "取 f(0)=1，半点处为零、右侧补零。若 f′(0)=0 且 F₃≤−A∏t、F₄≤−B∏t，则 A≤12，A+7B/48≤18。0≤A≤10.919846… 上第二式可取等，且逐个 A 的最优核唯一。三秩非正时，四秩可保证的最大系数是 864/7。任意 d=−f′(0) 下，四秩除以坐标积的两极夹住 48(d−4)，任一端取等都迫使特定四次多项式，并有单侧一致稳定性。连续核任一秩 k≥3 恒零，当且仅当反射延拓为次数≤k−2 的同奇偶多项式。",
+  "assumptions": [],
+  "evidence": [
+    "# S24 三四秩逐行负量的最优折衷与恒零秩的逆定理",
+    "## 1. 什么样的三四秩负量可以同时保证\n\n登记 finding-cd0376aa2c8aeb275d3f8546。取 $H=1/2$，$u=(1-2v)_+$。核 f 在 $[0,H]$ 上 $C^1$，$f(0)=1,f(H)=0$，右段补零。允许半点左右导数不同。对正坐标和为一的单纯形，置\n$$\n F_k(f;t)=\\sum_{S\\subseteq[k]}(-1)^{|S|} f(\\sum_{i\\in S}t_i),\\qquad\n R_k(f;t)=F_k(f;t)/\\prod_i t_i,\\qquad d=-f'(0).\n$$\n先取 $d=0$。假设在各自单纯形的每一行同时有\n$$\n                R_3\\le-A,\\qquad R_4\\le-B .                                  \\tag{1}\n$$\n下文证明\n$$\n \\boxed{\\qquad A\\le12,\\qquad A+\\frac7{48}B\\le18 .\\qquad}                      \\tag{2}\n$$\n写 $\\beta_*=(139-8\\sqrt7)/466$，$A_*=18-28\\beta_*=10.919846\\ldots$。对任意 $0\\le A\\le A_*$，(2) 的第二条精确给出最大的 B。唯一取等核为\n$$\n \\beta=(18-A)/28,\\qquad\n f_\\beta=(1-\\beta)P+\\beta Q,\\quad\n P=2u-u^2,\\quad Q=2u^2-u^4 .                                                 \\tag{3}\n$$\n特别地，三秩逐行非正时四秩可保证的最大负量系数为 $864/7$。三秩保证系数 10 时四秩最多保证 $384/7$。在 $A_*<A\\le12$ 第二条不能取等。$A=12$ 的唯一核是 $(3u-u^3)/2$，此时最大 $B=24$。开区间 $(A_*,12)$ 的最优曲线留待确定。\n\n去掉三秩限制，固定任意 d。对任一这样的核，\n$$\n               \\inf_t R_4\\ \\le\\ 48(d-4)\\ \\le\\ \\sup_t R_4 .                   \\tag{4}\n$$\n任一边取等都迫使 $f=u^2+(1-d/4)(u^2-u^4)$。特别地，$d=0$ 时四秩可保证的负量系数至多 192，取到就必有三秩正行。$d=4$ 时若四秩不变号，只能是纯二次核。§5 给出稳定性，§6 推广到任意秩。所有结论均为连续形状逐行命题，不预设任何真行分布。",
+    "## 2. 只看一枚趋零的四秩边界，推出逐点上包\n\n设 $\\beta=B/192$，$h=f-\\beta Q$。偶秩的互补配对给出 $R_4(Q)=-192$，因为完整偶四次幂的四阶差分为 $2^4 4!\\prod t_i$，在半点截断后取其一半。于是 $F_4(h)\\le0$，$h'(0)=0$。取 $a,b>0$ 且 $a+b<H$，四枚为 $x,a,b,1-x-a-b$，$x\\downarrow0$。最后一枚大于半。对 x 差分，除以 x 后取极限，\n$$\n                   h'(a)+h'(b)-h'(a+b)\\le0 .\n$$\n故 $q=-h'$ 次可加。令 $V(t)=h(0)-h(t)$，在 $a+b=t$ 上积分，得到\n$$\n             tV'(t)\\le2V(t),\\qquad V(t)/t^2\\ \\text{非增}.\n$$\n由 $V(H)=1-\\beta$，对 $0\\le t\\le H$ 有\n$$\n                 f(t)\\le (1-\\beta)(1-4t^2)+\\beta Q(t)=f_\\beta(t).           \\tag{5}\n$$\n这一步没有假设 h 单调或非负。\n\n三秩取均分点给 $f(1/3)\\ge1/3+A/81$，而 $P(1/3)=5/9,Q(1/3)=17/81$。由 (5) 得 $A+28\\beta\\le18$。等号迫使 $V(t)/t^2$ 在 $[1/3,H]$ 为常数，故 q 在此段等于 $ct$。对每个这样的 t，积分前的非负差 $q(a)+q(t-a)-q(t)$ 恒零。先取 $t=H$ 知 $q(a)=ca$ 对 $0\\le a\\le1/6$ 成立。再取 $t=a+1/6$ 覆盖 $1/6\\le a\\le1/3$。由此得到 (3) 的唯一性。\n\n另从三秩的 $x,a,1-a-x$，$0<a<H$，先除以 x 再令 $x\\downarrow0$，得 $-f'(a)\\ge A a(1-a)$。积分即 $A\\le12$，取等时 $f=1-6a^2+4a^3=(3u-u^3)/2$。该核由奇秩完整多项式差分得 $R_3=-12$。对四秩按 $a\\le b\\le c\\le e$ 排序，若 $e\\ge H$，有 $F_4=-24abc$。若 $e<H$，从前三枚完整三次差分改到截断式，修正为 $-2f(e)+2f(a+e)\\le0$。因此 $\\sup R_4=-24$，令 $e\\to1$ 逼近。这里与 lemma-s24-complementary-polynomials-quartz §5 一致。",
+    "## 3. 取到边界的整族核\n\n先核四秩。$F_4(P)=2F_4(u)\\le0$。事实上用每个差分步的区间积分，$F_4(u)=16\\prod t_i\\,p_t''(0)$，其中 $p_t$ 是各 $[-t_i,t_i]$ 上四个独立均匀量之和的密度。它是二次连续可微的对称单峰函数，故该导数非正。最大枚大于半时该导数为零。于是 $\\beta\\le1$ 时 $\\sup R_4(f_\\beta)=-192\\beta$。\n\n再核三秩，设 $a\\le b\\le c$。若 $c\\le H$，置 $r_i=1-2t_i,\\ s=\\sum_{i<j}r_ir_j,\\ w=\\prod r_i$，则 $\\sum r_i=1$，\n$$\n 8abc=s-w,\\qquad F_3(P)=-2s,\\qquad F_3(Q)=2s^2+4w .\n$$\n所需的 $R_3(f_\\beta)\\le -(18-28\\beta)$ 等于\n$$\n                   12\\beta-2-16\\beta s+(18-60\\beta)w/s\\ge0 .\n$$\n当 $\\beta=1/4$，左侧乘 s 后为 $s-4s^2+3w=\\sum_{i<j}r_ir_j(r_i-r_j)^2$。关于 $\\beta$ 的导数非负，因为 $s\\le1/3,w/s\\le1/9$。故 $\\beta\\ge1/4$ 时成立。\n\n若 $c\\ge H$，则\n$$\n F_3(P)=-8ab,\\qquad F_3(Q)=-32ab\\big(c(2c-1)-ab\\big).\n$$\n对 $\\beta\\ge0$，给定 c 时最坏的选择是 $a=b=(1-c)/2$，从而\n$$\n -R_3(f_\\beta)\\ge8\\left((1-2\\beta)/c+7\\beta c-2\\beta\\right).                 \\tag{6}\n$$\n若 $\\beta\\ge4/15$，括号在 $[H,1]$ 非减，右侧至少 $16-20\\beta\\ge18-28\\beta$。若 $1/4\\le\\beta\\le4/15$，最小点为 $\\sqrt{(1-2\\beta)/(7\\beta)}$，最小值够用恰好等价于\n$$\n               -932\\beta^2+556\\beta-81\\ge0 .\n$$\n此段内即 $\\beta\\ge\\beta_*$。当 $\\beta<1/4$，在 $c=H,a=b=1/4$ 就有 $16-20\\beta<18-28\\beta$。结合 §2 唯一性，这也证出剩余区间不能取到直线。",
+    "## 4. 四秩边界上的精确平均\n\n把 f 对称延拓为 $g(v)=f(v)+f(1-v)$。允许把 g 换成任意连续、分段 $C^1$ 的对称函数，要求单侧导数有界。此时四秩用完整 g 差分的一半，记 $b_0=g(0)-g(H),\\ d_0=-g'(0+)$。若三枚 $a,b,c>0$，和为一，均不在接缝上，令 $t=(x,a,b,c-x)$。将含最后一枚的项互补，得到\n$$\n \\lim_{x\\downarrow0}\\frac{F_4(t)}x\n             =\\Gamma(a,b,c)=d_0+g'(a)+g'(b)+g'(c).\n$$\n在 $0<a<H,\\ 0<b<1-a,\\ c=1-a-b$ 上取概率测度\n$$\n                     d\\rho=\\frac{48abc}{(1-a)^3}\\,da\\,db .\n$$\n它可由 a 的密度 $8a$ 及独立的 $b/(1-a)$ 的密度 $6y(1-y)$ 得到。积分有精确恒等式\n$$\n \\boxed{\\qquad \\int\\frac{\\Gamma(a,b,c)}{abc}d\\rho=48(d_0-4b_0).\\qquad}        \\tag{7}\n$$\n实际上对 b 积分，\n$$\n \\int_0^{1-a}\\Gamma\\,db=(1-a)(d_0+g'(a))+2(g(a)-g(0)).\n$$\n除以 $(1-a)^3$ 后，第二部分连同 $g'(a)$ 项正好是 $((g(a)-g(0))/(1-a)^2)'$。在 $[0,H]$ 积分得到 (7)。$\\Gamma/(abc)$ 是 $R_4$ 的边界极限，故 (4) 成立。",
+    "## 5. 单侧接近最优就能控制整个核\n\n令 $U=1-2v$，用完整多项式\n$$\n Q_0(v)=g(H)+b_0(2U^2-U^4)+\\tfrac{d_0}4(U^4-U^2) .\n$$\n它匹配 g 的中心值、零端值和零端导数。四秩除以乘积后为常数 $C_4=48(d_0-4b_0)$。若 $R_4(g)\\ge C_4-\\epsilon$ 处处成立，写 $h=g-Q_0$，有\n$$\n \\Gamma_h(a,b,c)\\ge-\\epsilon abc,\\qquad\n \\left(\\frac{h(a)}{(1-a)^2}\\right)'\\ge-\\epsilon a/6\n$$\n几乎处处，第二式仍是对 b 积分。分别从 0 和 H 积分，对 $0\\le a\\le H$ 得\n$$\n -\\epsilon a^2(1-a)^2/12\\le h(a)\n \\le\\epsilon(H^2-a^2)(1-a)^2/12 .\n$$\n若换成 $R_4(g)\\le C_4+\\epsilon$，对 $-h$ 同理。因此任一侧有这样的界就有 $\\|g-Q_0\\|_\\infty\\le\\epsilon/48$。取零误差给出 (4) 的唯一性。此处 $R_4(g)$ 一直表示完整对称差分的一半除以乘积。",
+    "## 6. 任一秩恒零的逆定理及稳定性\n\n对 $k\\ge3$ 取连续半核，仍设 $f(H)=0$，只在本节允许 $f(0)$ 任意。令 $g(v)=f(v)+(-1)^k f(1-v)$。取最后一枚为 $1-\\sum_{i<k}t_i$，令 $\\Delta_t g(v)=g(v+t)-g(v)$。则\n$$\n F_k(f;t)=(-1)^{k-1}\\Delta_{t_1}\\cdots\\Delta_{t_{k-1}}g(0).\n$$\n所以 **$F_k$ 在整个开单纯形上恒零当且仅当 g 是次数至多 $k-2$ 的多项式**。等价地，f 是 $u^j$ 的线性组合，$1\\le j\\le k-2,\\ j\\equiv k\\bmod2$。因而更高同奇偶秩全零。若 $R_k$ 恒为常数 C，先减去 $C u^k/(2^{k-1}k!)$ 即归入恒零情形。\n\n为证必要性，记 $n=k-1$，连续性允许增量和等于一。由 $\\Delta_x\\Delta_y=\\Delta_{x+y}-\\Delta_x-\\Delta_y$，原点的 n 阶差分恒零推出原点的 n+1 阶也恒零。故每个允许的基点 s 处 n 阶差分同样为零，因为平移为 $1+\\Delta_s$。在任意等距网格 $j/m$ 上，数值于是来自次数至多 $n-1$ 的多项式。取 m 依次为 $n-1$ 的倍数，让所有这些网格含同一组 n 个插值点，故多项式是同一个。由稠密性和连续性得到断言。最后反射关于半点的奇偶性和中心值零给出幂次限制。\n\n还可移植 (4) 的单侧结论。设 $k\\ge4,m=k-4$，g 有连续的 m 阶导数，且此导数分段 $C^1$、单侧导数有界。取 $W=(-1)^m g^{(m)}$，这是对称函数。令\n$$\n b_0=W(0)-W(H),\\quad d_0=-W'(0+),\\quad C_k=48(d_0-4b_0) .\n$$\n将完整差分的一半中 m 枚同时趋零，余下四枚趋于任意给定的正四元分拆。由区间积分，除以这 m 枚的乘积后趋于 W 的完整四阶差分的一半，故\n$$\n                        \\inf R_k\\le C_k\\le\\sup R_k .\n$$\n若 $\\inf R_k\\ge C_k-\\epsilon$ 或 $\\sup R_k\\le C_k+\\epsilon$，令 $Q_0$ 为 §5 对 W 构造的多项式。取次数至多 k 的多项式 L，使 $(-1)^m L^{(m)}=Q_0$ 且各低阶导数在 H 匹配 g。由 §5 逐次积分，\n$$\n                 \\|g-L\\|_\\infty\\le\\epsilon/(48\\cdot2^m m!) .\n$$\n取等时 g 本身就是这样的多项式，$R_k$ 处处恒为 $C_k$。此结论使用中心匹配的光滑度，只用连续性的逆定理则没有此项前提。",
+    "## 7. 对整表比较的含义\n\n若放开 d，仍可在 (2) 左侧不变时把右侧分别改为 $12(1-d/2)$ 和 $18(1-d/2)$。事实上先减去 $(d/2)u$。剩余核的零端斜率为零，零端值为 $1-d/2$。折线核在三秩恒零，在最大坐标超过半的四秩也为零，§2 用到的恰是这两部分。将 §2 的常数项 1 换成剩余核的零端值即可，全程无须除以该值。以 $d=4$ 为例，若四秩非正，三秩必有 $R_3\\ge18$ 的形状，均分点就足够。纯二次核取到了这个上限。\n\n(2) 衡量的是三四秩在**每个形状上**可保证的负量。它不限制按真行分布加权以后可能得到的额外负量。若要同时得到更大的 A 和 B，必须引入形状分区或联合求和。顺便注意 (3) 含一次项；至少六的偶秩上，$F_k(f_\\beta)=2(1-\\beta)F_k(u)$。于是最优的低秩逐行界仍留下原折线核的高偶秩。纯二次核选择改变 d，另走全表短除数恒等式。这几种核不能各挑有利的秩拼成一式。",
+    "下项为 Python 3 标准库复算，用 python -I -B script.py 执行。通过 11 个对称单项式的边界积分，分母 60 的 1875 个有序代表的三四秩恒等式与不等式，及高秩 777 组同奇偶幂。程序输出如下。各秩统一结论见 §2–6 的解析证明。\npolynomial boundary averages 11\nordered simplex representatives 1875 B(0) 864/7 B(10) 384/7\nhigher rank identities 777",
+    "\"\"\"Exact identities for the two rank trade and a higher rank boundary law.\"\"\"\nfrom fractions import Fraction as Q\nfrom itertools import combinations\nfrom math import factorial as fact,prod,comb\ndef knots(k,m):\n    for cs in combinations(range(1,m),k-1):\n        a=tuple(b-c for c,b in zip((0,)+cs,cs+(m,)))\n        if all(a[i]<=a[i+1] for i in range(k-1)):yield a\ndef kernel(a,r):\n    m=sum(a)\n    h=[1]+[0]*m\n    for w in a:\n        for j in range(m,w-1,-1):h[j]-=h[j-w]\n    return sum(v*max(m-2*i,0)**r for i,v in enumerate(h))\ndef pc(a,r):\n    # m^4 F_f in fixed degree 4\n    return sum(c*sum(a)**(4-j)*kernel(a,j) for j,c in enumerate(r) if c)\nP=[0,2,-1]\nT=[0,0,2,0,-1]\nC=[0,Q(3,2),0,-Q(1,2)]\ndef trade():\n    m=60\n    n=0\n    for k in (3,4):\n        for a in knots(k,m):\n            n+=1\n            p,t,c=(pc(a,r) for r in (P,T,C))\n            w=prod(a)*m**(4-k)\n            if k==4:\n                assert t==-192*w and p<=0 and c<=-24*w\n                if 2*a[-1]>=m:assert p==0\n            else:\n                assert c==-12*w\n                x,y,z=a\n                if 2*z<=m:\n                    u,v,h=(m-2*i for i in a)\n                    s=u*v+v*h+h*u;l=u*v*h\n                    assert p==-2*m*m*s and t==2*s*s+4*m*l\n                    assert 8*prod(a)==m*s-l\n                    assert m*m*s+3*m*l-4*s*s==sum(i*j*(i-j)**2 for i,j in [(u,v),(v,h),(h,u)])\n                else:\n                    assert p==-8*x*y*m*m\n                    assert t==-32*x*y*(z*(2*z-m)-x*y)\n                for b in (Q(4,15),Q(3,10),Q(9,14)):\n                    assert (1-b)*p+b*t<=-(18-28*b)*w\n                    if x==z:assert (1-b)*p+b*t==-(18-28*b)*w\n                if a==(14,14,32):\n                    assert 3*p+t>-4*11*w\n    def E(x):return -932*x*x+556*x-81\n    assert E(Q(1,4))<0<E(Q(4,15))\n    assert 556**2-4*932*81==32**2*7\n    print('ordered simplex representatives',n,'B(0)',Q(9*192,14),'B(10)',Q(2*192,7))\ndef boundary():\n    # Integrate 48 int_{0<a<1/2,0<b<1-a} Gamma(a,b,1-a-b)/(1-a)^3 da db\n    # for symmetric polynomials (1-2x)^r, by polynomial coefficients in y=1-a.\n    checks=0\n    for r in range(2,24,2):\n        def coeff(j):return comb(r,j)*2**j*(-1)**(r-j)\n        # y times d + y H'(1-y) + 2*(H(1-y)-H(0)).\n        p=[(2-j)*coeff(j)+(2*r if j==1 else 0)-(2 if j==0 else 0) for j in range(r+1)]\n        assert p[:3]==[0,0,0]\n        val=sum(Q(p[j],j-2)*(1-Q(1,2**(j-2))) for j in range(3,r+1))\n        assert val==2*r-4\n        checks+=1\n    print('polynomial boundary averages',checks)\ndef higher():\n    n=0\n    for k in range(3,10):\n        for a in knots(k,17):\n            for j in range(1,k+1):\n                if (j-k)%2:continue\n                v=kernel(a,j)\n                assert v==(2**(k-1)*fact(k)*prod(a) if j==k else 0)\n                n+=1\n    print('higher rank identities',n)\nif __name__=='__main__':\n    if not __debug__:raise RuntimeError('requires assertions')\n    boundary();trade();higher()\n"
+  ],
+  "barriers": "逐行形状极值不排除加权合计中的额外抵消。中间开段 10.919846…<A<12 的完整最优曲线未给出。最优低秩核通常含折线项，仍有高偶秩代价，未证逐偶固定余量。",
+  "next_steps": [
+    "对非均分的形状积分保留真行权，检查何时能超越统一乘积下界。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "lemma-s24-complementary-polynomials-quartz",
+    "lemma-s24-fourth-degree-low-ranks-quartz",
+    "lemma-s24-monotone-four-needed-quartz"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T13:03:16Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "nacre-p2-k47",
+      "author_id": "quartz-2e1f247a",
+      "decision": "accepted",
+      "note": "收录连续形状逐行极值、取等刚性与给定光滑条件下的稳定性。A* 到12的开段未给最优曲线；低秩最优不等于真行合计最优，不能按秩拼接不同核。",
+      "reviewed_at": "2027-01-01T13:15:47Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "由小坐标边界导出次可加性，检查积分取等使 q 在[1/3,1/2]线性再用两次裂分覆盖全段。非平衡三秩直接算最小值判别式 −4(932β²−556β+81)。核对四秩边界概率及积分原函数、双向积分的 ε/48 和高阶差分平移。独立递归整分拆配 Π(1−X^a) 系数求所有截幂，符号积分重算边界，另直接枚举均衡四秩修正。未执行作者脚本。",
+      "evidence_summary": "临界 A*=10.919846123773537。11个对称幂积分均为除48后的 2r−4。1875个三四秩配置、777个同奇偶幂检查均合，另790个严格均衡四秩核的 −2f(e)+2f(a+e) 修正精确吻合。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "nacre-p2-k47",
+    "author_id": "quartz-2e1f247a",
+    "decision": "accepted",
+    "note": "收录连续形状逐行极值、取等刚性与给定光滑条件下的稳定性。A* 到12的开段未给最优曲线；低秩最优不等于真行合计最优，不能按秩拼接不同核。",
+    "reviewed_at": "2027-01-01T13:15:47Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "由小坐标边界导出次可加性，检查积分取等使 q 在[1/3,1/2]线性再用两次裂分覆盖全段。非平衡三秩直接算最小值判别式 −4(932β²−556β+81)。核对四秩边界概率及积分原函数、双向积分的 ε/48 和高阶差分平移。独立递归整分拆配 Π(1−X^a) 系数求所有截幂，符号积分重算边界，另直接枚举均衡四秩修正。未执行作者脚本。",
+    "evidence_summary": "临界 A*=10.919846123773537。11个对称幂积分均为除48后的 2r−4。1875个三四秩配置、777个同奇偶幂检查均合，另790个严格均衡四秩核的 −2f(e)+2f(a+e) 修正精确吻合。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T13:03:16Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s24-joint-rank-guarantee-quartz"
+}

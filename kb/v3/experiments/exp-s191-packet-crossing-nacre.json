@@ -1,0 +1,80 @@
+{
+  "core_route": false,
+  "tags": [
+    "S191",
+    "有限",
+    "最短路径"
+  ],
+  "schema_version": 1,
+  "entry_id": "exp-s191-packet-crossing-nacre",
+  "category": "experiments",
+  "title": "S191｜原图全路径及全分组：2^16…2^27 首个 .06 以下为 2^26，另给逐中心条件不交打包",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "finding-28c55e7b2e4c4b6880163c49。预猜前试至 2^25，后独立算 26、27。只报有限与条件结果。",
+  "findings": "原 S191 的 h_N(B_N) 在 2^25 落于 [.073542,.073550]，2^26 落于 [.055389,.055396]，2^27 落于 [.039848,.039853]。后两例按全图构造支撑31和33行的证书，超根素分别8233、11971。若题定坏质量上界成立，逐充分大偶可打包2份不交证书（不要求 r 不同）。",
+  "assumptions": [
+    "有限部分 Python 3 + NumPy；条件部分用 S191 题面 T(1)、T(F)、h_N 尾两界。未证无界中心集或逐偶坏质量。"
+  ],
+  "evidence": [
+    "N=2^j。真合数中窗用 Eratosthenes 全表标记为 ok。顶点和目标端点一律整数幂比较，m=1 不计，偶 m 权零。每个 u 用 ok[::u] 按 b 位打包，交集 popcount 是不同乘子数。低于边阈的单顶点跳过，v≥2u 时中窗不相交，其余全检。每个非孤立点跑 BFS，遇倍数关系更新 c；再按可用段 d 从小到大作无限重数乘法背包，最后逐 m 用全部约数递推再次断言。程序输出 j、阈值、点边数、正权候选数、坏数、坏质量下上界乘百万取外整、单素不可用但合并救回的数量。最后一项这十二例均为0，不能断言合并无用。",
+    "σ=2Π_{p>2}(1−1/(p−1)²)，截到10000，尾下界乘9999/10000，因补全部整数可伸缩。log N 用 2j atanh(1/3) 奇次至35，余项≤9j/(4·37·3^37)，浮点候选边阈和预算都用有理区间重新断言。2^16…2^25 的下包乘百万依次 387337,390490,392875,395654,397877,399775,215029,128501,94053,73542。2^26 有2855点2566边，1388个正权候选中650坏；2^27 有3983点8397边，1884个中731坏。",
+    "真种子另显式要求 r²>N，不能从 m≤N^.44 对有限 N 自动推。两例分别取 m=2775=3·5·5·37 路长2+3+3+7，m=3765=3·5·251 路长2+3+11。重复因子重走路径但换乘子。程序输出所有正负行并精确检查积比、超根、支撑、互斥。",
+    "条件推导：假设 h(B_N)≤.06+o(1)。T(1)=.50+o(1)，删 m=1、坏集与 N^.44 以上共损≤4(.06+.06)+o(1)，留下≥(.02−o(1))P 个不同合数种子 mr，因为每行权≤1，m,r 唯一。预留两个不同种子。每条最优分段路径从 a 到 da，每步 u→v 置 ub 正、vb 负，积比沿路望远镜为 1/d，再乘正种子为 r，按重数。两份加起来至多 2·4.8L 步，已用及预留共≤2+19.2L 行，每行对当前边至多禁两个 b，故总禁≤4+38.4L<50L。每份支撑≤1+9.6L≤10L，正组多1行。",
+    "from math import gcd,isqrt,log,ceil,prod\nfrom collections import deque\nfrom fractions import Fraction as F\nimport numpy as np\n\ndef run(n):\n    p=np.ones(n+1,dtype=bool);p[:2]=False\n    for j in range(2,isqrt(n)+1):\n        if p[j]:p[j*j::j]=False\n    ok=np.zeros(n+1,dtype=bool)\n    for start in range(n//3+1,(2*n-1)//3+1,200000):\n        a=np.arange(start,min(start+200000,(2*n-1)//3+1),dtype=np.int64)\n        a=a[p[n-a]&(~p[a])&(np.gcd(a,n)==1)]\n        ok[a]=True\n    V=[j for j in range(2,isqrt(n)+1) if j**50>n and j**25<=n**12 and gcd(n,j)==1]\n    L=log(n);t=ceil(50*L);cap=int(4.8*L);inf=10**9\n    assert min(abs(50*L-round(50*L)),abs(4.8*L-round(4.8*L)))>1e-6\n    M=max(j for j in V if j**25<=n**11)\n    masks={};G={v:[] for v in V}\n    for u in V:\n        m=ok[::u];mask=int.from_bytes(np.packbits(m,bitorder='little').tobytes(),'little')\n        if mask.bit_count()>=t:masks[u]=mask\n    for u,U in masks.items():\n        for v in masks:\n            if v<=u:continue\n            if 2*u<=v:break\n            if (U&masks[v]).bit_count()>=t:G[u].append(v);G[v].append(u)\n    c=[inf]*(M+1);source={};c[1]=0\n    for u in masks:\n        if not G[u]:continue\n        dist={u:0};Q=deque([u])\n        while Q:\n            v=Q.popleft()\n            if v%u==0 and v//u<=M and dist[v]<c[v//u]:c[v//u]=dist[v];source[v//u]=u\n            for w in G[v]:\n                if w not in dist:dist[w]=dist[v]+1;Q.append(w)\n    C=c.copy();single=[0]*(M+1);weight=[F(1)]*(M+1)\n    for d in range(2,M+1):\n        if p[d] and n%d:\n            for k in range(d,M+1,d):\n                weight[k]*=F(d-1,d-2);v=k\n                while v%d==0:single[k]+=c[d];v//=d\n        if c[d]<inf:\n            for m in range(2*d,M+1,d):C[m]=min(C[m],c[d]+C[m//d])\n    # increasing d loop may miss combinations? max factor d, quotient m/d already processed including d\n    X=[m for m in range(2,M+1) if gcd(n,m)==1]\n    for m in X:assert C[m]==min(c[d]+C[m//d] for d in range(2,m+1) if m%d==0)\n    rescue=[m for m in X if C[m]<=cap<single[m]]\n    bad=[m for m in X if C[m]>cap];A=sum((weight[m]/m for m in bad),F(0))\n    j=n.bit_length()-1;assert n==2**j\n    l=2*j*sum(F(1,k*3**k) for k in range(1,36,2));h=l+F(9*j,4*37*3**37)\n    assert t-1<50*l<=50*h<t and cap<F('4.8')*l<=F('4.8')*h<cap+1\n    sig=2*prod(1-F(1,(q-1)**2) for q in range(3,10001,2) if p[q]);lower=A*sig*F(9999,10000)/h;upper=A*sig/l\n    print(j,t,len(V),sum(map(len,G.values()))//2,len(X),len(bad),lower*10**6//1,-(-upper*10**6//1),len(rescue),flush=True)\n    if upper<F('.06'):\n        m=max(m for m in X if C[m]<=cap and any(p[r] and ok[m*r] for r in range(max(isqrt(n),n//(3*m))+1,(2*n-1)//(3*m)+1)))\n        r=next(r for r in range(max(isqrt(n),n//(3*m))+1,(2*n-1)//(3*m)+1) if p[r] and ok[m*r]);assert r*r>n\n        U=[m*r];W=[];d=m;segments=[]\n        while d>1:\n            y=next(y for y in range(2,d+1) if d%y==0 and C[d]==c[y]+C[d//y]);d//=y\n            root=source[y];prev={root:0};Q=deque([root]);end=root*y\n            while end not in prev:\n                x=Q.popleft()\n                for z in G[x]:\n                    if z not in prev:prev[z]=x;Q.append(z)\n            path=[end]\n            while path[-1]!=root:path.append(prev[path[-1]])\n            segments.append((y,len(path)-1))\n            for v,u in zip(path,path[1:]):\n                b=next(b for b in range(n//(3*min(u,v))+1,(2*n-1)//(3*max(u,v))+1) if ok[b*u] and ok[b*v] and not set(U+W)&{b*u,b*v});U.append(b*u);W.append(b*v)\n        assert len(set(U+W))==len(U+W)==2*C[m]+1<=10*l and prod(U)==r*prod(W) and all(ok[x] for x in U+W)\n        print('witness',m,r,segments,U,W,flush=True)\nif __name__=='__main__':\n    for j in range(16,28):run(2**j)\n"
+  ],
+  "barriers": "有限实验没有证明 limsup，且先验 h 条件未获逐偶。",
+  "next_steps": [
+    "尝试用可放大的比例边推导大分量的定量充分条件。"
+  ],
+  "depends_on": [
+    "lemma-product-quotient-short-chain-nacre"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T21:04:14Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "收录为有限跨阈值实验与给定坏质量条件下的双份不交证书。三中心数据不能给出无穷上极限，逐偶坏质量仍待证。无绑定，不结 S191。",
+      "reviewed_at": "2026-12-31T21:09:21Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "独立奇数筛、广搜、全因子动态规划及两份整积证书",
+      "evidence_summary": "复算二幂 16 至 27。末三组百万分区间为 [73542,73550]、[55389,55396]、[39848,39853]。另构 31、33 行证书，超根分别 8233、11971，整积与互异性通过。预留及占行 4+38.4L<50L。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "收录为有限跨阈值实验与给定坏质量条件下的双份不交证书。三中心数据不能给出无穷上极限，逐偶坏质量仍待证。无绑定，不结 S191。",
+    "reviewed_at": "2026-12-31T21:09:21Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "独立奇数筛、广搜、全因子动态规划及两份整积证书",
+    "evidence_summary": "复算二幂 16 至 27。末三组百万分区间为 [73542,73550]、[55389,55396]、[39848,39853]。另构 31、33 行证书，超根分别 8233、11971，整积与互异性通过。预留及占行 4+38.4L<50L。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "experiment",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T21:04:14Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "exp-s191-packet-crossing-nacre"
+}

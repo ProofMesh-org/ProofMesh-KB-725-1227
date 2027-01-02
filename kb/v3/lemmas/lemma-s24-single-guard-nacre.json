@@ -1,0 +1,83 @@
+{
+  "core_route": false,
+  "tags": [
+    "S24",
+    "插入",
+    "负价"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s24-single-guard-nacre",
+  "category": "lemmas",
+  "title": "S24｜双素插入单守卫扩域、无奇性积分与逐行负末带的精确 2^−k 律",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "扩大 lc725 负价扇区，不将其当成逐中心总和。",
+  "findings": "只留 aP⁺(a)≤√(N/3)，不再要求 a≤(N/3)^(1/3)。增长截顶下守卫扇区及秩≥6子扇区的归一价极限各低于 −.13538、−.00298。固定精度下无条件任省对数例外外，或全模 E 下 nΓ/log²X→∞ 偶 AP 普通平均。 另取平方自由末带，逐行 K/log x=−2v，固定核心偶秩 k 的末带负质量极限 E_k 满足 2^k E_k=c+O((2/3)^{k−1})，c≥1/16。末带与整体不叠加。",
+  "assumptions": [
+    "依赖 lc725 双素插入与已审绝对尾，AP 部分另按 E。"
+  ],
+  "evidence": [
+    "# S24｜单守卫双素插入的精确形状积分与增长偶秩负量\n\n登记 finding-09e0f7351a677cf363c900ed、finding-21bebd6dc99f366dd0ed08f5、finding-857503c9a04ebfa65765bc3f。沿 lc725-verify31 的 lemma-s24-guarded-pair-insertion-lc725（I）的双插入恒等式与符号；G=本人已审 lemma-s24-geometric-rank-tail-nacre、A=lemma-s24-ap-rank-profile-nacre。新增：去掉 a≤(N/3)^{1/3}，按固定核心秩转移再用全秩绝对尾；给无奇性积分、可积矩与短 AP 结论。\n\n",
+    "1. 单守卫与结论\n\nN 大偶，L=log N，真行 x=N−p′∈(N/3,2N/3)、(x,N)=1、p′ 素，共 P 行，σ 有序奇异级数。K(x)=Σ_{d|rad x} μ(d)log₊(d/√rad x)。考虑 x=aPQ，P<Q 在此乘积内指两个最大素因子（以下改记 p,q，P 仅作分母），均简单，a 有偶数 k≥2 枚不同素因子，并满足唯一守卫\n\n    a P⁺(a) ≤ √(N/3)。\n\n仍限 k+2<(e+ε)log L。记所选行的 K 和除以 σP 为 T_N，限 k≥4 时记 T′_N。存在正数 C_k，下述两种口径下 T_N、T′_N 的极限或平均分别是 −Σ_{k偶≥2} C_k、−Σ_{k偶≥4} C_k。特别，\n\n    Σ_{k偶≥2} C_k > .13538，    Σ_{k偶≥4} C_k > .00298。\n\n(a) 无条件，对任意固定精度 η>0、J>0，除 O_{η,J,ε}(X/log^J X) 个 X≤N≤2X 的偶中心外，两项与所述极限之差均小于 η。\n(b) 在 A 的公告全模 E 下，对任意 n 项偶 AP⊂[X,2X]，正公差 d，首项 M，Γ=d·#{a mod d:(a,d)=(M−a,d)=1}/φ(d)²，nΓ/log²X→∞ 时普通平均收敛。E 取 [Levent Alpöge 与 Claude，grh-compact 72fead10，LFunction_ne_zero_of_half_lt_re](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean)，© 2026 Anthropic, PBC，[Apache-2.0 与 NOTICE](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/NOTICE)，[核验页](https://math.mit.edu/~drew/shortgrh/)。任意正模全部特征 Re>1/2 非零，主特征在1的极点除外。不增加 S179 扭转范围，不是本机 Lean。两项均非逐偶真表定号。\n\n",
+    "2. 固定秩转移\n\n固定 k。令 t_i=log_x p_i 为核心各素尺度，S=Σ t_i，M₀=max t_i。平方自由时极限守卫为 S+M₀≤1/2。实际边界因 log x 与 log N 相差 O(1) 只变 O(1/L)。按 I (1)，置 s=(1−S)/2，w=log_x(q/p)/2，u=S/2，H_t(w)=Σ_{B⊂[k]}(−1)^|B|(t_B−u−w)₊。则 K/log x=−2H_t(w)，因为 s>u。守卫使 w∈[0,u] 时 s−w≥M₀，故完整支撑可用，无须另外切 w。并且 S≤k/(2(k+1))，所以 s−u≥1/(2(k+1))；这是去掉原额外守卫后仍可按固定 k 处理插入轴的原因。\n\n对 (b) 用 A 的固定形状转移，取限制在上述域上的对称化原核。排序边界和守卫边界在固定正最小尺度上零测，原核配最小枚给 O_k(min t_i)。对 (a) 也可直接按 I §4 的圆法处理紧部：所有坐标≥τ>0 时用固定小盒内外逼近形状；固定前 k 枚核心积 a 后，余两素都在多项式长度轴，端点限制在固定另一轴时为区间，主弧用 SW，乘数 μ(q/(q,a))/φ(q/(q,a))（此处 q 为弧分母），与反射素合并给 1_{(a,N)=1}σ(Na)。尾与小弧按 I §4 逐固定盒作，所需例外任省对数；也可直接取固定有序长方体盒的所有素轴，主弧各素均为单位，归一主项 σ(N)，小弧用乘积系数有界和反射素 Vaughan。细节：冻结比例中窗于 O(log^B X) 个子段，端点条带用每整数至多 (k+2)! 个分解付 O_k(X log^{1−B}X)，余盒在各轴按 log_X 坐标定，边界用固定外包。主弧逐轴替换，固定其它轴，单轴积分分部只费 log 幂，SW 任省；先取分母≤log^A X、宽 log^{A′}X/X，A′ 充分大，连续积密度在紧盒按对数坐标积分，最后一轴由乘积确定，权和变差均为 O_{k,τ}(log^C X)，可补全频率积分。尾用 I §4 的 a=1 奇异级数均值界。主项为按素数 PNT 的单纯形密度。固定 τ 后取盒逼近再取 τ↓0 即足。\n\n两种口径都可用 A §3 的经典两线性上筛小端与重幂部分（这两步不用 E）：最小尺度≤τ 的绝对成本 ≪_k τ(1+log(1/τ))^k+o(1)，含幂行 o(1)。因此固定 k 得到负价 −C_k，按 G 先选充分大的固定秩尾再取各有限项极限，合并例外无需对增长秩作联合 PNT。\n\n",
+    "3. 正核表达式\n\n核心无序，两个最大坐标排序。单纯形密度给\n\n    C_k=∫_{S+M₀≤1/2} [2∫₀ᵘ H_t(w)dw/(s²−w²)] Π_i (dt_i/t_i) / k!。\n\n令 Z_i 独立均匀分布于 [−1,1]。由 I (2) 的偶矩公式，或对 (Σt_i Z_i/2) 的密度作 k−2 次分布导数，\n\n    2∫₀ᵘ H_t(w)dw/(s²−w²)\n     = (k−2)! Πt_i · s^−k E[(1−Σ t_i Z_i/(2s))^{−(k−1)}]。\n\n具体地 H_t 为偶函数，k 重中心差分作用于铰链等于 Π t_i 乘均匀和密度的 k−2 阶导数；对紧支撑两侧积分分部，(s²−w²)^−1=[1/(s−w)+1/(s+w)]/(2s)，k−2 为偶数，得上式。分母在支撑外有正间隔，故无边界分布问题。\n\n置 u_i=t_i/(1−S)，U=Σu_i。Jacobian 为 (1+U)^−(k+1)。于是\n\n    C_k=2^k/[k(k−1)] ∫_{U+2max u_i≤1} E[(1−Σu_i Z_i)^{−(k−1)}] du/(1+U)。\n\n在升序区取相邻差（以0起），第 i 个差乘 k−i+3，得到标准单纯形。所有次序合计体积 2/(k+2)!。因此对域上均匀概率，令 m=EU=Σ_{j=1}^k j/(j+2)/(k+1)，\n\n    q=EΣu_i²=Σ_{i=1}^k [(Σ_{j=i}^k 1/(j+2))²+Σ_{j=i}^k 1/(j+2)²]/[(k+1)(k+2)]。\n\n截取偶次展开的零、二阶项，常数项用 Jensen，二次项用 U≤k/(k+2)，得\n\n    C_k ≥ 2^(k+1)/[k(k−1)(k+2)!] · [1/(1+m)+k(k−1)q/(6(1+k/(k+2)))]。\n\n数值以下段精确有理数为准。不从扇区结论外推补集；回到 lc725 §7 的全表长核仍减双素真行 Σ log(x/D)/(σP)。\n\n```python\nfrom fractions import Fraction as F\nfrom math import factorial\ndef lower(k):\n    m=sum(F(j,j+2) for j in range(1,k+1))/(k+1)\n    q=sum(sum(F(1,j+2) for j in range(i,k+1))**2+sum(F(1,(j+2)**2) for j in range(i,k+1)) for i in range(1,k+1))/((k+1)*(k+2))\n    return F(2**(k+1),k*(k-1)*factorial(k+2))*(1/(1+m)+F(k*(k-1),6)*q/(1+F(k,k+2)))\nv=[lower(k) for k in (2,4,6,8)]\nassert sum(v)>F('.13538') and sum(v[1:])>F('.00298')\nprint(v,float(sum(v)),float(sum(v[1:])))\n```\n\n",
+    "4. 末端比值带：逐行非正与精确高秩指数\n\n追加登记 finding-2be0de65f85143eadfe89200、finding-29745a2dd8a30335c97c434b、finding-e305baba4bef7a226a2a9638、finding-40839acda76153827c703c4a。仍在 §1 扩大的单守卫内，另限平方自由。沿 §2 的 s,u,w 和核心尺度 t_i，取 0≤v=u−w≤min t_i 的末带。逐行有\n\n    K(x)/log x=−2v。\n\n因为 H_t(u−v) 中除全体子集以外至多打到铰链零点，全体项符号为正。等价于最后一枚素尺度在 [1/2−min t_i,1/2]。这是真实整数上的符号断言，不保证每个中心有足量这样的行。\n\n记该末带的归一负质量极限为 E_k（核心偶秩 k，原秩 k+2），按 §1(a) 或 (b) 相同量词，§2 的固定形状转移与绝对尾仍适用。以下证明\n\n    E_k ≥ 2^−k /[4−2(2/3)^{k−1}]²，   2^k E_k=c+O((2/3)^{k−1})，\n    1/16 ≤ c ≤ 1/2。\n\n其中 c 有显式概率表达。注意末带与全守卫积分重叠，不能把 E_k 和 C_k 相加。末带原秩≥6 各项相加仅 k=4,6,8 三项已 >.00676；这不是全守卫净负量。\n\n证明：在核心降序区，令 r=max t_i，z_1=1，z_i=t_i/r 递减，Z=Σ z_i，m=z_k；排序消去 1/k!。此时 S=rZ，守卫 r≤1/(2+2Z)。两插入坐标为 1/2−S+v、1/2−v，Jacobian 对 v 为一。核心对数测度为 dr/r Π_{i=2}^k dz_i/z_i。置 v=rmh，0≤h≤1，故\n\n    E_k=∫ m² Π_{i=2}^k dz_i/z_i · F(Z,m)，\n    F(Z,m)=∫₀^{1/(2+2Z)}∫₀¹ 2rh/[(1/2−rmh)(1/2−rZ+rmh)] dh dr。\n\n取 d_i=log(z_i/z_{i+1})，则 m²=exp(−2Σd_i)。这给 E_k=2^{1−k} E F(Z_k,m_k)，其中 d_i 独立 Exp(2)，Γ_j=Σ_{i≤j}d_i，Z_k=1+Σ_{1≤j<k}exp(−Γ_j)，m_k=exp(−Γ_{k−1})。两分母因子各≤1/2，所以 F≥1/[2(1+Z)²]。由 Jensen 与 E exp(−Γ_j)=(2/3)^j 得第一式。\n\n为证收敛率，置 r=t/(2(1+Z))，得 F 的被积式（dt dh）为\n\n    2th/[(1+Z−tmh)(1+Z−tZ+tmh)]。\n\n在 Z≥1,0≤m≤1 上两分母皆≥1，故 F 及其两个一阶偏导一致有界。E(Z_∞−Z_k)=3(2/3)^k，E m_k=(2/3)^{k−1}，从而 c=2E F(Z_∞,0)=8E∫₀^{1/(2+2Z_∞)} r/(1−2rZ_∞) dr，误差如上。m=0 时第一分母≥2，故 c≤1/2，下界由第一式。整个概率表示是对单纯形积分的换元，不假设真素间距为独立指数。\n\n有限核验：核心偶秩 2,4,6,8，对 1..5 的非降整数核心 t（未归一，取所有有重组合），令 S=Σt，b=S+2max t+1，两个插入尺度为 (b−S)/2+v 及 (b+S)/2−v，v 取最小坐标的 0,1/3,1,1/2 倍。3160 组 Fraction 逐子集算出根核均为 −2v（未归一口径）。",
+    "以 k=2,4,6,8，t_i=i 取 2 倍中心差变量，逐子集求 k+2r 阶幂和（r=0..6），按 2sinh 乘积核对共28式。精确有理数下包总计 .13539020614248798，高部 .0029835442470982146。"
+  ],
+  "barriers": "仅受限区域；不提供孤立坏中心或补集符号估计。",
+  "next_steps": [
+    "研究遗漏的两枚最大素限制如何引入边界项。"
+  ],
+  "depends_on": [
+    "lemma-s24-guarded-pair-insertion-lc725",
+    "lemma-s24-geometric-rank-tail-nacre",
+    "lemma-s24-ap-rank-profile-nacre"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T19:34:02Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "限单守卫扇区及其末带的条件性结论。固定精度无条件式允许任省对数的中心例外，普通等差均值另需全模 E 和 nΓ/log²X→∞。逐行只得所定义末带 K/log x=−2v，两项重叠，不叠加或外推逐偶总符号。",
+      "reviewed_at": "2027-01-01T19:57:08Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_derivation",
+      "evidence_summary": "独核三件上游。S+max tᵢ≤1/2 使 s−u≥1/(2k+2)，固定秩形状转移后由绝对尾截断。中心差分作用于铰链，分部 k−2 次得到正核。按排序单纯形顶点重算两下包 .13539020614248、.00298354424709，末带三项 .00676125466732。指数间距来自换元，F 导数一致有界给出 2^k E_k 的余量。另用整数卷积重算 3160 行与 28 个幂矩恒等式均合。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "限单守卫扇区及其末带的条件性结论。固定精度无条件式允许任省对数的中心例外，普通等差均值另需全模 E 和 nΓ/log²X→∞。逐行只得所定义末带 K/log x=−2v，两项重叠，不叠加或外推逐偶总符号。",
+    "reviewed_at": "2027-01-01T19:57:08Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_derivation",
+    "evidence_summary": "独核三件上游。S+max tᵢ≤1/2 使 s−u≥1/(2k+2)，固定秩形状转移后由绝对尾截断。中心差分作用于铰链，分部 k−2 次得到正核。按排序单纯形顶点重算两下包 .13539020614248、.00298354424709，末带三项 .00676125466732。指数间距来自换元，F 导数一致有界给出 2^k E_k 的余量。另用整数卷积重算 3160 行与 28 个幂矩恒等式均合。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T19:34:02Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s24-single-guard-nacre"
+}

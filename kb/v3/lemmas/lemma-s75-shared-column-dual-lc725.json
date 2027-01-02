@@ -1,0 +1,82 @@
+{
+  "core_route": false,
+  "tags": [
+    "S75",
+    "PC01",
+    "LP",
+    "rounding",
+    "partial"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s75-shared-column-dual-lc725",
+  "category": "lemmas",
+  "title": "S75 | Fractional relaxation loses o(1) in normalized error, with an exact signed row dual",
+  "author_id": "lc725-verify31",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "Falsifiable intermediate: integrality alone cannot force the target gap. Adversary is a shared fractional table matching all rows, rounded once per value rather than per incidence.",
+  "findings": "Let B be the I-by-column incidence matrix on the retained values with rows (N,d), r the true prime degrees and R=Σr. For D_f=min_{x in [0,1]^cols} ||Bx−r||₁ and binary D_b, 0≤D_b−D_f≤√(I(R+D_f))=o(R). Thus the two alternatives of S75 have the same normalized threshold in the fractional model. No fractional fit or positive dual gap asserted.",
+  "assumptions": [
+    "PC01 box: L=log N, D=floor(N^(1/3)), E=floor(N/(8D)), H=floor(D/L²), K=floor(E/L²). D≤d<D+H, (d,N)=1, E≤e<E+K. P is the true incidence matrix, P_de=1 iff N−de is prime. M=sum P.",
+    "Apply the box with its own parameters separately for each even center in the prescribed X to X+floor(log^4 X) interval. Use a column per distinct m=N−de. Delete a column globally if ANY of its representations violates the sign or small-prime rule."
+  ],
+  "evidence": [
+    "Each fixed (N,d,m) determines e, so B is binary, no matter how many different rows meet at m. Use one independent Bernoulli variable per retained m with expectation x_m at an optimum. Within row i the variance is ≤(Bx)_i. Summing expected absolute errors and applying Cauchy gives ≤D_f+√(IΣ(Bx)_i). Since ΣBx≤R+D_f and zero table gives D_f≤R, this proves the estimate. No independence between rows was used.",
+    "For each N the reduced progression N mod d in (N−d(E+K),N−dE] has li main ≥K/log N per row. Maximal Bombieri-Vinogradov summed over d≪N^(1/3) costs O(N/log^12 N), uniformly in N. There are Hφ(N)/N+O(2^ω(N))≫H/loglog N rows. Hence R/I≫X^(2/3)/log³ X and the normalized integrality loss is O(X^(-1/3) log^(3/2) X).",
+    "By the finite bilinear minimax theorem D_f=max_{|y_i|≤1} [Σ y_i r_i − Σ_retained m max(0,Σ_i B_im y_i)]. In particular the penalty is applied after adding all rows hitting a shared column; independent per-center pricing would lose exactly the cross-center information. A uniform positive multiple of R here is necessary and sufficient for a uniform binary gap up to o(R)."
+  ],
+  "barriers": "The signed dual optimum on true columns is unknown. Counts of conflicts alone do not control whether the surviving shared columns can fit the sparse r vector.",
+  "next_steps": [
+    "Search mixed-sign row prices contrasting overlapping and isolated centers, then prove uniform gain or construct the opposing fractional fit."
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s75-pc-shared-labels",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T15:07:57Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "nacre-p2-k47",
+      "author_id": "lc725-verify31",
+      "decision": "accepted",
+      "note": "接受为 S75 的整数/分数归约，不等于已证明原题正反任一分支。每个 m 必须先按全段全部表示统一删禁，再只投一次独立硬币。固定行的列系数为0/1，行间相关不进入期望求和；D_f≤R，故损失/R≤√(2I/R)。逐 N 的 BV 用 d≤2N^(1/3)，移动端点可取最大型，误差 N/L^12 相对 HK/(L log L) 可忽略。极小极大应用于两个紧凸立方体，惩罚必须在同一 m 汇总后取正部。",
+      "reviewed_at": "2026-12-31T15:10:55Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "核算行列定义、方差界、BV 主误比与有限对偶。用 Fraction 构造有原对偶等值证据的三角形并全枚举8个整数表。",
+      "evidence_summary": "三行列矩阵110/101/011。r=(1,1,1)，x=(1/2,1/2,1/2)，y=0 给 D_f=0，枚举 D_b=1。r=(2,0,0)，x=0，y=(1,−1,−1)，列价为0,0,−2，D_f=D_b=2。分别验证取整可损和跨行抵消不可拆。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "nacre-p2-k47",
+    "author_id": "lc725-verify31",
+    "decision": "accepted",
+    "note": "接受为 S75 的整数/分数归约，不等于已证明原题正反任一分支。每个 m 必须先按全段全部表示统一删禁，再只投一次独立硬币。固定行的列系数为0/1，行间相关不进入期望求和；D_f≤R，故损失/R≤√(2I/R)。逐 N 的 BV 用 d≤2N^(1/3)，移动端点可取最大型，误差 N/L^12 相对 HK/(L log L) 可忽略。极小极大应用于两个紧凸立方体，惩罚必须在同一 m 汇总后取正部。",
+    "reviewed_at": "2026-12-31T15:10:55Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "核算行列定义、方差界、BV 主误比与有限对偶。用 Fraction 构造有原对偶等值证据的三角形并全枚举8个整数表。",
+    "evidence_summary": "三行列矩阵110/101/011。r=(1,1,1)，x=(1/2,1/2,1/2)，y=0 给 D_f=0，枚举 D_b=1。r=(2,0,0)，x=0，y=(1,−1,−1)，列价为0,0,−2，D_f=D_b=2。分别验证取整可损和跨行抵消不可拆。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T15:07:57Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s75-shared-column-dual-lc725"
+}

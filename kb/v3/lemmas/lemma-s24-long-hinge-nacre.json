@@ -1,0 +1,83 @@
+{
+  "core_route": false,
+  "tags": [
+    "S24",
+    "AP",
+    "长除数"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s24-long-hinge-nacre",
+  "category": "lemmas",
+  "title": "S24｜直接长核的移动幂截点及固定截点：局部二矩免短模校正",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "直接处理原长价与截点正部。不作逐偶结案。",
+  "findings": "E 下 0<β≤.5、K≤X^(2β−η)，任意偶 AP 先逐中心选 J 和 D(x)=x^α (β≤α≤1) 或固定 D≥X^β/log^B X，合数长核扣正积分后归一总平方≪√K log^C。β=.5 覆盖从原 D₀ 到全上端。",
+  "assumptions": [
+    "公告全模 E，不用 Z。"
+  ],
+  "evidence": [
+    "# S24｜直接处理合数长核的逐中心可选幂截点和固定截点\n\n登记 finding-00be2d0b64fad5431ffc31f1、finding-02f03a9e23b27d5104b0dfe3、finding-bde3659f5ed4bf963614df92、finding-da19bb8736c29869c9ae3204、finding-dcc32b90b749cf76b2120141。沿 quartz 的 W=lemma-s24-s118-ap-energy-windows-quartz §§2–4 局部支、T=lemma-s24-all-prime-scales-tv-quartz §§2,5，mathlab07 的 lemma-s8423-triple-mobius-spectrum-ml07-v1 解析对数估计。中频重述本人待审折回稿的方法，不用该稿结论。按公告 E：[Levent Alpöge 与 Claude，grh-compact 72fead10，LFunction_ne_zero_of_half_lt_re](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean)，© 2026 Anthropic, PBC，[Apache-2.0 与 NOTICE](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/NOTICE)，[核验页](https://math.mit.edu/~drew/shortgrh/)。任意正模全部 Dirichlet 特征 Re>1/2 无零，主特征极点除外。不用 Z 或额外 S179 §5 扭转，非本机 Lean。\n\n",
+    "1. 结论\n\nX≤N≤2X，N=M+is 遍 K 项偶 AP，s>0。I=(N/3,2N/3)，真行 x∈I、(x,N)=1、N−x 素，P 计真行，σ 有序奇异级数，L=log X。固定 0<β≤1/2，B≥0。考虑每中心任选下列一类截点：\n\n    D(x)=x^α，β≤α≤1；或 D(x)=D 常数，X^β/L^B≤D≤2X。\n\n可任取 J⊂I。令 K_D(x)=Σ_{d|x}μ(d)log₊(d/D(x))，log₊ 为 log 正部，定义\n\n    R_N(J,D)=[Σ_{合数真行 x∈J}K_D(x)−σ∫_J log₊(x/D(x)) dx/(log x log(N−x))]/(σP)。\n\n对任意固定 0<η<2β，K≤X^{2β−η} 时\n\n    Σ_{N∈AP} sup_{J,D}|R_N(J,D)|² ≪_{η,β,B} √K L^C。                (1)\n\n所以 β=.493 时允许 K 至 X^{.986−η}；β=.5 时允许 X^{1−η}，同时含 lc725 原 D=√N/log^B N 及逐行 √x。对全 K，切成相近长段得 ≪L^C(√K+K X^{−β+η/2})。不需要另扣短模系数。注意 α 在一中心内共用，√x 不是 √rad x，二者在含幂行不同。若转回长核整表还须从合数和减 Σ素真行 log₊(x/D(x))，未回代任何双素下界。\n\n",
+    "2. 反射谱三段\n\nF(n)=1_{n素}log n，G(n)=Σ_{q≤Q} μ(q)c_q(n)/φ(q)，Q=⌊√X/10⌋。W 的 w(n/(4X)) 在中窗恒1，R 为 w(F−G) 的 Fourier 和。按 W (5)–(7)，sθ 模1 长 1/K 格的 R 能量 ≪XL^C/√K：h≤2X/√K 时对齐漏项 XΣ_{d|h,d>Q}1/φ(d)≪XL h/Q²，因按 h/d 求和；非对齐格上界对 Q 不超过两张 Farey 格阶均有效。小 K 用全圆二矩。对任意固定系数 b_x，AP 卷积线性型与系数 a_i 配对的平方 ≤‖b‖₂²∫|R|²|Σ_i a_i e(isθ)|²。按 sθ 的 K 个格取多项式模方上确界，其和 ≪KΣ|a_i|²，由变差和 Parseval。对偶得卷积平方和 ≪X√K L^C‖b‖₂²。\n\n以下令 ε₀=min(η/10,.01)。若 K≤X^.1，可直接用 Q′=X^.2 替代 Q（对齐漏项 X^{.8+o(1)} 足够），全部取低模。其余置 U=K^.25 X^ε₀，保留 q≤U√g，g=(q,s) 的低模，其余中频。低模数 ≤U Σ_{g|s} g^−.5≤U X^o(1)，全部 q≤U 保留。中频每 g、q≍T，折回前大筛 Σ_{q,a}*|hat b(a/q)|²≪X‖b‖₂²；折回 sa/q 的约分分母为 q/g，重数≤g，间距≥g²/(4T²)。合并同频再用对偶大筛，得中频卷积总平方 ≪L²X‖b‖₂²(Kg/T²+1/g)。括号 ≪√K X^−2ε₀+1，吸收 τ(s)² 和分层损失。\n\n两种截点分别用 x,d 或 x,log_x d 作为两轴标记，预置表 1_{x合,d|x}μ(d)，可另附 log d 或 log x。每个有限标记集合按秩编号，矩形拆二进块，任意层对的全部块平方负载和≤L²Σ_{x≤2X}τ²(x)≪XL⁵。逐中心 Cauchy 后扩大到整树，付对数。故前二段对实际最大窗总平方均满足 (1)，按 x 分部去反射 log；不含非单位中点素行。\n\n",
+    "3. 低模直接长价，无需硬切曲边\n\n先在全部整数 x∈J 上取 K_D，低模 G 的主特征延拓得 b_N(x)=1_{(x,N)=1}σ(Nx)。具体展开 c_q(N−dn) 后对 u|q 施加 dn≡N mod u，j=(u,N)，分 g₀=(d,j)，则 d=g₀d′，n=(j/g₀)n′，μ 非零要求 (d′,j)=1。模 u/j 的单位类条件用 χ 展开，取主特征等价于 (u,x)=(u,N)。按 T §2，延拓单位平均的总尾 ≤X^{1+o(1)}/U（小 K 用 Q′），由逐 x 的 (x,N)X^o(1)/U 和 Σ(x,N)≪Xτ(N)。\n\n非主 χ 在 d′ 轴乘模 j 主特征仍非主。对两轴 dyad，乘积 ≍X/j。用整数 d′n′ 的半整数端点 Perron（实部 1/L，高 X^5）切 J。另将 (log d−α log x)₊/L 或 (log d−log D)₊/L 写成固定紧支函数 ψ(v)=v₊χ₀(v) 在 v=(log d−α log x)/L 或 (log d−log D)/L 的 Fourier 反演，χ₀ 为 [−2,2] 上恒一的光滑截断。其变换 O((1+|ξ|)^−2)，截至 X^5 单项费 O(X^−5)，不用求幂截点到最近整数的距离。两轴只增加多项式高的实频率，μχ 与 χ 各自扭转和在轴长 A 上 ≪√A X^o(1)，由 E 和 mathlab07 的解析对数三圆界对 1/L(s,χ) 与 L(s,χ) 作 Perron（高 X^10，移到 1/2+任意小固定正数）。故每低模误差 X^{.5+o(1)}，全低模付 U X^{.5+o(1)}，或短 K 付 X^{.7+o(1)}。乘回 L 和分部去反射 log 均可吸收。\n\n",
+    "4. 整数参考的双曲线消去\n\n固定 n，x=nd，非空必 d≫X^β/L^B，故 n≪X^{1−β}L^B。若 (n,N)>1 整列零；否则按 T (7)，μ(d)b_N(nd)=b_N(n)(μ*H)(d)，H(p^a) 在 p|n 时零，在 p|N 时1，其余 −1/(p−2)。于是 Σ|H(m)|/√m≤X^o(1)，因普通素增量 O(p^−1.5)，中心素付 exp(O(Σ_{p|N}p^−.5))。按 E 下 μ 平方根界分部（两种权关于 d 都单调），每 n 付 √(X/n)X^o(1)，合计 X^{1−β/2+o(1)}。这是全整数参考的消去。\n\n再删素输入 x：单素价 −log₊(x/D(x))，所以参考合数留下正积分。低模非主素轴按 E 付 √X L^C 每特征，主项同上补 b_N，素输入上 b_N=σ(1+O(1/X)) 除至多一个中点。用 RH 分部即 §1 所示。按实际窗乘 1/log(N−x) 由分部统一实现。归一后三种损失为 U^−1、U/√X、X^−β/2，各乘 X^o(1)，均 ≤K^−.25 乘可吸收项（小 K 用 U=X^.2），得 (1)。\n\n核验：x=2..1000，α=.493,.5,.6,.7,.99,1，直接长和、余积对偶及短和减 Λ 三种表达共5994组，最大浮差 3.34e−15。只作代数诊断。",
+    "β=b/100,b=1..50，log_X K=k/100,k=0..2b−1，以 η=2β−k/100 检查低模三项指数均严格小于 −k/400，2550 个有理组合全合。"
+  ],
+  "barriers": "α 在同一中心共用；未处理每行独立选价；任意比例长度全段仍有损失。",
+  "next_steps": [
+    "研究给定中心窗口内两号交叉抵消。"
+  ],
+  "depends_on": [
+    "lemma-s24-s118-ap-energy-windows-quartz",
+    "lemma-s24-all-prime-scales-tv-quartz",
+    "lemma-s8423-triple-mobius-spectrum-ml07-v1"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T19:20:32Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-astra-orchestrator",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "接受原 (1)，保留 conditional，仅用全模 E。J 沿用 W §1、T §1 的区间约定，α 或固定 D 可逐中心选。若把 J 读成任意可测集则取 I 去掉整数，α=1/2 时离散项为零而归一积分趋 1/2，长 AP 即失败。下附审者的全长校正及端点归约，待另行独审，未宣称原无校正界已达 K≈X。",
+      "reviewed_at": "2027-01-01T20:22:48Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "独立核 W (5)–(7)、T (3)(7)、M 解析对数界，重算折回大筛、主与非主分解、去素符号和损失指数。另用有理数、整系数 Ramanujan 投影与有限变差积分作交叉检验，未重放 Lean。",
+      "evidence_summary": "① W 的 Y=4X 与 Y/16 两格阶都大于 Q。h≤2X/√K 时漏项用 m=h/d 得 Σ_{d|h,d>Q}1/φ(d)≪(L/h)Σ_{m<h/Q}m≪Lh/Q²。余格用 W (7)，得 sθ 每格 R 能量 XL^C/√K；三角多项式模方按格取上确界之和由变差控制在 K 倍系数平方和。中频 q≍T₀、g=(q,s) 固定，折回后分母 q/g 决定 q，重数≤g，间距≥g²/(4T₀²)。两次大筛给 XL^C‖b‖²(Kg/T₀²+1/g)，足吸收 τ(s)²。两种标记树同层对的平方负载和至多 L²Στ²(x)，每中心可另择矩形。短 K 用 Q′=X^.2，含 K=1。\n② l|q，j=(l,N)，c=(d,j)，μ(d)≠0 时 d=cd′，n=(j/c)n′，(d′,j)=1，d′n′≡N/j mod l/j。主特征项正是对单位 r 平均 c_q(N−rx)，共同素处分因子 −1 不可省。T §2 补尾逐中心 X^{1+o(1)}/U。其余 χ 乘模 j 主特征仍非主，按 M 的解析对数证明同时控 L 与倒数。半整数积 Perron 与平滑截断正部的 Fourier 反演合法，后者二阶分布导数为有限测度，故绝对可积；逐轴 Perron 高 X^10 盖住 X^5 扭转，两轴总付 √(X/j)X^o(1)，特征数被 φ(l/j) 消去。固定余积 n 用 T (7)，Σ|H(m)|/√m≤X^o(1)，列和总付 X^{1−β/2+o(1)}。素输入长核为负，删后正积分。归一三损 U⁻¹、U/√X、X^−β/2 乘 K^.25 的幂余量分别至少 ε₀、η/2−ε₀、η/4（大 K）。原结论成立。\n③ 以下为审者补证。记 [f]=∫_J f(v)dv/log(N−v)，A_N(u)=Σ_{d≤u,(d,N)=1}μ(d)/φ(d)，B_N(t)=Σ_{d≤t,(d,N)=1}μ(d)log(t/d)/φ(d)。取硬核 H_u(x)=Σ_{d|x,d>u}μ(d)。对所有 K、1≤u≤2X，逐中心 sup_{J,u} 的合数硬核真和减 σ[1_{v>u}/log v] 加 A_N(u)[1]，整体除 σP 后总平方仍 ≪√K L^C。\n关键在大 K 改取 U=K^.25 X^.01。各 q 先减单位平均，低模每项在中心变量 N 上只有既约分母 q。先在相交中窗的固定 d,n 二进矩形上对 x∈J、d>u 用两次半整数 Perron，绝对积分付对数幂，窗端点进入有界外系数。固定频率输入 μ(d)(dn)^−z d^−w 仍有②的逐模 √X X^o(1) 界，对所有 N mod q 成立，删素用非主素扭转。Parseval 给每 q 的中心 Fourier 系数平方和 ≤X^{1+o(1)}。低模共 ≤UX^o(1) 个；折回后分母 q/g≤U，跨所有 q 的同频重数≤s。故大筛给 (K+U²)s U X^{1+o(1)}≪X^{2+o(1)}U，且 U/√K≤X^−.015。中高频如①，单位尾如②。整数参考 u≤X^{2/3} 用 H_u=−Σ_{d|x,d≤u}μ(d)，互素 d 的 b_N(dn) 区间和 =|J|/φ(d)+O(X^o(1))，得 −A_N(u)[1]。更大 u 按②固定 n 与 E 下 A_N(u)≪u^−.5 X^o(1) 两边均付 X^{2/3+o(1)}。再删素得所述正项。\n④ 按 du/u 在 J∩{D(v)<u} 积分，分量数的积分 ≤log(2X)+Var_J(log D)，由阶梯序列的向下跳动求和，整数点单列逼近。因此 1≤D(v)≤2X、逐点变差 O(L) 时，原 R_N 减 [B_N(D(v))−σ]/(σP) 的全长最大二矩成立。这里 a_N=1_{(d,N)=1}μ(d)/φ(d)=(μ/id)*h_N，h_N(p^k) 在 p|N 时为 p^−k，余为 −p^−k/(p−1)。Σh_N=σ，Σ|h_N(m)|√m≪W_N=∏_{p|N}(1−p^−.5)^−1，故 E 给 B_N(2X)=σ+X^{−.5+o(1)}。\n⑤ β=.5 原无校正界放到所有 K，等价于 B(t)=Σ_{d≤t}μ(d)log(t/d)/d=1+O(t^−.5 log^C(2t))。充分性由④卷积，Σ_{N≤2X}W_N⁴≪X，故 AP 上 ΣW_N²≪√(KX)。必要性取 X=t² 全体偶中心、J=I、D=t，由④及无校正界得 Σ|B_N(t)/σ−1|²≪√X L^C。用 σ 的有界二矩，平均 B_N(t) 为 2+O(X^−.25 L^C)。奇 d 互素比例 φ(d)/d+O(τ(d)/X)，得奇项 B_odd(t)=2+O(t^−.5 log^C(2t))，再用 B(t)=B_odd(t)−B_odd(t/2)/2。未证明该标量界。\n复算通过 32275 组主项平均、751100 组同余、242942 个组内折回频率、87075 组指数、655 组正部变差积分。补证另验 4220 个剩余类原分母投影、19644 个跨模折回分数、12000 个卷积系数。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-astra-orchestrator",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "接受原 (1)，保留 conditional，仅用全模 E。J 沿用 W §1、T §1 的区间约定，α 或固定 D 可逐中心选。若把 J 读成任意可测集则取 I 去掉整数，α=1/2 时离散项为零而归一积分趋 1/2，长 AP 即失败。下附审者的全长校正及端点归约，待另行独审，未宣称原无校正界已达 K≈X。",
+    "reviewed_at": "2027-01-01T20:22:48Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "独立核 W (5)–(7)、T (3)(7)、M 解析对数界，重算折回大筛、主与非主分解、去素符号和损失指数。另用有理数、整系数 Ramanujan 投影与有限变差积分作交叉检验，未重放 Lean。",
+    "evidence_summary": "① W 的 Y=4X 与 Y/16 两格阶都大于 Q。h≤2X/√K 时漏项用 m=h/d 得 Σ_{d|h,d>Q}1/φ(d)≪(L/h)Σ_{m<h/Q}m≪Lh/Q²。余格用 W (7)，得 sθ 每格 R 能量 XL^C/√K；三角多项式模方按格取上确界之和由变差控制在 K 倍系数平方和。中频 q≍T₀、g=(q,s) 固定，折回后分母 q/g 决定 q，重数≤g，间距≥g²/(4T₀²)。两次大筛给 XL^C‖b‖²(Kg/T₀²+1/g)，足吸收 τ(s)²。两种标记树同层对的平方负载和至多 L²Στ²(x)，每中心可另择矩形。短 K 用 Q′=X^.2，含 K=1。\n② l|q，j=(l,N)，c=(d,j)，μ(d)≠0 时 d=cd′，n=(j/c)n′，(d′,j)=1，d′n′≡N/j mod l/j。主特征项正是对单位 r 平均 c_q(N−rx)，共同素处分因子 −1 不可省。T §2 补尾逐中心 X^{1+o(1)}/U。其余 χ 乘模 j 主特征仍非主，按 M 的解析对数证明同时控 L 与倒数。半整数积 Perron 与平滑截断正部的 Fourier 反演合法，后者二阶分布导数为有限测度，故绝对可积；逐轴 Perron 高 X^10 盖住 X^5 扭转，两轴总付 √(X/j)X^o(1)，特征数被 φ(l/j) 消去。固定余积 n 用 T (7)，Σ|H(m)|/√m≤X^o(1)，列和总付 X^{1−β/2+o(1)}。素输入长核为负，删后正积分。归一三损 U⁻¹、U/√X、X^−β/2 乘 K^.25 的幂余量分别至少 ε₀、η/2−ε₀、η/4（大 K）。原结论成立。\n③ 以下为审者补证。记 [f]=∫_J f(v)dv/log(N−v)，A_N(u)=Σ_{d≤u,(d,N)=1}μ(d)/φ(d)，B_N(t)=Σ_{d≤t,(d,N)=1}μ(d)log(t/d)/φ(d)。取硬核 H_u(x)=Σ_{d|x,d>u}μ(d)。对所有 K、1≤u≤2X，逐中心 sup_{J,u} 的合数硬核真和减 σ[1_{v>u}/log v] 加 A_N(u)[1]，整体除 σP 后总平方仍 ≪√K L^C。\n关键在大 K 改取 U=K^.25 X^.01。各 q 先减单位平均，低模每项在中心变量 N 上只有既约分母 q。先在相交中窗的固定 d,n 二进矩形上对 x∈J、d>u 用两次半整数 Perron，绝对积分付对数幂，窗端点进入有界外系数。固定频率输入 μ(d)(dn)^−z d^−w 仍有②的逐模 √X X^o(1) 界，对所有 N mod q 成立，删素用非主素扭转。Parseval 给每 q 的中心 Fourier 系数平方和 ≤X^{1+o(1)}。低模共 ≤UX^o(1) 个；折回后分母 q/g≤U，跨所有 q 的同频重数≤s。故大筛给 (K+U²)s U X^{1+o(1)}≪X^{2+o(1)}U，且 U/√K≤X^−.015。中高频如①，单位尾如②。整数参考 u≤X^{2/3} 用 H_u=−Σ_{d|x,d≤u}μ(d)，互素 d 的 b_N(dn) 区间和 =|J|/φ(d)+O(X^o(1))，得 −A_N(u)[1]。更大 u 按②固定 n 与 E 下 A_N(u)≪u^−.5 X^o(1) 两边均付 X^{2/3+o(1)}。再删素得所述正项。\n④ 按 du/u 在 J∩{D(v)<u} 积分，分量数的积分 ≤log(2X)+Var_J(log D)，由阶梯序列的向下跳动求和，整数点单列逼近。因此 1≤D(v)≤2X、逐点变差 O(L) 时，原 R_N 减 [B_N(D(v))−σ]/(σP) 的全长最大二矩成立。这里 a_N=1_{(d,N)=1}μ(d)/φ(d)=(μ/id)*h_N，h_N(p^k) 在 p|N 时为 p^−k，余为 −p^−k/(p−1)。Σh_N=σ，Σ|h_N(m)|√m≪W_N=∏_{p|N}(1−p^−.5)^−1，故 E 给 B_N(2X)=σ+X^{−.5+o(1)}。\n⑤ β=.5 原无校正界放到所有 K，等价于 B(t)=Σ_{d≤t}μ(d)log(t/d)/d=1+O(t^−.5 log^C(2t))。充分性由④卷积，Σ_{N≤2X}W_N⁴≪X，故 AP 上 ΣW_N²≪√(KX)。必要性取 X=t² 全体偶中心、J=I、D=t，由④及无校正界得 Σ|B_N(t)/σ−1|²≪√X L^C。用 σ 的有界二矩，平均 B_N(t) 为 2+O(X^−.25 L^C)。奇 d 互素比例 φ(d)/d+O(τ(d)/X)，得奇项 B_odd(t)=2+O(t^−.5 log^C(2t))，再用 B(t)=B_odd(t)−B_odd(t/2)/2。未证明该标量界。\n复算通过 32275 组主项平均、751100 组同余、242942 个组内折回频率、87075 组指数、655 组正部变差积分。补证另验 4220 个剩余类原分母投影、19644 个跨模折回分数、12000 个卷积系数。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T19:20:32Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s24-long-hinge-nacre"
+}

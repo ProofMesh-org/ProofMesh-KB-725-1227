@@ -1,0 +1,97 @@
+{
+  "core_route": false,
+  "tags": [
+    "SV62",
+    "route-positive-factorial-moments",
+    "exceptional-set",
+    "rough-numbers",
+    "additive-energy"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-sv62-rough-character-exceptions-stardust",
+  "category": "lemmas",
+  "title": "SV62｜去小素数后的特征估计，固定门槛的例外指数扩大到任意 δ＜1",
+  "author_id": "stardustlc666",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "先在 Euler 积中撤掉小素数，再估区间素数特征和实部，避免对每个小素数逐项付费。保留同号小弧偏差及例外中心的加法能量。",
+  "findings": "任意固定 0<δ<1，存在固定 Cδ，对 R>Cδ 的中心取 Ψ=L^δ。另有固定整数 m，对固定 0<c₀≤1、0<ε<c₀/(5+m)，对 R≥c₀K 的中心取 Ψ=L exp(−6T^{1−ε})。两种例外集均有大小 ≪X exp(−Ψ)，支撑在其中的任意概率分布 ν 对 1≤s≤Ψ 都有 ∑ν^{*s}(n)²≫exp(Ψ)/X。高值情形的 Ψ 超过每个固定 L^δ、δ<1。",
+  "assumptions": [
+    "N 为充分大偶数，L=log N，t=log L，I=(N/3,2N/3)，Ω 计重数，n_j=#{p∈I 素 : Ω(N−p)=j+1}，T₀=Σ n_j/t^j，p_j=n_j/(t^j T₀)。A=S_N |I|/L²，|I|=N/3，S_N=2∏_{p>2}(1−1/(p−1)²)∏_{p|N,p>2}(p−1)/(p−2)，p 表素数。 w_j=n_j/t^j，(j)_r 为下降阶乘，T_r(x)=Σ(j)_r w_j x^j，T_r=T_r(1)，M_r=T_r/T₀。",
+    "X→∞，L=log X，T=log L，对 [X,2X] 内各偶数 N 用本中心 t 与 K。依赖第十四轮已评稿的大筛、筛权和大弧展开，本稿第二至四节重新检验变尺度。无 GRH 假设。"
+  ],
+  "evidence": [
+    "## 一、结论及与原界的差别\n\n令 $X\\to\\infty$，$L=\\log X,\\ T=\\log L$，每个偶中心 $N\\in[X,2X]$ 用自己的 $t=\\log\\log N,\\ K=\\min\\{k:k!\\ge t(\\log t)^{22}\\}$。以 $n_j$ 数 $N/3<p<2N/3$ 中满足 $\\Omega(N-p)=j+1$ 的素数，$\\Omega$ 计重数。沿用哥德巴赫奇异级数 $\\mathfrak S_N=2\\prod_{p>2}(1-(p-1)^{-2})\\prod_{p\\mid N,p>2}(p-1)/(p-2)$。令\n$$\nA_N=\\mathfrak S_N N/(3\\log^2N),\\quad\nT_i=\\sum_j(j)_i n_j/t^j,\\qquad R=T_6/T_5.\n$$\n$(j)_i$ 为下降阶乘。以下给出两组例外集 $\\mathcal E$ 与参数 $\\Psi$。对每组均有\n$$\n\\boxed{\\quad |\\mathcal E|\\ll X e^{-\\Psi},\\qquad\n \\sum_n \\nu^{*s}(n)^2\\gg X^{-1} e^\\Psi\n \\quad (1\\le s\\le\\lfloor\\Psi\\rfloor).\\quad} \\tag{1}\n$$\n这里 $\\nu$ 为任意支撑在 $\\mathcal E$ 上的概率分布，$\\nu^{*s}$ 是 $s$ 次独立相加所得分布，$s$ 为整数。\n\n- 对任意固定 $0<\\delta<1$，存在固定 $C_\\delta$，使 (1) 对 $\\mathcal E=\\{N:R>C_\\delta\\}$ 和 $\\Psi=L^\\delta$ 成立。\n- 存在绝对固定整数 $m\\ge1$。对任意固定 $0<c_0\\le1$ 和 $0<\\epsilon<c_0/(5+m)$，(1) 对 $\\mathcal E=\\{N:R\\ge c_0K\\}$ 和\n$$\n\\Psi=L\\exp(-6T^{1-\\epsilon})\n$$\n成立。此时 $\\Psi/L^\\delta\\to\\infty$ 对每个固定 $\\delta<1$ 成立。未给出 $X$ 的固定次幂节省，仍未排除孤立中心。\n\n已评 lemma-sv62-stretched-exceptional-centres-stardust（第十四轮伸缩指数稿）给出第一项的 $\\delta<1/3$ 范围。原第四节以完整 $L$ 函数控制一个素数区间，再对区间以下的素数逐项取绝对值，所需参数为 $d+a<b-a$。这里先在 Euler 积中去掉整个小素数段，得到区间和实部的 $O(\\log T)$ 上界。新的推导只要求各尺度有足够间隔。下文复用该稿已评的筛权、特征均方和大弧恒等式，逐项复核变参数条件。其他输入仍是 S13 素数定理、S34 的 BV 与第十一轮降阶稿第 2 节的容量和尾界。",
+    "## 二、变尺度与新的特征估计\n\n统一取 $\\sqrt T\\le W\\le T/8$。置\n$$\nA_i=L\\exp(-iW)\\quad(1\\le i\\le5),\\qquad\nP=\\exp(A_5),\\quad V=P^4,\\quad Z=\\exp(A_4).\n$$\n$A_i$ 只作频率和乘数尺度，与中心归一化 $A_N$ 无关。$A_5\\ge L^{3/8}$，$A_i/A_{i+1}=e^W$，$A_1=o(L)$。取辅助素数集 $\\mathcal D=\\{r:A_4<\\log r\\le A_3\\}$，$W_r=\\sum_{\\mathcal D}1/r=W+o(1)$。对导子 $k\\le P^2$ 的本原特征 $\\chi$，记\n$$\nH_\\chi(v)=W_r^{-1}\\sum_{r\\in\\mathcal D}\\chi(r)r^{iv}/r.\n$$\n**对 $|v|\\le V$，除导子 1 且 $|v|<1$ 外，一致有**\n$$\n W_r\\operatorname{Re}H_\\chi(v)\\le \\log T+O(1),\\qquad\n \\left|\\frac{1+H_\\chi(v)}2\\right|\\le3/4 . \\tag{2}\n$$\n第二式对充分大 $X$ 成立，因为 $|H_\\chi|\\le1$，左端平方至多 $(1+\\operatorname{Re}H_\\chi)/2$，而 $\\log T/W=o(1)$。\n\n令 $s_0=1+1/A_3-iv$，$\\mathcal P_Z=\\prod_{p\\le Z}p$。在绝对收敛区取\n$$\n\\mathcal L_Z(s_0,\\chi)=L(s_0,\\chi)\\prod_{p\\le Z}(1-\\chi(p)p^{-s_0})\n =\\sum_{(n,\\mathcal P_Z)=1}\\chi(n)n^{-s_0}.\n$$\n这里 $L(s_0,\\chi)$ 表示 Dirichlet 函数。取截点 $X_0=Z^{100T}$。有 $\\log X_0=100T A_4=o(L)$ 且 $\\log X_0/\\log P=100T e^W$。对 $\\sigma=1/\\log X_0$，正权给\n$$\n\\sum_{\\substack{n\\le X_0\\\\(n,\\mathcal P_Z)=1}}\\frac1n\n \\le e\\,\\zeta(1+\\sigma)\\prod_{p\\le Z}(1-p^{-1-\\sigma})\n \\ll\\frac{\\log X_0}{\\log Z}\\ll T .\n$$\n最后用 Mertens 乘积及 $\\sum_{p\\le Z}(1-p^{-\\sigma})/p\\ll\\sigma\\log Z$。\n\n对尾部用有限容斥，精确写为\n$$\n\\sum_{h\\mid\\mathcal P_Z}\\mu(h)\\chi(h)h^{-s_0}\n \\sum_{n>X_0/h}\\chi(n)n^{-s_0}.\n$$\n用 $\\tau=1/\\log Z$，有\n$$\n \\sum_{\\substack{h\\mid\\mathcal P_Z\\\\ h>\\sqrt{X_0}}}\\frac1h\n \\le e^{-50T}\\prod_{p\\le Z}(1+p^{-1+\\tau})\n \\ll e^{-50T}\\log Z .\n\\tag{3}\n$$\n因为 $p^\\tau-1\\ll\\tau\\log p$。在此部分内和绝对值至多 $\\zeta(1+1/A_3)\\ll L$，总贡献 $O(L^{-48})$。其余 $h\\le\\sqrt{X_0}$，若 $\\chi$ 非主，用完整周期均值为零和分部求和得内和 $\\ll k(1+|v|)(X_0/h)^{-1}$。故此部分\n$$\n \\ll P^6 X_0^{-1/2}\\log Z=o(1),\n$$\n这里用 $\\sum_{h\\mid\\mathcal P_Z}1/h\\ll\\log Z$。\n\n若 $\\chi$ 为导子 1 的主特征且 $|v|\\ge1$，内和为\n$$\n \\frac{(X_0/h)^{1-s_0}}{s_0-1}\n +O\\big((1+|v|)(X_0/h)^{-1}\\big)\n$$\n由和与积分比较得到。误差照旧。积分项必须先合并再取绝对值，其和为\n$$\n \\frac{X_0^{1-s_0}}{s_0-1}\n \\sum_{\\substack{h\\mid\\mathcal P_Z\\\\h\\le\\sqrt{X_0}}}\\frac{\\mu(h)}h\n \\ll1 .\n$$\n因为完整和为 $\\prod_{p\\le Z}(1-1/p)$，所缺绝对尾由 (3) 控制，且 $|s_0-1|\\ge1$。这就给出 $|\\mathcal L_Z(s_0,\\chi)|\\ll T$。\n\n最后把 Euler 积取对数实部。素数幂项为 $O(1)$，而\n$$\n\\sum_{\\log r>A_3}\\frac{r^{-1/A_3}}r\\ll1,\\qquad\n\\sum_{\\log r\\le A_3}\\frac{1-r^{-1/A_3}}r\\ll1\n$$\n只对素数求和。首式可按 $\\log r\\in(2^i A_3,2^{i+1}A_3]$ 分组，次式用 $\\sum_{r\\le x}(\\log r)/r\\ll\\log x$。于是\n$$\nW_r\\operatorname{Re}H_\\chi(v)=\\log|\\mathcal L_Z(s_0,\\chi)|+O(1).\n$$\n这证明 (2)。全程只取实部上界，不用 $L$ 函数模的下界。即使存在异常实零点也不影响估计。二项混合保留 $1+H_\\chi$，不会把接近 $-1$ 的负实部误作例外。",
+    "## 三、乘数、总质量和小弧\n\n先在 $[Y,3Y/2]$ 内工作，$X\\le Y\\le3X/2$。取 $I=(3Y/5,5Y/8)$。对该段各中心，$I$ 位于中央区间中，且 $N-p\\in[3Y/8,9Y/10]$。沿用第十四轮的固定光滑函数 $F,G,w$，均在 $[0,1]$ 内取值，$w$ 支撑在 $(1/3,1)$ 且在 $[3/8,9/10]$ 为 1，$F$ 在 $[0,1]$ 为 1、在 $[2,\\infty)$ 为零，$G$ 偶且在 $[-1,1]$ 为 1、支撑在 $[-2,2]$。\n\n取 $B$ 为 $[A_2,A_1/2]$ 内二的幂，共 $\\asymp W$ 个。$u$ 遍历 $B\\le\\log u<2B$ 的素数，$W_B=\\sum 1/u\\sim\\log 2$。$q$ 遍历 $Ye^{-4B}<q<Y$ 的素数。记 $e(x)=\\exp(2\\pi i x)$，取固定正整数 $m$，令\n$$\n\\begin{aligned}\n U(\\alpha)&=\\sum_{p\\in I\\ {\\rm 素}}\\log p\\,e(p\\alpha),\\\\\n S_B(\\alpha)&=\\sum_{j=5}^{5+m}\n \\frac{2^{-m}\\binom{m}{j-5}}{W_B W_r^{j-1}}\n \\sum_{u,r_1,\\ldots,r_{j-1},q}\\log q\\,w(n/Y)e(n\\alpha),\\\\\n n&=ur_1\\cdots r_{j-1}q,\\qquad S(\\alpha)=\\mathbb E_B S_B(\\alpha).\n\\end{aligned}\n$$\n$r_i$ 遍历 $\\mathcal D$，允许重复。因 $A_3=o(A_2)$，$A_1=o(L)$，乘数 $n/q$ 的对数在 $[B,3B]$，$q$ 窗口覆盖 $w$ 的全部支撑，$q,u$ 分别是唯一最大和第二大素因子，全部因子均大于 $P^2$。每个 $N-p$ 至多属于一个 $B$ 和一个 $j$，排列数至多 $(j-1)!$。故在单位圆概率测度上有\n$$\n0\\le \\int US e(-N\\alpha)\\,d\\alpha\n \\ll_m L^2\\sum_{j=5}^{5+m}\\frac{n_j}{W^j}\n \\ll_m L^2(T/W)^{5+m} T_5 .\n\\tag{4}\n$$\n此处 $t=T+O(1/L)$，平均 $B$ 贡献一份 $1/W$，不能在变参数下把它换成 $1/T$。各 $S_B$ 的系数 $\\ll_m L$，所以 $\\int|S|^2\\ll_m YL^2$，$\\int|U|^2\\ll YL$。\n\n用与第十四轮相同的平滑大弧\n$$\n\\mathcal M(\\alpha)=\\sum_{l\\le P^2}F(\\log l/\\log P)\n \\sum_{h\\bmod l}^{*}G((\\alpha-h/l)Y/P)\n$$\n按周期延伸，星号取既约。$P^C=X^{o(1)}$ 对每个固定 $C$ 一致成立，故弧不交。在 $1-\\mathcal M$ 的支撑，第十四轮式 (4) 的证明仍给\n$$\n |S_B(\\alpha)|\\ll_m Y P^{-1/3}. \\tag{5}\n$$\n具体地，Dirichlet 近似分母 $l$ 在 $[P,\\lceil Y/P\\rceil]$ 间，误差至多 $l^{-2}$。按 $u$ 与 $n/u$ 切成尺度 $M,J$ 的二进块，$MJ\\asymp Y$，两尺度均远大于 $P^2$，因为 $\\log M\\ge A_2-O(1)$、$\\log J\\ge L-O(A_1)$。两侧系数分别 $\\ll1,\\ll_m L$，光滑权沿 $\\log(n/Y)$ 反演分离。逐块用 Cauchy 和几何级数的平方上界\n$$\n \\ll_m MJL^2(1+J/l)(M+l\\log(2l))\n \\ll_m Y^2L^3/P .\n$$\n对 $O(L^2)$ 个块求和后，固定对数幂损失可由 $P^{1/6}$ 吸收。",
+    "## 四、大筛、积分频率与大弧主项\n\n下面核查第十四轮第三至五节的适用范围。其特征均方估计只需对 $u,q$ 使用。对 $M\\ge Z/2$，本原导子 $k\\le P^2$，$V=P^4$，该稿式 (5) 及分块版本给\n$$\n \\sum_\\chi\\int_{-V}^V\n \\left|\\sum_{M\\le p<2M}c_p\\chi(p)p^{iv}\\right|^2dv\n \\ll \\frac M{\\log M}\\sum_{M\\le p<2M}|c_p|^2 . \\tag{6}\n$$\n两内和均只取素数。原证在对偶侧取 Selberg 截点 $M^{1/16}$，周期至多 $P^4$，分部求和误差在乘上特征数 $O(P^4)$ 与频率长度后至多\n$$\n O\\big(M^{1/8}\\log^4 M\\cdot P^4(1+2V)P^4 V\\big)\n =o(M/\\log M),\n$$\n因为 $P^{16}=M^{o(1)}$ 由 $\\log Z/\\log P=e^W$ 得出。其余的主项上筛和二进块正交不含固定指数间隔常数。具体地，用常数倍 $(\\sin(v/(2V))/(v/(2V)))^2$ 外盖 $[-V,V]$，其变换支撑 $[-1/V,1/V]$。分奇偶二进块后，同组的交叉项为零。单块积分按长度 $2V$ 平移再用 (6)，平移吸入系数，外盖衰减可和。因此并块时右侧可直接逐块相加再乘绝对常数。\n\n写\n$$\nD_\\chi(v)=\\frac1{W_B}\\sum_u\\frac{\\chi(u)u^{iv}}u,\\qquad\nQ_\\chi(v)=\\sum_q\\frac{\\log q}q\\chi(q)(q/Y)^{iv}.\n$$\n对两个和，块数均 $O(B)$，每块在 (6) 右侧分别为 $O(B^{-2}), O(1)$。故\n$$\n \\sum_\\chi\\int_{-V}^V|D_\\chi|^2\\ll B^{-1},\\quad\n \\sum_\\chi\\int_{-V}^V|Q_\\chi|^2\\ll B,\\quad\n \\sum_\\chi\\int_{-V}^V|D_\\chi Q_\\chi|\\ll1 .\n$$\n令 $S_{B,\\chi}$ 逐项乘 $\\chi(n)$，设\n$$\nZ_\\chi(x)=\\int_\\mathbb R G(\\beta Y/P) S_{B,\\chi}(\\beta)e(-x\\beta)\\,d\\beta .\n$$\n在 $3Y/8\\le x\\le9Y/10$，把原权除以 $n$，沿 $z=\\log(n/Y)$ 对\n$J_x(z)=Pe^z w(e^z)\\widehat G(P(x/Y-e^z))$\n反演，$\\widehat G(u)=\\int G(v)e(-vu)\\,dv$。角频率变换 $\\ll_h (1+|v|/P)^{-h}$ 对固定 $h$ 一致，因换元后 $L^1$ 范数有界，微分每次至多付 $O_h(P)$。对应的乘法和为\n$$\n D_\\chi(v)H_\\chi(v)^4\n \\left(\\frac{1+H_\\chi(v)}2\\right)^m Q_\\chi(v).\n$$\n在 $|v|\\le V$ 中适用 (2) 的部分绝对积分之和至多 $C(3/4)^m$。在 $|v|>V$ 用 $|Q_\\chi|\\ll B$ 和五阶衰减得总余项 $\\ll BP^4 P^5 V^{-4}\\ll L P^{-7}=o(1)$。主特征 $\\chi=1$ 在 $|v|<1$ 时以 $\\int_{-4B}^0 e^{ivz}dz$ 替换 $Q_1(v)$，由 S13 与分部求和误差 $\\ll_E (1+B)L^{-E}$，因为 $Ye^{-4B}=Y^{1-o(1)}$。替换后的积分在全轴的平方积分 $O(B)$，故补回低频以外的部分仍只需 $O((3/4)^m)+o(1)$。连续主项为 $\\int J_x(z)\\,dz=1+O(1/P)$，由每个乘数的 $q$ 窗口覆盖、调和权归一化及 $\\int\\widehat G=1$ 得。综上\n$$\n \\sum_\\chi\\sup_x |Z_\\chi(x)-\\mathbf1_{\\chi=1}|\n \\le C(3/4)^m+o_m(1). \\tag{7}\n$$\n$C$ 与 $m,W$ 无关，余项对所有允许的 $W$ 一致。\n\n记 $c_h(n)$ 为 Ramanujan 和。对导子 $k$ 置\n$$\n B_k(n)=\\mathbf1_{(n,k)=1}\\frac{k}{\\phi(k)}\n \\sum_{(h,k)=1}\\frac{\\mu(h)c_h(n)}{\\phi(h)}F(\\log(kh)/\\log P).\n$$\n第十四轮式 (6) 给 $\\sum_{p\\in I}\\log p\\,|B_k(N-p)|\\ll Y\\mathfrak S_N$，$k\\le P^2$，只计素数。其原证的变截点为 $\\sigma'=1/\\log P$，所需条件为 $\\sigma'\\log k\\le2$，$\\exp(1/(2\\sigma'))\\le Y^{1/200}$ 及 $L Y^{-\\sigma'/20}\\ll\\sigma'$。前两项直接成立，最后一项由 $L/\\log P=e^{5W}\\gg T$ 得到。原证的初等筛与 Euler 乘积常数不依赖 $W$。\n\n第十四轮式 (9) 的 Gauss 和恒等式因全部乘积与各分母互素而原样成立。因此\n$$\n\\begin{aligned}\n \\int\\mathcal M U S_B e(-N\\alpha)\\,d\\alpha\n &=\\sum_{p\\in I}\\log p\\sum_\\chi\\bar\\chi(N-p) B_k(N-p) Z_\\chi(N-p)\\\\\n &=\\sum_{p\\in I}\\log p\\,B_1(N-p)\n   +O\\big((C'(3/4)^m+o_m(1))Y\\mathfrak S_N\\big).\n\\end{aligned}\n$$\n最后的主项为 $(1+o(1))|I|\\mathfrak S_N$。展开 $c_h$ 后模数至多 $P^2=X^{o(1)}$，固定模数的系数 $\\ll L^2$，故 BV 误差 $o(Y)$。主级数 $\\sum_h F(\\log h/\\log P)\\mu(h)^2c_h(N)/\\phi(h)^2$ 对完整积的相对尾 $\\ll T/\\log P=o(1)$，与第十四轮第五节相同。\n\n因 $|I|=Y/40$，现在固定一个 $m$ 令上述大弧绝对误差常数乘 $(3/4)^m$ 小于 $1/160$。充分大时，对所有 $W,B$ 和中心，大弧实部至少为 $Y\\mathfrak S_N/80$。这里固定 $m$ 先于选择 $\\delta,c_0,\\epsilon$。",
+    "## 五、统一的逐中心有号条件与加法能量\n\n由 (4) 存在只依赖固定 $m$ 和输入常数的 $\\eta>0$，对满足\n$$\n \\frac{T_5}{A_N}\\le\\eta(W/T)^{5+m} \\tag{8}\n$$\n的每个中心，完整积分至多 $Y\\mathfrak S_N/160$。大弧对 $B$ 平均仍有上一节的下界。于是\n$$\n \\operatorname{Re}\\int(1-\\mathcal M) US e(-N\\alpha)\\,d\\alpha\n \\le -Y\\mathfrak S_N/160 .\n$$\n这里 $\\mathcal M,U,S$ 在同一段的各中心完全相同。记 $\\Psi_*=L e^{-6W}$。对支撑在本段满足 (8) 的中心上的任意概率 $\\nu$，取平均，因 $\\mathfrak S_N\\gg1$ 有\n$$\n \\int |(1-\\mathcal M) US|\\,|\\widehat\\nu|\\gg Y,\\qquad\n \\widehat\\nu(\\alpha)=\\sum_n\\nu(n)e(-n\\alpha).\n$$\n由 $\\int|US|\\ll_m YL^{3/2}$，可限制到 $|\\widehat\\nu|\\ge L^{-3}$。由 (5)、$|U|\\ll Y$，该集合的测度至少 $\\gg_m P^{1/3}/Y$。所以\n$$\n \\sum_n \\nu^{*s}(n)^2=\\int|\\widehat\\nu|^{2s}\n \\gg_m Y^{-1}\\exp(A_5/3-6sT).\n$$\n把 $[X,2X]$ 分为 $[X,3X/2]$ 和 $(3X/2,2X]$，在质量至少一半的一段上条件化。原分布的卷积逐项至少为条件分布的卷积乘 $2^{-s}$，故下界中的指数损失再增 $2s\\log2$。由于\n$$\n A_5/\\Psi_*=e^W\\gg T,\\qquad\n A_5/3-6sT-2s\\log2\\ge\\Psi_*\n \\quad (1\\le s\\le\\Psi_*),\n$$\n得到 (1) 的能量结论，对满足 (8) 的所有中心及任意 $\\Psi\\le\\Psi_*$ 成立。例外数界取 $s=1$ 和均匀分布即可，空集时自动成立。",
+    "## 六、选取两种门槛\n\n**固定门槛。** 给定 $0<\\delta<1$，取 $W=(1-\\delta)T/8$，最终在允许范围内。此时 $\\Psi_*=L^{(1+3\\delta)/4}\\ge L^\\delta$。已评降阶稿给 $T_5>0,\\ T_6\\le C_6 A_N$，所以可取\n$$\n C_\\delta=\\frac{C_6}{\\eta}\\left(\\frac8{1-\\delta}\\right)^{5+m}.\n$$\n$R>C_\\delta$ 即满足 (8)，得到第一项。\n\n**固定比例。** 给定 $0<c_0\\le1$ 和 $0<\\epsilon<c_0/(5+m)$，取 $W=T^{1-\\epsilon}$。充分大时 $\\sqrt T\\le W\\le T/8$。若 $R\\ge c_0K$，在\n$T_6-(R-1)T_5=T_5$\n中只取正部。按第十一轮降阶稿第二节 $n_j/t^j\\ll A_N/j!$ 一致至 $\\lceil\\log t\\rceil$，其上六阶尾为 $o(A_N/t^2)$。令 $h=j-5$ 并用 $K\\log K\\sim\\log t$，有\n$$\n T_5/A_N\\ll\\sum_{h>R-1}h/h!+o(t^{-2})\n \\le T^{-c_0+o(1)}.\n$$\n这比 $\\eta(W/T)^{5+m}=\\eta T^{-\\epsilon(5+m)}$ 小，故由 (8) 得第二项。全部估计针对原权 $T_i$，没有作标签改写。",
+    "## 七、检查范围\n\n配套 check.py 以有限精确运算核查去小素数后的容斥、主特征积分边界合并、混合核实部界以及允许参数下的指数比较。渐近证明另用已评第十四轮第三至五节及上述数论输入。有限检查不验证素数定理或 BV，也不提供可计算的最小适用中心。",
+    "144 组有限容斥尾，24 组积分边界合并，错误边界检出 20 组。4225 个混合核点、76 个二项式恒等式、10404 个尺度测试及 100 个固定指数检查全部通过。",
+    "\"\"\"Finite algebraic controls. No numerical tests of asymptotic prime estimates.\"\"\"\nfrom fractions import Fraction as F\nfrom math import comb, gcd, prod, isqrt\n\n\ndef require(cond):\n    if not cond:\n        raise ArithmeticError(\"check failed\")\n\n\ndef subsets(ps):\n    ret = [(1, 1)]\n    for p in ps:\n        ret += [(d*p, -mu) for d,mu in ret]\n    return ret\n\n\ndef character(k, x):\n    if k == 1:\n        return 1\n    if x % k == 0:\n        return 0\n    return 1 if pow(x,(k-1)//2,k) == 1 else -1\n\n\ndef rough_sums():\n    # Multiplicative Dirichlet monomials tested exactly at exponent 2.\n    tested = boundary = removed = 0\n    for ps in [[2], [2,3,5], [2,3,5,7,11], [2,3,5,7,11,13,17]]:\n        z = prod(ps)\n        divisors = subsets(ps)\n        full = prod(1-F(1,p) for p in ps)\n        require(sum(F(mu,d) for d,mu in divisors) == full)\n        for X in [3, 11, 36, 37, 91, 225]:\n            Y = 3*X+2\n            small = [(d,mu) for d,mu in divisors if d*d<=X]\n            short = sum(F(mu,d) for d,mu in small)\n            # Integral boundary with s=2. The exponent of d after combining is -1.\n            combined = sum(F(mu,d*d)*F(d,X) for d,mu in small)\n            require(combined == short/X)\n            require(abs(short-full) <= sum(F(1,d) for d,mu in divisors if d*d>X))\n            removed += int(combined != sum(F(mu,d*d*X) for d,mu in small))\n            boundary += 1\n            for k in (1,3,5,7,11,19):\n                def term(n):\n                    return F(character(k,n),n*n)\n                exact = sum(term(n) for n in range(X+1,Y+1) if gcd(n,z)==1)\n                split = sum(mu*term(d)*sum(term(n) for n in range(X//d+1,Y//d+1))\n                            for d,mu in divisors if d<=Y)\n                require(exact == split)\n                tested += 1\n    require(removed)\n    print(\"Finite rough tails:\",tested,\"boundary identities:\",boundary,\n          \"wrong boundary rejected:\",removed)\n\n\ndef mix():\n    # Use rational grid points z=x+iy with |z|<=1 and x<=1/8.\n    checked = edges = 0\n    for a in range(-48, 7):\n        for b in range(-48,49):\n            if a*a+b*b > 48**2:\n                continue\n            x, y = F(a,48), F(b,48)\n            q = ((1+x)**2+y*y)/4\n            require(q <= (1+x)/2 <= F(9,16))\n            checked += 1\n    # Binomial mixture on the real diameter, including z=-1.\n    for m in range(1,20):\n        for x in (F(-1), F(-3,4), F(0), F(1,8)):\n            require(sum(comb(m,i)*x**i for i in range(m+1))/2**m == ((1+x)/2)**m)\n            edges += 1\n    require(abs(F(-1)) > F(3,4))\n    print(\"Mixing grid:\",checked,\"binomial identities:\",edges)\n\n\ndef scales():\n    cases = 0\n    for T in (1024, 4096, 16384, 65536):\n        for W in range(isqrt(T),T//8+1):\n            # A_i=exp(T-iW), A_5/Psi_*=exp(W)>2^W.\n            require(8*(T-5*W) >= 3*T)\n            require((1<<W) > 3*(1+6*T+2))\n            require((1<<W) > 16*T)\n            require(50*T*(1<<W) > 6)\n            cases += 1\n    for n in range(1,101):\n        d = F(n,101)\n        require(1-6*(1-d)/8 == (1+3*d)/4 > d)\n    print(\"Scale checks:\",cases,\"fixed exponent checks:\",100)\n\n\nif __name__ == \"__main__\":\n    rough_sums()\n    mix()\n    scales()"
+  ],
+  "barriers": "仍允许孤立中心。m 与起算点未显式给出，亦未取得 X 的固定次幂节省。有限测试不认证渐近部分。",
+  "next_steps": [
+    "用单中心平移谱及异壳反演检测新参数范围内的同号偏差，审查能否限制单个例外中心，或削减式 (4) 在固定比例门槛时的幂损失。"
+  ],
+  "depends_on": [
+    "lemma-s18-sv62-effective-support-stardust",
+    "lemma-sv62-stretched-exceptional-centres-stardust",
+    "lemma-sv62-typical-mark-entropy-stardust",
+    "lemma-s13-gip-disk-audit-stardust",
+    "lemma-s34-uniform-marked-chen-deficit"
+  ],
+  "derived_from": [
+    "lemma-s18-sv62-effective-support-stardust",
+    "lemma-sv62-stretched-exceptional-centres-stardust",
+    "lemma-sv62-typical-mark-entropy-stardust",
+    "lemma-s13-gip-disk-audit-stardust",
+    "lemma-s34-uniform-marked-chen-deficit"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T17:47:49Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "stardustlc666",
+      "decision": "accepted",
+      "note": "条件性引理收录，改善例外集但不排除孤立中心，未得原题逐中心节省。",
+      "reviewed_at": "2026-12-31T18:14:06Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "核第十一、十四轮依赖，主特征积分及尾项、大筛和 Ramanujan 级数。",
+      "evidence_summary": "独核150组积分边界。主特征先合并 X₀ 与 h 幂再用 μ(h)/h，余项 P⁶X₀^(−1/2)log Z。固定 m 后按 1/W 平均，尾 BP⁹V^(−4)，保留固定参数顺序。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "stardustlc666",
+    "decision": "accepted",
+    "note": "条件性引理收录，改善例外集但不排除孤立中心，未得原题逐中心节省。",
+    "reviewed_at": "2026-12-31T18:14:06Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "核第十一、十四轮依赖，主特征积分及尾项、大筛和 Ramanujan 级数。",
+    "evidence_summary": "独核150组积分边界。主特征先合并 X₀ 与 h 幂再用 μ(h)/h，余项 P⁶X₀^(−1/2)log Z。固定 m 后按 1/W 平均，尾 BP⁹V^(−4)，保留固定参数顺序。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T17:47:49Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-sv62-rough-character-exceptions-stardust"
+}

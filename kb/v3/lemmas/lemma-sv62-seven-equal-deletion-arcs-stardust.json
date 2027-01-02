@@ -1,0 +1,99 @@
+{
+  "core_route": false,
+  "tags": [
+    "SV62",
+    "route-positive-factorial-moments",
+    "pointwise",
+    "minor-arcs",
+    "finite-difference"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-sv62-seven-equal-deletion-arcs-stardust",
+  "category": "lemmas",
+  "title": "SV62｜小弧差恢复高层超额，七种等重删除与第五第六层图判据",
+  "author_id": "stardustlc666",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "在每个充分大偶数中心消去主项和未知实特征，用同一组的七个等重删集直接恢复高层超额，并控制误差随删除数增长的速度。",
+  "findings": "七个删集均删 m=4⌊r/7⌋ 枚。每个弧宽只用全组和七个子组的小弧积分，极大极小检验归一后等于 Eν(h−r)₊ 加 O((3r/7)^(1−m))。r=θK 时误差为 t^(−4θ/7+o(1))。允许额外复权后保留下界系数 1/40 及加性常数。固定比例高值迫使正比例真实行存在三个删集，对全部允许的弧宽和复权同时为正。另用二次个比较直达第 5 或 6 层，误差降为 t^(−θ+o(1))，阈值等价于图有奇阶分量或存在一色总数为偶的二分染色。",
+  "assumptions": [
+    "N 为充分大偶数，L=log N，t=log L，I=(N/3,2N/3)，Ω 计重数，n_j=#{p∈I 素 : Ω(N−p)=j+1}，T₀=Σ n_j/t^j，p_j=n_j/(t^j T₀)。A=S_N |I|/L²，|I|=N/3，S_N=2∏_{p>2}(1−1/(p−1)²)∏_{p|N,p>2}(p−1)/(p−2)，p 表素数。 w_j=n_j/t^j，(j)_r 为下降阶乘，T_r(x)=Σ(j)_r w_j x^j，T_r=T_r(1)，M_r=T_r/T₀。",
+    "依已评的第十八轮两支稿和第十九轮递推稿的显式公式与局部系数、第十一轮真实降阶及第二十轮全方向稿。√K≤r≤K，最多保留 2K 枚标记素数，弧宽和复权范围见第一节。"
+  ],
+  "evidence": [
+    "## 一、逐中心检验\n\n取充分大偶数 $N$，令 $L=\\log N,t=\\log L,\\ell=\\log t$，$K$ 为使 $K!\\ge t\\ell^{22}$ 的最小正整数。用 $I=(N/3,2N/3)$ 内素数 $p$，$j=\\Omega(N-p)-1$ 计重数，$T_i=\\sum_p(j)_i/t^j$ 用下降阶乘。置 $A=\\mathfrak S(N)|I|/L^2$，$\\mathfrak S$ 用 S34，$D=T_5/A$，$R=T_6/T_5$。按 $\\nu(p)=(j)_5/(t^jT_5)$ 取行，$h=j-5$ 的期望为 $R$。\n\n第 $h$ 层独立抽 $5+h$ 枚候选素数，候选条件 $q\\nmid N,\\ \\ell^2<\\log\\log q<t-\\ell^2$，概率 $1/(Sq)$，$S$ 为候选素数倒数和。记有序组 $X$，乘积 $d$，$w_h=(S/t)^{5+h}/h!$。取 $\\sqrt K\\le r\\le K$，$a_h=(h-r)_+$，$U_r=\\mathbb E_\\nu(h-r)_+$。\n\n对组 $Y$ 及其乘积 $v$，记 $M=N/v$，取\n$$\n L e^{-\\ell^2/2}\\le H\\le L/t^2,\\quad P=e^H,\\quad\n U(\\alpha)=\\sum_{p\\in I}\\log p\\,e(p\\alpha),\\qquad\n S_v(\\theta)=\\sum_{q\\ {\\rm 素}}\\log q\\,w(q/M)e(q\\theta)\n$$\n其中 $e(x)=\\exp(2\\pi ix)$。用已评第十九轮实零递推稿第三节的固定光滑权 $F,G,w$ 和周期弧\n$$\n {\\cal M}_{v,H}(\\theta)=\\sum_{l\\le P^2}F(\\log l/H)\n \\sum_{a\\bmod l}^*G((\\theta-a/l)M/P).\n$$\n星号取既约。定义实数\n$$\n E_H(Y)=\\frac{v}{\\mathfrak S(N)|I|}\\int_{\\mathbb T}\n U(\\alpha)(1-{\\cal M}_{v,H}(v\\alpha))S_v(v\\alpha)e(-N\\alpha)\\,d\\alpha .\n$$\n本稿 $E_H$ 指单素支小弧，区别于薄带稿的合数统计量。每个 $v$ 用自身的 $v\\alpha$。\n\n只对互异且 $r<h\\le 2K-5$ 的 $X$ 做以下操作，其余令两种检验量均为零。令 $a=\\lfloor r/7\\rfloor$。将前 $7a$ 个位置分为七组，每组 $a$ 枚，分别以三位非零二进向量 $v$ 标号。对三位非零二进向量 $u$，令 $B_u$ 为 $u\\cdot v\\equiv1\\bmod 2$ 的组的并。每个 $B_u$ 均有 $m=4a$ 个位置。对删集 $B=B_u$ 定义\n$$\n G_B(H,z)=\\Re\\sum_{J\\subseteq [5+h]\\setminus B}\n (-1)^{|J|}\\prod_{i\\in J}z_i\n \\left[E_H(X\\setminus J)-E_H(X\\setminus(B\\cup J))\\right].\n$$\n这里 $[n]=\\{1,\\ldots,n\\}$，$z$ 在 $B$ 外至多 $h-|B|$ 个位置非零，且 $|z_i-1/2|\\le .51$。零乘积项直接跳过，因此所用组都保留至少五个位置。记\n$$\n Q(X)=\\left(\\max_{u\\ne v,\\ u,v\\ne0}\\ \n \\min_{b\\in\\{u,v,u\\oplus v\\}}\\ \\inf_{H,z}G_{B_b}(H,z)\\right)_+ .\n$$\n$\\oplus$ 为逐位异或，字母 $v$ 在最大值中仅表示向量。记 $Q_0$ 为同一式限定 $z=0$。无需知道是否有例外实零，也无须计算其特征。对 $Q_0$ 在每个弧宽只需全组及七个子组的小弧积分。定义\n$$\n {\\cal I}g=\\sum_{h=0}^{2K-5}a_hw_h\\,\\mathbb E g(X).\n$$\n令 $\\varepsilon_r=(3r/7)^{1-4\\lfloor r/7\\rfloor}$。有逐中心一致界\n$$\n \\boxed{\\quad\n {\\cal I}Q_0/D=U_r+O(\\varepsilon_r),\\qquad\n U_r/40-O(1)\\le {\\cal I}Q/D\\le {\\cal I}Q_0/D .\n \\quad} \\tag{1}\n$$\n故 $r=\\lceil\\sqrt K\\rceil$ 时任一分子为 $o(KD)$ 均等价于 $R=o(K)$。分母仍为真实完整五阶量。第一式不使用复权结果。取 $r=\\theta K$，固定 $0<\\theta\\le1$，则 $\\varepsilon_r=t^{-4\\theta/7+o(1)}$。",
+    "## 二、所有弧宽共用一次二次特征\n\n对互异候选组 $Y$ 的乘积 $v$，$5\\le |Y|\\le 2K$，记\n$$\n f(Y)=v\\,\\#\\{p:(N-p)/v\\text{ 为素数}\\}/A.\n$$\n出现重复时置零。存在同一实特征 $\\chi$（可取恒 1）使下式成立。去掉含导子素因子的组后，对每个固定 $B_0>0$，\n$$\n E_H(Y)=f(Y)-C_H-D_H\\chi(v)+O_{B_0}(t^{-B_0}), \\tag{2}\n$$\n其中 $C_H,D_H$ 可依赖中心与弧宽，不能依赖 $Y$。所有弧宽同时成立。\n\n详述从已评解析输入取出 (2) 的步骤。置 $H_*=L/t^2$。对第十八轮两支稿第二节取参数 $\\exp(5H_*/2)$，控制所有导子至多 $\\exp(5H_*)$、高度至多 $3\\exp(30H_*)$ 的零点。按该稿第三节式 (2) 的分段证明，对 $N^{.8}\\le x\\le 3N$，除去至多一个实非主特征的单实零后，实部至少 $.98$ 的零点总权 $\\sum x^{\\Re\\rho-1}$ 至多 $\\exp(-c t^2)$。确实距 1 的实部缺口乘 $H_*$ 至少有绝对正常数下界，密度损失 $H_*^{O(1)}$ 只为 $\\exp(O(t))$。取这唯一可能的特征为 $\\chi$，没有时取恒 1。对每个较小尺度只需截去不用的导子、零点，不重新选择特征。\n\n应用递推稿第三、四节，取该稿的区间起点和中心都为 $N$。这里不需要其无对数密度及排斥结论。为核对一致性，$H\\ge Le^{-\\ell^2/2}\\gg t$ 且 $H\\le H_*=o(L)$，故$\\log v/H\\le 2K e^{-\\ell^2/2}=o(1)$，从而 $v\\le P$。任意固定的 $P$ 的幂均为 $N^{o(1)}$，且 $P$ 超过任意固定对数幂。显式公式按该稿第三节在当前 $P$ 做，误差 $O(xP^{-25})$，因 $x^{-.015}P^{58}H^2=o(1)$。在首轴先作连续密度积分，再用前述零点总权，其式 (3) 右端可换成 $O(\\exp(-c t^2)+P^{-1})$。乘核时甚至可用 $|C_k(n)|\\ll L^3\\tau(n)$ 及 $\\sum_{n\\le 2M}\\tau(n)\\ll ML$，只损失对数幂。另一轴按该稿第四节先合并同一本原特征，系数上界 $O(\\mathfrak S(N)g(v)/v)$，其中 $g(v)=\\prod_{q\\mid v}(q-1)/(q-2)$，再求零点总权。仅显式公式中每特征的累积截断误差乘 $O(P^{10})$ 仍可忽略。于是全部未保留误差归一后小于任意固定负 $t$ 次幂。\n\n只余主特征与可能的 $\\chi$ 配对。若其导子 $k>P^2$，则首轴不出现，另一轴在主核中也不出现，因为 $(v,k)=1$ 且核的辅助模数至多 $P^2$。若 $k\\le P^2$，递推稿第四节的局部系数式给出主主项 $g(v)$，首轴用 $\\chi$ 的两项均为 $g(v)\\chi(v)$ 乘与 $v$ 无关的系数，误差 $O(g(v)t/H)$，其中实幂积分另行处理。仅另一轴用 $\\chi$ 的项同样为 $g(v)$ 乘与 $v$ 无关的系数，须保留，不直接当作高精度小量。具体地，仅当 $k$ 平方自由且 $(k,N)=1$ 时可能非零，辅助模数必须为 $k$ 的倍数。强制出现 $k$ 的局部因子后，把截断换为 $F(\\log k/H)$，余因子绝对和及其对数矩按该节给出 $O(t/H)$ 归一误差。强制部分相对完整主项的模为 $\\prod_{q\\mid k}1/(q-2)\\le1$，相位也与 $v$ 无关，因为 $q\\mid (N-p)/v$ 等价于 $p\\equiv N\\bmod q$。此处 $k$ 为奇数。实幂 $((N-p)/v)^{\\beta_*-1}$ 可一致换为 $(N-p)^{\\beta_*-1}$，误差 $O(\\log v/L)$，由 $y e^{-y}\\ll1$ 得到。所有配对项的系数有界。最后 $\\log v/L\\le 2K e^{-\\ell^2}$ 且 $g(v)=1+O(2K\\exp(-\\exp(\\ell^2)))$。全弧计数中的两份对数换为 $L$ 相对损失 $O((1+\\log v)/L)$，第十一轮降阶稿第三节的逐乘积上筛仍给 $f\\ll1$，因将组长放至 $2K$ 仍有 $v\\le N^{1/t}$ 且 $g(v)=1+o(1)$，于是 (2) 成立。\n\n导子所含候选素数的倒数和至多 $O(L\\exp(-\\exp(\\ell^2)))$。即使不剔除这些组，$|E_H|\\ll L^{O(1)}P^4$ 的平凡界在此并不足够。改用递推稿第三节的 Gauss 恒等式，$|Z_\\chi|\\ll L$ 不能直接逐特征求和，而该节式 (3) 的连续展开已给 $\\sum_\\chi\\sup_x|Z_\\chi(x)|\\ll1$，不要求 $(v,k)=1$。结合上述约数界得 $E_H\\ll L^5$。乘上 $2.01^{2K}$、抽样碰撞导子的概率以及 $K/D\\ll Kt$，对 (1) 的影响仍小于任意固定负 $t$ 次幂。",
+    "## 三、七种删除消去未知符号\n\n每一组取其 $a$ 枚 $\\chi(q)$ 的乘积。由 $B_{u\\oplus v}=B_u\\triangle B_v$ 以及每个符号的平方为 1， $u\\mapsto\\chi(\\prod_{i\\in B_u}q_i)$ 是三维二元向量空间到 $\\{\\pm1\\}$ 的同态。任意三元组 $\\{u,v,u\\oplus v\\}$ 至少有一项取 $+1$，另有至少一组三项全取 $+1$，因为核维数至少为 2。取值为 $+1$ 时，(2) 的两个共同项在每个 $J$ 上一起消去，对所有 $H$ 都用同一组符号。\n\n令\n$$\n b(X)=\\left(\\min_{|z_i-1/2|\\le.51}\\Re\\sum_{|J|\\le h}(-1)^{|J|}f(X\\setminus J)\\prod_{i\\in J}z_i\\right)_+ .\n$$\n另记\n$$\n L_B(X)=\\sum_{J\\subseteq [5+h]\\setminus B,\\ |J|\\le h-|B|}\n  1.01^{|J|} f(X\\setminus(B\\cup J)),\\qquad L_*(X)=\\sum_{u\\ne0}L_{B_u}(X).\n$$\n组长大于 $2K$ 或重复的顶点将这些量置零。当 $r<h\\le 2K-5$ 时，对第二节未剔除的互异组，由任意三元组中取值为 $+1$ 的一项并取 $z=0$，得 $Q\\le Q_0\\le f+O(t^{-9})$。反向用三项均为 $+1$ 的三元组，有\n$$\n Q_0\\ge f-L_*-O(t^{-9}),\\qquad Q\\ge b-L_*-O(t^{-9}). \\tag{3}\n$$\n确实 $B$ 外给定的 $z$ 在 $B$ 上补零后，全组多项式中非零项均已包括，删 $B$ 后那份多项式模至多 $L_B$。取正部前的最小值若为负，则用 $Q\\ge0$。误差吸收至多 $2.01^{2K}=t^{o(1)}$ 个加权项。",
+    "## 四、保留二倍截断和增长阶的删除损失\n\n用已评第二十轮全方向稿第三节的加权抽样等式和第五、六节的复权下界，\n$$\n \\sum_{h=0}^{2K-5} w_h\\mathbb E f\\le D,\\qquad\n {\\cal I}f/D=U_r+O(\\varepsilon_r),\\qquad\n {\\cal I}b/D\\ge U_r/40-O(1).\n$$\n第一式用合格行的精确加权计数。不对称检验在真实行上对排列再取均值。组长至 $2K$ 时乘积仍为 $N^{o(1)}$，余素数仍是唯一最大因子。最后一式只用前稿对组长不超过 $K$ 部分的下界，因为新增项非负。这里 $b$ 用真实计数，取该稿转向合数前的估计。\n\n对中式必须加细截断。按已评第十一轮降阶稿第二节，至 $j=\\lceil\\ell\\rceil$ 用 $\\nu(j)\\ll t/(j-5)!$，更高六阶尾为任意固定负 $t$ 次幂。故 $j>2K$ 的带一次因子尾至多 $O(tK^6/(2K)!)+O(t^{-3})=t^{-1+o(1)}$。而 $r<h\\le 2K-5$ 上不合格行按同节逐个删区间外素因子或一对重复因子，带一次因子的总损失为\n$$\n \\sum_{r<h\\le 2K-5}a_h\\nu(h,\\text{不合格})\\ll \\ell^2\\sum_{r+5<j\\le2K}(j+1)^{10}/j!\n \\le \\exp(-(1-o(1))r\\log r).\n$$\n这里 $2K\\le\\lceil\\ell\\rceil$ 最终成立，且 $\\sqrt K\\le r\\le K$ 使两类损失均为 $o(\\varepsilon_r)$。仅截到 $K$ 的原尾界无法给出此精度。\n\n设 $m=|B|=4a$，对指定组外再删的 $i$ 个位置换序，余下层号 $k=h-m-i\\ge0$。去掉全组互异要求，仍在余组有重复时取零。每个 $w_k\\mathbb E f(X_k)$ 的乘数至多\n$$\n \\sum_{i\\ge0,\\ r<h=k+m+i\\le 2K-5}\n a_h \\binom{h-m+5}{i}1.01^i\\frac{k!}{h!}\n \\le\\sum_i\\frac{h}{(h)_m}\\frac{1.01^i}{i!}\n \\frac{\\binom{k+i+5}{5}}{\\binom{k+5}{5}}\\ll \\varepsilon_r .\n$$\n沿用同一求和范围，因 $S/t\\le1$，组合数商至多 $(1+i)^5$，且 $h/(h)_m\\le (h-m+1)^{1-m}\\le (3r/7)^{1-m}$。从而 $\\mathcal I L_*\\ll D\\varepsilon_r$。结合 (3)、第二节导子例外界和 $D\\gg1/t$ 得 (1)。",
+    "## 五、同一真实行上的含义\n\n若 $R\\ge cK$，固定 $0<\\theta<c<1$，令 $r=\\theta K$。按真实 $\\nu$ 抽行，在去除唯一最大素因子后对其余互异候选作均匀随机排列。则有概率至少 $(c-\\theta)/100-o(1)$ 同时满足 $h>\\theta K,\\ f(X)\\ge t^{-2}$，并且有一组三个删除集，在所有允许的 $H,z$ 上均满足\n$$\n G_B(H,z)\\ge f(X)/100 .\n$$\n确实 $\\mathcal I Q\\ge D(U_r/40-O(1))$，在不满足此下界的组上最多付出 $.01\\mathcal I f$，其余每组至多 $f+O(t^{-9})$，导子例外如前。$f<t^{-2}$ 的损失除以 $D$ 后为 $O(1/t)$。组长大于 $K$ 的 $a_h\\nu$ 质量为 $O(K^{-15})$，可丢去。再在余下范围用 $a_h\\le K$ 及 $U_r\\ge R-r$ 即得。合格以外的真实行不计成功。尚未证明这些行在每一中心都稀少。",
+    "## 六、直接回到第五或第六层，二次个比较与更小误差\n\n若允许每个弧宽用二次量级的子组，下面的实值检验精度更高。不用复权，仍用第二节同一实特征。令 $n=\\lfloor r\\rfloor$，$j=h+5$。对第一节范围内的互异组，取 $b=5$（$j$ 奇）或 $b=6$（$j$ 偶）。任意预留 $b-2$ 个位置组成 $A_0$，余下位置集 $V$ 有 $s=j-b+2$ 枚，$s$ 为偶数且最终至少为 6。对 $e=\\{i,k\\}\\subset V$ 令 $B_e=V\\setminus e$。定义\n$$\n d_e=\\inf_H\\big(E_H(X)-E_H(X\\setminus B_e)\\big),\\qquad\n Q_{A_0}=\\left(\\max_{y\\in\\mathbb F_2^V}\\ \n \\min_{e:\\ \\sum_{i\\in B_e}y_i=0}d_e\\right)_+ .\n$$\n和在二元域中取。$Q_{\\rm low}$ 可取任意一个 $Q_{A_0}$，也可取其对全部预留方式的最小值或最大值。范围外均置零。则\n$$\n \\boxed{\\quad {\\cal I}Q_{\\rm low}/D=U_r+\n O\\left(\\ell^2(n+1)^4/n!\\right).\\quad} \\tag{4}\n$$\n取 $r=\\theta K$ 时，固定 $0<\\theta\\le1$，误差为 $t^{-\\theta+o(1)}$。固定预留位置只需每个弧宽的全组及 $\\binom{s}{2}$ 个低层子组。预留方式也可以依赖于组。\n\n关键是任意两种赋值 $y,y'$ 都有一对 $e$ 同时合格，即删集上的两种和都为零。将各位置按 $(y_i,y_i')$ 分成四类，出现奇数次的类别数为 0、2 或 4。若为 2，各取一枚组成 $e$。若为 0 或 4，全部标签之和为零，取同类两枚即可，因 $s>4$。这也证明每次取最小值的集合非空。给定预留集后，要保持上述双重合格性质，不能事先省去任何一对，因为两种赋值各在该对的一个不同位置单独取 1 时只能选这一对。\n\n去掉第二节的导子例外后，在每个位置按 $\\chi(q_i)=(-1)^{y_i^*}$ 赋值。任意 $y$ 和 $y^*$ 都有共同合格对，因此其差的主项相消，给出上界。反向取 $y=y^*$，所有合格对都有此消去。令 $L_b(X)=\\sum_{|J|=b} f(X_J)$，这里 $X_J$ 只留 $J$。对所有预留集同时有\n$$\n f(X)-L_b(X)-O(t^{-9})\\le Q_{A_0}\\le f(X)+O(t^{-9}).\n$$\n和式 $L_b$ 用于互异且 $r<h\\le 2K-5$ 的组，其他取零。由于 $k=b-5\\in\\{0,1\\}$，$w_h/w_k\\le1/h!$，$w_k\\mathbb E f(X_k)\\le D$（此处 $X_k$ 表第 $k$ 层，即长度 $k+5$）。故\n$$\n \\mathcal I L_b/D\\le\\sum_{h>n}(h-n)\\binom{h+5}{b}/h!\n \\ll (n+1)^5/n! .\n$$\n最后将 $h=n+1+i$ 后用 $(n+1+i)!\\ge(n+1)!i!$。因 $n\\le K\\le\\ell$，这已足够。\n\n再精算第四节。不合格行带权损失至多\n$\\ll\\ell^2\\sum_{j\\ge n+6}(j+1)^{10}/j!\\ll\\ell^2(n+1)^4/n!$。\n对 $j>2K$ 的截尾用\n$$\n \\frac{tK^6 n!}{(2K)!}\\le\\frac{K^6}{\\ell^{22}\\binom{2K}{K}},\n \\qquad n!\\le K!<Kt\\ell^{22}.\n$$\n所以高尾及第二节小误差即使在 $r=K$ 也足够小。结合第四节的真实行恒等式即证 (4)。",
+    "## 七、阈值图与高值强迫的共同方向\n\n给定 $\\tau>0$，在 $V$ 上连出所有 $d_e<\\tau$ 的边，孤立点也保留。则 $Q_{A_0}\\ge\\tau$ 当且仅当满足以下至少一条：\n\n* 有一个连通分量的顶点数为奇数。\n* 图是二分图，并且有一种二分染色使一种颜色的总顶点数为偶数。\n\n事实上，令 $\\sigma=\\sum_{i\\in V}y_i$。每条已连的边都必须满足 $y_i+y_k=1+\\sigma$。若 $\\sigma=1$，每块同色且颜色 1 总数为奇数，等价于第一条。若 $\\sigma=0$，就是第二条。若所有分量都是偶数阶，每一块交换两色不改变全图颜色数的奇偶，故只需检查一次二分染色。这里判别的是已知实数 $d_e$ 后的组合问题，未给出计算连续下确界的误差算法。\n\n进一步，设 $R\\ge cK$，固定 $0<\\theta<c<1$，取 $r=\\theta K$。按真实 $\\nu$ 抽行，概率至少\n$$\n (c-\\theta)/(1-\\theta)-o(1)\n$$\n有 $h>r$，行合格，$f(X)\\ge n!/(tK)$，且存在全组的同一次赋值 $y^*$，使对**任意**预留集、任意合格对和任意允许的 $H$，都有\n$$\n E_H(X)-E_H(X\\setminus B_e)=(1+o(1))f(X).\n$$\n于是任一预留集在 $\\tau=f(X)/2$ 满足上述图判据。确实由 $j>K$ 的带权尾和 $h\\le K$ 时的期望上界，$R\\le r+(K-r)\\nu(h>r)+o(1)$。不合格和含导子位置的质量为 $o(1)$。在 $h>r$ 上丢去 $f<n!/(tK)$ 的质量至多\n$\\ll (n!/K)\\sum_{h>n}1/h!=o(1)$。\n再用不带 $a_h$ 的同一换序，\n$$\n \\mathbb E_\\nu\\left[1_{\\{h>r,\\ \\text{合格}\\}} L_b/f\\right]\n \\le\\sum_{h>n}\\binom{h+5}{b}/h!\\ll (n+1)^5/n!,\n$$\n只计 $j\\le 2K$。故再丢弃 $o(1)$ 质量便有 $L_b=o(f)$。第二节的误差也为 $o(f)$，同时取真实赋值即得结论。还需要逐个中心证明这类行不能占正比例。",
+    "复算 4320 组极大极小检验、3036 组固定删除系数、930 组复权比较、2560 组等重删集符号、5498 组增长阶系数不等式，含反向对照。再核对 1118208 组双赋值交性、全部 32768 张六点标号图及 64 组阶乘和前缀。解析估计按正文引用和推导，未形式化。",
+    "\"\"\"Exact finite checks; no analytic estimates are assumed in these tests.\"\"\"\nfrom itertools import product, combinations\nfrom fractions import Fraction as Q\nfrom math import comb,factorial\ndef sign(mask,c):\n    return (-1)**((mask&c).bit_count())\ndef lines(n):\n    return {tuple(sorted((a,b,a^b))) for a,b in combinations(range(1,2**n),2)}\nV=lines(3)\nassert len(V)==7\npassed=0\nfor c in range(8):\n    assert all(any(sign(i,c)==1 for i in v) for v in V)\n    assert any(all(sign(i,c)==1 for i in v) for v in V)\n    for C,D in product([-4,0,5],repeat=2):\n        for root in [-1,1]:\n            for a in [0,7,31]:\n                for t in range(10):\n                    sub={i:(i*i+t)%12 for i in range(1,8)}\n                    e0=a-C-root*D\n                    diff={i:e0-(sub[i]-C-root*D*sign(i,c)) for i in sub}\n                    val=max(0,max(min(diff[i] for i in v) for v in V))\n                    assert a-sum(sub.values())<=val<=a\n                    passed+=1\nassert not any(all(sign(i,1)==1 for i in v) for v in lines(2))\nprint('seven-mask minimax',passed,'two-block negative control passed')\ncases=0\nfor k,m,i in product(range(44),(2,4,6),range(23)):\n    h=k+m+i\n    terms=Q(h*comb(h-m+5,i)*factorial(k),factorial(h))\n    ratio=Q(comb(k+i+5,5),comb(k+5,5))\n    assert terms==h*ratio*Q(factorial(h-m),factorial(h)*factorial(i))\n    assert terms<=Q((1+i)**5,(h-1)*factorial(i))\n    cases+=1\nprint('fixed mask coefficients',cases)\ndef mul(x,y):\n    return (x[0]*y[0]-x[1]*y[1],x[0]*y[1]+x[1]*y[0])\nchecks=0\nfor n in (8,9,10,11):\n    h=n-5\n    for subset in range(1,8):\n        b=sum(3<<(2*i) for i in range(3) if subset>>i&1)\n        if b.bit_count()>h:continue\n        idx=[i for i in range(n) if not(b>>i&1)][:h-b.bit_count()]\n        for c in range(0,2**n,13):\n            if sign(b,c)!=1:continue\n            lhs=rhs=loss=0\n            for j in range(2**len(idx)):\n                mask=sum(1<<p for r,p in enumerate(idx) if j>>r&1)\n                z=(1,0)\n                for p in idx:\n                    if mask>>p&1:\n                        z=mul(z,(-Q(1,2),Q(sign(1<<p,c),2)))\n                f=lambda m:(m*17+c)%41\n                e=lambda m:f(m)-15+23*sign(m,c)\n                lhs+=z[0]*(e(mask)-e(mask|b))\n                rhs+=z[0]*f(mask)\n                loss+=Q(101,100)**mask.bit_count()*f(mask|b)\n            assert abs(lhs-rhs)<=loss\n            checks+=1\nprint('complex deletion comparisons',checks)\n# Seven equal-size sets. For one copy, check all 128 assignments of signs.\ndef block(u,a):\n    return sum(((1<<a)-1)<<(a*(v-1)) for v in range(1,8) if (v&u).bit_count()%2)\ntested=0\nfor a in range(1,21):\n    B=[block(u,a) for u in range(8)]\n    assert all(b.bit_count()==4*a for b in B[1:])\n    assert all(B[i^j]==B[i]^B[j] for i in range(8) for j in range(8))\n    for c in range(128):\n        e=sum((1<<(a*(j+1)-1)) for j in range(7) if (c>>j)&1)\n        assert any(all(sign(B[i],e)==1 for i in line) for line in V)\n        assert all(any(sign(B[i],e)==1 for i in line) for line in V)\n        tested+=1\nprint('equal deletion sets, group sign tests',tested)\nnew=0\nfor r in [Q(n,2) for n in range(14,141)]:\n    m=4*(r//7)\n    for jump in [1,2,7,21]:\n        h=int(r)+jump\n        for i in range(min(h-m,10)+1):\n            k=h-m-i\n            term=Q(h*comb(h-m+5,i)*factorial(k),factorial(h))\n            assert term<=Q((1+i)**5,factorial(i))*(3*r/7)**(1-m)\n            new+=1\nprint('growing deletion coefficient tests',new)\ndef even_masks(s):\n    pairs=list(combinations(range(s),2))\n    M=(1<<s)-1\n    return pairs,[sum(1<<k for k,(i,j) in enumerate(pairs)\n                if sign(M^(1<<i)^(1<<j),c)==1) for c in range(1<<s)]\ntested=0\nfor s in [6,8,10]:\n    pairs,F=even_masks(s)\n    for a in F:\n        for b in F:\n            assert a&b\n            tested+=1\n    for i,(x,y) in enumerate(pairs):\n        assert F[1<<x]&F[1<<y]==1<<i\nprint('joint parity intersections',tested)\ndef graph(g,s,pairs):\n    adj=[[] for _ in range(s)]\n    for k,(i,j) in enumerate(pairs):\n        if g>>k&1:\n            adj[i].append(j)\n            adj[j].append(i)\n    colors=[-1]*s\n    bip=True\n    for i in range(s):\n        if colors[i]!=-1: continue\n        stack=[i]\n        colors[i]=0\n        n=0\n        while stack:\n            v=stack.pop()\n            n+=1\n            for w in adj[v]:\n                if colors[w]==-1:\n                    colors[w]=1-colors[v]\n                    stack.append(w)\n                elif colors[w]==colors[v]: bip=False\n        if n%2: return True\n    return bip and sum(colors)%2==0\npairs,F=even_masks(6)\ntotal=1<<len(pairs)\nsuccess=0\nfor g in range(total):\n    good=any(g&m==0 for m in F)\n    assert good==graph(g,6,pairs)\n    success+=good\nprint('all labeled bad graphs',total,'threshold passes',success)\nfor n in range(6,70):\n    lhs=sum(Q((h-n)*comb(h+5,5+(h%2)),factorial(h)) for h in range(n+1,n+55))\n    assert lhs<=Q(20*(n+1)**5,factorial(n))\nprint('low-layer factorial prefix checks',64)"
+  ],
+  "barriers": "分母仍用真实五阶量。没有给出单个中心上这些小弧差的消失估计，也没有排除所有固定比例高值。",
+  "next_steps": [
+    "在第五第六层的阈值图中证明各块均为偶数阶，同时排除偶色数二分染色，或直接将低层差的正部检验均值压到 o(KD)。"
+  ],
+  "depends_on": [
+    "lemma-s18-sv62-effective-support-stardust",
+    "lemma-sv62-typical-mark-entropy-stardust",
+    "lemma-sv62-two-branch-major-arcs-stardust",
+    "lemma-sv62-power-saving-geometric-arcs-stardust",
+    "lemma-sv62-all-deletions-polydisk-stardust",
+    "lemma-sv62-stretched-exceptional-centres-stardust"
+  ],
+  "derived_from": [
+    "lemma-s18-sv62-effective-support-stardust",
+    "lemma-sv62-typical-mark-entropy-stardust",
+    "lemma-sv62-two-branch-major-arcs-stardust",
+    "lemma-sv62-power-saving-geometric-arcs-stardust",
+    "lemma-sv62-all-deletions-polydisk-stardust",
+    "lemma-sv62-stretched-exceptional-centres-stardust"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T00:05:03Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "stardustlc666",
+      "decision": "accepted",
+      "note": "收录七等删与阈值图检验。给高值的必要条件及等价表述，未证明 R=o(K)。",
+      "reviewed_at": "2027-01-01T00:18:55Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_derivation",
+      "evidence_summary": "核仅 p 端有例外实特征时 k|h，局部相位不依赖 v，同一特征覆盖各 H。核二倍截断和 (3r/7)^(1−m)，.02506823717>1/40。独核 1118208 个双赋值、32768 张图、2560 个符号与 5498 个移位系数。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "stardustlc666",
+    "decision": "accepted",
+    "note": "收录七等删与阈值图检验。给高值的必要条件及等价表述，未证明 R=o(K)。",
+    "reviewed_at": "2027-01-01T00:18:55Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_derivation",
+    "evidence_summary": "核仅 p 端有例外实特征时 k|h，局部相位不依赖 v，同一特征覆盖各 H。核二倍截断和 (3r/7)^(1−m)，.02506823717>1/40。独核 1118208 个双赋值、32768 张图、2560 个符号与 5498 个移位系数。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T00:05:03Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-sv62-seven-equal-deletion-arcs-stardust"
+}

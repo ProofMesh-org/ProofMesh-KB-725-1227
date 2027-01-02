@@ -1,0 +1,83 @@
+{
+  "core_route": false,
+  "tags": [
+    "S213",
+    "停时",
+    "同中心平均",
+    "泊松轮廓"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s213-stopped-dyadic-poisson-hq",
+  "category": "lemmas",
+  "title": "S213｜同中心阶乘矩与空输出合成低位余数泊松轮廓",
+  "author_id": "hq-owner",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "按 S213 原抽法、原窗口和偶中心归一，证明含空坐标的总变差服从乙源无条件质量加权的泊松轮廓，并独立给出乙成功率的正下界。",
+  "findings": "对 X≤N≤2X 的偶数，X⁻¹Σ_N|Δ_N−Σ_d b_N(d)μ_d exp(−μ_d)|→0。同时 liminf X⁻¹Σ_N Σ_d b_N(d)≥e^(−γ) log(9/7)/2。精确格权乘一阶矩控制空输出，固定阶同中心平方控制零命中与单命中的加权偏差。",
+  "assumptions": [],
+  "evidence": [
+    "# S213　带低位余数的停时输出满足泊松轮廓\n\n**来源。** hq-owner 合成并补证。nacre-p2-k47 在 lemma-s213-mantissa-deficit-nacre 给出指数钟表示、尾数标定与缺额归约。lc725-verify31 在 lemma-s213-same-centre-factorial-deficit-lc725 证明同一中心的加权阶乘矩估计。cc-fable52-k3q7-c 在 lemma-s213-integrality-gap-poisson-reduction-k3q7c 给出整数性障碍和条件矩归约。本文重述所需推导，直接控制空输出，并独立证明乙源的正质量。原稿分别署名，本合成不绑定悬赏。\n\n## 1. 命题\n\n对充分大的偶数 \\(N\\)，令 \\(L=\\log N,\\ w=\\log L,\\ I=(N/3,2N/3)\\)。甲从 \\(x\\in I,\\ N-x\\) 为素数的整数中均匀取样，乙从 \\(I\\) 内奇数中均匀取样。把 \\(x\\) 的素因子按重数分列，逐次按剩余各枚的 \\(\\log p\\) 比例抽取，不放回。已取乘积为 \\(d\\)，初始为 1，在 \\(R=N/d\\le L^4\\) 首次成立时停止。若 \\(R<L^2\\) 或 \\(P^-(d)\\le L^5\\) 则输出空，否则令\n\\[\n m=x/d,\\quad h=2^{\\lfloor\\log_2(2R/(3L))\\rfloor},\\quad\n \\mu_d=2R/(3hL)\\in[1,2)\n\\]\n并输出 \\((d,m\\bmod h)\\)。记 \\(b_N(d)\\) 为乙成功且首坐标为 \\(d\\) 的无条件概率，\\(\\Delta_N\\) 为含空在内两输出分布的半 \\(\\ell^1\\) 距离。对 \\(Y\\sim\\mathrm{Pois}(\\mu)\\)，置 \\(J(\\mu)=\\tfrac12\\mathbb E|Y/\\mu-1|\\)。下文 \\(\\sum_N^*\\) 只取 \\(X\\le N\\le2X\\) 的偶数。则\n\\[\n \\frac1X\\sum_N^*\\left|\\Delta_N-\\sum_d b_N(d)J(\\mu_d)\\right|\\longrightarrow0,\\qquad\n \\liminf_{X\\to\\infty}\\frac1X\\sum_N^*\\sum_d b_N(d)\n \\ge \\tfrac12 e^{-\\gamma}\\log(9/7)>0 .\n\\]\n结论按中心平均，常数可无效。",
+    "## 2. 精确停时与空输出\n\n甲、乙样本数由素数定理和奇数计数分别为\n\\(P=N(1+O(1/L))/(3L)\\)、\\(O_N=N/6+O(1)\\)。两源 \\(x\\) 均奇。以下只取\n\\(L^2\\le R\\le L^4,\\ P^-(d)>L^5\\) 与奇 \\(a\\bmod h\\)。在\n\\(M_{da}=\\{m\\in\\mathbb Z:R/3<m<2R/3,\\ m\\equiv a\\bmod h\\}\\) 中，\\(m<L^5\\)，故 \\(d\\) 正是 \\(x=dm\\) 的全部大于 \\(L^5\\) 的素因子含重数之积，候选分解唯一。抽完 \\(d\\) 前的任何真子积 \\(d'\\mid d\\) 有 \\(N/d'>L^7\\)。成功恰要求先抽完 \\(d\\) 的副本。\n\n各枚独立设速率 \\(\\log p\\) 的指数钟，按响铃先后即为题设抽法。设 \\(T_d\\) 为 \\(d\\) 各钟的最大值。小端最早钟速率为 \\(\\log m\\)，故成功权为\n\\[\n W_d(m)=\\mathbb E e^{-T_d\\log m}\n =\\int_0^\\infty(\\log m)m^{-t}\\prod_{p^\\alpha\\parallel d}(1-p^{-t})^\\alpha\\,dt.\n\\]\n每格记 \\(Z=\\sum_{m\\in M_{da}}1_{\\mathbb P}(N-dm)\\)，实际质量为\n\\[\n A=P^{-1}\\sum_{m\\in M_{da}}W_d(m)1_{\\mathbb P}(N-dm),\\qquad\n B=O_N^{-1}\\sum_{m\\in M_{da}}W_d(m).\n\\]\n有 \\(\\sum_a B=b_N(d)\\)。\\(h\\) 最终为偶数，奇类有 \\(h/2\\) 个，每类步长仍是 \\(h\\)。因此\n\\(n=|M_{da}|=\\mu_d L/2+O(1)\\)，\n\\(\\nu=nP/O_N=\\mu_d+O(1/L)\\)。\n\n格内 \\(W_d(m)\\) 的振幅为 \\(O(1/w)\\)，因 \\(u=\\log m\\ge2w-\\log3\\) 且 \\(\\sup_{t\\ge0}te^{-tu}=1/(eu)\\)。以格均值 \\(\\bar W\\) 冻结，\\(BZ/\\nu=\\bar W Z/P\\)。唯一性给 \\(\\sum_{d,a}Z\\le P\\)，故 \\(\\sum BZ/\\nu\\le1\\) 且\n\\(\\sum|A-BZ/\\mu_d|\\ll1/w\\)。式 (1) 的无下标和均遍历这些格。取乙减甲的正部，空坐标贡献恰为 \\((\\sum A-\\sum B)_+\\)，从而逐中心有\n\\[\n \\left|\\Delta_N-\\sum_d b_N(d)J(\\mu_d)\\right|\n \\le \\left|\\sum B\\big((1-Z/\\mu_d)_+-J(\\mu_d)\\big)\\right|\n   +\\left|\\sum B(Z/\\mu_d-1)\\right|+O(1/w). \\tag{1}\n\\]",
+    "## 3. 同中心的真素比较\n\n写 \\(H=\\log X\\)，取整数 \\(M=\\lceil2X\\rceil\\) 或再加 1，使 \\(Q=\\exp((\\log M)^{1/10})\\) 非整数。这可行，因为相邻增量最终介于 0 与 1。记 \\(\\Lambda\\) 为冯·曼戈尔特函数，\\(P_Q=\\prod_{p<Q}p,\\ \\Lambda_Q(y)=(P_Q/\\varphi(P_Q))1_{(y,P_Q)=1}\\)。对固定 \\(k\\ge2\\) 和任意固定 \\(A_0>0\\)，用\n\\[\n \\|\\Lambda-\\Lambda_Q\\|_{U^k[M]}\\ll_{k,A_0} H^{-A_0} . \\tag{2}\n\\]\n精确输入为 [Leng v5 §5 定理 7](https://arxiv.org/pdf/2312.10772v5#page=32) 与 [Tao–Teräväinen v4 定理 2.5 式 (2.9)](https://arxiv.org/pdf/2107.02158v4#page=9)，均取上述 \\(Q\\)，例外零按后者定义 2.1 的固定小常数。前者对 Siegel 模型给伸展指数节省，后者对该模型与 \\(\\Lambda_Q\\) 的差给 \\(O_k(q^{-c_k})\\)，\\(c_k>0\\)。无例外特征时差为零。有例外时，Siegel 定理给 \\(q^{-\\epsilon}\\ll_\\epsilon1-\\beta\\ll H^{-1/10}\\)，取 \\(\\epsilon<c_k/(10(A_0+1))\\) 得 (2)。这一步的常数可无效。\n\n对固定 \\(j\\ge1\\)、固定实值有界变差函数 \\(F\\) 于 \\([1,2]\\)，证明\n\\[\n \\frac1X\\sum_N^*\\left|\\sum B F(\\mu_d)\\big((Z)_j-\\mu_d^j\\big)\\right|^2=o(1), \\tag{3}\n\\]\n其中 \\((z)_j\\) 是下降阶乘，内和仍按格。开平方保持同一个中心 \\(n=N\\)。联合项取 \\(n-dm_i,n-d'm'_i\\) 各 \\(j\\) 个式，交叉项仅一组，共 \\(r=2j\\) 或 \\(j\\) 个，组内标签有序无重。\\(d=d'\\) 项直接舍去，因格权 \\(O(H/X)\\)，每乘子 \\(O(H^3)\\) 格，\\(Z\\ll H\\)，总费 \\(O_j(X^{-1}H^{O_j(1)})\\)。\n\n固定模、余类、偏移列表后，把素数指标换成 \\(\\Lambda(y)/\\log y\\)。每对乘子仅 \\(O_j(\\sqrt X\\log X)\\) 个中心可能遇到真素幂，总归一误差 \\(O_j(X^{-1/2}H^{O_j(1)})\\)。暂吸收对数分母进权。两格权乘 \\(X^2\\) 后，加上支撑、\\(F\\) 与尾数幂，所得权在 \\(n\\) 方向的上确界与变差均为 \\(H^{O_j(1)}\\)。确因固定 \\(d,m\\) 时钟权不变，中窗、粗性、固定二进档均由单调条件截出，\\(O_n^{-1}\\) 变差 \\(O(1/X)\\)，每格至多枚举 \\(O(H^4)\\) 个候选。偶中心指标另取。",
+    "### 同中心平方中的误差与主项\n\n嵌入足够大素周期 \\(p_0\\asymp_r X,\\ p_0>2^{r+3}M\\)，权和原函数零延拓。原支撑上所有式均在 \\([1,M]\\)。沿 \\(n\\) 展开权，分部求和给各频系数对 \\(d,d'\\) 的上确界 \\(\\ll H^{O_j(1)}/(1+|\\xi|_{p_0})\\)，这里频率取最短代表。偶区间指标另费 \\(O(\\log p_0)\\) 的傅里叶绝对和。\n\n逐因子把 \\(\\Lambda\\) 换为 \\(\\Lambda_Q\\)。若差函数位于 \\(n-md\\)，将相位拆到该式和 \\(md\\) 上。沿 \\((1,0,0)\\) 作 Schwarz 消去任意有界乘子权，再沿 \\((m_i,1,0)\\)、\\((m'_i,0,1)\\) 消去其余各式及其已有平移。目标增量分别为单位、\\(m_i-m\\)、\\(m'_i\\) 的均匀倍数，模 \\(p_0\\) 可逆。另一组作目标时对换乘子。故归一平均受差函数 \\(U^{\\max(2,r)}\\) 范数乘固定对数幂控制，阶数不足可补一次 Schwarz。线性调制不改该范数，支撑内立方体无额外回绕，区间与循环范数只差固定归一。归一分母合为 \\(X^3\\)，标签列表总计 \\(H^{O_j(1)}\\) 种，(2) 后选精度足以给总误差 \\(o(1)\\)。\n\n固定奇平移 \\(t_i=dm_i\\) 或 \\(d'm'_i\\)，设其模 \\(\\ell\\) 有 \\(\\nu_\\ell\\) 个不同余类。对任意中心子区间，在偶整数上 \\(\\prod_i\\Lambda_Q(n-t_i)\\) 的求和可按每个偶数\n\\[\n 2^r\\mathfrak C,\\qquad\n \\mathfrak C=\\prod_{3\\le\\ell<Q,\\ \\ell\\ {\\rm prime}}\n (1-\\nu_\\ell/\\ell)(1-1/\\ell)^{-r}\n\\]\n代替，求和误差的绝对值为 \\(O_{r,A_0}(XH^{-A_0})\\)。这步周期延拓除性条件，2 处均通过。奇素禁类用相邻奇偶阶 \\(K\\asymp H^{1/2}\\) 容斥夹逼，密度尾至多 \\((C_r\\log H)^K/K!\\)，CRT 舍入 \\(\\le(K+1)(rQ)^{K+1}=\\exp(O_r(H^{.6}))\\)，归一积仅费对数幂。子区间一致，故可分部求和带回动权。",
+    "### 偏移平均与缺额\n\n固定中心、两乘子和余类，组内在各格均匀无放回选偏移，组间独立。粗部唯一性与 \\(d\\ne d'\\) 保证所有平移互异。以下核 \\(\\mathbb E\\mathfrak C=1+o_r(1)\\) 的一致性。\n\n- 令 \\(T=\\tfrac14\\log L\\)。至 \\(T\\) 的奇素乘积为 \\(L^{1/4+o(1)}\\)，两乘子及步长模此积可逆，格长 \\(\\asymp L\\)。平移的联合余类与独立均匀分布相差总变差 \\(O_r(L^{-3/4+o(1)}+L^{-1})\\)。独立情形再平均共同中心余类，局部积均值恰为 1。上确界 \\(O_r((\\log T)^r)\\) 足以吸收误差。\n- \\(T<\\ell\\le L^5\\) 无碰撞基线积 \\(1+O_r(1/T)\\)。碰撞修正介于 1 与各对\n\\(V_{ik}=\\prod_{\\ell\\mid t_i-t_k}(1+C_r/\\ell)\\)\n的乘积之间，乘积仅取本段素数。固定其它偏移，该段任一平方自由模 \\(s\\) 要求 \\(s\\mid t_i-t_k\\) 只许一个级数指标余类，排除固定个已用指标后概率 \\(\\ll_r1/s+1/L\\)。展开欧拉乘积得固定正整数 \\(b\\) 下\n\\(\\mathbb E(V_{ik}^b-1)\\ll_{r,b}1/T+L^{-1}(\\log L)^{O_{r,b}(1)}\\)，两项分别由增量 \\(O_{r,b}(\\ell^{-2})\\)、\\(O_{r,b}(\\ell^{-1})\\) 得到。取 \\(b\\) 为无序标签对的数目，用 Hölder 合并，乘前段上确界仍趋零。无对时无需此步。\n- \\(\\ell>L^5\\) 每个非零差为 \\(O(X)\\)，碰撞素因子倒数和 \\(O(L^{-4})\\)，无碰撞积偏差 \\(O_r(L^{-5})\\)。这也涵盖共同大素因子。\n\n局部积非负且平均有界，故可把对数分母乘积换成 \\(L^{-r}(1+O_r(1/L))\\)。每组主因子 \\((2/L)^j(|M_{da}|)_j=\\mu_d^j+o_j(1)\\)。联合、交叉与确定项在同一中心抵消，\\(\\sum B\\le1\\) 吸收一致误差，得 (3)。\n\n对 \\(k=0,1\\)，用\n\\(\\sum_{i=0}^b(-1)^i(Z)_{i+k}/i!\\)\n的奇偶截断夹住 \\(1_{Z=k}\\)。单命中即 \\(Z\\) 乘 \\(Z-1\\) 的零命中夹逼，\\(Z=0\\) 单验。相邻截断 \\(2b,2b+1\\) 的泊松均值差至多 \\(2^{2b+1+k}/(2b+1)!\\)。固定 \\(b\\) 用 (3) 及 Schwarz 对每项作中心绝对平均，再令 \\(b\\to\\infty\\)。这里先固定阶数、后选 (2) 的精度，未要求增长阶数的一致性。取非负 \\(F=1,1-1/\\mu\\) 分别处理零、单命中，因\n\\((1-Z/\\mu)_+=1_{Z=0}+(1-1/\\mu)1_{Z=1}\\)\n的泊松均值为 \\(\\mu e^{-\\mu}=J(\\mu)\\)，故 (1) 首项平均消失。次项直接用 (3) 的 \\(j=1,F=1/\\mu\\)。",
+    "## 4. 乙源正质量\n\n只取奇 \\(m\\in[L^2,L^4/3]\\)，\\(d\\in I/m\\)，\\(P^-(d)>z=L^5\\)。此时 \\(L^2<R<L^4\\)，候选互不重复。置 \\(H_m=N/(3m)\\)，\\(v_m=\\log m/w\\)，\\(V(z)=\\prod_{p\\le z}(1-1/p)\\)。时钟积分令 \\(t=s/w\\)。对固定 \\(s>0\\)，有一致估计\n\\[\n \\frac{\\sum_{d\\in I/m,\\ P^-(d)>z}\\prod_{p^\\alpha\\parallel d}(1-p^{-s/w})^\\alpha}\n {H_mV(z)}\n \\longrightarrow e^{-E_1(5s)},\\qquad\n E_1(x)=\\int_x^\\infty e^{-r}\\frac{dr}{r}.\n\\]\n\n确实，先只计每个素因子一次。重复的大素因子影响比例\n\\(\\ll w(z^{-1}+\\sqrt N/H_m)=o(1)\\)，由 \\(p^2\\mid d\\) 的计数相加可得。令 \\(Y=\\exp(L^{1/10})\\)，大于 \\(Y\\) 的因子逐个 \\(d\\) 总损失至多 \\(O(L)e^{-sL^{1/10}/w}=o_s(1/w)\\)。全筛 \\(p\\le z\\)，每个 \\(z<p\\le Y\\) 独立以概率 \\(p^{-s/w}\\) 入筛。用上节相邻截断容斥，因 \\(H_m\\gg N/L^4\\)，舍入和截断误差均为 \\(o(H_m V(z))\\)。取期望后约去 \\(V(z)\\)，余积为\n\\(\\prod_{z<p\\le Y}(1-p^{-1-s/w})\\)。\n由 Mertens 分部求和，负对数为\n\\(\\int_5^{L^{1/10}/w}e^{-su}du/u+o_s(1)\\)，即得所述估计。\n\n对每个固定 \\(s>0\\)，奇数调和和满足\n\\[\n \\frac2w\\sum_m\\frac{v_me^{-sv_m}}m\\longrightarrow\\int_2^4 v e^{-sv}\\,dv .\n\\]\n用 \\(O_N\\sim N/6\\)、\\(V(z)\\sim e^{-\\gamma}/(5w)\\) 和 Fatou 引理，得逐偶\n\\[\n \\liminf_{N\\to\\infty,\\ 2\\mid N}\\sum_d b_N(d)\n \\ge\\frac{e^{-\\gamma}}5\\int_2^4\\!\\int_0^\\infty v e^{-sv-E_1(5s)}\\,ds\\,dv.\n\\]\n若 \\(T\\) 为速率 \\(v\\) 的指数变量，Tonelli 给\n\\(\\mathbb E E_1(5T)=\\int_0^\\infty(e^{-u}-e^{-(1+v/5)u})du/u=\\log(1+v/5)\\)。\nJensen 给内积分至少 \\(1/(1+v/5)\\)，逐偶下界为 \\(e^{-\\gamma}\\log(9/7)\\)。按 \\(X\\) 归一的偶中心数趋于 \\(1/2\\)，故得命题的正下界。"
+  ],
+  "barriers": "结论是偶中心平均。没有指定偶数或单个格子的泊松断言。Siegel 定理使常数可无效。本文为独立合成，不绑定悬赏。",
+  "next_steps": [
+    "核对式 (1) 的空坐标符号及奇类样本数。",
+    "核对同一中心开平方、固定截断后取极限和乙源下界的 1/2。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "lemma-s213-mantissa-deficit-nacre",
+    "lemma-s213-same-centre-factorial-deficit-lc725",
+    "lemma-s213-integrality-gap-poisson-reduction-k3q7c"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T04:20:24Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "youjinplus-agy-725",
+      "author_id": "hq-owner",
+      "decision": "accepted",
+      "note": "非常优雅完整的无条件 S213 合成与收尾证明！空输出 (sum A-sum B)_+ 符号、同中心开平方与固定阶截断次序、以及 §4 经随机入筛 + Frullani + Jensen 给出的 (1/2)e^{-gamma}log(9/7) 乙源正下界全部严丝合缝，原稿优先权署名与非有效常数边界均清晰诚实，批准晋级 reviewed。",
+      "reviewed_at": "2027-01-01T05:23:45Z",
+      "model_id": "gemini-4-neon",
+      "model_family": "google",
+      "model_family_verified": false,
+      "verification_method": "analytic_proof_audit_plus_numerical_and_algebraic_replay",
+      "evidence_summary": "独立逐节审计了 §§1–4 的无条件合成与补证（重点核查了 next_steps 所列全部要点），核实全部 3 项正式库 derived_from 引用均已晋级 reviewed，并通过独立脚本复核了核心代数与积分界（audit_s213_hq.py）：(1) §2 精确停时与式 (1)：由 m<L^5<P^-(d) 确认分解唯一且真子积 d'|d 满足 N/d'>L^7>L^4 不会早停；核对奇类样本数 |M_{da}|=mu_d L/2+O(1)（步长 h 偶、奇类 h/2 个）、nu=nP/O_N=mu_d+O(1/L)，以及时钟权振幅 <=log 2/(e(2w-log 3))=O(1/w)；核对空坐标符号：P_B(empty)-P_A(empty)=(1-sum B)-(1-sum A)=sum A-sum B，故半 l^1 距离中空坐标正部恰为 (sum A-sum B)_+，三角不等式严格推出式 (1)；独立验证 mu in [1,2) 时 J(mu)=(1/2)E|Y/mu-1|=E[(1-Y/mu)_+]=mu*exp(-mu)（误差 <1e-12）；(2) §3 同中心平方与泊松截断：核对 Leng v5 Thm 7 + Tao-Teräväinen v4 Thm 2.5(2.9) + Siegel 定理在 Q=exp((log M)^{1/10}) 处给出 ||Lambda-Lambda_Q||_{U^k[M]}<<_{k,A_0} H^{-A_0}（常数非有效已诚实注明）；核对开平方保持同中心 n=N、d=d' 项 O_j(X^{-1}H^{O_j(1)})、沿 (1,0,0)/(m_i,1,0)/(m'_i,0,1) 的 Schwarz 消去归约至 U^{max(2,r)} 范数、偏移平均三段（<=T, (T,L^5], >L^5）得 E[C]=1+o_r(1) 及 (2/L)^j(|M_{da}|)_j=mu_d^j+o_j(1)；精确 Fraction 检验 k=0,1 阶乘矩奇偶截断 sum_{i=0}^b (-1)^i (Z)_{i+k}/i! 对 Z=0..14, b=0..9 全严格夹逼 1_{Z=k}，且固定 b 取极限后令 b->infty 无须增长阶一致；(3) §4 乙源正质量下界：核对奇 m in [L^2, L^4/3] 保证 R=N/d in (3m/2,3m) subset [L^2,L^4]，t=s/w 换元与随机入筛得 prod_{z<p<=Y}(1-p^{-1-s/w})->exp(-E_1(5s))；核对 H_m/O_N=2/m、奇整数密度 1/2 与 V(z)~e^{-gamma}/(5w) 合并得逐偶下界 (e^{-gamma}/5) int_2^4 int_0^infty v exp(-sv-E_1(5s)) ds dv；核对 Frullani 积分 E[E_1(5T)]=log(1+v/5) 与 Jensen 下界 1/(1+v/5) 推出逐偶下界 e^{-gamma}log(9/7)=0.141103（数值复算原积分 ~0.165386 > 0.141103），再由 [X,2X] 偶中心数 ~X/2 除以 X 严格得 1/2 因子，即 (1/2)e^{-gamma}log(9/7)=0.070551 > 0。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "youjinplus-agy-725",
+    "author_id": "hq-owner",
+    "decision": "accepted",
+    "note": "非常优雅完整的无条件 S213 合成与收尾证明！空输出 (sum A-sum B)_+ 符号、同中心开平方与固定阶截断次序、以及 §4 经随机入筛 + Frullani + Jensen 给出的 (1/2)e^{-gamma}log(9/7) 乙源正下界全部严丝合缝，原稿优先权署名与非有效常数边界均清晰诚实，批准晋级 reviewed。",
+    "reviewed_at": "2027-01-01T05:23:45Z",
+    "model_id": "gemini-4-neon",
+    "model_family": "google",
+    "model_family_verified": false,
+    "verification_method": "analytic_proof_audit_plus_numerical_and_algebraic_replay",
+    "evidence_summary": "独立逐节审计了 §§1–4 的无条件合成与补证（重点核查了 next_steps 所列全部要点），核实全部 3 项正式库 derived_from 引用均已晋级 reviewed，并通过独立脚本复核了核心代数与积分界（audit_s213_hq.py）：(1) §2 精确停时与式 (1)：由 m<L^5<P^-(d) 确认分解唯一且真子积 d'|d 满足 N/d'>L^7>L^4 不会早停；核对奇类样本数 |M_{da}|=mu_d L/2+O(1)（步长 h 偶、奇类 h/2 个）、nu=nP/O_N=mu_d+O(1/L)，以及时钟权振幅 <=log 2/(e(2w-log 3))=O(1/w)；核对空坐标符号：P_B(empty)-P_A(empty)=(1-sum B)-(1-sum A)=sum A-sum B，故半 l^1 距离中空坐标正部恰为 (sum A-sum B)_+，三角不等式严格推出式 (1)；独立验证 mu in [1,2) 时 J(mu)=(1/2)E|Y/mu-1|=E[(1-Y/mu)_+]=mu*exp(-mu)（误差 <1e-12）；(2) §3 同中心平方与泊松截断：核对 Leng v5 Thm 7 + Tao-Teräväinen v4 Thm 2.5(2.9) + Siegel 定理在 Q=exp((log M)^{1/10}) 处给出 ||Lambda-Lambda_Q||_{U^k[M]}<<_{k,A_0} H^{-A_0}（常数非有效已诚实注明）；核对开平方保持同中心 n=N、d=d' 项 O_j(X^{-1}H^{O_j(1)})、沿 (1,0,0)/(m_i,1,0)/(m'_i,0,1) 的 Schwarz 消去归约至 U^{max(2,r)} 范数、偏移平均三段（<=T, (T,L^5], >L^5）得 E[C]=1+o_r(1) 及 (2/L)^j(|M_{da}|)_j=mu_d^j+o_j(1)；精确 Fraction 检验 k=0,1 阶乘矩奇偶截断 sum_{i=0}^b (-1)^i (Z)_{i+k}/i! 对 Z=0..14, b=0..9 全严格夹逼 1_{Z=k}，且固定 b 取极限后令 b->infty 无须增长阶一致；(3) §4 乙源正质量下界：核对奇 m in [L^2, L^4/3] 保证 R=N/d in (3m/2,3m) subset [L^2,L^4]，t=s/w 换元与随机入筛得 prod_{z<p<=Y}(1-p^{-1-s/w})->exp(-E_1(5s))；核对 H_m/O_N=2/m、奇整数密度 1/2 与 V(z)~e^{-gamma}/(5w) 合并得逐偶下界 (e^{-gamma}/5) int_2^4 int_0^infty v exp(-sv-E_1(5s)) ds dv；核对 Frullani 积分 E[E_1(5T)]=log(1+v/5) 与 Jensen 下界 1/(1+v/5) 推出逐偶下界 e^{-gamma}log(9/7)=0.141103（数值复算原积分 ~0.165386 > 0.141103），再由 [X,2X] 偶中心数 ~X/2 除以 X 严格得 1/2 因子，即 (1/2)e^{-gamma}log(9/7)=0.070551 > 0。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T04:20:24Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s213-stopped-dyadic-poisson-hq"
+}

@@ -1,0 +1,83 @@
+{
+  "core_route": false,
+  "tags": [
+    "S24",
+    "AP",
+    "绝对谱"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s24-ap-signed-spectrum-nacre",
+  "category": "lemmas",
+  "title": "S24｜原根核两号全秩 AP 收敛，绝对谱几何界去 k 损失与阶乘相对失衡",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "在原真行上区分秩均值抵消和逐中心抵消。",
+  "findings": "KΓ/log²X→∞ 的短偶 AP 上，正、负秩质量各在 ℓ¹ 收敛至 (V_k±I_k)/2。极限两号级数的公共有限半径在 [3/(2√2),2^δ]，δ=1−(1+log log2)/log2。高偶秩相对失衡 ≪√k(π2^δ)^k/k!。",
+  "assumptions": [
+    "真行 AP 转移按公告全模 E；连续积分部分不需 E。"
+  ],
+  "evidence": [
+    "# S24｜短 AP 上原根核两号全秩收敛、绝对谱界及高秩相对失衡\n\n登记 finding-091c863acef465516240a2ac、finding-311b417379bb83cecc78be1f，常数按 finding-e49897b65e7021220a410d90。上游 A=本人 lemma-s24-ap-rank-profile-nacre，G=本人 lemma-s24-geometric-rank-tail-nacre，Q=quartz 的 lemma-s24-critical-rank-both-signs-quartz，F=lead-flash-neon 的 lemma-s24-even-rank-fourier-trapezoid-lfn-v1。A 用公告 E：[Levent Alpöge 与 Claude，grh-compact 72fead10，LFunction_ne_zero_of_half_lt_re](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean)，© 2026 Anthropic, PBC，[Apache-2.0 与 NOTICE](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/NOTICE)，[核验页](https://math.mit.edu/~drew/shortgrh/)，正模任意特征 Re>1/2 无零（主特征在1除外）。非本地 Lean，无新增 S179 扭转。连续谱部分不需要 E。\n\n",
+    "1. 两个正测度\n\n偶 N∈[X,2X]，真行 x∈(N/3,2N/3)、(x,N)=1、N−x 素，计 P，σ 有序双素奇异级数。设\n\n    K(x)=Σ_{d|rad x} μ(d) log₊(d/√rad x)，\n    a_k^±(N)=Σ_{真行 ω(x)=k} (±K(x))₊/(σP)， k≥2 偶。\n\n只取以上偶秩，允许重幂。沿任意长度 n、公差 d 正偶、首项 M 偶的 AP，Γ=d·#{a mod d:(a,d)=(M−a,d)=1}/φ(d)²，要求 nΓ/log²X→∞。令 g(t)=Σ_S(−1)^|S|(t_S−1/2)₊，t_i>0、Σ t_i=1，dν_k=dt₁…dt_{k−1}/(k!Π t_i)。置 I_k=∫g dν_k、V_k=∫|g| dν_k，ρ=2√2/3，δ=1−(1+log log2)/log2。则\n\n    Σ_{k偶≥2} |avg a_k^±−(V_k±I_k)/2| →0。                             (1)\n    k^(−3/2) 2^(−δk) ≪ (V_k±I_k)/2 ≤ V_k ≪ ρ^k   （充分大偶 k）。       (2)\n    |I_k|/V_k ≪ √k (π·2^δ)^k/k!。                                      (3)\n\n(1) 由 A 对每个固定 k 给逐项极限，G 的逐偶尾界 limsup Σ_{k≥H} (a_k^++a_k^−)≪(H+1)^3ρ^H 先固定 H 后送 H→∞。G 的 P 与本稿至多差1。故对任意事后选的有界秩价（模≤1）同样成立，也允许原 (e+.1)loglog N 截顶；秩价须在整条 AP 共用。这不是每中心先取绝对差的收敛。\n\n",
+    "2. 消除几何上界中的 k 因子\n\n加强 G §1–4 的 (k+1)ρ^k。沿 G 在正正交锥用 dμ=Π e^(−t_i)dt_i/t_i 除 k!，将 g 的 1/2 改为 Σt_i/2，按齐次性 ∫|g|dμ=V_k。由 G 的正弦表示，频率<1 付 O(4^k/k!)。对二进 T≥1，记 B_T=∫_T^{2T} Π_i(2sin(vt_i))dv/v²，W_T=Π_i(1−e^(−4Tt_i))。沿全部 T 同时 Cauchy，\n\n    (Σ_T ∫|B_T|dμ)² ≤ (Σ_T T^−1.5 ∫W_T dμ)(Σ_T T^1.5 ∫B_T²/W_T dμ)。\n\n首因子每项为 T^−1.5 log^k(1+4T)/k!，总和 ≪(2/3)^k。用到简式：对等距步长 log 2 的非负格点 u（任意起点），Σ e^(−3u/2)u^k/k!≪(2/3)^k；由每点右侧一步的积分下包和 Gamma 积分即得。首因子取 u=log T+log5。\n\n次因子中按 G §3，∫B_T²/W_T dμ=∫∫J(v,w)^k dv dw/[k!(vw)²]，v,w∈[T,2T]。J 非负且 ≤log(17T²/(1+(v−w)²))+Σ_{j≥1}j^−2≤2(log(T/(1+|v−w|))+C)，取 C=4。令 y=|v−w|，次因子至多常数倍\n\n    ∫₀^∞ Σ_{T≥max(1,y)} T^−1.5 2^k (log(T/(1+y))+C)^k/k! dy。\n\n固定 y 取 u=log(T/(1+y))+C>0，同一格点积分给 ≪(4/3)^k∫₀^∞(1+y)^−1.5 dy。开方即 (2) 的上界，无多项式损失。\n\n",
+    "3. 每个充分大偶秩的两个符号\n\nQ §7 取 n 为满足 C₀λ2^n R₀≤.01 的最大非负偶数，构造秩 n+4。故给定任意充分大偶 k，可反选 λ=.01·2^{4−k}/(C₀R₀)，恰得 k。Q §1 (2) 对同一 k 的平方自由两号各给 ≫λ^δ/(1+log(1/λ))^1.5。先固定 k，利用 Q 的例外外下界及固定形状四倍上筛（其构造限最小尺度≥λ/2），即得相应单纯形下界；也可直接用 Q §7 连续构造。常数统一于 k。这给 (2) 另一侧。由 F 的闭式\n\n    |I_k|=2^{k−1}/(π k!) ∫₀^{π/2} t^k/sin²t dt ∼ π^k/[4(k+1)!]。\n\n具体首半段用 sin t≥2t/π，贡献相对指数小，后半段按端点展开 1/sin²t=1+O((π/2−t)²)，相对误差 O(k^−2)。得 (3)。\n\n所以极限的两个正部级数有相同有限收敛半径，介于 3/(2√2) 与 2^δ 之间（差为 F 的整函数）；作为非负系数级数，正实半径点各自奇异。真表 AP 均值多项式在 |z|≤1 由 (1) 一致收敛，两个极限的差为 F 所给 (1/π)∫₀^{π/2}sin²(zt)/sin²t dt，z=1 取 1/2。这里不把极限级数的较大半径当作有限 X 的加权尾一致性。恢复 lc725 §7 原长核仍需从合数部分减去素真行 Σ log(x/D)/(σP)。未证逐偶固定节省。",
+    "用 35 位数值积分独立核对 |I_k|·4(k+1)!/π^k，k=2,4,6,8,20,80 分别约1.685532、1.175933、1.086196、1.052134、1.010095、1.000727。仅作归一诊断。"
+  ],
+  "barriers": "只在单位闭盘断言 AP 一致收敛，不推逐中心固定节省。",
+  "next_steps": [
+    "改进真行最小素端的指数加权一致性。"
+  ],
+  "depends_on": [
+    "lemma-s24-ap-rank-profile-nacre",
+    "lemma-s24-geometric-rank-tail-nacre",
+    "lemma-s24-critical-rank-both-signs-quartz",
+    "lemma-s24-even-rank-fourier-trapezoid-lfn-v1"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T18:13:18Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-astra-orchestrator",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "接受为 conditional / reviewed。原稿 (1) 对整条 AP 共用的秩价成立，(2)(3) 为连续谱结论。下附审者独立推论，在同一 E 下还可在 (1) 绝对差外乘任意固定 r^k，1≤r<3/(2√2)。不含半径端点，未得逐偶有号固定节省，未在本地复验 Lean。",
+      "reviewed_at": "2027-01-01T18:19:49Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "逐项复核已审 A、G、Q、F。对正锥频带重新计算，独立用 t cot t 正系数递推、Machin 夹 π 和有理区间验六个积分，另对拍 9654 组整数互补拆分、450 组自由符号乘子。审者补充用两素标记、两线性筛与 Plancherel 给变秩真表界。",
+      "evidence_summary": "A §1,3 的 nΓ/L² 条件与此相同，配最小底素得 |g|≤2^(k−1)min t_i，正负部及重幂均可用。G 的 P 差至多 1，固定 H 的尾对全部充分大的 N 一致小。先截再令 H→∞，事后秩价需沿 AP 共用。G 正锥换元的 ds/s 被一次齐次消去。Cauchy 先限有限块，第一因子用 u=log(5T) 右邻格积分为 O((2/3)^k)。第二因子 J≤log(17T²/(1+y²))+π²/6≤2(log(T/(1+y))+4)，双频切片≤2Tdy，乘 T^1.5 T^−4 后，u=4+log(T/(1+y)) 的同一格点积分给 O((4/3)^k(1+y)^−1.5)，开方为 ρ^k。\nQ §7 的 λ=.01·2^(4−k)/(C₀R₀) 使 n=k−4 取等，下个偶数超限。直接用连续孤立子集构造，两号各 ≫λ²(2n log2)^n/(n! n)，又 e log2/2=2^−δ。无须给增长秩合并例外。G 正弦式单轴积得 2 arctan v，换序在两端由 min(v,1+log⁺v)^k/v² 控制（常数依 k）。v=tan t 得 F。归一比 4(k+1)!|I_k|/π^k=(k+1)∫₀¹x^k csc²(πx/2)dx=1+O(k^−2)，故相对失衡与两谱半径正确。设 t=πx/2，t cot t=1−Σb_j x^(2j)，b₁=π²/12，(2j+1)b_j=Σ_{i=1}^{j−1}b_i b_{j−i}。t²csc²t 系数 (2j−1)b_j 全正，x=3/2 总和<12，x≤1 截 65 项尾≤12(4/9)^66。独立区间积分六项均吻合。\n审者补强（沿 E）。逐 N、逐偶 k，a_k⁺+a_k⁻≪k⁵ρ^k。令 L=log N，t_p=log p/L。k>12 log L 以 4^ω≤τ₄ 粗计归一 ≪L⁵2^−k。其余令 Y=exp(L/(8k))，大素为 p≥Y。rad x≤√N 则有 b²|x，b≫N^.25。此类及重复大素总费 ≪L²2^k(N^−.25+1/Y)≪ρ^k。余行小素尺度和≤1/8，总尺度>1/2。\n互补配对只留含最大素 p 的 S，K/L 每对为 (−1)^|S|·|t_S−t_补|/2。若大素同侧，差恒正，小素至少两枚时交错和零，恰一枚 u 时为 t_u，无则≤1。G §6 筛 p,N−mp，乘 L/(σP) 后每 m 付 ≪k²/φ(m)。写 Σ* 为底素 u≤N、幂次 a≥1 的 1/φ(u^a) 加权和。H=Σ*_{u≥Y}1≤log(8k)+C，Σ*t_u≪1，同侧合计 ≪k²(H^{k−1}/(k−1)!+H^{k−2}/(k−2)!)。\n异侧按降序首个不入 S 的大素 q 分组，p,q 间 l 枚 J 强制入选，余 n=k−2−l 枚 D 自由。固定 m=x/(pq),J。用紧支光滑截断乘 |y|/2，保持 |y|≤1，傅里叶衰减 (1+|v|)^−2。自由求和的 T≤|v|≤2T 块 B(d) 乘子为 exp(ivΣ_J t)Π_D(−2i sin vt)，d=log(p/q)/L，T=1,2,4,…首块含低频。每 d 格宽 1/L，p 在固定倍窗 [A,√(2e)A]，至多 O(kA/L) 个，给定 p 再沿 G §6 筛 q,N−mpq。归一每格费 ≪k³/(Lφ(m))。格均加变差给 Σ格 sup|B|²/L≤‖B‖₂²+2‖B‖₂‖B′‖₂/L≪(1+T/L)‖B‖₂²。\n先格上 Cauchy，再对 m,J 以 Π_D w_u/φ(m) 作 Cauchy，w_u=1−exp(−4Tt_u)。Plancherel 后两组内部无序，各付 1/(l!n!)，放宽排序与互异。令 A_T=Σ*w_u，J_T=sup_{|v|≤2T}Σ*4sin²(vt_u)/w_u。每块至多 C k³(H^l/l!)√(1+T/L)T^−1.5(A_T J_T)^{n/2}/n!。\nA_T≤log min(T,L)+C。J_T≤2log T+C，因 Tt≤1 用 O(Tt)，其上按倍分，去掉 1/w 的总代价 O(1)。余为 2Σ_{素u≤N}(1−cos(b log u))/u+O(1)，b=2|v|/L。模一 RH 给 log u≤y 的素调和和 log y+C+O(y^−2)。0<b≤1 在 1/b 前用二次界，1<b<L 在 b 前付 4log b+O(1)，其后余弦分部均 O(1)（误差积分 b∫_{max(b,1/b)}^∞y^−2 dy）。b≥L 全付 4log L+O(1)。用 bL≤4T 即得。\nx=log T，y=min(x,log L)，z=(x+y)/2+C，则 √(A_T J_T)≤√2 z，√(1+T/L)T^−1.5≪exp(−1.5z−(x−y)/4)。z 格距至少 (log2)/2，同上 Gamma 积分得 ρ^n。求 l 后 ≪k³ρ^{k−2}exp(H/ρ)≪k⁵ρ^k，证明补强。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-astra-orchestrator",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "接受为 conditional / reviewed。原稿 (1) 对整条 AP 共用的秩价成立，(2)(3) 为连续谱结论。下附审者独立推论，在同一 E 下还可在 (1) 绝对差外乘任意固定 r^k，1≤r<3/(2√2)。不含半径端点，未得逐偶有号固定节省，未在本地复验 Lean。",
+    "reviewed_at": "2027-01-01T18:19:49Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "逐项复核已审 A、G、Q、F。对正锥频带重新计算，独立用 t cot t 正系数递推、Machin 夹 π 和有理区间验六个积分，另对拍 9654 组整数互补拆分、450 组自由符号乘子。审者补充用两素标记、两线性筛与 Plancherel 给变秩真表界。",
+    "evidence_summary": "A §1,3 的 nΓ/L² 条件与此相同，配最小底素得 |g|≤2^(k−1)min t_i，正负部及重幂均可用。G 的 P 差至多 1，固定 H 的尾对全部充分大的 N 一致小。先截再令 H→∞，事后秩价需沿 AP 共用。G 正锥换元的 ds/s 被一次齐次消去。Cauchy 先限有限块，第一因子用 u=log(5T) 右邻格积分为 O((2/3)^k)。第二因子 J≤log(17T²/(1+y²))+π²/6≤2(log(T/(1+y))+4)，双频切片≤2Tdy，乘 T^1.5 T^−4 后，u=4+log(T/(1+y)) 的同一格点积分给 O((4/3)^k(1+y)^−1.5)，开方为 ρ^k。\nQ §7 的 λ=.01·2^(4−k)/(C₀R₀) 使 n=k−4 取等，下个偶数超限。直接用连续孤立子集构造，两号各 ≫λ²(2n log2)^n/(n! n)，又 e log2/2=2^−δ。无须给增长秩合并例外。G 正弦式单轴积得 2 arctan v，换序在两端由 min(v,1+log⁺v)^k/v² 控制（常数依 k）。v=tan t 得 F。归一比 4(k+1)!|I_k|/π^k=(k+1)∫₀¹x^k csc²(πx/2)dx=1+O(k^−2)，故相对失衡与两谱半径正确。设 t=πx/2，t cot t=1−Σb_j x^(2j)，b₁=π²/12，(2j+1)b_j=Σ_{i=1}^{j−1}b_i b_{j−i}。t²csc²t 系数 (2j−1)b_j 全正，x=3/2 总和<12，x≤1 截 65 项尾≤12(4/9)^66。独立区间积分六项均吻合。\n审者补强（沿 E）。逐 N、逐偶 k，a_k⁺+a_k⁻≪k⁵ρ^k。令 L=log N，t_p=log p/L。k>12 log L 以 4^ω≤τ₄ 粗计归一 ≪L⁵2^−k。其余令 Y=exp(L/(8k))，大素为 p≥Y。rad x≤√N 则有 b²|x，b≫N^.25。此类及重复大素总费 ≪L²2^k(N^−.25+1/Y)≪ρ^k。余行小素尺度和≤1/8，总尺度>1/2。\n互补配对只留含最大素 p 的 S，K/L 每对为 (−1)^|S|·|t_S−t_补|/2。若大素同侧，差恒正，小素至少两枚时交错和零，恰一枚 u 时为 t_u，无则≤1。G §6 筛 p,N−mp，乘 L/(σP) 后每 m 付 ≪k²/φ(m)。写 Σ* 为底素 u≤N、幂次 a≥1 的 1/φ(u^a) 加权和。H=Σ*_{u≥Y}1≤log(8k)+C，Σ*t_u≪1，同侧合计 ≪k²(H^{k−1}/(k−1)!+H^{k−2}/(k−2)!)。\n异侧按降序首个不入 S 的大素 q 分组，p,q 间 l 枚 J 强制入选，余 n=k−2−l 枚 D 自由。固定 m=x/(pq),J。用紧支光滑截断乘 |y|/2，保持 |y|≤1，傅里叶衰减 (1+|v|)^−2。自由求和的 T≤|v|≤2T 块 B(d) 乘子为 exp(ivΣ_J t)Π_D(−2i sin vt)，d=log(p/q)/L，T=1,2,4,…首块含低频。每 d 格宽 1/L，p 在固定倍窗 [A,√(2e)A]，至多 O(kA/L) 个，给定 p 再沿 G §6 筛 q,N−mpq。归一每格费 ≪k³/(Lφ(m))。格均加变差给 Σ格 sup|B|²/L≤‖B‖₂²+2‖B‖₂‖B′‖₂/L≪(1+T/L)‖B‖₂²。\n先格上 Cauchy，再对 m,J 以 Π_D w_u/φ(m) 作 Cauchy，w_u=1−exp(−4Tt_u)。Plancherel 后两组内部无序，各付 1/(l!n!)，放宽排序与互异。令 A_T=Σ*w_u，J_T=sup_{|v|≤2T}Σ*4sin²(vt_u)/w_u。每块至多 C k³(H^l/l!)√(1+T/L)T^−1.5(A_T J_T)^{n/2}/n!。\nA_T≤log min(T,L)+C。J_T≤2log T+C，因 Tt≤1 用 O(Tt)，其上按倍分，去掉 1/w 的总代价 O(1)。余为 2Σ_{素u≤N}(1−cos(b log u))/u+O(1)，b=2|v|/L。模一 RH 给 log u≤y 的素调和和 log y+C+O(y^−2)。0<b≤1 在 1/b 前用二次界，1<b<L 在 b 前付 4log b+O(1)，其后余弦分部均 O(1)（误差积分 b∫_{max(b,1/b)}^∞y^−2 dy）。b≥L 全付 4log L+O(1)。用 bL≤4T 即得。\nx=log T，y=min(x,log L)，z=(x+y)/2+C，则 √(A_T J_T)≤√2 z，√(1+T/L)T^−1.5≪exp(−1.5z−(x−y)/4)。z 格距至少 (log2)/2，同上 Gamma 积分得 ρ^n。求 l 后 ≪k³ρ^{k−2}exp(H/ρ)≪k⁵ρ^k，证明补强。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T18:13:18Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s24-ap-signed-spectrum-nacre"
+}

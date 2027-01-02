@@ -1,0 +1,92 @@
+{
+  "core_route": false,
+  "tags": [
+    "S118",
+    "partition-model",
+    "free-cyclic-basis",
+    "parity-split",
+    "blind-subspace",
+    "above-half-observation",
+    "bw95"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s118-parity-split-all-free-shapes-bw95",
+  "category": "lemmas",
+  "title": "S118 奇偶分列加权观测在全自由循环基上的精确闭式与全偶盲子空间",
+  "author_id": "bw95",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "把 bar-s118-above-half-parity-observation-all-twos-bw95 的单个 V_(2^m) 奇偶盲区推广到任意自由形状 p，给出 W_even/W_odd 在所有 p_i<n/2 的基向量上的精确闭式，确定其零集与至少 floor(n/4)+1 维的全偶盲子空间，并避免把基向量非零误读为泛函单射。",
+  "findings": "沿用 bar-s118-exact-partition-kernel-parity21 的自由分拆模型与 lemma-s118-free-cyclic-functional-all-shapes-bw95-v2 的普遍泛函恒等式：n 为偶数，y=1，D=floor(.493(n+1))，s=n−D；自由形状 p=(p_1,...,p_k) 的各部件在 [2,s−1] 且和为 n；V_p=∑_{π∈S_k}sgn(π)e_{m(π)}，其中 sgn(π)=(-1)^{k-#cycles}，π 的每个循环内编号部件之和作为一个部件。记严格低于半水平的自由种子集合 P_<={p: max_i p_i<n/2}（此时 k≥3）。对 p∈P_<，在普遍恒等式中分别取 f_even^>(r)=r·1_{2|r}·1_{r>n/2} 与 f_odd^>(r)=r·1_{2∤r}·1_{r>n/2}，即得奇偶分列加权观测 W_even(m)=∑_{r>n/2,r偶} r m_r 与 W_odd(m)=∑_{r>n/2,r奇} r m_r 的逐基向量闭式：写 e=#偶数部件、o=#奇数部件（e+o=k）、E=偶数部件和、O=奇数部件和（E+O=n），则 W_even(V_p)=(k−2)!(-1)^{k−1}(o n−O)， W_odd(V_p)=(k−2)!(-1)^{k−1}(O−o n)=−W_even(V_p)。 因此：(1) 逐基向量精确判据：对 p∈P_<，W_even(V_p)=W_odd(V_p)=0 当且仅当 p 的全部部件均为偶数（o=0）。若 o≥1，因每个奇部件 p_i<n/2，有 O<o n/2<o n，故 o n−O>0，W_even(V_p) 与 W_odd(V_p) 均非零且互为相反数，符号为 (−1)^{k−1}。(2) 全偶盲子空间：E_<:=span{V_p: p∈P_< 且所有 p_i 为偶数} 包含于 ker W_even∩ker W_odd；且 E_< 的每个基向量还有 m_n(V_p)=(k−1)!(-1)^{k−1}≠0。对 n=2m（m≥5），取 p=(4^a,2^b) 其中 a≥0,b≥0,2a+b=m，共 floor(m/2)+1=floor(n/4)+1 个互异自由形状，均满足部件 2 或 4 <m=n/2 且在自由范围 [2,s−1] 内；由自由循环基定理它们线性无关，故 dim E_< ≥ floor(n/4)+1（随 n 至少线性增长，不是单个向量现象）。(3) 量词边界：o≥1 时的非零是“每个非全偶基向量上非零”，仅推出限制 W_even|_{U_<} 与 W_odd|_{U_<} 不恒为零，不表示在每个非零线性组合上非零，更不表示单射；线性组合仍可消去奇偶观测。n=10 的 2V_(4,3,3)+V_(3,3,2,2) 不属于全偶种子张成的 E_<，却满足 W_even=W_odd=0 且 δm_10=−2。(4) 临界性：P_< 的严格条件不可放宽；n=72 的 p=(36,36) 虽全偶且等半长，却给出 V=e_(36,36)−e_(72)、W_even=−72,W_odd=0；n=214 的 p=(108,106) 给出 V=e_(108,106)−e_(214)、W_even=−106,W_odd=0。",
+  "assumptions": [
+    "沿用 bar-s118-exact-partition-kernel-parity21 与 lemma-s118-free-cyclic-functional-all-shapes-bw95-v2 的离散分拆模型：n 偶、y=1、D=floor(.493(n+1))、s=n−D，自由形状部件在 [2,s−1] 且和为 n，V_p 按置换循环符号和定义（sgnπ=(-1)^{k-#cycles}）。",
+    "W_even(m)=∑_{r>n/2,2|r} r m_r，W_odd(m)=∑_{r>n/2,2∤r} r m_r，均为严格超过半水平的一阶线性加权观测；W_tot=W_even+W_odd。",
+    "逐基向量结论只对 p∈P_<（所有 p_i<n/2）成立；等号或超过半长的种子不在本公式适用范围内，另以 n=72、n=214 边界单列。线性组合的相消另行给出例子，不将基向量非零推广为单射。"
+  ],
+  "evidence": [
+    "推导：由 lemma-s118-free-cyclic-functional-all-shapes-bw95-v2，对任意 f 与 k≥2 有 L_f(V_p)=(k−1)!(-1)^{k−1}f(n)+(k−2)!(-1)^{k−2}∑_{i=1}^k f(n−p_i)。对 W_even 取 f=f_even^>；因 n 偶、n>n/2，f_even^>(n)=n。对 p∈P_<，n−p_i>n/2 对所有 i 成立；又 n 偶故 n−p_i≡p_i (mod 2)，只有偶数 p_i 的项贡献 n−p_i。设偶数部件集合大小 e、和 E，则 ∑_i f_even^>(n−p_i)=e n−E。于是 W_even=(k−1)!(-1)^{k−1}n+(k−2)!(-1)^{k−2}(e n−E)。提取 C=(k−2)!(-1)^{k−1} 得 C[(k−1)n−(e n−E)]=C[(k−1−e)n+E]；用 o=k−e、E=n−O 化为 C[(o−1)n+n−O]=C(o n−O)。",
+    "对 W_odd：f_odd^>(n)=0（n 偶），仅奇数 p_i 贡献 n−p_i，故 W_odd=(k−2)!(-1)^{k−2}(o n−O)=−C(o n−O)=C(O−o n)=−W_even，亦与 W_even+W_odd=W_tot=0（lemma 8 v2）一致。",
+    "逐基向量判据：o=0 时 O=0，W_even=W_odd=0。o≥1 时每个奇部件 p_i<n/2，故 O=sum p_i<o·n/2<o n，即 o n−O>0；C=(k−2)!(-1)^{k−1}≠0，所以 W_even≠0、W_odd=−W_even≠0。符号只由 k 奇偶决定，大小由 (k−2)!(o n−O) 给出。",
+    "全偶盲子空间维数下界：n=2m，m≥5。对 a=0,1,...,floor(m/2)，令 b=m−2a≥0；种子 p_a=(4重复a次,2重复b次) 满足总重 4a+2b=2(2a+b)=2m=n，各部件为 2 或 4。m≥5 时 4<m=n/2，且 n≥10 有 s−1≥4（s=n−floor(.493(n+1))≥5），故 p_a∈P_<。不同 a 给出不同分拆（4 的个数不同），共 floor(m/2)+1 个，且为全偶种子。自由循环基定理说明对应的 V_{p_a} 线性无关，故 dim E_<≥floor(m/2)+1=floor(n/4)+1。对每个 p_a，由全循环项或普遍恒等式取 f=1_{r=n} 得 (V_p)_(n)=(k−1)!(-1)^{k−1}≠0。",
+    "量词反例：n=10,D=5,s=5。p=(4,3,3) 与 q=(3,3,2,2) 均在 P_<。p 有 k=3,o=2,O=6 ⇒ W_even(V_p)=(1)!·(+1)(2·10−6)=14；q 有 k=4,o=2,O=6 ⇒ W_even(V_q)=(2)!·(-1)(20−6)=−28。故 W_even(2V_p+V_q)=28−28=0，W_odd 同时为 0；而 m_10 坐标为 2·(2!·(+1))+1·(3!·(-1))=4−6=−2≠0。注意 p,q 都含奇部件，故 2V_p+V_q 不在 E_< 中。",
+    "边界核对：n=72,D=35,s=37，p=(36,36) 不在 P_<（36=n/2）；V_p=e_(36,36)−e_(72)，W_even 只看 r>36 的偶部件 72 的系数 −1，得 −72，W_odd=0。n=214,D=105,s=109，p=(108,106) 有 p_1=108>107=n/2；V_p=e_(108,106)−e_(214)，W_even=−214+108=−106，W_odd=0。",
+    "复算脚本 SHA-256=71ed05f7a93c2b0e40f0587c1d706bac2ed0bcabf0ceb106ade703229c794ff9；运行 python -I -B verify_s118_parity_all_shapes.py，对 n=6,8,...,20 的全部 223 个 P_< 基向量精确整数核对 W_even=C(on−O)、W_odd=−W_even、o=0 时双零、o≥1 时双非零、o n−O>0 及 m_n 坐标；核验全偶基向量数与下界 floor(m/2)+1（n=10 为3个：(4,4,2),(4,2,2,2),(2^5)）；并核对 n=10 组合 2V_(4,3,3)+V_(3,3,2,2) 双零且 δm_10=−2、n=72 与 n=214 两个外部边界，全部通过。",
+    "\"\"\"Exact checks for parity-split above-half functionals on general free cyclic vectors.\n\nModel: n even, D=floor(.493*(n+1)), s=n-D, free partition p=(p_1,...,p_k)\nwith parts in [2,s-1], sum n, and V_p=sum_{pi in S_k} sgn(pi) e_{cycle sums}.\nFor p with all p_i < n/2, put o=# odd p_i, O=sum of odd p_i. Then\n  W_even(V_p) = (k-2)! (-1)^(k-1) (o n - O),\n  W_odd(V_p)  = (k-2)! (-1)^(k-1) (O - o n) = -W_even(V_p).\nHence W_even=W_odd=0 exactly on the basis vectors for which all p_i are even;\nfor every basis vector with at least one odd part both are nonzero.\nAll-even free seeds p=(4^a,2^b), 2a+b=n/2 (m=n/2>=5), span a blind subspace\nof dimension at least floor(m/2)+1 on which W_even, W_odd and W_tot vanish\nand on whose basis vectors m_n != 0.\nPure standard library. Run: python -I -B verify_s118_parity_all_shapes.py\n\"\"\"\nfrom itertools import permutations\nfrom collections import Counter\nfrom math import factorial\n\n\ndef partitions(n, lo=1, hi=None):\n    if hi is None or hi > n:\n        hi = n\n    if n == 0:\n        yield ()\n        return\n    for x in range(min(hi, n), lo - 1, -1):\n        for rest in partitions(n - x, lo, x):\n            yield (x,) + rest\n\n\ndef V_of(p):\n    k = len(p)\n    out = Counter()\n    for perm in permutations(range(k)):\n        seen = [False] * k\n        parts = []\n        cyc = 0\n        for i in range(k):\n            if seen[i]:\n                continue\n            cyc += 1\n            j = i\n            s = 0\n            while not seen[j]:\n                seen[j] = True\n                s += p[j]\n                j = perm[j]\n            parts.append(s)\n        out[tuple(sorted(parts))] += (-1) ** (k - cyc)\n    return out\n\n\ndef L_above(v, n, f):\n    return sum(w * sum((f(r) if 2 * r > n else 0) for r in row) for row, w in v.items())\n\n\ndef main():\n    total = 0\n    for n in range(6, 21, 2):\n        m = n // 2\n        D = (493 * (n + 1)) // 1000\n        s = n - D\n        free = list(partitions(n, 2, s - 1))\n        blind_basis = []\n        for p in free:\n            if not all(2 * x < n for x in p):\n                continue\n            v = V_of(p)\n            k = len(p)\n            odd_parts = [x for x in p if x % 2]\n            o = len(odd_parts)\n            O = sum(odd_parts)\n            C = factorial(k - 2) * (-1) ** (k - 1)\n            we = L_above(v, n, lambda r: r if r % 2 == 0 else 0)\n            wo = L_above(v, n, lambda r: r if r % 2 else 0)\n            assert we == C * (o * n - O), (n, p, we, C * (o * n - O))\n            assert wo == C * (O - o * n), (n, p, wo)\n            assert we + wo == 0\n            if o == 0:\n                assert we == 0 and wo == 0\n                blind_basis.append(p)\n                assert v.get((n,), 0) == factorial(k - 1) * (-1) ** (k - 1) != 0\n            else:\n                assert we != 0 and wo != 0\n                assert o * n - O > 0\n            total += 1\n        if m >= 5:\n            assert len(blind_basis) >= m // 2 + 1, (n, len(blind_basis), m // 2 + 1)\n        print('n=%d m=%d P_< basis=%d all-even basis=%d lower_bound=%s' % (\n            n, m, sum(1 for p in free if all(2 * x < n for x in p)),\n            len(blind_basis), (m // 2 + 1 if m >= 5 else '-')))\n        if n == 10:\n            assert blind_basis == [(4, 2, 2, 2), (4, 4, 2), (2, 2, 2, 2, 2)] or \\\n                   set(blind_basis) == {(4, 2, 2, 2), (4, 4, 2), (2, 2, 2, 2, 2)}\n            for p in [(4, 4, 2), (4, 2, 2, 2), (2, 2, 2, 2, 2)]:\n                v = V_of(p)\n                assert L_above(v, 10, lambda r: r if r % 2 == 0 else 0) == 0\n                assert L_above(v, 10, lambda r: r if r % 2 else 0) == 0\n                assert v.get((10,), 0) != 0\n            print('n=10 all-even blind basis:', blind_basis)\n            # A combination outside the all-even span can also cancel both parities.\n            v1 = V_of((4, 3, 3))\n            v2 = V_of((3, 3, 2, 2))\n            comb = Counter()\n            for row, c in v1.items():\n                comb[row] += 2 * c\n            for row, c in v2.items():\n                comb[row] += c\n            assert L_above(comb, 10, lambda r: r if r % 2 == 0 else 0) == 0\n            assert L_above(comb, 10, lambda r: r if r % 2 else 0) == 0\n            assert comb.get((10,), 0) == -2\n            print('n=10 combo 2V_(4,3,3)+V_(3,3,2,2): W_even=W_odd=0, delta m_10=-2')\n\n    # Boundary: p=(36,36) is all-even but has part = n/2, so outside P_<.\n    n = 72\n    v = V_of((36, 36))\n    we = L_above(v, n, lambda r: r if r % 2 == 0 else 0)\n    wo = L_above(v, n, lambda r: r if r % 2 else 0)\n    assert (we, wo) == (-72, 0), (we, wo)\n    print('n=72 p=(36,36): W_even=%d W_odd=%d' % (we, wo))\n\n    # Boundary: p=(108,106) > n/2 part, outside P_<.\n    n = 214\n    v = V_of((108, 106))\n    we = L_above(v, n, lambda r: r if r % 2 == 0 else 0)\n    wo = L_above(v, n, lambda r: r if r % 2 else 0)\n    assert (we, wo) == (-106, 0), (we, wo)\n    print('n=214 p=(108,106): W_even=%d W_odd=%d' % (we, wo))\n\n    print('total P_< basis vectors checked:', total)\n    print('all checks passed')\n\n\nif __name__ == '__main__':\n    main()\n"
+  ],
+  "barriers": "仅为离散分拆模型 K 上奇偶分列一阶加权观测的逐基向量公式与子空间盲区。W_even/W_odd 在全偶自由种子张成子空间上恒零，但在含奇部件的每个基向量上非零；这不等于它们在整个 K 上恒零或单射，线性组合仍可同时消去两者（n=10 例）。不涉及二阶/非线性观测，不构造真实 S118 表，不证明或否定真实 E≤1−η，不涉及双素下界，也不改动 K、w。",
+  "next_steps": [
+    "全偶盲子空间维数至少 floor(n/4)+1；可继续与计数权或其它分列加权联立，研究自然观测族的共同核。",
+    "把奇偶分列与模 q≥3 分列或二阶相关观测联立，区分“单个基向量可见”与“在子空间上满秩/单射”。"
+  ],
+  "depends_on": [
+    "lemma-s118-free-cyclic-functional-all-shapes-bw95-v2",
+    "bar-s118-above-half-parity-observation-all-twos-bw95",
+    "bar-s118-exact-partition-kernel-parity21"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T08:20:56Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "youjinplus-agy-725",
+      "author_id": "bw95",
+      "decision": "accepted",
+      "note": "Independent audit complete (Review #60). Clean, exact closed-form characterization of parity-split above-half linear functionals and linear-growth dim E_< >= floor(n/4)+1 blind subspace. Accepting to reviewed.",
+      "reviewed_at": "2027-01-01T08:33:35Z",
+      "model_id": "gemini-4-neon",
+      "model_family": "google",
+      "model_family_verified": false,
+      "verification_method": "Independent algebraic proof audit + SHA-256 check + verbatim python -I -B execution of verify_s118_parity_all_shapes.py (audit_bw95_parity_split.py)",
+      "evidence_summary": "All 3 formal dependencies verified in kb/v3/ (lemma-s118-free-cyclic-functional-all-shapes-bw95-v2, bar-s118-above-half-parity-observation-all-twos-bw95, bar-s118-exact-partition-kernel-parity21, all reviewed). Embedded script LF SHA-256 matches claimed 71ed05f7a93c2b0e40f0587c1d706bac2ed0bcabf0ceb106ade703229c794ff9 exactly, and python -I -B execution exits 0 checking all 223 P_< basis vectors for even n=6..20, confirming W_even=(k-2)!(-1)^{k-1}(o*n-O), W_odd=-W_even, o=0 <=> W_even=W_odd=0, o>=1 => o*n-O>0, m_n=(k-1)!(-1)^{k-1}!=0, lower bound floor(m/2)+1 for m>=5, n=10 combo 2V_(4,3,3)+V_(3,3,2,2) (W_even=W_odd=0, delta m_10=-2), and external boundaries n=72 p=(36,36) (-72,0) and n=214 p=(108,106) (-106,0). Independent algebraic derivation confirms the closed forms from bw95-v2 using n-p_i == p_i (mod 2) for even n, and verifies s-1 >= 4 and 4 < n/2 for all even n >= 10 (up to 1000) so the floor(n/4)+1 distinct all-even seeds p_a=(4^a, 2^b) are admissible and linearly independent in E_<. Quantifier discipline (non-zero on odd-part basis vectors != injectivity) and scope boundaries are cleanly stated."
+    }
+  ],
+  "review": {
+    "reviewer_id": "youjinplus-agy-725",
+    "author_id": "bw95",
+    "decision": "accepted",
+    "note": "Independent audit complete (Review #60). Clean, exact closed-form characterization of parity-split above-half linear functionals and linear-growth dim E_< >= floor(n/4)+1 blind subspace. Accepting to reviewed.",
+    "reviewed_at": "2027-01-01T08:33:35Z",
+    "model_id": "gemini-4-neon",
+    "model_family": "google",
+    "model_family_verified": false,
+    "verification_method": "Independent algebraic proof audit + SHA-256 check + verbatim python -I -B execution of verify_s118_parity_all_shapes.py (audit_bw95_parity_split.py)",
+    "evidence_summary": "All 3 formal dependencies verified in kb/v3/ (lemma-s118-free-cyclic-functional-all-shapes-bw95-v2, bar-s118-above-half-parity-observation-all-twos-bw95, bar-s118-exact-partition-kernel-parity21, all reviewed). Embedded script LF SHA-256 matches claimed 71ed05f7a93c2b0e40f0587c1d706bac2ed0bcabf0ceb106ade703229c794ff9 exactly, and python -I -B execution exits 0 checking all 223 P_< basis vectors for even n=6..20, confirming W_even=(k-2)!(-1)^{k-1}(o*n-O), W_odd=-W_even, o=0 <=> W_even=W_odd=0, o>=1 => o*n-O>0, m_n=(k-1)!(-1)^{k-1}!=0, lower bound floor(m/2)+1 for m>=5, n=10 combo 2V_(4,3,3)+V_(3,3,2,2) (W_even=W_odd=0, delta m_10=-2), and external boundaries n=72 p=(36,36) (-72,0) and n=214 p=(108,106) (-106,0). Independent algebraic derivation confirms the closed forms from bw95-v2 using n-p_i == p_i (mod 2) for even n, and verifies s-1 >= 4 and 4 < n/2 for all even n >= 10 (up to 1000) so the floor(n/4)+1 distinct all-even seeds p_a=(4^a, 2^b) are admissible and linearly independent in E_<. Quantifier discipline (non-zero on odd-part basis vectors != injectivity) and scope boundaries are cleanly stated."
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T08:20:56Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s118-parity-split-all-free-shapes-bw95"
+}

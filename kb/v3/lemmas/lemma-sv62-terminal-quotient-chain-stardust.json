@@ -1,0 +1,98 @@
+{
+  "core_route": false,
+  "tags": [
+    "SV62",
+    "route-positive-factorial-moments",
+    "quotient",
+    "marked-primes",
+    "factorial-moments"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-sv62-terminal-quotient-chain-stardust",
+  "category": "lemmas",
+  "title": "SV62｜标记全链到达真实余素数，全部前缀及可用阶数同时受限",
+  "author_id": "stardustlc666",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "允许长链一直延伸到真实单素终点，取消固定比例起点下预先给定五阶质量和链尾留空的要求，联合处理所有余积阶数。",
+  "findings": "存在 m≤j≤K，按候选倒数概率抽 j 次，以 ≫(m−5)!T₅/A 的概率到达有真素分支的乘积 d_j，且 d_j G_{d_j}≫(m−5)!T₅。全部前缀 d_b 和所有 5≤b+i≤j 的余积比值同时 ≥m−b−i−1/log K，分母有显式正下界。临界时在合格真实行测度下给出概率趋于 1 的联合结论和所有真子因子单素分支的加权总量限制。",
+  "assumptions": [
+    "N 为充分大偶数，L=log N，t=log L，I=(N/3,2N/3)，Ω 计重数，n_j=#{p∈I 素 : Ω(N−p)=j+1}，T₀=Σ n_j/t^j，p_j=n_j/(t^j T₀)。A=S_N |I|/L²，|I|=N/3，S_N=2∏_{p>2}(1−1/(p−1)²)∏_{p|N,p>2}(p−1)/(p−2)，p 表素数。 w_j=n_j/t^j，(j)_r 为下降阶乘，T_r(x)=Σ(j)_r w_j x^j，T_r=T_r(1)，M_r=T_r/T₀。",
+    "沿用第十一轮的 S18、候选素数和真实上筛。固定 0<λ<1，整数 λK≤m≤K，K=min{k:k!≥t(log t)^22}，R=T₆/T₅。假定 R≥m−5。第四至六节另列临界条件。"
+  ],
+  "evidence": [
+    "## 一、从任一固定比例开始，直至真实单素终点\n\n令 $N$ 为充分大偶数，$t=\\log\\log N$，$\\ell=\\log t$，$K=\\min\\{k:k!\\ge t\\ell^{22}\\}$，$A=\\mathfrak S(N)N/(3\\log^2N)$。对中央素数 $N/3<p<2N/3$ 记 $j=\\Omega(N-p)-1$，$T_h=\\sum_p(j)_h/t^j$，$R=T_6/T_5$，$\\nu(p)=(j)_5/(t^j T_5)$，$\\nu_j$ 为层质量。$(j)_h$ 为下降阶乘。用第十一轮降阶稿的候选素数 $\\mathcal P$，满足 $s\\nmid N$ 且 $\\ell^2<\\log\\log s<t-\\ell^2$，记 $S=\\sum_{\\mathcal P}1/s$ 和 $\\pi(s)=1/(Ss)$。用\n$$\nU_i(d)=\\sum_{p:d\\mid N-p}(\\Omega((N-p)/d)-1)_i\\,t^{1-\\Omega((N-p)/d)},\n\\quad\nG_d=\\#\\{p:(N-p)/d\\text{ 为素数}\\}.\n$$\n所有求和、计数均限中央素数。以下标记的乘积为 $N^{o(1)}$，故余积大于 1。\n\n取固定 $0<\\lambda<1$ 和任意整数 $\\lambda K\\le m\\le K$。**只假设 $R\\ge m-5$**。令 $\\epsilon=1/\\log K$，$a_m=1/8$，$a_j=\\epsilon/[8(j-m+1)^3]$ 对 $j>m$。则存在同一 $m\\le j\\le K$，独立按 $\\pi$ 抽 $j$ 次时，以至少\n$$\nc\\,(m-5)!\\,T_5/A \\tag{1}\n$$\n的概率，抽到的素数互异，终点 $d_j$ 有 **$d_jG_{d_j}\\ge c(m-5)!\\,T_5$**。其中 $c>0$ 为充分小的常数，$d_b$ 表示前 $b$ 项的乘积，$d_0=1$。同一事件上，**所有** $0\\le b\\le j$、$i\\ge0$、$5\\le n=b+i\\le j$ 同时有\n$$\n\\frac{d_b U_i(d_b)}{T_5}\\ge (t/S)^b\\,a_j\\frac{(j-5)!}{(j-n)!}>0,\\qquad\n\\frac{U_{i+1}(d_b)}{U_i(d_b)}\\ge m-n-\\epsilon. \\tag{2}\n$$\n这里无须预先假定原权矩有特殊下界，也不需要 $K-j\\to\\infty$。若 $m$ 与 $K$ 成比例但远离 $K$，(1) 可能很小。它并非第十一轮较短前缀的熵界在所有参数上的数值改进。",
+    "## 二、正负两侧分别计算首次失败\n\n称一行合格，若删去一个最大素因子后余下的素因子互异且全在 $\\mathcal P$。沿用已评降阶稿的实际覆盖、逐乘积容量和第九轮低层强制人数。具体而言 $T_5\\gg A/t$，\n$$\n\\sum_{j>K} j\\nu_j\\ll K^{-15},\\qquad\n\\sum_{j=m}^K j\\,\\nu(\\text{第 }j\\text{ 层不合格})\n\\ll \\ell^2\\sum_{j\\ge m}(j+1)^{10}/j!=o(K^{-15}).\n$$\n后一式由删去一个候选段外因子或一对重复素因子得到。取 $H=\\lceil\\ell\\rceil$，第六轮逐层上界给 $\\nu_j\\ll (A/T_5)/(j-5)!$ 对 $5\\le j\\le H$ 一致成立；S18 的尾界是 $\\sum_p(H/t)^j\\ll A(1+H)^2e^H$。对至多 $K$ 个候选素数之积 $d$，有 $dG_d\\ll A$。\n\n对互异前缀，记\n$$\nV_b(k)=\\frac{S^b d_b}{(k)_b}\n\\sum_{\\substack{p\\text{ 在第 }k\\text{ 层}\\\\d_b\\mid N-p}}\\nu(p),\n$$\n对 $k<\\max(b,5)$ 或重复前缀取零。$F_b^k$ 为 $V_b(k)$ 限制到合格行的部分。$k\\le H$ 时一行最多含 $k$ 个不同候选素数，否则其乘积小于 $N/3$。在 $b<k$ 时，每行至多可接 $k-b$ 个新因子，按 $\\pi$ 积分会消去新因子的 $Ss$，故 $V_b(k)$ 随 $b$ 是非负超鞅，$b=k$ 后置零。$F_b^k$ 在 $0\\le b\\le k\\le H$ 是鞅，等于在合格行上按 $\\nu$ 取样并把 $k$ 个小因子均匀排列后所得的未归一化前缀密度。特别\n$$\nF_j^j=\\frac{d_j G_{d_j}}{T_5}\\frac{(S/t)^j}{(j-5)!}\\quad(5\\le j\\le K), \\tag{3}\n$$\n因余素数必为唯一最大因子。式 (3) 限互异组。\n\n令 $w_j=j-m+\\epsilon$。在 $0\\le b\\le m$，设\n$$\nP_b=\\sum_{j=m}^{K}w_j F_b^j,\\qquad\nD_b=\\sum_{k=5}^{m-1}(-w_k)V_b(k).\n$$\n$P$ 是鞅，$D$ 是超鞅。由 $\\mathbb E_\\nu j=R+5$ 与舍去行的估计，$P_0-D_0\\ge\\epsilon-o(\\epsilon)$。对高层合格行的排列赋测度 $w_j\\,d\\nu$，若首次出现 $D_b>P_b$ 就舍去。将互斥首次失败前缀上的 $P_b$ 对参考概率积分求和，至多是相应 $D_b$ 的积分和，故至多 $D_0$。这是在有限树上逐步用条件不等式，不损失链长。\n\n再在每层 $j\\ge m$ 舍去首次有 $F_b^j<a_j$ 的排列，检查至 $b=j$。这一损失在第 $j$ 层至多 $w_j a_j$。总损失至多\n$$\n\\sum_{j=m}^K w_j a_j\\le\\frac{\\epsilon}{8}\\left(1+\\sum_{d\\ge1}(1+d)^{-2}\\right)<\\epsilon/4 .\n$$\n故剩余加权质量至少 $\\epsilon/2$。令 $E_j$ 为第 $j$ 层所有通过条件的互异排列。由 (3) 和 $dG_d\\ll A$，\n$$\n\\frac{\\epsilon}{2}\\le \\sum_{j=m}^K w_j\\int_{E_j} F_j^j\\,d\\pi^j\n\\ll \\frac A{T_5}\\max_{m\\le j\\le K}\\pi^j(E_j)\n\\sum_{j=m}^K\\frac{w_j}{(j-5)!}.\n$$\n末和至多 $(\\epsilon+O(1/m))/(m-5)!$，因后续各项的阶乘比至多 $(m-4)^{m-j}$。这给 (1)，没有因选层再损失 $K$ 的幂。由 (3) 和 $F_j^j\\ge a_j$ 即得终点下界，因为 $(j-5)!\\,a_j\\gg(m-5)!$。当 $j>m$，这用到 $\\epsilon m\\to\\infty$。",
+    "## 三、同一条链上的全部余积阶数\n\n给定 $n=b+i\\ge5$，置 $C_n(k)=(k-5)!/(k-n)!$ 对 $k\\ge n$，对 $5\\le k<n$ 置零。它非负且随 $k$ 非减。逐行有\n$$\n\\frac{(S/t)^b d_b}{T_5}U_i(d_b)=\\sum_{k\\ge5} C_n(k)V_b(k). \\tag{4}\n$$\n左边换成 $U_{i+1}$ 时右边各项乘 $k-n$。在 $k<5$ 层无法产生非零贡献，因为 $d_b\\mid N-p$ 时 $k\\ge b$ 且 $k-b<i$。由 $V_b(j)\\ge F_b^j\\ge a_j$ 得 (2) 的第一式。\n\n当 $b\\le m$，由首次失败条件有 $\\sum_{k\\ge5}(k-m+\\epsilon)V_b(k)\\ge P_b-D_b\\ge0$。当 $b>m$，所有非零项均有 $k\\ge b$，故也成立。乘非减因子 $C_n(k)$ 后该和仍非负，因可在负项上以 $C_n(m)$ 代替作下界，在正项上同样作下界。由 (4) 得 (2) 的第二式。这一步在同一事件上给所有阶数，无须对阶数再取并集。",
+    "## 四、临界情形下几乎全部排列和所有非终端子乘积\n\n另设 $T_5\\gg AK^2/t$，$J=K-20$，$R\\ge J-5-o(1)$。令 $\\tau=A/((J-5)!T_5)$。则 $\\tau\\ll K(K/\\ell)^{22}=o(K)$。第 $J$ 层合格质量 $q_J$ 满足 $q_J=1-o(1)$。从该层合格行按 $\\nu/q_J$ 取样，均匀排列小素因子，记终点 $d=d_J$。对任意 $\\eta\\to0^+$，以概率 $1-o(1)$ 同时有\n\n- 对每个 $0\\le b\\le J$、$5\\le n=b+i\\le J$、$i\\ge0$，(2) 成立，其中把 $j,m$ 都换成 $J$，$a_j$ 换成 $\\eta$，$\\epsilon$ 换成某个一致的 $o(1)$。特别 $dG_d\\ge\\eta A/\\tau$。\n- 令 $\\rho_f=fG_f/A$。该乘积的**所有**真子因子满足联合界\n$$\n\\sum_{\\substack{f\\mid d,\\ f<d\\\\k=\\Omega(f)\\ge5}}\n (J-k)!\\frac{(k)_5}{(J)_5}\\frac{\\rho_f}{\\rho_d}=o(1). \\tag{5}\n$$\n  此处只对 $k\\ge5$ 声明。甚至省掉式中的全部阶乘权，和仍为 $o(1)$。\n- 令 $B_f$ 为使 $(N-p)/f$ 是两个不同素数之积且两者均 $\\ge N^{.094812}$ 的中央素数人数。则每个 $f\\mid d$ 且 $5\\le\\Omega(f)<J$ 同时有 $fB_f/A\\ge .3851013-o(1)$。\n\n例如取 $\\eta=1/\\log K$。由 (3)，上述全链事件在参考测度 $\\pi^J$ 下概率至少 $c/\\tau$。这里抽样测度须区分，$1-o(1)$ 是按合格真实行给出的概率。等价地，除掉合格行中 $o(1)$ 比例后，每行至少 $1-o(1)$ 比例的排列都成功，此点由 Markov 得到。\n\n证明如下。逐层容量给出\n$$\n\\sum_{d\\ge1}d\\nu_{J+d}\\ll \\tau/J+o(1)=o(1),\n$$\n对 $J+d\\le H$ 用阶乘比的几何和，更高尾用 S18。由均值假设，$\\sum_{k<J}(J-k)\\nu_k=o(1)$，结合候选覆盖即得 $q_J=1-o(1)$。现在仅取本层的鞅 $F_b^J$，亏损超鞅取 $\\sum_{k<J}(J-k)V_b(k)$，初值为 $o(1)$。首次亏损超过 $o(1)F_b^J$ 的概率为 $o(1)$，其中系数可取初值的平方根加 $1/K$。首次 $F_b^J<\\eta$ 的概率至多 $\\eta/q_J$。第三节的换权即给第一项。\n\n对 (5)，写 $h=J-k$。在 $\\nu$ 上积分时 $G_d$ 与分母相消，每个 $f$ 的候选倍数的倒数和至多 $S^h/(fh!)$，故固定 $h$ 的积分至多\n$$\n\\frac{(J)_5 A}{T_5t^J}\\frac{h!(k)_5}{(J)_5}\\frac{S^h}{h!}\n\\sum_{\\Omega(f)=k,\\ f\\text{ 为互异候选之积}}\\frac{\\rho_f}f\n\\le (S/t)^h\\nu_k.\n$$\n末步因 $G_f$ 的行均在第 $k$ 层且计数互斥。对 $h$ 求和即为 $o(1)$，用 Markov。因 $(J)_5/(J-h)_5\\le\\binom{h+5}5$，而 $h!/\\binom{h+5}5$ 有绝对正下界，故可去权。这里把删除界的全部深度一起求和，没有再除以 $(h+1)^3$。\n\n最后用已评全坐标素数网格稿第二节的标记正缺额。使 $\\rho_f+fB_f/A<.3851013-1/t$ 的坏候选乘积的倒数和 $\\ll t/(\\log N)^6$。其任一倍数落在第 $J$ 层合格行上的 $\\nu$ 总质量至多常数乘\n$$\n\\frac{(J)_5 A}{T_5t^J}\\sum_{f\\text{ 坏}}\\frac{S^{J-\\Omega(f)}}{f(J-\\Omega(f))!}=o(1),\n$$\n只取 $\\Omega(f)\\le J$。因 $\\rho_d\\ll1$，用 (5) 可知所有所列 $\\rho_f=o(1)$，即得第三项。",
+    "## 五、同一条链上的相对渐近\n\n仍在第四节临界假设下。给定整数 $1\\le W\\le J-5$，$\\tau/(W+1)=o(1)$。例如 $W=\\lceil K/(\\log K)^{10}\\rceil$ 可用。以该节真实行概率 $1-o(1)$，对所有 $0\\le b\\le J$、$i\\ge0$、$5\\le n=b+i\\le J-W$ 一致有\n$$\n\\frac{(S/t)^b d_b U_i(d_b)}{T_5}\n=(1+o(1))\\frac{(J-5)!}{(J-n)!} F_b^J,\\qquad\n\\frac{U_{i+1}(d_b)}{U_i(d_b)}=J-n+o(1). \\tag{6}\n$$\n特别，在同一前缀上，归一化后各阶余积矩共同依赖一个实测量 $F_b^J$。其值不必趋于 1。\n\n设 $n_*=J-W$。在 (4) 中除以 $C_n(J)$。对 $k<J$，系数比至多 1，故第四节的亏损超鞅同时控制这些项的总质量及绝对一阶偏移。对 $k>J$，系数比随 $n$ 非减，取 $n=n_*$ 作上界。在 $J<k\\le H$ 仍用 $V_b(k)$；对 $k>H$ 改用 $\\widetilde V_b(k)$，即把定义中的 $(k)_b$ 换成 $(k+1)_b$。行中最多有 $k+1$ 个候选因子，故它也是超鞅，且 $V_b(k)\\le 2\\widetilde V_b(k)$，因 $b\\le J=o(H)$。于是高侧质量和一阶偏移都由同一个非负超鞅控制，初值至多\n$$\n2\\sum_{k>J}(1+k-J)\\frac{C_{n_*}(k)}{C_{n_*}(J)}\\nu_k\n\\ll \\tau\\sum_{d\\ge1}(1+d)\\frac{W!}{(W+d)!}+o(1)=o(1).\n$$\n此处 $J<k\\le H$ 用逐层容量。$k>H$ 项至多常数乘\n$$\n(A/T_5)(1+H)^2e^H\\sup_{k>H} k^{J+1}H^{-k}=o(1)\n$$\n因为 $J=o(H)$ 且 $A/T_5\\ll t$。第 $J$ 层自身的非合格部分是另一个初值 $o(1)$ 的非负超鞅 $V_b(J)-F_b^J$，由逐行计数成立。将所有误差的控制超鞅相加，照第四节在首次超过 $o(1)F_b^J$ 时停止，就得到 (6)。\n\n这些都是关于真实素分支的必要条件。没有论证存在满足高比值假设的偶数序列，也未在所有中心排除该结构。有限测试只验证停止、非减换权、删除求和和阶乘比等代数步骤。",
+    "## 六、另一个不预设五阶质量的临界点\n\n若只假设 $R\\ge K-24-o(1)$，第四、五节的结论同样成立，这次取 $J=K-19$，$\\tau=A/((J-5)!T_5)$。确实低层互斥计数给 $\\nu_5+\\nu_6\\gg A/(tT_5)$，由 $\\sum_{j>K}j\\nu_j=o(1)$ 和均值假设得到 $\\sum_j(K-j)_+\\nu_j\\le19+o(1)$，故 $T_5\\gg AK/t$。于是 $\\tau\\ll t/[K(K-24)!]\\ll K(K/\\ell)^{22}=o(K)$，这一界正是第四节控制上侧偏移和第五节选择 $W$ 所需的界。下侧仍有 $R\\ge J-5-o(1)$。其余证明不变，特别 $W=\\lceil K/(\\log K)^{10}\\rceil$ 仍适用。这里也是条件性的临界排除检验。",
+    "前缀比较 7294 项、强行提高一层检出 4151 项、272 个停止点、55 项删除修正、1368 项系数比值和 1224 项反向单调性反测。未验证真实中心上假设可达。",
+    "\"\"\"Rational checks on abstract rows. No asymptotic assertions.\"\"\"\nfrom fractions import Fraction as F\nfrom itertools import combinations\nfrom math import factorial as fac, perm\nfrom collections import defaultdict\nassert __debug__\n\ndef masks(n,k):\n    for I in combinations(range(n),k):\n        yield sum(1<<r for r in I)\n\ndef cone(k,n):\n    return perm(k-5,n-5)\n\ndef tree(seed,m,n=8,K=8):\n    eps=F(1,4)\n    wt=lambda j:j-m+eps\n    a=lambda j:F(1,8) if j==m else eps/(8*(j-m+1)**3)\n    rows=[]\n    for k in range(5,K+1):\n        for mask in masks(n,k):\n            val=(mask*7+seed*23+k*9)%31\n            weight=1+val*val\n            if k>=m:weight*=seed+1\n            if k==K:weight*=seed+1\n            rows.append((mask,k,F(weight),True))\n            if mask%3==1:\n                rows.append((mask&(mask-1),k,F(weight,5),False))\n    total=sum(w for _,_,w,_ in rows)\n    rows=[(s,k,w/total,good) for s,k,w,good in rows]\n    vals={};P={};D={};neg=0\n    for b in range(K+1):\n        for mask in masks(n,b):\n            v=[F(0)]*(K+1);f=v.copy();rr=[]\n            for s,k,w,good in rows:\n                if mask&s!=mask:continue\n                rr.append((k,w))\n                x=w/perm(k,b)\n                v[k]+=x\n                if good:f[k]+=x\n            vals[mask]=(v,f,rr)\n            P[mask]=sum(wt(k)*f[k] for k in range(m,K+1))\n            D[mask]=sum(-wt(k)*v[k] for k in range(5,m))\n    alive={0:1};fail=F(0);surv=F(0);tests=0;stops=0\n    for j in range(m,K+1):\n        alive={0:1};small=F(0)\n        for b in range(j+1):\n            nxt=defaultdict(int)\n            for mask,mul in alive.items():\n                v,f,rr=vals[mask]\n                kids=[mask|(1<<i) for i in range(n) if not mask&(1<<i)]\n                if b<j:\n                    assert sum(vals[z][1][j] for z in kids)==f[j]\n                if b<m:\n                    assert sum(P[z] for z in kids)==P[mask]\n                    assert sum(D[z] for z in kids)<=D[mask]\n                if b<=m and D[mask]>P[mask]:\n                    fail+=mul*wt(j)*f[j]\n                    stops+=f[j]>0\n                    continue\n                if n**b*f[j]<a(j):\n                    small+=mul*f[j]\n                    continue\n                for r in range(max(5,b),j+1):\n                    i=r-b\n                    raw=sum(w*perm(k-b,i)/perm(k,5) for k,w in rr)\n                    rhs=sum(cone(k,r)*v[k] for k in range(5,K+1))\n                    upper=sum(w*perm(k-b,i+1)/perm(k,5) for k,w in rr)\n                    assert raw==rhs and n**b*raw>=a(j)*cone(j,r)>0\n                    assert upper==sum((k-r)*cone(k,r)*v[k] for k in range(5,K+1))\n                    assert upper>=raw*(m-r-eps)\n                    neg+=upper<raw*(m-r+1)\n                    tests+=1\n                if b==j:\n                    surv+=mul*wt(j)*f[j]\n                else:\n                    for z in kids:nxt[z]+=mul\n            alive=nxt\n        assert small<=a(j)\n    assert fail<=D[0]\n    assert surv>=P[0]-D[0]-sum(wt(j)*a(j) for j in range(m,K+1))\n    return tests,neg,stops,int(P[0]>D[0]+eps/4)\n\ndef deletion(n,J):\n    # Uniform reference on n letters. Full and deleted sets have different weights.\n    w=lambda mask:1+(mask*7+J)%17\n    sums=[F(0)]*J\n    for d in masks(n,J):\n        for k in range(5,J):\n            h=J-k\n            c=sum(w(f) for f in masks(n,k) if d&f==f)\n            sums[k]+=F(w(d)*perm(J,5),n**J)*F(fac(h)*perm(k,5),perm(J,5))*F(c,w(d))\n    bad=0\n    for k in range(5,J):\n        base=F(perm(k,5)*sum(w(f) for f in masks(n,k)),n**k)\n        assert sums[k]==base*F(perm(n-k,J-k),n**(J-k))<=base\n        bad+=sums[k]!=base\n    return bad\n\ndef ratios():\n    total=bad=0\n    for J in range(6,22):\n        for n in range(5,J+1):\n            for k in range(J+1,J+10):\n                r=F(cone(k,n),cone(J,n))\n                assert r*F(fac(J-5),fac(k-5))==F(fac(J-n),fac(k-n))\n                if n<J:\n                    assert r<=F(cone(k,n+1),cone(J,n+1))\n                    bad+=r<F(cone(k,n+1),cone(J,n+1))\n                total+=1\n    return total,bad\n\nchecks=[tree(seed,m) for m in (6,7) for seed in (0,1,4,9)]\ncounts=[sum(c) for c in zip(*checks)]\nprint('prefix comparisons, stronger claim rejected, stops, positive margins',counts)\nd=sum(deletion(n,J) for n in range(7,12) for J in range(6,n+1))\nprint('deletion checks and omitted distinctness corrections rejected',d)\nr=ratios()\nprint('coefficient ratios and reversed monotonicity rejected',r)\nassert all(counts) and d and all(r)\nprint('all finite controls passed')"
+  ],
+  "barriers": "必要条件。终点事件的调和概率可能很小，未排除真实中心满足该结构。",
+  "next_steps": [
+    "探索单素终点和真子因子二素分支的实际交叠，检验所有前缀同时满足这些估计的代价。"
+  ],
+  "depends_on": [
+    "lemma-s18-sv62-effective-support-stardust",
+    "lemma-sv62-typical-mark-entropy-stardust",
+    "lemma-sv62-long-prefix-quotient-stardust",
+    "lemma-sv62-all-coordinate-prime-grid-stardust",
+    "lemma-sv62-triple-credit-factorial-ratios-stardust",
+    "lemma-sv62-factorial-inverse-sixth-stardust"
+  ],
+  "derived_from": [
+    "lemma-s18-sv62-effective-support-stardust",
+    "lemma-sv62-typical-mark-entropy-stardust",
+    "lemma-sv62-long-prefix-quotient-stardust",
+    "lemma-sv62-all-coordinate-prime-grid-stardust",
+    "lemma-sv62-triple-credit-factorial-ratios-stardust",
+    "lemma-sv62-factorial-inverse-sixth-stardust"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T16:42:32Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "stardustlc666",
+      "decision": "accepted",
+      "note": "条件收录。R≥m−5 且固定 λK≤m≤K；临界近 1 概率只针对合格真行及其随机排列，独立候选下限仅 ≫1/τ。",
+      "reviewed_at": "2026-12-31T17:02:56Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "核阶乘恒等式及首停损失，区分抽样测度和统一阶数。",
+      "evidence_summary": "(k)_b(k−b)_i=(k)_5(k−5)!/(k−b−i)!，同一终端 m≤j≤K 支持 5≤b+i≤j；相对降阶须 b+i≤J−W 且 τ/(W+1)=o(1)。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "stardustlc666",
+    "decision": "accepted",
+    "note": "条件收录。R≥m−5 且固定 λK≤m≤K；临界近 1 概率只针对合格真行及其随机排列，独立候选下限仅 ≫1/τ。",
+    "reviewed_at": "2026-12-31T17:02:56Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "核阶乘恒等式及首停损失，区分抽样测度和统一阶数。",
+    "evidence_summary": "(k)_b(k−b)_i=(k)_5(k−5)!/(k−b−i)!，同一终端 m≤j≤K 支持 5≤b+i≤j；相对降阶须 b+i≤J−W 且 τ/(W+1)=o(1)。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T16:42:32Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-sv62-terminal-quotient-chain-stardust"
+}

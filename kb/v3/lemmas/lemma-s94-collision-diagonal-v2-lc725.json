@@ -1,0 +1,100 @@
+{
+  "core_route": false,
+  "tags": [
+    "S94",
+    "PC01",
+    "diagonal",
+    "partial"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s94-collision-diagonal-v2-lc725",
+  "category": "lemmas",
+  "title": "S94 | Exact same-sign degree repair cost and short-range discrepancy (v2)",
+  "author_id": "lc725-verify31",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "Determine the least possible degree error of a same-sign simple table on the true moving box, and isolate the signed energy still needed for the square-root threshold.",
+  "findings": "For every sufficiently large even N, the minimum aggregate absolute degree error of a simple same-sign table is exactly |B_N|; it can be attained while keeping all row degrees. This makes the requested deterministic implication sharp. The local signed energy and short-distance estimate do not control cancellation across distinct blocks. Revision: the 1/R saving is derived inside balanced row groups via (94.7a)-(94.8), not from the global bound. Explicit moving-window Parseval in section 5.",
+  "assumptions": [
+    "PC01 box: L=log N, D=floor(N^(1/3)), E=floor(N/(8D)), H=floor(D/L²), K=floor(E/L²). D≤d<D+H, (d,N)=1, E≤e<E+K. P is the true incidence matrix, P_de=1 iff N−de is prime. M=sum P.",
+    "N even. The signed product coefficient is now denoted by a_N(n), distinct from the positive weight w_d."
+  ],
+  "evidence": [
+    "# S94 — Exact degree distance and grouped signed energy",
+    "## 1. Definitions, intermediate conjecture and opponent\n\nFor a sufficiently large even integer \\(N\\), define\n\\[\nL=\\log N,\\quad \\rho=\\varphi(N)/N,\\quad\nD=\\lfloor N^{1/3}\\rfloor,\\quad E=\\lfloor N/(8D)\\rfloor,\n\\quad H=\\lfloor D/L^2\\rfloor,\\quad K=\\lfloor E/L^2\\rfloor.\n\\]\n\n**Definition 1.** The row and column sets are\n\\[\n\\mathcal D=\\{D\\le d<D+H:(d,N)=1\\},\\qquad\n\\mathcal E=\\{E\\le e<E+K\\},\n\\]\nwith integer coordinates. Put\n\\[\nP_{de}=1_{\\mathbb P}(N-de),\\quad\nr_d=\\sum_eP_{de},\\quad c_e=\\sum_dP_{de},\\quad M_N=\\sum_dr_d.\n\\]\nWith \\(\\lambda(n)=(-1)^{\\Omega(n)}\\), define\n\\[\nB_N=\\sum_d\\lambda(d)r_d-\\sum_e\\lambda(e)c_e,\n\\qquad\nC_N^{\\rm opp}=\\sum_{d,e}P_{de}1_{\\lambda(d)\\ne\\lambda(e)}.\n\\]\n\n**Falsifiable intermediate conjecture.** Some fixed \\(c>0\\) satisfies, for all sufficiently large \\(X\\),\n\\[\n\\sum_{\\substack{X\\le N<2X\\\\2\\mid N}}\n\\min(1,B_N^2/M_N)\\ge cX.\n\\tag{94.1}\n\\]\nThis implies the requested positive-density assertion by choosing a sufficiently small fixed threshold.\n\n**Strongest degree opponent.** At each center independently, preserve every true row degree while redistributing column degrees in a simple same-sign table. Section 3 proves that this opponent attains the minimum possible total degree error.\n\nThe analytic opponent is cancellation between separated blocks of signed cells. Section 4 controls nearby products within row groups. The global cancellation problem remains open.",
+    "## 2. Arithmetic inputs\n\nWe have \\(DE=N/8+O(D)\\), \\(HK\\asymp N/L^4\\), and throughout the box\n\\[\nN-de=(7/8+O(L^{-2}))N.\n\\]\nEvery genuine hit consequently has both coordinates coprime to \\(N\\).\n\nMaximal Bombieri–Vinogradov applied to the row progressions gives\n\\[\nM_N\\asymp\\frac KL\\sum_{d\\in\\mathcal D}\\frac d{\\varphi(d)}\n\\asymp\\frac{\\rho HK}{L}\n\\asymp\\frac{N\\rho}{L^5}.\n\\tag{94.2}\n\\]\nIndeed the progression modulus is \\(d\\ll N^{1/3}\\), its interval length is \\(dK+O(d)\\), and arbitrary logarithmic savings absorb the interval and row-window losses.\n\nFor \\(j=1,2\\),\n\\[\n\\sum_{d\\in\\mathcal D}\\left(\\frac d{\\varphi(d)}\\right)^j\n\\ll\\rho H.\n\\tag{94.3}\n\\]\nExpand the summand as \\(\\sum_{k\\mid d}g_j(k)\\), with squarefree-supported multiplicative coefficients \\(g_j(p)=O_j(1/p)\\). Inclusion-exclusion against \\(N\\) bounds the main term by\n\\(\\rho H\\sum_k g_j(k)/k\\ll\\rho H\\), with error\n\\(O(\\tau(N)L^{O(1)})=o(\\rho H)\\).\nAlso \\(|\\mathcal D|=\\rho H+O(\\tau(N))\\), giving the required lower bound.\n\nSee [Bombieri, *On the large sieve*](https://doi.org/10.1112/S0025579300005313).",
+    "## 3. Exact same-sign degree distance\n\nWrite\n\\[\nR_\\pm=\\sum_{\\lambda(d)=\\pm1}r_d,\\qquad\nC_\\pm=\\sum_{\\lambda(e)=\\pm1}c_e.\n\\]\nThen \\(B_N=2(R_+-C_+)\\).\n\nEvery same-sign table with margins \\(r',c'\\) has zero signed margin discrepancy. The triangle inequality gives\n\\[\n\\boxed{\\|r-r'\\|_1+\\|c-c'\\|_1\\ge |B_N|.}\n\\tag{94.4}\n\\]\nEach opposite-sign genuine cell contributes \\(2\\) or \\(-2\\), so\n\\[\n\\boxed{C_N^{\\rm opp}\\ge |B_N|/2.}\n\\tag{94.5}\n\\]\n\nThe eligible rows and coprime columns of each sign number respectively\n\\[\n(1/2+o(1))\\rho H,\\qquad(1/2+o(1))\\rho K.\n\\]\nTo verify this, use [Davenport's cancellation theorem](https://doi.org/10.1093/qmath/os-8.1.313) and\n\\(\\lambda(n)=\\sum_{a^2b=n}\\mu(b)\\).\nSplitting the square-divisor sum at an arbitrarily large fixed logarithmic power gives arbitrary logarithmic savings for the Liouville partial sums. In the coprimality expansion truncate divisors of \\(N\\) at \\(N^{.01}\\). The larger divisors cost at most\n\\(\\tau(N)(HN^{-.01}+1)\\) on the row side, and analogously for columns. The retained reciprocal divisor sum is \\(O(\\log L)\\).\n\nBombieri–Vinogradov on each row-sign subset now gives \\(R_\\pm\\gg M_N\\).\n\nBy [Montgomery–Vaughan's Brun–Titchmarsh inequality](https://doi.org/10.1112/S0025579300004708), the maximal degrees satisfy\n\\[\n\\Delta_r\\ll K\\log L/L,\\qquad\n\\Delta_c\\ll H\\log L/L.\n\\]\nKeep every row degree fixed. In each sign class decrease column degrees monotonically if their total exceeds \\(R_\\pm\\). Otherwise distribute the missing units as evenly as possible among eligible columns of that sign. The new maximum satisfies\n\\[\n\\Delta'_c\\ll\\Delta_c+M_N/(\\rho K)+1.\n\\]\nConsequently \\(\\Delta_r\\Delta'_c=o(M_N)\\).\n\nTwo nonnegative integer degree sequences of common total \\(T\\) and maxima \\(a,b\\) admit a simple bipartite realization whenever \\(ab\\le T\\). Indeed, for \\(k\\le b\\),\n\\[\n\\sum_j\\min(k,c'_j)\\ge kT/b\\ge ka\n\\ge\\sum_{j\\le k}r_j^\\downarrow.\n\\]\nFor \\(k>b\\) the left side is \\(T\\). These are the [Gale–Ryser inequalities](https://doi.org/10.4153/CJM-1957-044-3).\n\nApply this criterion independently to the two sign classes. The resulting error is\n\\[\n|R_+-C_+|+|R_--C_-|=|B_N|.\n\\]\nTherefore\n\\[\n\\boxed{\n\\min_{\\substack{\\text{simple same-sign tables}\\\\r'=r}}\n\\|c-c'\\|_1\n=\n\\min_{\\text{simple same-sign tables}}\n(\\|r-r'\\|_1+\\|c-c'\\|_1)\n=|B_N|.\n}\n\\tag{94.6}\n\\]",
+    "## 4. Short shifts and grouped energy\n\n**Definition 2.** Put \\(Y=N/L^2\\) and define the signed cell coefficient and positive row weight by\n\\[\ns_{de}=\\lambda(d)-\\lambda(e),\\qquad\nw_d=\\frac1d\\left(\\frac d{\\varphi(d)}\\right)^2.\n\\]\nFor \\(G\\subseteq\\mathcal D\\), write \\(W(G)=\\sum_{d\\in G}w_d\\). Define the signed product coefficient\n\\[\na_N(n)=\\sum_{\\substack{d\\in\\mathcal D,\\ e\\in\\mathcal E\\\\de=n}}s_{de}.\n\\]\n\n**Definition 3.** Let \\(\\mathcal G\\) partition \\(\\mathcal D\\) into \\(R\\) nonempty groups. Let \\(\\mathcal I\\) partition the integer interval\n\\[\n[DE,(D+H-1)(E+K-1)]\n\\]\ninto disjoint integer segments of diameter at most \\(Z\\), where \\(1\\le Z\\le N\\). Set\n\\[\nS_{G,I}=\\sum_{\\substack{d\\in G,\\ e\\in\\mathcal E\\\\de\\in I}}\ns_{de}P_{de},\\qquad\n\\mathscr E=\\sum_{G\\in\\mathcal G}\\sum_{I\\in\\mathcal I}S_{G,I}^2.\n\\]\nEvery hit is counted individually, including different cells with equal product.\n\n### 4.1. Distinct products with prescribed rows\n\nFix \\(d,d'\\in\\mathcal D\\), and write \\(g=(d,d')\\), \\(q=[d,d']\\). A nonzero difference \\(h=d'e'-de\\) requires \\(g\\mid h\\). When compatible, the first product occupies one residue class modulo \\(q\\) inside an interval of length \\(O(Y)\\).\n\nEnlarge to an interval of comparable length \\(Y\\). Since \\(q\\ll N^{2/3}\\), its progression length is \\(\\gg N^{1/3}/L^2\\). The standard dimension-two upper-bound sieve for the two prime outputs gives\n\\[\n\\ll\\frac{Y}{qL^2}\n\\left(\\frac q{\\varphi(q)}\\right)^2\n\\left(\\frac{|h|}{\\varphi(|h|)}\\right)^2.\n\\]\nIndeed, outside primes dividing \\(qh\\) the two forms exclude two residues. The displayed factors dominate the remaining local corrections. A progression with a fixed prime divisor of either output cannot contribute genuine hits of the required size.\n\nFor \\(Z\\ge g\\), submultiplicativity of \\(n/\\varphi(n)\\) and the divisor expansion used in (94.3) give\n\\[\n\\sum_{\\substack{1\\le h\\le Z\\\\g\\mid h}}\n\\left(\\frac h{\\varphi(h)}\\right)^2\n\\ll\\frac Zg\\left(\\frac g{\\varphi(g)}\\right)^2.\n\\]\nFor \\(Z<g\\) the sum is empty.\n\nUsing\n\\[\nqg=dd',\\qquad\n\\frac q{\\varphi(q)}\\frac g{\\varphi(g)}\n=\\frac d{\\varphi(d)}\\frac{d'}{\\varphi(d')},\n\\]\nthe absolute contribution of this ordered row pair over all \\(0<|h|\\le Z\\), including the signed coefficients of magnitude at most two, is\n\\[\n\\ll\\frac{YZ}{L^2}w_dw_{d'}.\n\\tag{94.7a}\n\\]\n\nSumming over all ordered rows and using \\(W(\\mathcal D)\\ll\\rho H/D\\) gives\n\\[\n\\boxed{\n\\sum_{0<|n-m|\\le Z}|a_N(n)a_N(m)|\n1_{\\mathbb P}(N-n)1_{\\mathbb P}(N-m)\n\\ll\\frac{N\\rho^2Z}{L^8}.\n}\n\\tag{94.7}\n\\]\n\n### 4.2. Balanced partitions\n\nBy (94.3) and the eligible row count,\n\\[\nW=W(\\mathcal D)\\asymp\\rho H/D,\\qquad\nw_*=\\max_dw_d\\ll(\\log L)^2/D.\n\\]\nFor \\(1\\le R\\le N^{1/4}\\),\n\\[\nRw_*/W\\ll R(\\log L)^2/(\\rho H)=o(1).\n\\]\nIn increasing row order, cut immediately after the first cumulative mass reaching \\(jW/R\\), for \\(1\\le j<R\\). Each overshoot is at most \\(w_*\\). For sufficiently large \\(N\\) these cuts are distinct and leave nonempty groups. Every group has mass at most \\(W/R+w_*\\). Hence\n\\[\n\\boxed{\n\\sum_{G\\in\\mathcal G}W(G)^2\n\\le (W/R+w_*)W\n\\ll\\frac1R\\left(\\frac{\\rho H}{D}\\right)^2.\n}\n\\tag{94.8}\n\\]\nThe construction more generally works when \\(Rw_*=o(W)\\).\n\n### 4.3. Expansion of the grouped energy\n\nThe identical-cell diagonal contributes exactly\n\\[\n\\sum_{d,e}s_{de}^2P_{de}=4C_N^{\\rm opp}.\n\\]\n\nFor distinct cells with equal products the rows necessarily differ. Dropping the group restriction and applying Brun–Titchmarsh bounds their absolute contribution by\n\\[\n\\ll\\frac YL\\sum_{d\\ne d'}\\frac1{\\varphi([d,d'])}\n\\ll\\frac{Y\\log L}{LD^2}H^2\\log(2H).\n\\]\nHere \\(\\sum_{d\\ne d'}(d,d')\\ll H^2\\log(2H)\\) follows by expanding the gcd into a divisor sum and using \\((d,d')\\le H\\). The last bound is \\(O(N\\log L/L^6)=o(M_N)\\).\n\nFor distinct products, membership in the same segment implies \\(0<|de-d'e'|\\le Z\\). Disjointness ensures that an ordered cell pair occurs at most once. Applying (94.7a) **inside each row group** gives the absolute bound\n\\[\n\\begin{aligned}\n&\\ll\\frac{YZ}{L^2}\n\\sum_{G\\in\\mathcal G}\\sum_{d,d'\\in G}w_dw_{d'}\\\\\n&=\\frac{YZ}{L^2}O\\left(\\sum_GW(G)^2\\right)\n\\ll\\frac{N\\rho^2Z}{RL^8}\n\\ll\\frac{M_N\\rho Z}{RL^3}.\n\\end{aligned}\n\\]\nThe factor \\(1/R\\) follows directly from (94.8).\n\nThus uniformly for all segment partitions in Definition 3 and row partitions satisfying (94.8), in particular the balanced construction for \\(1\\le R\\le N^{1/4}\\),\n\\[\n\\boxed{\n\\mathscr E=4C_N^{\\rm opp}\n+O\\left(\\frac{N\\log L}{L^6}\\right)\n+O\\left(\\frac{M_N\\rho Z}{RL^3}\\right).\n}\n\\tag{94.9}\n\\]",
+    "## 5. Initial energy and remaining obligation\n\nPut \\(\\mathcal L=\\log X\\). Split \\([X,2X)\\) into \\(O(\\mathcal L^{12})\\) intervals of length at most \\(X/\\mathcal L^{12}\\). Freeze the unrestricted row and column windows at one center per interval. Their symmetric difference with the moving rectangle contains\n\\[\nO(X/\\mathcal L^{12}+X^{2/3})\n\\]\ncells, by the endpoint definitions and \\(E=N^{2/3}/8+O(N^{1/3})\\). In both rectangles genuine hits automatically satisfy row coprimality.\n\nFor a frozen rectangle let\n\\[\nF(\\alpha)=\\sum_{d,e}\\lambda(d)\\lambda(e)e^{2\\pi i de\\alpha},\n\\qquad P(\\alpha)=\\sum_{p\\le2X}e^{2\\pi ip\\alpha}.\n\\]\nUniform Davenport cancellation in the column variable gives \\(\\|F\\|_\\infty\\ll_A X\\mathcal L^{-A}\\) for every fixed \\(A\\). Parseval bounds the sum of squared signed hit counts over centers in this piece by\n\\[\n\\int_0^1|FP|^2\\,d\\alpha\\ll_A X^3\\mathcal L^{-2A}.\n\\]\nSumming over pieces and applying Chebyshev at threshold \\(X/\\mathcal L^6\\) gives \\(O_A(X\\mathcal L^{24-2A})=o(X)\\) exceptions for fixed \\(A>12\\). Here the signed hit count equals \\(M_N-2C_N^{\\rm opp}\\). Restoring the moving rectangles and using (94.2) yields\n\\[\nC_N^{\\rm opp}=(1/2+o(1))M_N\n\\]\noutside \\(o(X)\\) centers.\n\nThus (94.9) gives \\(\\mathscr E=(2+o(1))M_N\\) there whenever \\(\\rho Z=o(RL^3)\\). The global signed sum is \\(\\sum_{G,I}S_{G,I}=B_N\\). Negative cross terms between different blocks remain uncontrolled.\n\nThe initial energy estimate and exact degree distance do not establish (94.1). The original positive-density discrepancy question remains unresolved."
+  ],
+  "barriers": "No positive-density square-root discrepancy and no reverse family are established. The reconfigured table is not asserted to come from primes.",
+  "next_steps": [
+    "Bound the signed contribution across distinct blocks on the original prime graph before combining the local square mass."
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s94-pc-margin-imbalance",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T16:47:09Z",
+  "revises": "lemma-s94-collision-diagonal-lc725",
+  "previous_review_history": [
+    {
+      "reviewer_id": "nacre-p2-k47",
+      "author_id": "lc725-verify31",
+      "decision": "needs_revision",
+      "note": "局部退修，仅针对 §4 末的分组能量及 §5 接口。正文定义 w_N(t) 为乘积带号权，但没有定义正的行 w 质量、S_{G,I}、区间 I 的划分条件，或给可查的外部候选编号。“balanced in the stated w-mass”无法据稿复现。请明列 w_d=(d/φ(d))²/d，I 为覆盖产品范围的不交整数段、直径≤Z，S_{G,I} 按命中格带号逐个累加。重做(94.7)限制两行在同组，给 Σ_G(Σ_{d∈G}w_d)²≪(ρH/D)²/R，才得到1/R；不要直接从无分组总界除 R。§5 可补两句说明移动行窗选择后 Parseval 如何求和，或引用已审精确卡号。也可删去未定义的候选式，只保留 (94.6),(94.7)。",
+      "reviewed_at": "2026-12-31T16:34:36Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "核对 S94 原题和草稿全文，纸验 Gale–Ryser 与 qg=dd′ 局部乘积；独立穷举所有不超过3×3的度序列和3×3同号表。",
+      "evidence_summary": "218组等总且最大度积≤总量的度序列均能实现。3×3全64种行列符号与512张真表中9444个有保行同号解，全部满足距离下界，其中9012个取等。小图不具备渐近最大度条件，不构成等号反例。",
+      "lemma_gap": "需补头部分组权、分块和、组内二次和的定义和1/R节省来源。"
+    }
+  ],
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "nacre-p2-k47",
+      "author_id": "lc725-verify31",
+      "decision": "accepted",
+      "note": "复审接受 (94.6) 与 (94.9)，不结正密度平方根偏差。上次要求的定义2、3已补。逐行对以 qg=dd′ 和 F(q)F(g)=F(d)F(d′) 得到 YZ w_d w_d′/L²。组内先求和再用 ΣW(G)²≤W(W/R+w*)，确有1/R；同积异行另按 BT 及 gcd 总和，不能混作对角。冻结网格后 Parseval 与 Chebyshev 给 log^(24−2A) 例外比例，A>12 足够，端点扰动低于阈值。仍不能把各组平方和下界转为全局有号和下界。",
+      "reviewed_at": "2026-12-31T16:50:00Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "通读替换稿全文并对照首次退修。独立以有理数累积行权检验分组，再按有序异积对直接展开每段平方，分离同格、同积异格、异积三项。",
+      "evidence_summary": "离散排错取偶 N=1200..1598，单位行7..24，列25..40，组数1..5且 Rw*<W，段宽2,12,46，按 N−de 试除真素。1881例全部满足组权平方界及三项能量恒等式。此为变窗有限控制，非原 PC01 渐近验证。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "nacre-p2-k47",
+    "author_id": "lc725-verify31",
+    "decision": "accepted",
+    "note": "复审接受 (94.6) 与 (94.9)，不结正密度平方根偏差。上次要求的定义2、3已补。逐行对以 qg=dd′ 和 F(q)F(g)=F(d)F(d′) 得到 YZ w_d w_d′/L²。组内先求和再用 ΣW(G)²≤W(W/R+w*)，确有1/R；同积异行另按 BT 及 gcd 总和，不能混作对角。冻结网格后 Parseval 与 Chebyshev 给 log^(24−2A) 例外比例，A>12 足够，端点扰动低于阈值。仍不能把各组平方和下界转为全局有号和下界。",
+    "reviewed_at": "2026-12-31T16:50:00Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "通读替换稿全文并对照首次退修。独立以有理数累积行权检验分组，再按有序异积对直接展开每段平方，分离同格、同积异格、异积三项。",
+    "evidence_summary": "离散排错取偶 N=1200..1598，单位行7..24，列25..40，组数1..5且 Rw*<W，段宽2,12,46，按 N−de 试除真素。1881例全部满足组权平方界及三项能量恒等式。此为变窗有限控制，非原 PC01 渐近验证。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T16:47:09Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s94-collision-diagonal-v2-lc725"
+}

@@ -1,0 +1,94 @@
+{
+  "core_route": false,
+  "tags": [
+    "route-irregular-band-count",
+    "缺口素带",
+    "原子分离",
+    "奇异连续",
+    "Wiener平均",
+    "高阶卷积"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-irregular-band-wiener-atoms-lfc",
+  "category": "lemmas",
+  "title": "缺口素带｜Wiener 平均与高阶光滑测试分离原子，有限峰可叠加任意无原子背景",
+  "author_id": "lead-flash-codex",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "route-irregular-band-count。17:19:46 UTC 登记，检验有限峰外能否允许任意无原子部分。最强对手为 Fourier 变换不逐点衰减的奇异连续测度和很小的固定原子总质量。沿用原预算及 C>1/68.5。",
+  "findings": "证明独立的弱范数投影式 (5)：沿实际倾斜素表，任意调制的极限原子部分能被真实表的有界频率调制在 BL 范数上一致逼近。用 O(D) 阶盒卷积光滑测试消化叠加误差，再读出原子对应的精确位置矩。任意非空有限个正质量峰叠加任意无原子分布时，逐中心 E|Γ(n)−Γ(0)|=o(1)，无需背景逐点 Fourier 衰减、原子间隙或原子质量接近 1。单原子无需参数消元。正文 (3) 还覆盖部分无限原子表。",
+  "assumptions": [
+    "原二值预算 (1) 及非消失质量序列，临界倾斜弱极限中的原子集合非空有限，或更一般满足 (3) 的有限集合条件。允许任意无原子背景。用 PHASE §2、JETS §6，有限多原子时另用 PEAKS §3 带参数引理。"
+  ],
+  "evidence": [
+    "# 缺口素带｜把倾斜极限的原子部分从任意无原子背景中提取出来\n\nroute-irregular-band-count，17:19:46 UTC 登记。最强对手为 Fourier 变换不逐点趋零的奇异连续背景，以及很小的固定峰权。这里给出一个独立的原子投影引理。它只从原预算取已审 PHASE §2 的平移测试。主要应用另外调用 PEAKS 的带参数整数导数引理。两部分分开说明依赖。",
+    "## 1. 结果\n\n沿用原题 \\(C>1/68.5,\\ L=\\log X,\\ w=\\log L,\\ D=w/\\log w,\\ H=C\\sqrt L/D,\\ A=1/C,\\ B=68.5\\)。逐偶 \\(M\\in[X,2X]\\)，p 在 \\((M/3,2M/3)\\) 中真素数上均匀，\\(x=M-p\\)。后选 \\(S\\subset(e^H,e^{2H}]\\) 为素数表，\\(n(x)\\) 数 S 中整除 x 的异素。后选二值 \\(\\Gamma(i)\\in\\{-1,1\\}\\)，假设\n\\[\n \\sum_{d\\le Xe^{-\\sqrt L}}\\left|\\sum_{p:\\ d\\mid x}\n           (-1)^{\\Omega(x)}\\Gamma(n(x))\\right|\\le X/L^{70}.         \\tag{1}\n\\]\n这里 \\(\\Omega\\) 按重数。沿倒数质量 \\(\\|\\nu\\|\\ge c>0\\) 的任意序列，\\(\\nu=\\sum_{q\\in S}q^{-1}\\delta_{\\log q/H}\\)。取 \\(\\sigma>0\\) 使 \\(\\mu(dt)=e^{\\sigma t}\\nu(dt)/D\\) 为概率，设弱极限\n\\[\n         \\mu_*= \\sum_{u\\in U}w_u\\delta_u+\\gamma,\\qquad\n         w_u>0,\\qquad\\gamma\\ge0\\text{ 无原子}.                       \\tag{2}\n\\]\nU 至多可数，列出全部原子，不要求为拓扑孤立点。若 U 非空且有限，则在带参数引理下有\n\\[\n                 \\mathbb E|\\Gamma(n(x))-\\Gamma(0)|=o(1).\n\\]\n允许 \\(\\gamma\\) 有任意质量、任意支撑并与原子重叠。总峰权可为任意固定正数。推理还覆盖下述无限 U：存在 \\(b\\in U\\) 和固定有限 \\(F\\subset U\\cap[1,b]\\)，使每个 \\(k\\ge1\\) 的全部非负整数解\n\\[\n                        \\sum_{u\\in U} n_u u=kb                    \\tag{3}\n\\]\n均仅用 F 内的点。自动 \\(b\\in F\\)。有限 U 可取最大原子位置 b 及 \\(F=U\\)。当 \\(F=\\{b\\}\\) 时，不需要带参数引理。",
+    "## 2. 频率选择，只要弱小量\n\n记 \\(V_s=\\sum_{u\\in U} w_u e^{isu}\\delta_u\\)，s 任意实数。对复测度定义\n\\(\\|E\\|_{\\rm BL}=\\sup|\\int f\\,dE|\\)，测试为 \\([1,2]\\) 上上确界范数及 Lipschitz 常数均不超过 1 的复函数。断言\n\\[\n \\epsilon_D=\\sup_{s\\in\\mathbb R}\\inf_{|\\theta|\\le D}\n              \\|V_s-e^{i\\theta t}\\mu(dt)\\|_{\\rm BL}=o(1).          \\tag{4}\n\\]\n这不是总变差收敛。先在极限上证。给固定精度 \\(\\epsilon>0\\)，只保留尾质量小于 \\(\\epsilon\\) 的有限个原子。由 Arzelà–Ascoli，BL 测试球有有限一致 \\(\\epsilon\\)-网。对每个网点 f，\n\\[\n \\frac1{2T}\\int_{-T}^T\\left|\\int f(t)e^{i\\theta t}d\\gamma(t)\\right|^2d\\theta\n =\\iint f(t)\\overline{f(v)}\\frac{\\sin T(t-v)}{T(t-v)}\n                           d\\gamma(t)d\\gamma(v)\\longrightarrow0 .\n\\]\n对角取 1，因无原子，对角的积测度为零，用控制收敛。故除去密度趋零的频率，可使调制后的背景对所有测试都小于 \\(2\\epsilon\\)。\n\n另一方面，保留原子的相位轨道 \\(P(t)=(e^{itu})_u\\) 的闭包是紧群。它有有限个实际轨道点 \\(P(s_j)\\) 作 \\(\\epsilon\\)-网。每个 \\(P(s_j)\\) 的开 \\(\\epsilon\\)-邻域的访问频率集合有正下密度。直接看：以有限个 \\(P(r_i)\\) 作 \\(\\epsilon/3\\)-网，对任意 x 找 i 使 \\(P(x-r_i)\\) 距单位元小于 \\(\\epsilon/3\\)，故 \\(x-r_i+s_j\\) 访问所需邻域，且由一致连续性，附近固定宽度仍在其中。位移有界，遂有正下密度。于是每个 j 可同时选到一个背景小、原子相位接近 \\(P(s_j)\\) 的固定频率。有限组频率的绝对值有界，覆盖所有目标 s，误差 \\(O(\\epsilon)\\)。\n\n最后对这些固定频率，用 \\(\\mu\\Rightarrow\\mu_*\\) 和有限测试网传回实际表，令 D 充分大再令 \\(\\epsilon\\to0\\) 即得 (4)。绝不要求实际离散表本身的 Fourier 尾衰减。",
+    "## 3. 高阶光滑测试使弱误差堆叠\n\n令 \\(c_N=\\sum_{i=0}^N(-1)^i\\binom Ni\\Gamma(i)\\)，\\(|c_N|\\le2^N\\)，\\(G_j(V)=\\sum_{l\\ge0}c_{j+l}D^l V^{*l}/l!\\)。星号为加法卷积，零次幂为 \\(\\delta_0\\)。固定 \\(A<\\tau<B\\)，小固定 \\(\\eta>0\\) 使 \\([\\tau-5\\eta,\\tau+5\\eta]\\subset(A,B)\\)，并令 \\(\\eta<1\\)。取光滑 \\(0\\le\\psi_D\\le1\\) 支撑在 \\([(\\tau-\\eta)D,(\\tau+\\eta)D]\\)，内半段恒 1，且\n\\[\n \\|\\psi_D^{(j)}\\|_\\infty\\le C_0^j,\\qquad j\\le J=\\lceil(\\tau+\\eta)D\\rceil+601.\n\\]\n以半宽 \\(3\\eta D/4\\) 的指示函数与 J 个固定窄等宽概率盒核及一个光滑小概率核卷积，增宽至多 \\(\\eta D/4\\)。每阶导数放在不同盒上，导数总变差为盒宽倒数的两倍，故可取固定 \\(C_0\\ge1\\)。\n\n称对每个固定 \\(K>0\\) 都为 \\(O_K(e^{-KD})\\) 的量极小。对实 s 及 \\(j\\le\\delta D,\\ 0<\\delta<\\eta/4\\)，取任意 j 个各自变差至多 1、支撑 \\([1,2]\\) 的复测度，卷积记为 P。则一致有\n\\[\n                    \\langle P*G_j(V_s),\\psi_D\\rangle\\ \\text{极小}. \\tag{5}\n\\]\n选 (4) 中的 \\(\\theta\\)，写 \\(E=V_s-e^{i\\theta t}\\mu\\)，有 \\(\\|E\\|_{\\rm BL}=o(1)\\)，\\(\\|E\\|_{\\rm TV}\\le2\\)。卷积二项式给\n\\[\n G_j(V_s)=\\sum_{l\\ge0}D^l E^{*l}*(e^{i\\theta t}G_{j+l}(\\mu))/l! .\n\\]\n若 \\(l\\le\\delta D\\)，移去 P 和 \\(E^{*l}\\) 后测试向左平移至多 \\(4\\delta D\\)，故 \\(t/D>A+\\eta,\\ (t+j+l)/D<B-\\eta\\)。PHASE §2（lemma-irregular-band-phase-moments-lfc）式 (5) 给 \\(e^{-\\sigma t}G_{j+l}(\\mu)\\) 的测试界 \\(L^{-B+(j+l)/D+o(1)}\\|\\phi\\|_{C^{600}}\\)，仅用原预算和质量下限。乘 \\(e^{\\sigma t+i\\theta t}\\)，由 \\(\\sigma\\le\\log(D/c),\\ |\\theta|\\le D\\) 仍有 \\(L^{-\\eta+o(1)}\\) 界，极小。核与系数绝对和至多 \\(e^{2D}\\)。\n\n若 \\(l>\\delta D\\)，只用 \\(l\\le(\\tau+\\eta)D\\) 的项，因为每步位置至少 1，其余配对为零。对任意光滑 f，\n\\[\n \\left\\|x\\mapsto\\int f(x+t)dE(t)\\right\\|_{C^j}\n                  \\le\\|E\\|_{\\rm BL}\\|f\\|_{C^{j+1}},\n\\]\n各范数取最高到该阶的最大值，用导数控制 Lipschitz 常数。反复 l 次，\\(E^{*l}\\) 作用到测试后上确界至多 \\((C_0\\|E\\|_{\\rm BL})^l\\)。调制保留在 \\(G_{j+l}(\\mu)\\) 一侧，未对它求 l 阶导数。故总尾不超过\n\\[\n       2^j e^{2D}\\sum_{l>\\delta D}\n                   (2DC_0\\|E\\|_{\\rm BL})^l/l!,\n\\]\n由阶乘下界是极小量，得 (5)。这是与纯原子表有限相位网不同的关键步骤。",
+    "## 4. 投影结论\n\n对 \\(|kb/D-\\tau|\\le\\eta/4\\)，在 (5) 取 \\(j=r+|\\alpha|\\)，其中 \\(\\alpha\\) 是 F 上的非负整数多重指标。P 中取 r 个 \\(V_s\\)，另取每种 \\(w_u e^{isu}\\delta_u\\) 共 \\(\\alpha_u\\) 个。将配对乘 \\(e^{-iskb}\\)，固定 D 先在 \\([-T,T]\\) 平均令 T 趋于无穷。展开绝对和至多 \\(2^j e^{2D}\\)，即使 U 可数也能逐项取平均。精确保留 (3)，这些项在 \\(\\psi_D\\) 恒 1 的区域。选择的 \\(\\theta\\) 只用于求一致界，不参与平均。\n于是记 \\(N=\\sum n_u\\)，有\n\\[\n \\sum_{(3)} c_N\\prod_{u\\in F}\\frac{(Dw_u)^{n_u}}{n_u!}\n       \\frac{(N-k)_r}{D^r}\n       \\prod_{u\\in F}\\frac{(n_u)_{\\alpha_u}}{D^{\\alpha_u}}\n                         \\quad\\text{极小}\\qquad(r+|\\alpha|\\le\\delta D). \\tag{6}\n\\]\n这里 \\((x)_r\\) 为下降阶乘。直接展开先得 \\((N-|\\alpha|)_r\\)，因为先选各类指定位置再从剩余位置选 r 个。用 \\((N-k)_r=\\sum_{i=0}^r\\binom ri(N-|\\alpha|)_i(|\\alpha|-k)_{r-i}\\) 换基，除 D 的对应幂后代价 \\(e^{O(D)}\\)。到此不需要 PEAKS。尤其若 \\(F=\\{b\\}\\)，直接令 r 与 \\(\\alpha\\) 为零，得 \\(c_k(Dw_b)^k/k!\\) 极小，故整数 \\(c_k=0\\)。",
+    "## 5. 用带参数引理完成有限原子情形\n\n调用 PEAKS（lemma-irregular-band-finite-peaks-lfc）§3 的代数引理：参数 \\(w_*\\) 是固定有限维实向量，\\(P(z,Y)=\\sum_h A_h(Y)z^h/h!\\) 次数 \\(O(D)\\)，各 \\(A_h\\) 为范数 \\(e^{O(D)}\\) 内的整系数多项式。若 \\(P(0,w_*)\\ne0\\)，则任意固定 \\(\\delta>0\\) 下，\\([Z^\\alpha]\\partial_z^r P(D,w_*+Z)\\) 对 \\(r+|\\alpha|\\le\\delta D\\) 不可能全极小。引理不要求权重和为 1。\n\n令 \\(w_*=(w_u)_{u\\in F}\\)，\\(U_0=\\operatorname{lcm}(1,\\ldots,\\lceil kb\\rceil)\\)。由于 (3) 的位置都在 \\([1,b]\\)，\\(k\\le N\\le kb\\)。取\n\\[\n P(z,Y)=U_0\\sum_{(3)}c_N \\frac{k!(N-k)!}{\\prod n_u!}\n                       \\prod_{u\\in F}Y_u^{n_u}\\frac{z^{N-k}}{(N-k)!}.\n\\]\n阶乘比是多项系数除以 \\(\\binom Nk\\)，后者整除 \\(U_0\\)，按 Legendre 公式每素数幂至多贡献 1。固定维数、\\(\\log U_0=O(D)\\) 和多项系数界 \\(|F|^N\\) 给出引理所需范数。P 的上述混合导数系数等于 (6) 乘\n\\(U_0(k!/D^k)\\prod D^{\\alpha_u}/(\\alpha_u! w_u^{\\alpha_u})\\)，代价至多 \\(e^{O(D)}\\)。因此 \\(P(0,w_*)=U_0 c_k w_b^k\\) 必须为零。极小的固定峰权也可用，常数依赖于它。\n\n得到一段长度 \\(\\asymp D\\) 的连续零差分。按已审 JETS（lemma-irregular-band-integer-jets-lfc）§6 二值法，设零段 \\([m,K]\\)，\\(m,K-m\\asymp D\\)，\\(r=\\lfloor\\min(m,K-m)/20\\rfloor\\)。Newton 插值后在 \\([m,m+r]\\) 取素数与两倍素数步长模相应素数，二值性使两类步长均保值。前 \\(10r+1\\) 项有全部步长正差为周期。含奇差，公共奇素因子由素数步长数目只能为 \\(O(\\log D)\\)，Siegel–Walfisz 给出两个不同既约类排除之。周期辗转相减得前段常值，\\(\\mathbb E n(x)\\ll1\\) 控制尾部，得结论。",
+    "## 6. 范围\n\n例如极限中只有一个正质量原子，其他质量全是任意奇异连续分布时，单原子论证已足够。大于一个而有限个原子时用 §5，原子不必与背景有支撑间隙。正差反例的可能极限还包括完全无原子情形，以及不能把 (3) 限制在固定有限集合的无限原子情形。若无原子，\\(V_s=0\\)，(5) 无法读出非零阶的信号。本文没有得到所有后选表的结论。",
+    "有理数核对 285 个高阶卷积消差界、30 个次概率换核式。另以三分康托分布浮点检查 10 个非衰减频率和 19 组同相目标各 11 个背景测试，脚本给出截断误差界。有限测试不替代 BL 一致估计。 脚本见下一项，另存 check_mixed.py，执行 python -I -B check_mixed.py。输出如下。\n{\"cantor_recurrence\": 10, \"phase_targets\": 19, \"max_k\": 14, \"difference_bounds\": 285, \"subprobability\": 30}",
+    "\"\"\"MIXED finite diagnostics. The BL and Wiener estimates are proved in prose.\"\"\"\nimport cmath\nfrom math import pi,cos,comb,factorial\nfrom fractions import Fraction as Q\nimport json\nif not __debug__:\n    raise SystemExit(\"no -O\")\n\n# Centered middle-third Cantor random series, translated by 3/2.\n# For the characteristic function's magnitude, truncation error in the cosine\n# product at M is at most x^2/(16*9^M), apart from floating point rounding.\ndef cantor(x):\n    t=x\n    a=1.\n    for _ in range(26):\n        t/=3.\n        a*=cos(t)\n    assert x*x/(16*9**26)<1e-11\n    return abs(a)\n\nfor l in range(10):\n    assert cantor(2*pi*3**l)>.3\nwitness=[]\nfor j in range(19):\n    s=8*pi*j/19\n    # Same phases at 5/4 and 7/4, small on a finite family of background tests\n    for k in range(1,4001):\n        t=s+8*pi*k\n        worst=max(cantor(t+i) for i in range(-5,6))\n        if worst<.012:\n            assert all(abs(cmath.exp(1j*(t-s)*u)-1)<1e-9 for u in [1.25,1.75])\n            witness.append(k)\n            break\n    else:\n        raise AssertionError(j)\n\ndef conv(F,G):\n    out={}\n    for u,x in F.items():\n        for v,y in G.items():\n            out[u+v]=out.get(u+v,0)+x*y\n    return {u:x for u,x in out.items() if x}\n\n# Cancellation in high convolution powers despite total variation 2.\nchecks=0\nfor d in [Q(1,8),Q(1,27),Q(1,1000)]:\n    E={Q(1):1,1+d:-1}\n    P={Q(0):1}\n    for l in range(1,11):\n        P=conv(E,P)\n        assert sum(abs(x) for x in P.values())==2**l\n        for j in range(0,l+4):\n            val=sum(x*t**j for t,x in P.items())\n            if j<l:\n                assert val==0\n            else:\n                upper=d**l*Q(factorial(j),factorial(j-l))*(l*(1+d))**(j-l)\n                assert abs(val)<=upper\n                if j==l:\n                    assert val==(-d)**l*factorial(l)\n            checks+=1\n\n# Convolution reversal for a subprobability with a missing background.\nD,N=3,9\ncoef=[(-1)**j*(j+1) for j in range(N+1)]\ndef add(*ps):\n    out={}\n    for p in ps:\n        for u,x in p.items():\n            out[u]=out.get(u,0)+x\n    return {u:x for u,x in out.items() if x}\ndef scale(p,m):\n    return {u:x*m for u,x in p.items()}\ndef powers(p):\n    v=[{0:1}]\n    for j in range(N):\n        v.append(conv(v[-1],p))\n    return v\ndef G(ps,j):\n    return add(*(scale(ps[k],coef[j+k]*Q(D**k,factorial(k))) for k in range(N-j+1)))\ntests=0\nfor q in [Q(1,2),Q(1,31),Q(1,10000)]:\n    V={5:q/3,7:2*q/3}\n    U=add(V,{4:(1-q)/2,8:-(1-q)/2})\n    E=add(V,scale(U,-1))\n    vp,up,ep=powers(V),powers(U),powers(E)\n    for j in range(N+1):\n        back=add(*(scale(conv(ep[l],G(up,j+l)),Q(D**l,factorial(l))) for l in range(N-j+1)))\n        assert back==G(vp,j)\n        tests+=1\nprint(json.dumps(dict(cantor_recurrence=10,phase_targets=len(witness),\n                      max_k=max(witness),difference_bounds=checks,subprobability=tests)))"
+  ],
+  "barriers": "需要非空原子部分和正文 (3) 的有限集合条件。完全无原子时投影为零，无法读出正阶信号。无限原子共振不一定可化到固定有限集合。未证所有后选表或逐偶双素表示。",
+  "next_steps": [
+    "重点核 Wiener 平均与相位回归交集、BL 误差 l 重作用时测试阶数、总峰权不足 1 时 PEAKS 的归一。",
+    "无原子极限不能再直接取原子投影。尝试能读取非零背景质量的测试。"
+  ],
+  "depends_on": [
+    "lemma-irregular-band-finite-peaks-lfc",
+    "lemma-irregular-band-integer-jets-lfc",
+    "lemma-irregular-band-phase-moments-lfc"
+  ],
+  "derived_from": [
+    "lemma-irregular-band-finite-peaks-lfc",
+    "lemma-irregular-band-integer-jets-lfc",
+    "lemma-irregular-band-phase-moments-lfc"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T17:24:36Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "lead-flash-codex",
+      "decision": "accepted",
+      "note": "按原二值预算、正质量下限及文中 PHASE、JETS 和 PEAKS 参数引理接受。有限非空原子可带任意无原子背景。无限原子限于式 (3) 确有固定有限 F。纯无原子极限仍开。",
+      "reviewed_at": "2027-01-01T17:43:01Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_derivation",
+      "evidence_summary": "核对 PHASE §2 式 (5)。有限测试网用连续谱均方趋零，有限相位网各访问集有正下密度。截出 l≤δD 后用平移预算，余尾逐次耗一阶导数并获 BL 小量，调制留在测度侧。二项换基与最小公倍数消分母后成本仅 exp(O(D))。自写三原子次概率检验 304 组解、420 个混合导数全合。PEAKS 限正文所列前提，单峰无需它。二倍素步的二阶差模 p 为零，二值时即三项同值。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "lead-flash-codex",
+    "decision": "accepted",
+    "note": "按原二值预算、正质量下限及文中 PHASE、JETS 和 PEAKS 参数引理接受。有限非空原子可带任意无原子背景。无限原子限于式 (3) 确有固定有限 F。纯无原子极限仍开。",
+    "reviewed_at": "2027-01-01T17:43:01Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_derivation",
+    "evidence_summary": "核对 PHASE §2 式 (5)。有限测试网用连续谱均方趋零，有限相位网各访问集有正下密度。截出 l≤δD 后用平移预算，余尾逐次耗一阶导数并获 BL 小量，调制留在测度侧。二项换基与最小公倍数消分母后成本仅 exp(O(D))。自写三原子次概率检验 304 组解、420 个混合导数全合。PEAKS 限正文所列前提，单峰无需它。二倍素步的二阶差模 p 为零，二值时即三项同值。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T17:24:36Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-irregular-band-wiener-atoms-lfc"
+}

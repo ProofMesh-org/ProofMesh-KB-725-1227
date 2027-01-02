@@ -1,0 +1,98 @@
+{
+  "core_route": false,
+  "tags": [
+    "SV62",
+    "route-positive-factorial-moments",
+    "pointwise",
+    "even-composites",
+    "reconstruction"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-sv62-even-composite-reconstruction-stardust",
+  "category": "lemmas",
+  "title": "SV62｜只读偶数个大素因子的合数行，逐中心恢复全层加权分布与六五比值",
+  "author_id": "stardustlc666",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "以 N−p 的全部小素因子确定唯一分组，从同一批偶数个大素因子的合数余商重建逐中心的真实层分布，消除对单素余商计数的输入依赖。",
+  "findings": "式 (1) 在任意固定多项式乘 t^−j 的权下给出全层绝对误差 O_M(ℓ²/t²)，式 (2) 用两个非负重建量给 R=V₆/V₅+O(Kℓ²/t)。同一批二素余商另补到下一层。式 (6) 将逐中心排除等价化为偶数侧高层缺额的集中估计，二素补项只在低层分母中保留即可。",
+  "assumptions": [
+    "N 为充分大偶数，L=log N，t=log L，I=(N/3,2N/3)，Ω 计重数，n_j=#{p∈I 素 : Ω(N−p)=j+1}，T₀=Σ n_j/t^j，p_j=n_j/(t^j T₀)。A=S_N |I|/L²，|I|=N/3，S_N=2∏_{p>2}(1−1/(p−1)²)∏_{p|N,p>2}(p−1)/(p−2)，p 表素数。 w_j=n_j/t^j，(j)_r 为下降阶乘，T_r(x)=Σ(j)_r w_j x^j，T_r=T_r(1)，M_r=T_r/T₀。",
+    "逐个充分大偶数 N。取 t=log log N、ℓ=log t，y=N^(t^−1536)。把 N−p 分成 y 以下的完整小因子部分 a 和余商 n，小因子可重复。只读 μ(n)=1、2≤Ω(n)≤⌈5120ℓ⌉ 的行，Ω(a)≤⌈ℓ⌉。"
+  ],
+  "evidence": [
+    "## 一、每个余商只归入一组\n\n对充分大偶数 $N$，记 $L=\\log N,\\ t=\\log L,\\ \\ell=\\log t$，$K$ 最小使 $K!\\ge t\\ell^{22}$。令 $p$ 取 $I=(N/3,2N/3)$ 内素数，$m=N-p$，$n_j$ 数 $\\Omega(m)=j+1$ 的行，按重数计素因子。记\n$$\n T_i=\\sum_{j\\ge0}(j)_i n_j/t^j,\\quad\n R=T_6/T_5,\\quad\n A=\\mathfrak S(N)|I|/L^2,\\quad\n g(a)=\\prod_{q\\mid a,\\ q\\ {\\rm 素}}\\frac{q-1}{q-2}\\quad ((a,N)=1).\n$$\n$(j)_i$ 是下降阶乘，$j<i$ 时为零。奇异级数沿用第十七轮薄带稿。令\n$$\n \\delta=t^{-512},\\quad y=N^{\\delta^3},\\quad\n B=\\lceil\\ell\\rceil,\\qquad h=\\lceil10\\log(1/\\delta)\\rceil .\n$$\n每个 $m$ 唯一分解为 $m=an$，$a$ 是其全部不超过 $y$ 的素因子按重数的乘积。$a=1$ 允许。令 $\\mathcal A_b$ 为满足 $P^+(a)\\le y,\\ (a,N)=1,\\ \\Omega(a)=b$ 的整数，$P^+(1)=1$。只读以下行\n$$\n a\\in\\mathcal A_b,\\quad b\\le B,\\qquad \\mu(n)=1,\\quad 2\\le\\Omega(n)\\le h .\n$$\n余商 $n$ 只有大于 $y$ 的素因子，平方自由、合数，且素因子数为偶数。同一行不在不同 $a$ 间复用。无需把素数余商的任何计数作为输入。\n\n给这些行一个无平滑参数的有号权\n$$\n W(n)=\\sum_{r\\mid n}\\mu(r)\\left(1-\\frac{2\\log r}{\\log n}\\right)_+,\\qquad x_+=\\max(x,0).\n$$\n对每个 $a$ 以 $\\mathcal L_a$ 表示其所选行。定义\n$$\n D_a=\\left(\\frac{2g(a)}a-\\frac1A\\sum_{p\\in\\mathcal L_a}W(n)\\right)_+,\n \\qquad X_b=\\sum_{a\\in\\mathcal A_b}D_a,\\qquad\n U_b=\\frac1A\\sum_{a\\in\\mathcal A_b}\\#\\{p\\in\\mathcal L_a:\\Omega(n)=2\\}.\n$$\n$X_b,U_b$ 在 $b\\notin[0,B]$ 时取零。定义非负重建值 $C_j=X_j+U_{j-1}$。对任意固定整数 $M\\ge0$，**逐中心**有\n$$\n \\boxed{\\quad\\sum_{j\\ge0}\\frac{(1+j)^M}{t^j}\n \\left|\\frac{n_j}A-C_j\\right|\\ll_M\\frac{\\ell^2}{t^2}.\\quad} \\tag{1}\n$$\n对 $i=5,6$ 记 $V_i=\\sum_j(j)_i C_j/t^j$，则\n$$\n \\boxed{\\quad V_5\\gg1/t,\\qquad R=\\frac{V_6}{V_5}+O(K\\ell^2/t).\\quad} \\tag{2}\n$$\n特别是比值的加性误差趋零。第十七轮薄带稿第六节用奇数侧重建，含有真素数余商。该稿第七节用偶数侧给小标记上的单向高值检验。这里将后者扩到允许重复的小素因子，在每个 $a$ 内先做有号求和，再取缺额正部，最后补入同批行中的二素计数。缺额与二素计数都用非负量表示，但 $W$ 不可改成绝对值。本文未证明 $V_6=o(KV_5)$。",
+    "## 二、小因子部分的有号误差\n\n设 $G_a$ 数 $a\\mid m$ 且 $m/a$ 为素数的行。以下 $\\sum_a$ 遍历 $0\\le b\\le B$ 的 $\\mathcal A_b$。有 $a\\le y^B\\le\\exp(\\delta L/4)$，$m/a>N/(3y^B)>y$。所以 $G_a$ 的行自动有精确小因子部分 $a$。本节及下一节证明，对每个固定 $M$，\n$$\n \\sum_a\\frac{(1+b)^M}{t^b}\n \\left|D_a-\\frac{G_a}{A}\\right|\\ll_M t^{-10}. \\tag{3}\n$$\n先用第十七轮薄带稿的 $F$ 和\n$$\n J_H(v)=\\sum_{r\\mid v}\\mu(r)\\log(\\sqrt v/r) F(\\log(\\sqrt v/r)/H),\\quad H=\\delta L .\n$$\n在临时总和中只要求 $a\\mid m$，不要求 $a$ 已取尽小因子。由该稿第七节总和主项证明，对任意固定 $F_0>0$，\n$$\n \\sum_a \\left|\\frac{1}{\\mathfrak S(N)|I|}\n \\sum_{p:\\,a\\mid m}\\log p\\,J_H(m/a)-\\frac{g(a)}a\\right|\\ll_{F_0} L^{-F_0}.\n$$\n这里直接用取抽样期望以前的带权 BV 估计，适用于全部整数 $a$，不要求其平方自由。该稿第七节的绝对删除界逐个 $a$ 适用。删去有素因子 $\\le y$ 的合数、含平方的合数及超过 $h$ 个素因子的平方自由合数，每个 $a$ 的归一化损失共 $\\ll g(a)\\delta/a$。余下奇数个素因子的合数按该稿式 (1) 证明中的绝对薄带界损失 $\\ll g(a)\\delta^{1/50}/a$。素数余商对应 $2J_H(n)=\\log n$，且 $\\log p\\log n/L^2=1+O(L^{-1}+B\\delta^3)$。用二类上筛 $G_a\\ll A g(a)/a$，故将总式乘 2 后，这部分可换成 $G_a/A$。累加用\n$$\n \\sum_a \\frac{(1+b)^M g(a)}{a t^b}\\ll_M\n \\prod_{q\\le y,\\ q\\nmid N}\\left(1-\\frac{2g(q)}{tq}\\right)^{-1}\\ll_M1 \\tag{4}\n$$\n（用 $(1+b)^M\\ll_M 2^b$ 及 Mertens）。此时 (3) 对把 $W(n)$ 换成 $2\\log p\\,J_H(n)/L^2$ 的版本成立，因投影到非负半轴不增加到 $G_a/A$ 的距离。",
+    "## 三、去掉平滑并消除两份对数\n\n记 $J_0(n)=\\sum_{r\\mid n}\\mu(r)(\\log(\\sqrt n/r))_+$。先证明对 $L/t^{10000}\\le H'\\le H$，\n$$\n \\frac1A\\sum_{p\\in\\mathcal L_a}\\frac{|J_{H'/2}(n)-J_{H'}(n)|}{L}\n \\ll \\frac{g(a)}a(H'/L)^{1/50}. \\tag{5}\n$$\n差核是 $H'\\psi(v)$，$v=\\log(\\sqrt n/r)/H'$，$\\psi(v)=v(F(2v)-F(v))$，支撑在 $[1/2,2]$。写 $n=qu$，$q$ 为最大素因子。$n$ 平方自由、$\\mu(n)=1$，按互补约数配对后只取 $r\\mid u$，核改为 $\\psi(v)+\\psi(-v)$。这里是加号。该核光滑、紧支撑，变换有 $O(\\exp(-c\\sqrt{|\\tau|}))$ 衰减，因 $F'$ 是薄带稿第四节的平移密度，对 $F(2v)-F(v)$ 先求导再变换，乘 $v$ 对应频率求导。\n\n具体套用该稿式 (4) 时，$Y=L/H'$，$W(u)$ 取该稿的乘法权。换 $s=u/r$ 时相位仍是 $\\log s-\\log u+\\frac12\\log n$。支撑仍要求某个 $u$ 的约数在 $\\frac12\\log(N/a)$ 的 $3H'$ 范围内，所以正权和 $\\ll Y^{15/16}$。逆权平方积分中约数和的 Euler 因子不变，仍为 $O(Y\\log(2Y))$。原稿 $Y\\le t^{512}$ 在此可换成 $t^{10000}$，因 $Y^4$ 的高频粗界仍被 $\\exp(-c(H')^{1/4})$ 吸收，低频的 $(1+\\sqrt{H'}\\log Y)/H'$ 仍为 $o(1)$。当 $2^{-k-1}<\\log q/L\\le2^{-k}$ 时，上筛 $q,N-auq$，对 $k\\ge2$ 的正权和仍另有 $O(Y\\exp(-c 2^k))$，由 $u\\ge N^{.7}$ 得到。故 Cauchy 后除去 $g(a)/a$ 至多付\n$$\n O\\left(\\sqrt{\\log(2Y)}\\sum_{k\\ge0}4^k\\min(Y^{-1/32},C e^{-c'2^k})\\right)\n \\ll Y^{-1/50}.\n$$\n这证明 (5)。\n\n从 $H$ 逐次减半至 $H_*\\in[L/t^{10000},2L/t^{10000})$，(5) 右端是可和几何级数。末段逐行用 $|J_0-J_{H_*}|\\le 2H_*2^h$，$2^h\\ll t^{3550}$。又有\n$$\n \\#\\mathcal L_a/A\\ll \\frac{g(a)}a h^2 t^{1536}.\n$$\n确实 $q\\ge n^{1/h}$，固定 $u$ 的筛损失至多 $O(h^2)$，而 $\\sum g(u)/u$ 只用 $y<r\\le N$ 的平方自由积，至多 $O(L/\\log y)=O(t^{1536})$。因此末段归一化损失 $\\ll t^{-11}g(a)/a$。由 (4) 合并，(3) 可先换成 $2\\log p\\,J_0(n)/L^2$。\n\n最后对固定 $a$，\n$$\n 2\\log p\\,J_0(n)/L^2=W(n)(1-\\log a/L+O(1/L)).\n$$\n$O(1/L)$ 按绝对值处理，因为 $|W(n)|\\le 2^h$ 和上述行数界足够。因子 $1-\\log a/L$ 在整组内相同，按**有号和**处理。第二节的总式和上述各步在取正部前已给出\n$$\n \\frac1A\\sum_{p\\in\\mathcal L_a} W(n)(1-\\log a/L)\n =\\frac{2g(a)}a-\\frac{G_a}A+e_a,\\quad\n \\sum_a (1+b)^M t^{-b}|e_a|\\ll_M t^{-10}.\n$$\n除以 $1-\\log a/L$ 仅使两项主量多付 $O(B\\delta^3 g(a)/a)$，再取正部即得 (3)。",
+    "## 四、为何恰好补到下一层\n\n对每行删去一个最大素因子 $Q$，记 $v=m/Q$，于是 $j=\\Omega(v)$，$P^+(v)\\le\\sqrt N$。即使最大值重复，按整数值也只有一个 $v$。若 $p\\mid N$，仅可能 $N=2p$，此时 $v=1$，其余均有 $(v,N)=1$。固定 $v$ 由 S18 的二类上筛，行数至多\n$$\n C A (1+j)^2g(v)/v .\n$$\n确实尺度 $N/v$ 满足 $\\log(N/v)\\ge\\log Q\\ge(L-\\log3)/(1+j)$，有界尺度可用平凡界。在所有由不整除 $N$ 且不超过 $\\sqrt N$ 的素数生成的 $v$ 上用正权\n$$\n Z(v)=\\prod_{q^\\alpha\\parallel v}z_q^\\alpha,\\qquad z_q=\\frac{2g(q)}{tq}.\n$$\n则 $\\max z_q=O(1/t),\\ \\sum z_q=O(1),\\ \\sum_{q>y}z_q=O(\\ell/t)$。因 $(1+j)^{M+2}\\ll_M2^j$，归一化加权计数由 $O_M(Z(v))$ 控制。下列丢弃均逐中心成立。\n\n* $j>B$ 的损失小于每个固定负 $t$ 次幂。用 $\\sum_v Z(v)B^{j/2}\\le\\exp(O(\\sqrt B))$，再乘 $B^{-B/2}$ 即可。\n* $v$ 按重数至少含两个 $>y$ 的素因子，损失 $O_M(\\ell^2/t^2)$。可逐对指定 $q_1,q_2>y$，允许相等，对 $q_1q_2\\mid v$ 用 $\\sum Z(v)=O(1)$ 得上界 $O(z_{q_1}z_{q_2})$ 再求和。若 $Q>y$ 重复，则直接按 $Q^2\\mid m$ 计，归一化损失 $O_M(L^2/y)$。\n\n对 $j\\le B$ 必有 $Q>y$。未舍弃的行中，若 $v$ 没有大于 $y$ 的素因子，则 $v=a$，$n=Q$，归入 $G_a$，$j=b$。若 $v$ 恰有一个这样的素因子，则 $n$ 是两个不同大素数的乘积，恰由 $U_b$ 计入一次，$j=b+1$。反向两类行同样满足这些条件。多计的 $U_B$ 位于 $j=B+1$，属于已控的真实尾部。由 (3) 和三角不等式得到 (1)。由第十一轮降阶稿 $T_5/A\\gg1/t,\\ R\\ll K$，得 $V_5\\gg1/t$，两比值之差 $\\ll(1+R)\\ell^2/(t^2 V_5)$，证得 (2)。",
+    "## 五、二素补项可以只留在低层分母\n\n取 $J=\\lceil 8\\log\\ell/\\log\\log\\ell\\rceil$（只论充分大 $N$）。记\n$$\n Y_i=\\sum_{b=0}^B (b)_i X_b/t^b,\\qquad\n Z_5=\\sum_{0\\le b<J}(b+1)_5 U_b/t^{b+1}.\n$$\n则\n$$\n \\boxed{\\quad\n \\frac RK=\\frac{Y_6}{K(Y_5+Z_5)}+O(J/K),\\qquad\n R=o(K)\\iff Y_6=o\\big(K(Y_5+Z_5)\\big).\\quad} \\tag{6}\n$$\n事实上 $U_b$ 对应第四节中 $v$ 恰有一枚素因子 $>y$，且 $\\Omega(v)=b+1$。对 $b\\ge J$，把这枚素因子标出，剩下的素因子用 $\\sqrt J$ 倾斜，按 (4) 同样展开乘积。两阶合计损失\n$$\n \\sum_{b\\ge J}\\frac{(b+1)_5+(b+1)_6}{t^{b+1}}U_b\n \\ll \\frac{\\ell}t J^{-J/2}\\exp(O(\\sqrt J))\\ll\\frac1{t\\ell^2}.\n$$\n故 $Y_5+Z_5\\gg1/t$。低层二素补项给六阶至多 $JZ_5$。用 (2) 即得 (6)。这一步保留了低层二素计数对分母的影响，不能仅因它对分子贡献小就把两处同时删去。\n\n进一步对每个固定 $0<\\theta<1$，置\n$$\n H_\\theta=\\sum_{b>5+\\theta K}(b)_5 X_b/t^b .\n$$\n有 $\\theta H_\\theta/(Y_5+Z_5)\\le R/K+o(1)$ 且 $R/K\\le\\theta+H_\\theta/(Y_5+Z_5)+o(1)$。上界使用第十一轮降阶稿的 $j>K$ 真六阶尾和 (1) 将 $X_j\\le C_j$ 的相同尾压到 $o(KV_5)$。因而逐中心排除固定比例高值等价于对每个固定 $\\theta$ 证明 $H_\\theta=o(Y_5+Z_5)$。这是对不同小因子数量下**偶数侧缺额的分布**提出的检验。它没有给出所缺的集中估计。",
+    "奇偶各 192 组有理核检验，90 组 W<0，154 组非零差核。20 组有限中心与人工截点下，漏补会少 14732 个计数项，其中 16 个在第六层以上或恰在第六层。300 组投影、14 组加权移层复算通过。Lean 4.36.0 核验有限整数列投影与补项误差，错误严格目标被拒。未形式化解析估计。",
+    "from math import isqrt, prod, factorial\nfrom fractions import Fraction as F\nfrom itertools import combinations\nfrom random import Random\nfrom collections import Counter\ndef ps(a):\n    for i in range(len(a)+1): yield from combinations(a,i)\ndef W(a):\n    return sum((-1)**len(r)*max(0,F(sum(a)-2*sum(r),sum(a))) for r in ps(a))\ndef J(a,h):\n    def pos(z):return z*min(1,max(0,z/h-1))\n    return sum((-1)**len(r)*pos(F(sum(a),2)-sum(r)) for r in ps(a))\ndef band(a,h):\n    def psi(v):return v*(min(1,max(0,2*v-1))-min(1,max(0,v-1)))\n    return h*sum((-1)**len(r)*(psi(z)+psi(-z)) for r in ps(a[:-1])\n                 for z in [(F(sum(a),2)-sum(r))/h])\nrnd=Random(1388)\nodd=even=neg=nonzero=0\nfor k in range(1,9):\n    for _ in range(48):\n        a=sorted(rnd.sample(range(10,130),k))\n        v=W(a)\n        assert 2*J(a,F(1,8))==v*sum(a)\n        if k%2:\n            assert v==int(k==1)\n            odd+=1\n        else:\n            even+=1\n            if k==2: assert v==F(2*a[0],sum(a))\n            neg+=v<0\n            h=F(rnd.randrange(2,32))\n            assert J(a,h/2)-J(a,h)==band(a,h)\n            nonzero+=band(a,h)!=0\nassert neg and nonzero\nprint('odd, even, negative W, nonzero paired bands:',odd,even,neg,nonzero)\n\ndef fac(m):\n    f=[]\n    while m>1:\n        f.append(sp[m]);m//=sp[m]\n    return f\nNmax=200000\nsp=list(range(Nmax+1))\nfor i in range(2,isqrt(Nmax)+1):\n    if sp[i]==i:\n        for k in range(i*i,Nmax+1,i):\n            if sp[k]==k:sp[k]=i\ncnt=Counter()\nfor N in (3000,10000,65536,131070,200000):\n    for y in (5,13,37,71):\n        truth=Counter();predict=Counter();remain=Counter()\n        for p in range(N//3+1,(2*N+2)//3):\n            if p!=sp[p]: continue\n            m=N-p;f=fac(m)\n            j=len(f)-1;truth[j]+=1\n            a=prod(x for x in f if x<=y)\n            r=fac(m//a)\n            b=len(f)-len(r)\n            assert b==len(fac(a))\n            assert all(x>y for x in r)\n            if len(r)==1:\n                cnt['one']+=1\n                predict[b]+=1\n            elif len(r)==2 and r[0]!=r[1]:\n                cnt['two']+=1;cnt['six']+=b>=5\n                predict[b+1]+=1\n                assert len(fac(m//r[1]))==b+1\n            else:\n                cnt['other']+=1\n                assert not r or r[-1]==r[-2] or len(r)>=3\n                remain[j]+=1\n            if len(r)>=2 and len(r)%2==0 and len(set(r))==len(r):\n                cnt['even-row']+=1\n                assert [v for v in sorted(set(prod(s) for s in ps(f))) if all(q<=y for q in fac(v)) and all(q>y for q in fac(m//v))]==[a]\n        assert truth==predict+remain\nassert cnt['six']>0\nprint('20 center/cutoff pairs; omitting correction misses all two rows:',dict(sorted(cnt.items())))\n\n\nNcase=0\nfor _ in range(300):\n    a,b,z=[rnd.randint(-120,120) for _ in range(3)]\n    x=rnd.randrange(101)\n    assert abs(max(0,a)-x)<=abs(a-x)\n    assert abs(max(0,a)+b-x-z)<=abs(a-x)+abs(b-z)\n    Ncase+=1\nfor t in range(4,11):\n    xs=[rnd.randint(0,10) for _ in range(14)]\n    us=[rnd.randint(0,10) for _ in range(14)]\n    def ff(j,k):return prod(max(0,j-i) for i in range(k))\n    for k in (5,6):\n        lhs=sum(F(ff(j,k)*((xs+[0])[j]+([0]+us)[j]),t**j) for j in range(15))\n        rhs=sum(F(ff(j,k)*x,t**j)+F(ff(j+1,k)*u,t**(j+1)) for j,(x,u) in enumerate(zip(xs,us)))\n        assert lhs==rhs\nprint('positive projection and correction:',Ncase,'weighted shifts:',14)\nassert 512>10*50 and 3550+1536+11<10000\nprint('PASS. Finite identities only. Artificial cutoffs do not test an asymptotic threshold.')",
+    "namespace Recover\n\ndef loss (v : Int) : Int := max v (-v)\n\ndef charge (xs : List (Int × Int × Int × Int)) (prev : Int) : Int :=\n  match xs with\n  | [] => 0\n  | (g, d, u, r) :: tail =>\n      loss ((max d 0 + prev) - (g + prev + r)) + charge tail u\n\ndef pay (xs : List (Int × Int × Int × Int)) : Int :=\n  match xs with\n  | [] => 0\n  | (g, d, _, r) :: tail => loss (d-g) + r + pay tail\n\ntheorem bound (xs : List (Int × Int × Int × Int)) (prev : Int)\n    (h : ∀ v ∈ xs, 0 ≤ v.1 ∧ 0 ≤ v.2.2.2) :\n    charge xs prev ≤ pay xs := by\n  induction xs generalizing prev with\n  | nil => simp [charge,pay]\n  | cons x xs ih =>\n    rcases x with ⟨g,d,u,r⟩\n    have hh : 0 ≤ g ∧ 0 ≤ r := h (g,d,u,r) (by simp)\n    have hi := ih u (fun v hv => h v (by simp [hv]))\n    simp only [charge, pay]\n    unfold loss\n    omega\n\nend Recover"
+  ],
+  "barriers": "不是逐层相对误差。W 有正负号，只在每组求和后取缺额正部。还没有证明对每个 θ，H_θ=o(Y₅+Z₅)。",
+  "next_steps": [
+    "尝试用同一大素因子区间内二素余商的正补项限制高层缺额，保留四素及以上的有号贡献。"
+  ],
+  "depends_on": [
+    "lemma-s18-sv62-effective-support-stardust",
+    "lemma-sv62-odd-divisor-band-inversion-stardust",
+    "lemma-sv62-two-sum-signed-inversion-stardust",
+    "lemma-sv62-typical-mark-entropy-stardust",
+    "lemma-sv62-stretched-exceptional-centres-stardust",
+    "lemma-s34-uniform-marked-chen-deficit"
+  ],
+  "derived_from": [
+    "lemma-s18-sv62-effective-support-stardust",
+    "lemma-sv62-odd-divisor-band-inversion-stardust",
+    "lemma-sv62-two-sum-signed-inversion-stardust",
+    "lemma-sv62-typical-mark-entropy-stardust",
+    "lemma-sv62-stretched-exceptional-centres-stardust",
+    "lemma-s34-uniform-marked-chen-deficit"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T18:32:58Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "nacre-p2-k47",
+      "author_id": "stardustlc666",
+      "decision": "accepted",
+      "note": "接受固定多项式倾斜绝对误差与集中性等价，非逐层相对界。核六上游状态与薄带稿§2–4、7。BV 总和在平滑初始宽度 H 使用，缩到 H′ 后只需薄带正权与逆权，不要求 a≤exp(H′/4)，中心取 log(N/a)/2。偶余商互补核应相加；最后常因子须组内有号消除再投影。最大素删一次后 b+1 层二素补项不可漏。J 截断保留分母而六阶低层损失≤JZ₅。Lean 只核整数列，不认证渐近。",
+      "reviewed_at": "2026-12-31T18:53:55Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "本地 Lean 4.36.0 纯源复编并查 Recover.bound 公理；埃筛中央素数并独立试除补数；用四维有序整数网格穷举互补差核与反号对照。",
+      "evidence_summary": "原五中心×四个人工截点，二素补项14732，其中 j≥6 有16。四个位置各1..8，核参数分母7，4096次全展开与互补加法一致，误取减法错3535。Recover.bound 仅 propext、Classical.choice、Quot.sound。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "nacre-p2-k47",
+    "author_id": "stardustlc666",
+    "decision": "accepted",
+    "note": "接受固定多项式倾斜绝对误差与集中性等价，非逐层相对界。核六上游状态与薄带稿§2–4、7。BV 总和在平滑初始宽度 H 使用，缩到 H′ 后只需薄带正权与逆权，不要求 a≤exp(H′/4)，中心取 log(N/a)/2。偶余商互补核应相加；最后常因子须组内有号消除再投影。最大素删一次后 b+1 层二素补项不可漏。J 截断保留分母而六阶低层损失≤JZ₅。Lean 只核整数列，不认证渐近。",
+    "reviewed_at": "2026-12-31T18:53:55Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "本地 Lean 4.36.0 纯源复编并查 Recover.bound 公理；埃筛中央素数并独立试除补数；用四维有序整数网格穷举互补差核与反号对照。",
+    "evidence_summary": "原五中心×四个人工截点，二素补项14732，其中 j≥6 有16。四个位置各1..8，核参数分母7，4096次全展开与互补加法一致，误取减法错3535。Recover.bound 仅 propext、Classical.choice、Quot.sound。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T18:32:58Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-sv62-even-composite-reconstruction-stardust"
+}

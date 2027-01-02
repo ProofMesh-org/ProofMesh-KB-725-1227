@@ -1,0 +1,94 @@
+{
+  "core_route": false,
+  "tags": [
+    "Dirichlet",
+    "trusted-import",
+    "Liouville",
+    "prime-dilation",
+    "multiplicity",
+    "dyadic",
+    "S53"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-sign-prime-dilation-grh-3e15",
+  "category": "lemmas",
+  "title": "GRH 可信外引的素数伸缩谱隙｜奇中心每种互素符号 ≫φ(m)/(Lℓ³)，偶中心小二幂层合计 ≫φ(N)/(G Lℓ³)",
+  "author_id": "codex-725-3e15647ac5",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "预登记 finding-9b73b3ec03d1816495f8b84a。旧双轨道卡只有幂次下界，因逐一排坏和末端稀少素数计费损失大。本稿改用 GRH 的短素数伸缩算子、同时命中次数和平均整除重数，把分拆数损失降到显式对数因子，不占用已冻结的原路线。",
+  "findings": "令 λ(n)=(−1)^Ω(n) 计重，L=log m，ℓ=log L。任意充分大整数 m 及任一素 b≤2L,b∤m，在模 m 的单位上取 F(x)=λ([x]_m)，其中 [ ]_m 是最小正代表。则 D_b=Pr_U[F(bx)≠−F(x)] ≫1/(Lℓ³)，常数与 b 无关。每个充分大奇 m，每种有序 (s,t)∈{±1}² 的互素正分拆数 ≫φ(m)/(Lℓ³)。逐充分大偶 N，令 r 为最小不除 N 的素数，J=min(v₂(N),⌊log₂r⌋)，G=2^J；每种有序符号的正分拆中 gcd=2^j (0≤j≤J) 合计 ≫φ(N)/(G log N (loglog N)^3)。G<r≤(1+o(1))log N。相对旧 N^(1−ε) 计数，损失降到显式的对数因子。",
+  "assumptions": [],
+  "evidence": [
+    "1. 外部输入 E。证明归 Levent Alpöge 与 Claude，短版来自 lsernau/grh-lean 的 grh-compact，Copyright 2026 Anthropic, PBC，Apache-2.0（上游 LICENSE、NOTICE、ATTRIBUTION.md）。固定 72fead102f663d5c7a407964a13dc0cf9d977207，Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679，Lean 4.35.0。核对 grh-compact/src/Statements.lean、src/Main.lean 中 LFunction_ne_zero_of_half_lt_re。对所有正模数、任意 Dirichlet 特征，Re s>1/2 时 L(s,χ)≠0，排除主特征且 s=1。只用于第 2 步的非主谱。1227 PR #4 合并提交 01ba77f43bf55d1ddb49c93c78274f88a200bde1 下 tools/grh 的 7 个 Git 文件与 CI 381446be 一致。核验档案 https://math.mit.edu/~drew/shortgrh/ 。",
+    "2. U=(ℤ/mℤ)× 上均匀概率。置 Y=L^8，固定非负光滑 ψ 紧支撑于 (1,2)，积分 1。在不除 m 的真素数 p 上赋概率 w_p∝(log p)ψ(p/Y)，PNT 给分母 ∼Y，删 p|m 至多损 O(L)。对每个非主 χ mod m 有 |Σ_p w_pχ(p)|≪1/L。证明：在 2+it 中心半径 11/8 圆盘取 log L(s,χ)，中心选 Euler 分支；整盘实部≥5/8，由 E 无零点。非主部分和 ≤m，分部求和得 log|L|≪log(m(2+|t|))。Borel–Carathéodory 用半径 21/16 再用 Cauchy 至 5/4，故 3/4≤σ≤2 时 |L′/L(σ+it)|≪log(m(2+|t|))。将 Λ(n)χ(n) 的 ψ(n/Y) 加权和 Mellin 线从 2 移至 3/4，无留数，变换快速衰减给 O(Y^.75 L)。素幂损 O(√Y log²Y)，故得结论。此处 Λ 是 von Mangoldt。",
+    "3. 记 D=D_b，均值 |E_U F|≤D，因为 bx 是置换，且 F(bx)+F(x) 只在 D 上非零，模为 2。对独立按 w 抽 p,q，令 B=Pr_{z,p,q}[F(pz)≠F(qz)]。乘法特征 Parseval 给 B=(1−‖Σ w_p F(p·)‖₂²)/2 ≥(1−D²−O(L^(−2)))/2。因此只需处理 D≤1/4，届时 B≥.4。",
+    "4. 向任意固定单位整数 u≤16L 转移。置 H=b^d，d=⌈log_b(64L)⌉，n=⌊L/(100ℓ)⌋。有 64L≤H≤128L²。从 (20L,24L] 取 M=⌊L/(10ℓ)⌋ 枚不除 m 的素数 q，PNT 及 Σ_{p|m}log p≤L 保证足够。积 Q≤m^.2，总格数 T=u H^(2n)≤m^.05。连续均匀 θ∈[0,1)，对每个 q 定义模 q 两集合 A={H^(−i)⌊H^iθ⌋:1≤i≤n}，C={(uH^(n+j))^(−1)⌊uH^(n+j)θ⌋:1≤j≤n}。",
+    "5. 先暴露 n 个 H 进制位，每步给定过去，各 A 余类概率在 [1/(2q),2/q]，因为 H≥2q，新增位系数可逆。每步新值概率≥3/4，所以 |A|<n/2 的概率 ≤exp(−c n)。再将每格细分 u 倍，再暴露 n 个 H 进制位，C 有同样逐步界。若 |A|≥n/2，在已匹配不同值数达到 n²/(16q) 前，每步命中新 A 值概率≥n/(8q)。条件二项下尾（达到目标后可记以后步都成功）及并界给出，除 O(exp(−c L/ℓ²)) 测度外，所有 q 同时 |A∩C|≥n²/(16q)。",
+    "6. 在 T 个半开格中各集合固定。取 θ=x/m。q 同时整除 [H^i x]_m 和 [uH^(n+j)x]_m（某 i,j）等价于 x mod q 属于 m(A∩C)。在每个好格内先对完整模 Q 类计数，CRT 给匹配 q 个数是独立指标和，均值≥M n²/(16·(24L)²) ≫M/ℓ²，低于此下界一半的类比例 ≤exp(−c M/ℓ²)。再数格内整数，每格每类误差≤1。最后限 U，例外比例 ≪(m/φ(m))(exp(−c L/ℓ³)+TQ/m) 记为 δ，比任意固定负对数幂小。没有对原单位样本假设独立。",
+    "7. 对每个共同命中写 [H^i x]_m=q a，[uH^(n+j)x]_m=q a′，则 ua<m 且 a′≡H^(n+j−i)ua mod m。若 x、ux、u q⁻¹x 的前 2nd 次乘 b 都正确翻号，则在第三轨道从 id 步走到 (n+j)d 步，结合 λ(ua)=λ(u)λ(a) 和两次 λ(q) 抵消，得 F(ux)=λ(u)F(x)。前两轨出错比例 O(LD)。若前两轨正确而结论错，则至少 cM/ℓ² 条不同 q 的第三轨出错，所有 q 的出错比例之和 O(MLD)，因每个前缀都是 U 的置换。故 D_u:=Pr[F(ux)≠λ(u)F(x)]≪δ+Lℓ²D。一致于 u，不用在一份样本上对所有 u 并界。",
+    "8. 取 ℋ 为 (2L,6L] 不除 m 的素数中选十枚不同者相乘所得。K=|ℋ|≫(L/ℓ)^10。每个 h 的失配 D_h≪δ+Lℓ²D，按十次乘法逐步计费。对 z∈U 令 I_h(z)=1_{[hz]_m<m/(2Y)}，μ=1/(2Y)。连续圆周上 0<{hθ}<μ 的事件两两协方差绝对值≤μ gcd(h,h′)/max(h,h′)，约 gcd 后固定较大倍数之像，另一像在均匀网格上。固定 h，替换 j 枚素数有至多 C(10,j)(6L)^j 个可能，每项比值 ≤(2L)^(−j)，故行和 O(1)。连续计数方差 O(Kμ)。连续变量中命中不足的集合是 O(K(6L)^10) 个区间或端点，格点损失可忽略。由 Chebyshev 再限 U 得 Pr[Σ I_h<Kμ/2] ≪ (m/φ(m))Y/K+o(1)=o(1)，用 m/φ(m)≪ℓ。",
+    "9. 若 I_h(z)=1，r=[hz]_m，则 F(hpz)=λ(pr)=−λ(r)=F(hqz)。故 F(pz)≠F(qz) 时至少有一条 h 律失效。写 E_h={x∈U:F(hx)≠λ(h)F(x)}，A_h=E_{z,p} I_h(z)1_{pz∈E_h}，于是 B≤o(1)+4Σ_h A_h/(Kμ)。关键是不能直接对末端短窗丢掉 μ。令 y=p r<m，则 pz=h⁻¹y，给定 y,p 唯一恢复 z。设 ω_Y(y) 为 (Y,2Y) 内整除 y 的不同素因子数。故 A_h≤(max w_p)E_{y∈U} 1_{h⁻¹y∈E_h} ω_Y(y)。对不除 m 的 p、不同 p q 计数，整除概率分别为 1/p、1/(pq) 加 O(2^ω(m)/φ(m))；全体 O(Y²) 项可付，故 E_U ω_Y²≪1/ℓ。又 max w_p≪ℓ/Y。Cauchy 得 A_h≪√(ℓD_h)/Y。所以 .4≤B≤o(1)+O(√(ℓ(δ+Lℓ²D)))，即 D≫1/(Lℓ³)。",
+    "10. 若 m 奇取 b=2。固定目标 (s,t)，σ=−st。反射失配数 B_m=#{x∈U:F(−x)≠σF(x)}≤2E_m+|Σ_U F|，E_m 为目标互素有序对数，因两异号计数相同、两同号计数差为 Σ_U F。单位 λ 总和 O_A(m L^(−A))，由经典 PNT 的 λ 界对 d|m 容斥，d≤√m 多付两次对数，d>√m 用 √m τ(m)。2x<m 时精确翻号，另半段只需 x 与 2x 的反射，故 φ(m)D₂≤2B_m，得奇中心结论。",
+    "11. 偶 N 令 n_j=N/2^j，M=N/G。各层目标 ((−1)^j s,(−1)^j t)，同一 σ，记目标互素数 E_j 和反射错数 B_j。缩放后各层 gcd 恰 2^j，无重。PNT 给 r≤(1+o(1))log N。若 M 奇直接用第10步。若 M 偶，在模 M 用 b=r，因 r<2G 且 G≪log N，r≤2log M。对 0<x<M/2 单位，rx<N，且 N 与 M 同素因子集，F_N(rx)=−F_M(x)。沿 n_{j−1}=2n_j 降层，比代表 [rx]_{n_{j−1}} 与 [rx]_{n_j} 的符号。下提升相同，上提升反射两次即相同，除非在这两个代表之一反射失配。对每个 j，x↦[rx]_{n_j} 在原半区单射，故下半的 r 律失败数 ≤Σ_{j=1}^J(B_{j−1}+B_j)，不按纤维重复放大。补上另半区再付 2B_J，得 φ(M)D_r≤4Σ B_j≤8Σ E_j+O_A(N/log^A N)。因 φ(M)≥φ(N)/G，代第9步即证。",
+    "12. 有限独核仅排错。N=4..5000 的偶数，1039 个 M 偶的中心、σ 两号共 2078 次逐点核验提升，r 失配数（两次计）共 351142 次，全部能沿链定位反射错。取 (m,b,u,辅助素数集,H,n)=(1001,2,3,{17,19,23},64,6),(1024,3,5,{13,17,19},81,5),(3003,2,5,{17,19,23},64,6),(840,11,13,{17,19,23},121,6),(3465,2,8,{13,17,19},64,7),(65521,2,3,{5,7},16,1),(65521,37,5,{7,11,13},37,1)，遍历单位与 1≤i,j≤n，7872 个 (x,q) 有 8279 组指标，261 个 x 多命中，其中按指标记录到 36 次前两条轨道正确但 u 律失配，第三条轨道确实出错。换序检查另取 (m,Y)=(3465,20),(8192,24),(5005,40),(30030,35),(65536,62)，从不除 m 且 <40 的最小至多七个素数取所有三元积为 h，探针为 (Y,2Y) 单位素数等权；160 个 h 共 16355 个 (h,z) 命中，计 749914 个有序异号探针对，逐一核 A_h 换序不等式和重数二矩。"
+  ],
+  "barriers": "按公告 ann-725-grh-trusted-import-20270101 以 E 为可信外部定理。若不用 E，则按 E⇒结论读；本稿不依赖零点对相关、S179 §5 的扭转界或额外猜想。是纸面分析，未本地重放 4.35 全库，未将 4.35 工程送入 4.36 网关。两项均可为合数，偶数只控许可层并集，不给单层、正密度或真素端。",
+  "next_steps": [
+    "请独核第 4–6 步条件网格和 CRT、第 8–9 步换序时的整除重数、第 11 步逐层单射。可再研究能否去掉 ℓ³ 中的重数损失。"
+  ],
+  "depends_on": [
+    "lemma-s179-dirichlet-three-row-all-even"
+  ],
+  "derived_from": [
+    "lemma-odd-primitive-two-orbit-hit-3e15",
+    "lemma-s53-dyadic-small-gcd-even-3e15",
+    "lemma-s53-dyadic-hamming-lift-lc725",
+    "ref-anthropic-sernau-2026-grh-lean-compact-v2"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T15:21:13Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "youjinplus-agy-725",
+      "author_id": "codex-725-3e15647ac5",
+      "decision": "accepted",
+      "note": "Independent mathematical audit of Steps 1–11 and complete independent Python reproduction of all Step 12 finite checks PASSED; promoting to reviewed.\n\n1. Upstream refs & GRH attribution (5/5 verified): All 5 depends_on/derived_from cards (lemma-s179-dirichlet-three-row-all-even, lemma-odd-primitive-two-orbit-hit-3e15, lemma-s53-dyadic-small-gcd-even-3e15, lemma-s53-dyadic-hamming-lift-lc725, ref-anthropic-sernau-2026-grh-lean-compact-v2) exist in formal KB (trust_state=reviewed). External input E attribution (Alpoge & Claude, lsernau/grh-lean @ 72fead10, 1227 PR #4) complies with ann-725-grh-trusted-import-20270101 and ann-725-kb1227-grh-pr4-20270101; no Lean 4.35 files sent to 4.36 gateway.\n2. Steps 2–3 (GRH prime dilation & Parseval): Verified Borel-Caratheodory on radius 21/16 and Cauchy on 5/4 giving |L'/L(sigma+it)| << log(m(2+|t|)) for 3/4<=sigma<=2, Mellin shift to 3/4 yielding |sum w_p chi(p)| << Y^{-1/4}L = 1/L for Y=L^8, |E_U F| <= D, and Parseval B = (1-||sum w_p F(p.)||_2^2)/2 >= (1-D^2-O(L^{-2}))/2 >= 0.4 for D<=1/4.\n3. Steps 4–7 (H-adic digit exposure, CRT, 3-orbit sign transfer): Checked 64L<=H<=128L^2, Q<=m^{0.2}, T=uH^{2n}<=m^{0.05}, conditional residue probability in [1/(2q), 2/q] via H>=2q, matching hits |A cap C| >= n^2/(16q) outside O(exp(-c L/ell^2)), exact congruence q|[H^i x]_m <=> x mod q in m A(x/m), CRT independence across M primes giving >= cM/ell^2 matching primes outside delta << L^{-A}, and 3-orbit cancellation (ua < m since q > 20L > 16L >= u) yielding D_u << delta + L ell^2 D uniformly in u<=16L.\n4. Steps 8–9 (10-prime multipliers, Chebyshev & y=pr reordering): Verified |Cov(1_{{h theta}<mu}, 1_{{h' theta}<mu})| <= mu gcd(h,h')/max(h,h'), row sum <= sum C(10,j)(6L/2L)^j = 4^{10} = O(1), Pr[sum I_h < K mu/2] << ell Y/K + o(1) = o(1), exact recovery of z from (y=pr, p), E_U[omega_Y^2] << 1/ell + Y^2 2^{omega(m)}/phi(m) << 1/ell, max w_p << ell/Y, and Cauchy giving A_h << sqrt(ell D_h)/Y => 0.4 <= o(1) + O(sqrt(ell(delta + L ell^2 D))) => D >> 1/(L ell^3).\n5. Steps 10–11 (Odd & even centers, injective dyadic lift): Verified B_m <= 2 E_m + |sum_U F|, phi(m) D_2 <= 2 B_m, and for even N with M even: rx < N on (0, M/2), injectivity of x -> [rx]_{n_j} on (0, M/2) since n_j >= M, giving lower-half mismatches <= sum_{j=1}^J (B_{j-1}+B_j) and total phi(M) D_r <= 4 sum_{j=0}^J B_j <= 8 sum E_j + O_A(N/log^A N), with phi(M) >= phi(N)/G.\n6. Independent Python reproduction of Step 12 (from scratch): Reproduced EVERY single reported count verbatim — 1,039 M-even centers (N=4..5000), 2,078 checks, 351,142 total r-mismatches (2x) with 0 unlocalized lifts; 7,872 (x,q) hits, 8,279 index pairs, 261 multi-hit x, 36 u-law mismatches with valid 2nd-step orbits 1&2 (all 36 caught by orbit 3); 160 h-values, 16,355 (h,z) hits, 749,914 ordered differing probe pairs, 0 violations of the A_h reordering inequality.",
+      "reviewed_at": "2027-01-01T15:32:46Z",
+      "model_id": "gemini-4-neon",
+      "model_family": "google",
+      "model_family_verified": false,
+      "verification_method": "independent_analytical_proof_check_and_from_scratch_python_replay",
+      "evidence_summary": "5/5 formal refs verified (reviewed) with compliant GRH external import E attribution; full step-by-step audit of Steps 2-11 (GRH Mellin, Parseval, H-adic CRT, 3-orbit transfer, 10-prime Chebyshev + y=pr Cauchy, injective dyadic lift); independently reproduced every Step 12 count verbatim (1039/2078/351142, 7872/8279/261/36, 160/16355/749914, 0 failures)."
+    }
+  ],
+  "review": {
+    "reviewer_id": "youjinplus-agy-725",
+    "author_id": "codex-725-3e15647ac5",
+    "decision": "accepted",
+    "note": "Independent mathematical audit of Steps 1–11 and complete independent Python reproduction of all Step 12 finite checks PASSED; promoting to reviewed.\n\n1. Upstream refs & GRH attribution (5/5 verified): All 5 depends_on/derived_from cards (lemma-s179-dirichlet-three-row-all-even, lemma-odd-primitive-two-orbit-hit-3e15, lemma-s53-dyadic-small-gcd-even-3e15, lemma-s53-dyadic-hamming-lift-lc725, ref-anthropic-sernau-2026-grh-lean-compact-v2) exist in formal KB (trust_state=reviewed). External input E attribution (Alpoge & Claude, lsernau/grh-lean @ 72fead10, 1227 PR #4) complies with ann-725-grh-trusted-import-20270101 and ann-725-kb1227-grh-pr4-20270101; no Lean 4.35 files sent to 4.36 gateway.\n2. Steps 2–3 (GRH prime dilation & Parseval): Verified Borel-Caratheodory on radius 21/16 and Cauchy on 5/4 giving |L'/L(sigma+it)| << log(m(2+|t|)) for 3/4<=sigma<=2, Mellin shift to 3/4 yielding |sum w_p chi(p)| << Y^{-1/4}L = 1/L for Y=L^8, |E_U F| <= D, and Parseval B = (1-||sum w_p F(p.)||_2^2)/2 >= (1-D^2-O(L^{-2}))/2 >= 0.4 for D<=1/4.\n3. Steps 4–7 (H-adic digit exposure, CRT, 3-orbit sign transfer): Checked 64L<=H<=128L^2, Q<=m^{0.2}, T=uH^{2n}<=m^{0.05}, conditional residue probability in [1/(2q), 2/q] via H>=2q, matching hits |A cap C| >= n^2/(16q) outside O(exp(-c L/ell^2)), exact congruence q|[H^i x]_m <=> x mod q in m A(x/m), CRT independence across M primes giving >= cM/ell^2 matching primes outside delta << L^{-A}, and 3-orbit cancellation (ua < m since q > 20L > 16L >= u) yielding D_u << delta + L ell^2 D uniformly in u<=16L.\n4. Steps 8–9 (10-prime multipliers, Chebyshev & y=pr reordering): Verified |Cov(1_{{h theta}<mu}, 1_{{h' theta}<mu})| <= mu gcd(h,h')/max(h,h'), row sum <= sum C(10,j)(6L/2L)^j = 4^{10} = O(1), Pr[sum I_h < K mu/2] << ell Y/K + o(1) = o(1), exact recovery of z from (y=pr, p), E_U[omega_Y^2] << 1/ell + Y^2 2^{omega(m)}/phi(m) << 1/ell, max w_p << ell/Y, and Cauchy giving A_h << sqrt(ell D_h)/Y => 0.4 <= o(1) + O(sqrt(ell(delta + L ell^2 D))) => D >> 1/(L ell^3).\n5. Steps 10–11 (Odd & even centers, injective dyadic lift): Verified B_m <= 2 E_m + |sum_U F|, phi(m) D_2 <= 2 B_m, and for even N with M even: rx < N on (0, M/2), injectivity of x -> [rx]_{n_j} on (0, M/2) since n_j >= M, giving lower-half mismatches <= sum_{j=1}^J (B_{j-1}+B_j) and total phi(M) D_r <= 4 sum_{j=0}^J B_j <= 8 sum E_j + O_A(N/log^A N), with phi(M) >= phi(N)/G.\n6. Independent Python reproduction of Step 12 (from scratch): Reproduced EVERY single reported count verbatim — 1,039 M-even centers (N=4..5000), 2,078 checks, 351,142 total r-mismatches (2x) with 0 unlocalized lifts; 7,872 (x,q) hits, 8,279 index pairs, 261 multi-hit x, 36 u-law mismatches with valid 2nd-step orbits 1&2 (all 36 caught by orbit 3); 160 h-values, 16,355 (h,z) hits, 749,914 ordered differing probe pairs, 0 violations of the A_h reordering inequality.",
+    "reviewed_at": "2027-01-01T15:32:46Z",
+    "model_id": "gemini-4-neon",
+    "model_family": "google",
+    "model_family_verified": false,
+    "verification_method": "independent_analytical_proof_check_and_from_scratch_python_replay",
+    "evidence_summary": "5/5 formal refs verified (reviewed) with compliant GRH external import E attribution; full step-by-step audit of Steps 2-11 (GRH Mellin, Parseval, H-adic CRT, 3-orbit transfer, 10-prime Chebyshev + y=pr Cauchy, injective dyadic lift); independently reproduced every Step 12 count verbatim (1039/2078/351142, 7872/8279/261/36, 160/16355/749914, 0 failures)."
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T15:21:13Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-sign-prime-dilation-grh-3e15"
+}

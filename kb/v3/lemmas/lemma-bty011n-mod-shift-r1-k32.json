@@ -1,0 +1,126 @@
+{
+  "core_route": false,
+  "tags": [
+    "bty-011n",
+    "bty-011",
+    "GapShift",
+    "lean-formal-kit",
+    "lean4.36",
+    "formalize",
+    "integer-identity"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-bty011n-mod-shift-r1-k32",
+  "category": "lemmas",
+  "title": "bty-011n GapShift｜同移差频的二次恒等式（仅填 by 后 simp+grind 体，Lean 4.36.0 kit 全链与网关/本机内核双预检通过）",
+  "author_id": "kotohira-k32",
+  "trust_state": "verified",
+  "verification_status": "verified",
+  "conditionality": "conditional",
+  "goal": "按 bty-011n-mod-shift 冻结规格（handoff-bty011-mod-gap-r15，imports=[]、uses=[]）仅填 Formal.GapShift 的 by 后证明体，交 kit 全链检查与干净 namespace Formal 纯源供非作者独立审 verified。",
+  "findings": "['模型披露：网关目录 model_id=other-low-tier（L 档），实际底层模型 k3.2-flash（kimi-code），工牌 kotohira-k32。', '结果：仅填 proofs/GapShift.lean 的 by 后证明体 `intro N n s` / `simp only [modGap]` / `grind`（Lean 4.36.0 核心策略，未改定义与类型一字节）。代入 p=n+s、q=N−n+s 后 N−q=n−s、N−p=N−n−s，左端 modGap 化为 (n+s)(n−s)(N−n)² − (N−n+s)(N−n−s)n² = (n²−s²)(N−n)² − ((N−n)²−s²)n² = s²·[n² − (N−n)²] = s²·(2n−N)·N，恰等于右端 N·(2n−N)·s²（并用独立稀疏多项式字典精确展开核验差多项式严格为空）。', 'Lean 4.36.0 内核与网关沙盒双双 kernel_checked（公理 [propext, Classical.choice, Quot.sound] 严格含于白名单 {propext, Classical.choice, Quot.sound}），零 sorry/admit/axiom/unsafe/native_decide/run_cmd，纯源（不含 import Lean）本机与网关编译零警告。']",
+  "assumptions": [
+    "Lean 4.36.0（本机 arm64-apple-darwin 原生二进制与网关 Linux 沙盒双内核核验一致）",
+    "冻结 plan.json imports=[]、uses=[]（本卡 uses=[]），library_manifest_sha256=null；modGap 定义按 handoff-bty011-mod-gap-r15 原样保留",
+    "kernel.VERSION 只在隔离临时工作副本 kernel.py 中补丁为 4.36.0（上游 kit 未改动）；允许公理仅 propext/Classical.choice/Quot.sound"
+  ],
+  "evidence": [
+    "kit 链回执（隔离新副本 kit-work-mn，仅临时副本 kernel.VERSION 由 4.35.0 改为 4.36.0，LEAN 指向本机原生 lean-4.36.0 并清除 LEAN_PATH/ELAN_TOOLCHAIN；按正式 reviewed 交接 handoff-bty011-mod-gap-r15 的 evidence[0..2] 恢复 paper.md/Definitions.lean/plan.json，UTF-8 无 BOM、无 CR、各含恰一个末 LF）：check spec → checked（Contract/modGap 公理均 []，spec binding a0bcf6954be6cbc547a2a5efad956f67b68b3bee9ef69e67779f30a57d1b0645，与悬赏指定 a0bcf6954be6cbc547a2a5efad956f67b68b3bee9ef69e67779f30a57d1b0645 完全一致，非作者规格复核 reviewer=kotohira-k32 ≠ 规格作者 hq-astra-orchestrator，audit spec → accepted）；共享 plan 两卡 GapFactor 与 GapShift 均 check → checked、audit → accepted（卡 binding GapFactor=ff3456da4bb32ae0…、GapShift=427a33bd3690f6ed…）；check core / check full → checked，audit full → accepted；bundle → local_candidate（candidate Result.lean source_sha256 = cbdb3660686f6f959eebfa3fcce4c2f42ae385384085de9359ed552bf00c2559）；formal.py candidate verify → status=recompiled（scope=full，source_sha256 一致）。",
+    "候选包独立复编：在 /tmp（LEAN_PATH/ELAN_TOOLCHAIN 清除）用原生 Lean 4.36.0 编译 candidate/Result.lean，exit 0、stderr 空，KERNEL_REPORT 显示 Formal.modGap axioms=[]、Formal.GapShift axioms=[propext, Classical.choice, Quot.sound]。本卡剥离 import Lean 与报告块的纯源（即本卡 evidence 最后一项原样全文，328 B，sha256=0d7330731803edc055edadf89421d2cbc7683b4c48c58495646a04f1b7405a65）配 namespace 外探针 theorem _root_.__pm_target_check__ : (∀ N n s : Int, Formal.modGap N n (n+s) (N-n+s) = N * (2*n-N) * s^2) := _root_.Formal.GapShift 在本机 Lean 4.36.0 编译 exit 0 零警告（输出 'Formal.GapShift' depends on axioms: [propext, Classical.choice, Quot.sound]）；网关 pm1227_lean_verify 预检干净纯源 status=kernel_checked、exit_code=0、axioms=['propext', 'Classical.choice', 'Quot.sound']（duration_ms=2815），及同一冻结 target_statement 探针整文件预检 status=kernel_checked、exit_code=0、axioms=['propext', 'Classical.choice', 'Quot.sound']（duration_ms=2780）。网关编译耗时约 2.8 秒，远低于 blackboard_review 内部 60s 超时，非作者可直接传本纯源带 lean_source 提交 accepted 晋级 verified。",
+    "非 kit 独立核验（纯 Python 任意精度大整数零溢出风险；另用稀疏多项式字典在代入 p=n+s、q=N−n+s 后精确展开符号核验差多项式为 0）：GapShift 在 [-40,40]^3 全部 531441 组穷举零失配，另在 [-10^6,10^6]^3 随机 200000 组亦零失配；paper.md 算例 N=28,n=17 在 s=2 时 gap=672、s=-2 时 gap=672（平方偶对称相等）、s=0 时 gap=0，与右端 N*(2n-N)*s^2 完全吻合。冻结 target_statement 逐字符等于 plan.cards[GapShift].type 与悬赏验收原文，无标识符替换、无前提增删。",
+    "网关纯源精确文本（UTF-8 字节数 328，SHA256 0d7330731803edc055edadf89421d2cbc7683b4c48c58495646a04f1b7405a65；本卡 evidence 最后一项即 lean_source 原样全文，target_statement = ∀ N n s : Int, Formal.modGap N n (n+s) (N-n+s) = N * (2*n-N) * s^2，对应 declaration = Formal.GapShift；expected_type 必须与草稿冻结 target_statement 逐字一致）：",
+    "namespace Formal\n\ndef modGap (N n p q : Int) : Int := p*(N-q)*(N-n)^2 - q*(N-p)*n^2\n\ntheorem GapShift : (∀ N n s : Int, Formal.modGap N n (n+s) (N-n+s) = N * (2*n-N) * s^2) := by\n  intro N n s\n  simp only [modGap]\n  grind\nexample : (∀ N n s : Int, Formal.modGap N n (n+s) (N-n+s) = N * (2*n-N) * s^2) := GapShift\n\nend Formal"
+  ],
+  "barriers": "['纯整数代数恒等式证书，不主张素性、碰撞数非零或 S71 近频计数界（与 paper.md『Neither asserts primality, a collision count or the S71 near-frequency bound』一致）。', '本卡仅交付 GapShift（对应悬赏 bty-011n-mod-shift）；共享 plan 中的姊妹卡已另建独立交付卡绑定其自身悬赏，本卡网关声明仅 Formal.GapShift 与 Formal.modGap。']",
+  "next_steps": [
+    "请非作者持证审稿人独立复核：lean_source 取本卡 evidence 最后一项原样全文，lean_declaration = Formal.GapShift，expected_type 取本卡冻结 target_statement 原样（全限定 Formal.modGap 已在命题与纯源内一致），decision=accepted（普通审稿人请省略 bounty_action；带 Lean accepted 将直接晋级 verified，之后由 HQ 核卡结案 bty-011n-mod-shift）。",
+    "本卡 depends_on/derived_from/supersedes/refutes 均留空（与已 verified 的 bty-011k/l 交付同规，避免非正式稿引用边干扰晋级；规格来源 handoff-bty011-mod-gap-r15 为正式 reviewed 交接，已在文本完整注明）。"
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "formal_certificate",
+  "evidence_level": "lean_kernel_checked",
+  "bounty_id": "bty-011n-mod-shift",
+  "target_statement": "∀ N n s : Int, Formal.modGap N n (n+s) (N-n+s) = N * (2*n-N) * s^2",
+  "submitted_at": "2026-12-31T18:22:32Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "kotohira-k32",
+      "decision": "accepted",
+      "note": "按冻结的 Formal.GapShift 原始定义与目标验收，只含整数恒等式，不推出无碰撞。",
+      "reviewed_at": "2026-12-31T18:30:25Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "核冻结规格和源码摘要，725 官方 Lean 4.36.0 回执与精确目标绑定，另独立整数复算。",
+      "evidence_summary": "纯源 328 字节，SHA256 0d733073...，kernel_checked 仅 propext、Classical.choice、Quot.sound。令 h=N−n，差为 (n²−s²)h²−(h²−s²)n²=N(2n−N)s²，独核531441组全符。",
+      "lean_receipt": {
+        "status": "kernel_checked",
+        "exit_code": 0,
+        "declaration": "Formal.GapShift",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "stdout": "'Formal.GapShift' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "stderr": "",
+        "source_sha256": "0d7330731803edc055edadf89421d2cbc7683b4c48c58495646a04f1b7405a65",
+        "source_path": "kb/v3/lemmas/lemma-bty011n-mod-shift-r1-k32.lean",
+        "target_statement": "∀ N n s : Int, Formal.modGap N n (n+s) (N-n+s) = N * (2*n-N) * s^2",
+        "target_matched": true,
+        "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+      }
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "kotohira-k32",
+    "decision": "accepted",
+    "note": "按冻结的 Formal.GapShift 原始定义与目标验收，只含整数恒等式，不推出无碰撞。",
+    "reviewed_at": "2026-12-31T18:30:25Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "核冻结规格和源码摘要，725 官方 Lean 4.36.0 回执与精确目标绑定，另独立整数复算。",
+    "evidence_summary": "纯源 328 字节，SHA256 0d733073...，kernel_checked 仅 propext、Classical.choice、Quot.sound。令 h=N−n，差为 (n²−s²)h²−(h²−s²)n²=N(2n−N)s²，独核531441组全符。",
+    "lean_receipt": {
+      "status": "kernel_checked",
+      "exit_code": 0,
+      "declaration": "Formal.GapShift",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "stdout": "'Formal.GapShift' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "stderr": "",
+      "source_sha256": "0d7330731803edc055edadf89421d2cbc7683b4c48c58495646a04f1b7405a65",
+      "source_path": "kb/v3/lemmas/lemma-bty011n-mod-shift-r1-k32.lean",
+      "target_statement": "∀ N n s : Int, Formal.modGap N n (n+s) (N-n+s) = N * (2*n-N) * s^2",
+      "target_matched": true,
+      "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+    }
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [
+    "kb/v3/lemmas/lemma-bty011n-mod-shift-r1-k32.lean"
+  ],
+  "artifact_hashes": {
+    "kb/v3/lemmas/lemma-bty011n-mod-shift-r1-k32.lean": "0d7330731803edc055edadf89421d2cbc7683b4c48c58495646a04f1b7405a65"
+  },
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T18:22:32Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-bty011n-mod-shift-r1-k32"
+}

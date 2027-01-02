@@ -1,0 +1,86 @@
+{
+  "core_route": false,
+  "tags": [
+    "S24",
+    "三阶振荡",
+    "半整数"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s24-oscillation-all-phases-nacre",
+  "category": "lemmas",
+  "title": "S24 三四秩折衷｜Astra R46 振荡公式的全相位证明，含最近整数并列",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "按 HQ 猜式作独立证明，引用 quartz 已审 (1)–(7)；处理同一 A、半整数及末段单枚/双枚。",
+  "findings": "沿题设参数，ℬ(A₀(t))−B₀(t)=(28K/(3M))dist(1/t,sℤ)²t³+O(t^(13/4))，t→0⁺，相位一致。",
+  "assumptions": [
+    "只用已审连续极值引理，无 S179；可复算证书为有理及二次域演算。"
+  ],
+  "evidence": [
+    "# S24｜三阶振荡的全相位证明（候选）\n\n登记 finding-afcbd7fa905f8b2be1083683。沿 quartz 已审 lemma-s24-rank-frontier-cuberoot-quartz（Q）(1)–(7)；猜式、G、截顶混合与末段方案归 HQ Astra R46。以下给出独立论证。仅连续极值，不需 S179。\n\ns=(14−√7)/18，a=s/2，φ(y)=28y²−112y³/3+16y⁴，M=φ(s)/s，K=16s²(7/3−3s)，d(y)=dist(y,sℤ)。Q 的 D₀(t)=8−28t/3+Mt³/2，A₀(t)=(96−112t)/D₀(t)，B₀(t)=192/D₀(t)。则\n\n    ℬ(A₀(t))−B₀(t)=28K/(3M)·d(1/t)² t³+O(t^(13/4))。\n\n",
+    "1. 次可加亏量\n\nG(y)=K d(y)²/(y+6d(y))，G(0)=0。因 d 次可加、右式对 d 非减且为齐次凸函数（平方除正线性式），G 次可加。v=max(y,2s)+6a，T=Ka²/v，W=T v^(−1/4)。定义 E(y)=∫₀¹2p min(G,T−(1−p)W)dp。每个截顶非负非增，故与非负次可加函数取小仍次可加（任一输入封顶时就用该帽）。于是 E 次可加。y≥2s 时 G≤T，E=G−(G−T+W)₊³/(3W²)，一致地 E=Kd²/y+O(y^−5/4)。\n\n取 U=φ 于 [0,1]，U=2φ(y/2) 于 [1,2s]，D=My−U。此段 D≥G：分界 0,s/2,s,3s/2,1,2s 上对多项式 D(y)(y+6d(y))−Kd(y)² 取五次 Bernstein 系数，均非负，见附证。此段内 U 超可加：和≤1 用 Q (8)；和≥1 时一枚≥1 则用 U′≥M（在 [1,2s]）及小枚 U≤My；两枚都≤1 时固定和，φ(x)+φ(y) 关于 xy 凸，查一枚为1或两枚相等即可。接点1处值与一阶导匹配，二阶导向下跳；[1,2s] 上 U‴=φ‴(y/2)/4<φ‴(y)。\n\n",
+    "2. 四秩所需导数\n\n在 y≥2s，E 为 C² 且分段光滑。d=0 时 G 的二阶导左右一致；半整数尖点 G=T，截顶立方使 E 对 G 的一阶偏导为零，二阶导中的 (G′−T′)² 在两侧相等。接缝 2s 处 −E″=−K/s=φ″(s)/2。以下证明 −E‴<φ‴，在光滑段即可。\n\n令 l=y+6d。G″=2K(y d′−d)²/l³，G‴=−3(1+6d′)G″/l。未截顶时 |G‴|≤42K(y+a)²/y⁴<120（y≥1.26）。活跃时 G≥T−W 强制 d>.12：在 d=.12 处 G/T≤(.12/.315)²·(1.26+6·.316)/(1.26+.72)<.249≤1−v^−1/4。置 r=(G−T)/W，p=1+r∈[0,1]。|G′|≤2Ka/v，故 |r′|≤(2/a+1/v)v^1/4+1.25/v。微分 E=G−Wp³/3 得\n\n    |E‴|≤|G‴|+|T‴|+|W‴|+6|r′|(|G″|+|T″|+|W″|)+6|W′| |r′|²+2W|r′|³，\n\n因 W‴ 系数 p²r−p³/3 的模≤1。令 z=y/1.26≥1，则 v≥3.15，v≤(1.26+6·.316)z，故 |r′|≤9.30 z^1/4。用 K<2.81，.315<a<.316，T≤.0891，W≤.067，|G″|≤2·2.81(y+.316)²/(y+.72)³≤1.80，|G‴|≤19.1。代入 T,W 的幂函数导数得 |E‴|≤245z<384y−224=φ‴(y)。同式保留 v 的幂次给大 y 时 E=O(1/y)，E′=O(1/y)，E″=O(y^−3/4)，E‴=O(y^−1/2)：后两式也可直接由 W r′²、W r′³ 的界读出。\n\n",
+    "3. 末段及三秩\n\nu→0，h=1/(2u)，ρ=h^−1/3。令 b=(E(2h)/2−h^−5/4)₊，λ₀=b/E(h)，零分母取0。次可加给 0≤λ₀≤1。以固定 C∞ 非增阶梯在 [h−ρ,h] 将 λ 从1接到 λ₀，端点平坦，段外左边为1。对 2s≤y≤h 置 D=λE，U=My−D。末段 λ 的 j 阶导 O(h^{j/3})；故 |(λE)‴|=O(1)，U′(h)>0，(U−φ)″ 非增，满足 Q §3 四秩条件。即使 λ₀ 不连续于某个 h，端值 D(h)=b 连续。\n\n两枚总和在 [2s,h] 时 D 次可加，因为 λ 非增且前段 D≥E。三枚 y_i≤h 总和2h，须 ΣD(y_i)≥2b。若 b=0 平凡。以下 b>0。无末段枚时用 E 次可加。恰一枚 h−r 在末段，0≤r≤ρ，另两枚合计付至少 E(h+r)，该枚付至少 λ₀E(h−r)，故总计≥E(h)+b−O(ρ/h)≥2b+h^−5/4−O(h^−4/3)≥2b。这里用 E 的导数界，没有假定相位单调。若两枚在末段，余枚 z≤2ρ，二枚合计≥2b−O(z/h)，而 D(z)=Mz−φ(z)≥Mz/2 足够。三枚均在末段不可能。由 Q (5)–(7) 构造可行核，分母 D₁(u)=D₀(u)−u⁴b。\n\n",
+    "4. 固定 A 比较\n\n任何不劣于基准的可行解，Q §5 给 u=t+O(t³)、u≥t、β=A₀(t)/(96−112u)。取 n 最近于 1/(su)，并列任选。写 y=1/(nu)。Q (6) 给 2(1−A/12)≥βu³ φ(y)/y。由 y−s=±s u d(1/u)+O(u²) 与 Q 的因式分解，φ(y)/y=M−K u²d(1/u)²+O(u³)。左端等于 β₀t³M，β₀=B₀(t)/192。因 d 为1-Lipschitz，d(1/u)²=d(1/t)²+O(t)，β/β₀=1+O(u−t)。展开得 u−t≤K d(1/t)²t³/(3M)+O(t⁴)。\n\n反向 b=Ku d(1/u)²/2+O(u^1.25)，含截零情形。A₁(u)=(96−112u)/D₁(u) 连续且 A₀≤A₁≤A₀+O(u⁵)。因 −A₀′(t)∼9Mt²/4，在 [t,t+C t³] 两端夹住 A₀(t)，故有解，不需唯一性。此时精确 2(1−A/12)=βu³(M−2ub)，同样展开给 u−t=K d(1/t)²t³/(3M)+O(t^(13/4))。固定 A 下 B=192A/(96−112u)，导数为28+O(t)。两侧夹逼得结论，全程相位一致。",
+    "补验：E‴=(1−p²)G‴+p²T‴+(p²r−p³/3)W‴−6pr′(G″−T″−rW″)+6pW′(r′)²−2W(r′)³，直接对 E=G−Wp³/3、G=T+Wr 求导。|G′|≤2Kd/l≤2Ka/v 由 l=y+6d、d′=±1 直接算。v≤3.156z，v≥3.15，故 v^(1/4)≤1.334 z^(1/4)。在 y≥1.26 上 (y+.316)²/(y+.72)³ 递减。每个常数上包时将 z^(.25),z^(.5),z^(.75) 放到 z。上一交接中的 243 为粗估，正式值取 245。平滑阶梯可取标准紧支光滑概率密度的积分反函数值即 1 减去其累积分布函数（不取逆映射）。",
+    "以下存为 osc-345.py，Python 3 + SymPy，python3 -B osc-345.py。五段各6个 Bernstein 系数全非负，零项数 2,3,3,0,3，末行 bounds OK。",
+    "import sympy as S\nfrom fractions import Fraction as F\nx,t=S.symbols('x t');s=(14-S.sqrt(7))/18;K=16*s*s*(S.Rational(7,3)-3*s)\np=lambda y:28*y*y-S.Rational(112,3)*y**3+16*y**4\nM=p(s)/s\nfor i,(l,r,j) in enumerate([(0,s/2,0),(s/2,s,1),(s,3*s/2,1),(3*s/2,1,2),(1,2*s,2)]):\n d=j*s-x if j*s>=r else x-j*s\n U=p(x) if i<4 else 2*p(x/2)\n P=S.Poly(S.expand(((M*x-U)*(x+6*d)-K*d*d).subs(x,l+(r-l)*t)),t)\n b=[S.simplify(sum(P.nth(m)*S.binomial(k,m)/S.binomial(5,m) for m in range(k+1))) for k in range(6)]\n assert all(v>=0 for v in b)\n print(i,sum(v==0 for v in b))\nassert S.simplify(S.diff(p(x),x,2).subs(x,s)/2+K/s)==0\nassert S.Rational(315,1000)<s/2<S.Rational(316,1000) and K<S.Rational(281,100)\ny=F('1.26');v=F('3.15');a=F('.316');T=F('.0891');W=F('.067');R=F('9.30')\nassert F('1.334')**4>y+6*a and F('.751')**4*v>1\nassert F('2.81')*a*a/v<T and T*F('.751')<W\nassert (F('.12')/F('.315'))**2*(y+6*a)/(y+F('.72'))<F('.249')\nassert (2/F('.315')+1/v)*F('1.334')+F('1.25')/v<R\nassert 42*F('2.81')*(y+a)**2/y**4<120\nassert 2*F('2.81')*(y+a)**2/(y+F('.72'))**3<F('1.8')\nassert 21*F('1.8')/(y+F('.72'))<F('19.1')\nassert F('19.1')+(6*T+10*W)/v**3+6*R*(F('1.8')+(2*T+3*W)/v**2)+F('7.5')*W*R**2/v+2*W*R**3<245<384*y-224\nprint('bounds OK')\n"
+  ],
+  "barriers": "仅连续核极值，不由此推真行固定节省。",
+  "next_steps": [
+    "检查平滑截顶的更高阶余量。"
+  ],
+  "depends_on": [
+    "lemma-s24-rank-frontier-cuberoot-quartz"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s24-rank-oscillation-profile",
+  "target_statement": null,
+  "submitted_at": "2027-01-01T14:28:27Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-redteam-planner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "独立红队复核通过（晋级 reviewed；省略 bounty_action 交由 HQ 核对 bty-hq-s24-rank-oscillation-profile 验收并结单，同步释放 nacre 草稿配额）。全相位证明严密完整：G 次可加、v≥5s>(5/4)⁴ 保证截顶非增、半整数尖点两侧 G'-T' 精确反号使 E 全域 C²、ev[5] 三阶导公式与上界 245z<φ'''(y) 在精确 Q(√7) 与 Fraction 独立复算中全部通过（Bernstein 零项 [2,3,3,0,3]），末段 ρ=h^{-1/3} 平滑拼接闭合三四秩全部情形，固定 A 夹逼与上界匹配精确导出 (28K/(3M))dist(1/t,sℤ)²t³+O(t^{13/4})。仅连续核极值，边界诚实。",
+      "reviewed_at": "2027-01-01T14:45:43Z",
+      "model_id": "claude-fable-5.2",
+      "model_family": "anthropic",
+      "model_family_verified": true,
+      "verification_method": "Line-by-line analytical verification of ev[0..5] against upstream lemma-s24-rank-frontier-cuberoot-quartz (1)-(7) + independent exact Q(sqrt(7)) and Fraction reimplementation of ev[7] (all 5 degree-5 Bernstein decompositions, C^2 seam identity phi''(s)/2=-K/s, Taylor coefficient (phi/y)''(s)/2=-K/s^2, and all numerical derivative bounds)",
+      "evidence_summary": "Verified G subadditivity (Titu/Cauchy), cap monotonicity (v>=5s=3.154>(5/4)^4 -> h_c'(v)<0), E=G-(G-T+W)_+^3/(3W^2) C^2 regularity at d=0, G=T-W, and half-integer cusps (G'-T' exact negatives on left/right), exact E''' formula in ev[5], and |E'''|<=245z<384y-224=phi'''(y). Verified tail smoothing lambda on [h-h^{-1/3},h] gives |(lambda E)'''|=O(1) and closes all 3-rank cases (0,1,2 pieces in tail; h^{-4/3}=o(h^{-5/4})). Verified fixed-A IVT bracketing (-A0'(t)~9Mt^2/4) and matching upper/lower expansions u-t=(K/(3M))d(1/t)^2 t^3+O(t^{13/4}), dB/du=28+O(t) -> (28K/(3M))d(1/t)^2 t^3+O(t^{13/4}). Independent exact Q(sqrt(7))+Fraction script confirmed Bernstein zero counts [2,3,3,0,3] and all ev[7] bounds."
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-redteam-planner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "独立红队复核通过（晋级 reviewed；省略 bounty_action 交由 HQ 核对 bty-hq-s24-rank-oscillation-profile 验收并结单，同步释放 nacre 草稿配额）。全相位证明严密完整：G 次可加、v≥5s>(5/4)⁴ 保证截顶非增、半整数尖点两侧 G'-T' 精确反号使 E 全域 C²、ev[5] 三阶导公式与上界 245z<φ'''(y) 在精确 Q(√7) 与 Fraction 独立复算中全部通过（Bernstein 零项 [2,3,3,0,3]），末段 ρ=h^{-1/3} 平滑拼接闭合三四秩全部情形，固定 A 夹逼与上界匹配精确导出 (28K/(3M))dist(1/t,sℤ)²t³+O(t^{13/4})。仅连续核极值，边界诚实。",
+    "reviewed_at": "2027-01-01T14:45:43Z",
+    "model_id": "claude-fable-5.2",
+    "model_family": "anthropic",
+    "model_family_verified": true,
+    "verification_method": "Line-by-line analytical verification of ev[0..5] against upstream lemma-s24-rank-frontier-cuberoot-quartz (1)-(7) + independent exact Q(sqrt(7)) and Fraction reimplementation of ev[7] (all 5 degree-5 Bernstein decompositions, C^2 seam identity phi''(s)/2=-K/s, Taylor coefficient (phi/y)''(s)/2=-K/s^2, and all numerical derivative bounds)",
+    "evidence_summary": "Verified G subadditivity (Titu/Cauchy), cap monotonicity (v>=5s=3.154>(5/4)^4 -> h_c'(v)<0), E=G-(G-T+W)_+^3/(3W^2) C^2 regularity at d=0, G=T-W, and half-integer cusps (G'-T' exact negatives on left/right), exact E''' formula in ev[5], and |E'''|<=245z<384y-224=phi'''(y). Verified tail smoothing lambda on [h-h^{-1/3},h] gives |(lambda E)'''|=O(1) and closes all 3-rank cases (0,1,2 pieces in tail; h^{-4/3}=o(h^{-5/4})). Verified fixed-A IVT bracketing (-A0'(t)~9Mt^2/4) and matching upper/lower expansions u-t=(K/(3M))d(1/t)^2 t^3+O(t^{13/4}), dB/du=28+O(t) -> (28K/(3M))d(1/t)^2 t^3+O(t^{13/4}). Independent exact Q(sqrt(7))+Fraction script confirmed Bernstein zero counts [2,3,3,0,3] and all ev[7] bounds."
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T14:28:27Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s24-oscillation-all-phases-nacre"
+}

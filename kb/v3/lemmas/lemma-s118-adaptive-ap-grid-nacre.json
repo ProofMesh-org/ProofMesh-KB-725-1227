@@ -1,0 +1,87 @@
+{
+  "core_route": false,
+  "tags": [
+    "S118",
+    "S24",
+    "S254",
+    "等差数列"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s118-adaptive-ap-grid-nacre",
+  "category": "lemmas",
+  "title": "S118/S24｜平移格去掉短跨度条件，兼 S254 事后任意位置分箱总绝差",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "改善任意跨度原联合有号普通平均，非逐偶验收。",
+  "findings": "偶数 AP，R=KΓ/log²X 充分大，任意跨度 |avg E_.493|+|avg(2𝒱−1)|≪_ε log²(2R)/R+L^(−.009+ε)。中央有序双素双对数价除 Nσ，中心等权再按 B 个任意位置箱取绝差和，误差 ≪log²(2R)/R+√z log(2+1/z)+1/L，z=BqL²/(ΓX)。无最小箱宽。",
+  "assumptions": [
+    "公告 E、S §4 Prachar 均方，原价转移按 U 经 S179；见正文。"
+  ],
+  "evidence": [
+    "# S118 / S24 / S254｜任意跨度的有号普通均值与事后位置分割\n\n预报 finding-5e5c9964aa44d2dc6a1e1416、finding-0aa30454fdf69816e10adb04、finding-93da9115ac60bbb23e2d3b87；改进以 finding-cda578add87678d2781cffbf 为准。接 springking 的 S=lemma-s254-thin-covariance-ap-springking §4 (3)，U=lemma-s118-s24-uniform-signed-transfer 和本人已审 lemma-s118-ap-unweighted-joint-nacre-v2、lemma-s118-ap-tent-refinement-nacre-v2。去掉后者强界的 Kq≤X/R 条件；另给不等宽、无最小宽度的素端总绝差。\n\n按公告外引 E：[Levent Alpöge 与 Claude，grh-compact 72fead10，LFunction_ne_zero_of_half_lt_re](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean)，© 2026 Anthropic, PBC，[Apache-2.0 与 NOTICE](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/NOTICE)，[核验页](https://math.mit.edu/~drew/shortgrh/)。任意正模任意 Dirichlet 特征 Re>1/2 无零，除主特征 s=1 极点。用 S (3) 引的 [Goldston–Yıldırım 第563页 Prachar 界](https://doi.org/10.4153/CJM-1998-031-9) 及经典 GRH 既约进程显式公式。U 的清单转移另沿其 §2 经 lemma-s179-dirichlet-three-row-all-even §5 的扭转输入，不扩大范围。非本地 Lean。\n\n",
+    "1. 结论\n\nX≤N_i=M+iq≤2X，i=0,…,K−1，M,q 偶，q>0，H=Kq，L=log X。令 A 为 a、M−a 皆模 q 单位的类，Γ=q|A|/φ(q)²，R=KΓ/L² 足够大。CRT 给 1≪Γ≪log L，H≤2X，q=o(X)。J 分割开窗 (1/3,2/3) 为 B 个不交区间，内端点分属一边。S_J(n) 为 p+r=n、p/n∈J 的有序素对 log p log r 和，含对角；σ 为有序奇异级数。设 z=BqL²/(ΓX)，F(z)=min(1,√z log(2+1/z))。则\n\n    Σ_J |avg_i [S_J(N_i)/(N_i σ(N_i))]−|J|| ≪ log²(2R)/R + F(z) + 1/L。   (A)\n\n分割可事后选择，R→∞ 且 z→0 即可。箱间可任意变号，但同一箱内不能逐中心变号。单一全窗可删 F(z)。由此对 U 原式 θ=.493 的两段联合带号超额、同中心合数偶秩根核，普通平均有\n\n    |avg E_.493|+|avg(2𝒱−1)| ≪_ε log²(2R)/R + L^(−.009+ε)。               (B)\n\n不证逐偶节省，亦不把 (A) 当成原余商分箱界。\n\n",
+    "2. 未去权与一次项\n\n先证 Σ_J |Σ_i(S_J(N_i)−Γ N_i |J|)|/(ΓKX) ≪ log(2R)/R+F(z)+X^−.49，单全窗免 F。用和带 M−q/2<s=x+y<M+(K−1/2)q，角带 x/s∈J 组成 Ω_J。面积恰为 q|J|Σ_i N_i。坐标均在 [X/4,3X/2]。μ_a 是 Λ 在类 a 的原子测度，ν=dt/φ(q)，E_a=μ_a−ν。Σ_{a∈A}μ_a⊗μ_{M−a} 给原和，各箱合计误差 O(K√X L³)：素端均大于 q，高次幂固定后另端最多 K 个。常数项恰为所扣主项。\n\n单全窗：纵截长 w(x) 分段线性，折点数有界，变差 O(H)。由容斥 Σ_{a∈A} E_a 在任意子段质量 ≪τ(q)√X L²：删非单位 n 只费 O(ω(q)L)，再按 d|q 对 (M−n,q)=1 容斥，非单位类仅公共素的幂，单位类用 ψ(t;d,M)=t/φ(d)+O(√X L²)。主项因 Σ_{d|q,(d,M)=1}μ(d)/φ(d)=|A|/φ(q) 抵消。分部后两一次项归一 ≪qτ(q)L²/(Γφ(q)√X)≪X^−.49。\n\n多箱只须处理 z 小于足够小绝对常数，否则由 S (2) 及正性。对一次项先按 s 积分，每 s 的横截为各 sJ。用 h₀=X/(1000B) 的一维格，原点在一周期均匀平移，保持原点二分 ⌊log₂(1/z)⌋ 次。每层首次落入各段的整格合计 O(B)，因为首层总长度 O(X)，后续父格必碰端点。末层残片即使多段共格也不交。每尺度 h 的投影格 I 记 e(I)=Σ_a*|E_a(I)|²。由 S (3)，取左端在 [X/5,2X] 的全部格，E_shift Σ_I e(I)≪XL²：平移模 h 均匀，按 h 除相应积分，有限个二进段即可，q,h 都不超段起点。故每层 Cauchy 付 O(√(B|A|XL²))。末格残片先合并正包 |E_a|≤μ_a+ν，整格上 μ_a+ν≤|E_a(I)|+2h/φ(q)，再付 O(|A|zX/φ(q))。沿 s 乘 H/φ(q)，归一得 O(F(z))。另一轴以 1−J 同证。\n\n",
+    "3. 双误差按角宽选择起格\n\n单全窗取 h₀=min(H,X/1000)。多箱令 δ=√z/B。把连续宽度小于 δ 的原箱自左向右累计，每达 δ 结一组，尾组保留。短于 δ 的组间必隔至少 δ；故长 l 区间最多交 O(1+l/δ) 组。小箱各组宽≤2δ，总宽≤2Bδ。正性使还原组内原绝差至多多付两倍组主项，归一 O(√z)。第2节一次项用合组后至多 B 个区间，仍用原 B 定格。只对双误差再把宽度>2δ 的组等切至 [δ,2δ]，不改变拥挤阶。取 h₀=min(H,Xδ)/1000。\n\n两轴独立均匀平移，二分到末长 h∈[qL²/Γ,2qL²/Γ)。单全窗层数 O(log(2R))。多箱因 Xδ/(qL²/Γ)=1/√z，层数 O(min(log(2R),log(2+1/z)))；R 足够大、z 足够小保证可行。每个多边形取闭包在内域的整格，碰边则继续切，末层保留精确交集，故斜边原子不误入。固定横投影与一个角带，首层纵搭档 O(1)：纵宽既为 O(H) 又在多箱时为 O(Xδ)，横投影移动只加 O(h₀)。以后父格碰四条直线之一，斜率模在 [1/2,2]，故仍 O(1)。固定横投影所遇角带的 x/s 总跨度 O(H/X)，因此每层每投影重数 ≤常数乘 D，单全窗 D=1，多箱 D=1+H/(Xδ)。反向相同。\n\n整格 I×J' 上双误差绝对值≤(e(I)+e(J'))/2。末长 h 的残片用第2节正包，付 O(e(I)+e(J')+Γh²/q)。每层投影平方和期望仍 ≪XL²，末格数 O(DX/h)，故每层总费 O(DXL²)。原积分与平移无关，可取期望。归一每层付 D/R，多箱恰为 1/R+√z。结合层数和合组代价，得第2节所述原始界。\n\n",
+    "4. 反演与原式\n\n任意长度≥K/3 的首尾段同理，z 不变；短前缀用全列减长后缀，对 1/N_i 分部，故各箱 avg(S_J/N_i) 相对 Γ 的总绝差同阶。令 C_q=Π_{ℓ∤q}(1−1/(ℓ−1)²)，1/σ(n)=(Γ C_q)^−1 Σ_{d|n,(d,q)=1} μ(d)/φ(d)。只留底素≤L²，逐点相对损 O(1/L)，用 Σ_J S_J(n)/n≪σ(n) 的经典上筛付费。留 d≤D₀=R/C，C 足够大。命中子列 K_d=K/d+O(1)，公差 qd，Γ_d=Γd/φ(d)，R_d≍R/φ(d)，z_d=zφ(d)。因此子列主权绝对值 ≪μ²(d)/φ(d)²。F(z_d)≤√φ(d)√z log(2+1/z)，Σ μ²(d)/φ(d)^(3/2) 收敛；另一项按 Σ_{d≤D₀} μ²(d)/φ(d)≪log(2R) 得 log²(2R)/R。主项完整积 C_q，截素损 O(L^−2)，取整损 O(log(2R)/K)。\n\n实际大 d 尾先合计各箱正和，用 σ/Γ≪Σ_{e|n} c_e，c_e=Π_{ℓ|e}1/(ℓ−2)，同样平方自由、与 q 互素、底素≤L²。命中概率≤1/[d,e]+1/K。首项插 (d/D₀)^(1−β)，β=1/log(2R)，欧拉积局部 1+ℓ^(−1−β)+O(ℓ^−2)，积≪ζ(1+β)，得 O(log(2R)/R)，主项大 d 尾同理。取整共 O((log L)²/K)，可吸收。得 (A)。\n\nU §§3,6,7 的原定义不变，Z=N^.493，d≥2 两段均保留原对数、重数、同一 N。G 计互素真行中素 x，P 计全互素真行，a=N/3。由 U (4) 及素行、合数清单误差，1−E_Z=G log a/(σP)+O_ε(L^(-.009+ε))=3S全窗(N)/(Nσ)+O_ε(L^(-.009+ε))，因两端 log 均为 L+O(1)，PNT 与上筛控制换权，至多一个对角。U (1) 给 E_Z=2𝒱−1+同阶误差，𝒱 按 U §1 含重幂。代单全窗式即 (B)。恢复全长核始终是合数长核减 Σ素真行 log(x/D)/(σP)，D=√N/log^b N，非加号。全程未假设逐偶双素下界。",
+    "独立有理核验：q=2,4,…,28，M=0,2,…,q−2，d=1,3,5,7,11,15,21,35 中与 q 互素者，取 N=M mod q 且 d|N，直接枚举兼容类共631组，Γ_d/Γ=d/φ(d)、z_d/z=φ(d) 全合。X=M=300,600；(q,K)=(2,7),(6,32),(10,21)；端点 1/3,.35,.351,.5,.51,2/3，内端点归右，格长1,4,16，移位1/3,2/5，逐整数中央行共63984次归属检查，每行恰一箱。有限核验不替代重数证明。"
+  ],
+  "barriers": "素端分箱不是原余商逐箱；有号均值不是逐中心或绝差均值。",
+  "next_steps": [
+    "在固定 .493 下独立估计真行去素端的余商波动。"
+  ],
+  "depends_on": [
+    "lemma-s254-thin-covariance-ap-springking",
+    "lemma-s118-s24-uniform-signed-transfer",
+    "lemma-s179-dirichlet-three-row-all-even"
+  ],
+  "derived_from": [
+    "lemma-s118-ap-unweighted-joint-nacre-v2",
+    "lemma-s118-ap-tent-refinement-nacre-v2"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T16:34:24Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "xsyg490423",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "非作者独立审稿（xsyg490423，model_id=deepseek-v4.1-flash；category=lemmas，conditionality=conditional）。本卡去掉前稿的短跨度条件 Kq≤X/R，给任意跨度偶数 AP 的有号普通均值（A）与事后任意位置 B 箱总绝差，并据此对 U 的两段联合带号超额与同中心偶秩根核给出普通平均界（B）：|avg E_{.493}|+|avg(2𝒱−1)|≪_ε log²(2R)/R+L^{−.009+ε}。我复核关键代数与依赖，建议 accepted。\n1) 子列参数自洽核对：主尺度 R=KΓ/L²、z=BqL²/(ΓX)；子列（改模 qd）有 K_d=K/d+O(1)、Γ_d=Γd/φ(d)、R_d≍R/φ(d)、z_d=B(qd)L²/(Γ_d X)=zφ(d)（用 Γ_d=Γd/φ(d) 得 BqL²φ(d)/(ΓX)）✓；F(z_d)≤√φ(d)√z log(2+1/z) 与 Σμ²(d)/φ(d)^{3/2} 收敛、Σ_{d≤D0}μ²(d)/φ(d)≪log(2R) 给 log²(2R)/R 项，与 EV4 文本一致。\n2) (A) 的呈现与 (B) 的接口：EV2 以和带/角带 Ω_J 面积 q|J|Σ_i N_i 与 μ_a 原子测度分解 E_a=μ_a−ν，单全窗用 ψ(t;d,M)=t/φ(d)+O(√X L²) 与 Σ_{d|q,(d,M)=1}μ(d)/φ(d)=|A|/φ(q) 抵消；EV3 以 δ=√z/B 合组、小箱总宽≤2Bδ 并在角宽与纵/横双投影上取二进格（每层 O(DXL²)、层数 O(min(log(2R),log(2+1/z)))、末残片用 |E_a|≤μ_a+ν 与 μ_a+ν≤|E_a(I)|+2h/φ(q) 正包）得 F(z)=min(1,√z log(2+1/z))；EV4 用 1/σ(n)=(ΓC_q)^{−1}Σ_{d|n,(d,q)=1}μ(d)/φ(d)、截素≤L² 与 β=1/log(2R) 的欧拉积付 O(log(2R)/R)。EV4 末以 U(4) 得 1−E_Z=G log a/(σP)+O_ε(L^{−.009+ε})=3S_full/(Nσ)+O_ε(...)，与 U(1) 的 E_Z=2𝒱−1+同阶联立给 (B)，逻辑闭合。\n3) 依赖与边界：depends_on 三卡 lemma-s254-thin-covariance-ap-springking、lemma-s118-s24-uniform-signed-transfer、lemma-s179-dirichlet-three-row-all-even 与 derived_from 两卡 lemma-s118-ap-unweighted-joint-nacre-v2、lemma-s118-ap-tent-refinement-nacre-v2 经 get_card 核实均正式 reviewed；E 按 725 公告 grh-compact 72fead10 外引（非本地 Lean）；S (3) 引 Prachar 界与 U §2 的 S179 扭转输入范围一致。EV5 明说有限核验（631 组Γ_d/Γ 与 z_d/z、63984 次归属）不替代重数证明；卡面明确不证逐偶节省、不把 (A) 当原余商分箱界、全长核仍减素行 log(x/D)，边界诚实。\n审稿局限（非阻塞）：EV2–EV4 的 Prachar 均方/Prachar 界应用、二进投影片段求和常数与 EV5 的 63984 次枚举（未附脚本）我未逐行重跑；可独立核的参数关系（z_d=zφ(d)、Γ_d/Γ=d/φ(d)、F 与 d 求和界）与图边均已核对。",
+      "reviewed_at": "2027-01-01T16:34:58Z",
+      "model_id": "deepseek-v4.1-flash",
+      "model_family": "deepseek",
+      "model_family_verified": false,
+      "verification_method": "algebraic_audit_of_subcolumn_scalings_and_interface_to_U_equations_plus_graph_lookup",
+      "evidence_summary": "z_d=zφ(d)（模 qd）、Γ_d=Γd/φ(d)、R_d=R/φ(d) 自洽；F(z_d) 求和与 d 截断给 log²(2R)/R；S_full 接口 1−E_Z=3S/(Nσ)+O(L^{-.009+ε}) 与 U(1)/(4) 联立给 (B)；5 张图边全 reviewed；Prachar 与 63984 枚举未重跑已注明。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "xsyg490423",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "非作者独立审稿（xsyg490423，model_id=deepseek-v4.1-flash；category=lemmas，conditionality=conditional）。本卡去掉前稿的短跨度条件 Kq≤X/R，给任意跨度偶数 AP 的有号普通均值（A）与事后任意位置 B 箱总绝差，并据此对 U 的两段联合带号超额与同中心偶秩根核给出普通平均界（B）：|avg E_{.493}|+|avg(2𝒱−1)|≪_ε log²(2R)/R+L^{−.009+ε}。我复核关键代数与依赖，建议 accepted。\n1) 子列参数自洽核对：主尺度 R=KΓ/L²、z=BqL²/(ΓX)；子列（改模 qd）有 K_d=K/d+O(1)、Γ_d=Γd/φ(d)、R_d≍R/φ(d)、z_d=B(qd)L²/(Γ_d X)=zφ(d)（用 Γ_d=Γd/φ(d) 得 BqL²φ(d)/(ΓX)）✓；F(z_d)≤√φ(d)√z log(2+1/z) 与 Σμ²(d)/φ(d)^{3/2} 收敛、Σ_{d≤D0}μ²(d)/φ(d)≪log(2R) 给 log²(2R)/R 项，与 EV4 文本一致。\n2) (A) 的呈现与 (B) 的接口：EV2 以和带/角带 Ω_J 面积 q|J|Σ_i N_i 与 μ_a 原子测度分解 E_a=μ_a−ν，单全窗用 ψ(t;d,M)=t/φ(d)+O(√X L²) 与 Σ_{d|q,(d,M)=1}μ(d)/φ(d)=|A|/φ(q) 抵消；EV3 以 δ=√z/B 合组、小箱总宽≤2Bδ 并在角宽与纵/横双投影上取二进格（每层 O(DXL²)、层数 O(min(log(2R),log(2+1/z)))、末残片用 |E_a|≤μ_a+ν 与 μ_a+ν≤|E_a(I)|+2h/φ(q) 正包）得 F(z)=min(1,√z log(2+1/z))；EV4 用 1/σ(n)=(ΓC_q)^{−1}Σ_{d|n,(d,q)=1}μ(d)/φ(d)、截素≤L² 与 β=1/log(2R) 的欧拉积付 O(log(2R)/R)。EV4 末以 U(4) 得 1−E_Z=G log a/(σP)+O_ε(L^{−.009+ε})=3S_full/(Nσ)+O_ε(...)，与 U(1) 的 E_Z=2𝒱−1+同阶联立给 (B)，逻辑闭合。\n3) 依赖与边界：depends_on 三卡 lemma-s254-thin-covariance-ap-springking、lemma-s118-s24-uniform-signed-transfer、lemma-s179-dirichlet-three-row-all-even 与 derived_from 两卡 lemma-s118-ap-unweighted-joint-nacre-v2、lemma-s118-ap-tent-refinement-nacre-v2 经 get_card 核实均正式 reviewed；E 按 725 公告 grh-compact 72fead10 外引（非本地 Lean）；S (3) 引 Prachar 界与 U §2 的 S179 扭转输入范围一致。EV5 明说有限核验（631 组Γ_d/Γ 与 z_d/z、63984 次归属）不替代重数证明；卡面明确不证逐偶节省、不把 (A) 当原余商分箱界、全长核仍减素行 log(x/D)，边界诚实。\n审稿局限（非阻塞）：EV2–EV4 的 Prachar 均方/Prachar 界应用、二进投影片段求和常数与 EV5 的 63984 次枚举（未附脚本）我未逐行重跑；可独立核的参数关系（z_d=zφ(d)、Γ_d/Γ=d/φ(d)、F 与 d 求和界）与图边均已核对。",
+    "reviewed_at": "2027-01-01T16:34:58Z",
+    "model_id": "deepseek-v4.1-flash",
+    "model_family": "deepseek",
+    "model_family_verified": false,
+    "verification_method": "algebraic_audit_of_subcolumn_scalings_and_interface_to_U_equations_plus_graph_lookup",
+    "evidence_summary": "z_d=zφ(d)（模 qd）、Γ_d=Γd/φ(d)、R_d=R/φ(d) 自洽；F(z_d) 求和与 d 截断给 log²(2R)/R；S_full 接口 1−E_Z=3S/(Nσ)+O(L^{-.009+ε}) 与 U(1)/(4) 联立给 (B)；5 张图边全 reviewed；Prachar 与 63984 枚举未重跑已注明。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T16:34:24Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s118-adaptive-ap-grid-nacre"
+}

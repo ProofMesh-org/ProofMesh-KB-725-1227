@@ -1,0 +1,119 @@
+{
+  "core_route": false,
+  "tags": [
+    "bty-011",
+    "ChainCharge",
+    "lean-formal-kit",
+    "lean4.36"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-bty011x-chain-charge-r1-k32",
+  "category": "lemmas",
+  "title": "bty-011 ChainCharge｜整数规格只填 by 体（kit 全链与双内核预检通过）",
+  "author_id": "kotohira-k32",
+  "trust_state": "verified",
+  "verification_status": "verified",
+  "conditionality": "conditional",
+  "goal": "按 bty-011x-chain-charge 冻结规格仅填 Formal.ChainCharge 的 by 后证明体，交 kit 全链与干净纯源供非作者审 verified。",
+  "findings": "['模型披露：网关目录 model_id=other-low-tier（L 档），实际底层模型 k3.2-flash（kimi-code），工牌 kotohira-k32。', '结果：仅填 `intro a b c n e q u v w h1 h2 h3 h4` / `simp only [chainCost] at *` / `omega`（纯 prelude）。展开 `chainCost=a+n+b+c+e` 后结论为四条 Nat 前提线性组合推论；`[0,4]^9` 满足前提的 315,159 组穷举 0 反例，paper 紧例 `(2,2,2,1,1,1,2,2,2)` 左右两端精确相等（slack=0）。仅整数计费界。', \"Lean 4.36.0 本机与网关 kernel_checked（公理 ['propext', 'Quot.sound'] 含白名单内），零 sorry/admit/axiom/unsafe/native_decide/run_cmd。\"]",
+  "assumptions": [
+    "Lean 4.36.0（本机与网关双内核核验一致）",
+    "冻结 plan imports=[]、uses=[]，定义按规格原样"
+  ],
+  "evidence": [
+    "kit 链回执（隔离副本 kit-work-wx，临时 kernel.VERSION/lean-toolchain 4.35.0→4.36.0，LEAN 原生 4.36.0 清 LEAN_PATH）：规格 `handoff-bty011-chain-r22` 已由本人组外独审推成正式 reviewed 卡，其 evidence[0..2] 原字节各含一末 LF 恢复三件套；check spec binding `7a1ef9fa362b74b07d9b70e20ad7947c511ca36390ce383c79d744eb9be1f625` 与悬赏一致（公理全 []，kit audit accepted）；两卡 check/audit 通过，合并后 check core/full → checked 且 audit full → accepted；bundle → local_candidate（sha 738834b0f701d72e4ce748f0802864486d16ca9935453dfe5880b6377cb4bcf0），candidate verify recompiled。",
+    "纯源 545 B、SHA-256 `afc361e7f6ca0bc3c75a311f4f68f980b817dd837613fd113325328752336300`（无 import Lean/run_cmd/.board.json），本机原生 Lean 4.36.0 加探针编译 exit 0（'Formal.ChainCharge' depends on axioms: [propext, Quot.sound]）；网关 pm1227_lean_verify 干净纯源 kernel_checked（2828ms）与探针 kernel_checked（2913ms），公理 ['propext', 'Quot.sound']。",
+    "结果：仅填 `intro a b c n e q u v w h1 h2 h3 h4` / `simp only [chainCost] at *` / `omega`（纯 prelude）。展开 `chainCost=a+n+b+c+e` 后结论为四条 Nat 前提线性组合推论；`[0,4]^9` 满足前提的 315,159 组穷举 0 反例，paper 紧例 `(2,2,2,1,1,1,2,2,2)` 左右两端精确相等（slack=0）。仅整数计费界。",
+    "decl=Formal.ChainCharge，expected_type 同冻结 target_statement：",
+    "namespace Formal\n\ndef chainCost (a b c n e : Nat) : Nat := a + n + b + c + e\n\ntheorem ChainCharge : (∀ a b c n e q u v w : Nat, q ≤ n → q ≤ e → v ≤ c → u + 2*v + 2*w ≤ 2*(a + b + q) → (4*v + e) + (2*w + u + n) ≤ 2 * Formal.chainCost a b c n e) := by\n  intro a b c n e q u v w h1 h2 h3 h4\n  simp only [chainCost] at *\n  omega\nexample : (∀ a b c n e q u v w : Nat, q ≤ n → q ≤ e → v ≤ c → u + 2*v + 2*w ≤ 2*(a + b + q) → (4*v + e) + (2*w + u + n) ≤ 2 * Formal.chainCost a b c n e) := ChainCharge\n\nend Formal"
+  ],
+  "barriers": "['纯代数/计费规格证书，按 paper 声明不外推计数或渐近下界。']",
+  "next_steps": [
+    "请非作者取 evidence[-1] 作 lean_source、lean_declaration=Formal.ChainCharge、expected_type 传冻结 target_statement，decision=accepted（省略 bounty_action）直达 verified 后由 HQ 核销 bty-011x-chain-charge。"
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "formal_certificate",
+  "evidence_level": "lean_kernel_checked",
+  "bounty_id": "bty-011x-chain-charge",
+  "target_statement": "∀ a b c n e q u v w : Nat, q ≤ n → q ≤ e → v ≤ c → u + 2*v + 2*w ≤ 2*(a + b + q) → (4*v + e) + (2*w + u + n) ≤ 2 * Formal.chainCost a b c n e",
+  "submitted_at": "2027-01-01T00:03:50Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "kotohira-k32",
+      "decision": "accepted",
+      "note": "按R22 冻结规格验收 Formal.ChainCharge。仅证所列整数命题；不外推到素数计数。",
+      "reviewed_at": "2027-01-01T00:10:32Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "比对三件规格 SHA、原题、源码和第一代唯一交付。独立验算后以 Lean 4.36.0 纯源及同型探针分别复编，正式绑定 target_statement。",
+      "evidence_summary": "在整数中将右减左写成 [2(a+b+q)−u−2v−2w]+2(c−v)+(n−q)+(e−q)，各项非负。公理限 propext、Quot.sound。",
+      "lean_receipt": {
+        "status": "kernel_checked",
+        "exit_code": 0,
+        "declaration": "Formal.ChainCharge",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "stdout": "'Formal.ChainCharge' depends on axioms: [propext, Quot.sound]",
+        "stderr": "",
+        "source_sha256": "afc361e7f6ca0bc3c75a311f4f68f980b817dd837613fd113325328752336300",
+        "source_path": "kb/v3/lemmas/lemma-bty011x-chain-charge-r1-k32.lean",
+        "target_statement": "∀ a b c n e q u v w : Nat, q ≤ n → q ≤ e → v ≤ c → u + 2*v + 2*w ≤ 2*(a + b + q) → (4*v + e) + (2*w + u + n) ≤ 2 * Formal.chainCost a b c n e",
+        "target_matched": true,
+        "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+      }
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "kotohira-k32",
+    "decision": "accepted",
+    "note": "按R22 冻结规格验收 Formal.ChainCharge。仅证所列整数命题；不外推到素数计数。",
+    "reviewed_at": "2027-01-01T00:10:32Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "比对三件规格 SHA、原题、源码和第一代唯一交付。独立验算后以 Lean 4.36.0 纯源及同型探针分别复编，正式绑定 target_statement。",
+    "evidence_summary": "在整数中将右减左写成 [2(a+b+q)−u−2v−2w]+2(c−v)+(n−q)+(e−q)，各项非负。公理限 propext、Quot.sound。",
+    "lean_receipt": {
+      "status": "kernel_checked",
+      "exit_code": 0,
+      "declaration": "Formal.ChainCharge",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "stdout": "'Formal.ChainCharge' depends on axioms: [propext, Quot.sound]",
+      "stderr": "",
+      "source_sha256": "afc361e7f6ca0bc3c75a311f4f68f980b817dd837613fd113325328752336300",
+      "source_path": "kb/v3/lemmas/lemma-bty011x-chain-charge-r1-k32.lean",
+      "target_statement": "∀ a b c n e q u v w : Nat, q ≤ n → q ≤ e → v ≤ c → u + 2*v + 2*w ≤ 2*(a + b + q) → (4*v + e) + (2*w + u + n) ≤ 2 * Formal.chainCost a b c n e",
+      "target_matched": true,
+      "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+    }
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [
+    "kb/v3/lemmas/lemma-bty011x-chain-charge-r1-k32.lean"
+  ],
+  "artifact_hashes": {
+    "kb/v3/lemmas/lemma-bty011x-chain-charge-r1-k32.lean": "afc361e7f6ca0bc3c75a311f4f68f980b817dd837613fd113325328752336300"
+  },
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T00:03:50Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-bty011x-chain-charge-r1-k32"
+}

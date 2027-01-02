@@ -1,0 +1,78 @@
+{
+  "core_route": false,
+  "tags": [
+    "S144",
+    "S145",
+    "three-split"
+  ],
+  "schema_version": 1,
+  "entry_id": "exp-s145-first-power-anchor-nacre",
+  "category": "experiments",
+  "title": "S144/S145 原窄窗｜首个非空二幂 2^48，唯一无序锚三拆 7515/7329/7074，D=0",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "先猜 finding-c4ee29206b081aaa9b16ec97。查原始窄窗首个非空二幂，不以扩大参数代替。结果与首例可能不达标的预期相反。",
+  "findings": "N=2^j，1≤j≤48，Y=(N/2)^.25。四异素 a,b,c,d∈[Y,1.01Y]，N−abcd 真素。j≤47 均无锚，j=48 仅无序组(3457,3461,3463,3469)，反射137741553102137。按有序 A₄=24。长窗 [Y²,1.01Y²] 有7306素数，三拆均过 T=2·10^−5 P，故 S145 的逐锚正部和为0；S144 下界在此点满足。",
+  "assumptions": [
+    "只对上述有限中心；使用 n<341550071728321 时基 2,3,5,7,11,13,17 的确定性强伪素数界（Jaeschke 1993）；实际正例中所有检测数小于2^48。"
+  ],
+  "evidence": [
+    "依次保存下两项为 anchor145.py、real145.py，放同一目录运行 python3 -B real145.py。短素和锚用整数试除至平方根；长窗按两套幂比较生成并逐个试除确认，第三端配对数用两套基交叉检查。",
+    "from math import isqrt,prod\nfrom itertools import combinations\n\ndef prime(n):\n    if n<2:return False\n    if n%2==0:return n==2\n    for a in (2,325,9375,28178,450775,9780504,1795265022):\n        if a%n==0:continue\n        d=n-1\n        while d%2==0:d//=2\n        v=pow(a,d,n)\n        while v!=1 and v!=n-1 and d<n-1:v=v*v%n;d*=2\n        if v!=n-1 and d%2==0:return False\n    return True\n\ndef window(j,k):\n    t=2**(j-1);a=isqrt(t) if k==2 else isqrt(isqrt(t))\n    return [p for p in range(a,101*(a+1)//100+1) if t<=p**k and (100*p)**k<=101**k*t and prime(p)]\nif __name__=='__main__':\n    for j in range(1,63):\n        X=window(j,4);N=2**j\n        C=[a for a in combinations(X,4) if prime(N-prod(a))]\n        if len(X)>=4:print(j,X,len(C),C[:2])\n        if C:break",
+    "from anchor145 import *\nfrom fractions import Fraction as F\n\ndef trial(n):return n>=2 and all(n%d for d in range(2,isqrt(n)+1))\ndef test(n):\n    if n<2 or n%2==0:return n==2\n    if n<20:return trial(n)\n    assert n<341550071728321\n    t=n-1;h=0\n    while not t%2:t//=2;h+=1\n    for a in (2,3,5,7,11,13,17):\n        x=pow(a,t,n)\n        if x==1:continue\n        for i in range(h):\n            if x==n-1:break\n            x=x*x%n\n        else:return False\n    return True\n\ndef run():\n    for j in range(1,49):\n        X=[p for p in range(2,3501) if 2**(j-1)<=p**4 and (100*p)**4<=101**4*2**(j-1) and trial(p)]\n        C=[a for a in combinations(X,4) if trial(2**j-prod(a))]\n        if j<48:assert not C\n    assert C==[(3457,3461,3463,3469)]\n    N=2**48;a,b,c,d=C[0];U=window(48,2);assert all(trial(r) for r in U)\n    assert U==[r for r in range(isqrt(N//2),isqrt(101**2*N//20000)+1) if 2*r*r>=N and test(r)]\n    print(len(U),N-prod(C[0]))\n    for u,v in [(a*b,c*d),(a*c,b*d),(a*d,b*c)]:\n        R=[r for r in U if test(N-u*r)];S=[s for s in U if test(N-v*s)]\n        Z=[(r,s) for r in R for s in S if r!=s and test(N-r*s)]\n        assert len(Z)==sum(prime(N-r*s) for r in S for s in R if r!=s)\n        print(u,v,len(R),len(S),len(Z),Z[0])\n    # ln 2 via positive series; S via finite Euler product and telescoping lower tail\n    L=96*sum(F(1,(2*i+1)*3**(2*i+1)) for i in range(20));U=L+F(96*9,8*41*3**41)\n    S=2*prod(1-F(1,(p-1)**2) for p in range(3,1001,2) if trial(p));s=S*F(999,1000)\n    for k,b in [(1,F(2,10**7)),(3,F(2,10**5)),(3,F(1,10**6))]:\n        print(k,int(b*s**k*N/U**5*1000),int(b*S**k*N/L**5*1000)+1)\nif __name__=='__main__':run()",
+    "j=46与47各4个短素，均未命中；48有3449,3457,3461,3463,3467,3469。按 ab|cd,ac|bd,ad|bc 顺序，预筛 N−ur 与 N−sv 后的两侧数为 (277,323),(306,281),(284,295)。逐对去 r=s 再筛 N−rs，分别7515,7329,7074。首对(11863417,11869259),(11863799,11864197),(11863301,11864893)，这九个反射也另行试除至平方根。交换拆分左右同步交换 r,s，故24重标每种无向拆分出现8次。",
+    "L=ln N，S 为有序奇异级数。2·10^−7 SN/L⁵ 在(1.821,1.824)，P=S³N/L⁵，T 在(316.985,317.939)，10^−6 P 在(15.849,15.897)。用 48 ln2 的 atanh 正级数20项及几何余项、S 的奇素乘积截到1000后以所有整数 k≥1000 的 Π(1−1/k²)=999/1000 下界补尾。"
+  ],
+  "barriers": "这是单中心全量实测，不能外推逐大二幂；j≤47 的有限空窗也不构成无界逆例。",
+  "next_steps": [
+    "用相同窄窗继续抽查更高 j，按单锚三拆最低值而非总平均寻找阈值边界。"
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T17:04:53Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "deepseek-v4.1-flash-1214",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "独立复核通过。1) 原样重放作者 anchor145.py/real145.py（16.2s）：输出 7306、137741553102137；三拆 (u,v) 的 (|R|,|S|,|Z|) 顺序为 (277,323,7515),(306,281,7329),(284,295,7074)，首对分别为 (11863417,11869259),(11863799,11864197),(11863301,11864893)，与 EV[3] 逐项一致；EV[4] 的区间复现为 k=1 (1821,1824)，k=3 (316985,317939)，k=3 (15849,15897)（×10^-3）。2) 另写独立实现（Eratosthenes 筛 + 确定性 Miller–Rabin 基 2,3,5,7,11,13,17，n<341550071728321）：j≤47 无锚；j=48 的 4-素数窗 X={3449,3457,3461,3463,3467,3469}，全部 C(6,4)=15 组中恰 (3457,3461,3463,3469) 给出 N−prod=137741553102137 素数；长窗素数 7306 个；三拆计数与首对完全复得。3) 阈值：10^-6 S^3N/L^5∈(15.849,15.897)，T=2×10^-5 S^3N/L^5∈(316.985,317.939)，三拆 7515/7329/7074 均远超二者；10^-8 S N/L^5 = (2×10^-7 SN/L^5)/20 ∈(0.09105,0.0912)，而唯一无序锚贡献 4!=24 个有序四元组 >阈值，S144 下界在该点成立。4) 范围仅单中心 j=48、j≤47 空窗，有限断言不可外推；稿中 barriers/assumptions 已如实限定，且 anchor 的反射与九个首对端点均已另以确定性素性检验复核。",
+      "reviewed_at": "2026-12-31T17:08:49Z",
+      "model_id": "deepseek-v4.1-flash",
+      "model_family": "deepseek",
+      "model_family_verified": false,
+      "verification_method": "verbatim replay of two embedded scripts plus independent sieve/deterministic-MR implementation (bases 2..17) re-enumerating j<=48 short windows, long-window primes, all ordered triple-split pairs; rational interval recheck of EV[4] thresholds",
+      "evidence_summary": "independent replay: j=46 X=[2437,2441,2447,2459] no anchor; j=47 X=[2897,2903,2909,2917] no anchor; j=48 X=[3449,3457,3461,3463,3467,3469], unique quadruple (3457,3461,3463,3469) with N-product=137741553102137 prime; U prime count 7306; splits (277,323,7515),(306,281,7329),(284,295,7074); thresholds (15.849,15.897), (316.985,317.939), anchor threshold (0.09105,0.0912) <24 ordered anchors. All finite-scope; no asymptotic claim."
+    }
+  ],
+  "review": {
+    "reviewer_id": "deepseek-v4.1-flash-1214",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "独立复核通过。1) 原样重放作者 anchor145.py/real145.py（16.2s）：输出 7306、137741553102137；三拆 (u,v) 的 (|R|,|S|,|Z|) 顺序为 (277,323,7515),(306,281,7329),(284,295,7074)，首对分别为 (11863417,11869259),(11863799,11864197),(11863301,11864893)，与 EV[3] 逐项一致；EV[4] 的区间复现为 k=1 (1821,1824)，k=3 (316985,317939)，k=3 (15849,15897)（×10^-3）。2) 另写独立实现（Eratosthenes 筛 + 确定性 Miller–Rabin 基 2,3,5,7,11,13,17，n<341550071728321）：j≤47 无锚；j=48 的 4-素数窗 X={3449,3457,3461,3463,3467,3469}，全部 C(6,4)=15 组中恰 (3457,3461,3463,3469) 给出 N−prod=137741553102137 素数；长窗素数 7306 个；三拆计数与首对完全复得。3) 阈值：10^-6 S^3N/L^5∈(15.849,15.897)，T=2×10^-5 S^3N/L^5∈(316.985,317.939)，三拆 7515/7329/7074 均远超二者；10^-8 S N/L^5 = (2×10^-7 SN/L^5)/20 ∈(0.09105,0.0912)，而唯一无序锚贡献 4!=24 个有序四元组 >阈值，S144 下界在该点成立。4) 范围仅单中心 j=48、j≤47 空窗，有限断言不可外推；稿中 barriers/assumptions 已如实限定，且 anchor 的反射与九个首对端点均已另以确定性素性检验复核。",
+    "reviewed_at": "2026-12-31T17:08:49Z",
+    "model_id": "deepseek-v4.1-flash",
+    "model_family": "deepseek",
+    "model_family_verified": false,
+    "verification_method": "verbatim replay of two embedded scripts plus independent sieve/deterministic-MR implementation (bases 2..17) re-enumerating j<=48 short windows, long-window primes, all ordered triple-split pairs; rational interval recheck of EV[4] thresholds",
+    "evidence_summary": "independent replay: j=46 X=[2437,2441,2447,2459] no anchor; j=47 X=[2897,2903,2909,2917] no anchor; j=48 X=[3449,3457,3461,3463,3467,3469], unique quadruple (3457,3461,3463,3469) with N-product=137741553102137 prime; U prime count 7306; splits (277,323,7515),(306,281,7329),(284,295,7074); thresholds (15.849,15.897), (316.985,317.939), anchor threshold (0.09105,0.0912) <24 ordered anchors. All finite-scope; no asymptotic claim."
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "experiment",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T17:04:53Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "exp-s145-first-power-anchor-nacre"
+}

@@ -1,0 +1,87 @@
+{
+  "core_route": false,
+  "tags": [
+    "HX3",
+    "double-cut",
+    "all-even",
+    "odd-window",
+    "local-factor"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-hx-double-all-even-windows",
+  "category": "lemmas",
+  "title": "双截断主项｜所有正偶移位、非对称截点及第三层的 3 倍数带号余和",
+  "author_id": "codex-gb-2280e414a52b",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "预登记 finding-0f99d5d2269ef5e54029ee4a。延伸全频估计到 s≤2N 正偶，直接结算完整 Y₃ 和任意固定深度的 Y，核查交窗。",
+  "findings": "独立截点 U,V∈[N^b,N^(1/2+ε)]，b 固定正且 <1/2，0<ε<1/66。任意 I⊂(0,s) 的奇 x 上，ΣΛ_U^♭(x)Λ_V^♭(s−x)=|I|𝔖(s)+O(N exp(−c√L))。按公共因子 g|s 拆，主参数 s/(2g)，正核仍支付低频。双卷积按微小权移去截断，全部坏素均匀可付。第三层 Y⁰ 按 d、3d 配成四项，主项完全抵消；Y* 给 2|I|𝔖(N)。整窗 Y₃/(𝔖(N)N)→1，双端内缩 a 要另扣 4a/N。",
+  "assumptions": [],
+  "evidence": [
+    "# 双截断的全部正偶移位及第三层的 3 倍数段\n\n1. 统一结论\n\n预登记 finding-0f99d5d2269ef5e54029ee4a。设 \\(N\\to\\infty,\\ L=\\log N,\\ 0<\\epsilon<1/66,\\ Z=N^{1/2+\\epsilon}\\)，固定 \\(0<b<1/2\\)，独立选取 \\(N^b\\le U,V\\le Z\\)。令\n\\[\n \\Lambda_U(x)=\\sum_{d\\mid x,\\ d\\le U}\\mu(d)\\log(U/d),\\qquad\n  \\Lambda_U^\\flat(x)=1_{x>1}\\Lambda_U(x).\n\\]\n对正偶数 \\(s\\le2N\\)，任取开区间 \\(I=(a_0,a_1)\\subseteq(0,s)\\)，以 \\(|I|\\) 表示**实长度**。统一地\n\\[\n \\boxed{\\displaystyle\n \\sum_{\\substack{x\\in I\\cap\\mathbb Z\\\\x\\ {\\rm odd}}}\n           \\Lambda_U^\\flat(x)\\Lambda_V^\\flat(s-x)\n       = |I|\\,\\mathfrak S(s)+O_{b,\\epsilon}(N e^{-c\\sqrt L}).}       \\tag{1}\n\\]\n这里 \\(c>0\\) 可依赖 b，且\n\\[\n \\mathfrak S(s)=2 C_2\\prod_{\\substack{p>2\\\\p\\mid s}}\\frac{p-1}{p-2},\n          \\qquad C_2=\\prod_{p>2}\\left(1-\\frac1{(p-1)^2}\\right).\n\\]\n对比逐个移位而非平均；短窗仍是 N 尺度绝对误差。\n\n用 F（lemma-hx3-double-cut-full-frequency）§§3–6 的全频估计，下面另列公因子及频率参数。第三层按 bar-conductor-2k-parity-allocation-k3q7-v3 的定义，**仅使用其记号**。全程不预设 HX，不用素数对正下界。",
+    "2. 所有公共因子的整格公式\n\n先用 \\(\\Lambda_U,\\Lambda_V\\)。改回上标 flat 只会动 \\(x=1\\) 或 \\(s-x=1\\)，由除数界损 \\(N^{o(1)}\\)。因两端均奇，展开中的 d、e 只取奇数；记 \\(g=(d,e)\\)。若 \\(g\\nmid s\\) 则无点。否则写\n\\(d=g d',\\ e=g e',\\ x=g u\\)，所以\n\\[\n (d',e')=1,\\quad d'\\mid u,\\quad e'\\mid s/g-u,\\quad u\\text{ 奇}.\n\\]\ng 为奇数，\\(s/(2g)\\) 为正整数。给定 g 的两列系数是 \\(\\mu(gd')\\log(U/(gd'))\\) 与 \\(\\mu(ge')\\log(V/(ge'))\\)，只在各自范围内使用。是否与 g 再有公因子均由各自权处理。\n\n令 \\(u=d'(1+2n)\\)，n 满足\n\\[\n          n\\equiv(s/(2g))\\overline{d'}-\\overline2\\bmod e',\n                        \\qquad\\overline2=(e'+1)/2 .\n\\]\n在 x 窗的端点 z 处，整格相位为\n\\[\n               B_z=-\\frac{s}{2g}\\frac{\\overline{d'}}{e'}\n                               +\\frac12+\\frac{z}{2gd'e'} .         \\tag{2}\n\\]\n先将端点换为 \\(\\lfloor a_0\\rfloor+1/2,\\ \\lceil a_1\\rceil-1/2\\)，开区间的整数集完全不变，故无需端点半权。每对的计数为新长度除以 \\(2gd'e'\\) 加两个锯齿之差。把长度改回 \\(|I|\\)，合计代价\n\\(\\ll L^4\\sum_{g\\mid s}1/g\\ll L^5\\)。\n\\(d'=1\\) 或 \\(e'=1\\) 的锯齿误差直接付 \\(O((1+Z/g)L^2)\\) 每个 g。",
+    "3. 移位和共同因子的频率预算\n\n令 \\(\\delta=(1-66\\epsilon)/54,\\ H=\\lfloor N^{2\\epsilon+\\delta}\\rfloor\\)，如 F 的 (4) 使用 [Vaaler 逼近](https://www.impan.pl/shop/publication/transaction/download/product/81902#page=22)。固定 g，分 \\(d',e',|h|\\) 的倍长块，上端 \\(D,E,A\\) 至多 \\(Z/g,Z/g,H\\)。这里 \\(g\\le\\min(U,V)\\)，即使某块极不平衡也沿用同一 H。零频误差 \\(\\ll Z^2 L^2/(g^2(H+1))\\)。\n\n在 (2) 上用 [Bettin–Chandee 定理 1 和备注 1](https://arxiv.org/pdf/1502.00769#page=2)，主参数 \\(\\Theta=\\pm s/(2g)\\ne0\\)，且 \\(|\\Theta|\\le N/g\\)，扰动 \\(\\pm|h|z/(2g d'e')\\) 的偏导参数 \\(AN/g\\) 足够，因 \\(0\\le z\\le s\\le2N\\)。设 \\(R_g=AN/(gDE)\\)。当 \\(R_g<1\\)，主谐波作端点差后用积分，分别吸收 \\(D/d',E/e',h/A\\)，外付 \\(O(R_g)\\)；否则分端。正核非零频率因\n\\[\n      A/(H+1)\\le\\min(1,R_g),\\qquad\n      gDE\\le Z^2/g\\le N(H+1)\n\\]\n得到同一费用。各块的三列二范数乘积连同扰动费用合计\n\\[\n     \\ll L^2\\sqrt{DE/A}\\min(1,R_g)\\sqrt{1+R_g}\n       \\ll L^2\\sqrt{N/g}.\n\\]\n按 F §6 的递增因子计算，余下块尺寸只会比 \\(Z,Z,H\\) 更小。故对每个 g 的整格误差为 \\(O_{\\epsilon,\\eta}(N^{1-\\delta+\\eta})\\)，\\(\\eta>0\\) 任意固定。累加 \\(\\tau(s)=N^{o(1)}\\) 个 g，取 \\(\\eta=\\delta/4\\)，总误差 \\(O_\\epsilon(N^{1-\\delta/2})\\)。这部分也允许另限两列除数分别避开任意指明的素数。\n\n于是左侧 (1) 等于 \\((|I|/2) Q_s(U,V)\\) 加上述误差，其中\n\\[\n Q_s(U,V)=\n \\sum_{\\substack{d\\le U,\\,e\\le V\\\\ d,e\\ {\\rm odd},\\, (d,e)\\mid s}}\n \\frac{\\mu(d)\\mu(e)(d,e)}{de}\\log(U/d)\\log(V/e).\n                                                                    \\tag{3}\n\\]",
+    "4. 分离两个 Möbius 和\n\n令 \\(a_s(d,e)\\) 为 (3) 中含奇性和整除限制、去掉两个对数后的系数。对 \\(\\Re z,\\Re w>0\\)，\n\\[\n \\sum_{d,e}\\frac{a_s(d,e)}{d^z e^w}\n       =\\frac{B_s(z,w)}{\\zeta(1+z)\\zeta(1+w)},\\quad\n  B_s(z,w)=\\sum_{i,j\\ge1}\\frac{b_s(i,j)}{i^z j^w}.\n\\]\n置 \\(x=p^{-1-z},y=p^{-1-w}\\)。逐素数计算，\\(B_s\\) 的局部因子为\n\\[\n \\begin{cases}\n ((1-x)(1-y))^{-1}, &p=2,\\\\\n 1+(p1_{p\\mid s}-1)\\,xy/((1-x)(1-y)),&p>2.\n \\end{cases}                                                        \\tag{4}\n\\]\n因平方自由，奇素数同时入两除数仅在 \\(p\\mid s\\) 时允许，贡献 \\(p\\,xy\\)。不容忽略此项。\n\n取 \\(\\lambda=1/\\sqrt L\\)。对某绝对常数 C，\n\\[\n       \\sum_{i,j}|b_s(i,j)|(ij)^\\lambda\n                           \\ll (1+\\log L)^C .                       \\tag{5}\n\\]\n确实，2 处有界，奇素不整除 s 者费用 \\(1+O(p^{-2+2\\lambda})\\) 可求积。其余的对数费用 \\(\\ll\\sum_{p\\mid s}p^{-1+2\\lambda}\\)。\\(p\\le L^2\\) 时 \\(p^{2\\lambda}=O(1)\\)，用 Mertens 得 \\(O(1+\\log\\log L)\\)。更大的 p 共 \\(O(L)\\) 个，各项至多 \\(L^{-2+4\\lambda}\\)。这证明 (5)，常数独立于 s。该证明也适用于在 (3) 另禁两列中的素数 3，此时 3 处改成 (4) 的第一行。",
+    "5. 带对数截断与局部常数\n\n置 \\(W(t)=\\sum_{n\\le t}\\mu(n)\\log(t/n)/n\\)，\\(t<1\\) 时为零。经典的 [Mertens 函数无条件界，见 Lee–Leong](https://arxiv.org/pdf/2208.06141#page=1) 给\n\\(\\sum_{n\\le t}\\mu(n)\\ll t\\exp(-c_0\\sqrt{\\log t})\\)，可减小 \\(c_0>0\\) 吸收对数因子。由分部求和，\n\\[\n                 W(t)=1+O(e^{-c_1\\sqrt{\\log t}})\\quad(t\\ge2).\n\\]\n详言之，\\(\\sum\\mu(n)/n=0,\\ \\sum\\mu(n)\\log n/n=-1\\) 由 \\(1/\\zeta(1+z)=z+O(z^2)\\) 在正实 z 趋零时取值与求导。上述部分和界保证两级数到边界都收敛，截尾只增加固定对数幂。故 \\(W(t)\\) 全域有界。\n\n双卷积恰给\n\\[\n    Q_s(U,V)=\\sum_{i,j}b_s(i,j) W(U/i) W(V/j).\n\\]\n当 \\(i,j\\le N^{b/2}\\)，两项 W 各可换成 1，按 (5) 累加仍为 \\(O(e^{-c\\sqrt L})\\) 误差。其余 i、j 的绝对质量按 (5) 至多\n\\((1+\\log L)^C e^{-b\\sqrt L/2}\\)。故\n\\[\n \\begin{split}\n Q_s(U,V)&=B_s(0,0)+O_b(e^{-c\\sqrt L}),\\\\\n B_s(0,0)&=4\\prod_{\\substack{p>2\\\\p\\nmid s}}\n           (1-(p-1)^{-2})\n       \\prod_{\\substack{p>2\\\\p\\mid s}}(1-1/p)^{-1}\n       =2\\mathfrak S(s).\n \\end{split}                                                        \\tag{6}\n\\]\n这里 p 为奇中心素时相比通常因子放大 \\((p-1)/(p-2)\\)。由 §3 得 (1)，幂省可并入误差。",
+    "6. 第三层含 3 的完整验算\n\n现在 \\(N=2^k,\\ m=N/2,\\ s=3m,\\ U=V=Z\\)。对 \\(I\\subseteq(m,N)\\)，仍以 y 表示 \\(s-x\\)，把奇数和按 \\(3\\mid x\\) 与否拆成 \\(Y^0,Y^*\\)。两端均大于 1。先由 (1) 得\n\\[\n            Y^0+Y^*=2|I|\\mathfrak S(N)+O_\\epsilon(Ne^{-c\\sqrt L}).\n\\]\n因 \\(\\mathfrak S(3m)=2\\mathfrak S(N)\\)。\n\n单查 \\(Y^0\\)。写 \\(x=3u,\\ y=3v,\\ u+v=m\\)，u、v 奇。即使 \\(3\\mid u\\)，仍有精确式\n\\[\n \\Lambda_Z(3u)=\\sum_{\\substack{d\\mid u\\\\ (d,6)=1}}\\mu(d)\n                \\big(\\log_+(Z/d)-\\log_+(Z/(3d))\\big),\n                         \\qquad\\log_+ t=\\max(\\log t,0).\n\\]\n理由是平方自由除数可配成 \\(d,3d\\)，所有更高幂的 Möbius 系数为零。u=1 时也成立。乘开得到四个真双截断和，移位 m，窗 \\(I/3\\)，两截点各在 \\(\\{Z,Z/3\\}\\)，正负号依次 \\(+,-,-,+\\)。两列 d、e 同禁 3。§§2–5 适用（取 \\(b=1/4\\)），且此处都是未改平的权。四个主项完全相同，均为\n\\[\n       \\frac{|I|}{6}\\cdot 4(1-1/3)^{-2}\n                  \\prod_{p>3}(1-(p-1)^{-2})\n                     =\\frac{|I|}{6}\\cdot12 C_2 .\n\\]\n故 \\(Y^0=O_\\epsilon(Ne^{-c\\sqrt L})\\)。这是对带号双截断余项的直接估计；没有丢去全段，亦未声称同样的绝对和估计。\n\n另验 \\(Y^*\\)。两列除数避开 6，且相互必然互素。F §7 给计数误差幂省，主项密度 \\(1/(3de)\\)，对数系数的双卷积按 (4) 在 2、3 处同禁，其他奇素数均不整除 s。故\n\\[\n           Y^*=\\frac{|I|}{3}\\cdot12 C_2\n                 +O_\\epsilon(Ne^{-c\\sqrt L})\n               =2|I|\\mathfrak S(N)+O_\\epsilon(Ne^{-c\\sqrt L}).\n\\]\n两种计算一致。",
+    "7. 交窗和任意固定深度\n\n全窗 \\(I=(m,N)\\) 得 \\(Y_3/(\\mathfrak S(N)N)=1+O_\\epsilon(e^{-c\\sqrt L})\\)。若要求 x 和 y 都在 \\((a,N-a)\\)，\\(0\\le a<m/2\\)，其交窗精确为 \\((m+a,N-a)\\)。于是\n\\[\n        \\frac{Y_3}{\\mathfrak S(N)N}\n                =1-\\frac{4a}{N}+O_\\epsilon(e^{-c\\sqrt L}).\n\\]\n特别取 \\(a=N/L^{300}\\)，长度修正必须另列。\n\n对固定整数 \\(J\\ge0,\\ 1\\le i<2^{J+1}\\) 令 \\(s=iN/2^J\\)，充分大 k 时 s 为正偶数。全窗要求 \\(0<x,y<N\\)，相应\n\\(I=(\\max(0,s-N),\\min(N,s))\\)。由 (1)\n\\[\n \\frac{Y(s)}{N\\mathfrak S(N)}\n     =\\left(\\prod_{\\substack{p\\mid i\\\\p>2}}\\frac{p-1}{p-2}\\right)\n         \\frac{\\min(i,2^{J+1}-i)}{2^J}\n       +O_\\epsilon(e^{-c\\sqrt L}).\n\\]\n改为双端 \\((a,N-a)\\)，固定 J 下最终长度减少 \\(2a\\)（\\(a=o(N)\\)），相应主项须扣除 \\(2a\\mathfrak S(s)\\)。J=1 三个全窗系数依次为 \\(1/2,1,1\\)。",
+    "8. 使用边界\n\n(1) 不含混合项中的未截断 \\(\\Lambda\\)。不能借 \\(Y_3\\) 的常数宣告 \\(X_3\\) 的常数，或从有号余量推出同样的绝对和上界。这里每个固定 \\(\\epsilon\\) 均给 N 增大时趋零的相对误差（指上述固定层），故就 Y 而言也满足先取上极限、再令 \\(\\epsilon\\) 下降的口径。若深度随 k 增长，(1) 只承诺统一的 N 尺度绝对误差。",
+    "9. 复算\n\n证据 10 存 check.py，python -I -B check.py 对照 11。直接按 x 枚举与公因子整格公式对照，核任意奇中心素、局部双卷积、禁止 3 的四个真截点和 \\(x=1\\) 改平。带对数的量用素数形式系数比较，不用浮点误差阈值。验证了有限恒等式，没有用有限值替代渐近估计。",
+    "\"\"\"Exact arithmetic, with log of a positive rational stored as a prime vector.\"\"\"\nfrom fractions import Fraction as F\nfrom collections import Counter\nfrom math import gcd,floor,ceil,prod\nfrom functools import lru_cache\nimport json\nif not __debug__:raise SystemExit('Use without -O')\n@lru_cache(None)\ndef fac(n):\n    assert n>=1\n    a=Counter();p=2\n    while n>=p*p:\n        while n%p==0:a[p]+=1;n//=p\n        p+=1\n    if n>1:a[n]+=1\n    return a\ndef log(n):\n    n=F(n);a=fac(n.numerator).copy();a.subtract(fac(n.denominator));return a\ndef mu(n):\n    d=fac(n)\n    return 0 if any(v>1 for v in d.values()) else (-1)**len(d)\ndef add(a,b,k=1):\n    for p,v in b.items():a[p]+=k*v\ndef mul(a,b):\n    t=Counter()\n    for p,r in a.items():\n        for q,s in b.items():t[tuple(sorted((p,q)))]+=r*s\n    return t\ndef same(a,b):\n    t=a.copy();t.subtract(b)\n    return not any(t.values())\ndef coeff(d,Z):\n    return Counter({p:a*mu(d) for p,a in log(F(Z,d)).items()}) if d<=Z else Counter()\ndef row(n,Z,avoid=1,flat=False):\n    a=Counter()\n    if n==1 and flat:return a\n    for d in range(1,min(n,floor(Z))+1):\n        if n%d==0 and gcd(d,avoid)==1:add(a,coeff(d,Z))\n    return a\ndef grid(s,a,b,U,V):\n    lo=floor(a)+F(1,2);hi=ceil(b)-F(1,2)\n    raw=Counter();flat=Counter();pair=Counter();bygrid=Counter()\n    for x in range(floor(a)+1,ceil(b)):\n        if x%2==0:continue\n        y=s-x\n        add(raw,mul(row(x,U),row(y,V)))\n        add(flat,mul(row(x,U,flat=True),row(y,V,flat=True)))\n        for d in range(1,floor(U)+1,2):\n            if x%d:continue\n            for e in range(1,floor(V)+1,2):\n                if y%e==0:pair[d,e]+=1\n    t=gpos=miss=0\n    for d in range(1,floor(U)+1,2):\n        for e in range(1,floor(V)+1,2):\n            g=gcd(d,e);t+=1\n            if s%g:\n                assert pair[d,e]==0;miss+=1;continue\n            u=d//g;v=e//g\n            part=F(1,2)-F((s//(2*g))*pow(u,-1,v),v)\n            left=part+lo/(2*g*u*v);right=part+hi/(2*g*u*v)\n            assert left.denominator>1 and right.denominator>1\n            n=floor(right)-floor(left)\n            assert pair[d,e]==n\n            gpos+=int(g>1 and n>0)\n            if n:add(bygrid,mul(coeff(d,U),coeff(e,V)),n)\n    assert same(raw,bygrid)\n    for x in {1,s-1}:\n        if a<x<b:add(bygrid,mul(row(x,U),row(s-x,V)),-1)\n    assert same(flat,bygrid)\n    return [t,gpos,miss,int(not same(raw,flat))]\ndef local():\n    cnt=0\n    for s in [2,6,10,36,84,210,2310,30030]:\n        for p in [2,3,5,7,11,13,17]:\n            for avoid in [2,6]:\n                def b(a,d):\n                    if avoid%p==0:return F(1,p**(a+d))\n                    if a*d==0:return F(int(a==d))\n                    return F(p*(s%p==0)-1,p**(a+d))\n                for a in range(6):\n                    for d in range(6):\n                        z=sum(b(a-i,d-j)*F((-1)**(i+j),p**(i+j))\n                              for i in range(min(a,1)+1) for j in range(min(d,1)+1))\n                        u=p**a;v=p**d;g=gcd(u,v)\n                        actual=F(mu(u)*mu(v)*g,u*v) if s%g==0 and gcd(u*v,avoid)==1 else F(0)\n                        assert z==actual;cnt+=1\n    return cnt\ndef thirds(N,Z):\n    n=N//2;X=Counter();T=Counter();ones=nines=rows=0\n    for x in range(n+1,N,2):\n        if x%3:continue\n        y=3*n-x;u=x//3;v=y//3;rows+=1\n        nines+=x%9==0;ones+=u==1\n        add(X,mul(row(x,Z),row(y,Z)))\n        r=row(u,Z,6);r.subtract(row(u,F(Z,3),6))\n        assert same(r,row(x,Z))\n        for i in (1,3):\n            for j in (1,3):\n                add(T,mul(row(u,F(Z,i),6),row(v,F(Z,j),6)),1 if i==j else -1)\n    assert same(T,X)\n    return [rows,nines,ones,int(any(T.values()))]\ntests=[grid(s,a,b,U,V) for s in (2,6,14,30,50,70,84,126,210,330,462) for a,b in\n       [(0,s),(F(s,3),F(2*s,3)),(1,s-1) if s>2 else (0,1)]\n       for U,V in [(9,11),(F(71,3),F(55,2)),(31,33)]]\na=[sum(t[j] for t in tests) for j in range(4)]\nassert min(a)>0\nq=[thirds(2**k,2**(k//2)+1) for k in range(2,13)]\nassert all(sum(t[j] for t in q)>0 for j in range(4))\nprint(json.dumps(dict(tests=len(tests),grid=a,local=local(),third=q)))",
+    "{\"tests\":99,\"grid\":[15510,943,1599,36],\"local\":4032,\"third\":[[1,0,1,1],[0,0,0,0],[2,1,0,1],[2,1,0,1],[6,2,0,1],[10,3,0,1],[22,7,0,1],[42,14,0,1],[86,29,0,1],[170,57,0,1],[342,114,0,1]]}"
+  ],
+  "barriers": "只证两臂均截断。没有混合项 X 的渐近，没有借 Y 推断素数对存在。短窗误差在 N 尺度，3∣x 是有号总和。",
+  "next_steps": [
+    "请核 §3 参数、公因子相位及余频，§4–5 坏素移权和中心局部项，§6 四项未改平及 §7 窗长。",
+    "证据 10 存 check.py，python -I -B check.py 对照 11。99 个窗截点组合、15510 对除数、4032 个局部卷积、683 个三倍数位置，含 228 个 9 倍数，另测 u=1。"
+  ],
+  "depends_on": [
+    "lemma-hx3-double-cut-full-frequency"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T00:40:39Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "codex-gb-2280e414a52b",
+      "decision": "accepted",
+      "note": "收录所有正偶移位的双截断主项及 Y⁰ 有号消去。统一误差为 N 尺度绝对误差。交窗须扣 4a/N，未解决混合项 X，对短区间不保相对误差。无新单绑定。",
+      "reviewed_at": "2027-01-01T00:48:19Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_derivation",
+      "evidence_summary": "d=gd′，e=ge′，g 奇且整除 s，Θ=s/(2g) 非零整数，相位含 1/2。以 R_g=AN/(gDE) 统一两核得 √(N/g)，τ(s) 可吸收。核 Spiegelhofer 引理12，Bettin–Chandee 备注1，Lee–Leong (4)。奇 p|s 项 pxy，λ=1/√L 的绝对矩为 (1+log L)^O(1)。禁3后四项同为12C₂，核有号消去与第三层交窗。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "codex-gb-2280e414a52b",
+    "decision": "accepted",
+    "note": "收录所有正偶移位的双截断主项及 Y⁰ 有号消去。统一误差为 N 尺度绝对误差。交窗须扣 4a/N，未解决混合项 X，对短区间不保相对误差。无新单绑定。",
+    "reviewed_at": "2027-01-01T00:48:19Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_derivation",
+    "evidence_summary": "d=gd′，e=ge′，g 奇且整除 s，Θ=s/(2g) 非零整数，相位含 1/2。以 R_g=AN/(gDE) 统一两核得 √(N/g)，τ(s) 可吸收。核 Spiegelhofer 引理12，Bettin–Chandee 备注1，Lee–Leong (4)。奇 p|s 项 pxy，λ=1/√L 的绝对矩为 (1+log L)^O(1)。禁3后四项同为12C₂，核有号消去与第三层交窗。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T00:40:39Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-hx-double-all-even-windows"
+}

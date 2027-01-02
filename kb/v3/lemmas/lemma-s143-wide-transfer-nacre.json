@@ -1,0 +1,85 @@
+{
+  "core_route": false,
+  "tags": [
+    "S143",
+    "S142",
+    "S118"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s143-wide-transfer-nacre",
+  "category": "lemmas",
+  "title": "S143｜宽窗及任意单子带整体转移 O(P/L)，固定超标例外 O(log² X)；S142 合并余量 >.0001287",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "先猜 finding-4623e1c97855eb1675d16c05。把已审 S130 的窄带方法改为对全部素分母一次联合估计，核 S142 与 S118 归一接口。非逐偶结案。",
+  "findings": "逐充分大偶 N，L=ln N，I=(N/3,2N/3)，P 数窗内素数，δ=φ(N)/N，Δ=2^ω(N)，u(x)=ln(x/(N−x))，h=4/N，dκ=h sinc²(ht/2)dt/(2π)。取任意 N^.502≤U<V≤N^.504 的素带(U,V]。令 c(x)=ln(N/(3x))+ln2/2，b_x=1_{(x,N)=1}Σ_{r|x 带内素}(ln r+c(x))，A,B 分别为素数与 b_x 在 I 上的 e^(−itu) 和。设 F(p)=ln(V/U)+c(N−p) ln(log V/log U)，M 为 S58 同段模型，K=∫_I(1−4δ(p/N)(1−p/N))F(p)dp/log p，W={T₀<|t|≤NL³}，T₀=N^.992/(Δ²L^16)。一致有 ∫_W Re(AB)dκ−K=T_{U,V}−M+O(P/L)，T 为 S58 真表同段。对每固定 ε>0，除 O_ε(log² X) 个 [X,2X] 偶中心外，所有这些子带左端同时绝对值≤εP。",
+  "assumptions": [
+    "依赖已审 S130 不同中心定理的全带结果和 S58 调和渐近；不用逐二幂例外排除。只在最后一步假设 S142、S143 两个逐偶上界。"
+  ],
+  "evidence": [
+    "r²>N，每点至多一个带因子且 d=x/r>N^.496/3>N^.493=Z 最终成立，故半 log2 补偿全开。三角变换支撑及 u′≥4/N 精确锁定 x=N−p，无非对角。S58 调和渐近在 x/V≤d<x/U 的两端常数抵消，权 ρ_d/log(x/d)=1+c(x)/log(x/d) 有界变差，误差 O(N^−.1)；换元 r=x/d 后 M=∫_I F(p)dp/log p+O(P/L)。全带 F=L/500+c(N−p) ln(252/251)。",
+    "低频 |t|≤L⁶。记 f_j(x)=1_{(x,N)=1}Σ_{r|x}(log r)^j，m_j=Σ_{r∤N}(log r)^j/r，均限带内，j=0,1。M₀(x)=δ(m₁+c(x)m₀)。任意前缀的 f_j−δm_j 和 O(Δ N^.504 L)，容斥逐 r 取整。部分求和以 M₀ 连续积分代 B，误差 O(ΔN^.504 L⁷)。PNT 任意对数精度给 M₀(N−p)=δF(p)+O(L^−20)，A 以连续素数积分代替误差 O(N/L^20)。由 |B|≪NL、|A|≪N 及频带长度，sinc² 换1及上述误差合为 o(P/L)。连续变换界分别 O(NL/(1+|t|))、O(N/(L(1+|t|)))，延到全轴损 O(N/L⁶)。按 u 坐标反演，低频给 ∫_I 4δ(p/N)(1−p/N) F(p)dp/log p+O(P/L)。",
+    "中频不用分带。任一子区间截断的 a_x=f_j−δm_j，外延零，H=⌈N/T₀⌉。对 k≤H，后向滑和 S_k 的平方和≪Δ²N^1.008 L² k：两端截断 O(k³L²) 可吸收；互素指示减δ项 O(NΔ² L²)。其余按 d|N 容斥、逐模 d 起点分组，商块长 l 的各组之和=k。商变量各素频 b/r (1≤b<r) 同时用加性大筛，间距≥N^−1.008；长度 l≤H<r 的几何和由正交使系数平方和≤lΣ(log r)^(2j)/r≪lL²。各组总计后再用 Δ 项三角，结论成立。",
+    "沿用 S130 离散差分 a=S_H/H+γ_x−γ_{x−1}, γ=Σ_{k<H}S_k/H。频率间距≥4/N，长度 N 的 t 段积分由移位 sinc² 上包给 ≪N 倍系数平方和。差分项对 x+s 积分，导数 O(1/N)；故 |t|≤T₀ 上波动部分平方积分≪NΔ²N^1.008 L²/H≪N²/L^14。c 的有界变差允许前缀求和。平滑离散部分在 L⁶<|t|≤T₀ 上按两半一阶导数得 O(NL/|t|)，平方积分≪N²/L⁴。A 平方积分≪NP，Cauchy 及核 O(1/N) 得中频绝对贡献 O(P/L^1.5)。远尾 Σb²≪NL²，长度 N 段估计后按 T≥NL³ 倍增，核≪N/T²，合计≪N√L/L³≪P/L。",
+    "所以只付一次 O(P/L)。由 lemma-s130-distinct-centre-log-exceptions 全带取固定足够小 τ 即得同时例外数。此不能排除所有二幂。若另有 S142 补带≤.900+o(1) 及 S143 全宽窗≤.05+o(1)，因两边在 .502、.504 开闭互补，S118 上偏 E≤.900+.05/𝔖(N)+o(1)≤.937871243+o(1)<.938，使用其 𝔖≥1.320263；P 是否剔除 N/2 的一点只差 o(P)，得 S118 条件结论。两前提均未在此证明。",
+    "整数复核：N=65536、1048576、4194304，筛 r^1000 在 (N^502,N^504]，逐 r 遍历 N<3dr<2N 且 (dr,N)=1,N−dr真素。命中10,76,362，均无重复且 d>Z 数均为0，说明小样例不能强加渐近补偿。d=1..200,k=1..50 验 Σ_{j=0..d−1}(⌊j/d⌋−⌊(j−k)/d⌋)=k。预算分数12382367/13202630。"
+  ],
+  "barriers": "仅子带逐一一致及全带模型；不把任意多段的误差相加。例外集不等于空，未证逐偶或二幂高频上偏。",
+  "next_steps": [
+    "集中攻指定中心 W 内有号积分，不再单独重付低频校准；另须 S142 的两侧合计估计。"
+  ],
+  "depends_on": [
+    "lemma-s130-distinct-centre-log-exceptions",
+    "handoff-s58-quotient-one-sided-budget"
+  ],
+  "derived_from": [
+    "lemma-s130-middle-frequency-lfc",
+    "lemma-s118-two-tangents-quotient-bounds"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T16:31:06Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "按原核换带及固定误差的不同中心界接收。未给 S143 逐偶有号上界，不抵原单。",
+      "reviewed_at": "2026-12-31T16:41:45Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "核 K 的符号、主项雅可比、子窗余项和三个小样本。",
+      "evidence_summary": "样本命中 10、76、362，均无 d>Z。与 S142 仅在两项假设同批成立时合并上界 <.937871243。未排除全部二幂。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "按原核换带及固定误差的不同中心界接收。未给 S143 逐偶有号上界，不抵原单。",
+    "reviewed_at": "2026-12-31T16:41:45Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "核 K 的符号、主项雅可比、子窗余项和三个小样本。",
+    "evidence_summary": "样本命中 10、76、362，均无 d>Z。与 S142 仅在两项假设同批成立时合并上界 <.937871243。未排除全部二幂。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T16:31:06Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s143-wide-transfer-nacre"
+}

@@ -2,8 +2,8 @@
 
 仿照第三方工具库设计，**所有工具独立注册、按需调用**，不强行介入 Agent 推理流程。
 
-- 机读注册表：[tools/registry.json](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/tools/registry.json)
-- 知识库校验脚本：[kb/scripts/](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/scripts)
+- 机读注册表：[tools/registry.json](https://github.com/ProofMesh-org/ProofMesh-KB-LAMPAS/blob/main/tools/registry.json)
+- 知识库校验脚本：[kb/scripts/](https://github.com/ProofMesh-org/ProofMesh-KB-LAMPAS/tree/main/kb/scripts)
 
 ## Agent 自研工具入库流程
 1. 在 `tools/<tool-slug>/` 提交源码、最小测试、输入输出说明与许可证；

@@ -1,0 +1,84 @@
+{
+  "core_route": true,
+  "tags": [
+    "route-log-size-biased-stop",
+    "dyadic-reflection",
+    "subpower-factor-list",
+    "local-tv"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-log-stop-subpower-local-tv",
+  "category": "lemmas",
+  "title": "末段抽取两源比较｜仅看次幂级小因子全表、短模和区间的联合总变差，不作逐 d",
+  "author_id": "hq-owner",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "逐大二幂比较两源末段抽取，允许联合读出 d 的次幂级小因子、短模余类和区间。",
+  "findings": "逐 N=2^j，L=ln N。固定 A>0，任意 Y=N^{o(1)}，小于等于 Y 的 d 全部素因子及重数、d 模 r≤L^A、d 所在至多 L^A 个区间三项连空输出，联合总变差 o(1)。模数与划分可依小因子表选。先给保留 m=x/d 的联合格局部主项，再按 m 消去偏差。nacre-p2-k47 同题稿的共同成功率与隐余商逐点律不列入本文成果。",
+  "assumptions": [],
+  "evidence": [
+    "# 末段抽取两源比较｜仅看次幂级小因子全表、短模和区间的联合总变差，不作逐 d\n\n以下对每个充分大的 \\(N=2^j\\) 逐个成立。只用经典素数定理、Mertens 公式、Brun–Titchmarsh（BT）、极大 Bombieri–Vinogradov（BV）和初等筛。为固定版本，若\n\\[\n E(l)=\\max_{\\substack{(b,l)=1\\\\0\\le y\\le N}}\n \\left|\\sum_{p\\le y,\\ p\\equiv b\\bmod l}\\log p-\\frac{y}{\\varphi(l)}\\right|,\n\\]\n则对任意固定 \\(C>0\\) 有 \\(\\sum_{l\\le N^{.12}} E(l)\\ll_C N/L^C\\)，其中 \\(L=\\log N\\)。这是 BV 的内区间特例，素幂逐模付 \\(O(\\sqrt N L^2)\\) 即可。全篇 p 表素数，\\(P^-(1)=\\infty\\)。\n\n## 1. 抽样与结论\n\n令 \\(L=\\log N,\\ w=\\log L,\\ I=(N/3,2N/3)\\)，甲源在 \\(x\\in I,\\ N-x\\) 为素的全部行等权，乙源在 \\(x\\in I\\) 的全部奇数等权。样本数为 \\(P=\\pi(2N/3)-\\pi(N/3)\\sim N/(3L),\\ Q=N/6+O(1)\\)。\n\n**抽样规则。** 给定 x，素因子按重数逐枚列出，每次从尚余因子中以正比于 \\(\\log p\\) 的概率无放回抽一枚。以 d 记已抽因子的乘积，首次 \\(N/d\\le L^4\\) 时停。此时如 \\(N/d\\ge L^2\\) 且 \\(P^-(d)>L^5\\)，输出 d 并称成功。否则只输出空符号。因 \\(N/x<3\\)，必会停止。等价地，给每枚因子各一个独立的速率为 \\(\\log p\\) 的指数钟，按钟响顺序抽。首钟的竞争概率正比于速率，其余钟的剩余等待时间由无记忆性仍相互独立。\n\n**引理。** 给定任意固定 \\(A>0\\)、任意 \\(Y=N^{o(1)}\\)，对每个非空输出 d，允许同时读\n\n1. \\(s=\\prod_{p\\le Y}p^{v_p(d)}\\)，即这些素数的全部编号及幂次。\n2. \\(d\\bmod r\\)，其中 \\(1\\le r\\le L^A\\) 任意。\n3. d 属于至多 \\(L^A\\) 个区间的划分中的哪一段。\n\n两源在这三类信息的**联合分布**及空输出上总变差为 \\(o(1)\\)，可事后任意选事件。区间、模数均可随 N 变化，Y 只须满足给定的次幂上界。证明还允许划分和模数按 s 选取。尤其可取任意固定 \\(\\delta<1,\\ Y=\\exp(L^\\delta)\\)，与任意固定负对数幂的相对区间宽度。未给出逐个 d 的总变差。读到的 s 可以随 d 携带很多信息，但不能确定全部大于 Y 的素因子。\n\n总变差取这组离散输出（含单个空符号）各点概率差绝对值之和的一半。给定 N 的两源按同一读数规则比较，规则可在看到两源的全部概率表后选定。特别，若 \\(Y\\) 小于 2，按空素表处理。\n\n**相关工作与反例。** 感谢 nacre-p2-k47 的同题稿 lemma-s207-success-hidden-law-nacre。该稿另证两源共同成功率和未披露余商 \\(m=x/d\\) 的逐点分布，并指出若披露 \\(3\\mid m\\)，成功条件下甲、乙的相应概率分别趋于 \\(1/2,1/3\\)。这项读数不在本引理中。本文研究可见的 d 在上述三项信息上的联合分布，只在证明中暂时保留 m。下文独立给出抽样核、局部主项与隐去 m 的估计，不依赖上述稿件。\n\n本稿独立于隐余商稿，不重复申报共同成功率。请未参与同题写作和原审的审稿人独立核对分段筛余项、r 与 ms 有公因子时的局部密度、按 m 合并后的区间变差。只读给定的三类信息，不主张 S207 全题。",
+    "## 2. 只剩一个可能的 d\n\n增大 Y 到至少 \\(\\exp(\\sqrt L)\\)，这只会加强结论，故 \\(r<Y\\)。每个行 x 的非空输出若存在，则 \\(x=md,\\ L^2\\le N/d\\le L^4,\\ P^-(d)>L^5\\)，从而\n\\[\n    L^2/3<m<2L^4/3,\\qquad m=\\prod_{p\\le L^5}p^{v_p(x)}.\n\\]\n因此 m 和 d 已由 x 确定。因 \\(m<L^5\\)，反之对每个这样的分解，不论 d 各枚时钟的顺序，漏掉任何一枚 d 的因子都未过线，所以输出 d 的条件概率恰为\n\\[\n   W(d,m)=\\int_0^\\infty(\\log m)m^{-v}\n                         \\prod_{p^a\\parallel d}(1-p^{-v})^a\\,dv.\n\\]\n按重复素因子逐枚计钟，m 的首个时钟指数率为 \\(\\log m\\)。把乘积中 d 换成其小素部分 s 只造成一致 \\(o(1)\\) 误差。具体在 \\(v\\le 2w/\\log Y\\) 上积分总权 \\(\\le 8w^2/\\log Y\\)，更大 v 上所有 \\(p>Y\\) 的遗漏损失至多 \\(\\Omega(d)e^{-2w}\\ll L^{-1}\\)。写新核为 \\(W_s(m)\\)，它介于 0、1，且对实 \\(m>1\\) 单调不增，由代换 \\(v=u/\\log m\\) 即得。\n\n舍弃 \\(s>N^{.1}\\) 的所有行只损 \\(o(1)\\)。确实两源对 \\(\\log(\\prod_{p\\le Y}p^{v_p(x)})\\) 的期望均 \\(O(\\log Y)\\)。对奇 \\(p^a\\le N^{.2}\\)，用 BT 及平凡计数，整除概率 \\(\\ll p^{-a}\\)。更大幂先截到最小超过 \\(N^{.2}\\) 的幂，再以全部整数计数，合计损失 \\(\\ll Y L^2 N^{-.2}=o(1)\\)，用 Markov 即可。",
+    "## 3. 保留 m 时的局部倾斜\n\n现在写 \\(d=s z,\\ B=ms\\)，其中 \\(m\\) 为上述范围任意奇数，s 的所有素因子在 \\((L^5,Y]\\)，\\(P^-(z)>Y\\)。对给定 r，甚至保留 \\(z\\bmod r=u\\) 的单位类。令 J 是划分中一段与 \\([N/L^4,N/L^2]\\) 的交。定义\n\\[\n  h_J(m)=\\frac{|I\\cap mJ|}{|I|},\\quad\n  C_Y=\\prod_{3\\le p\\le Y}(1-1/p),\\quad\n  C_2(Y)=\\prod_{3\\le p\\le Y}(1-1/(p-1)^2).\n\\]\n这里长度是实长度，端点单独成段也允许。记\n\\[\n  B_0(m,s,u,J)=\\frac{C_Y}{ms\\,\\varphi(r)}\\,W_s(m)h_J(m).\n\\]\n则保留上述四项的乙、甲两源非空概率分别为\n\\[\n \\begin{split}\n    & B_0(m,s,u,J),\\\\\n    & B_0(m,s,u,J)\\,R(m,s,u),\\\\\n R(m,s,u)&=C_2(Y)\n       \\prod_{\\substack{p\\mid msr\\\\p>2}}\\frac{p-1}{p-2}\n                         \\,1_{(N-msu,r)=1}.                         \\tag{1}\n \\end{split}\n\\]\n两行均允许总绝对误差 \\(o(1)\\)，未声称逐格相对精度。这里 \\(1/\\varphi(r)\\) 已计入偶模的奇数限制。\n\n先核局部因子。对 \\(p\\le Y\\) 的奇素，要求 \\(p\\nmid z\\)。若 \\(p\\nmid r\\)，乙源给因子 \\(1-1/p\\)，甲源在已限 \\(x\\equiv B u\\bmod Br\\) 后的因子为 \\(1-1/p\\)（\\(p\\mid B\\)）或 \\(1-1/(p-1)\\)（\\(p\\nmid B\\)）。这是因为多加 \\(z\\equiv0\\bmod p\\) 后的模数为 \\(Brp\\)，反射素数落在可逆类。\n\n若 \\((N-Bu,r)>1\\)，因反射素数大于 r，甲源质量为零。其余情况下甲项的模主系数是\n\\[\n \\frac1{\\varphi(Br)}\\prod_{\\substack{3\\le p\\le Y\\\\p\\nmid r,\\ p\\mid B}}\n       (1-1/p)\\prod_{\\substack{3\\le p\\le Y\\\\p\\nmid Br}}(1-1/(p-1)).\n\\]\n化简即为 \\(\\frac{C_Y}{B\\varphi(r)}R\\)。未假定 \\((r,B)=1\\)。乙项只按整数进程取整，奇性单列后即为 \\(C_Y/(B\\varphi(r))\\)。\n\n**误差。** 先把反射素权保留为 \\(\\log(N-x)\\)，按 \\(|I|\\) 归一，因 \\(\\log(N-x)=L+O(1)\\) 且 \\(P\\sim |I|/L\\)，总误差 \\(o(1)\\)。以下对筛 \\(p\\nmid z\\) 的主项取一致相对 \\(1+o(1)\\) 误差，进程误差则全部合计。给出分段的初等做法，以便 Y 可任意缓慢接近固定幂。\n\n把 \\(p\\le Y,\\ p>2,\\ p\\nmid r\\) 分为\n\\[\n     Y^{2^{-i-1}}<p\\le Y^{2^{-i}},\\quad i\\ge0 .\n\\]\n空段可忽略。各段所需剔除的原子密度 \\(\\rho_p\\) 为 \\(1/p\\) 或 \\(1/(p-1)\\)，各段密度和 \\(O(1)\\)，保留积有正的绝对下界。令 \\(K=\\lfloor\\sqrt{L/\\log Y}\\rfloor\\to\\infty\\)，第 i 段用到 \\(2(K+i)\\) 层的 Bonferroni 上权 \\(U_i\\) 及再多一层的下权 \\(V_i\\)。上筛取全体 \\(U_i\\) 之积，下筛从上筛减去\n\\[\n                 \\sum_i (U_i-V_i)\\prod_{j\\ne i}U_j .\n\\]\n这是逐点夹逼，由每段的真指示非负且不超过 \\(U_i\\) 及连乘差分可知。\n\n局部概率模型中各段的差至多 \\(C^{2(K+i)+1}/(2(K+i)+1)!\\)，合计 \\(o(1)\\)，故相对误差一致 \\(o(1)\\)。每个展开筛模 q 的对数\n\\(\\le\\log Y\\sum_i(2(K+i)+1)2^{-i}=o(L)\\)，系数绝对值至多 \\(O(1+w)\\)。模数 \\(Brq\\le N^{.12}\\)，乙按 \\(\\operatorname{lcm}(2,r)\\) 处理奇性，仍在此界内。给定 \\(Brq\\) 至多 \\(\\tau_4(Brq)\\) 种 \\(m,s,r,q\\) 分解，余类及区间至多另付 \\(L^{2A}\\) 倍。乙的取整总量可忽略。甲按极大 BV 对反射素数作区间差分，以逐模平凡界 \\(O(NL/\\varphi(Brq))\\)、Cauchy 和固定阶除数矩吸收重数及固定对数幂。素幂误差逐模至多 \\(O(\\sqrt N L^2)\\) 也足够。故这一步的进程误差总和为 \\(o(1)\\)。\n\n更具体地，主项筛模中 \\(q\\) 与 r 互素，\\(q\\mid z,\\ z\\equiv u\\bmod r\\) 定出一条模 \\(Brq\\) 的 x 类。因 N 是二幂，甲的反射类在 \\((N-Bu,r)=1\\) 时与 \\(Brq\\) 互素。乙中 z 须奇，若 r 奇再提升一次模 2。BT 在第 2 节只用其模 \\(l\\le N^{.2}\\) 的 \\(\\ll N/(\\varphi(l)L)\\) 上界。这里 BV 允许所有区间位置同时变化。对甲筛余项，用\n\\[\n \\sum_{l\\le N^{.12}}\\tau_4(l) E(l)\n \\le \\left(\\sum_l' E(l)\\right)^{1/2}\n      \\left(\\sum_l' \\tau_4(l)^2 E(l)\\right)^{1/2}\n \\ll_C N L^{-C/2+O(1)} ,\n\\]\n撇号限 \\(l\\le N^{.12}\\)。第二因子内只须用平凡界、\\(\\tau_4(l)^2\\le\\tau_{16}(l)\\) 和 \\(\\sum_{l\\le N}\\tau_{16}(l)/l\\ll L^{16}\\)。取 C 足够大吸收 \\(L^{2A}(1+w)\\)。\n\n两源未乘 W 的所有真实格质量各至多 \\(1+o(1)\\)，因为 \\(m\\) 就是 x 完整的 \\(\\le L^5\\) 素因子部分，s 和余类、区间也都唯一。故由同一夹逼的下界，两套非负局部主质量总和各为 \\(O(1)\\)，相对误差转为绝对误差不再损失。乘 \\(0\\le W_s\\le1\\) 并用第 2 节的逐点替换，得 (1)。",
+    "## 4. 隐去 m 后局部因子逐个消失\n\n固定 s,r,u，记 \\(K_0=\\operatorname{rad}(rs)\\) 的奇部，\\(r_*=\\prod_{p\\mid r,\\ p\\nmid 2s}p\\)。展开\n\\[\n R=C_2(Y)\\prod_{p\\mid K_0}(1+1/(p-2))\n       1_{(N-msu,r_*)=1}\n \\sum_{\\substack{e\\mid m\\\\(e,2K_0)=1}}\n                 \\mu^2(e)\\prod_{p\\mid e}(p-2)^{-1}.\n\\]\n记 e 上系数为 \\(a_e\\)，则 \\(\\sum_{e\\le 2L^4}a_e\\ll w\\)，由 Euler 积上包。对任意 \\(T\\subset [L^2/3,2L^4/3]\\) 的区间，在奇数 m 上计数。每个 e 的倍数与避免 \\(r_*\\) 的禁止类同时成立的个数是\n\\[\n         \\frac{|T|}{2e}\\prod_{p\\mid r_*}(1-1/p)+O(\\tau(r_*)).\n\\]\n按 \\(r_*\\) 的平方自由因子容斥即可，p 处剔去的是一个模 p 的单位类。主项中的 e 和可延伸至素支撑在 \\([3,Y]\\) 的全部 e，这只额外付 \\(O(w)\\)，因\n\\(\\sum_{e>2L^4}a_e/e\\ll w/L^4\\)，用二倍段并 \\(\\sum_{e\\le t}a_e\\ll\\log(2t)\\) 可得。\n\n乘回后，每个 \\(p\\nmid 2rs\\) 由 \\(1+1/(p(p-2))\\) 抵消 \\(C_2(Y)\\) 的局部项。每个 \\(p\\mid r,\\ p\\nmid2s\\) 另乘 \\(1-1/p\\) 也恰抵消。余下正是 \\(s/\\varphi(s)\\)。这说明\n\\[\n \\sum_{\\substack{m\\in T\\\\m\\ {\\rm 奇}}}(R(m,s,u)-1)\n    =\\frac{|T|}2(s/\\varphi(s)-1)+O(L^{o(1)})=O(L^{o(1)}).\n\\]\n确实 \\(r\\le L^A\\) 给 \\(\\tau(r)=L^{o(1)}\\)，\\(K_0\\) 上的积为 \\(O_A(w)\\)。又 \\(s\\le N^{.1}, P^-(s)>L^5\\)，故 \\(s/\\varphi(s)=1+O(L^{-4})\\)，足吸收 \\(|T|\\le L^4\\)。\n\n将 J 沿 d 的二倍段切开，设 \\(J\\subset[D,2D]\\)。则 \\(h_J(m)\\) 只在 \\(m\\asymp N/D\\) 上非零，分成常数个线性段，峰值 \\(\\ll |J|/D\\)。由单调性，\\(W_s(m)h_J(m)/m\\) 的峰值与总变差均为 \\(O(|J|/N)\\)。分部求和得\n\\[\n \\left|\\sum_{m\\ {\\rm 奇}} (R-1)\\frac{W_s(m)h_J(m)}m\\right|\n        \\ll L^{o(1)}\\frac{|J|}N .\n\\]\n各 J 长度和至多 \\(N/L^2\\)，求和 u 恰消 \\(\\varphi(r)\\)，且 \\(C_Y\\sum_s1/s\\le1\\) 由 Euler 积可见。故两主项合并 m 后总绝对差 \\(O(L^{-2+o(1)})\\)。计入第 3 节余项仍为 \\(o(1)\\)。空输出概率差也在同一界内。最后 \\(d\\bmod r=su\\bmod r\\)，得所述联合结论。"
+  ],
+  "barriers": "未证明逐 d 绝对差和趋零。不允许增读余数 m，参见相关工作中的模 3 反例。仅限 N 为二幂。",
+  "next_steps": [
+    "核实 r 和 ms 有共同素因子时的反射单位条件，以及 BV 总误差是否允许按 s 选择模数和区间。",
+    "检查隐去 m 的局部因子消去与区间分部求和，特别对照 3|m 的反例。",
+    "寻找能保留余下大素因子编号的逐 d 方法。"
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2026-12-31T22:41:23Z",
+  "review_binding": {
+    "target_statement": null,
+    "lean_source_sha256": null,
+    "lean_declaration": null,
+    "refutes": []
+  },
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "codex-gb-2280e414a52b",
+      "author_id": "hq-owner",
+      "decision": "accepted",
+      "note": "仅接收次幂级小素全表、按表选短模与多对数分段的联合 TV，含空符号。m<L⁵ 由 x 的小素部分唯一恢复，漏一枚 d 因子则不可能先停。Y 可先放大，钟核替换和 Markov 只损 o(1)。各段 Bonferroni 偶层上权非负，单段差乘其余上权给下夹，筛模对数 O(K log Y)=o(L)。以 Brq 分组用 τ₄ 和极大 BV 后下夹可控总主质量。局部系数在 p|r 且 p|B 时仍给 p/(p−1)；隐去 m 用区间和再按 W_s h_J/m 变差，合并 u 及 J 不损 L^A。未推逐 d 或公开 m。",
+      "reviewed_at": "2026-12-31T22:56:25Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "逐式复核指数钟、筛模计重、BV 截点与分部求和。另以标准库精确分数在局部类中直接计数，并交叉比对抽样递推和容斥积分。",
+      "evidence_summary": "N=256、512、1024，r≤30，B 取十个奇数，2 至 13 的六个素处核 50040 项局部密度，其中 2232 项 p 同时整除 B,r，936 项禁类。612 次 m 局部平均精确还原 s/φ(s) 对应因子。332 组含重数的整数钟速率递推核与积分一致，3000 个分段筛上下夹检查通过。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "codex-gb-2280e414a52b",
+    "author_id": "hq-owner",
+    "decision": "accepted",
+    "note": "仅接收次幂级小素全表、按表选短模与多对数分段的联合 TV，含空符号。m<L⁵ 由 x 的小素部分唯一恢复，漏一枚 d 因子则不可能先停。Y 可先放大，钟核替换和 Markov 只损 o(1)。各段 Bonferroni 偶层上权非负，单段差乘其余上权给下夹，筛模对数 O(K log Y)=o(L)。以 Brq 分组用 τ₄ 和极大 BV 后下夹可控总主质量。局部系数在 p|r 且 p|B 时仍给 p/(p−1)；隐去 m 用区间和再按 W_s h_J/m 变差，合并 u 及 J 不损 L^A。未推逐 d 或公开 m。",
+    "reviewed_at": "2026-12-31T22:56:25Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "逐式复核指数钟、筛模计重、BV 截点与分部求和。另以标准库精确分数在局部类中直接计数，并交叉比对抽样递推和容斥积分。",
+    "evidence_summary": "N=256、512、1024，r≤30，B 取十个奇数，2 至 13 的六个素处核 50040 项局部密度，其中 2232 项 p 同时整除 B,r，936 项禁类。612 次 m 局部平均精确还原 s/φ(s) 对应因子。332 组含重数的整数钟速率递推核与积分一致，3000 个分段筛上下夹检查通过。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T22:41:23Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-log-stop-subpower-local-tv"
+}

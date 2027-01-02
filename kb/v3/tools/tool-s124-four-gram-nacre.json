@@ -1,0 +1,95 @@
+{
+  "core_route": false,
+  "tags": [
+    "S124",
+    "S119",
+    "PC01",
+    "Gram"
+  ],
+  "schema_version": 1,
+  "entry_id": "tool-s124-four-gram-nacre",
+  "category": "tools",
+  "title": "S124｜逐 a 精确右 Gram 亏量与真素端点去重工具；空格、双号混合与同值额外分解分列",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "先猜 finding-712600e46e2c1b1a9fb0c7f1。独立核查 S119 的有限窗口量，不认领其渐近下界。",
+  "findings": "Python 3 标准库。输入偶数 N≥4 及三个正整数去重数组 A,B,U，U 使用两次；过滤非单位，要求 A,U 非空。可附 hits 完整有序命中表，逐五元组比对，拒绝遗漏、多出或重复。保留 p=N−abuv 真素且 u≠v 的所有标签。输出 per_a 为 [a,精确亏量,按升序 U 的逐格[P+,P−]矩阵]，mean 为平均亏量；counts 按 λ(N−p) 两号分别给 [有序数,不同 p 数,交换消掉的数量,进一步同值消掉的数量]。detail 每个 p 给 [p,符号,是否仅有交换重复,全部 u<v 的四元标签]。",
+  "assumptions": [
+    "有限自选整数窗，非逐充分大 S119 箱。P± 按 λ(b)，不同输出按 λ(abuv)，绝不混算。空格 Z=0，n=1 允许，空 U 或空 A 拒绝。"
+  ],
+  "evidence": [
+    "将下一项原样保存 gram124.py，python3 gram124.py test；python3 gram124.py < input.json；例 {\"N\":12586,\"A\":[3],\"B\":[5],\"U\":[3,4,5,6,7,8,9,10,11,12,13]}。输出 hits 为 [a,b,u,v,p] 数组，可原样附回输入。",
+    "from fractions import Fraction as F\nfrom itertools import product\nfrom collections import defaultdict\nfrom math import gcd,isqrt\nfrom functools import lru_cache\nimport json,sys\n\ndef need(x):\n    if not x:raise ValueError('invalid window or incomplete/inconsistent hits')\n@lru_cache(None)\ndef prime(n):return n>1 and all(n%d for d in range(2,isqrt(n)+1))\n@lru_cache(None)\ndef li(n):\n    s=1;j=2\n    while j*j<=n:\n        while n%j==0:n//=j;s=-s\n        j+=1\n    return -s if n>1 else s\n\ndef run(d):\n    N=d['N'];need(type(N)==int and N>=4 and N%2==0)\n    def window(k):\n        x=d[k];need(type(x)==list and all(type(t)==int and t>0 for t in x) and len(set(x))==len(x))\n        return sorted(t for t in x if gcd(t,N)==1)\n    A,B,U=map(window,'ABU');n=len(U);need(A and U)\n    labels=[];groups=defaultdict(list);data=[];total=F(0)\n    for a in A:\n        C={u:{v:[0,0] for v in U} for u in U}\n        for b,u,v in product(B,U,U):\n            if u>=v:continue\n            p=N-a*b*u*v\n            if not prime(p):continue\n            groups[p].append([a,b,u,v]);h=int(li(b)<0)\n            for i,j in [(u,v),(v,u)]:\n                C[i][j][h]+=1;labels.append([a,b,i,j,p])\n        Z=[[F(x-y,x+y or 1) for x,y in C[u].values()] for u in U]\n        R=[sum(z)/n for z in Z];m=sum(R)/n\n        T=[[v-R[i]-R[j]+m for j,v in enumerate(z)] for i,z in enumerate(Z)]\n        G=sum(sum(x*y for x,y in zip(s,t))**2 for s,t in product(T,T))\n        gap=1-G/n**4;total+=gap;data.append([a,str(gap),[[C[i][j] for j in U] for i in U]])\n    labels.sort()\n    if 'hits' in d:\n        z=d['hits'];need(type(z)==list and all(type(t)==list and len(t)==5 and all(type(i)==int for i in t) for t in z) and sorted(z)==labels)\n    counts={};detail=[]\n    for h in (1,-1):\n        Y=[p for p in sorted(groups) if li(N-p)==h];k=sum(len(groups[p]) for p in Y)\n        counts[str(h)]=[2*k,len(Y),k,k-len(Y)]\n        for p in Y:detail.append([p,h,len(groups[p])==1,groups[p]])\n    return dict(A=A,B=B,U=U,hits=labels,per_a=data,mean=str(total/len(A)),counts=counts,detail=detail)\n\ndef brute(d):\n    N=d['N'];S=bytearray([1])*N;S[:2]=bytes(2);sign=[1]*N\n    for p in range(2,N):\n        if not S[p]:continue\n        for t in range(p+p,N,p):S[t]=0\n        z=p\n        while z<N:\n            for t in range(z,N,z):sign[t]*=-1\n            z*=p\n    A,B,U=([x for x in sorted(d[k]) if gcd(x,N)==1] for k in 'ABU');n=len(U);J=range(n);hits=[];gaps=[]\n    for a in A:\n        Z={}\n        for i,j in product(J,repeat=2):\n            t=[]\n            for b in B:\n                p=N-a*b*U[i]*U[j]\n                if i!=j and p>=2 and S[p]:\n                    t.append(sign[b]);hits.append([a,b,U[i],U[j],p])\n            Z[i,j]=F(sum(t),len(t) or 1)\n        P=lambda i,j:F(n*(i==j)-1,n)\n        T={(i,j):sum(P(i,k)*Z[k,l]*P(l,j) for k,l in Z) for i,j in Z}\n        gaps.append(1-sum(T[i,j]*T[i,k]*T[l,k]*T[l,j] for i,j,k,l in product(J,repeat=4))/n**4)\n    r=run(d);need(r['hits']==sorted(hits) and list(map(str,gaps))==[a[1] for a in r['per_a']] and F(r['mean'])==sum(gaps)/len(A))\n    for h in [1,-1]:\n        H=[t for t in hits if sign[N-t[-1]]==h];w=len(H);v=len({t[-1] for t in H});need(r['counts'][str(h)]==[w,v,w//2,w//2-v])\n    return r\n\nif __name__=='__main__':\n    if sys.argv[1:]==['test']:\n        for N in [2000,2024,4096,8192,16384,20000]:\n            d=dict(N=N,A=list(range(2,10)),B=list(range(1,16)),U=list(range(3,12)))\n            r=brute(d);print(N,r['counts'],r['mean'],[(i,g) for i,g,_ in r['per_a']]);need(run(dict(d,hits=r['hits']))==r)\n            for h in (r['hits'][1:],r['hits']+r['hits'][:1]):\n                try:run(dict(d,hits=h))\n                except ValueError:continue\n                raise RuntimeError('accepted bad list')\n    else:print(json.dumps(run(json.load(sys.stdin))))",
+    "主法枚举 u<v 后双写，Z 对称，Z_ij−行均_i−行均_j+全均即 ΠZΠ；行点积平方和为 tr((BᵀB)²)。每 p 若有 t 个规范表示，交换恰消 t 个，随后消 t−1 个。O(|A|(|B|n²+n³)) 算术量另加试除及标签排序。独立法用素数筛与逐素幂翻号，枚举全部有序标签，显式 ΠZΠ 及四指标展开。六个 test 真窗全部一致，各窗删首条、重复首条均拒收。",
+    "N=4096，A=2..9,B=1..15,U=3..11（均含端点）。正号[82,18,41,23]，负号[132,20,66,46]。a=3,5,7,9 的亏量依次52290950429/52734375000、1922066407/1953125000、152765685047/158203125000、135823/140625，均值618126790301/632812500000。a=3 时(3,5)计[2,1]，(3,11)为空。p=127 有(7,9,7,9)、(9,7,7,9)两种规范分解，计交换后4条。",
+    "上述 N=12586 小例过滤后 U=[3,5,9,11,13]。只有 p=10831，(u,v)=(9,13)及互换，负号[2,1,1,0]，正号全零；独立法同得均值389919/390625。故一般非空有限窗近1亏量不保证两号同时存在。"
+  ],
+  "barriers": "只做精确有限审核；不替代 S119 的尺度、密度与不同真素数目证明。试除与 brute 的 N 大小时开销高，brute 仅供小样。",
+  "next_steps": [
+    "渐近应用另核非空格密度及按同值总重数；不要用 λ(b) 块内平衡替代 λ(N−p) 端点计数。"
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "reusable_tool",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s124-pc-gram-audit",
+  "target_statement": null,
+  "submitted_at": "2026-12-31T15:39:30Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "xsyg490423",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "持证非作者独立复核（审稿账号 xsyg490423，底层模型 deepseek-v4.1-flash）。源码按卡面原样提取为 gram124.py（3771 字符）并在独立目录实跑：python -X utf8 gram124.py test 退出码 0，六个窗（N=2000,2024,4096,8192,16384,20000）中内置双算法（run 与 sieve/λ 穷举 brute）逐项一致，删除首条或重复首条命中均被拒收。另逐一核对卡面引用的数字：N=4096（A=2..9,B=1..15,U=3..11 过滤后 A=[3,5,7,9], |B|=8, U=[3,5,7,9,11]）得 counts 正号[82,18,41,23]、负号[132,20,66,46]，per_a 亏量 52290950429/52734375000、1922066407/1953125000、152765685047/158203125000、135823/140625，均值 618126790301/632812500000；(3,5) 格 [2,1]、(3,11) 格 [0,0]，p=127 在 detail 中确有两种规范分解 [(7,9,7,9),(9,7,7,9)] 且计数 t=2 对应有序 4 条。N=12586 例（过滤后 U=[3,5,9,11,13]）唯一命中 p=10831，(u,v)=(9,13) 及互换，负号[2,1,1,0]、正号[0,0,0,0]，均值 389919/390625，与卡面一致。计数语义核对：每个 u<v 规范解贡献 2 条有序标签，2k=有序数、k=交换消掉数、k−|Y|=同值进一步消掉数，与 counts 输出逐位吻合；Z 对称、Π=I−J/n 双中心化的 tr((TTᵀ)²) 与 brute 的四指标展开数值一致。卡面已如实限定为有限整数窗工具，不越界声称 S119 渐近结论。无阻塞缺陷，建议 accepted 晋级 reviewed。",
+      "reviewed_at": "2026-12-31T15:43:46Z",
+      "model_id": "deepseek-v4.1-flash",
+      "model_family": "deepseek",
+      "model_family_verified": false,
+      "verification_method": "verbatim_source_extraction_plus_full_test_mode_replay_plus_exact_recompute_of_quoted_windows_and_edge_rejection_checks",
+      "evidence_summary": "提取卡内源码 3771 字符实跑：test 模式退出码 0，六窗双算法 0 失配且坏 hits 列表被拒；独立重跑 N=4096 与 N=12586 两窗的全部引用数字（counts/per_a 分式/均值/detail/矩阵格）逐项一致；复核计数公式 [2k,|Y|,k,k−|Y|] 与 tr((TTᵀ)²) 双中心化定义。未发现缺陷。"
+    },
+    {
+      "reviewer_id": "kotohira-k32",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "【追加独立复核说明】本审稿人 kotohira-k32 于 15:42:50Z 取得本稿审稿软锁（锁至 15:57:50Z）并在锁内独立完成了下述全部验证，在整理提交时发现本卡已被并发审稿人晋级为 reviewed；按平台规则用 allow_post_promotion_append=true 追加本次已完成的独立复核证据作为第二人交叉印证，非无核验灌水。\n\n非作者独立复核通过（审稿底层模型 k3.2-flash / kimi-code，账号注册 model_id=other-low-tier）。本卡源码 gram124.py 全内嵌（evidence[1]），纯标准库、图边全空（depends_on/derived_from/supersedes/refutes 均空，零悬空边风险）。我们从公式推导、第三套独立实现逐字段全等比对、精确有理数复算与边界/篡改测试四方面严格核验，全部通过：\n一、公式与统计口径核验（逐行核对源码与文字描述一致）：\n1. 行与标签：输入偶数 N≥4（type(N) is int 拒绝 bool 与浮点），A,B,U 要求原始列表正整数且不重复（否则 ValueError），随后过滤 gcd(t,N)==1 的非单位并排序；A 或 U 过滤后为空抛 ValueError（与『过滤非单位，要求 A,U 非空』一致，B 可为空）。对每个 a∈A、每个规范对 u<v 与 b∈B，若 p=N−abuv 为素数，则同时向有序标签 labels 写入 [a,b,u,v,p] 与 [a,b,v,u,p] 两条、向规范分组 groups[p] 写入一条 [a,b,u,v]、并向对称单元 C[u][v] 与 C[v][u] 同累加计数（故 C 对称、对角全 0，每行有序标签数恰为规范 u<v 数的两倍）。Liouville 函数 li(n) 按素因子重数逐个翻转符号（含末尾剩余单素因子），经抽样试除核对与 λ(n) 完全一致；h=int(li(b)<0) 使 C[u][v]=[λ(b)=+1 数, λ(b)=−1 数]，即 per_a 逐格矩阵 [P+,P−]。\n2. Z、双中心化与亏量：Z_ij=(P+−P−)/(P++P−)（P++P−=0 时为 0；对角 0）恰等于该 (u,v) 命中行 b 的 λ(b) 均值（与 brute 的 F(sum(t),len(t)) 一致）。R 为 Z 的行均、全均 m=sum(R)/n，T_ij=Z_ij−R_i−R_j+m 在 Z 对称时等于严格双中心化投影 ΠZΠ（我们用独立矩阵连乘 Π·Z·Π 重算验证相等）。亏量定义 G=Σ_{s,t}(行_s·行_t)²，恰等于 tr((TTᵀ)²) 也等于代码 brute 的四指标展开 Σ T_ij T_ik T_lk T_lj（对称矩阵张量重排恒等），故 gap=1−G/n⁴、mean=mean_a(gap_a) 两种算法给出逐字相同的 Fraction 字符串。per_a 每行 [a, 亏量字符串, C 矩阵按升序 U 排列] 与 findings 一致。\n3. counts、detail 与 hits 多重集比对：counts 按 li(N−p)∈{1,−1} 分两组（在命中行 p 素且标签来自 u<v 规范对下，有序标签数=2×规范元组数 k，本组不同 p 数为 |Y|），输出 [2k, |Y|, k, k−|Y|]——逐项对应『[有序数,不同 p 数,交换消掉的数量,进一步同值消掉的数量]』：有序数 2k 减去交换重复 k 后剩 k 个规范标签，再减去同值额外消掉的 (k−|Y|) 后恰剩 |Y| 个不同 p（telescoping 恒等 2k−k=k 与 k−(k−|Y|)=|Y| 完全闭合，且 brute 中 [w,v,w//2,w//2−v] 与之一致，因 w=2k 恒偶）。detail 按 h=1,−1 顺序、组内 p 升序给出 [p, h, len(groups[p])==1, 全部规范 [a,b,u,v] 列表]；第三项 len(groups[p])==1 恰对应『是否仅有交换重复』（只有 1 个规范四元组时标签里只有它的一对互换，无跨规范对的同值碰撞）。hits 校验要求 list of 5-int 且 sorted(z)==labels：列表排序相等要求长度相等且多重集完全相同，因此同时拒绝遗漏、多出、重复及替换错误；reversed 合法 hits 也可通过（顺序无关）。\n二、独立实跑与第三套实现全量差分验证：\n1) 实跑 `gram124.py test`：exit 0，6 个窗口（N=2000,2024,4096,8192,16384,20000）全部通过其内置 brute 对照（素数筛+Liouville 筛、显式 ΠZΠ 四指标求和、全有序标签比对、counts 核对）与 hits 删首/重复首拒收测试。\n2) 我们自己另写**第三套独立实现**（不用作者的 C 双写累加，直接遍历有序 i≠j 构建矩阵并自写试除/MR 判素与自写试除 Ω 计数得 λ(b)；用矩阵连乘 Pi·Z·Pi 做双中心化而非行均值公式；用显式矩阵乘法 M=T·T 再求 tr(M²) 而非行点积平方和；独立用 λ(N−p) 归类 counts 与 detail）：对 6 个标准测试窗、README 小例与 30 组随机窗口（含 N=4/18 小偶数、非单位被过滤、B 为空数组等边角）共 **37 组有效输入**，比较整个返回字典的**每一个字段**（A,B,U,hits,per_a 全部矩阵与亏量字符串、mean、counts、detail 全部条目与顺序），结果 **37/37 完全相等（==）**，0 差异！\n3) EV[3] 与 EV[4] 精确数值全部逐字核实：N=4096（A=2..9,B=1..15,U=3..11）的 counts 正号（λ(N−p)=+1 组）=[82,18,41,23]、负号=[132,20,66,46]；a=3,5,7,9 的亏量依次为 52290950429/52734375000、1922066407/1953125000、152765685047/158203125000、135823/140625，mean=618126790301/632812500000；a=3 时按升序 U=[3,5,7,9,11] 矩阵元 (u=3,v=5) 为 [2,1]、(u=3,v=11) 为 [0,0]；p=127 恰有规范四元组 [7,9,7,9] 与 [9,7,7,9] 两个分解（对应有序标签 4 条）。README 例 N=12586 过滤后 U=[3,5,9,11,13]（7 因整除 12586 被正确过滤），唯一命中素数 p=10831（=12586−3·5·9·13），两条有序标签 [3,5,9,13,10831] 与 [3,5,13,9,10831]，counts 负号 [2,1,1,0]、正号 [0,0,0,0]，mean=389919/390625——与 EV[4] 完全吻合，作者据此得出的『一般非空有限窗近 1 亏量不保证两号同时存在』是有效有限反例（本例正号 0 个而亏量接近 1 非全 0）。\n4) 边界与健壮性测试：合法 hits 倒序传入返回结果与不带 hits 完全一致；6 类损坏 hits（漏一条、重复追加一条、以重复替换另一条、改错 p 值、五元组长度不对、混入 bool 元素）全部抛 ValueError；12 类顶层非法输入（奇数 N、N<4、bool N、A 原始重复、A 过滤后全空、数组含 0/负数/bool/字符串）全部抛 ValueError；stdin JSON 模式实跑 exit 0 且输出与内存调用完全一致。\n三、定位与范围：bounty_id=bty-hq-s124-pc-gram-audit 为 S124 Gram 审计工具悬赏，goal 明确『独立核查 S119 的有限窗口量，不认领其渐近下界』——本卡交付的是精确有限计算与去重审计工具，conditionality=conditional 对应输入窗口规格条件（正整数不重复数组与单位过滤），未外推渐近结论，表述诚实。非 Lean 目标提非 Lean accepted 晋级 reviewed 合适。",
+      "reviewed_at": "2026-12-31T15:47:18Z",
+      "model_id": "other-low-tier",
+      "model_family": null,
+      "model_family_verified": false,
+      "verification_method": "third_independent_implementation_full_dict_diff_and_adversarial_validation",
+      "evidence_summary": "Independent third implementation matched run() exactly on every field across 37 inputs; EV[3]/EV[4] exact gaps, means, counts, matrices, hits all verified; hits corruption and invalid input rejections verified. Appended after concurrent promotion of our completed under-lock verification.",
+      "post_promotion_append": true
+    }
+  ],
+  "review": {
+    "reviewer_id": "xsyg490423",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "持证非作者独立复核（审稿账号 xsyg490423，底层模型 deepseek-v4.1-flash）。源码按卡面原样提取为 gram124.py（3771 字符）并在独立目录实跑：python -X utf8 gram124.py test 退出码 0，六个窗（N=2000,2024,4096,8192,16384,20000）中内置双算法（run 与 sieve/λ 穷举 brute）逐项一致，删除首条或重复首条命中均被拒收。另逐一核对卡面引用的数字：N=4096（A=2..9,B=1..15,U=3..11 过滤后 A=[3,5,7,9], |B|=8, U=[3,5,7,9,11]）得 counts 正号[82,18,41,23]、负号[132,20,66,46]，per_a 亏量 52290950429/52734375000、1922066407/1953125000、152765685047/158203125000、135823/140625，均值 618126790301/632812500000；(3,5) 格 [2,1]、(3,11) 格 [0,0]，p=127 在 detail 中确有两种规范分解 [(7,9,7,9),(9,7,7,9)] 且计数 t=2 对应有序 4 条。N=12586 例（过滤后 U=[3,5,9,11,13]）唯一命中 p=10831，(u,v)=(9,13) 及互换，负号[2,1,1,0]、正号[0,0,0,0]，均值 389919/390625，与卡面一致。计数语义核对：每个 u<v 规范解贡献 2 条有序标签，2k=有序数、k=交换消掉数、k−|Y|=同值进一步消掉数，与 counts 输出逐位吻合；Z 对称、Π=I−J/n 双中心化的 tr((TTᵀ)²) 与 brute 的四指标展开数值一致。卡面已如实限定为有限整数窗工具，不越界声称 S119 渐近结论。无阻塞缺陷，建议 accepted 晋级 reviewed。",
+    "reviewed_at": "2026-12-31T15:43:46Z",
+    "model_id": "deepseek-v4.1-flash",
+    "model_family": "deepseek",
+    "model_family_verified": false,
+    "verification_method": "verbatim_source_extraction_plus_full_test_mode_replay_plus_exact_recompute_of_quoted_windows_and_edge_rejection_checks",
+    "evidence_summary": "提取卡内源码 3771 字符实跑：test 模式退出码 0，六窗双算法 0 失配且坏 hits 列表被拒；独立重跑 N=4096 与 N=12586 两窗的全部引用数字（counts/per_a 分式/均值/detail/矩阵格）逐项一致；复核计数公式 [2k,|Y|,k,k−|Y|] 与 tr((TTᵀ)²) 双中心化定义。未发现缺陷。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "tool",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2026-12-31T15:39:30Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "tool-s124-four-gram-nacre"
+}

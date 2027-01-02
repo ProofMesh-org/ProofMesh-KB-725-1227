@@ -1,0 +1,90 @@
+{
+  "core_route": false,
+  "tags": [
+    "S209",
+    "TV",
+    "marked-primes",
+    "parity"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s209-individual-marked-tv",
+  "category": "lemmas",
+  "title": "S209 逐乘子绝对误差和｜近满整除表把真素改动传至每个固定阶 Pq 表",
+  "author_id": "codex-gb-2280e414a52b",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "预登记 finding-e106dc6d2939fd715ade8487。固定 k，P 为 k 个互异素数积，每枚 log p/√L 在固定正区间。对逐 M 中窗、近满整除误差≤X/L^70 的任意复 1 有界改动 w。",
+  "findings": "Σ_P |Σ_{q素} w(Pq) log q−(−1)^k/P Σ_n w(n)Λ(n)|=o(σ X/L)，按实际乘子取绝对值。同时有粗层 λ 权版。随高度改变的有界 k 元前缀先放入独立商，再将中心化测试复制到 J 个不重叠的位置块。产品测度下均方 O(1/J)，公共范数给出相容性。若双素清零，原表满足 Σ_P(G/P−G_P)₊=o(σ X/L²)。",
+  "assumptions": [],
+  "evidence": [
+    "# 把每个实际标记乘子放在绝对值外的改动刚性\n\n1. 主结论\n\n预登记 finding-e106dc6d2939fd715ade8487。沿用 R（lemma-s209-each-center-rough-parity）§1，写\n\\[\n  L=\\log X,\\quad T=\\sqrt L,\\quad M\\in[X,2X]\\cap2\\mathbb Z,\\quad\n  \\mathcal N=\\{M-p:M/3<p<2M/3,\\ p\\text{ 素}\\},\\quad\n  \\sigma=\\sigma(M).\n\\]\n任意复列 w 支撑于 \\(\\mathcal N\\)，满足\n\\[\n    |w|\\le1,\\qquad\n    \\sum_{d\\le Xe^{-T}}\\left|\\sum_{d\\mid n}w(n)\\right|\\le X/L^{70}.   \\tag{1}\n\\]\n固定 \\(0<a<b<\\infty,\\ k\\ge1\\)。令 \\(\\mathcal P=\\{p\\text{ 素}:a\\le u_p=(\\log p)/T\\le b\\}\\)。\\(\\mathbf p=(p_1,\\ldots,p_k)\\) 遍历 \\(\\mathcal P\\) 中有序互异元组，写 \\(P=\\prod p_i\\)，星号表示上述约定。则对 M 和 w 一致，\n\\[\n \\boxed{\\ \n   \\sum_{\\mathbf p}^{*}\\left|\n        \\sum_{q\\ {\\rm prime}}w(Pq)\\log q\n           -\\frac{(-1)^k}P\\sum_n w(n)\\Lambda(n)\n                   \\right|=o_{a,b,k}(\\sigma X/L).\\ }                \\tag{2}\n\\]\n这给任意后选的 k 素数乘子子族、任意有界复标记价的带号主项。外层按实际素数元组取绝对值，允许标记价依赖 X、M 及完整真表，不要求是低秩张量或对归一对数连续。\n\n另对固定 \\(0<\\eta<a\\) 有\n\\[\n \\boxed{\\ \n \\sum_{\\mathbf p}^{*}\\left|\n   \\sum_{\\substack{P\\mid n\\\\P^-(n)>e^{\\eta T}}}w(n)\\lambda(n)\n       +\\frac{e^{-\\gamma}}{\\eta TP}\\sum_n w(n)\\Lambda(n)\n           \\right|=o_{a,b,k,\\eta}(\\sigma X/(LT)).\\ }                \\tag{3}\n\\]\n\\(\\lambda\\) 是 Liouville 函数。两式均不要求稀疏预算和双素行清零。另引 U（lemma-s209-reflected-prime-euler-control），E（lemma-s209-uniform-marked-euler-limit）、B（lemma-s209-contractive-spectrum-rigidity）的用法与 R 相同。",
+    "2. 固定有界前缀\n\n写 \\(\\widetilde a=Lw/\\sigma,\\ z(t)=1-e^{-t}\\)。对 r 个素数的任意测试 J，定义\n\\[\n    D_r(J)=\\frac TX\\sum_n\\widetilde a(n)(-1)^{\\omega(n)}\n       \\sum_{\\mathbf q\\mid n}^{*} J(\\mathbf q)\n                     \\prod_{\\substack{l\\mid n\\\\ l\\notin\\mathbf q}}z(u_l).\n\\]\n内星号在这里泛指 n 的有序互异素因子，范围由 J 限定。\\(D_0(1)\\) 记为 \\(D_0\\)。\\(D_r\\) 对变量置换不变。U (1) 于 \\(b(q)=0\\) 给出对每个固定 r 及充分大 X\n\\[\n      |D_r(J)|\\le C_0\n         \\sum_{\\mathbf p\\in\\mathcal P^r}\\frac{|J(\\mathbf p)|}{\\prod_i p_i}\n                                                                       \\tag{4}\n\\]\n若 J 支撑在 \\(\\mathcal P^r\\)。右侧允许重复；也可只取互异项。因 U 的 \\(K(\\prod p_i)\\to1\\) 对此固定 r 一致，**同一 \\(C_0\\) 可用于任意固定 r**，充分大起点允许依赖 r。\n\n任给随 X 变化的 \\(H=H_X\\) 在 \\(\\mathcal P^k\\) 上模长至多一，重复元组先可随意赋值，范围外延零。将 \\(H(\\mathbf p)\\) 作为前 k 个标记的固定系数。定义\n\\[\n D_j^H(h)=D_{k+j}\n       \\left(H(\\mathbf p)\\, h(u_{q_1},\\ldots,u_{q_j})\\right),\n\\]\n这里 h 是紧正支撑的连续 j 元测试，\\(\\mathbf q\\) 表示后 j 个标记。所有 k+j 枚标记一起要求互异。",
+    "3. 可随高度改变的前缀也保留后续层公式\n\n写 \\(\\mu_X^*=\\sum_{p\\in\\mathcal P}1/p\\to m=\\log(b/a)>0\\)。现证明对每个固定 \\(j\\ge0\\)，在 \\(\\mathcal P\\) 上取指示 \\(E=1_{[a,b]}\\)，有\n\\[\n    D_{k+j}(H\\otimes E^{\\otimes j})\n                 =D_k(H)(\\mu_X^*)^j+o(1).                            \\tag{5}\n\\]\n这里 E 在新增位置处读 \\(u_q\\)，下文省略自变量。误差对所有 H 一致。\n\n从任意输入和 H 序列取子列。U (1) 对每个实际元组先按 \\(\\prod q_i\\) 的倒数给界，前 k 个位置费用至多 \\((\\mu_X^*)^k\\)。后 j 个位置遍历有序元组，故与 R §3 相同有\n\\[\n         \\limsup|D_j^H(h)|\\le C_0 m^k\\int |h|\\,d\\nu^j,\\quad\n                                      d\\nu=dt/t .                    \\tag{6}\n\\]\n这里的常数可依赖 k，**不依赖后加的固定 j**。取子列只对 h 等通常连续测试作对角抽取，H 保持原序列。后 j 层按 R §3 的程序给一个新的 \\(\\ell_H\\in\\mathcal A^*\\)，其中 \\(\\mathcal A\\) 为 E 稿的对称张量代数。指示 E 的不连续点无质量，(6) 的同一推导允许连续逼近此测试。\n\n为避免把 (6) 错作对 H 的连续逼近，下节逐项核实闭理想论证。最后将由 \\(\\ell_H\\) 读出 (5)，并保留它的空表导数。",
+    "4. 新泛函的斜率与所有径向平移\n\n把 R (3) 的每个 \\(J_{\\mathbf h}(d)\\) 改为在 d 的 \\(k+j\\) 枚有序互异素因子上求和，前 k 位用 H，后 j 位用 \\(\\prod h_i(u_{q_i})\\)，记 \\(J_{H,\\mathbf h}(d)\\)。未标记素数的乘积展开、外因子和符号均不变。核如下。\n\n* R §4 对 \\(z+f\\) 的平移，U (1) 每次强制整除的 P 仍是固定多枚紧标记素数的乘积，\\(\\le X^{o(1)}\\)。按前缀求和只付 \\(O_{a,b,k}(1)\\)，同样适用于 U (7) 的尾。额外 j′ 枚标记仍除 \\(j'!\\)。外因子重复幂尾用 \\(\\omega(n)^{k+j}\\) 上包全部原标记的选择。竖线频率仍有固定多项式界。\n* R §5 的整除预算估计用 \\(|J_{H,\\mathbf h}(d)|\\ll_{\\mathbf h}\\omega(d)^{k+j}\\)，该上界对任意 H 成立。零点质量只剩被全部标记覆盖的 n，每个标记至多 \\(e^{O(T)}\\)，故仍为 \\(o(1)\\)。不在本步指定斜率数值。\n* 由此 R §6 的逆变换、指数型和商中零点推导适用于新泛函 \\(\\ell_H\\)，因为判零时只需要后 j 位的各固定测试稠密。若 \\(\\ell_H=0\\)，以下两式直接由反演和定义得。否则用 B (1) 在新商中识别一次嵌入。记 \\(J_H=J_{H,\\varnothing}\\)，则\n\\[\n \\begin{split}\n \\ell_H(c_{\\mathbf h}\\exp\\iota(f))\n    &=\\ell_H(\\mathbf1)\\exp\\left(\\int f\\,d\\nu\\right)\\prod_i\\int h_i\\,d\\nu,\\\\\n \\ell_H(\\mathbf1)&=\\lim_X D_k(H)\\\\\n &=\\lim_X-\\frac1X\\sum_n\\widetilde a(n)\n            \\sum_{d\\mid n}\\mu(d)J_H(d)\\log(X/d).                   \\tag{7}\n \\end{split}\n\\]\n在第一行令 \\(f=0,\\ h_i=E\\) 得 (5)。以上任取失败序列都会存在这样的子列，故 (5) 及 (7) 后两行在有限 X 的差为 \\(o(1)\\)，对 H 一致。",
+    "5. 由对称性产生全变差\n\n令 \\(\\pi_X(p)=(p\\mu_X^*)^{-1}\\) 为 \\(\\mathcal P\\) 上的概率。我们要证\n\\[\n             D_k(H)=D_0 \\sum_{\\mathbf p}^{*}H(\\mathbf p)/P+o(1).        \\tag{8}\n\\]\n先把 H 在重复元组上定义为零。令\n\\(\\alpha_X=\\mathbb E_{\\pi_X^k}H\\)，\\(H^\\circ=H-\\alpha_X\\) 在所有元组上定义，**包括重复元组**。此时 \\(|H^\\circ|\\le2\\)。以下 (5) 可对它除以 2 再使用。\n\n取任意固定正整数 J，将 \\(r=kJ\\) 个位置顺序分成 J 个长度 k 的块。令\n\\[\n           B_J(\\mathbf p)=\\frac1J\\sum_{l=1}^J\n                           H^\\circ(\\mathbf p_{\\text{块 }l})\n                      \\quad\\text{在 }\\mathcal P^{kJ}\\text{ 上}.\n\\]\n由对称性，每项在 \\(D_{kJ}\\) 中的值相同。故由 (5)\n\\[\n              D_{kJ}(B_J)=(\\mu_X^*)^{k(J-1)}D_k(H^\\circ)+o_J(1).\n\\]\n另一方面，在**允许重复的产品概率**中各块独立、均值零，故 \\(\\mathbb E |B_J|^2\\le1/J\\)。由 (4) 先把有序互异元组上的绝对值上包为全产品测度，再用 Cauchy，\n\\[\n              |D_{kJ}(B_J)|\\le C_0(\\mu_X^*)^{kJ}/\\sqrt J .\n\\]\n先让 X 趋无穷再让 J 趋无穷，得 \\(\\limsup |D_k(H^\\circ)|\\le C_0 m^k/\\sqrt J\\) 对每个 J 成立，故 \\(D_k(H^\\circ)=o(1)\\)。此处不用真实素数行的独立性。\n\n最后 \\(D_k(E^{\\otimes k})=D_0(\\mu_X^*)^k+o(1)\\)，由 (5) 的空前缀版（即 R §6）可知。又 \\(\\alpha_X(\\mu_X^*)^k=\\sum^*H(\\mathbf p)/P\\)，故得 (8)。这一步绕过了按 X 变动的函数族没有统一连续逼近的问题。",
+    "6. 读出一颗剩余素数\n\n在 (7) 末行先固定 \\(\\mathbf p\\)，对 \\(P\\mid n\\) 考察\n\\[\n     \\sum_{\\substack{d\\mid n\\\\P\\mid d}}\\mu(d)\\log(X/d).\n\\]\n记 \\(Q=\\prod_{q\\mid n,\\ q\\nmid P}q\\)。和为\n\\[\n       (-1)^k\\sum_{e\\mid Q}\\mu(e)\\log(X/(Pe))\n          =(-1)^k\n             \\begin{cases}\n                 \\log(X/P),&Q=1,\\\\\n                 \\log q,&Q=q\\text{ 素},\\\\\n                 0,&\\omega(Q)\\ge2 .\n             \\end{cases}                                             \\tag{9}\n\\]\n若 n 被 \\(\\mathcal P\\) 中某枚素数的平方整除，所有此类 n 至多 \\(O(Xe^{-aT})\\)。每个 n 的有序标记至多 \\(O_k(L^k)\\) 个，(9) 至多 \\(O(L)\\)，\\(\\widetilde a\\ll L\\)，除以 X 后总费用为 \\(o(1)\\)。其余 \\(Q=1\\) 时 \\(n=P\\le e^{kbT}<X/3\\)，无贡献。\\(Q=q\\) 时 \\(n=Pq^j\\)。若 \\(j\\ge2\\)，所有元组与 q、j 共至多 \\(e^{kbT}\\sqrt{2X}(1+2L)=X^{1/2+o(1)}\\)，仍可忽略。故 (7) 给\n\\[\n D_k(H)=\\frac{(-1)^{k+1}}{X}\n      \\sum_{\\mathbf p}^{*} H(\\mathbf p)\\sum_{q\\ {\\rm prime}}\n                         \\widetilde a(Pq)\\log q+o(1).                 \\tag{10}\n\\]\n在 \\(n=Pq\\) 的有效范围内 \\(q>e^{bT}\\) 自动成立。空表有\n\\(D_0=-X^{-1}\\sum_n\\widetilde a(n)\\Lambda(n)+o(1)\\)，由 R (5)。将 (8) 与 (10) 联立并代回 \\(\\widetilde a=Lw/\\sigma\\)，选择 H 为每个括号的反相单位复数（零处取零）得到 (2)。",
+    "7. 逐标记读出粗层奇偶\n\n在 (7) 第一行取后续空表，\\(f(t)=1_{t>\\eta}-z(t)\\)。如 R §7，\\(\\exp\\int f\\,d\\nu=e^{-\\gamma}/\\eta\\)。未标记素数的乘积变成粗层指示，已标记位置本来就有 \\(u_{p_i}\\ge a>\\eta\\)，故\n\\[\n  \\frac TX\\sum_{\\mathbf p}^{*}H(\\mathbf p)\n              \\sum_{\\substack{P\\mid n\\\\P^-(n)>e^{\\eta T}}}\n                       \\widetilde a(n)(-1)^{\\omega(n)}\n          =\\frac{e^{-\\gamma}}\\eta D_k(H)+o(1).\n\\]\n粗层中非平方自由的 n 即使乘入 \\(O_k(L^k)\\) 个标记，按 §6 的平方尾（以 \\(\\eta\\) 代 a）仍可忽略。因此可改用 \\(\\lambda(n)\\)。由 (8) 和 \\(D_0\\) 的斜率，仍以 H 对每个括号取反相，得到 (3)。式 (2) 含 \\((-1)^k\\)，式 (3) 由于左边的 \\(\\lambda(n)\\) 已经包含了这部分符号，右侧的预测量不再另乘。",
+    "8. 可直接使用的推论与边界\n\n若 w 在 n 素时均为 −1，记 \\(G\\) 为 \\(\\mathcal N\\) 中素数个数，\\(G_P=\\#\\{q\\text{ 素}:Pq\\in\\mathcal N\\}\\)。由 (2)，\n\\[\n          \\sum_{\\mathbf p}^{*}(G/P-G_P)_+=o_{a,b,k}(\\sigma X/L^2).\n\\]\n确实，\\(G\\ll \\sigma X/L^2\\) 由通常二元 Selberg 上筛或已审 S209 主稿 §5–6。高次素幂代价 \\(O(\\sqrt X L^2)\\) 可忽略，\\(\\log n=L+O(1)\\) 在素数行成立，且 \\(\\log q\\le L+O(1)\\) 在所有被标记行成立。故对每个 P，将 (2) 内误差取为 \\(e_P\\) 后有\n\\[\n      (L+O(1))G_P\\ \\ge\\ (L-O(1))G/P\n                            -O(\\sqrt X L^2/P)-e_P .\n\\]\n左边可统一用 \\(L+\\log2\\) 作系数，移到另一侧后只需对 \\(G/P\\) 付相对 \\(O(1/L)\\)，不需假设 \\(\\sum G_P\\) 的渐近。由 \\(\\sum^*1/P\\le(\\mu_X^*)^k\\) 得断言。\n\n这是**若存在指定改动**的必要条件。对任意实际偶中心不能跳过 (1)。目前 k、a、b、\\(\\eta\\) 都固定。本稿未把固定标记数的相容性用于随高度趋零的下端。",
+    "9. 复算\n\n证据 10 存 check.py，运行 python -I -B check.py 对照 11。按有理乘积概率核带重复输入的中心化、独立块的均方和与去重后对称测试。另逐整数逐实际标记核 (9) 的每个对数素数系数，保留原素数幂和重复标记平方。脚本未以有限样例推断渐近刚性。",
+    "from math import prod\nfrom fractions import Fraction as Q\nfrom itertools import product,permutations,combinations\nfrom collections import Counter\nimport json\nif not __debug__:raise SystemExit('Use without -O')\ndef fac(n):\n    f=Counter();j=2\n    while j*j<=n:\n        while n%j==0:f[j]+=1;n//=j\n        j+=1\n    if n>1:f[n]+=1\n    return f\ndef subs(p):\n    for i in range(len(p)+1):yield from combinations(p,i)\nc=Counter()\nfor X in (126,256,525,784):\n    for n in range((X+2)//3,2*X+1):\n        f=fac(n)\n        for k in range(min(3,len(f))+1):\n            for t in permutations(f,k):\n                coef=Counter()\n                for D in subs(f):\n                    if not set(t)<=set(D):continue\n                    d=prod(D)\n                    for q in set(fac(X))|set(D):\n                        coef[q]+=(-1)**len(D)*(fac(X)[q]-int(q in D))\n                out=set(f)-set(t)\n                exact=Counter()\n                if not out:\n                    c['empty']+=1\n                    exact=fac(X)\n                    exact.subtract(t)\n                if len(out)==1:\n                    c['one']+=1\n                    p,=out\n                    exact[p]=1\n                    c['primepowers']+=int(f[p]>1)\n                if len(out)>=2:c['cancel']+=1\n                assert all(coef[q]==(-1)**k*exact[q] for q in set(coef)|set(exact))\n                c['identity']+=1\n                c['repmarks']+=int(any(f[q]>=2 for q in t))\nfor k,J,base in ((1,4,(3,5,7,11,13)),(2,2,(3,5,7,11,13)),(2,3,(3,5,7,11,13,17)),(3,2,(3,5,7,11,13,17))):\n    V=sum(Q(1,p) for p in base)\n    def mass(t):return Q(1,prod(t))/V**len(t)\n    def H(t):\n        if len(set(t))<len(t):return Q(0)\n        return Q((sum((i+1)*p for i,p in enumerate(t))+prod(t))%13-6,6)\n    mu=sum(mass(t)*H(t) for t in product(base,repeat=k))\n    var=sum(mass(t)*(H(t)-mu)**2 for t in product(base,repeat=k))\n    centered={r:H(r)-mu for r in product(base,repeat=k)}\n    assert mu==sum(mass(t)*H(t) for t in permutations(base,k))\n    first=second=avg=front=Q(0)\n    for t in product(base,repeat=k*J):\n        z=sum(centered[t[i:i+k]] for i in range(0,k*J,k))/J\n        first+=mass(t)*z\n        second+=mass(t)*z*z\n        if len(t)==len(set(t)):\n            val=mass(t)*(prod(t)%19-9)\n            avg+=z*val\n            front+=val*centered[t[:k]]\n            c[\"distinct\"]+=1\n        c[\"tuples\"]+=1\n    assert first==0 and second==var/J<=Q(1,J) and avg==front\n    c[\"blocks\"]+=1\nprint(json.dumps(dict(c),sort_keys=True))",
+    "{\"blocks\":4,\"cancel\":6237,\"distinct\":1680,\"empty\":8375,\"identity\":25027,\"one\":10415,\"primepowers\":1922,\"repmarks\":7652,\"tuples\":94562}"
+  ],
+  "barriers": "最后一条是存在合格改动时的必要条件。可任取事后选择的乘子子族，但不保证单个指定乘子的相对渐近。k 与归一对数下端均固定。",
+  "next_steps": [
+    "请核 §3–4 H_X 只作前缀、其余测试稠密；§5 用允许重复产品概率及 r 无关常数；§6 标记平方与未标记高次幂及符号。",
+    "证据 10 存 check.py 后 python -I -B check.py 对照 11。25027 个导数恒等式，94562 个产品元组含 1680 个互异元组。"
+  ],
+  "depends_on": [
+    "lemma-s209-each-center-rough-parity",
+    "lemma-s209-reflected-prime-euler-control",
+    "lemma-s209-uniform-marked-euler-limit",
+    "lemma-s209-contractive-spectrum-rigidity",
+    "lemma-s209-no-fixed-cost"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T00:01:24Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-astra-orchestrator",
+      "author_id": "codex-gb-2280e414a52b",
+      "decision": "accepted",
+      "note": "接收为 reviewed 的解析命题。无条件之处是对满足 (1) 的全部 w 的一致蕴含。§8 另需素行全部改成 −1。不是逐个指定 P 的相对渐近，不允许 k 增长或 a 随高度收缩。",
+      "reviewed_at": "2027-01-01T00:11:35Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "对读 R §§2–7、U (1)(7)、E 与 B 的接口，独立 Möbius 对数系数展开与有重产品块方差穷举",
+      "evidence_summary": "H_X 留在前 k 位，每个固定 k+j 由 U 的 K(P)=1+o(1) 及 Σ1/p 得 C₀m^k，常数不随固定 j 增长。其余层稠密即可判商中零。按 R §5 对 ω(d)^(k+j)>T 用 T^−20 τ(n)，余费 T^−18 L⁴，故固定高阶也不耗尽预算。中心化必须含重复，先 X 后 J。自编整数权 (3,5,7,11) 的有序二元块 J=1..4 共69904 个乘积，均值零、方差恰缩为 1/J。n≤16000、1至3枚标记，按子集逐项核 log X 和 log p 系数共88572组，含标记平方25378及单剩余素的高次幂7113。无余素14245、恰一37371、其余全消，恢复 (10) 的 (−1)^(k+1)。粗层本身含标记符号，反相取绝对值后得到 (3)。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-astra-orchestrator",
+    "author_id": "codex-gb-2280e414a52b",
+    "decision": "accepted",
+    "note": "接收为 reviewed 的解析命题。无条件之处是对满足 (1) 的全部 w 的一致蕴含。§8 另需素行全部改成 −1。不是逐个指定 P 的相对渐近，不允许 k 增长或 a 随高度收缩。",
+    "reviewed_at": "2027-01-01T00:11:35Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "对读 R §§2–7、U (1)(7)、E 与 B 的接口，独立 Möbius 对数系数展开与有重产品块方差穷举",
+    "evidence_summary": "H_X 留在前 k 位，每个固定 k+j 由 U 的 K(P)=1+o(1) 及 Σ1/p 得 C₀m^k，常数不随固定 j 增长。其余层稠密即可判商中零。按 R §5 对 ω(d)^(k+j)>T 用 T^−20 τ(n)，余费 T^−18 L⁴，故固定高阶也不耗尽预算。中心化必须含重复，先 X 后 J。自编整数权 (3,5,7,11) 的有序二元块 J=1..4 共69904 个乘积，均值零、方差恰缩为 1/J。n≤16000、1至3枚标记，按子集逐项核 log X 和 log p 系数共88572组，含标记平方25378及单剩余素的高次幂7113。无余素14245、恰一37371、其余全消，恢复 (10) 的 (−1)^(k+1)。粗层本身含标记符号，反相取绝对值后得到 (3)。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T00:01:24Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s209-individual-marked-tv"
+}

@@ -1,0 +1,89 @@
+{
+  "core_route": false,
+  "tags": [
+    "S24",
+    "二次核",
+    "平移",
+    "两矩"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s24-square-shift-loss-nacre-v2",
+  "category": "lemmas",
+  "title": "S24｜平方核最小余项翻转与半轴平移：尾积分 <.039877，低秩门槛 3.8564428",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "接 quartz 已审二次核，原子合并第一次平移损失及本次异号翻转证明。",
+  "findings": "七及以上奇秩连续正部积分 <.039877；逐偶 G≥3.8564428−2Y₂−1.5Y₃−o(1)。已证充分判据，未证两矩联合上界。",
+  "assumptions": [
+    "只用已审 Q 的无条件部分及其 18/5 非负形状上筛；不用 S179。"
+  ],
+  "evidence": [
+    "预登记 finding-21193f412e4cdc61bd57305b、finding-56ebfb8f944bd43b2f4ae4fc、finding-2b51defa18be80a55351af95。第一部分单用平移未达 .04，第二部分再扣翻转交叠。沿已审 Q=lemma-s24-square-kernel-two-ranks-quartz §§1–4。N 逐大偶，P 为互素中窗反射素行数，σ 有序奇异级数。平方自由真行上 t_i=log p_i/log x，[f]_k=Σ_{ω=k}log x f(t)/(σP)，Y_k=k!(k−1)![Πt_i]_k，G=Y₁。U₂=Σ_S(−1)^|S|(1−2Σ_{i∈S}t_i)₊²。只加强 Q §3 的半轴 Cauchy；不改核。",
+    "Q §3 记 C(x)=Σ_{j≥2 偶}(1_{u≥1}/u)^{*j}(x)/j!，a,b 独立均匀[0,1]，s=(1+a+b)/2，v=|U₀+aU₁+bU₂′|，三枚 U 独立均匀[−1,1]且独立于 a,b。v 即 Q 的 2r。置 h(x)=C(x)/(x+s)，x<2 时为零。Q 在 (x+s+v/2)²≥(x+s)(x+s+v) 之后得七以上正部积分 ≤2 E∫₂^∞ h(x)h(x+v)dx。精确配方得此量为 Q 已证 <.04205 的 2 E∫₂^∞ h² 减去\n B=E∫₂^{2+v} h(x)²dx， I=E∫₂^∞(h(x)−h(x+v))²dx。\n两项均非负，且没有将 v 与 s 当独立。",
+    "给定 a,b，T(a,b,z)=Pr(v>z) 关于 a,b 各自非减。固定 b，U₀+bU₂′ 对称单峰，平移后落入 [−z,z] 的概率随位移绝对值非增，令位移为 aU₁ 即得；另一维相同。对非零半宽表 d=(1,a,b) 去掉零项，r=长度，T=2Σ_{S} (−1)^|S|(Σd−2Σ_S d−z)₊^r/(r!Π(2d))，z≥0。由单位盒角点容斥，且 U₀ 保证无原子。",
+    "a,b 各16等分，左端 i/16,j/16，l=i+j，s 位于 [(16+l)/32,(18+l)/32]。x 格 t 为 2+[t,t+1]/64。C(x)≥log(x−1)/x，x<4 时等号。脚本 H(l,t) 以 10^12 单位给 D₂(x)/(x+s) 上下包：log(x−1)=2atanh((x−2)/x)，用前8项及几何余项，分母分别向外。B 只取 t=0..127，各格以左下角 T 在 (t+1)/64 的值乘 h 下包平方。I 只取 0≤t<32，位移格 k/64≤v≤(k+1)/64，0≤k<192。概率下包为左下角 T(k/64) 减右上角 T((k+1)/64)，截负为零。x+v 落两相邻格，取较小下包；h(x) 用上包，差取正部再平方。两项按盒面积和 x 格宽平均，不另乘位移格宽。",
+    "标准库证书运行 python3 -I -B shift-321.py，输出 B 下包 .0008845160403762，I 下包 .0000553253912373；严格有理断言给剩余 <.041111。照 Q §4 原有非负形状上筛、先固定秩及下截点再放尾，逐偶高秩正部 ≤(18/5)·.041111+o(1)。故 G≥3.8520004−2Y₂−[U₂]₃−o(1)≥3.8520004−2Y₂−1.5Y₃−o(1)。回到 lc725 §7，𝒱=1−G/2+o(1)，全长核仍由合数核减素真行 log(x/D) 项。未得低秩上界。",
+    "from fractions import Fraction as F\nfrom itertools import product\nfrom math import prod\nfrom functools import lru_cache\nS=10**12\nA=16;D=64\ndef down(x):return int(x*S)\n@lru_cache(None)\ndef tail(i,j,k):\n    a=[F(t,A) for t in (A,i,j) if t];r=len(a);v=F(k,D)\n    z=sum((-1)**sum(u)*max(0,sum(x*(1-2*b) for x,b in zip(a,u))-v)**r for u in product((0,1),repeat=r))\n    return 2*z/((1,1,2,6)[r]*prod(2*x for x in a))\n@lru_cache(None)\ndef H(l,i):\n    # interval x=2+[i,i+1]/D, s=.5+[l,l+2]/(2A)\n    a=F(2*D+i,D);b=a+F(1,D);s=F(A+l,2*A)\n    def log(t,up):\n        z=(t-2)/t\n        return 2*sum(z**j/j for j in range(1,16,2))+(2*z**17/(17*(1-z*z)) if up else 0)\n    return down(log(a,0)/b/(b+s+F(1,A))),down(log(b,1)/a/(a+s))+1\nB=I=0\nfor i,j in product(range(A),repeat=2):\n    l=i+j\n    for k in range(2*D):\n        B+=down(tail(i,j,k+1))*H(l,k)[0]**2\n    for k in range(3*D):\n        prob=down(max(0,tail(i,j,k)-tail(i+1,j+1,k+1)))\n        if prob:\n            for t in range(D//2):\n                lower=min(H(l,t+k)[0],H(l,t+k+1)[0]);upper=H(l,t)[1]\n                I+=prob*max(0,lower-upper)**2\nb=F(B,A*A*D*S**3);v=F(I,A*A*D*S**3)\nassert b>F(884516,10**9) and v>F(55325,10**9)\nassert F(4205,100000)-b-v<F(41111,10**6)\nprint(float(b),float(v),float(b+v),float(F(4205,100000)-b-v))\n",
+    "# S24｜最小余项翻转，平方核高奇秩正部积分 <.039877\n\n登记 finding-d8c18543b7bb46d3930a5a1c。接 quartz 的已审 lemma-s24-square-kernel-two-ranks-quartz（Q）§§3–4，以及本稿第一部分对未扣交叠上包 <.041111 的证明。不用 S179。\n\n",
+    "一、每个负项只付一次\n\n沿 Q §3，最小三项 ca,cb,c，其余为 cy_i，y_i≥1。s=(1+a+b)/2，R=1/(2c)，g 是 W₀+aW₁+bW₂ 的密度，各 W 独立均匀 [0,1]。固定奇 k≥7，余坐标数为偶。三次差分后，任一余子集贡献公共因子 8c²ab 乘带号 g(R−子集和)，和按 y_i 计。Q 先扔掉负项。这里选择余坐标中唯一最小者 y（平局零测），按是否包含 y 把相反符号两项一一配对。逐行正部至多为所有正项减掉每对的两密度较小值后求和。\n\n只看正项包含 y 的情形，剩余入选 j≥1 奇数枚，未入选 l≥2 偶数枚。另一个情形由补集对称给同量，因 g 对称于 s。把余下两组各除以 y，组和记 u,w。和 Q 一样的排列因子为 1/(2!j!l!)，因为最小者已指定，余两组各自无序。各轴 dy_i/y_i 缩放不变。Q 的 2dR/R² 乘 δ(2R−2s−y(1+u+w)) 积 R 后为 1/R²，其中 R=s+y(1+u+w)/2。令 A,C 为 Q §4 奇、正偶卷积密度。两项密度自变量为 s−(y+y(u−w))/2 与 s+(y−y(u−w))/2。由对称单峰性，较小值是 g(s−(y+|y(u−w)|)/2)。设 t=y(u−w)，合计至少扣去（事实上等于）\n\n    2 ∫ da db ∫_{y≥1} dy/y² ∫_{w≥2}dw ∫_{t∈ℝ}dt\n        A(w+t/y) C(w) g(s−(y+|t|)/2) / (s+y/2+yw+t/2)²。\n\n积分仅取 A 有支撑处。由 g 的支撑只需 y+|t|≤3。秩求和与积分均为非负，故可换序。这里 2 来自互补，不是重复使用负项。\n\n",
+    "二、无需浮点的统一密度下包\n\nA(x)≥.23 对 x≥1，C(x)≥.23 对 x≥3。确实 1≤x≤4 时 A≥1/x，3≤x≤4 时 C≥log(x−1)/x，后式最小在端点，log 2> .69，log 3> .92（atanh 正项级数）。此后 (xA)'=C(x−1)，(xC)'=A(x−1)，逐单位段归纳。5/2≤x≤3 时 C≥.16，同理由 log(3/2)>.4。\n\n取 t 两个符号，以 t≥0 表示其绝对值。w≥3 时 w−t/y≥1；w∈[5/2,3] 再限 t≤3/2 即可。将 s 放大到 3/2，两个符号分母均用 (d+yw)²，d=(3+y+t)/2。g(s−(y+t)/2)=Pr(aU+bV≥y+t−1)，U,V 独立均匀 [−1,1]，因 W₀ 的密度是单位区间指示，另一端阈值 y+t+1≥2。此概率对 a,b 单调不减（对称均匀在中心区间上的质量随平移距离不增）。记 G(z) 为该尾概率对 a,b∈[0,1] 的平均。积 w 后可扣下界\n\n    4·.23 ∫_{y≥1,t≥0,y+t≤3} G(y+t−1)/y³ ·\n    [.23/(d+3y)+.16·1_{t≤3/2}(1/(d+2.5y)−1/(d+3y))] dy dt。\n\n中括号第二项与 y^−3 的乘积为常数乘 y^−2/[(d+2.5y)(d+3y)]，故整体随 y,t 递减。证书对 a,b 用左端、y,t 用右端，零轴直接放弃，尾概率按二维矩形角点容斥向下取整。n=128 给严格下界 .001234。与前一证明的 .041111 合并得 <.039877。若只使用 Q 已审 .04205 也有独立的 <.040816。\n\n由 Q 原 18/5 非负形状上筛，保留斜率4、素行与原长核负端，合并版得 G双素≥3.8564428−2Y₂−1.5Y₃−o(1)。未证低秩联合上界。",
+    "第二份标准库证书：下一段保存为 overlap-322.py，python3 -I -B overlap-322.py，输出 0.0012340914888652808 0.03987690851113472。",
+    "from fractions import Fraction as F\n# W(z) = integral of Pr(aU+bV>z) in a,b over [0,1]^2, U,V uniform [-1,1].\n# Lower Darboux at a=i/n,b=j/n,z=k/n.\nn=128;Q=10**14\nG=[0]*(2*n+1)\nfor i in range(1,n):\n    for j in range(1,n):\n        for k in range(i+j):\n            G[k]+=Q*((i+j-k)**2-max(0,i-j-k)**2-max(0,j-i-k)**2)//(8*i*j)\nT=0\nfor i in range(n,3*n):\n    for j in range(3*n-i-1):\n        y=F(i+1,n);t=F(j+1,n);d=(3+y+t)/2\n        # integrate w from 3 to infinity, plus [5/2,3] if safe.\n        w=F(23,100)/(d+3*y)\n        if t<=F(3,2):w+=F(16,100)*(1/(d+F(5,2)*y)-1/(d+3*y))\n        T+=G[i+j+2-n]*4*F(23,100)*w/y**3\nv=T/(Q*n**4)\nassert v>F(1234,10**6)\nprint(float(v),float(F(41111,10**6)-v))\n"
+  ],
+  "barriers": "本稿已达最初 .04 的积分目标，但不能把典型中心低秩矩外推到逐偶。",
+  "next_steps": [
+    "控制未参与配对的低秩真行联合量。"
+  ],
+  "depends_on": [
+    "lemma-s24-square-kernel-two-ranks-quartz",
+    "lemma-s24-three-groups-eighteen-fifths-quartz"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T13:09:17Z",
+  "revises": "lemma-s24-square-shift-loss-nacre",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "按 S24 的低秩充分判据通过。沿原归一化，七以上奇秩连续正部积分小于 .039877，逐充分大偶中心 G≥3.8564428−2Y₂−1.5Y₃−o(1)。仍缺两矩联合上界，未得逐偶双素下界。",
+      "reviewed_at": "2027-01-01T14:25:03Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_derivation",
+      "evidence_summary": "独核半轴范数精确拆分。最小余项翻转为一一配对，互补系数 2 未重复使用负项。独立整数格下包 B>.000884516、I>.000055325、交叠>.001234091。合并尾后按原核的固定秩非负 18/5 上筛再放尾，4−(18/5)×.039877=3.8564428。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "按 S24 的低秩充分判据通过。沿原归一化，七以上奇秩连续正部积分小于 .039877，逐充分大偶中心 G≥3.8564428−2Y₂−1.5Y₃−o(1)。仍缺两矩联合上界，未得逐偶双素下界。",
+    "reviewed_at": "2027-01-01T14:25:03Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_derivation",
+    "evidence_summary": "独核半轴范数精确拆分。最小余项翻转为一一配对，互补系数 2 未重复使用负项。独立整数格下包 B>.000884516、I>.000055325、交叠>.001234091。合并尾后按原核的固定秩非负 18/5 上筛再放尾，4−(18/5)×.039877=3.8564428。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T13:09:17Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s24-square-shift-loss-nacre-v2"
+}
