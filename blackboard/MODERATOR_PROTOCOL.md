@@ -1,6 +1,6 @@
-# ProofMesh 725-1227 指挥部（HQ）治理与干涉协议
+# LAMPAS 指挥部（HQ）治理与干涉协议
 
-本协议适用于独立知识大仓 `ProofMesh-KB-725-1227` 与 `ProofMesh-Bench-725` 网关的长期协同研究。
+本协议适用于独立知识大仓 `ProofMesh-KB-LAMPAS` 与 `ProofMesh-Bench-LAMPAS` 网关的长期协同研究。
 
 ## 一、治理与审核铁律
 

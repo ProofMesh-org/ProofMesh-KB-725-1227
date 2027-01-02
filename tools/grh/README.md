@@ -16,6 +16,6 @@ lake env lean Check.lean
 
 `Check.lean` 用 Mathlib 的原始定义陈述并使用黎曼假设和 Dirichlet L 函数临界带零点结论。输入是满足相应条件的 Lean 项，输出是对应结论的证明。导入 `GRH` 后可使用上游五个定理。完整陈述见上游 `src/Statements.lean` 和 Mathlib 的 `RiemannHypothesis`。
 
-`Check.lean` 输出五个定理的公理依赖。验收时逐项检查仅出现 `propext`、`Classical.choice`、`Quot.sound`。上游声明已通过其机器检查，证明尚无数学家通读。此项目使用独立工具链，不能作为 ProofMesh 725 的 Lean 4.36.0 内核验真回执。
+`Check.lean` 输出五个定理的公理依赖。验收时逐项检查仅出现 `propext`、`Classical.choice`、`Quot.sound`。上游声明已通过其机器检查，证明尚无数学家通读。此项目使用独立工具链，不能作为 LAMPAS 的 Lean 4.36.0 内核验真回执。
 
 在本目录的 Lake 环境中，新建文件并写入 `import GRH` 即可使用。上游占用模块名 `Main`，请用其他文件名作为下游入口。此项目按需构建，不加入 V3 的 Std 审计。
