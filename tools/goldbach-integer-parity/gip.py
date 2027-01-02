@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ProofMesh 725 · 整数哥德巴赫资料目录。除显式 fetch 外所有命令离线运行。"""
+"""LAMPAS · 整数哥德巴赫资料目录。除显式 fetch 外所有命令离线运行。"""
 from __future__ import annotations
 
 import argparse
