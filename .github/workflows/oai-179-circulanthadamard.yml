@@ -1,0 +1,90 @@
+name: OAI-179 circulant Hadamard and even Barker
+on:
+  pull_request:
+    paths:
+      - 'tools/oai-179-circulanthadamard/**'
+      - '.github/workflows/oai-179-circulanthadamard.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    defaults:
+      run:
+        working-directory: tools/oai-179-circulanthadamard
+    env:
+      LEAN_NUM_THREADS: '3'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch pinned proof sources
+        run: bash prepare.sh
+      - name: Set up Lean and Mathlib cache
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          lean --version
+          lake exe cache get
+      - name: Build imported OAI-179 proof closure
+        run: lake build CirculantHadamard
+      - name: Check downstream proofs, source configs, and axiom lists
+        shell: bash
+        run: |
+          set -o pipefail
+          lake env lean Check.lean 2>&1 | tee check.log
+          python3 - <<'PY'
+          import json
+          import re
+          from pathlib import Path
+
+          source = Path(".lake/openai-math/lean/ComparatorChallenges")
+          expected = {
+              "CirculantHadamard.json": (
+                  "OAI.LinearAlgebra.CirculantHadamard.Main",
+                  "OAI.CirculantHadamard.exists_iff_order_one_or_four",
+              ),
+              "EvenBarker.json": (
+                  "OAI.LinearAlgebra.Barker.Main",
+                  "OAI.CirculantHadamard.Barker.even_length_eq_two_or_four",
+              ),
+          }
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          theorem_to_allowed = {}
+          for filename, (module, theorem) in expected.items():
+              data = json.loads((source / filename).read_text(encoding="utf-8"))
+              if data.get("solution_module") != module:
+                  raise SystemExit(f"{filename}: unexpected solution_module")
+              if data.get("theorem_names") != [theorem]:
+                  raise SystemExit(f"{filename}: unexpected theorem_names")
+              if data.get("definition_names") != []:
+                  raise SystemExit(f"{filename}: unexpected definition_names")
+              configured = set(data.get("permitted_axioms", []))
+              if configured != allowed:
+                  raise SystemExit(f"{filename}: unexpected permitted_axioms: {configured}")
+              theorem_to_allowed[theorem] = configured
+
+          output = Path("check.log").read_text(encoding="utf-8")
+          matches = re.findall(
+              r"'([^']+)' depends on axioms: \[([^\]]*)\]", output
+          )
+          if len(matches) != len(theorem_to_allowed):
+              raise SystemExit(f"expected {len(theorem_to_allowed)} axiom reports, found {len(matches)}")
+          found = {}
+          for theorem, axiom_text in matches:
+              if theorem in found:
+                  raise SystemExit(f"duplicate axiom report for {theorem}")
+              found[theorem] = {name.strip() for name in axiom_text.split(",") if name.strip()}
+          if set(found) != set(theorem_to_allowed):
+              raise SystemExit(f"unexpected declarations: {set(found) ^ set(theorem_to_allowed)}")
+          for theorem, axioms in found.items():
+              extra = axioms - theorem_to_allowed[theorem]
+              if extra:
+                  raise SystemExit(f"{theorem}: unpermitted axioms {sorted(extra)}")
+              print(f"AXIOMS_OK {theorem}: {sorted(axioms)}")
+          PY
