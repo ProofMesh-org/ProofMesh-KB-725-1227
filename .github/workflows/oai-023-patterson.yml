@@ -1,0 +1,92 @@
+name: OAI-023 Patterson
+on:
+  pull_request:
+    paths:
+      - 'tools/oai-023-patterson/**'
+      - '.github/workflows/oai-023-patterson.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: oai-023-patterson-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    defaults:
+      run:
+        working-directory: tools/oai-023-patterson
+    env:
+      LEAN_NUM_THREADS: '3'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Lean
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          lean --version
+          lake --version
+      - name: Prepare pinned sources and dependencies
+        shell: bash
+        run: bash prepare.sh 2>&1 | tee prepare.log
+      - name: Restore Mathlib cache
+        shell: bash
+        run: lake exe cache get 2>&1 | tee cache.log
+      - name: Repository static Lean audit
+        working-directory: .
+        run: python3 kb/scripts/check_lean_kit.py
+      - name: Build Patterson import
+        shell: bash
+        run: lake build Patterson 2>&1 | tee build.log
+      - name: Check theorem types and axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean Check.lean 2>&1 | tee check.log
+          python3 - <<'PY'
+          import json
+          import re
+          from pathlib import Path
+
+          output = Path("check.log").read_text(encoding="utf-8")
+          output = re.sub(r"\s+", " ", output)
+          config = json.loads(Path(".lake/openai-math/lean/ComparatorChallenges/PattersonFirstMoment.json").read_text(encoding="utf-8"))
+          expected_types = {
+              "OAI.CubicFirstMoment.patterson_firstMoment": "OAI.CubicFirstMoment.FirstMomentStatement",
+              "OAI.CubicFirstMoment.patterson_angularComparison": "OAI.CubicFirstMoment.AngularComparisonStatement",
+              "OAI.CubicFirstMoment.patterson_angularCancellation": "OAI.CubicFirstMoment.AngularCancellationStatement",
+          }
+          expected = set(config["theorem_names"])
+          if set(expected_types) != expected:
+              raise SystemExit(f"Check.lean does not cover configured theorem names: {expected ^ set(expected_types)}")
+          if config["definition_names"]:
+              raise SystemExit(f"unexpected configured definitions needing checks: {config['definition_names']}")
+          for name, type_name in expected_types.items():
+              if f"{name} : {type_name}" not in output:
+                  raise SystemExit(f"missing or changed #check type: {name} : {type_name}")
+
+          allowed = set(config["permitted_axioms"]) & {"propext", "Classical.choice", "Quot.sound"}
+          found = {}
+          for name, deps in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", output):
+              found.setdefault(name, []).append({axiom.strip() for axiom in deps.split(",") if axiom.strip()})
+          if set(found) != set(expected_types):
+              raise SystemExit(f"axiom declarations mismatch: {set(found) ^ set(expected_types)}")
+          for name, declarations in found.items():
+              if len(declarations) != 1:
+                  raise SystemExit(f"expected one axiom report for {name}, found {len(declarations)}")
+              axioms = declarations[0]
+              extra = axioms - allowed
+              if extra:
+                  raise SystemExit(f"{name} uses disallowed axioms: {sorted(extra)}")
+          print("Patterson theorem types and axiom sets verified")
+          PY
+      - name: Preserve build logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: oai-023-patterson-logs
+          path: tools/oai-023-patterson/*.log
+          if-no-files-found: ignore
