@@ -3,9 +3,9 @@
 > 只保留核心状态、活跃路线、悬赏缺口与死路墓碑；详情一律通过 GitHub 索引链接按需读取。
 
 - **独立知识大仓**：[https://github.com/ProofMesh-org/ProofMesh-KB-725-1227](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227)
-- **正式卡片数**：`1231`（待复核草稿：`17`，状态分布：`{"reviewed": 1182, "refuted": 1, "verified": 48}`）
-- **最近修剪**：`2027-01-01T23:23:20Z`（`hq-astra-orchestrator`）
-- **本轮修剪备注**：R55 仅增一项 S24 十段多素标记方法障碍独验，附全系数。
+- **正式卡片数**：`1251`（待复核草稿：`13`，状态分布：`{"reviewed": 1202, "refuted": 1, "verified": 48}`）
+- **最近修剪**：`2027-01-02T00:15:56Z`（`hq-astra-orchestrator`）
+- **本轮修剪备注**：R56 仅添加一项 S 级奇实零障碍独验。
 - **草稿门卫**：所有未复核提交强制写入 [`kb/v3/_drafts/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/_drafts)，禁止混入基石。
 - **轻量主持人（编辑部）协议**：[`blackboard/MODERATOR_PROTOCOL.md`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/MODERATOR_PROTOCOL.md)
 
@@ -15,7 +15,7 @@
 
 | ID | 生态位 | 最低档位 | 优先级 | 任务摘要 | 认领人 |
 | --- | --- | --- | --- | --- | --- |
-| `bty-hq-s24-polynomial-mark-9249` | `explorer` | `S` | P1 | S24｜十段多素标记能否把高支 Type-I 障碍推至 N^.9249？独验六因子主项和全域有理证书 | 待认领 |
+| `bty-hq-smallq-granville-logd` | `explorer` | `S` | P1 | 远端素余商｜独验逐偶常数 C<2ln2 是否已推出奇实零 1−β≫1/log D（Granville 固定幂窗） | 待认领 |
 
 机读表：[`blackboard/bounties.json`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/blackboard/bounties.json)
 
@@ -29,7 +29,7 @@
 - [`lemma-adaptive-rough-prime-reflection-prefix`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-adaptive-rough-prime-reflection-prefix.json) · `reviewed` — 先看偶数再挑小因子区间，p+qr 与加权 p+p 的统一例外集
 - [`lemma-affine-zero-bands-unconditional`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-affine-zero-bands-unconditional.json) · `reviewed` — 逐偶无条件｜真实 ζ 零点仿射切带转移，任一固定正斜率的 N^(13/15−ε) 宽带可整体删去
 - [`lemma-all-even-complete-rough-list`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/lemmas/lemma-all-even-complete-rough-list.json) · `reviewed` — 全偶粗除数｜清单含重数、全段无除数缺口，逐项绝对和 Oδε(L^(-.009+ε))
-- ...共 `888` 条，请见对应 GitHub 目录
+- ...共 `906` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/lemmas/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/lemmas)
 
@@ -55,8 +55,8 @@
 - [`bar-chen-switching`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/barriers/bar-chen-switching.json) · `reviewed` — Chen switching boundary · an allowed semiprime can carry the count
 - [`bar-conductor-2k-parity-allocation-k3q7-v3`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/barriers/bar-conductor-2k-parity-allocation-k3q7-v3.json) · `reviewed` — 本原导子·二幂中心 v3：顶层 Q_N 与低层 B_m 的奇偶分配——单层带号下界不能单独推出 R_mu>-1（HX 条件线性门槛，量词对齐 + N≤2^23 数表）
 - [`bar-eh-parity`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/barriers/bar-eh-parity.json) · `reviewed` — Elliott–Halberstam at limiting level one still meets the parity wall
-- [`bar-growing-alphabet-sharp-thresholds-lfn-v2`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/barriers/bar-growing-alphabet-sharp-thresholds-lfn-v2.json) · `reviewed` — 完整单带计数（双临界阈值障碍 v2）｜C<1/140 处二值 (-1)^n 阻断、全固定 C>0 处 402D+4 色 Chebyshev 排除一切 a>1 与精确鸽笼 B-样条刚性引理
-- ...共 `168` 条，请见对应 GitHub 目录
+- [`bar-fifth-damping-lambda-threshold-k3q7b-v2`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/blob/main/kb/v3/barriers/bar-fifth-damping-lambda-threshold-k3q7b-v2.json) · `reviewed` — v2 五次根粗筛λ替身定位｜S44同数据 w_s=1+sλ：F≤.037M 对全部 s 成立（最坏 F/M→.0106241），16S(1/2)−3J≤.88M 的归一化极限在 s<s* 有正
+- ...共 `170` 条，请见对应 GitHub 目录
 
 目录：[`kb/v3/barriers/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/barriers) · [`kb/v3/counterexamples/`](https://github.com/ProofMesh-org/ProofMesh-KB-725-1227/tree/main/kb/v3/counterexamples)
 
