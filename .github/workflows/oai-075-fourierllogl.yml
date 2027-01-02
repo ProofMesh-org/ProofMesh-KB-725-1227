@@ -1,0 +1,51 @@
+name: OpenAI OAI-075 Fourier L log L
+
+on:
+  push:
+    branches: [integrate/oai-075-fourierllogl]
+    paths:
+      - 'tools/oai-075-fourierllogl/**'
+      - '.github/workflows/oai-075-fourierllogl.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/oai-075-fourierllogl/**'
+      - '.github/workflows/oai-075-fourierllogl.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    defaults:
+      run:
+        working-directory: tools/oai-075-fourierllogl
+    env:
+      LEAN_NUM_THREADS: '3'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch pinned proof sources
+        run: bash prepare.sh
+      - name: Set up Lean and restore Mathlib cache
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          lean --version
+          lake exe cache get
+      - name: Build FourierLLogL
+        run: lake build FourierLLogL
+      - name: Check downstream application and axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean Check.lean | tee check.log
+          python3 check_axioms.py
