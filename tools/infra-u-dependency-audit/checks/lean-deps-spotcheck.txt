@@ -1,0 +1,32 @@
+Lean dependency-query spot checks
+=================================
+
+Tool: Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Command shape: ELAN_HOME=/tmp/infra-u-elan elan run leanprover/lean4:v4.34.1 lean --deps <frozen-wrapper>
+LEAN_PATH=/tmp/openai-math/lean
+
+PR #6, checkout 8820fd4dca8ab57b49e8d5b533d101bbec6479bc
+Wrapper: tools/oai-021-jacobsthal/Jacobsthal.lean
+Exit: 0
+/tmp/infra-u-elan/toolchains/leanprover--lean4---v4.34.1/lib/lean/Init.olean
+/tmp/infra-u-elan/toolchains/leanprover--lean4---v4.34.1/lib/lean/Init.olean
+/tmp/openai-math/lean/OAI/NumberTheory/Jacobsthal/Main.olean
+
+Merged PR #5, checkout 44f5caee4e17b78110695e8994a0e571944461ad
+Wrapper: tools/oai-erh/ERH.lean
+Exit: 0
+/tmp/infra-u-elan/toolchains/leanprover--lean4---v4.34.1/lib/lean/Init.olean
+/tmp/infra-u-elan/toolchains/leanprover--lean4---v4.34.1/lib/lean/Init.olean
+/tmp/openai-math/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.olean
+
+PR #11, checkout e9adc611c8d591c082192bc16e2e159f98f2b935
+Wrapper: tools/oai-003-zerofree/ZeroFree.lean
+Exit: 0
+/tmp/infra-u-elan/toolchains/leanprover--lean4---v4.34.1/lib/lean/Init.olean
+/tmp/infra-u-elan/toolchains/leanprover--lean4---v4.34.1/lib/lean/Init.olean
+/tmp/openai-math/lean/OAI/NumberTheory/DirichletL/Nonvanishing.olean
+/tmp/openai-math/lean/OAI/NumberTheory/DirichletL/Hecke/Nonvanishing.olean
+/tmp/openai-math/lean/OAI/NumberTheory/SiegelZeros/Main.olean
+
+These are direct Lean --deps query results, not build or cache evidence. The tool reports expected .olean paths; this check does not establish that those files were produced.
+Each query also emits two implicit Init.olean paths. This graph records explicit Lean imports only; implicit Init source edges are not expanded. Init is part of the exact pinned Lean toolchain, whose version and repository SHA are included in the environment key.
