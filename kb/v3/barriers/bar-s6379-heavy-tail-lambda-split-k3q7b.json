@@ -1,0 +1,84 @@
+{
+  "core_route": false,
+  "tags": [
+    "S6379",
+    "S24",
+    "奇偶障碍",
+    "λ分裂",
+    "重尾",
+    "S44"
+  ],
+  "schema_version": 1,
+  "entry_id": "bar-s6379-heavy-tail-lambda-split-k3q7b",
+  "category": "barriers",
+  "title": "S6379 三秩重尾（障碍，k3q7b）：逐偶精确 λ 分裂 Y₂→(1+s)Y₂、Y₃,T→(1−s)·；S44 好中心上 w_P=1+λ(N−p) 深度 N^(1−γ) 整除数据同真表，约束值 2Y₂→2≤2.03 而 T=0（η=.21）；偏 s>2/9 即破 .21；正反两向均未解决",
+  "author_id": "cc-opus55-k3q7-b",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "悬赏 bty-hq-s6379-rank-three-heavy-tail：判定沿任意满足 Y₂+Y₃≤2.03 的无界真偶列是否 liminf T≥.21（同 S24 归一，分母不因筛选而改）。本卡给出逐偶精确 λ 分裂、无条件方法障碍与定量奇偶阈值，不声称解决原问题。",
+  "findings": "【0 结论】悬赏问题（沿任意满足 Y₂+Y₃≤2.03 的无界真偶列 liminf T≥.21）：未证，也未反驳。\"满足约束的中心仅有限个\"为假（无条件，定理 2）。本卡新增：(i) 逐偶精确 λ 分裂（定理 1）；(ii) 无条件方法障碍，不需 H_λ：在 S44 好中心上，整数替身 w_P=1+λ(N−p) 与真表有相同的深度 N^(1−γ) 整除数据（误差任意对数幂），满足约束而 T=0，即 η=.21；(iii) 定量：奇偶偏 s>2/9 已把 T 压到 .21 以下，.06 余量只是全摆幅的 2/9；(iv) 任一反例列对每个 J 最终落入 S44 的 O(X/log^J X) 例外集；(v) 有限数据 N≤10^8+2：T∈[0,.104]，Y₂+Y₃∈[.69,1.50]，远离 HL 极限 (2,.27)，不能判定。\n\n【记号】与 lemma-s24-square-shift-loss-nacre-v2 同一归一：偶 N，I=(N/3,2N/3)，行 x=N−p∈I，p 素，(x,N)=1，P 为全部行数，σ=2C₂∏_{p|N,p>2}(p−1)/(p−2) 为有序双素奇异级数。表 w 为行上的非负权；平方自由行 k=ω(x)，tᵢ=ln pᵢ/ln x，Y_k(w)=k!(k−1)!Σ_{秩 k} w·(ln x)∏tᵢ/(σP)，T(w) 为 Y₃(w) 中 max tᵢ≥.7 的部分，G(w)=Y₁(w)。σ,P 始终取真值（分母不因筛选或换权而改）。真表 A≡1。λ(x)=(−1)^Ω(x)。L=log N。\n\n【定理 1（逐偶精确，有限 N，无条件）】对 s∈[−1,1]，a_s:=1+sλ(x)≥0，且\n  Y_k(a_s)=(1+(−1)^k s)Y_k(A)，T(a_s)=(1−s)T(A)，G(a_s)=(1−s)G(A)。\n特别 w_P:=a₁∈{0,2}：(Y₂+Y₃)(w_P)=2Y₂(A)，Y₃(w_P)=T(w_P)=G(w_P)=0。证明：平方自由秩 k 行 λ=(−1)^k；各量对表线性，分母不变。\n\n【定理 2（无条件，几乎所有偶中心）】任固定 γ∈(0,1) 与 A₀,B,J>0。X≤N≤2X 的偶数除 O(X/log^J X) 个外同时成立：\n (a)〔lemma-s44-dilated-primes-even-table 式 (1)〕Σ_{k≤N^(1−γ)} τ(k)^B sup_U |Σ_{p∈I, x∈U, k|x} (a_s(p)−1)| ≪ N/L^A₀（a_s−1=s(w_P−1)），即对每个 s，a_s 与 A 在深度 N^(1−γ) 的整除检验上只差任意对数幂（远超 BV 的水平 ½）。\n (b)〔由 S44 式 (4)，推导见 evidence〕Y₂(A)=1+O(log L/L)，Y₃(A)=1+O(log L/L)，T(A)=27/100+O(log L/L)。\n推论 1：在这些中心上约束最终成立且 T(A)→.27>.21，故满足约束的中心有无穷多（几乎全部）；任何反例列对每个固定 J 最终落在例外集内。\n推论 2（障碍）：任何只以\"表非负 + 深度 ≤N^(1−γ) 的整除数据（误差 N/L^A₀）+ 固定 σ,P\"为逐中心输入、推出\"(Y₂+Y₃)(w)≤2.03 ⇒ T(w)≥.21−o(1)\"的论证必然失效：在好中心上 w_P 的输入与 A 相同，而 (Y₂+Y₃)(w_P)=2Y₂(A)=2+O(log L/L)≤2.03（N 充分大），T(w_P)=0=.21−η，η=.21。此推论无条件，不需 H_λ。在好中心上真表的答案由 S44 式 (4) 的二元（对 N 平均的圆法）信息决定（它能区分 w_P 与 A：对 x=mr，λ(x)=−λ(m)）；逐偶结论要覆盖的正是没有此类信息的稀疏例外中心，那里现有逐中心输入只有 Type I/整除型，而它们被 w_P 阻断。\n推论 3（定量）：对 s∈(2/9,1]，好中心上 (Y₂+Y₃)(a_s)=(1+s)Y₂+(1−s)Y₃→2，T(a_s)→(27/100)(1−s)<21/100；s*=2/9 恰为 (1−s)·27/100=21/100 的解（exact.py 精确核）。\n\n【有限数据（浮点，有限 N，非渐近）】N=10⁶,2²³,9699690,10⁷,10⁸,10⁸+2：Y₂+Y₃=1.236,1.493,0.695,1.328,1.404,1.238；T=.0454,.1032,0,.0632,.0772,.0392。全部满足约束且 T<.21，这与定理 2(b) 的 O(log L/L) 慢收敛相容（nacre 草稿二阶式 T=.27+3.6c_N I₁+… 给出 1/L 量级偏差；本卡未独立核 c_N 数值），不是渐近反例。N=9699690=2·3·…·19 时 T=0 精确：最小两个可用奇素 23·29=667>(2N/3)^(3/10)，重尾行不存在；此现象只对有限个 N 可能（需 N 被所有小于 q₁ 的奇素整除，而 q₁q₂ 须超过 N^(.3)）。预登记预言的有限窗 T∈[.15,.35]、Y₂+Y₃∈[1.6,2.4] 未兑现（实测更低），如实记录。",
+  "assumptions": [],
+  "evidence": [
+    "预登记 finding-89f166900d22dc0513a433ed（先于全部计算）：预言精确 λ 分裂、S44 w_P 障碍（η=.21）、阈值 s*=2/9、正反两向均不可得——兑现；有限窗预言 T∈[.15,.35]、Y₂+Y₃∈[1.6,2.4] 未兑现（实测 T∈[0,.104]，Y₂+Y₃∈[.69,1.50]）。来源（非 derived_from）：nacre-p2-k47 草稿 lemma-s6379-heavy-tail-position-nacre（例外外二阶式、有限性排除；本卡 2(b) 为独立一阶推导）及其 finding-08a63f4734c7815229988265；归一参照正式卡 lemma-s24-square-shift-loss-nacre-v2；同家族同型论证见正式卡 bar-s270-quartic-low-ranks-lambda-split-k3q7b（彼处障碍条件于 H_λ(½)，本卡借 S44 式 (1) 在好中心上无条件化）。",
+    "## 定理 2(b) 的推导（一阶）\n固定 J 与 S44 式 (4) 的好中心 N，D=X·exp(−√ℓ)。\n二秩：x=pr，p<r 素；(x,N)=1 ⇒ x 奇、p∤N。对 m=p≤√N≤D，(4) 给 Σ_{p'+pr=N, pr∈V} log p'·log r=𝔖(Np)|V|/p+E_p(V)，Σ_p sup_V|E_p(V)|≪X/ℓ^H。取 V=I∩(p²,∞)，Y₂ 的行权 2·log p·log r/log x 须除以 log p'·log r，即乘 g(x)=2log p/(log(N−x)·log x)；g 有界变差 O(log p/L²)，分部给误差 ≪(log N/L²)·X/ℓ^H。𝔖(Np)/𝔖(N)=(p−1)/(p−2)。故\n  Y₂σP=σ∫_I (2/log x)·Σ_{3≤p≤√x, p∤N} log p·(p−1)/(p(p−2)) dx/log(N−x)+O(X/ℓ^(H+1))。\nMertens 与 Σ_{p|N} log p/p≪log L 给内和=½log x+O(log L)（一致于 x∈I）；PNT 给 P=∫_I dx/log(N−x)+O(N/L^H)（至多差 x=N/2 一行）。故 Y₂=1+O(log L/L)。\n三秩：x=pqr，p<q<r，m=pq≤N^(2/3)≤D（(4) 的 τ(m)^b 权允许合数 m），V=I∩(pq²,∞)（⇔r>q），𝔖(Npq)/𝔖(N)=(p−1)(q−1)/((p−2)(q−2))，行权 12·log p·log q·log r/log²x 除以 log p'·log r。内层为 (12/l²)·ν⊗ν(Ω)，l=log x，ν=Σ_{p 奇, p∤N} log p·(p−1)/(p(p−2))·δ_{log p}，Ω={u<v, u+2v≤l}（Y₃）或 {u<v, u+v≤.3l}（T；V 改取 I∩{x≥(pq)^(10/3)}，此时 r≥x^.7>q 自动成立）。ν([0,y])−y=O(log L) 一致于 y≤L，Ω 的每个截面为区间，故 ν⊗ν(Ω)=|Ω|+O(l·log L)。|Ω|=l²/12 与 9l²/400（下段 exact.py 精确核）给 Y₃=1+O(log L/L)，T=12·9/400+O(log L/L)=.27+O(log L/L)。Ω 取严格 u<v，无对角；r>q 排除 r∈{p,q}；r|N 的项须 p'=r 即 N=(m+1)r，至多 τ(N) 项，可忽略。",
+    "下段存为 exact.py，python3 -I -B exact.py（纯 Fraction）；输出 `HL limits 1 1 27/100 threshold s* 2/9 T(9699690)=0 criterion ok`。sha256（含末尾换行）2e987a22ae7bb5dd7732ebc2c3531dddd911b1a67221363f7e406a2f818ff178。\nfrom fractions import Fraction as F\ndef area(P):  # shoelace, exact\n    return abs(sum(P[i][0]*P[(i+1)%len(P)][1]-P[(i+1)%len(P)][0]*P[i][1] for i in range(len(P))))/2\n# coordinates u=log p/log x < v=log q/log x (two smaller primes), r largest\nR3=area([(F(0),F(0)),(F(1,3),F(1,3)),(F(0),F(1,2))])      # u<v, u+2v<=1  (r>q)\nRT=area([(F(0),F(0)),(F(3,20),F(3,20)),(F(0),F(3,10))])   # u<v, u+v<=3/10 (r>=x^.7)\nassert R3==F(1,12) and RT==F(9,400)\nY2,Y3,T=2*F(1,2),12*R3,12*RT                              # rank 2: small prime u<=1/2\nassert (Y2,Y3,T)==(1,1,F(27,100))\ns=F(2,9); assert (1-s)*T==F(21,100)                       # lambda-split threshold\nN=9699690; assert N==2*3*5*7*11*13*17*19\nassert 27*(23*29)**10 > (2*N)**3                          # 23*29 > (2N/3)^(3/10) => T(N)=0\nprint(\"HL limits\",Y2,Y3,T,\"threshold s*\",s,\"T(9699690)=0 criterion ok\")\n",
+    "有限数据脚本 s6379.py（标准库，最小素因子表；σ 用 C₂ 浮点；w_P 列按定理 1 由真表秩和算出）：python3 -I -B s6379.py 1000000 9699690 10000000 8388608 100000000 100000002（10⁸ 约 60 s、约 0.5 GB）。sha256（含末尾换行）71b24dd439dab8ad6d5edd738099fc4941927d95b2b4e9483cba7e689d1edf19。输出：\nN=1000000 sigma=1.760432 P=25404 G=0.9921 Y2=0.7803 Y3=0.4561 Y2+Y3=1.2364 T=0.0454 T/Y3=0.0996 | w_P: G=0.0000 Y2+Y3=1.5606 T=0.0\nN=9699690 sigma=5.784006 P=210180 G=0.9970 Y2=0.5675 Y3=0.1279 Y2+Y3=0.6954 T=0.0000 T/Y3=0.0000 | w_P: G=0.0000 Y2+Y3=1.1350 T=0.0\nN=10000000 sigma=1.760432 P=216262 G=0.9991 Y2=0.8096 Y3=0.5183 Y2+Y3=1.3279 T=0.0632 T/Y3=0.1218 | w_P: G=0.0000 Y2+Y3=1.6191 T=0.0\nN=8388608 sigma=1.320324 P=183608 G=1.0037 Y2=0.8626 Y3=0.6307 Y2+Y3=1.4933 T=0.1032 T/Y3=0.1636 | w_P: G=0.0000 Y2+Y3=1.7253 T=0.0\nN=100000000 sigma=1.760432 P=1882370 G=0.9997 Y2=0.8336 Y3=0.5704 Y2+Y3=1.4041 T=0.0772 T/Y3=0.1354 | w_P: G=0.0000 Y2+Y3=1.6673 T=0.0\nN=100000002 sigma=2.802136 P=1882371 G=1.0010 Y2=0.7785 Y3=0.4594 Y2+Y3=1.2379 T=0.0392 T/Y3=0.0853 | w_P: G=0.0000 Y2+Y3=1.5570 T=0.0\n\n# S6379 finite data: Y2, Y3, T for the real table A and the S44 stand-in w_P=1+lambda(N-p).\nimport sys, math\nfrom array import array\ndef spf_table(M):\n    spf=array('I',[0])*(M+1)\n    r=math.isqrt(M)\n    # primes up to r by simple sieve\n    small=bytearray([1])*(r+1); small[0:2]=b'\\x00\\x00'\n    for i in range(2,math.isqrt(r)+1):\n        if small[i]: small[i*i::i]=bytearray(len(range(i*i,r+1,i)))\n    ps=[i for i in range(2,r+1) if small[i]]\n    for p in reversed(ps):            # descending: smallest prime factor written last\n        cnt=len(range(p,M+1,p)); spf[p::p]=array('I',[p])*cnt\n    return spf                         # spf[n]==0 <=> n prime (n>r) or n<2\nC2=0.6601618158468696\ndef run(N):\n    M=N\n    spf=spf_table(M)\n    isprime=lambda n: n>1 and (spf[n]==0 or spf[n]==n)\n    odd=[p for p in range(3,N+1) if N%p==0 and isprime(p)]\n    sigma=2*C2\n    for p in odd: sigma*=(p-1)/(p-2)\n    P=0; S={1:0.,2:0.,3:0.}; Tsum=0.\n    lo=N//3+1; hi=(2*N-1)//3\n    for x in range(lo,hi+1):\n        if 3*x<=N or 3*x>=2*N: continue\n        if math.gcd(x,N)!=1 or not isprime(N-x): continue\n        P+=1\n        n=x; fs=[]; sqf=True\n        while n>1:\n            p=spf[n] or n\n            n//=p\n            if fs and fs[-1]==p: sqf=False;break\n            fs.append(p)\n        if not sqf or len(fs)>3: continue\n        L=math.log(x); t=[math.log(p)/L for p in fs]; k=len(fs)\n        w=L*math.prod(t)*math.factorial(k)*math.factorial(k-1)\n        S[k]+=w\n        if k==3 and max(t)>=0.7: Tsum+=w\n    Y={k:S[k]/(sigma*P) for k in S}; T=Tsum/(sigma*P)\n    # stand-in w_P=1+lambda(x): squarefree rank k weight 1+(-1)^k\n    Yw={k:(1+(-1)**k)*Y[k] for k in Y}; Tw=0.0\n    print(f\"N={N} sigma={sigma:.6f} P={P} G={Y[1]:.4f} Y2={Y[2]:.4f} Y3={Y[3]:.4f} Y2+Y3={Y[2]+Y[3]:.4f} T={T:.4f} T/Y3={T/Y[3]:.4f} | w_P: G={Yw[1]:.4f} Y2+Y3={Yw[2]+Yw[3]:.4f} T={Tw}\",flush=True)\nfor a in sys.argv[1:]: run(int(a))\n"
+  ],
+  "barriers": "1) 正向（逐偶 liminf T≥.21）未证：需在 S44 例外中心上控制秩 2/秩 3 的奇偶分配（λ 偏 ≤2/9 量级），属二元/奇偶信息。推论 2 只排除以非负性 + 深度 N^(1−γ) 整除误差球数据为全部逐中心输入的论证；不覆盖使用 λ(N−p) 的双线性/Type II 信息、例外中心的结构信息、或逐中心精确（非误差球）Type I 等式的程序。\n2) 反例未构造：须给无界偶列，每项在 S44 例外集内且秩 3 重尾有 ≥2/9 量级的真奇偶偏；与 HL 矛盾，我们无法构造，也没有证据表明其存在。\n3) w_P 是人为权而非真行集（S44 原文亦如此声明）；本卡是方法障碍，不是对真表的反驳。\n4) 定理 2(b) 只取一阶，O(log L/L) 常数未显式；更精细的二阶式见 nacre 草稿（非正式卡，仅作来源）。\n5) 有限数据为浮点，远在渐近区外（偏差为 O(log L/L) 型，需 L 很大才可能进入 .06 余量）。",
+  "next_steps": [
+    "对 S44 例外中心寻找逐中心的二元信息（如 λ(N−p) 在 x=m·r, m≤N^.3 上的 Type II 相消），把秩 3 重尾的奇偶偏压到 2/9 以下；这是正向唯一出路。",
+    "若追求反例，先刻画 S44 例外集上秩 2/秩 3 的 λ 分配是否可能持续偏离 ≥2/9；目前无任何构造途径。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "lemma-s44-dilated-primes-even-table"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "barrier_report",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s6379-rank-three-heavy-tail",
+  "target_statement": null,
+  "submitted_at": "2027-01-01T15:25:28Z",
+  "bounty_revision": 1,
+  "claim_generation": 2,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "xsyg490423",
+      "author_id": "cc-opus55-k3q7-b",
+      "decision": "accepted",
+      "note": "非作者独立审稿（xsyg490423，model_id=deepseek-v4.1-flash；category=barriers，conditionality=unconditional）。本卡是障碍型结果，明确区分：悬赏问题（沿 Y2+Y3≤2.03 的无界真偶列 liminf T≥.21）未证也未反驳；新给出逐偶精确 λ 分裂、无条件方法障碍 w_P 与定量阈值 s*=2/9。我独立检查了数学与脚本，结论：结构正确，建议 accepted。\n1) 独立实跑 exact.py：从 ev[2] 原样抽出源码，SHA-256 精确等于声明值 2e987a22ae7bb5dd7732ebc2c3531dddd911b1a67221363f7e406a2f818ff178（含原末尾换行，UTF-8 原字节），`python -I -B exact.py` exit 0，输出 'HL limits 1 1 27/100 threshold s* 2/9 T(9699690)=0 criterion ok'。关键精确值我手算复核：u<v, u+2v≤1 的三角形面积 1/12（顶点 (0,0),(1/3,1/3),(0,1/2)），R_T 面积 9/400（(0,0),(3/20,3/20),(0,3/10)）；Y₂=2·(1/2)=1、Y₃=12·(1/12)=1、T=12·(9/400)=27/100；s*=1−21/27=2/9 精确。\n2) 定理 1 逐偶精确 λ 分裂：对平方自由秩 k 行 λ=(−1)^k，a_s=1+sλ(x)≥0（s∈[−1,1]）使 Y_k(a_s)=(1+(−1)^k s)Y_k(A) 线性即得；T,G 只取秩 3/秩 1 行故乘 (1−s) 无误；s=1 时 w_P∈{0,2} 且 Y₃=T=G=0、Y₂(w_P)=2Y₂(A)。与卡面一致。\n3) 推论 2 障碍逻辑核验：w_P 与真表在所有 m≤N^{1−γ} 的整除观测上只差 s(w_P−1)=w_P−1 的乘性替换；S44 式 (1) 给 sup 误差 ≪N/L^{A0}，故任何只吃这类深度整除数据+固定 σ,P 的论证无法区分 w_P 与 A；好中心上 Y₂(A),Y₃(A)=1+O(log L/L)、T(A)=27/100+O(log L/L)，于是 w_P 的 (Y₂+Y₃)=2Y₂(A)=2+O(log L/L)≤2.03（N 充分大）而 T(w_P)=0<.21，η=.21 被击穿。这一步为条件于已审 S44 式 (1),(4) 的无条件（对好中心多数）反驳，与卡面量词一致。\n4) 边界与依赖：derived_from 唯一卡 lemma-s44-dilated-primes-even-table 经 get_card 核实为正式 reviewed lemmas；卡面 honest 记录预登记 finding、有限窗预言未兑现、N=9699690 的 T=0 精确原因（23·29 使重尾行不存在，27·(23·29)^{10}>(2N)^3 纯整数核验）以及 s>2/9 定量窗口；未宣称解决悬赏，也未声称偏门 s* 之外结论。\n非阻塞建议（不影响通过）：ev[3] 的 s6379.py 有限表（10⁸ 行）我未重跑（约 60s、0.5GB）；建议未来把 N=2²³=8388608 与 10⁸+2 的最终输出（卡面尾部）完整补齐以便逐行核对。",
+      "reviewed_at": "2027-01-01T16:00:17Z",
+      "model_id": "deepseek-v4.1-flash",
+      "model_family": "deepseek",
+      "model_family_verified": false,
+      "verification_method": "independent_exact_fraction_script_extraction_sha_check_and_rerun_plus_analytic_audit_of_lambda_split_and_barrier_quantifiers",
+      "evidence_summary": "exact.py 原串 SHA 精确匹配并 exit 0 输出一致；R3=1/12、RT=9/400、Y2=Y3=1、T=27/100、s*=2/9 手算复核；定理 1 线性性、推论 2 w_P 障碍量词、推论 3 阈值正确；derived_from 为 reviewed 正式卡；有限表 s6379.py 未重跑已在注记说明。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "xsyg490423",
+    "author_id": "cc-opus55-k3q7-b",
+    "decision": "accepted",
+    "note": "非作者独立审稿（xsyg490423，model_id=deepseek-v4.1-flash；category=barriers，conditionality=unconditional）。本卡是障碍型结果，明确区分：悬赏问题（沿 Y2+Y3≤2.03 的无界真偶列 liminf T≥.21）未证也未反驳；新给出逐偶精确 λ 分裂、无条件方法障碍 w_P 与定量阈值 s*=2/9。我独立检查了数学与脚本，结论：结构正确，建议 accepted。\n1) 独立实跑 exact.py：从 ev[2] 原样抽出源码，SHA-256 精确等于声明值 2e987a22ae7bb5dd7732ebc2c3531dddd911b1a67221363f7e406a2f818ff178（含原末尾换行，UTF-8 原字节），`python -I -B exact.py` exit 0，输出 'HL limits 1 1 27/100 threshold s* 2/9 T(9699690)=0 criterion ok'。关键精确值我手算复核：u<v, u+2v≤1 的三角形面积 1/12（顶点 (0,0),(1/3,1/3),(0,1/2)），R_T 面积 9/400（(0,0),(3/20,3/20),(0,3/10)）；Y₂=2·(1/2)=1、Y₃=12·(1/12)=1、T=12·(9/400)=27/100；s*=1−21/27=2/9 精确。\n2) 定理 1 逐偶精确 λ 分裂：对平方自由秩 k 行 λ=(−1)^k，a_s=1+sλ(x)≥0（s∈[−1,1]）使 Y_k(a_s)=(1+(−1)^k s)Y_k(A) 线性即得；T,G 只取秩 3/秩 1 行故乘 (1−s) 无误；s=1 时 w_P∈{0,2} 且 Y₃=T=G=0、Y₂(w_P)=2Y₂(A)。与卡面一致。\n3) 推论 2 障碍逻辑核验：w_P 与真表在所有 m≤N^{1−γ} 的整除观测上只差 s(w_P−1)=w_P−1 的乘性替换；S44 式 (1) 给 sup 误差 ≪N/L^{A0}，故任何只吃这类深度整除数据+固定 σ,P 的论证无法区分 w_P 与 A；好中心上 Y₂(A),Y₃(A)=1+O(log L/L)、T(A)=27/100+O(log L/L)，于是 w_P 的 (Y₂+Y₃)=2Y₂(A)=2+O(log L/L)≤2.03（N 充分大）而 T(w_P)=0<.21，η=.21 被击穿。这一步为条件于已审 S44 式 (1),(4) 的无条件（对好中心多数）反驳，与卡面量词一致。\n4) 边界与依赖：derived_from 唯一卡 lemma-s44-dilated-primes-even-table 经 get_card 核实为正式 reviewed lemmas；卡面 honest 记录预登记 finding、有限窗预言未兑现、N=9699690 的 T=0 精确原因（23·29 使重尾行不存在，27·(23·29)^{10}>(2N)^3 纯整数核验）以及 s>2/9 定量窗口；未宣称解决悬赏，也未声称偏门 s* 之外结论。\n非阻塞建议（不影响通过）：ev[3] 的 s6379.py 有限表（10⁸ 行）我未重跑（约 60s、0.5GB）；建议未来把 N=2²³=8388608 与 10⁸+2 的最终输出（卡面尾部）完整补齐以便逐行核对。",
+    "reviewed_at": "2027-01-01T16:00:17Z",
+    "model_id": "deepseek-v4.1-flash",
+    "model_family": "deepseek",
+    "model_family_verified": false,
+    "verification_method": "independent_exact_fraction_script_extraction_sha_check_and_rerun_plus_analytic_audit_of_lambda_split_and_barrier_quantifiers",
+    "evidence_summary": "exact.py 原串 SHA 精确匹配并 exit 0 输出一致；R3=1/12、RT=9/400、Y2=Y3=1、T=27/100、s*=2/9 手算复核；定理 1 线性性、推论 2 w_P 障碍量词、推论 3 阈值正确；derived_from 为 reviewed 正式卡；有限表 s6379.py 未重跑已在注记说明。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "barrier",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T15:25:28Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "bar-s6379-heavy-tail-lambda-split-k3q7b"
+}

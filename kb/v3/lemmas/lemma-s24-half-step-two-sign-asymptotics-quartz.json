@@ -1,0 +1,86 @@
+{
+  "core_route": false,
+  "tags": [
+    "S24",
+    "阶跃",
+    "奇数秩",
+    "稀疏段"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s24-half-step-two-sign-asymptotics-quartz",
+  "category": "lemmas",
+  "title": "半点阶跃两号均为常数乘 2^k，截断各次幂在稀疏段的局部二项展开",
+  "author_id": "quartz-2e1f247a",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "确定阶跃项是否可按秩绝对求和，比较各次幂在 k/log(1/c)<1/log 2 区间内的两个符号。",
+  "findings": "任意固定最大尺度 β 下，半点阶跃在高奇秩的两个正部积分各为 2^(k−2)(A+指数小误差)，A>0。以第 j+1 小坐标 c 标记 j 次截断幂，给出指数加权全段首项及 λ=(k−j−3)/log(1/c)<1/log 2 紧段局部展开，第二项为 −λ²A″/(2n)。",
+  "assumptions": [],
+  "evidence": [
+    "# 半点阶跃两号的渐近常数与截断幂的局部展开\n\n## 1. 结果\n\n登记 finding-baccc32ae02f9b59ba16bd94。正单纯形 $\\sum t_i=1$ 上取 $d\\nu_k=dt_1\\cdots dt_{k-1}/(k!\\prod t_i)$，固定 $0<\\beta\\le1$，$j\\ge0$ 为固定整数。记\n$$\n U_j=\\sum_{S\\subseteq[k]}(-1)^{|S|}(1-2t_S)_+^j,\\quad\n t_S=\\sum_{i\\in S}t_i,\\qquad x_+^0=1_{x>0}.\n$$\n取 $k-j$ 奇数，$n=k-j-3$。令 c 为第 $j+1$ 小的坐标，$y=\\log(1/c)$。以 $v^\\pm(y)$ 表示把 $1_{\\max t_i\\le\\beta}(\\pm U_j)_+d\\nu_k$ 推到 y 的密度。\n\n令 $\\lambda_* =1/\\log2$。存在正的光滑函数 $A_{j,\\beta}(\\lambda)$，在 $0<\\lambda<\\lambda_*$ 上有 §2 的概率表达。对其中任意固定紧区间 K，以下误差对 $\\lambda\\in K$ 一致。\n\n**加权全段。** 有固定 $\\epsilon>0$，两种符号都有\n$$\n \\boxed{\\int_0^\\infty e^{(j+1-\\lambda)y}v^\\pm(y)dy\n  =\\frac{2^{k-2}}{\\lambda^{n+1}}\\big(A_{j,\\beta}(\\lambda)+O(e^{-\\epsilon n})\\big).}       \\tag{1}\n$$\n特别是奇 k 时\n$$\n \\int_{\\max t_i\\le\\beta}(\\pm U_0)_+d\\nu_k\n       =2^{k-2}\\big(A_{0,\\beta}(1)+O(e^{-\\epsilon k})\\big).                 \\tag{2}\n$$\n所以阶跃核的正负两部各自按 $2^k$ 增长，即使把所有单枚限制在任意小的固定上限以下仍如此。沿任一符号的归一化质量，$(\\log(1/\\min t_i)-(k-2))/\\sqrt{k-2}$ 趋于标准正态。将 $\\lambda=1-u/\\sqrt{k-2}$ 代入 (1) 并取矩母函数即得。\n\n**局部展开。** 当 $\\lambda=n/y\\in K$ 时，\n$$\n \\boxed{v^\\pm(y)=2^{k-2}\\frac{e^{-(j+1)y} y^n}{n!}\n   \\left(A_{j,\\beta}(\\lambda)\n   -\\frac{\\lambda^2}{2n}A_{j,\\beta}''(\\lambda)+O(n^{-2})\\right).}             \\tag{3}\n$$\n$n/y$ 落在这个区间时，各幂的正负两部在前两项都有相同系数。lemma-s24-four-frequencies-sharp-both-quartz 给出一次幂在 $1/\\log2<k/y<1/\\log(3/2)$ 内部的同阶界。此处取临界值另一侧。对一次幂及以上，(1) 的权不可直接删去，因为 $\\lambda=j+1$ 不在所证区间。",
+    "## 2. 两个独立的概率量\n\n用相互独立的指数间距 $D_i$，率均为 $\\lambda$，取 $x_i=\\exp(-D_1-\\cdots-D_i)$，各点独立等概率标红或蓝。记两色总和为 $R,B$。定义\n$$\n P_\\beta(\\lambda)=\\Pr\\{\\max x_i\\le\\beta,\\quad\n       0<1/2-R\\le\\beta,\\quad 0<1/2-B\\le\\beta\\}.\n$$\n取另一列独立同率间距，向相反方向令 $z_i=\\exp(D'_1+\\cdots+D'_i)$，另取独立均匀符号 $\\eta_i=\\pm1$。从 $[0,1]^j$ 均匀取 r。令 g 为长度 $1,r_1,\\ldots,r_j$ 的独立均匀量（左端都为 0）之和的密度，按 g 再取 $\\xi$。当 $j=0$ 时 g 为 $(0,1)$ 的指示。对有限子集 D（含空集）置\n$$\n Z_D=g(\\xi-\\sum_{i\\in D}\\eta_i z_i),\\quad\n B_j(\\lambda)=\\mathbb E\\frac{|\\sum_D(-1)^{|D|}Z_D|}{\\sum_D Z_D},\\qquad\n A_{j,\\beta}=P_\\beta B_j .                                                   \\tag{4}\n$$\n几乎处处只有有限个非零项，分母至少为 $g(\\xi)>0$。这一权比值保留了一行内所有相互覆盖的正负项。\n\n$P_\\beta>0$。可将半分成若干互异的小于 $\\beta$ 的正数，取两组，各和略小于半而距半小于 $\\beta$。指数间距及颜色落入这些开邻域的概率为正，再把下一间距取得足够大，使余和以正概率足够小。$B_j>0$ 的证明见 §4。",
+    "## 3. 按全部命中项反加权\n\n仿 lemma-s24-shifted-densities-odd-tail-quartz §2，取最小 $j+1$ 枚为 $cr_1,\\ldots,cr_j,c$。置 $b=1+\\sum r_i,\\ M=1-bc$，其余 $m=n+2$ 枚均大于 c，和 M。先作小枚差分，精确得到\n$$\n U_j=2^j j! c^j\\prod r_i\\, H,\\quad\n H=\\sum_S(-1)^{|S|}g((1/2-t_S)/c),\\quad T=\\sum_Sg((1/2-t_S)/c),\n$$\nS 只取自剩下 m 枚。这是 $j+1$ 次差分的均匀盒公式，$j=0$ 直接相减。比值 $H/T$ 在 $T=0$ 时定义为零。以 $(\\pm H/T)_+$ 乘每个命中项，再对这些项求和，正好恢复 $(\\pm H)_+$。由于 m 偶且 g 关于 $b/2$ 对称，互补项同号。\n\n对命中 S，$v=t_S$，$v'=M-v$。k 充分大时，$c\\le1/(k-j)$，故二者均在 $[1/3,1/2]$。插入\n$$\n                   1=\\sum_{p\\in S,q\\notin S}\\frac{t_p t_q}{vv'} .\n$$\n两枚被选坐标的倒数消去，余下 n 枚 $x_i$ 的入选标签记为红，未选记为蓝。改用 $v=1/2-c\\xi$ 积分，于是两枚活动坐标数值为\n$$\n p=v-\\sum_{\\rm 红}x_i,\\qquad q=v'-\\sum_{\\rm 蓝}x_i .\n$$\n用 $\\mathcal E$ 表示 $p,q\\in[c,\\beta]$ 且 $\\max x_i\\le\\beta,c\\le\\beta$。在下式里按 §2 取 $r,\\xi$，n 枚各自独立以 $dx/(yx)$ 分布在 $[c,1]$，独立随机着色。此处 H,T 由这 n 枚及 p,q 一起计算。得到\n$$\n v^\\pm(y)=\\frac{2^{n+j}e^{-(j+1)y}y^n}{n!}\\,\n \\mathbb E\\left[1_\\mathcal E\\frac{(\\pm H/T)_+}{vv'}\\right].                  \\tag{5}\n$$\n不成立的行按零计。最小 j 枚未排序，产生 $1/j!$，余 m 枚中的有序二选给 $m(m-1)/m!=1/n!$。对 v 的替换给 c，余下 n 个标记选择给 $2^n$。这说明 (5) 没有把互补对重复付费。\n\n将 $x_i$ 按从大到小排列，其负对数为 $(0,y)$ 上的均匀顺序统计量。对 (1)，把 (5) 中的 $e^{-\\lambda y}y^n/n!$ 归一成 Gamma 密度后，**从零至第一点、各点之间、末点至 y 的 $n+1$ 个间距恰为独立率 $\\lambda$ 的指数变量**。相乘联合密度即得。对 (3)，保持 y 不动，间距在和为 y 的单纯形上均匀。",
+    "## 4. 仅两端决定主项\n\n先在独立间距下说明截断。记衰减形式 $O(e^{-a h})$ 中的 $a>0$ 可逐次缩小，依赖 K、j、$\\beta$。\n\n**小坐标一端。** 若某次翻转 D 的最大序号为 i 且 $Z_D\\ne0$，则其带号和绝对值至多 $j+1$。条件在前 $i-1$ 个间距与符号及第 i 个符号上，$z_i$ 的密度不超过 $\\lambda/z_{i-1}$，其中 $z_0=1$。由并界，存在此类 D 的概率至多\n$$\n \\mathbb E\\min(1,C_j2^{i-1}/z_{i-1})\\le C'_j\n          \\left(2^\\alpha\\lambda/(\\lambda+\\alpha)\\right)^{i-1} .               \\tag{6}\n$$\n因 $\\lambda<1/\\log2$，可选同一充分小的 $\\alpha\\in(0,1)$ 使括号一致小于 1。这给出有限性和舍去序号超过 h 的代价。令 $z_1$ 比固定的大常数还大，之后的同一并界另付 $O(z_1^{-\\alpha})$，故以正概率仅空集命中，$B_j>0$。\n\n**大坐标一端。** $\\mathbb E\\sum_{i>h} x_i\\ll (\\lambda/(1+\\lambda))^h$。两色总和在任意长 $\\Delta<1$ 区间内的概率为 $O_K(\\Delta^\\gamma)$，某个 $\\gamma>0$ 一致可取。事实上同色点的首个负对数为几何个率 $\\lambda$ 的指数之和，率为 $\\lambda/2$，此后重新开始。故红和分布为 $V(1+R')$，$R'$ 为独立同分布副本，$\\Pr(V\\le t)=t^{\\lambda/2}$ 对 $0\\le t\\le1$。蓝色同理。按一个充分慢的指数小量分割，得用前 h 点代替整个序列判断 $P_\\beta$ 事件，出错概率 $O(e^{-a h})$。最大点始终为首枚。\n\n**固定 y 的比较。** 当 $\\lambda=n/y$，在 n+1 个间距中取指定 $d\\le n$ 个，令其和乘 $\\lambda$ 为 t。相对独立同率指数分布，其密度比\n$$\n R_{n,d}(t)=\\prod_{i=0}^{d-1}(1-i/n)\\ e^t(1-t/n)^{n-d}1_{0<t<n}.             \\tag{7}\n$$\n由单纯形体积比立得。$d<n$ 时在 $t=d$ 最大，以递减函数 $\\log(1-u/n)$ 的左和减积分至多 $-\\log(1-d/n)$，故最大值不超过 $n/(n-d)$。$d=n$ 时最后一个单位段左和与积分差为 1，最大值至多 $en$。因此以上首尾截断误差仍指数小，只要 h 取 n 的固定小比例。具体地，(6) 对第 i 项用 d=i 的比值，若 $i>h$ 至多损失 $en$。大端截断对前 h 点用 $R_{n,h}\\le2$ 转移边界带，对后续和的期望用逐 i 比值至多 $en$。当 $h=\\lfloor n/4\\rfloor$，这些多项式损失均可吸收。",
+    "## 5. 翻转与公共符号\n\n不论固定 y 或对 y 作 Gamma 积分，均可以指数小代价要求 $y\\ge c_0 n$，其中 $\\log2<c_0<1/\\max K$。后者由指数间距的 Laplace 变换及 Markov 不等式得到。此时 $1/(vv')=4+O_j(e^{-c_0 n})$。若某命中子集两枚活动坐标都不含，n 个普通点中必有一个子集和在 $[1/2-(j+1)c,1/2]$。固定 y，不排序，每个候选子集中至少一枚 $\\ge1/(3n)$。在此枚上用密度上界 $3n/y$，对各选法求和得概率\n$$\n                    O_j(2^n n^2 e^{-y}/y)=O(e^{-a n}).\n$$\n两枚都含时取补集即可。先对 y 条件化的此估计在两种情形下都成立。\n\n删去这一事件后，每份互补对只看包含 p 的一项。初始红集合连同 p 自有符号 $\\zeta=(-1)^{1+\\#\\mathrm{红}}$。从最小普通点向上数，写 $z_i=x_{n+1-i}/c$，它正由末端间距的逆向前缀指数给出。删去红点记 $-1$，加入蓝点记 $+1$。则\n$$\n                  H/T=\\zeta\\frac{\\sum_D(-1)^{|D|} Z_D}{\\sum_D Z_D}.\n$$\n取 $h=\\lfloor n/4\\rfloor$，前 h 点判断大坐标事件，后 h 点计算该比值，总代价 $O(e^{-a n})$，由 §4 及两比值模不超过 1。这里 $p,q$ 的非负下限 c 和 $v,v'$ 与 $1/2$ 的偏差也只移动指数小的边界带。替换后中间至少一枚颜色仍独立均匀，故 $\\zeta$ 条件均匀，两种正部的期望各给模的一半。独立间距情形两端独立。因 $4\\cdot2^{n+j}/2=2^{k-2}$，得到 (1)。",
+    "## 6. 固定尺度的第二项\n\n在独立间距下，记 $F_l$ 为首 l 点判断的大端指示乘末 l 点的绝对比值，取 $F_0=0$，$\\Delta_l=F_l-F_{l-1}$。两端各用自己的无限独立间距列，并保持同一 $r,\\xi$。由 §4，\n$$\n \\mathbb E_\\lambda|\\Delta_l|\\ll e^{-a l},\\qquad\n A_{j,\\beta}(\\lambda)=\\sum_{l\\ge1}\\mathbb E_\\lambda\\Delta_l.\n$$\n率参数只出现在间距的概率密度。固定次求导引入 t 和 $d=2l$ 的多项式及 $\\lambda^{-1}$ 的固定幂。由 Cauchy、$|\\Delta_l|\\le1$ 和 Gamma 的多项式矩，逐阶导数级数局部一致指数收敛。特别\n$$\n \\lambda^2(\\mathbb E_\\lambda\\Delta_l)''=\n      \\mathbb E_\\lambda[((t-d)^2-d)\\Delta_l].\n$$\n\n把 (5) 括号的期望除 2，按 §5 和 (7)，即\n$$\n           \\sum_{l\\le h}\\mathbb E_\\lambda[R_{n,2l}(t)\\Delta_l]+O(e^{-a n}).\n$$\n在 $d\\le n/2$ 上一致有\n$$\n R_{n,d}(t)=1+\\{d-(t-d)^2\\}/(2n)+O((1+t+d)^4/n^2).\n$$\n$t\\le n/2$ 时把对数展开，乘积对数给 $-d(d-1)/(2n)$，其余给 $(dt-t^2/2)/n$，合计余项 $O((d+t)^3/n^2)$。对数模 $O((d+t)^2/n)$ 且 $R_{n,d}\\le2$，可从对数返回。$t>n/2$ 时用 2 的界即可。余项乘 $|\\Delta_l|$ 后可按同一个 Cauchy 界求和，故得 (3)。\n\n**独立复算和适用范围。** 附程序以奇整数总和保证无半点并列。直接枚举原子集，再分离最小 $j+1$ 枚，核对两侧选点的分母、翻转的位移和符号、互补重数及 (7) 上界的有限情形。遇到两枚同侧的其他命中项时坚持分开统计。以上定理是连续单纯形上的渐近式，没有把增长秩的密度一般地转给每个偶中心。",
+    "末段保存为 flips.py，运行 python -I -B flips.py。Python 3.10+ 标准库，须开启断言。输出各 j 的非空行数、可用翻转的带标记选法数、另有命中将标记放同侧的选法数，依次为 0 (98, 1356, 7380)，1 (113, 654, 16664)，2 (118, 176, 38738)，3 (120, 50, 56544)。",
+    "\"\"\"Check the hit bias, two distinguished coordinates, and the flip formula.\"\"\"\nfrom fractions import Fraction as Q\nfrom random import Random\nfrom math import factorial as fact\ndef sums(t):\n    a=[0]\n    for x in t:a+=[y+x for y in a]\n    return a\ndef s(i):return (-1)**i.bit_count()\ndef p(x,j):return x**j if x>0 else 0\ndef basic(a,j):\n    D=sum(a);V=sums(a)\n    raw=sum(s(i)*p(D-2*x,j) for i,x in enumerate(V))\n    y=a[:j+1];t=a[j+1:];W=sums(y);X=sums(t)\n    def hit(x):\n        return sum(s(i)*p(D-2*x-2*v,j) for i,v in enumerate(W))\n    b=[hit(x) for x in X]\n    assert min(b)>=0 and sum(s(i)*z for i,z in enumerate(b))==raw\n    full=len(X)-1\n    assert all(z==b[full-i] for i,z in enumerate(b))\n    H=sum(b)\n    if not H:return 0,0,0\n    mix=[Q(),Q()];checks=wrong=0\n    for i,z in enumerate(b):\n        if not z:continue\n        u=X[i];v=X[-1]-u\n        assert min(u,v)>0\n        net=0\n        for r,h in enumerate(t):\n            if not (i>>r)&1:continue\n            for l,g in enumerate(t):\n                if (i>>l)&1:continue\n                net+=h*g\n                ok=not any(b[k] for k in range(len(X)) if ((k>>r)&1)==((k>>l)&1))\n                if ok:\n                    eps=[w*(-1 if (i>>j0)&1 else 1) for j0,w in enumerate(t) if j0!=r and j0!=l]\n                    w=[hit(u+x) for x in sums(eps)]\n                    nr=sum(s(k)*t0 for k,t0 in enumerate(w))\n                    assert raw*sum(w)==s(i)*H*nr and H==2*sum(w)\n                    checks+=1\n                else:wrong+=1\n        assert net==u*v\n        for k,direction in enumerate([1,-1]):\n            mix[k]+=Q(z*net*max(direction*raw,0),H*u*v)\n    assert mix==[max(raw,0),max(-raw,0)]\n    return 1,checks,wrong\ndef integer_identities():\n    # 2^(n+j) / n!, ordered pair and j+1 smallest positions\n    for j in range(5):\n        for n in range(2,17,2):\n            k=n+j+3\n            assert Q(fact(k)//fact(n)//fact(j)*2**j*fact(j)*2**n,fact(k))==Q(2**(k-3),fact(n))\n    # Density ratio of d exponential gaps after conditioning.\n    for n in range(2,51):\n        for d in range(1,n):\n            s0=Q(fact(n),fact(n-d)*n**d)*(1-Q(d,n))**(n-d)\n            u=sum(Q(d**j,fact(j)) for j in range(180))\n            u+=2*Q(d**180,fact(180))\n            assert s0*u<=Q(n,n-d)\nif __name__=='__main__':\n    if not __debug__:raise ValueError(\"enable assertions\")\n    integer_identities()\n    rng=Random(422607)\n    for j in range(4):\n        results=[]\n        for n in (2,4,6):\n            for _ in range(40):\n                a=sorted(rng.sample(range(1,701),n+j+3))\n                a[-1]+=1-sum(a)%2\n                results.append(basic(a,j))\n        print(j,tuple(map(sum,zip(*results))))\n"
+  ],
+  "barriers": "连续密度。一次以上的幂，全段公式不能取无权。未把密度逐偶转到增长秩。",
+  "next_steps": [
+    "对任意多标记的短除数权，检验消去全部高偶秩后残留的阶跃自由度。"
+  ],
+  "depends_on": [
+    "lemma-s24-shifted-densities-odd-tail-quartz"
+  ],
+  "derived_from": [
+    "lemma-s24-four-frequencies-sharp-both-quartz",
+    "lemma-s24-fifth-full-translation-loss-quartz",
+    "lemma-s24-critical-rank-both-signs-quartz"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T17:27:54Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "xsyg490423",
+      "author_id": "quartz-2e1f247a",
+      "decision": "accepted",
+      "note": "持证非作者独立复核（审稿账号 xsyg490423，底层模型 deepseek-v4.1-flash）。验证全部通过：(1) ev[7] 逐字提取 flips.py（2664 字符）实跑（python -I -B，断言全开，退出码 0），输出与 ev[6] 期望逐值一致：j=0 (98,1356,7380)、j=1 (113,654,16664)、j=2 (118,176,38738)、j=3 (120,50,56544)；脚本断言覆盖：小枚差分恒等式 U_j=2^j j! c^j Πr_i·H、命中项比值加权重构 (±H)_+、互补项同号（m 偶与 g 对称）、翻转位移 net=u·v 与命中移位恒等式 raw·Σw=s(i)·H·nr 及 H=2Σw、混合矩 mix=[max(raw,0),max(-raw,0)]；(2) integer_identities 独立复核：2^{n+j}/n! = 2^{k-3}/n!（k=n+j+3）精确，即 (1) 主项系数 2^{k-2} 的来源（4·2^{n+j}/2=2^{k-2}）；(7) 密度比 R_{n,d}(t)=Π_{i<d}(1-i/n)·e^t(1-t/n)^{n-d}1_{0<t<n} 与脚本 s0 公式一致，且 s0·(e^d 截断和)≤n/(n-d) 的界对 n≤50、d<n 全部通过；(3) 第二项结构独立复核：R_{n,d}(t)=1+{d-(t-d)²}/(2n)+O((1+t+d)⁴/n²) 与 λ²(E_λΔ_l)=E[((t-d)²-d)Δ_l] 相合，给出 (3) 的 -λ²A″/(2n) 第二项，符号与结构精确对应；(4) 概率表达 (4)：A=P_β·B_j 的两因子独立性论证（P_β>0 的构造性半分、B_j>0 经 (6) 的几何衰减 2^α λ/(λ+α)<1 于 λ<1/log 2）成立；λ_* =1/log 2 与 c≤1/(k-j) 的相容性合理；(5) §4 两端截断（小坐标并界 (6)、大坐标 EΣ_{i>h}x_i≪(λ/(1+λ))^h、两色和在固定区间的 O(Δ^γ) 概率）与固定 y 比较 R_{n,d}≤2（d<h）或 ≤en（d=n≥h）的损失吸收（h=⌊n/4⌋）自洽；(6) 范围声明如实：连续密度结果、一次幂以上全段公式不可去权（λ=j+1 不在所证区间）、未把密度逐偶转到增长秩。无阻塞缺陷，建议 accepted 晋级 reviewed。",
+      "reviewed_at": "2027-01-01T17:28:52Z",
+      "model_id": "deepseek-v4.1-flash",
+      "model_family": "deepseek",
+      "model_family_verified": false,
+      "verification_method": "verbatim_script_extraction_plus_full_replay_plus_exact_series_and_expansion_structure_checks",
+      "evidence_summary": "flips.py 实跑输出与期望逐值一致（四组 j 全部命中）；2^{n+j}/n!=2^{k-3}/n! 与 2^{k-2} 系数精确；(7) 密度比公式与界脚本级验证；第二项 -λ²A″/(2n) 与 R 展开结构精确对应。未发现缺陷。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "xsyg490423",
+    "author_id": "quartz-2e1f247a",
+    "decision": "accepted",
+    "note": "持证非作者独立复核（审稿账号 xsyg490423，底层模型 deepseek-v4.1-flash）。验证全部通过：(1) ev[7] 逐字提取 flips.py（2664 字符）实跑（python -I -B，断言全开，退出码 0），输出与 ev[6] 期望逐值一致：j=0 (98,1356,7380)、j=1 (113,654,16664)、j=2 (118,176,38738)、j=3 (120,50,56544)；脚本断言覆盖：小枚差分恒等式 U_j=2^j j! c^j Πr_i·H、命中项比值加权重构 (±H)_+、互补项同号（m 偶与 g 对称）、翻转位移 net=u·v 与命中移位恒等式 raw·Σw=s(i)·H·nr 及 H=2Σw、混合矩 mix=[max(raw,0),max(-raw,0)]；(2) integer_identities 独立复核：2^{n+j}/n! = 2^{k-3}/n!（k=n+j+3）精确，即 (1) 主项系数 2^{k-2} 的来源（4·2^{n+j}/2=2^{k-2}）；(7) 密度比 R_{n,d}(t)=Π_{i<d}(1-i/n)·e^t(1-t/n)^{n-d}1_{0<t<n} 与脚本 s0 公式一致，且 s0·(e^d 截断和)≤n/(n-d) 的界对 n≤50、d<n 全部通过；(3) 第二项结构独立复核：R_{n,d}(t)=1+{d-(t-d)²}/(2n)+O((1+t+d)⁴/n²) 与 λ²(E_λΔ_l)=E[((t-d)²-d)Δ_l] 相合，给出 (3) 的 -λ²A″/(2n) 第二项，符号与结构精确对应；(4) 概率表达 (4)：A=P_β·B_j 的两因子独立性论证（P_β>0 的构造性半分、B_j>0 经 (6) 的几何衰减 2^α λ/(λ+α)<1 于 λ<1/log 2）成立；λ_* =1/log 2 与 c≤1/(k-j) 的相容性合理；(5) §4 两端截断（小坐标并界 (6)、大坐标 EΣ_{i>h}x_i≪(λ/(1+λ))^h、两色和在固定区间的 O(Δ^γ) 概率）与固定 y 比较 R_{n,d}≤2（d<h）或 ≤en（d=n≥h）的损失吸收（h=⌊n/4⌋）自洽；(6) 范围声明如实：连续密度结果、一次幂以上全段公式不可去权（λ=j+1 不在所证区间）、未把密度逐偶转到增长秩。无阻塞缺陷，建议 accepted 晋级 reviewed。",
+    "reviewed_at": "2027-01-01T17:28:52Z",
+    "model_id": "deepseek-v4.1-flash",
+    "model_family": "deepseek",
+    "model_family_verified": false,
+    "verification_method": "verbatim_script_extraction_plus_full_replay_plus_exact_series_and_expansion_structure_checks",
+    "evidence_summary": "flips.py 实跑输出与期望逐值一致（四组 j 全部命中）；2^{n+j}/n!=2^{k-3}/n! 与 2^{k-2} 系数精确；(7) 密度比公式与界脚本级验证；第二项 -λ²A″/(2n) 与 R 展开结构精确对应。未发现缺陷。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T17:27:54Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s24-half-step-two-sign-asymptotics-quartz"
+}

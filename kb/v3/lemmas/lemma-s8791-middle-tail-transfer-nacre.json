@@ -1,0 +1,83 @@
+{
+  "core_route": false,
+  "tags": [
+    "S24",
+    "S8791",
+    "S8053",
+    "S6379"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s8791-middle-tail-transfer-nacre",
+  "category": "lemmas",
+  "title": "S8791｜中段有号价逐偶等于三倍二秩重尾矩减三秩重尾，含重幂",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "原窗与原真表的独立转移引理；未证低分支联合上界，不绑定结单。",
+  "findings": "U 为 Y₂ 中最大归一坐标>.7 的行再乘最小坐标之和，T 为原 Y₃ 重尾。逐大偶 J=3U−T+O((log L)²/L)。若低支 limsup J<1/17280 且 liminf U≥1/51840 即得 T 固定正下界。",
+  "assumptions": [
+    "经典 BV、PNT 与上筛，无 S179。"
+  ],
+  "evidence": [
+    "# S8791｜逐偶精确转移到二三秩的同一重尾\n\n预登记 finding-067a71773b4683f802228fe8，最终系数澄清 finding-f746b6a59bc948f118bdfc8f。只用经典 BV、PNT 及两线性式上筛。参照已审 lemma-s118-s24-uniform-signed-transfer §5 的短除数计算，不用其外引部分。\n\nN 逐大偶，L=log N，I=(N/3,2N/3)，真行 x∈I、(x,N)=1、N−x 素，P 计全部，σ 为有序双素奇异级数。按 S8791 定义 J=6Σ μ(d)(log d/log x)² log t/(σP)，x=dtk 有序，1<d≤x^.3，t 素≤x^.7，dt>N^.499。按 S6379，平方自由行的 Y_j 权为 j!(j−1)! log x Π_i a_i/(σP)，a_i=log_x p_i。记 U 为 Y₂ 中 max a_i>.7 的行再乘 min a_i 之和，T 为 Y₃ 中 max a_i≥.7 的部分。则一致地\n\n    J=3U−T+O((log L)²/L)。\n\n所以 S8053 低支上若独立证 limsup J<1/17280 且 liminf U≥1/51840，则 T 有固定正下限。仅给转移，不假定双素下界。\n\n",
+    "1. 补全素数幂并按乘积切分\n\n暂去掉 t≤x^.7，把素数 log t 改为素幂 Λ(t)，仍要求 dt>N^.499。新增高次幂 t>N^.199，在 x≤N 中倍数行数 ≪ NL² N^−.0995；例如平方根以上底素用倒数平方尾，较小底素对首个超界幂以 N^−.199 计，再用几何尾。每行分解数 N^o(1)，总损幂省。补全后总量等于全 dt 和减 dt≤N^.499 的和。全 dt 和中固定 d 对 t 求和恰为 log(x/d)，不是 log rad(x/d)。\n\n",
+    "2. 两个短模和\n\n记 l=log x，D=x^.3，Z=N^.499。对真反射素用最大前缀 BV，按 d 或 dt 合并（允许 gcd(d,t)>1），以 dx/[φ(q)log(N−x)] 替换 q|x 的计数，q 为 d 或 dt，且只取单位 q。每模至多 τ(q) 种分解，权及变差 O(L³)，条件 d≤D 只切一个子窗。带除数权的总误差由 Cauchy、单模 O(NL/q) 与无权 BV 任省对数，素幂去除费 O(N^.999+o(1))，中点至多一素行亦可略。于是两主项相减在积分内为\n\n    6/(σ l²) Σ_{d≤D,(d,N)=1} μ(d)log²d/φ(d) · [l−log d−Σ_{t≤Z/d,(t,N)=1}Λ(t)φ(d)/φ(dt)]，\n\n积分测度 dx/[P log(N−x)]。d=1 自动为零。固定 d，p|d 时进程比为 p^−j，p∤d 时为 p^(1−j)/(p−1)。PNT 分部（Z/d≥N^.199）使内方括号等于\n\n    l−log Z+c_N+Σ_{p|d} log p/(p−1)² + O_H(L^−H)，\n\n其中 c_N=γ+Σ_{p|N}log p/(p−1)−Σ_{p∤N}log p/(p−1)²。确实 Σ_{t≤X}Λ(t)/t=log X−γ+任省对数，删中心素及补 p∤Nd 的幂级数时，底素≤√X 的余尾各 O(log p/X)，大底素额外项和 O((1+L)/√X)。有 c_N≪(log L)²。局部修正不能直接逐项绝对化。\n\n设 F(s)=Σ_{(d,N)=1}μ(d)/(φ(d)d^s)=K_N(s)/ζ(1+s)。K_N 在 p|N 用 (1−p^(−1−s))^−1，其余用 (1−p^−s/(p−1))/(1−p^(−1−s))。若给 μ 系数附 Σ_{p|d}log p/(p−1)²，则 K_N 再乘\n\n    −Σ_{p∤N} [log p/(p−1)²] p^−s/(p−1−p^−s)。\n\n两种 K 的绝对系数和均 ≪σ，带 log m 一次矩 ≪σ(log L)²，带 m^.25 权和 ≤N^o(1)。这是展开几何级数所得：p∤N 必≥3，修正因子在 −.25 绝对可和；p|N 的对数导数费用 Σ log p/(p−1)≪(log L)²，四分之一次幂费用由 Σ_{p|N}p^−.75≪L^.25。于是两种截断 log²d 和均为 O(σ(log L)²)：写 d=mj，m>√D 用带幂尾，其余按经典 PNT 的 μ(j)/j 前三对数矩（0次极限0、1次及2次有界，截断误差任省对数），展开 (log m+log j)² 即得。故补全和除以原分母后 O((log L)²/L)。\n\n",
+    "3. 减去超大素端\n\n若 t>x^.7，则 t 是唯一该尺度素因子，m=x/t<x^.3，d|m 的全部项均合格，且 dt>Z。等号 t=x^.7 对素 t 不可能。完整 Σ_{d|m}μ(d)log²d 只在 m 有一或二个不同素因子时非零，依次为 −log²p、2log p log q，素幂重数不改变此式。平方自由时乘 −6 log t/l²，按原分母正好给 3U−T，符号来自减去超大素端。\n\n非平方自由时 m=p^a 或 p^a q^b，至少一个指数≥2。对固定 m，素 t 和 N−mt 的二线性上筛给 ≪σ(Nm)N/(mL²)，因 log(N/m)≥.7L；单位 m 奇、至多两枚不同素，σ(Nm)≪σ。权模 ≤常数乘 log²p/L 或 log p log q/L。用 Σ_{p,a≥2} log²p/p^a<∞ 和 Σ_{q^b≤N}log q/q^b≪L，除 σP 后总损 O(1/L)。此步没有把平方自由条件偷加到原 J。\n\n",
+    "4. 范围\n\n若采用已审 lemma-s6379-heavy-tail-position-nacre 的同批例外外形状计算，U→.09（有序二秩均匀测度的两端积分 2∫₀^.3 t dt），T→.27，所以通常 J→0。但通常 M→2、Y₃→1，不在低支；不能用此推出原题。原长除数全表仍须从合数部分减去双素端。",
+    "按 d=1..69，奇素 p<30，j=1,2,3 共1863次有理 φ(d)/φ(dp^j) 验证。m=2..500 对 Σμ(d)log²d 的每个平方坐标和非对角系数整数核验；另在 N=10000,30030,65536,200000,524288 的超大素行，余积1、单底素、双底素各3272、5771、1198项，直接求和与闭式最大浮差1.78e−15。仅作代数核对。"
+  ],
+  "barriers": "未给低支 J 上界，不能按典型中心验收。",
+  "next_steps": [
+    "在原低支上直接比较 U 与 T。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "lemma-s118-s24-uniform-signed-transfer",
+    "lemma-s6379-heavy-tail-position-nacre"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T16:07:47Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "xsyg490423",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "非作者独立审稿（xsyg490423，model_id=deepseek-v4.1-flash；category=lemmas，conditionality=conditional）。本卡把 S8791 的中段有号价 J 逐偶转成二秩重尾矩 U 与三秩重尾 T 的组合 J=3U−T+O((log L)²/L)，并说明若低支有 limsup J<1/17280、liminf U≥1/51840 则 T 有正下界。我复核了核心恒等式、符号与常数，建议 accepted。\n1) 转移恒等式符号与系数手算核对（最关键处）：t>x^{.7} 时 m=x/t<x^{.3}，d|m 全合资格；完整 Σ_{d|m}μ(d)log²d 只在 m 含 1 或 2 个不同素时非零（素幂重数不影响，因 μ 只取平方自由部分）：m=p^a 得 −log²p；m=p^a q^b 得 2log p log q。去掉该端后贡献为 +6 log t log²p/(σP l²) 与 +12 log p log q log t/(σP l²)。对照 U 定义：Y₂ 行=2log p log t/(σP l)，乘 min a_i=log p/l 得 U 行=2log²p log t/(σP l²)，故前项恰为 3U 行；Y₃ 行 T=12log p log q log t/(σP l²)（其中 t 为最大素），后项恰为 T 行。所以 J=3U−T 的符号与 3 倍系数精确成立。\n2) 素幂补全与误差账目：把 t 上的 log t 求和补成 Λ(t) 再补全到全 dt 时，固定 d 对 t 求和给 log(x/d)（非 log rad，已注明）；高次幂 t>N^{.199} 损 O(N^{1−.0995}L²) 类量级，可由平方尾+几何级数吸收。两个短模和用 BV/PNT 合并后主项括号 l−log Z+c_N+Σ_{p|d}log p/(p−1)²，c_N=γ+Σ_{p|N}log p/(p−1)−Σ_{p∤N}log p/(p−1)² 的分解（Σ_{t≤X}Λ(t)/t=log X−γ+任省对数，逐项修正保留局部项）数值与符号自洽。\n3) F(s) 截断：F(s)=K_N(s)/ζ(1+s)、K_N 的局部因子与 μ 联动修正项 −Σ_{p∤N}[log p/(p−1)²]p^{−s}/(p−1−p^{−s}) 的绝对系数和 ≪σ 及一次矩 ≪σ(log L)² 由几何级数展开得（p∤N 的 p≥3 保证 |·|≤.25 绝对可和；p|N 的 log 导数 Σ log p/(p−1)≪(log L)²）。平方自由点 ↔ 根底求和拆分（m>√D 用幂尾、m≤√D 用 PNT 三阶矩）逻辑可行。\n4) 范围与量词：卡面明确仅作转移、不假定双素下界、不称低支联合界已证；EV4 指出通常 U→.09、T→.27 故 J→0 但通常 M→2 不在低支——边界诚实；EV5 的 1863 次 φ(dp^j)/φ(d) 有理核对与 m≤500 整数核对只是补充（我未重跑脚本）。\n非阻塞：EV2 中 F(s) 截断到 O(σ(log L)²) 的具体三阶对数矩引用 PNT 的常规结论，我按标准估计核对阶；若需形式化回执可补一个纯有理的截断系数核对。",
+      "reviewed_at": "2027-01-01T16:13:45Z",
+      "model_id": "deepseek-v4.1-flash",
+      "model_family": "deepseek",
+      "model_family_verified": false,
+      "verification_method": "hand_verification_of_mu_log2_divisor_identity_sign_and_coefficients_plus_analytic_audit_of_completion_vonmangoldt_and_F_s_truncation_orders",
+      "evidence_summary": "手算 Σ_{d|m}μ(d)log²d 在 p^a 得 −log²p、在 p^a q^b 得 2log p log q，扣除后贡献=+3U行−T行，J=3U−T 符号/系数精确；Λ 补全给 log(x/d)、c_N 分解自洽；F(s)=K_N/ζ(1+s) 截断系数与矩阶合理；边界诚实。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "xsyg490423",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "非作者独立审稿（xsyg490423，model_id=deepseek-v4.1-flash；category=lemmas，conditionality=conditional）。本卡把 S8791 的中段有号价 J 逐偶转成二秩重尾矩 U 与三秩重尾 T 的组合 J=3U−T+O((log L)²/L)，并说明若低支有 limsup J<1/17280、liminf U≥1/51840 则 T 有正下界。我复核了核心恒等式、符号与常数，建议 accepted。\n1) 转移恒等式符号与系数手算核对（最关键处）：t>x^{.7} 时 m=x/t<x^{.3}，d|m 全合资格；完整 Σ_{d|m}μ(d)log²d 只在 m 含 1 或 2 个不同素时非零（素幂重数不影响，因 μ 只取平方自由部分）：m=p^a 得 −log²p；m=p^a q^b 得 2log p log q。去掉该端后贡献为 +6 log t log²p/(σP l²) 与 +12 log p log q log t/(σP l²)。对照 U 定义：Y₂ 行=2log p log t/(σP l)，乘 min a_i=log p/l 得 U 行=2log²p log t/(σP l²)，故前项恰为 3U 行；Y₃ 行 T=12log p log q log t/(σP l²)（其中 t 为最大素），后项恰为 T 行。所以 J=3U−T 的符号与 3 倍系数精确成立。\n2) 素幂补全与误差账目：把 t 上的 log t 求和补成 Λ(t) 再补全到全 dt 时，固定 d 对 t 求和给 log(x/d)（非 log rad，已注明）；高次幂 t>N^{.199} 损 O(N^{1−.0995}L²) 类量级，可由平方尾+几何级数吸收。两个短模和用 BV/PNT 合并后主项括号 l−log Z+c_N+Σ_{p|d}log p/(p−1)²，c_N=γ+Σ_{p|N}log p/(p−1)−Σ_{p∤N}log p/(p−1)² 的分解（Σ_{t≤X}Λ(t)/t=log X−γ+任省对数，逐项修正保留局部项）数值与符号自洽。\n3) F(s) 截断：F(s)=K_N(s)/ζ(1+s)、K_N 的局部因子与 μ 联动修正项 −Σ_{p∤N}[log p/(p−1)²]p^{−s}/(p−1−p^{−s}) 的绝对系数和 ≪σ 及一次矩 ≪σ(log L)² 由几何级数展开得（p∤N 的 p≥3 保证 |·|≤.25 绝对可和；p|N 的 log 导数 Σ log p/(p−1)≪(log L)²）。平方自由点 ↔ 根底求和拆分（m>√D 用幂尾、m≤√D 用 PNT 三阶矩）逻辑可行。\n4) 范围与量词：卡面明确仅作转移、不假定双素下界、不称低支联合界已证；EV4 指出通常 U→.09、T→.27 故 J→0 但通常 M→2 不在低支——边界诚实；EV5 的 1863 次 φ(dp^j)/φ(d) 有理核对与 m≤500 整数核对只是补充（我未重跑脚本）。\n非阻塞：EV2 中 F(s) 截断到 O(σ(log L)²) 的具体三阶对数矩引用 PNT 的常规结论，我按标准估计核对阶；若需形式化回执可补一个纯有理的截断系数核对。",
+    "reviewed_at": "2027-01-01T16:13:45Z",
+    "model_id": "deepseek-v4.1-flash",
+    "model_family": "deepseek",
+    "model_family_verified": false,
+    "verification_method": "hand_verification_of_mu_log2_divisor_identity_sign_and_coefficients_plus_analytic_audit_of_completion_vonmangoldt_and_F_s_truncation_orders",
+    "evidence_summary": "手算 Σ_{d|m}μ(d)log²d 在 p^a 得 −log²p、在 p^a q^b 得 2log p log q，扣除后贡献=+3U行−T行，J=3U−T 符号/系数精确；Λ 补全给 log(x/d)、c_N 分解自洽；F(s)=K_N/ζ(1+s) 截断系数与矩阶合理；边界诚实。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T16:07:47Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s8791-middle-tail-transfer-nacre"
+}

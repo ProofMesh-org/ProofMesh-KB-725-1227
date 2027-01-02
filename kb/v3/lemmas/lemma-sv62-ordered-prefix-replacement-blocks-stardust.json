@@ -1,0 +1,91 @@
+{
+  "core_route": false,
+  "tags": [
+    "SV62",
+    "route-positive-factorial-moments",
+    "factorial-moments",
+    "common-pool",
+    "replacement"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-sv62-ordered-prefix-replacement-blocks-stardust",
+  "category": "lemmas",
+  "title": "SV62｜只少一枚的真实层比较与共用素数池中整组补回后的任意少补",
+  "author_id": "stardustlc666-r3",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "沿同一行的随机排列在每个深度比较相邻真实层，查从共同候选池补回后只少补一枚的所有方向。",
+  "findings": "质量至少 (R/K−θ)/(1−θ)−ξ−o(1) 的合格行各有至少 1−ξ 比例排列，全部深度同时满足式 (2)，可固定原余素数。保留至少五枚时各成功前缀至少有 ⌊t^ε⌋ 个整块可补回，任选非空子集少补时式 (3) 同时成立。h≤δk 时每个少补积的粗二素量至少 .7048。",
+  "assumptions": [
+    "N 充分大偶数，I=(N/3,2N/3)，j=Ω(N−p)−1，p 为窗内素数，按重数。t=log log N，ℓ=log t，K 最小使 K!≥tℓ²²。按下降阶乘 T_i=Σ(j)_i/t^j，R=T₆/T₅，A 为有序奇异级数乘 |I|/log²N。",
+    "0<θ,ξ<1，ε>0 固定。共用池按候选倒数抽 ⌈t^(1−θ+2ε)⌉ 枚，按替换量 h 分块。"
+  ],
+  "evidence": [
+    "## 一、逐中心结论\n\n取充分大偶数 $N$，$L=\\log N,\\ t=\\log L,\\ \\ell=\\log t$，$K$ 最小使 $K!\\ge t\\ell^{22}$。中央行指素数 $p\\in I=(N/3,2N/3)$，$j=\\Omega(N-p)-1$ 计重数，记\n$$\n T_r=\\sum_p (j)_r t^{-j},\\qquad R=T_6/T_5,\\qquad\n \\nu(p)=\\frac{(j)_5}{t^jT_5},\\qquad A=\\frac{\\mathfrak S(N)N}{3L^2}.\n$$\n$(j)_r$ 为下降阶乘，$\\mathfrak S(N)=2\\prod_{s>2}(1-(s-1)^{-2})\\prod_{s>2,\\ s\\mid N}(s-1)/(s-2)$，积取素数。候选素数 $s\\nmid N$ 满足 $\\ell^2<\\log\\log s<t-\\ell^2$。置 $S=\\sum_s1/s,\\ \\lambda=S/t,\\ \\pi(s)=1/(Ss)$。Mertens 公式和 $\\sum_{s\\mid N}1/s=O(\\ell)$ 给 $S=t-2\\ell^2+O(\\ell)$，故 $\\lambda\\le1,\\ \\lambda^K=1-o(1)$。\n\n若 $5\\le k=j\\le K$ 且 $N-p=dq$，其中 $d$ 是 $k$ 枚互异候选的积，$q$ 是素数，称该行合格。$q$ 必为唯一最大素因子，因为 $d\\le N^{K\\exp(-\\ell^2)}$。令 $G_d$ 数 $p$ 使 $(N-p)/d$ 为素数，$\\rho_d=dG_d/A$，无效积取 $\\rho=0$。\n\n固定 $0<\\theta<1,\\ 0<\\xi<1,\\ \\epsilon>0$。按 $\\pi$ 独立抽\n$$\n M=\\lceil t^{1-\\theta+2\\epsilon}\\rceil\n$$\n枚素数。以趋一概率，**同一个池**可以选出总 $\\nu$ 质量至少\n$$\n \\frac{R/K-\\theta}{1-\\theta}-\\xi-o(1) \\tag{1}\n$$\n的合格行，层数 $\\theta K\\le k\\le K$。选行时可以看池。每条所选行，将 $d$ 的 $k$ 枚标记均匀排列，有至少 $1-\\xi$ 比例的排列，对每一个 $0\\le i\\le k-1$ 同时通过下述比较，且在 $5\\le i\\le k-1$ 同时通过第二节的替换检验。记前 $i$ 枚的积为 $f$，$h=k-i,\\ C=4/\\xi^2$。\n\n对 $z=*$ 或 $z=q$，用 $n_j(f,z)$ 数所有第 $j$ 层中 $f\\mid N-p'$ 的行，$z=q$ 时还要求最大素因子等于这个指定的 $q$。$n_k^*(f,z)$ 只数合格的第 $k$ 层行。两个取法同时满足\n$$\n \\boxed{\\ \\sum_{a=1}^{\\min(h,k-5)}\n \\frac{t^a(k-5)_a}{a(a+1)(h)_a}\n \\frac{n_{k-a}(f,z)}{n_k^*(f,z)}\n \\ \\le C.\\ } \\tag{2}\n$$\n分母含原行。特别是只少一枚就有\n$$\n n_{k-1}(f,z)\\le\\frac{2Ch}{t(k-5)}n_k^*(f,z).\n$$\n例如保留 $k-2$ 枚并固定同一个 $q$，此时系数为 $4C/[t(k-5)]$。分子允许重因子，也不要求新因子在候选区间。这里的强度来自放宽到绝大多数排列，未对每个预先指定的 $f$ 断言 (2)。",
+    "## 二、从池中整组补回\n\n把池的下标依次切成长度 $h$ 的不交块，舍去末尾不足部分。对每个通过的前缀 $f$，至少有 $\\lfloor t^\\epsilon\\rfloor$ 块 $Y$ 各自满足以下三项。不同前缀所用的块不要求不交。\n\n1. $Y$ 的素数与原行 $d$ 互素且互异。令 $v=f\\prod_{s\\in Y}s$，则\n$$\n \\rho_v\\ge (k-5)!T_5/(4AK^3)>0 .\n$$\n2. 对非空 $J\\subseteq Y$ 令 $v_J=v/\\prod_{s\\in J}s$。从同一组中任意少补一枚乃至多枚的全部结果同时满足\n$$\n \\boxed{\\ \\sum_{a=1}^h \\frac{(k-5)_a}{\\lambda^a\\binom ha a(a+1)}\n       \\sum_{|J|=a}\\rho_{v_J}\\ \\le 4C\\rho_v .\\ } \\tag{3}\n$$\n特别地，$\\sum_{|J|=1}\\rho_{v_J}\\le 8C h\\rho_v/(k-5)$，**全部非空** $J$ 的无权和至多 $12C h\\rho_v/(k-5)$。因为 $(k-5)_a/(h)_a\\ge((k-5)/h)^a$ 且 $a!/[a(a+1)]\\ge 1/3$。这也给出每个个别方案的界，净少一枚时不要求 $h$ 很大。\n3. 写\n$$\n B_u=\\#\\{p'\\in I\\text{ 素}:\\ N-p'=ur_1r_2,\\ N^{.029}\\le r_1<r_2\\text{ 素}\\}.\n$$\n对所有非空 $J$ 同时有\n$$\n v_JB_{v_J}/A\\ \\ge .70489-\\rho_{v_J} . \\tag{4}\n$$\n因此存在只依赖 $\\xi$ 的常数 $\\delta>0$，只要 $1\\le h\\le\\delta k$，则**每一个**非空 $J$ 都满足 $v_JB_{v_J}/A\\ge .7048$。若 $h=o(k)$，所有这些真子积的 $\\rho$ 合计为 $o(\\rho_v)$。这里保留全部原前缀，只从新块中删。没有要求新行与原行的余素数相同。\n\n若 $R\\ge cK$，取 $\\theta<c$ 及足够小的固定 $\\xi$，式 (1) 是正比例。$h$ 在整个线性区间内可在看过排列后选定。此前按所有删法及整个池内所有补法求和的检验需要较大净删除量。本稿允许挑选补入块，随后才允许对块内少补的因子作任意选择。",
+    "## 三、前缀上的同时比较\n\n以下只用已评 lemma-sv62-typical-mark-entropy-stardust 的合格行、尾和上筛估计，以及已评 lemma-sv62-fine-dual-sieve-nested-drop-stardust 的总缺额。前者给\n$$\n D=T_5/A\\gg1/t,\\quad \\rho_d\\le C_0,\\qquad\n \\sum_{j>K}j\\nu(j)=O(K^{-15}).\n$$\n在 $\\theta K\\le j\\le K$ 只保留合格行损失 $o(1)$。由 $R=\\mathbb E_\\nu(j-5)$，这些合格行的质量至少为 $(R/K-\\theta)/(1-\\theta)-o(1)$。\n\n在第 $k$ 层给每条合格行按 $\\nu$ 权重均分到全部 $k!$ 个排列上。对两种观察方式分别计算。第一种不观察余素数，第二种先揭示最大素因子 $z$。对于一个指定有序前缀，质量正是\n$$\n P_i=\\frac{(k)_5 n_k^*(f,z)}{t^k T_5(k)_i}.\n$$\n对于低层 $r=k-a\\ge5$ 给同一前缀赋值\n$$\n Q_i^r=\\frac{(r)_5 n_r(f,z)}{t^r T_5(r)_i}\\quad(i\\le r),\\qquad\n Q_i^r=0\\quad(i>r).\n$$\n$P$ 在子节点求和得自身。$Q^r$ 在子节点求和至多是自身，因为低层行的最大素因子大于所有候选，扣掉已见的 $i$ 枚后最多余下 $r-i$ 枚不同候选。对 $r\\le K$，最大素因子至少 $(N/3)^{1/(K+1)}$，所以此处即使低层有重因子也成立。\n\n令 $Q_i=\\sum_{a=1}^{k-5}Q_i^{k-a}/[a(a+1)]$。约去阶乘得 (2) 左端恰为 $Q_i/P_i$。对第一次 $Q_i>CP_i$ 的前缀计费，这些前缀的延拓互斥，故损失的 $P$ 质量至多为初始 $Q$ 总量除以 $C$。已先揭示 $z$ 的情形把所有 $z$ 求和。对所有 $k$ 求和，再按 $a$ 求和，用 $\\sum_a1/[a(a+1)]=1$ 和 $\\sum_r\\nu(r)=1$。于是两种观察方式共损失至多 $2/C$。没有逐层乘上 $K$ 的代价。",
+    "## 四、让替换块有足够的真实单素量\n\n写\n$$\n U_{i,r}(f)=\\mathbb E_{\\pi^{r-i}}\\rho_{fs_1\\cdots s_{r-i}},\\qquad i\\le r\\le K,\\quad r\\ge5 .\n$$\n遇到无效积取零。每个补全积有 $(r-i)!$ 个排列，故\n$$\n U_{i,r}(f)=\\frac{(r-i)! f}{A S^{r-i}} n_r^*(f,*) .\n$$\n不揭示 $z$ 的 $P_i$ 除以抽到此有序前缀的独立概率 $1/(S^i f)$，所得恰为 $\\lambda^k U_{i,k}(f)/[(k-5)!D]$。按第一次该比值小于 $K^{-3}$ 的前缀计费，每层损失至多 $K^{-3}$，全部层至多 $K^{-2}$。因此同时有\n$$\n U=U_{i,k}(f)\\ge(k-5)!D/K^3\\ge t^{\\theta-1-o(1)} .\\tag{5}\n$$\n末步用 $\\log t\\sim K\\log K$。将本项与第三节损失合并，剔除失败排列比例超过 $\\xi$ 的行，行质量损失至多 $(2/C+K^{-2})/\\xi\\le\\xi$（充分大 $N$）。\n\n对任一保留下来的成功前缀 $i\\ge5$，取随机块 $Y$。令 $W(Y)$ 是 (3) 左端，按下标删除，若块无效仍用各个子积自己的有效性判定。由各子积的边缘分布及上式，\n$$\n \\frac{\\mathbb E W}{U}\n =\\sum_{a=1}^h\n \\frac{(k-5)_a}{\\lambda^a a(a+1)}\n \\frac{U_{i,k-a}(f)}{U_{i,k}(f)}\n \\le C .\n$$\n因为把 (2) 的分子只保留合格行时正好得到中项。期望 $\\mathbb E\\rho_v=U$，舍去 $\\rho_v<U/4$ 的块损失至多 $U/4$ 的期望，再舍去 $W>4C\\rho_v$ 者至多损失 $U/4$。因此合格块的概率至少 $U/(2C_0)$。\n\n固定一个前缀，$\\lfloor M/h\\rfloor$ 块独立，成功块数期望至少 $t^{2\\epsilon-o(1)}$。二项下尾给出少于 $\\lfloor t^\\epsilon\\rfloor$ 块的概率至多 $\\exp(-t^{3\\epsilon/2})$，其中 $N$ 充分大。对每个原行，合并至多 $2^K$ 个不同前缀积，所需结论与前缀内部次序无关。该行还遇到池中碰撞或与 $d$ 重合的概率至多 $(M+K)^2\\max_s\\pi(s)=o(1)$。上述误差一致，故对同一池，失败行总质量期望为 $o(1)$，Markov 后只需再删 $o(1)$ 质量。此处没有对中心内全部原行数作并集估计。",
+    "## 五、二素下界同时用于全部局部删法\n\n称有效积 $u$ 为坏积，若 $\\rho_u+uB_u/A<.70489$。由上述双向筛稿式 (2)，下界的二素权至多为一，主尺度至少为 $A/u$，故对任意固定 $E>0$ 有 $\\sum_{u\\ {\\rm 坏}}1/u\\ll_E L^{-E}$。这里先增大误差指数以补去 $A$ 的量级，所有有效积都在该稿模数上限内。\n\n按真实行和池同时平均。固定 $i,k$ 和一组 $b\\le k-i$ 个池内下标，$i\\ge5$，令下标对应的积为 $B$。对出现任一坏积 $fB$ 的行，计重并用 $\\rho_d\\le C_0$，损失质量期望至多\n$$\n \\frac{C_0(k)_5}{Dt^k}\\frac{S^{k-i}}{(k-i)!}\\,\n \\frac{(i+b)_b}{S^b}\n \\sum_{u\\ {\\rm 坏}}\\frac1u .\n$$\n确实，先对 $d/f$ 按倒数求和，再固定 $u=fB$，有至多 $(i+b)_b$ 种方式取出有序的补入者。于是合并全部 $i,k,b$ 和下标集共至多付 $t^{O_\\epsilon(K)}=L^{o(1)}$ 的代价。再使用一次 Markov，舍去 $o(1)$ 质量即可得 (4)。结合 (3) 与 $k/(k-5)\\le2$，例如取 $\\delta=\\min(1/2,.00008/(24CC_0))$ 即可。\n\n本稿没有证明某个前缀的真实低层必然太多，也没有证明所需的二素补偿不足，故没有无条件排除 $R\\ge cK$。所有渐近断言均为纸面证明，附码只检查有限模型中的计数与常数。",
+    "用 Python 3 隔离复算，以下保留有限输出。未作渐近推断。\nfirst loss, C 1/2 mass 3139/1608158\nfirst loss, C 2 mass 3139/1608158\nfirst loss, C 17 mass 7/9866\nfirst loss, C 500 mass 119/804079\nPASS two channels, prefix states 2652\nPASS fresh blocks 232 ordered draws 34784",
+    "\"\"\"Exact finite model with repeated factors and fixed last-prime labels.\"\"\"\nfrom itertools import combinations, combinations_with_replacement, product\nfrom math import comb, factorial as fac, perm, prod\nfrom fractions import Fraction as F\nfrom functools import lru_cache\nfrom collections import defaultdict\nX=(3,5,7,11,13,17,19,23)\nzs=(31,37)\nK=len(X)\nt=2\nS=sum(F(1,v) for v in X)\nla=S/t\nassert 0<la<1\ncnt=defaultdict(int)\nhigh=defaultdict(int)\nrhos=defaultdict(int)\nfor k in range(5,K+1):\n    for d in combinations_with_replacement(X+(29,),k):\n        u=tuple(sorted(set(d)&set(X)))\n        for z in zs:\n            m=(prod(d)*z+sum(d)+z)%13\n            if not m:continue\n            for i in range(len(u)+1):\n                for f in combinations(u,i):\n                    for w in (0,z):\n                        cnt[k,f,w]+=m\n                        if d==u:high[k,f,w]+=m\n            if d==u:rhos[d]+=m*prod(d)\nT=sum(F(perm(k,5)*cnt[k,(),0],t**k)for k in range(5,K+1))\ndef weight(k,f,z,valid):\n    if k<len(f):return 0\n    g=high if valid else cnt\n    return F(perm(k,5)*g[k,f,z],t**k*perm(k,len(f)))/T\ndef children(f):\n    for x in X:\n        if x not in f:yield tuple(sorted(f+(x,)))\n@lru_cache(None)\ndef P(k,f,z):return weight(k,f,z,True)\n@lru_cache(None)\ndef Q(k,f,z):return sum((weight(k-a,f,z,False)/F(a*(a+1)) for a in range(1,k-4)),F(0))\nstates=0\nfor k in range(5,K+1):\n    for i in range(k):\n        for f in combinations(X,i):\n            for z in (0,)+zs:\n                states+=1\n                assert sum(P(k,v,z) for v in children(f))==P(k,f,z)\n                assert sum(Q(k,v,z) for v in children(f))<=Q(k,f,z)\n                if not P(k,f,z):continue\n                h=k-i\n                score=sum(F(t**a*perm(k-5,a)*cnt[k-a,f,z],a*(a+1)*perm(h,a)*high[k,f,z]) for a in range(1,min(h,k-5)+1))\n                assert score==Q(k,f,z)/P(k,f,z)\nfor C in (F(1,2),F(2),F(17),F(500)):\n    @lru_cache(None)\n    def first(k,f,z):\n        if not P(k,f,z) or len(f)==k:return 0\n        if Q(k,f,z)>C*P(k,f,z):return P(k,f,z)\n        return sum(first(k,v,z)for v in children(f))\n    fail=sum(first(k,(),z)for k in range(5,K+1)for z in (0,)+zs)\n    assert fail<=2/C\n    print('first loss, C',C,'mass',fail)\nprint('PASS two channels, prefix states',states)\n\ndef rho(f,y):\n    v=tuple(sorted(f+y))\n    return rhos.get(v,0)\ndef U(f,r):\n    h=r-len(f)\n    return F(fac(h)*prod(f)*high[r,f,0],1)/S**h\ncases=draws=0\nfor k in range(6,K+1):\n    for i in range(5,k):\n        h=k-i\n        for f in combinations(X,i):\n            U0=U(f,k)\n            if not U0:continue\n            cases+=1\n            assert la**k*U0/(fac(k-5)*T)==P(k,f,0)*S**i*prod(f)\n            EW=ER=good=F(0)\n            C=F(0)\n            for a in range(1,h+1):\n                C+=F(perm(k-5,a),a*(a+1))*U(f,k-a)/la**a/U0\n            assert C<=Q(k,f,0)/P(k,f,0)\n            for y in product(X,repeat=h):\n                draws+=1\n                py=1/(prod(y)*S**h)\n                W=F(0);mass=0\n                for a in range(1,h+1):\n                    subtotal=sum(rho(f,v) for v in combinations(y,h-a))\n                    mass+=subtotal\n                    W+=F(perm(k-5,a)*subtotal,comb(h,a)*a*(a+1))/la**a\n                R=rho(f,y)\n                EW+=py*W;ER+=py*R\n                if R>=U0/4 and W<=4*C*R:\n                    good+=py*R\n                    assert mass*(k-5)<=12*C*h*R\n            assert ER==U0 and EW==C*U0 and good>=U0/2\nprint('PASS fresh blocks',cases,'ordered draws',draws)"
+  ],
+  "barriers": "针对 bar-sv62-high-order-minimax-stardust，允许选取替换块和舍去例外排列，补回后的新终点不指定原余素数。未推出所有前缀必有一次不足。",
+  "next_steps": [
+    "在 h=2、固定同一余素数时，检验合并为单素的行数低至式 (2) 门槛能否与各替换块同时存在。"
+  ],
+  "depends_on": [
+    "lemma-s18-sv62-effective-support-stardust",
+    "lemma-sv62-typical-mark-entropy-stardust",
+    "lemma-sv62-fine-dual-sieve-nested-drop-stardust"
+  ],
+  "derived_from": [
+    "lemma-s18-sv62-effective-support-stardust",
+    "lemma-sv62-typical-mark-entropy-stardust",
+    "lemma-sv62-fine-dual-sieve-nested-drop-stardust"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T14:09:55Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "stardustlc666-r3",
+      "decision": "accepted",
+      "note": "按原前缀和共用池的条件结论通过。给定余素数只用于式 (2)，补块不要求新行保留余素数。覆盖按抽池后选行及每行绝大多数排列理解，未排除固定比例高值。",
+      "reviewed_at": "2027-01-01T14:42:44Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_derivation",
+      "evidence_summary": "逐个有序前缀核得 Q/P 中阶乘比 (k−5)_a/(h)_a。首次超限的前缀互斥，双渠道损失至多 2/C。补全密度下界与分块下尾足以支付每行 2^K 个前缀。a!/[a(a+1)]≥1/3 给全部少补总量，粗二素界仅用于 h≤δk。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "stardustlc666-r3",
+    "decision": "accepted",
+    "note": "按原前缀和共用池的条件结论通过。给定余素数只用于式 (2)，补块不要求新行保留余素数。覆盖按抽池后选行及每行绝大多数排列理解，未排除固定比例高值。",
+    "reviewed_at": "2027-01-01T14:42:44Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_derivation",
+    "evidence_summary": "逐个有序前缀核得 Q/P 中阶乘比 (k−5)_a/(h)_a。首次超限的前缀互斥，双渠道损失至多 2/C。补全密度下界与分块下尾足以支付每行 2^K 个前缀。a!/[a(a+1)]≥1/3 给全部少补总量，粗二素界仅用于 h≤δk。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T14:09:55Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-sv62-ordered-prefix-replacement-blocks-stardust"
+}

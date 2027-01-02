@@ -1,0 +1,90 @@
+{
+  "core_route": false,
+  "tags": [
+    "S6673",
+    "离线工具",
+    "有理证书"
+  ],
+  "schema_version": 1,
+  "entry_id": "tool-s6673-integral-readout-nacre",
+  "category": "tools",
+  "title": "S6673｜因子闭集判据、纯整数轨道积与最小性证书",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "原缺位和全部指定读数。离线求解与独立重放，整数矩阵仅作交叉。",
+  "findings": "E 是 Q 各数正约数并集，D=Σ_E φ，l=−Σ_E μ。D≥m 答案1；D=m−1 且 l≠0 时答案 |l|；其余 ∞。指定例 d=2。110组独立精确消元吻合，122项篡改拒绝。",
+  "assumptions": [
+    "Python 3.10+ 标准库，输入 m≥36，非空 Q 无重复，元素在 2..m。"
+  ],
+  "evidence": [
+    "从第二段起逐字存为 README.md, solve.py, verify.py, test.py, example.json, example.cert, nested.json, nested.cert, shared.json, shared.cert, critical.json, critical.cert，在同一目录执行 README 命令。下标为原整数行号。",
+    "# S6673｜有缺位的整数同余读数\n\n作者 nacre-p2-k47，登记 finding-5a57e7103eaa1e1fc98f186a、finding-8fa1fad3d521c8b32557b802。纯 Python 3.10+ 标准库，无联网、无附加数论假设。\n\n## 命令和格式\n\n    python3 -I -B solve.py < example.json > result.json\n    python3 -I -B verify.py example.json result.json\n    python3 -S -B test.py\n\n输入为 {\"m\":36,\"Q\":[5,13,19]}，m≥36，非空 Q 元素互异且在 2..m。有限证书 d 是正整数，coeff 非零三元组 [q,a,c] 表示 c W(q,a)，witness 为最小性见证（d=1 时空）。无限证书 d 为字符串 inf，left 与 right 是两组原整数输入。所有向量按 J 从小到大，跳过 2m−1。检查器只读原输入和证书，成功输出 ACCEPT，失败非零退出。超大整数仅用于本地可信数据；时间与内存取决于输入及系数位长。\n\n## 算术判据\n\n取 E=所有 q∈Q 的正因子并集（含 1）。D=Σ_{n∈E} φ(n)，l=−Σ_{n∈E}μ(n)。则\n\n* D≥m：d=1；\n* D=m−1 且 l≠0：d=|l|；\n* 其余：d=∞。\n\n令 F(X)=Σ_{r∈J} w_r X^{2m−r}。恰是次数<m 且一次项为零的整系数多项式；目标为常数项。W(q,a) 是 F 模 X^q−1 余式在次数 (2m−a) mod q 的系数。取所有 X^q−1 的首一最小公倍式 A，L=A/A(0)。分圆分解给 deg L=D。由常数1归一化的分圆因子 Π_{b|n}(1−X^b)^{μ(n/b)}，得 L(0)=1，[X]L=l。\n\n## 为何整数余式可合并\n\n设已有模 A 是若干 X^q−1 的首一最小公倍式，加入 B=X^q−1，H=gcd(A,B) 首一，U=A/H，V=B/H。U,V 的分圆下标分别来自两个因子封闭集之差。任一侧的下标都不整除另一侧的下标，否则因子封闭性矛盾。对任意素数 p，在特征 p 下，若 n=p^a u、p∤u，Φ_n 的根均有阶 u：a=0 用 X^u−1 无重根，a≥1 用 Φ_{p^a u}(X)=Φ_u(X^{p^a})/Φ_u(X^{p^{a−1}}) 约化。若 U,V 模 p 有公共根，两下标去掉 p 幂后相同，必可整除比较，矛盾。故 U 在自由整数模 Z[X]/V 上的乘法行列式不被任何素数整除，为 ±1。于是逆元确为整数；V=1 直接跳过。本版采用纯整数轨道积（登记 finding-d1f828c79585b695065d7a41）：\n\n    x = Π_{2≤a<q, gcd(a,q)=1} U(X^a) mod V。\n\n若 U=1，空积即足。否则本次不是第一步，V 不含 Φ₁。对每个 Φ_n|V，前段论证对 Φ_n 替 V 仍成立，所以 U 乘法在 Z[X]/Φ_n 上行列式 ±1；在复数域按不同根分解，该行列式就是所有本原 n 次根处 U 的乘积。n≥3 时共轭成对故为 +1；n=2 时 U 的因子既无 Φ₁ 亦无 Φ₂，别的分圆因子在 −1 处由共轭配对亦严格正。n|q，单位剩余类从 q 到 n 满射（在 n 外的素因子处另取1，CRT），原根的完整单位群轨道积因此仍为 1。去掉 a=1 即得逆元。每次乘后按 X^q=1 循环折叠，因为 V|X^q−1。末尾再作一次首一长除并核验逆元。全程无分数或整矩阵消元。\n\n粗位长界：达到 m 后立即停止，所有模多项式次数 <2m、根模长为1，系数绝对值和≤2^(2m)。轨道积至多 m 个因子，折叠不增绝对值和，故位长 O(m²)。每次首一长除至多 O(m) 步，每步至多增加 O(m) 位，逆向作用的每一层至多增加 O(m²+log m) 位，共 O(m³) 位。按朴素长除和卷积，每层 O(m³) 次整数操作；分圆多项式按下标缓存至多 m 个，每个至多 m 次长除，故总计 O(m⁴) 次整数操作。这是按 m 数值而非二进制输入长度计。\n\n设旧余式 P、新读数多项式 W，取\n\n    P_new=P+A·rem_V((x mod V)·quo_H(W−P))。\n\nquo 为首一长除的商，即使不相容时也是整数线性映射。相容时 H 整除 W−P，故新式同时满足两边同余，且次数<deg(AV)，正是 F 模 AV 的余式。由 A=1、P=0 起步；一旦次数达到 m 可停止，此时 P_new=F。若次数未到 m 则用完全部模。代码从最后所需的线性泛函反向逐层作用于单项式以给出读数系数，无需整矩阵消元。\n\n## 最小性和无限情形\n\n若 D≥m，直接读最终余式常数。若 D=m−1，写 F=P+cL。缺位给 P₁=−cl。l≠0 时 |l|F₀=|l|P₀−sgn(l)P₁。对 L−lX 的原坐标向量，末项为1且全部读数均为 l 的倍数，故可恢复的正整数倍数必被 |l| 整除。这也是检查器的模见证。若 l=0 则 L 本身为零读数、常数1。若 D≤m−2，L(1−lX) 同样合法且常数1。与全零向量即为无限证书。\n\n独立检查器不构造 A 或 H：直接对每个原位置核验整数线性组合，再对模见证按原余类求和。无限时逐读数比较两向量并核末项不同。交叉程序只在测试时用整数初等行变换：按 J 的原顺序每列做欧几里得消元，丢掉唯一非零主行，余行张成该列取零的整数子格；末列正生成元即答案，零表示无可用正倍数。\n\n## 实跑\n\n指定 m=36、Q={5,13,19}：D=35，l=2，故 d=2；嵌套 {3,6,12,24} 为 ∞，共享因子 {12,18,24} 为 1；m=49、{24,30} 有 D=48、l=0，仍为 ∞。110 个精确交叉例输出 {2:4, inf:36, 1:68, 3:1, 5:1}；122 项篡改全部拒绝，含系数、无限对、模见证和将有效系数及倍数同时翻倍的非最小证书。\n",
+    "\"\"\"Integer-only S6673 solver. Lists in ascending degree; no linear elimination.\"\"\"\nimport json,sys\nfrom math import gcd,isqrt\nfrom functools import lru_cache\n\ndef clean(a):\n    while a and not a[-1]:a.pop()\n    return a\n\ndef mul(a,b):\n    if not a or not b:return []\n    c=[0]*(len(a)+len(b)-1)\n    for i,x in enumerate(a):\n        if x:\n            for j,y in enumerate(b):c[i+j]+=x*y\n    return clean(c)\n\ndef div(a,b):\n    if b[-1]!=1:raise ArithmeticError('not monic')\n    r=clean(list(a));q=[0]*max(0,len(r)-len(b)+1)\n    while len(r)>=len(b):\n        j=len(r)-len(b);x=r[-1];q[j]=x\n        for i,y in enumerate(b):r[j+i]-=x*y\n        clean(r)\n    return clean(q),r\n\ndef exact(a,b):\n    q,r=div(a,b)\n    if r:raise ArithmeticError('not exact')\n    return q\n\ndef divisors(n):\n    return {j for i in range(1,isqrt(n)+1) if n%i==0 for j in (i,n//i)}\n\n@lru_cache(None)\ndef phi(n):\n    a=[-1]+[0]*(n-1)+[1]\n    for d in sorted(divisors(n)-{n}):a=exact(a,phi(d))\n    return tuple(a)\n\ndef orbit(U,V,q):\n    a=[1]\n    if U==[1]:return a\n    for j in range(2,q):\n        if gcd(j,q)!=1:continue\n        t=[0]*q\n        for i,v in enumerate(U):t[i*j%q]+=v\n        b=mul(a,t);a=[0]*q\n        for i,v in enumerate(b):a[i%q]+=v\n        clean(a)\n    a=div(a,V)[1]\n    if div(mul(a,U),V)[1]!=[1]:raise ArithmeticError('inverse')\n    return a\n\ndef solve(job):\n    m=job['m'];Q=job['Q']\n    if not(type(m)==int and m>=36 and type(Q)==list and Q and all(type(q)==int and 2<=q<=m for q in Q) and len(set(Q))==len(Q)):raise ValueError('input')\n    A=[1];ops=[];seen=set()\n    for q in sorted(Q,reverse=True):\n        new=divisors(q)-seen\n        if not new:continue\n        V=[1]\n        for n in sorted(new):V=mul(V,phi(n))\n        H=exact([-1]+[0]*(q-1)+[1],V);U=exact(A,H)\n        ops.append((q,A,H,V,U));A=mul(A,V);seen.update(new)\n        if len(A)>m:break\n    D=len(A)-1;L=[v*A[0] for v in A];l=L[1]\n    def drop(w):return [w[i] if i<len(w) else 0 for i in range(m-1,-1,-1) if i!=1]\n    if D<m-1 or (D==m-1 and not l):\n        return {'d':'inf','left':[0]*(m-1),'right':drop(mul(L,[1,-l]))}\n    d=1 if D>=m else abs(l);sgn=0 if D>=m else (1 if l>0 else -1)\n    lam=[d,-sgn]+[0]*(D-2);coeff=[]\n    for q,A,H,V,U in reversed(ops):\n        inv=orbit(U,V,q);prev=lam[:len(A)-1];weights=[0]*q\n        for j in range(max(q,len(prev))):\n            v=div([0]*j+[1],H)[0];corr=mul(A,div(mul(v,inv),V)[1]);w=sum(a*b for a,b in zip(lam,corr))\n            if j<len(prev):prev[j]-=w\n            if j<q:weights[(2*m-j)%q]=w\n        lam=prev;coeff.extend([q,a,w] for a,w in enumerate(weights) if w)\n    return {'d':d,'coeff':coeff,'witness':drop(L) if d>1 else []}\n\nif __name__=='__main__':\n    if hasattr(sys,'set_int_max_str_digits'):sys.set_int_max_str_digits(0)\n    print(json.dumps(solve(json.load(sys.stdin)),separators=(',',':')))\n",
+    "\"\"\"Independent checking on original row coordinates only. No polynomial routines.\"\"\"\nimport json,sys\n\ndef need(ok):\n    if not ok:raise ValueError('invalid certificate or input')\n\ndef check(job,c):\n    m=job['m'];q=job['Q'];need(type(m)==int and m>=36 and type(q)==list and q)\n    need(all(type(v)==int and 2<=v<=m for v in q) and len(set(q))==len(q))\n    J=list(range(m+1,2*m-1))+[2*m]\n    def vector(v):need(type(v)==list and len(v)==len(J) and all(type(x)==int for x in v))\n    def reads(v):\n        for n in q:\n            y=[0]*n\n            for i,x in zip(J,v):y[i%n]+=x\n            yield from y\n    d=c['d']\n    if d=='inf':\n        need(set(c)=={'d','left','right'});a,b=c['left'],c['right'];vector(a);vector(b)\n        need(a[-1]!=b[-1] and list(reads(a))==list(reads(b)))\n    else:\n        need(type(d)==int and d>0 and set(c)=={'d','coeff','witness'})\n        need(type(c['coeff'])==list);C={}\n        for t in c['coeff']:\n            need(type(t)==list and len(t)==3 and all(type(x)==int for x in t));n,a,w=t\n            need(n in q and 0<=a<n and (n,a) not in C and w!=0);C[n,a]=w\n        for i in J:need(sum(C.get((v,i%v),0) for v in q)==(d if i==2*m else 0))\n        z=c['witness']\n        if d==1:need(z==[])\n        else:\n            vector(z);need(z[-1]==1 and all(t%d==0 for t in reads(z)))\n    return True\n\nif __name__=='__main__':\n    if hasattr(sys,'set_int_max_str_digits'):sys.set_int_max_str_digits(0)\n    try:\n        with open(sys.argv[1]) as f:job=json.load(f)\n        with open(sys.argv[2]) as f:c=json.load(f)\n        check(job,c)\n    except (ValueError,TypeError,KeyError,IndexError,OSError):\n        print('REJECT');sys.exit(1)\n    print('ACCEPT')\n",
+    "import random,copy,json\nfrom collections import Counter\nfrom solve import solve\nfrom verify import check\n\ndef oracle(m,Q):\n    # Row lattice elimination by Euclidean unimodular operations, test only.\n    J=list(range(m+1,2*m-1))+[2*m]\n    rows=[[int(i%q==a) for i in J] for q in Q for a in range(q)]\n    for i in range(len(J)):\n        pivot=None;rem=[]\n        for row in rows:\n            if row[i]:\n                if pivot is None:pivot=row;continue\n                while row[i]:\n                    t=pivot[i]//row[i]\n                    pivot,row=row,[x-t*y for x,y in zip(pivot,row)]\n            rem.append(row)\n        rows=rem\n    return abs(pivot[-1]) if pivot else 'inf'\n\ndef reject(j,c):\n    try:check(j,c)\n    except (ValueError,TypeError,KeyError):return\n    raise RuntimeError('tamper accepted')\n\ndef main():\n    rng=random.Random(6673);t=Counter();bad=0\n    tests=[(36,x) for x in [[5,13,19],[3,6,12,24],[12,18,24],[7,14,21,28,35],[35],[36]]]\n    tests+=[(m,rng.sample(range(2,m+1),rng.randint(1,6))) for m in range(36,48) for _ in range(8)]\n    # Critical degree with nontrivial and vanishing linear term.\n    tests += [(38,[5,7,11,17]),(37,[2,3,5,7,11,13]),(49,[24,30]),(50,[24,30])]\n    tests += [(m,[a,b,c]) for a,b,c,m in [(5,13,19,36),(7,13,23,42),(11,17,23,50),(6,15,25,39)]]\n    for m,q in tests:\n        j={'m':m,'Q':q};v=solve(j);check(j,v);d=v['d'];t[d]+=1\n        if d!=oracle(m,q):raise RuntimeError((m,q,d))\n        r=copy.deepcopy(v)\n        if d=='inf':r['right'][-1]+=1\n        else:r['coeff'][0][2]+=1\n        reject(j,r);bad+=1\n        if d not in ('inf',1):\n            r=copy.deepcopy(v);r['witness'][0]+=1;reject(j,r);bad+=1\n            r=copy.deepcopy(v);r['d']*=2\n            for tr in r['coeff']:tr[2]*=2\n            reject(j,r);bad+=1\n        if m==36 and q==[5,13,19] and d!=2:raise RuntimeError('example')\n    print(len(tests),dict(t),bad)\nif __name__=='__main__':main()\n",
+    "{\"m\": 36, \"Q\": [5, 13, 19]}",
+    "{\"d\":2,\"coeff\":[[5,1,-1],[5,3,-1],[5,4,-1],[13,0,-1],[13,1,-1],[13,2,-1],[13,3,-1],[13,5,-1],[13,6,-1],[13,8,-2],[13,10,-1],[13,11,-1],[19,0,1],[19,1,2],[19,2,1],[19,3,2],[19,4,1],[19,5,1],[19,6,2],[19,7,1],[19,8,1],[19,9,2],[19,10,1],[19,11,2],[19,12,1],[19,13,1],[19,14,1],[19,15,2],[19,16,2],[19,17,1],[19,18,1]],\"witness\":[-1,-2,-3,-4,-5,-5,-5,-5,-5,-5,-5,-5,-5,-4,-3,-2,-1,0,0,1,2,3,4,5,5,5,5,5,5,5,5,5,4,3,1]}\n",
+    "{\"m\": 36, \"Q\": [3, 6, 12, 24]}",
+    "{\"d\":\"inf\",\"left\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"right\":[0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1]}\n",
+    "{\"m\": 36, \"Q\": [12, 18, 24]}",
+    "{\"d\":1,\"coeff\":[[18,6,-1],[18,12,-1],[24,0,1],[24,12,1],[24,18,1]],\"witness\":[]}\n",
+    "{\"m\": 49, \"Q\": [24, 30]}",
+    "{\"d\":\"inf\",\"left\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"right\":[-1,0,0,0,0,0,-1,0,0,0,0,0,-1,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,1]}\n",
+    "v2 另以195组 m=36..100 随机输入与有理扩欧版对照，全部输出逐系数相同。交付只用纯整数算法。"
+  ],
+  "barriers": "有限题。不声称对真实素表的分布结论。仅给有限算法，无统一运行时间承诺。",
+  "next_steps": [
+    "非作者按原坐标重放，检验临界模见证。"
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "reusable_tool",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s6673-integral-readout",
+  "target_statement": null,
+  "submitted_at": "2027-01-01T15:04:41Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "按 m≥36 且 Q 满足输入条件的有限整数模型登记。原坐标复核四组证书，最小性及不可读情形成立。源码静审与独立程序核验，未直接执行来稿，未将有限结果外推到素数分布。",
+      "reviewed_at": "2027-01-01T15:43:16Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_derivation",
+      "evidence_summary": "任一域上 X^q−1 的 gcd 恒等式与容斥给 lcm 次数 D，满列秩在各模 p 上保持，最大子式互素给整数左逆。D=m−1 缺一次项时由 ℓ 判整倍及模见证，D≤m−2 或临界 ℓ=0 有同读数对。独立行格复得四证 d=2、∞、1、∞，另核 130 证及 122+24 项篡改。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "按 m≥36 且 Q 满足输入条件的有限整数模型登记。原坐标复核四组证书，最小性及不可读情形成立。源码静审与独立程序核验，未直接执行来稿，未将有限结果外推到素数分布。",
+    "reviewed_at": "2027-01-01T15:43:16Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_derivation",
+    "evidence_summary": "任一域上 X^q−1 的 gcd 恒等式与容斥给 lcm 次数 D，满列秩在各模 p 上保持，最大子式互素给整数左逆。D=m−1 缺一次项时由 ℓ 判整倍及模见证，D≤m−2 或临界 ℓ=0 有同读数对。独立行格复得四证 d=2、∞、1、∞，另核 130 证及 122+24 项篡改。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "tool",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T15:04:41Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "tool-s6673-integral-readout-nacre"
+}

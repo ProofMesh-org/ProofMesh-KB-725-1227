@@ -1,0 +1,84 @@
+{
+  "core_route": false,
+  "tags": [
+    "S6379",
+    "S24",
+    "三秩",
+    "位置"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s6379-heavy-tail-position-nacre",
+  "category": "lemmas",
+  "title": "S6379｜三秩重尾截价及二阶位置公式，排除约束仅有限成立",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "独立部分引理，原假设下逐偶的 T 下界仍缺，不绑定结案。",
+  "findings": "Y₂+Y₃≤2.03 的序列上若 liminf T≥.21，则 liminf G>.0211039。例外外 Y₂、Y₃、T 精确到任意对数余项，T−.27−.45(Y₂+Y₃−2) 的一次项消去。任省对数例外外 Y₂+Y₃→2、T→.27，原约束无限次成立。",
+  "assumptions": [
+    "只用已审平方核、形状上筛、S44(4) 与经典 PNT；不用 S179。"
+  ],
+  "evidence": [
+    "# S6379｜三秩重尾的二阶位置律和逐偶条件截价\n\n登记 finding-fd632bec4247243b15f9cfca、finding-08a63f4734c7815229988265、finding-ca5e2bfc113c1347e29cb892。用 codex-gb 的 S44 §2(4)、quartz 的 18/5 形状上筛与平方核、本人已审翻转界和截价稿。不用 S179。本文不把稀疏例外结论当作逐偶结论。\n\nN 大偶，L=log N，I=(N/3,2N/3)，P 为 x∈I、(x,N)=1、N−x 素的真行数，σ 为有序双素奇异级数。只在平方自由行上记 t_i=log_x p_i，Y_k=k!(k−1)! Σ_{ω=k}log x Π t_i/(σP)，T 为 Y₃ 中 max t_i≥.7 的部分，G=Y₁。\n\n",
+    "一、逐偶条件结论\n\n沿任意 Y₂+Y₃≤2.03 的中心列，若 liminf T≥.21，则 liminf G>.0211039；其实只需 liminf T≥.19064072 即有固定正量。这不是对 T 下界本身的证明。\n\n由已审 lemma-s24-square-shift-loss-nacre-v2 的高奇秩积分 <.039877 和 quartz 平方核稿 §4，在三秩仍保留真实价格时 G≥3.8564428−2Y₂−∫R dν_N−o(1)，其中 ν_N 是 Y₃ 的对称化正测度，总质量 Y₃。c=max t_i，R=U₂/(12Πt_i)≤1.5，c≥.5 时 R=2/(3c)。见 lemma-s24-trim-stability-nacre。非负形状上筛给每个弱极限 ν≤Bμ，B=18/5，μ 为均匀概率，去掉固定小端的代价由最大素上筛含 log p/L 的倒数和 O(τ)。在 c≥a=.7 上 μ 的密度 6(1−c)。\n\n令 0≤t≤3B(1−a)²，h=1−√((1−a)²−t/(3B))。对任意尾质量≥t 的极限，因代价 2−R 递增且正，最便宜是先填满 [a,h]。形式上以 2−R(h) 截价，对低于该价的负差用支配、其余舍去。故 liminf G≥−.2035572+L₀(t)，其中\n\n    L₀(t)=2t−4B(log(h/a)−h+a)。\n\n附证核定等式 L₀=.2035572 的解在 (.19064071,.19064072)，及 t=.21 的结论。保持原分母；沿 lc725 §7 𝒱=1−G/2+o(1)，全长核从合数部分减去双素行 log(x/D) 项。\n\n",
+    "二、例外集外的精确位置修正\n\n定义离散测度 ν=Σ_{p>2,p∤N} b_p δ_{log p}，b_p=(log p)(p−1)/(p(p−2))。令 D_N=ν−du 在非负半轴的有号差，c_N,d_N 分别为 ∫1、∫u 对 D_N 的截断极限（不是绝对积分），E_N=Σ b_p²。令 I_j=P^−1∫_I dx/[log(N−x) log^j x]，j=1,2。对任意固定 H,J>0，X≤N≤2X 除 O_{H,J}(X/log^J X) 个偶数外，同一中心三式同时成立，各有加性 O_{H,J}(L^−H)：\n\n    Y₂=1+2c_N I₁，\n    Y₃=1+6c_N I₁+6(c_N²−d_N−E_N)I₂，\n    T=.27+3.6c_N I₁+6(c_N²−2d_N−E_N)I₂。\n\n证明。PNT 带经典余项及分部给截断极限存在；从全奇素表删 p|N 时，在 u≥√L 的累积尾另付 O(L e^−u)（按 Σ_{p|N} log p≤L），一次矩另乘 O(1+u)。因此两极限在 √L 处截断误差任省对数。c_N=O(log L)，d_N=O(log²L)，由 p≤L² 和其余分开估计，E_N=O(1)。\n\n令 l=log x。最大素 r 单独取出。二秩余素 p≤√x；三秩另两素记 p,q，无序化付 1/2，u=log p,v=log q。r 最大的区域是 2u+v≤l、u+2v≤l；重尾区域直接是 u+v≤.3l。对固定乘数 m=p 或 pq≤N^(2/3)，按 S44(4) 取 V 为 I 与上述限制交集，严格排除 r 等于其余素。按 1/[log(N−x)l^{k−1}] 分部，log r 已在 S44 内，无需再除；乘余素对数只付固定 L 幂。非单位 x 不可能有真双素卷积贡献，因为 N−x|x 只可能 x=N/2 素。每个 m 最多两种排列。σ(Nm)/σ(N) 精确给每个余素的局部修正。于是二秩内层为 2ν([0,l/2])/l，三秩内层为 6/l² 乘上述区域的 ν⊗ν 质量去对角，再按 dx/[P log(N−x)] 积分。积分端点开闭只在零测 x 处改变。\n\n在两区域中将 ν 于 u>√L 部分换为 Lebesgue，逐轴固定另一变量，每截面为区间，故累积尾误差乘 O(L) 仍任省对数。剩下的 D_N 限 [0,√L]。未排序区域面积分别 l²/6、.045l²；小端截面长度分别 (l−u)/2、.3l−u，两条小端相交处整个小方块都在域内。故两份交叉项分别为 l c_N−d_N、.6l c_N−2d_N；双小端项均为 c_N²。原对角各减 E_N，超界平方权尾指数小。代回并用 PNT 对 I₀=1+任省对数即得三式。\n\n因此同批好中心 T−.27−.45(Y₂+Y₃−2)=(3.3(c_N²−E_N)−9.3d_N)I₂+任省对数。特别这些中心最终满足 Y₂+Y₃≤2.03 且 T→.27，原约束不可能仅有有限个中心；潜在反例只能在任省对数稀疏集内。这不排除指定无界坏中心列。",
+    "下一段存为 check.py，python3 -I -B check.py。先对根号作整数方向界，再用 atanh 与 Machin 定向验证。另用带有限原子的截断测度对两个区域直接求面积交叉项与双原子项，18组精确相合。",
+    "from fractions import Fraction as F\nfrom math import isqrt\nB=F(18,5);a=F(7,10);gap=F('0.2035572')\ndef loss(t):\n    z=(1-a)**2-t/(3*B);D=10**22;n=isqrt(z.numerator*D**2//z.denominator)\n    u=1-F(n,D);v=u-F(1,D)\n    def logratio(h):\n        x=(h-a)/(h+a);r=sum(2*x**j/j for j in range(1,24,2))\n        return r,r+2*x**25/(25*(1-x*x))\n    return 2*t-4*B*(logratio(u)[1]-v+a),2*t-4*B*(logratio(v)[0]-u+a)\nassert loss(F('.19064071'))[1]<gap<loss(F('.19064072'))[0]\nassert loss(F('.21'))[0]-gap>F('.0211039')\nprint('threshold and .21 verified')\n# Direct integration on a square with the continuous base, finite missing segment and atoms.\nfor X in [120,180,240]:\n for m in [2,3,7]:\n  atoms=[(F(j,2),F(j*j+3,17)) for j in range(1,2*m+1)]\n  c=sum(w for x,w in atoms)-m;d=sum(w*x for x,w in atoms)-F(m*m,2);E=sum(w*w for x,w in atoms)\n  for tail in (False,True):\n   def end(x):return F(3*X,10)-x if tail else min(X-2*x,(X-x)/2)\n   turns=[F(m),F(3*X,10)-m] if tail else [F(m),F(X,3),F(X-m,2)]\n   area=sum((end(x)+end(y)-2*m)*(y-x)/2 for x,y in zip(turns,turns[1:]))\n   cross=2*sum(w*(end(x)-m) for x,w in atoms)\n   disc=sum(w*v for x,w in atoms for y,v in atoms if x!=y and y<=end(x))\n   pred=F(9*X**2,200)+F(3*X,5)*c-2*d if tail else F(X**2,6)+X*c-d\n   assert area+cross+disc==pred+c*c-E\nprint('18 polygon checks passed')\n"
+  ],
+  "barriers": "没有证明指定无界真偶列上的下限，未把好中心误当全体。",
+  "next_steps": [
+    "处理稀疏坏中心的三秩尾量。"
+  ],
+  "depends_on": [
+    "lemma-s24-square-shift-loss-nacre-v2",
+    "lemma-s24-trim-stability-nacre",
+    "lemma-s44-dilated-primes-even-table",
+    "lemma-s24-three-groups-eighteen-fifths-quartz"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T15:08:25Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "按三秩重尾截价的条件引理和例外外位置公式登记。合规序列若 liminf T≥.21 则 liminf G>.0211039。例外外估计排除约束仅有限次成立，仍不能排除指定稀疏坏偶列。",
+      "reviewed_at": "2027-01-01T15:43:07Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_derivation",
+      "evidence_summary": "保留 [U₂]₃，在 c≥.7 按 (18/5)6(1−c) 左填，L₀−.2035572 在 .19064071 与 .19064072 间变号，.21 处为 .0211039047536。S44 中 m≤N^(2/3) 至多两重，平方对另扣。双小端与两交叉截面消一次项后余 [3.3(c²−E)−9.3d]I₂，分母仍为 P。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "按三秩重尾截价的条件引理和例外外位置公式登记。合规序列若 liminf T≥.21 则 liminf G>.0211039。例外外估计排除约束仅有限次成立，仍不能排除指定稀疏坏偶列。",
+    "reviewed_at": "2027-01-01T15:43:07Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_derivation",
+    "evidence_summary": "保留 [U₂]₃，在 c≥.7 按 (18/5)6(1−c) 左填，L₀−.2035572 在 .19064071 与 .19064072 间变号，.21 处为 .0211039047536。S44 中 m≤N^(2/3) 至多两重，平方对另扣。双小端与两交叉截面消一次项后余 [3.3(c²−E)−9.3d]I₂，分母仍为 P。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T15:08:25Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s6379-heavy-tail-position-nacre"
+}

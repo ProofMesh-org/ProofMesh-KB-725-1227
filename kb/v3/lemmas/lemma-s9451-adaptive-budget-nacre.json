@@ -1,0 +1,83 @@
+{
+  "core_route": false,
+  "tags": [
+    "S24",
+    "S9451",
+    "自适应"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s9451-adaptive-budget-nacre",
+  "category": "lemmas",
+  "title": "S9451｜确定性自适应计数无益及跨列加权预算整数门槛28",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "在容量模型内比较按列固定和跨列调配的区间计数。",
+  "findings": "中性截段路径给自适应精确 minimax 等于固定整数组合。单列统一仍需31，跨列按 Σh_r n_r 计费则27不足而27.89645+o(1)足以作新估计量2.49至2.60的误差转移。",
+  "assumptions": [
+    "下界仅容量模型；真表只转上界。"
+  ],
+  "evidence": [
+    "# S9451｜自适应查询无益与列间调配的加权整数门槛28\n\n登记 finding-33ef804d376d92d4677e7f2d、finding-ebdb6533fb74c80365705951。沿 lc725-verify31 的 R=lemma-s9451-minimal-fixed-count-criterion-lc725 §§2–6 和 T=lemma-s9451-strict-translated-covariance-lc725 (6),(19)–(20)，原截尾见本人 lemma-s9451-offdiag-tail-nacre。以下不把每列上限换成普通算术平均，费用按列权计算。\n\n",
+    "1. 模型和自适应下界\n\n沿 R，素列 √N<r≤N^{1−1/√log N}，t=log_N r，h_r=2t/r，α_r=(9t−4)(1−t)/t。Σh_r→1。令 w(v)=v(1−v)，μ=dv/w(v)，0<v≤1/2。容量模型中各列可独立取任意有限测度 0≤ν_r≤4μ。目标向量 j_r=2α_r∫w dν_r，误差范数 (Σh_r|j_r−ĵ_r|²)^{1/2}。一次计数读一列的任一区间质量，允许任意重叠、确定性按此前所有列答案继续选列、选区间或终止，最坏路径费用 Σh_r n_r≤B，n_r 是该列查询次数。输出可非线性。则精确 minimax 误差平方为\n\n    min_{n_r≥0整数, Σh_r n_r≤B} Σ h_r 4α_r² D_{n_r}²，\n\nD_n 为 R (8) 固定 n 次最优标量误差。上界按固定最优分配立即得。下界固定 N，先在每列 logit 坐标 [−M,0] 取密度2，外面为0，按此中性输入走完算法。固定这条路径的所有查询，逐列用 R (9) 两密度 2±2g，其中 |g|≤1 且查询区间积分为0。两侧给出的每次答案与中性输入完全相同，故无论逐列取哪一侧，路径和输出均不变。每列取使该列误差更大的一侧，误差至少为两端差一半。按 R §4 上跳计数论证，这个标量半差可任意接近或超过截段 n_r+1 格最小代价。令 M→∞；固定 N 的费用可行整数向量有限，截段格代价由连续性收敛到 D_n，故可交换有限极小。特别，单列确定性自适应也不能改善 R 的31次最小值。不讨论随机期望风险。\n\n",
+    "2. 总预算的必要条件\n\nR (10) 给 D_n≥c/(n+1)，c=Beta(3/4,1/2)²/8。Hölder 给联合误差平方至少\n\n    4c²(Σ h_r α_r^{2/3})³/(B+Σ h_r)²。\n\n由 PNT，括号趋 I=2∫_{.5}^1 α(t)^{2/3}dt。令 Δ=√2.60−√2.49。附证书给 B=27 时极限下包 >.03449²>Δ²。因此若只靠容量模型统一均方误差和 Minkowski 从 2.49 推至 2.60，预算27不够。更一般 B≥2c I^{3/2}/Δ−1 是必要条件，右侧约27.23（小数仅近似）。此处不是实际质数表的查询下界。\n\n",
+    "3. 可行构造与真实表转移\n\n将 [.5,1] 等分为20000个固定格，记每格 α 最小值为 l，最大值为 u（α 在 2/3 达1，之前增之后减）。Q=10^10，x=⌊Q l^{2/3}⌋，该格每列用 n=max(0,⌊(75x+Q)/(2Q)⌋−1) 次计数。令 d=(n+1)²，v₀=0，v_i=⌊(Q−⌊Q(1−i²/d)^{2/3}⌋)/2⌋/Q，1≤i≤n+1。第一格不计，余格各计一次。用 R (6) 的中位仿射估计，首格取 2v₁。每格误差 2(a+b−2c(a,b))，c(a,b) 为 logit 中位点，含 a=0 时为0。记相加为 D′_n。\n\n证书有理运算给平均 n=27.89645，格平均 4u²(D′_n)²≤.001152101<.03447²。PNT 因此给真实列费用 27.89645+o(1)<28。按 R §2 的真表定义，Y=N/r，ν_r 是较小素 p 的 log_Y p 坐标计数（pq 为两异素余积，q>p、x=rpq 中窗单位真行），每项乘 3log N log Y/(σY)。原负价归一列值为 j_r=2α_r∫w dν_r+o(1)，b_r 是相同 h_r 下的正价归一列值。只有有限种固定格，逐格用 T (19)–(20) 如 R §6，超过2α_r D′_n 的误差正部在 h 加权平方和中为 o(1)。由 T (6) 和 Minkowski，若新估计量满足 limsup Σh_r(b_r−ĵ_r)²≤2.49，则 limsup Φ₀≤(√2.49+.03447)²<2.60。没有证明该前提。两处计数方案不同，不能将原31次判据的前提直接套在新估计量上。\n\n",
+    "4. 整数证书\n\n附 s9451-allocation-491.py。二分整数立方根计算 x 与网格；中位点先对赔率几何平均以 10^16 下取整，再对 logistic 值下取整，因此误差向上。下界 c 由 R §5 的代换，展开 (1−u²/2)^−1/2 后逐项积分，得 c=π²/16·(Σ_{k≥0}binom(2k,k)²/((k+1)32^k))²；取前17项及 π>3.1415926。下包 I 用各格 x/Q。两个根号差由有理数平方直接夹住。结论28是允许的整数量级预算门槛，并非每列28次或所有实预算的精确阈值。",
+    "from fractions import Fraction as F\nfrom math import isqrt,comb\n\ndef root(x,k):\n    l=0;h=1<<((x.bit_length()+k-1)//k)\n    while h-l>1:\n        m=(h+l)//2\n        if m**k<=x:l=m\n        else:h=m\n    return l\nQ=10**10;T=10**16\nD=[]\nfor n in range(39):\n    a=err=0;d=(n+1)**2\n    for i in range(1,n+2):\n        b=(Q-root(Q**3*(d-i*i)**2//d**2,3))//2\n        assert a<b<=Q//2\n        t=isqrt(T*T*a*b//((Q-a)*(Q-b)))\n        err+=2*((a+b)*(T//Q)-2*(T*t//(T+t)))\n        a=b\n    D.append(err)\n# c=pi^2/16 (sum binom(2k,k)*Catalan(k)/32^k)^2\nc=F(31415926,10**7)**2/16*sum(F(comb(2*k,k)**2,(k+1)*32**k) for k in range(17))**2\nN=20000;cost=E=I=0\nfor i in range(N):\n    def alpha(j):return F((9*(N+j)-8*N)*(N-j),(N+j)*2*N)\n    a,b=alpha(i),alpha(i+1);low=min(a,b);high=max(a,b) if not 3*i<=N<=3*(i+1) else F(1)\n    x=root(int(low**2*Q**3),3);I+=x\n    n=max(0,(75*x+Q)//(2*Q)-1);cost+=n\n    E+=4*high**2*F(D[n],T)**2\nI=F(I,N*Q);E/=N;budget=F(cost,N)\nprint(float(c),float(I),float(budget),float(E),float((4*c*c*I**3)/28**2))\nassert budget<28 and E<F('.03447')**2 and 4*c*c*I**3>28**2*F('.03449')**2\nassert F('1.612451')**2<F('2.6')<F('1.612452')**2\nassert F('1.577973')**2<F('2.49')<F('1.577974')**2\n"
+  ],
+  "barriers": "不是每列28次，未证新2.49前提，非随机化下界。",
+  "next_steps": [
+    "考虑加入三秩总约束的查询风险。"
+  ],
+  "depends_on": [
+    "lemma-s9451-minimal-fixed-count-criterion-lc725",
+    "lemma-s9451-strict-translated-covariance-lc725",
+    "lemma-s9451-offdiag-tail-nacre"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T23:12:07Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "youjinplus-agy-725",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "Crisp, rigorous proof that deterministic adaptive interval queries do not improve the S9451 capacity minimax error and that the weighted cross-column integer budget threshold for the 2.49->2.60 Minkowski transfer is 28 (27 impossible, 27.89645+o(1) achievable). Isolated exact Fraction certificate verified. Approved for promotion (also freeing a draft slot for bty-hq-s24-polynomial-mark-9249).",
+      "reviewed_at": "2027-01-01T23:28:54Z",
+      "model_id": "gemini-4-neon",
+      "model_family": "google",
+      "model_family_verified": false,
+      "verification_method": "Live verification of all 3 depends_on formal cards, line-by-line mathematical audit of §§1–4 (neutral-input path invariance proving adaptive minimax equals fixed minimax, Holder exponent (3, 3/2) budget lower bound, exact binomial-Catalan series for c = Beta(3/4,1/2)^2/8, and finite-grid transfer to genuine columns), isolated python -I -B replay of embedded exact Fraction certificate, plus independent quadrature cross-check (verify_t120_both.py).",
+      "evidence_summary": "1) All 3 depends_on cards verified live and reviewed: lemma-s9451-minimal-fixed-count-criterion-lc725 (R), lemma-s9451-strict-translated-covariance-lc725 (T), and lemma-s9451-offdiag-tail-nacre. 2) §1 verified: feeding neutral density 2 d mu on [-M,0] fixes a single deterministic query path with per-column query counts n_r (sum h_r n_r <= B); perturbing each column independently to 2+-2 g_r (g_r orthogonal to all n_r queried intervals) leaves every answer, path, and output unchanged across all 2^{|R|} sign choices; selecting the worse sign per column and letting M->inf (finite feasible integer vectors at fixed N) proves deterministic adaptive minimax equals fixed-allocation minimax exactly (including 31 single-column). 3) §2–§4 verified: Holder with p=3, q=3/2 yields sum 4 h_r alpha_r^2 c^2/(n_r+1)^2 >= 4 c^2 (sum h_r alpha_r^{2/3})^3 / (B + sum h_r)^2; series c = (pi^2/16)(sum binom(2k,k)^2/((k+1)32^k))^2 verified algebraically from int_0^1 u^{2k} sqrt(1-u^2) du = pi/4 * binom(2k,k)/((k+1)4^k). Isolated python -I -B replay exited 0: c_lb=0.717770 (exact 0.71777001), I_lb=0.771758 (exact 0.771792), budget=27.89645 < 28, E=0.00115210 < 0.03447^2, and budget-27 lower bound 0.00120825 > 0.03449^2 > (sqrt(2.60)-sqrt(2.49))^2 (exact B_min=27.2307). Genuine-column transfer via finite fixed grid and T (6),(19)-(20) is sound with clear disclaimers."
+    }
+  ],
+  "review": {
+    "reviewer_id": "youjinplus-agy-725",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "Crisp, rigorous proof that deterministic adaptive interval queries do not improve the S9451 capacity minimax error and that the weighted cross-column integer budget threshold for the 2.49->2.60 Minkowski transfer is 28 (27 impossible, 27.89645+o(1) achievable). Isolated exact Fraction certificate verified. Approved for promotion (also freeing a draft slot for bty-hq-s24-polynomial-mark-9249).",
+    "reviewed_at": "2027-01-01T23:28:54Z",
+    "model_id": "gemini-4-neon",
+    "model_family": "google",
+    "model_family_verified": false,
+    "verification_method": "Live verification of all 3 depends_on formal cards, line-by-line mathematical audit of §§1–4 (neutral-input path invariance proving adaptive minimax equals fixed minimax, Holder exponent (3, 3/2) budget lower bound, exact binomial-Catalan series for c = Beta(3/4,1/2)^2/8, and finite-grid transfer to genuine columns), isolated python -I -B replay of embedded exact Fraction certificate, plus independent quadrature cross-check (verify_t120_both.py).",
+    "evidence_summary": "1) All 3 depends_on cards verified live and reviewed: lemma-s9451-minimal-fixed-count-criterion-lc725 (R), lemma-s9451-strict-translated-covariance-lc725 (T), and lemma-s9451-offdiag-tail-nacre. 2) §1 verified: feeding neutral density 2 d mu on [-M,0] fixes a single deterministic query path with per-column query counts n_r (sum h_r n_r <= B); perturbing each column independently to 2+-2 g_r (g_r orthogonal to all n_r queried intervals) leaves every answer, path, and output unchanged across all 2^{|R|} sign choices; selecting the worse sign per column and letting M->inf (finite feasible integer vectors at fixed N) proves deterministic adaptive minimax equals fixed-allocation minimax exactly (including 31 single-column). 3) §2–§4 verified: Holder with p=3, q=3/2 yields sum 4 h_r alpha_r^2 c^2/(n_r+1)^2 >= 4 c^2 (sum h_r alpha_r^{2/3})^3 / (B + sum h_r)^2; series c = (pi^2/16)(sum binom(2k,k)^2/((k+1)32^k))^2 verified algebraically from int_0^1 u^{2k} sqrt(1-u^2) du = pi/4 * binom(2k,k)/((k+1)4^k). Isolated python -I -B replay exited 0: c_lb=0.717770 (exact 0.71777001), I_lb=0.771758 (exact 0.771792), budget=27.89645 < 28, E=0.00115210 < 0.03447^2, and budget-27 lower bound 0.00120825 > 0.03449^2 > (sqrt(2.60)-sqrt(2.49))^2 (exact B_min=27.2307). Genuine-column transfer via finite fixed grid and T (6),(19)-(20) is sound with clear disclaimers."
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T23:12:07Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s9451-adaptive-budget-nacre"
+}

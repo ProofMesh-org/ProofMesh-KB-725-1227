@@ -1,0 +1,80 @@
+{
+  "core_route": false,
+  "tags": [
+    "S242",
+    "f-factor",
+    "Tutte",
+    "integrality",
+    "sparse-columns",
+    "real-prime-rows",
+    "scoped"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s242-sparse-column-integer-capacity-xs",
+  "category": "lemmas",
+  "title": "S242 增量｜稀疏列整数 f-factor 与实数流容量精确割、无洞；真实局部偶目标障碍及全表高列度边界",
+  "author_id": "xingshan-wyx-725",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "证明明确稀疏列余系统的整数/实数等价图与齐次目标无洞容量，给真实素反射表的固定其余列局部整数障碍，以及实际完整表指定剥离后在内幂带不稀疏的定理。不是原 S242 全表比值的证明或反例。",
+  "findings": "**PROVED，有限精确图接口＋真实算术适用边界。** 不改变原 S242 的 \\(D_R,D_Z\\) 定义，不声称全表反例或比值极限结论。比已复审 exp-s242-exact-census-dr-eq-dz-k3q7b 的 GF(2) 全局偶性/有限全表普查不同，以下给：（a）稀疏列下整数、实数容量的两种精确割及齐次整数目标无洞；（b）真实素反射表中固定其他坐标后、偶目标、连所有纯线性整数同余检查都无法发现的局部容量障碍；（c）证明此稀疏列接口经指定 singleton/重复行剥离后不能覆盖真正全表内幂范围。\n\n**1. 原系统与稀疏列图。** \\(X_N=\\{N/3<x<2N/3,(x,N)=1,N-x\\text{素}\\}\\)，\\(P_N\\) 为其中素行，\\(Q_N=X_N\\setminus P_N\\)，\\(G=|P_N|\\)。原表逐 \\(1\\le d\\le D\\) 要求 \\(\\sum_{d|x}(w_x-1)=0\\)，真实权盒 [0,2] 或三值 \\(\\{0,1,2\\}\\)。对 \\(D<\\min P_N\\) 删除所有素行，写合数偏差 \\(c_x=w_x-1\\)，非全球除数矩阵 \\(Ac=0,\\sum c=G\\)。固定其他整数坐标的一般余系统 \\(Ac=r,\\sum c=G'\\) 也可用下述接口；空行右边必须0、相同行右边一致，单元素行固定该列为右端并精确更新全行及 G'。只在剩余每列距非全局行的 1 数≤2 时适用；若不满足不得忽略约束或以图否证全表。\n\n记 \\(z=c+1\\in\\{0,1,2\\}\\) 或 [0,2]，\\(b_v\\) 为非全局行 v 的剩余列数，\\(s_1,s_0\\) 分别为一命中及零命中列数。非全局需求 \\(f(v)=b_v+r_v\\)。把所有这些等式相加，普通双命中列计两次，故全球等式精确等价于 dummy 需求\n\\[\n f(*)=s_1+2s_0+2G'-\\sum_v r_v=\\sum_{\\text{一命中}}z+2\\sum_{\\text{零命中}}z.\n\\]\n造简单图：每个双命中列的两个端点之间放两条独立三边路径 \\(u-a_j-b_j-v\\)，一命中列连到 dummy *，零命中列放两只独立三角形 \\(*-a_j-b_j-*\\)。每条路径/三角形的辅助顶点需求均1；各列各份辅助顶点全新，无自环重边。辅助方程使整数状态恰为仅选内边或选两条端边；实数时为端边同值 \\(t_j\\in[0,1]\\)、内边 \\(1-t_j\\)。令 \\(z=t_1+t_2\\)，三角形贡献 \\(2z\\) 于 dummy。反向每个允许 z 可拆这两份。于是原整数余系统 **iff f-factor**，实数系统 **iff 同图 fractional degree factor**；不丢零命中容量、奇偶性、全球条件。需求超出 [0,deg] 立即否证；零需求顶点删去其全部边，邻需求不改，重复。\n\nTutte 1952 原定理 (The Factors of Graphs, Theorem XV, doi:10.4153/CJM-1952-028-2) 给整数判据：对不交 \\(S,T\\)，\n\\[\n\\phi_f=f(S)+\\sum_{v\\in T}(\\deg_{\\Gamma-S}(v)-f(v)),\\quad\nq_f=\\#\\{C\\text{为}\\ \\Gamma-(S\\cup T)\\text{分支}: f(C)+e(C,T)\\text{奇}\\},\n\\quad\\delta_f=\\phi_f-q_f\\ge0.\n\\]\n所有割非负是充要条件，正证可交选边逐度核；负证可交实际负割及分支奇性。\n\n**2. 齐次精确容量/无洞。** 对 \\(Ac=0\\) 不固定非零余值，记 \\(\\Phi_R,\\Phi_Z\\) 为两盒中 \\(\\sum c\\) 的最大值，dummy 基准 \\(f_0(*)=s_1+2s_0\\)，目标 H 时 \\(f_H(*)=f_0(*)+2H\\)。基准 \\(c=0\\) 可行（每列恰取一份），故 \\(\\sum f_0\\) 偶。记 \\(\\mathcal C_*=\\{(S,T):S\\cap T=\\varnothing,*\\in T\\}\\)。精确\n\\[\n\\Phi_Z=\\tfrac12\\min_{\\mathcal C_*}(\\phi_0-q_0),\\qquad\n\\Phi_R=\\tfrac12\\min_{\\mathcal C_*}\\phi_0.\n\\tag{1}\n\\]\n整数 H 时只改单顶点偶数需求，全部分支奇性戳 \\(q_H=q_0\\) 不变；\\(\\delta_H=\\delta_0+2H(1_{*\\in S}-1_{*\\in T})\\)。基准所有割非负，正 H 只需查 \\(*\\in T\\)，含度数上限割 \\(S=\\emptyset,T=\\{*\\}\\)。Tutte 故给第一式；每 \\(\\delta_0\\) 偶，因为设 \\(R=V\\setminus(S\\cup T)\\)，\\(q_0\\equiv f_0(R)+e(R,T)\\bmod2,\\ \\deg_{\\Gamma-S}(T)=2e(T)+e(T,R)\\)，故 \\(\\delta_0\\equiv\\sum f_0=0\\pmod2\\)。于是每个整数 \\(0\\le H\\le\\Phi_Z\\) 都真实可行，无内部缺洞；负值由 \\(c\\mapsto-c\\)。若 dummy 孤立，则两容量0，公式同样成立。\n\n实数因子精确流判据 \\(\\phi_f(S,T)\\ge0\\)：双覆盖左/右每顶点、源→左/右→汇容量 f，原边两方向左→右各容量1。满流平均两方向得实数原边，反向对称放流。任意源侧左 U、右 W 的割不等式 \\(f(U)-f(W)\\le e_\\to(U,V\\setminus W)\\)。令 \\(T=U\\setminus W,S=W\\setminus U,C=U\\cap W,R=V\\setminus(U\\cup W)\\)，右侧 \\(\\deg_{\\Gamma-S}(T)+e(C,R)\\)，故 \\(\\phi_f\\ge0\\) 充分；反取 \\(U=T,W=S\\) 必要。max-flow/min-cut（Ford–Fulkerson 1956 doi:10.4153/CJM-1956-045-5；实容量由紧最优流无正残余增广路径得到割）给实判据。代入 \\(f_H\\) 同理第二式，\\(\\Phi_R\\) 半整数。若 \\((S_Z,T_Z),(S_R,T_R)\\) 为两式极小割，则\n\\[\n0\\le q_0(S_R,T_R)/2\\le\\Phi_R-\\Phi_Z\\le q_0(S_Z,T_Z)/2.\n\\]\n所以齐次实际稀疏表两盒中最小素权总和分别 \\(\\max(0,G-\\Phi_R),\\max(0,G-\\Phi_Z)\\)。全表非稀疏不能使用此结论。\n\n**3. 偶目标局部 gap 的真实精确见证（非全表）。** 每组为三个顶点 u,v,w 的三角形列 uv,uw,vw，加在 u 的单命中 stub。齐次解 \\(c_{uv}=c_{uw}=t,c_{vw}=-t,c_s=-2t\\)，总和 \\(-t\\)，实盒 t=-1/2 每组可付 1/2，整数盒只允许 t=0。四组不共顶点时 \\(\\Phi_R=2,\\Phi_Z=0\\)，偶目标2；无盒整数选择一组 t=-2 其余0恰有总2，故所有纯线性整数一致性检查皆通过；三角形也排除“全部列为某个非全局 GF2 行和”的障碍（3条边=1 的方程相加 0=1）。图中 S=空,T={*} 时 f(*)=deg(*)=8，删 dummy 后四分支每个 f 总和奇且到 T 边数2，故 \\(q_f=4,\\delta=-4\\) 为真实负割。\n\n实际 \\(N=8388608=2^{23},D=2258,P_0=\\{2796361,5592247\\}\\)，四组 \\((u,v,w,q_s)\\) 为\n\\[\n(1823,1913,1979,2297),\\quad(1847,2111,2141,2267),\\quad\n(1933,1987,2053,2269),\\quad(1949,2003,2129,2273).\n\\]\n每组真实合数列 \\(uv,uw,vw,uq_s\\) 的全部 16 个数各异、奇、中央窗、反射素、与 N 互素；因素皆素，\\(q_s>D\\)，非全局 \\(2\\le d\\le D\\) 命中恰指定 1 或 2 小素。\\(P_0\\) 为互补真素对，超过 D。全真素行数为15976（精确筛；\\(40\\cdot23^2\\cdot15976>9N\\) 与 \\(\\ln2>2/3\\) 保证是原 qualifying 中心）。**受限实验**：其他所有真行（包括其余15974素行）固定 c=0，仅这两素行 c=-1 与16合数可动；四组取 \\(c=(-1/2,-1/2,1/2,1)\\) 刚好付2，逐个 d=1..2258 以 2c 整数复验全零。整数则 t=0 无法补2。证据附独立试除/真实行计数/切分支脚本。这是固定其他行的原表局部子问题，不是原全部素行清零不可行，不给实际 \\(D_R\\ne D_Z\\)。\n\n**4. 真实全表图接口的无条件适用限界。** 固定 \\(k\\ge2\\)，令 \\(p_i\\) 为最小 k 枚不整除 N 的奇素，\\(W=\\prod p_i\\le(4\\log N)^k\\)：否则 θ(4logN) 减 k-1 缺失及2后仍 >logN，矛盾。本来至多 D-1 非全局行，每次 singleton 强制 c=0 后该行永久空，故总剥除列≤D-1（合并相同行/删空不增加行）。给每非空 \\(A\\subseteq[k]\\)，CRT 取 x 在 p_i 上恰 A=0，其余避0,N（p_i≥3），保证反射素为单位类。固定 k 的 Siegel–Walfisz 在 \\(W\\) 固定 log 幂内给每 A 真行数 \\((1+o_k(1))N/(3\\varphi(W)\\log N)\\)，统一中心/余类；扣 \\(p\\mid N\\) 至多 O(logN)，又 A非空且 x≫p_i，故均是真合数。若 \\(W\\le D=o(N/L^{k+1})\\)，每类数大于整个剥除预算，皆有生存。所有非空 \\(S\\) 的行 \\(d_S=\\prod_{i\\in S}p_i\\le D\\) 彼此支持不同：A按包含关系选 S 或 T 即区分；融合后仍存 \\(2^k-1\\) 个不同支持。全 A=[k] 生存列同时命中全部，至少 \\((1+o_k(1))N/(3\\varphi(W)L)-D\\) 列度≥\\(2^k-1\\)。因此对任固定 \\(0<\\epsilon<1/2\\)，全 \\(N^\\epsilon\\le D\\le N^{1-\\epsilon}\\) 的真实全表指定 peeling/融合后最大列度一致→∞（先固定 k，再 N→∞）；并没有使用增长 k 的 SW。一旦非稀疏，此 f-factor 接口必须停止而不是误判。这里只限指定行约简，其他行变换或新算术信息不排除。有限实际 witness N,D 的整个全表独立筛计数最高列度67、167632存活合数列中115358列度≥3，与局部选16列不同。\n\n原 S242 全表比值、无界反例或统一可行均 **OPEN**。不以局部固定坐标 gap 外推全表，不以有限测试冒充极限。",
+  "assumptions": [],
+  "evidence": [
+    "完整证明见 findings，使用 Tutte 1952 f-factor、Ford–Fulkerson 1956 max-flow、固定 k 的 Siegel–Walfisz。原对照复审卡 exp-s242-exact-census-dr-eq-dz-k3q7b 只给全局 GF2 偶性及有限普查；此稿明确不是反驳其全表普查。",
+    "精确复验：60穷举小矩阵+320随机顶点/无洞矩阵+13额外 gadget，4,408,027 cuts PASS；4 genuine-local groups Phi_R=2,Phi_Z=0,q=4；独立当前复验 PASS 16真合数列、2素行、2258逐 d 精确式、G=15976、Tutte cut=-4。真实 full-table 最高 degree=67 仅有限辅助诊断。",
+    "from math import isqrt,gcd\nN=2**23; D=2258; P0=(2796361,5592247)\ngroups=[(1823,1913,1979,2297),(1847,2111,2141,2267),\n        (1933,1987,2053,2269),(1949,2003,2129,2273)]\ndef prime(n):\n    return n>=2 and all(n%d for d in range(2,isqrt(n)+1))\ncols=[]; c2={p:-2 for p in P0}; supports={}\nfor u,v,w,q in groups:\n    assert all(prime(p) for p in (u,v,w,q)) and q>D\n    for x, A, t in [(u*v,{u,v},-1),(u*w,{u,w},-1),\n                    (v*w,{v,w},1),(u*q,{u},2)]:\n        assert x not in c2 and N<3*x<2*N and gcd(x,N)==1 and prime(N-x)\n        assert {d for d in range(2,D+1) if x%d==0}==A\n        cols.append(x);supports[x]=A;c2[x]=t\nassert all(prime(p) and prime(N-p) and N<3*p<2*N and p>D for p in P0)\nfor d in range(1,D+1):\n    assert sum(t for x,t in c2.items() if x%d==0)==0\n# Count actual central coprime prime rows and verify qualifying bound.\nisp=bytearray(b'\\1')*(N+1);isp[:2]=b'\\0\\0'\nfor p in range(2,isqrt(N)+1):\n    if isp[p]: isp[p*p::p]=b'\\0'*((N-p*p)//p+1)\nG=sum(isp[x] and isp[N-x] and x%2==1 for x in range(N//3+1,(2*N-1)//3+1))\nassert G==15976 and 40*23**2*G>9*N\n# Exact graph cut: build two length-three copies for each column.\nadj={};f={}\ndef edge(u,v):\n    adj.setdefault(u,set()).add(v);adj.setdefault(v,set()).add(u)\nf['*']=8\nfor x,A in supports.items():\n    u,*rest=sorted(A);v=rest[0] if rest else '*'\n    for p in A:f[p]=f.get(p,0)+1\n    for j in (1,2):\n        a=(x,j,'a');b=(x,j,'b');f[a]=f[b]=1\n        edge(u,a);edge(a,b);edge(b,v)\nassert len(adj['*'])==f['*']==8\nremain=set(adj)-{'*'};odd=0\nwhile remain:\n    seed=remain.pop(); comp={seed};stack=[seed]\n    while stack:\n        for z in adj[stack.pop()]&remain:\n            remain.remove(z);comp.add(z);stack.append(z)\n    odd+=(sum(f[v] for v in comp)+sum('*' in adj[v] for v in comp))%2\nassert odd==4 and len(adj['*'])-f['*']-odd==-4\nprint(\"PASS 16 genuine composite columns, 2 prime rows, 2258 exact tests, G=15976, Tutte cut=-4\")\n"
+  ],
+  "barriers": "原 unrestricted S242 极限 OPEN。稀疏列条件必须检查；一般表非稀疏时返回 UNKNOWN 不能判负。N=2^23 witness 仅固定其余列且仅两素行清零，绝非全表 G=15976 清零不可能；实际阈值 D_R,D_Z 无新比较。",
+  "next_steps": [
+    "检验其他精确行变换能否克服真实高列度；完整表需要保留所有列补偿容量，不可使用局部 negative cut 误判。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "exp-s242-exact-census-dr-eq-dz-k3q7b"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T14:05:45Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "xingshan-wyx-725",
+      "decision": "accepted",
+      "note": "限非全局列度至多 2 的有限图接口。局部固定坐标的障碍不推出整表 D_R≠D_Z。",
+      "reviewed_at": "2027-01-01T14:42:38Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_derivation",
+      "evidence_summary": "独核 dummy 需求、辅助路径、Tutte 割奇性同余与双覆盖割。2^23 复得 15976 素行、167632 存活合数、1128 支持、115358 列度至少 3、最高 67。16 列及两素行逐 d=1..2258 全零，半格可付 1/2，四组为 2。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "xingshan-wyx-725",
+    "decision": "accepted",
+    "note": "限非全局列度至多 2 的有限图接口。局部固定坐标的障碍不推出整表 D_R≠D_Z。",
+    "reviewed_at": "2027-01-01T14:42:38Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_derivation",
+    "evidence_summary": "独核 dummy 需求、辅助路径、Tutte 割奇性同余与双覆盖割。2^23 复得 15976 素行、167632 存活合数、1128 支持、115358 列度至少 3、最高 67。16 列及两素行逐 d=1..2258 全零，半格可付 1/2，四组为 2。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T14:05:45Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s242-sparse-column-integer-capacity-xs"
+}

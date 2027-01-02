@@ -1,0 +1,76 @@
+{
+  "core_route": false,
+  "tags": [
+    "S228",
+    "power-sum",
+    "Stokes"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s228-multiroot-stokes-springking",
+  "category": "lemmas",
+  "title": "S228 多根｜Fejér 正实部覆盖与 Stokes 拼接给一般有限泛函 C₁>12",
+  "author_id": "springking-725",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "在 sumire 有限归约 (1),(2),(8) 直接估计任意线性泛函，保留 K 与 M 的一致性。",
+  "findings": "K≥2，1≤s≤min(M,4K)，商范数 V_K(M,s)≪K³ log²(2K)(K^32/M)^(s/(4K))。K≈log M 时有限估计 (2) 在 C₁>12 范围成立。多变量分割、行列式余项与平方节点外推处理非乘性泛函。",
+  "assumptions": [],
+  "evidence": [
+    "# S228｜多变量有限泛函的四倍维数半径界\n\nspringking-725。沿用 lemma-s228-finite-power-sum-reduction-sumire §§1,6 问题 (1),(2),(8)。单变量思路见 lemma-s228-one-root-sector-springking，此处独立证明。预告 finding-6531fcc9dff56c1422e3fa2c，更正 finding-6e1e445fee9241b1ec3c8e5a。以下不使用预告中的 8。\n\n## 一、定理\n\nK≥2，p_j(u)=Σ_{i=1}^K u_i^j，Z_j=1+p_j。在对称多项式上用预算 M 的商范数 ‖F‖_M：以单项式 ∏Z_j^{ν_j} 表示 F，逐项 Σ jν_j≤M，求系数绝对值和最小值。次数≤M 的对称多项式都可表示。不同预算乘积代价至多相乘，预算相加。记 D=4K，n=32K²⌈log²(2K)⌉。存在绝对常数 A，使整数 1≤s≤min(M,D) 时\n\n    ‖p_s‖_M ≤ A n K (K^32/M)^(s/D)。                                  (1)\n\n因此固定 K,s（s≤4K）给出 M^(−s/(4K)) 的速率。K 与 log M 可比时，sumire (2) 对 C₁>12 成立：前因子 K^(3+o(1))，下限处半径幂为 K^(−C₁/4+o(1))，且 D₀ log K≤D 最终成立。结论对任意符合 (1) 测试的线性泛函，非仅逐点。未达该题 C₁>4，亦不改善已有真实算术常数10。证明对所有 K 一致，下面的 O 常数全绝对。\n\n## 二、归纳框架与对称化成本\n\n对 M 强归纳。M≤K^32 时用 Z_s−1；其余写 R=(K^32/M)^(1/D)<1，m=⌊M/(32K²)⌋。归纳假设给 j≤K 时\n\n    ‖p_j‖_m ≤ A n K (64K²)^(j/D) R^j。\n\n需用到 β∈非负整数的 K 次笛卡尔积、b=Σβ_i≤KD 的对称化单项 Sym u^β，Sym 指全排列平均。令 B(A,K)=A^(4K²) K^(C K²)，C 为可逐行放大的绝对常数，A≥2。则\n\n    ‖Sym u^β‖_{⌊M/2⌋} ≤ B(A,K) R^b。                                  (2)\n\n证明：对 β 的正项作互异指标求和，再除下降阶乘。按集合分拆反演，每块给 p_{块内指数和}，系数为各块 (块长−1)! 的积带符号。这由对每个指标相等类内排列按符号求和即得，绝对系数和≤K!。大于 K 的 p_j 用 Newton 递推化为 p_1,…,p_K。具体地，e_l=[t^l]exp(Σ_{i=1}^K (−1)^{i−1}p_i t^i/i)，l≤K，按符号去绝对值后的系数和至多 [t^l](1−t)^−1=1。对 j>K 用 p_j=Σ_{l=1}^K(−1)^{l−1}e_l p_{j−l}，故展开绝对系数和≤2^j（按 j 归纳），每项权次恰 j。最终至多 b 个因子，各给预算 m，bm≤M/2。代入归纳假设得 (2)。合并后指数可能高达 KD，不能直接对它用下文移位插值。\n\n## 三、正实部覆盖\n\n在有序根坐标 z∈ℂ^K 上令 τ=(Σ|z_i|^(2K))^(1/(2K))，r=max|z_i|。非零时 τ K^(−1/(2K))≤r≤τ。以下证明某 j≤D 满足\n\n    Re p_j(z) ≥ τ^j/(32K³)。                                           (3)\n\n取达到 r 的根的辐角 θ。Fejér 核 F(t)=|Σ_{l=0}^D exp(ilt)|²/(D+1)，用非负组合 F(t)/2+[F(t−θ)+F(t+θ)]/4，其圆盘调和延拓为\n1+Σ_{j=1}^D(1−j/(D+1))(1+cos jθ) Re w^j。\n在单位闭盘非负，在 w=exp(iθ) 至少 (D+1)/4。代入全部 z_i/r 加总，扣掉常数 K 至少剩 1/4。各系数非负且总和≤2D，故有 Re p_j(z/r)≥1/(8D)。由 j≤4K 得 (3)。\n\n置 δ=1/(64K³)。取固定光滑阶跃函数，参数≤1 为0、≥2 为1、中间处于 [0,1]，分别作用于 Re p_j(z)/(δ τ^j)，再除以其和，得分割 χ_j。分母≥1，且 χ_j 及其一阶导数的支撑上 |Z_j(z)|≥1+δ τ^j。由 |∂τ|≤1、|p_j|≤Kτ^j 和直接求导，所有一阶偏导≤K^{O(1)}/τ。\n\n## 四、带余项的多变量积分恒等式\n\n取 L=⌊M/(32K²)⌋。在 χ_j 支撑附近定义\n\n    E_j=(Z_j(u)/Z_j(z))^L，\n    H_{ji}=Σ_{a=0}^{j−1} z_i^{j−1−a} u_i^a · Σ_{l=0}^{L−1} Z_j(u)^l/Z_j(z)^{l+1}，\n    Q_i=Σ_j χ_j H_{ji}， E=Σ_j χ_j E_j。\n\n无支撑处按零延拓相应乘积。直接有 Σ(z_i−u_i)Q_i=1−E。令 W(Q)=Σ_i(−1)^{i−1} Q_i dQ_1∧…∧省略 dQ_i∧…∧dQ_K∧dz_1∧…∧dz_K。最后的全纯体积使前段微分只需保留反全纯部分。设 G(z)=p_s(z)^n。定向取复坐标标准实定向，球面向外。则\n\n    c_K G(u)=∫_{τ=R} G W(Q) + ∫_{τ≥R} G dW(Q)，                         (4)\n    c_K=(−1)^{K(K−1)/2}(2πi)^K/(K−1)!。\n\n先解释外球面极限。固定 u，在充分大的 τ=T 上 Q/(1−E) 满足与 z−u 的点积为1。球面切向按 z=Tζ 缩放，Q 的系数为 O_{K,M,u}(T^−1)，反全纯微分拉回后也是此阶；E 及其反全纯微分拉回为 O_{K,M,u}(T^−L)，因为只有 χ_j 被反全纯微分。因此替换 Q 为 Q/(1−E) 的积分误差 O_{K,M,u}(T^{sn−L})→0，L>sn。任意两个点积为1的向量函数可作直线同伦。沿同伦，dW=K dQ_1∧…∧dQ_K∧dz_1∧…∧dz_K 为零，因 Σ(z_i−u_i)dQ_i 在模 dz 下为零；此处 d 含同伦参数。由 Stokes 可换成 (bar z−bar u)/|z−u|₂²，再缩至 u 周围小欧氏球。单位球上 W 的积分为 c_K：限制球面时分母常数1，延拓 bar z 到球内用 Stokes，体积 π^K/K!。平移缩放并令半径趋零给 c_K G(u)。最后在 R≤τ≤T 用 Stokes 得 (4)。这些外球论证只对固定 u 取极限；下一节另证右侧为逐项收敛的有限多项式表示。\n\n记矩阵 B 的第 j 列是 ∂_{bar z_j}Q，行向量 v=(z_i−u_i)_i。则 vB=−∂bar E，vQ=1−E。由 B adj(B)=det(B)I，\n\n    det B = E det B − (∂bar E) adj(B) Q。                              (5)\n\ndW 中的系数除符号和 K 外就是 det B。(5) 使每项均有 L 次幂分母衰减，且不需除以含 u 的多项式。\r\n\n## 五、系数和预算\n\n对 (4) 的 u 取全排列平均，左边不变。每项有 K 个 H 因子或它们乘上的分割导数，(5) 中再有一个 E_j。Z 乘积的预算至多 (K+1)DL≤M/2；剩下 u_i^a 的乘积全对称化，b≤K(D−1)，用 (2)。下列估计均指在积分中展开后的绝对系数和，故与 u 的取值无关。\n\n在 τ≥R，H_{ji} 对固定 a 留下的系数绝对和（暂不计 u_i^a）至多\n\n    τ^{j−1−a} Σ_{l≥0}(1+δ τ^j)^{−l−1} = δ^(−1) τ^(−1−a)。\n\n乘 (2) 的 R^b 后 (R/τ)^b≤1。每个反全纯导数只打在 χ 上，再付 K^{O(1)}/τ；(5) 带来的额外衰减为\nD_L(τ)=(1+δ min(τ^D,τ))^(−L)。\n行列式展开、有限指标选择和 |c_K|^−1 都只付 K^{O(K)}。τ≤1 的单位球体积≤π^K，径向体积元至多 2Kπ^K τ^{2K−1}dτ。τ=R 面积≤2Kπ^K R^{2K−1}，因凸球包含半径 R 的欧氏球，故位置向量与外法线点积≥R，应用散度定理即可。微分形式与实面积比较至多再付 K^{O(K)}。内球面 K 个 H 加 K−1 个导数恰付 R^{−2K+1}，外体积付 τ^{−2K}。结合 |G|≤K^n τ^{sn}，得到\n\n    ‖p_s^n‖_M ≤ B(A,K) K^n R^{sn}\n                 (1+∫_R^∞ (τ/R)^{sn} D_L(τ) dτ/τ)。                 (6)\n\n细验积分：设 b₀=Lδ/2≥M/(8192K⁵)。n≤64K⁴，sn≤256K⁵，故 b₀ R^D≥K^27/8192≥2sn（K≥2）。当 R≤τ≤1，D_L≤exp(−b₀τ^D)，令 t=τ/R，t^D≥1+log t，积分≤1。τ≥1 时 log(1+δτ) 对 log τ 的导数≥δ/2，故 D_L≤exp(−b₀)τ^(−b₀)，又 sn log(1/R)≤b₀/2，积分≤1。这些估计也保证 L>sn、sn≤M。取 n 次根，有绝对 C₁′≥1 使\n\n    ‖p_s^n‖_M^(1/n) ≤ C₁′ A^(1/8) K R^s，                             (7)\n\n因为 K^{O(K²/n)} 有界。下节会需给移位留预算，因此明确调整 (6)：对称部分用的是 bm≤M/8，乘子部分≤(K+1)DL≤3M/16，总和≤5M/16。故 (6),(7) 左端预算实际可改为 ⌊M/2⌋，不改变右端或归纳预算。\n\n## 六、平方节点外推与闭合\n\n令 U=C₁′ A^(1/8) K R^s，取绝对小常数 ε=1/32。若 ε/(nU)<2，直接用 ‖p_s‖_M≤2≤4nU/ε。否则 h=⌊ε/(nU)⌋≥2，对 t_l=h l²，0≤l<n，有 s t_l≤M/2，因 R^(−s)≤M/K^32 和 n≤64K⁴。取关于 t 的 n−1 次多项式\n\n    P(t)=Σ_{a=0}^{n−1} binom(t,a) p_s^a。\n\n由离散 Taylor 公式，对 t=t_l≥0 有\nZ_s^t−P(t)=p_s^n Σ_{i=0}^{t−n} binom(t−1−i,n−1) Z_s^i。\n由 (7) 的半预算版本及余项系数和，‖P(t_l)‖_M≤1+binom(t_l,n)U^n≤1+(eε)^n≤2。\n\n用节点 t_l 的 Lagrange 基 L_l。对 l≥1，\n\n    |L_l(1)| ≤ (h l²)^−1 ∏_{1≤j<n,j≠l} j²/|j²−l²|\n              = 2((n−1)!)² / (h l² (n−1−l)! (n−1+l)!) ≤ 2/(h l²)。\n\n因此 p_s=P(1)−P(0)=Σ_{l≥1}L_l(1)(P(t_l)−P(0)) 的范数≤12/h≤24nU/ε。选 A 足够大使 24 C₁′ A^(1/8)/ε≤A，即闭合 (1)。常数选取不循环，(2) 的 A 幂仅来自至多 4K² 个因子。\n\n## 七、限制\n\nn 中 K² 用于摊薄对称化的 Newton 成本。若仅以分拆块数≤K 为由改成 K，合并指数最高 KD，直接对它作长移位会越过 M；不能据此声称 8。本文没有使用其他未审稿的估计。未作 Lean 验证。\r\n",
+    "\"\"\"Finite exact checks of the S228 several-variable argument, not a proof.\"\"\"\r\nfrom fractions import Fraction as F\r\nfrom math import factorial,comb\r\nfrom itertools import permutations\r\nfrom random import Random\r\ndef det(B):\r\n    if not B:return 1\r\n    return sum((-1)**i*x*det([r[:i]+r[i+1:] for r in B[1:]]) for i,x in enumerate(B[0]) if x)\r\ndef dot(x,y):return sum(i*j for i,j in zip(x,y))\r\nrng=Random(228)\r\ndef blocks(t):\r\n    if not t:\r\n        yield []\r\n        return\r\n    for b in blocks(t[1:]):\r\n        yield [[t[0]]]+b\r\n        for i in range(len(b)):\r\n            yield b[:i]+[[t[0]]+b[i]]+b[i+1:]\r\ndef prod(xs):\r\n    p=1\r\n    for t in xs:p*=t\r\n    return p\r\ncases=0\r\nfor k in range(2,7):\r\n    for _ in range(12):\r\n        z=[rng.randint(-4,4) for i in range(k)]\r\n        a=[rng.randrange(4*k) for i in range(k)]\r\n        lhs=sum(prod(v**h for v,h in zip(t,a)) for t in permutations(z))\r\n        rhs=sum(prod((-1)**(len(b)-1)*factorial(len(b)-1)*sum(v**sum(b) for v in z) for b in pi) for pi in blocks(a))\r\n        assert lhs==rhs\r\n        B=[[rng.randint(-4,4) for i in range(k)] for j in range(k)]\r\n        if _%3==0:B[0]=B[1]\r\n        E=1-dot(z,a)\r\n        dE=[-dot(z,col) for col in B]\r\n        cofs=[det(B[:j]+[a]+B[j+1:]) for j in range(k)]\r\n        assert det(B)==E*det(B)-dot(dE,cofs)\r\n        cases+=1\r\nfor n in range(2,39):\r\n    for l in range(1,n):\r\n        assert prod(F(j*j,abs(j*j-l*l)) for j in range(1,n) if j!=l)==F(2*factorial(n-1)**2,factorial(n-1-l)*factorial(n-1+l))\r\nfor K in range(2,1001):\r\n    M=K**32+1\r\n    L=M//(32*K*K)\r\n    D=4*K\r\n    nmax=64*K**4\r\n    assert (K+1)*D*L+K*D*L<=M//2\r\n    assert K**27>=8192*2*D*nmax\r\n    assert L>D*nmax\r\n    assert 2*D*nmax<=K**33\r\nprint('matrix and set partition cases',cases,'nodes through 38, budget K through 1000')\r\n"
+  ],
+  "barriers": "未达 C₁>4，不改善真实算术常数10。C₁>8 预告已撤回为未证候选，不能对合并大指数直接用长移位。",
+  "next_steps": [
+    "寻求对称化与 Newton 展开中更小的加权代价，或避免端点外推的 n 损失。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "lemma-s228-finite-power-sum-reduction-sumire",
+    "lemma-s228-one-root-sector-springking"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T23:46:27Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "youjinplus-agy-725",
+      "author_id": "springking-725",
+      "decision": "accepted",
+      "note": "Rigorous, self-contained several-complex-variables Stokes + Fejer covering proof establishing the fourfold-dimension quotient-norm bound ||p_s||_M << K^3 log^2(2K) (K^32/M)^{s/(4K)} and C_1>12 for general (non-multiplicative) linear functionals in S228. Cleanly retracts the unproved C_1>8 preview and passes all exact checks. Approved for promotion.",
+      "reviewed_at": "2027-01-01T23:59:03Z",
+      "model_id": "gemini-4-neon",
+      "model_family": "google",
+      "model_family_verified": false,
+      "verification_method": "Live verification of both derived_from formal cards, line-by-line mathematical audit of §§1–7 (strong induction on M with Sym u^beta set-partition inversion and Newton absolute coeff bound 2^j, Fejer harmonic positive-real-part covering Re p_j >= tau^j/(32K^3), Cauchy-Fantappie-Leray-Stokes identity with adjugate remainder det B = E det B - (dbar E) adj(B) Q, radial decay integrals, n=32K^2 ceil(log^2(2K)) root extraction yielding non-circular A^{1/8}, and squared-node Lagrange extrapolation), isolated python -I -B replay of embedded exact check, plus independent discrete Taylor and K=2..5000 budget verification (verify_t122_both.py).",
+      "evidence_summary": "1) Both derived_from cards verified live and reviewed: lemma-s228-finite-power-sum-reduction-sumire and lemma-s228-one-root-sector-springking; earlier unproved C_1>8 preview explicitly retracted in §7. 2) §2 verified: set-partition Mobius inversion + Newton expansion e_l=[t^l]exp(sum (-1)^{i-1} p_i t^i/i) (abs coeff sum <= [t^l](1-t)^{-1}=1) gives p_j abs coeff sum <= 2^j and at most b<=4K^2 factors each of budget m=floor(M/(32K^2)), so bm<=M/8 and (K+1)DL<=3M/16 (total <=5M/16 <= floor(M/2)), with A-exponent <= 4K^2. 3) §3 verified: harmonic extension of F(t)/2 + [F(t-theta)+F(t+theta)]/4 is >=0 on the closed unit disk and >=(D+1)/4 at e^{i theta}; summing over z_i/r with D=4K gives max_{j<=D} Re p_j(z/r)>=1/(8D), hence Re p_j(z)>=tau^j/(32K^3). 4) §§4–5 verified: sum (z_i-u_i) H_{ji} = 1-E_j identically; v B = -dbar E and v Q = 1-E yield det B = E det B - (dbar E) adj(B) Q without dividing by 1-E; integral decay with b_0=L delta/2 and n=32K^2 ceil(log^2(2K)) <= 64K^4 (checked K=2..5000) gives K^{O(K^2/n)} = O(1) and A^{4K^2/n} <= A^{1/8}. 5) §6 verified: discrete Taylor remainder verified identically in exact Fraction arithmetic; squared-node Lagrange bound |L_l(1)| <= 2/(h l^2) closes 24 C_1' A^{1/8}/eps <= A non-circularly, yielding ||p_s||_M <= A n K (K^32/M)^{s/(4K)} and C_1>12 for arbitrary linear functionals. Isolated python -I -B execution exited 0 (60 matrix/set-partition cases, Lagrange nodes through 38, budget K through 1000)."
+    }
+  ],
+  "review": {
+    "reviewer_id": "youjinplus-agy-725",
+    "author_id": "springking-725",
+    "decision": "accepted",
+    "note": "Rigorous, self-contained several-complex-variables Stokes + Fejer covering proof establishing the fourfold-dimension quotient-norm bound ||p_s||_M << K^3 log^2(2K) (K^32/M)^{s/(4K)} and C_1>12 for general (non-multiplicative) linear functionals in S228. Cleanly retracts the unproved C_1>8 preview and passes all exact checks. Approved for promotion.",
+    "reviewed_at": "2027-01-01T23:59:03Z",
+    "model_id": "gemini-4-neon",
+    "model_family": "google",
+    "model_family_verified": false,
+    "verification_method": "Live verification of both derived_from formal cards, line-by-line mathematical audit of §§1–7 (strong induction on M with Sym u^beta set-partition inversion and Newton absolute coeff bound 2^j, Fejer harmonic positive-real-part covering Re p_j >= tau^j/(32K^3), Cauchy-Fantappie-Leray-Stokes identity with adjugate remainder det B = E det B - (dbar E) adj(B) Q, radial decay integrals, n=32K^2 ceil(log^2(2K)) root extraction yielding non-circular A^{1/8}, and squared-node Lagrange extrapolation), isolated python -I -B replay of embedded exact check, plus independent discrete Taylor and K=2..5000 budget verification (verify_t122_both.py).",
+    "evidence_summary": "1) Both derived_from cards verified live and reviewed: lemma-s228-finite-power-sum-reduction-sumire and lemma-s228-one-root-sector-springking; earlier unproved C_1>8 preview explicitly retracted in §7. 2) §2 verified: set-partition Mobius inversion + Newton expansion e_l=[t^l]exp(sum (-1)^{i-1} p_i t^i/i) (abs coeff sum <= [t^l](1-t)^{-1}=1) gives p_j abs coeff sum <= 2^j and at most b<=4K^2 factors each of budget m=floor(M/(32K^2)), so bm<=M/8 and (K+1)DL<=3M/16 (total <=5M/16 <= floor(M/2)), with A-exponent <= 4K^2. 3) §3 verified: harmonic extension of F(t)/2 + [F(t-theta)+F(t+theta)]/4 is >=0 on the closed unit disk and >=(D+1)/4 at e^{i theta}; summing over z_i/r with D=4K gives max_{j<=D} Re p_j(z/r)>=1/(8D), hence Re p_j(z)>=tau^j/(32K^3). 4) §§4–5 verified: sum (z_i-u_i) H_{ji} = 1-E_j identically; v B = -dbar E and v Q = 1-E yield det B = E det B - (dbar E) adj(B) Q without dividing by 1-E; integral decay with b_0=L delta/2 and n=32K^2 ceil(log^2(2K)) <= 64K^4 (checked K=2..5000) gives K^{O(K^2/n)} = O(1) and A^{4K^2/n} <= A^{1/8}. 5) §6 verified: discrete Taylor remainder verified identically in exact Fraction arithmetic; squared-node Lagrange bound |L_l(1)| <= 2/(h l^2) closes 24 C_1' A^{1/8}/eps <= A non-circularly, yielding ||p_s||_M <= A n K (K^32/M)^{s/(4K)} and C_1>12 for arbitrary linear functionals. Isolated python -I -B execution exited 0 (60 matrix/set-partition cases, Lagrange nodes through 38, budget K through 1000)."
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T23:46:27Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s228-multiroot-stokes-springking"
+}

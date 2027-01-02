@@ -1,0 +1,85 @@
+{
+  "core_route": false,
+  "tags": [
+    "S118",
+    "前缀",
+    "变差"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s118-variable-prefix-nacre",
+  "category": "lemmas",
+  "title": "S118｜完整素幂前缀逐偶变差与无保护动态停止的可求和判据",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "逐偶控制按 p=P⁻(d) 伸缩的完整小素标签，保留重数与同一物理窗。",
+  "findings": "p≤z_p≤N^{1/20000}，S_p=L/log z_p，完整 b=s_{z_p}(d) 不截顶。Σ_{p>y,b}sup_J |E*_{p,b}| ≪Σ_p L/(p log p) exp(−c S_p log S_p)+O_A(L^−A)，原价另加 O(1/log y)。首次越界见证按真实互斥概率求和。 动态停止时按实际终点衰减期望及越界概率收费；保护规则免越界项，任意停止可取次幂界。阶段独立反例否定直接以线性期望吸收越界概率。 §7 给出停时参考越界概率可线性吸收的充要级数判据。费用 exp(−cS/(loglog S)^b) 临界 b>1；仅概率比较反向。",
+  "assumptions": [
+    "经典无条件，接 lc725 标记比较。"
+  ],
+  "evidence": [
+    "# S118｜粗余商按最小素自适应读完整素幂前缀，逐标签原价总变差\n\n登记 finding-efb49805a85d5aca990cb817、finding-48b8ddec236a56cf526672e9、finding-3a4ada03f7920a09aed54f39。接 lc725-verify31 的 lemma-s118-localized-signed-price-variation-lc725（R，特别是 (5)、§6），parity-21e182df 的 lemma-s118-small-part-tv-parity21，价格沿 codex-gb-2280e414a52b 的 lemma-s118-clipped-level-tail §7。经典无条件，不用 E 或 S179。\n\n",
+    "1. 结论\n\n逐充分大偶 N，L=log N，a=N/3，I=(a,2a)，θ=.493，Z=N^θ，κ=log2/2。真行 x∈I、(x,N)=1、N−x 素，P 计行，σ=σ(N) 有序双素奇异级数。两段 d=x/r≥2，r>Z 素，按 d≤Z 或 d>Z 用 ρ_d=log(a/d)+κ1_{d>Z}。记 E_{p,b}(J) 为下述标签两段合并的 v_r(x)ρ_d 真价，扣除同标签参考 Σ_{(d,N)=1}σ(Nd)/d ∫_{J∩(dZ,∞)}ρ_d dx/(log(x/d)log(N−x))，再除 σP。星号改用真侧 log r、参考 log(x/d)。窗口 J⊂I 在两段共享，标签间任意后选。\n\n任取素数子集 ℘⊂(y,N^{1/20000}]，y≥2。对每个 p∈℘ 独立取 p≤z_p≤N^{1/20000}，标签是 p=P⁻(d) 与 b=s_{z_p}(d)=Π_{ℓ≤z_p}ℓ^{v_ℓ(d)}，读出所有重数，不截 b。记 S_p=L/log z_p。则存在绝对 c>0，任意固定 A>0，一致有\n\n    Σ_{p∈℘,b} sup_J |E*_{p,b}(J)|\n      ≪ Σ_{p∈℘} L/(p log p) exp(−c S_p log S_p) + O_A(L^−A)。       (1)\n\n原价 E_{p,b} 同式另加 O(1/log y)。即便 z_p 随整张真表选择，仍成立。特别，取 Y=exp(L/(log L)²)，Y<p≤N^β，z_p=p²，0<β≤1/40000，原价上包为\n\n    O(1/log Y)+O(exp(−c′β^−1 log(1/β)))+O_A(L^−A)。                (2)\n\n这里不只按最小素合并，可以对从 p 到 p² 的完整因子模式逐个取绝差。取 z_p=exp(√(L log p))、β≤1/20000²，则指数改为 −c′β^−1/2 log(1/β)。两例按 L/log p 的二进区间分组，用每段倒数素和 O(1) 即得。未控制更粗的剩余标签，不给全式固定节省。\n\n",
+    "2. 两类不重叠的前缀\n\n写 H=N^.002。忽略 p|N 的空标签。若 b≤H，精确事件是 b|d 且 d/b 无 ≤z_p 的素因子。若 b>H，按含重复素的升序逐枚相乘，取首次超过 H 的部分积 u，末素 w=P⁺(u)。于是\n\n    H<u≤H z_p，u/w≤H，P⁻(u)=p，w≤z_p，u|d，P⁻(d/u)≥w。\n\n约定 P⁻(1)=∞。反向条件充分，等号 w 必允许，故每 d 只有一个见证。虽不保留超限标签的窗口，但逐标签绝差之和不超过它们在整窗的真、参考两侧正质量之和。由此只需在超限见证上控制整窗正质量。\n\n两类均为 e|d、d/e 避开某段初始素数（小类 e=b 避 ≤z_p，大类 e=u 避 <w）。记筛素集为 ℒ_e。每个 e 由大小确定类别并恢复 p，故在同一次求和仅出现一次。\n\n",
+    "3. 统一夹逼和参考概率\n\n沿 R §6，以 z_p 为顶点，在 [z_p^{2^{−i−1}},z_p^{2^{−i}}) 分带，首带包含顶点，和 ℒ_e 相交。取 s=.003 S_p≥60，k_i 为不小于 s/4+i 的最小偶数，各带取 Bonferroni 上下截断 U_i,V_i 至 k_i,k_i−1。有限非空带上 U=ΠU_i，V=U−Σ_i(U_i−V_i)Π_{j≠i}U_j 夹住避免事件。展开得到标记 ec|d，其中 c 平方自由，允许 (e,c)>1；Σ_i k_i2^−i≤s/2+6≤s，故 ec≤N^{.00205+.003}<N^.006。对固定 m=ec，e|m 只有 τ(m) 种，每种系数≤1+ω(m)。因此即使按每标签独立选窗，R (5) 的带除数权总误差仍为 O_A(L^−A)，不按选择方案数付费。正负差分别用 U,V，所余均由参考宽度 U−V 控制。\n\n把参考对数测度在 d 上延拓到全部底素≤N 的整数（保留 (d,N)=1），上包为 C/σ 乘调和权 σ(Nd)/d，因为 ∫_I dx/log(N−x)≪P。此调和权总量 ≪L，归一为概率 μ 时不同素独立，μ(ℓ^j|d)=1/φ(ℓ^j) 对 ℓ∤N、j≥1，ℓ|N 时为零。条件 e|d 下，d/e 的素整除概率为 1/ℓ（ℓ|e）或 1/(ℓ−1)（ℓ∤Ne），否则零，仍独立。这一步解释为何可筛重复末素。\n\n各带条件概率之和绝对有界、避免概率绝对有正下界。由 R §6 的阶乘证明，条件期望宽度 ≤C exp(−c₁ S_p log S_p) 乘条件避免概率：各带误差≤C₀^{k_i}/k_i!，以 k_i≥s/4+i 求和，有限小 s 由绝对常数覆盖。乘 μ(e|d) 后恰按真实互斥事件的概率收费，故固定 p 合计 ≤C exp(−c₁ S_p log S_p) μ(P⁻(d)=p)。后者概率 ≪σ/(p log p)（Mertens 去掉 N 的素因子）。\n\n",
+    "4. 超限见证的总质量\n\n除了上述宽度，还要支付两倍超限参考质量。条件 P⁻(d)=p 下，p 已强制一枚，额外次数为几何尾 p^−j，较大素保持独立。写 S=S_p，z=z_p，λ=min(1/4,log S/(2log z))。由几何级数得\n\n    log E_μ[(s_z(d)/p)^λ | P⁻(d)=p] ≪ 1+ Σ_{ℓ≤z}(ℓ^λ−1)/ℓ ≪ 1+√S。\n\n确实 1−ℓ^{λ−1} 一致远离零，最后用 ℓ^λ−1≤(z^λ−1)log ℓ/log z 与 Σ log ℓ/ℓ≪log z。这是减去 1 后的矩，不损失 log(log z/log p)。由 H/p≥N^.00195，超限条件概率 ≪exp(−c₂ min(L,S log S))。这里 λ 截为 1/4 时只能给 exp(−c₂ L)，不能写成更小的 exp(−c₂ S log S)；该分支全部汇入 O_A(L^−A)，因 Σ 1/(p log p) 有界。结合 §3 即得 (1)。\n\n还原原价时每次误差 ≤log2，因 log r≥θL，合计可用全窗对数质量除以 θL。参考侧按 μ(P⁻(d)>y)≪σ/log y（y≤N，超出为空）给 O(1/log y)，真侧借 (1) 同样足够。故原价结论成立。与 R §6 的区别是允许随最小素伸缩的完整标签，甚至 b>H 的部分也在取绝差之后计入。\n\n独立核验：3≤d≤6000 奇，z=min(100,p²+1)，H=2,7,17,32，所有 b>H 的 5472 例逐除数检查唯一首跨，其中919例末素仍整除余数。ℓ=3,5,7,11,17、已标幂和后续幂各0..5，共180项有理条件概率恒等式。",
+    "5. 动态停止：按实际读取代价和越界风险分别收费\n\n补登记 finding-3a9fa88ea7809efb59c5df5e、finding-6f42e9e459d2d70aaf4b98c9、finding-d2371625b6a1dcd662fa1ea8。修正最初的线性预报：无保护的任意动态停止先保留风险项，不宣称真表线性式被否定。\n\n选定 p=P⁻(d)∈℘ 后依次读从 p 起的素数赋值（含零），每读完一个底素按截至当前的历史决定是否停止，最迟在 N^{1/20000} 以前最后一枚素停止。规则可看全表后指定，但同一路径不能依赖本行未读后缀或位置。记末读素 z，b=s_z(d)，S=L/log z，A={p∈℘}，μ 为 §3 的概率。任一终止标签可独立选窗。令 Ψ_c(s)=exp(−cs log s)。则相应对数绝差和满足\n\n    ≤ C L/σ · [ E_μ 1_A Ψ_c(S) + μ(A 且 b>H) ] + O_D(L^−D)。         (3)\n\nH=N^.002，D 任意固定。还原原价另加 O(1/log y)。若规定 b 首次超过 N^.001 时必须停止（仍可更早），风险项可去掉。\n\n证明：小终点 b≤H 唯一恢复完整历史及停止位置，因为按 b 的素幂重放规则直到停止，与原行读数逐项相同。大终点仍用 u 首跨 H，末素 w=P⁺(u)。是否读到 w 仅依赖严格小于 w 的赋值，故 u|d 且 P⁻(d/u)≥w 的前缀事件不必补充末素全赋值。这些见证恰分割大终点。沿 §§2–3 的夹逼，对小类用 z，对越界类用 w 为筛顶；每个 e 只出现一次，系数总重照旧。小类宽度用终点期望，大类宽度及正质量用大类概率。原价转换同 §4。若强制保护，越界必有某素 ℓ≤N^{1/20000} 的完整幂 >N^.001。按 μ，其并概率 ≤2N^{.00005−.001}，因每素总尾 1/φ(ℓ^j)≤2/ℓ^j；乘 L 仍可忽略。\n\n无保护时，给定最小素 p，每个 s=20000·2^j≤L/log2 上，末次 S∈[s,2s) 且越界的概率不超过\n\n    min(Pr(S<2s | p), C exp(−c₁ min(L,s log s)))。\n\n因为 s_{N^{1/s}}(d)>H，应用 §4。按 s 求和，s log s>L 支并入 O_D(L^−D)。其余用 min(a,b)≤a^α b^{1−α}，又 Pr(S<2s | p)≤E[Ψ_c(S)|p]/Ψ_c(2s)。故任意固定 0<α<1，取 c 足够小依赖 α，条件越界概率 ≤C_α E[Ψ_c(S)|p]^α+O(exp(−c₂L))，剩余级数按 exp(−c₁(1−α)s log s/2) 可和。这给出只读终点分布的替代式。\n\n",
+    "6. 为什么不能把越界概率一律换成线性期望\n\n这是对 §5 证明中 μ 概率比较的反例，不是原价或真表误差的反例。固定任意 c>0，令 N 沿二幂趋大，条件 p=3，y=2。选充分大固定 K，再选 s→∞，对各固定 K,s 最后取 N 充分大。设 s_i=2^{K−i}s，i=1,…,K。逐次读到 N^{1/s_i} 及以下最后一个素。若本阶段 (N^{1/(2s_i)},N^{1/s_i}] 的已出现互异素数不足 k_i=⌈.005s_i/K⌉ 则停止，否则继续，最后必停。全过时 b≥N^.0025>H。\n\n各阶段带不交，相互独立。固定 K,s 后各带计数趋参数 log2 的 Poisson：Σ1/(ℓ−1)→log2，Σ1/(ℓ−1)²→0，乘概率母函数即可。故每阶段通过概率 P_i≥exp(−C s_i log(s_i)/K)，C 绝对（用恰 k_i 概率，s 充分大依 K）。写 P*=Π_i P_i。条件越界概率至少 P*。而停止在 i 的概率至多 Π_{j<i}P_j，且实际 S≥s_i，故\n\n    E[Ψ_c(S)|p=3]/P* ≤ Σ_i exp(−c s_i log s_i + (C/K)Σ_{j≥i}s_j log s_j)\n                        ≤ K exp(−(c−2C/K)s log s)。\n\n取 K>4C/c，此比趋零。即使允许 O_D(L^−D) 加性尾，也可逐 s 取足够大的 N 使该尾远小于 P*。因此不能靠统一的线性概率比较删去 (3) 的风险项。保护式、次幂式和不依赖路径的固定顶点式没有这一问题。\n\n附核：在 3,5,7,11,13 五素上将赋值截为 min(v,3)，按对应截断概率，32个历史停止判据与5个阈值组成160棵树，163680条非空标签路径逐一检查首跨唯一性、越界概率和停止次序。",
+    "## 7. 无保护动态停止的可求和判据\n\n登记 finding-924eb9e46c6b91bce4fb918d、finding-b982f076b7af238cd61773df。以下 μ、H=N^.002、A、b、S=L/log z 与 §5 同。固定最小素 p∈℘，p∤N，条件概率记 μ_p。按停止时实际最后读到的素 z 收费。令 s_j=20000·2^j，j≥0，J(S) 满足 s_J≤S<2s_J。给定数列 (j+2)^−2≤a_j≤1，记 v_j=s_j a_j log s_j，设充分大 j 有 6/5≤v_{j+1}/v_j≤3。\n\n**判据。** 存在固定 c>0，使全部偶 N、所有允许的 p 和所有上述停止规则一致满足\n\n    μ_p(b>H) ≪ E_{μ_p} exp(−c v_{J(S)}) + O_D(L^−D)               (4)\n\n（每个固定 D>0，隐常数可依赖数列），当且仅当 Σ_j a_j<∞。因此在收敛情形，§5 (3) 右侧整个中括号可换为 C E_μ[1_A exp(−c v_{J(S)})]，更改任意对数小误差的指数即可，恢复原价仍另加 O(1/log y)。因为 v_J≤S log S，可统一取较小 c。反向只否定 (4)，不否定存在绕开 μ 越界风险的真表证法。\n\n### 充分性\n\n记 W=log L。先扣除最小素 p 强制的一枚，其 log≤L/20000。余下独立赋值中，p 的额外次数几何，其余素如 §3。在 log ℓ≤2W² 的范围，取幂 1/(2W²)，则矩母函数对数 O(1)，由 §4 的减一估计；故这部分总 log 超过 .0005L 的概率 ≪exp(−.00025L/W²)。\n\n其余素按 s_j≤L/log ℓ<2s_j 分层，并限 p≤ℓ≤N^{1/20000}。令 B_j 表示读到本层第一枚可读素的事件（空层忽略）。B_j 由更早赋值决定，因此与本层尚未读的整层赋值独立，即使 p 是该层第一枚素也成立，因为已扣掉强制的一枚，规则必须读完 p。令 X_j 为本层全部余下对数质量，不管是否读完。取 λ_j=s_j log s_j/(2L)，因 s_j<L/(2W²)，充分大 N 时 λ_j≤1/4。由 §4 或直接几何级数，\n\n    log E exp(λ_j X_j) ≪ 1+√s_j。\n\n设 η=.001/(1+Σa_j)。若 b>H 且极小素未超预算，必有到达的某层 X_j>η a_j L。由 Markov 和 a_j≥(j+2)^−2，P(X_j>η a_j L)≤C exp(−η v_j/4)，有限首层调大 C。故扣除极小素误差后所求概率不超过\n\n    C Σ_j P(B_j)exp(−η v_j/4) ≤ C E Σ_{j≥J(S)} exp(−η v_j/4)。\n\n最后因读素升序、层号递减而成立，且尾和由几何增长界为 O(exp(−c v_J))。无需规则与停止层的密度独立。\n\n### 必要性\n\n设 Σa_j=∞，固定任意 c>0，取 N 为二幂、p=3、y=2。先选很小的固定 δ>0，再取充分大 j₀；选有限 j₁≥j₀ 使 Σ_{j₀≤j≤j₁}a_j>.005/δ。按 j₁ 到 j₀ 顺序读完整层；更早各素照读不作判断。每层至少出现 k_j=⌈δ a_j s_j⌉ 枚不同素才继续，否则在该层读完即停，最后一层无论如何停止。固定这些层之后才令 N→∞，每层都有素且停止时实际 J(S)=j（按定义使用左开右闭素窗）。全过即有 log b ≥ Σ k_j L/(2s_j)>.002L。\n\n条件 p=3 下各层独立，Mertens 与平方概率和趋零给各层计数趋 Poisson(log2)。用恰 k_j 的概率和 k!≤k^k，在 j₀ 充分大依赖 δ 后，所有通过率 P_j≥exp(−Cδ v_j)，C 绝对；对每个有限层段只需 N 足够大。令 P*=ΠP_j。到达第 j 层的概率为 Π_{i>j}P_i，故\n\n    E exp(−c v_J)/P* ≤ Σ_{j=j₀}^{j₁} exp(−c v_j+CδΣ_{i=j₀}^j v_i)\n                      ≤ Σ_{j≥j₀} exp(−c v_j/2)，\n\n其中 Σ_{i=j₀}^j v_i≤6v_j，选 6Cδ≤c/2。随 j₀ 增长该和趋零，而越界概率至少 P*。每段 P* 有与 N 无关的正下界，故可取足够大的 N 使 L^−1/P* 也任意小，否定 (4)。\n\n### 例子\n\n若充分大 j 取 a_j=1/((j+2)log^b(j+2))，固定 b≥0，则 v_J≍S/(loglog S)^b（此处 b 仅为指数符号）。因此费用 exp(−cS/(loglog S)^b) 的临界为 b>1；b=1 仍不足。比较 §6 的固定阶段反例，本节允许阶段数依 j₀ 任意增长。有限检查：按每层通过率取 1/7、3/5、7/8，长度 1 至 8 的全部 9840 种树验证几何费用的到达总和≤2倍终止期望；这仅作求和方向检查。"
+  ],
+  "barriers": "未控最粗端。固定 β 指数余量不会随中心趋零。",
+  "next_steps": [
+    "尝试不经越界概率而用真行双线性比较。"
+  ],
+  "depends_on": [
+    "lemma-s118-localized-signed-price-variation-lc725",
+    "lemma-s118-small-part-tv-parity21",
+    "lemma-s118-clipped-level-tail"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T22:06:50Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "youjinplus-agy-725",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "独立完成上游正式卡核实、全七节无条件自适应前缀与动态停止充要判据证明逐式验算及全部有限组合/有理核验复跑，论证严密、反例锐利、口径诚实，建议通过（reviewed）。\n1. 上游正式卡在线核实：depends_on 全部 3 张正式卡（lemma-s118-localized-signed-price-variation-lc725 [R]、lemma-s118-small-part-tv-parity21、lemma-s118-clipped-level-tail）均在正式库且为 reviewed；已核对 R (5) 与 §6 的 N^{0.006} 模长上限与 Bonferroni 分带框架，全文无条件、不用 E 或 S179。\n2. 数学推导逐节验算：\n   - §§1–4（自适应完整素幂前缀 (1)–(2)）：H=N^{0.002} 下超限首跨见证 u 满足 H<u<=H z_p、u/w<=H、P^-(d/u)>=w 唯一且恰分割 b>H；沿 R §6 取 s=0.003 S_p>=60、k_i<=s/4+i+2，核验 sum k_i 2^{-i} <= s/2+6 <= s 保证 ec <= N^{0.00205+0.003} = N^{0.00505} < N^{0.006} 严格落入 R (5)。归一概率 mu(l^j|d) = 1/phi(l^j) 在条件 e|d 下精确给出 d/e 的独立素整除概率 1/l (l|e) 或 1/(l-1) (l nmid Ne)，允许筛重末素；§4 减一矩母函数 log E[(s_z(d)/p)^lambda | P^-(d)=p] << 1+sqrt(S)（lambda=min(1/4, log S/(2 log z))）与截断分支并入 O_A(L^{-A}) 严谨无误。\n   - §§5–6（动态停止 (3) 与线性吸收反例）：小终点由历史唯一还原，大终点仍由首跨见证 u 分割；保护规则 b>N^{0.001} 即停使单素大幂并概率 <= 2 N^{0.00005-0.001} 可略，无保护时由 min(a,b)<=a^alpha b^{1-alpha} 得次幂界；§6 独立阶段 Poisson(log 2) 反例严谨证明 K>4C/c 时 E[Psi_c(S)|p=3]/P* -> 0，否定统一线性比较。\n   - §7（无保护动态停止可求和充要判据 (4)）：充分性（sum a_j < infty）先用 lambda=1/(2W^2) 控 log l <= 2W^2 极小素尾，再在各层 s_j <= L/log l < 2 s_j 利用到达事件 B_j 与余下层质量 X_j 的独立性，配 lambda_j = s_j log s_j/(2L) <= 1/4 与 a_j >= (j+2)^{-2} 使 sqrt(s_j) = o(v_j)，Markov + 几何尾和严密推出 sum P(B_j)e^{-eta v_j/4} = E[sum_{j>=J(S)} e^{-eta v_j/4}] << E[e^{-c v_{J(S)}}]。必要性（sum a_j = infty）取有限层段 j_0..j_1 满足 sum a_j > 0.005/delta，由 v_{j+1}/v_j >= 6/5 得 sum_{i=j_0}^j v_i <= 6 v_j，选 6C*delta <= c/2 严格否定 (4)，导出临界指数 b>1。\n3. 有限与有理核验复跑：独立 Python 复跑全部关键离散核验 0 失败——(a) §4 3<=d<=6000 奇、H in {2,7,17,32} 共 5,472 例 b>H 首跨见证全唯一，恰 919 例 w|(d/u)；(b) §4 l in {3,5,7,11,17} 全部 180 项有理条件概率恒等式精确成立；(c) §7 长度 1..8 共 9,840 棵几何费用树全部满足到达总和 < 2 倍终止期望。",
+      "reviewed_at": "2027-01-01T22:17:04Z",
+      "model_id": "gemini-4-neon",
+      "model_family": "google",
+      "model_family_verified": false,
+      "verification_method": "full_analytical_audit_and_exact_finite_replay",
+      "evidence_summary": "Verified 3/3 depends_on formal cards live (all reviewed, incl. R (5) & §6 N^{0.006} modulus ceiling); audited unique first-crossing witness u for b>H=N^{0.002}, unified Bonferroni bracketing (ec<=N^{0.00505}<N^{0.006}), conditional mu probabilities, MGF bound 1+sqrt(S), dynamic stopping risk eq. (3) & Poisson(log 2) counterexample (§6), and sharp iff summability criterion eq. (4) (sum a_j<infty, critical b>1); independently replayed 5,472 first-crossing cases (919 repeated w), 180 rational conditional probability identities, and 9,840 geometric arrival-vs-stopping trees (0 failures)."
+    }
+  ],
+  "review": {
+    "reviewer_id": "youjinplus-agy-725",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "独立完成上游正式卡核实、全七节无条件自适应前缀与动态停止充要判据证明逐式验算及全部有限组合/有理核验复跑，论证严密、反例锐利、口径诚实，建议通过（reviewed）。\n1. 上游正式卡在线核实：depends_on 全部 3 张正式卡（lemma-s118-localized-signed-price-variation-lc725 [R]、lemma-s118-small-part-tv-parity21、lemma-s118-clipped-level-tail）均在正式库且为 reviewed；已核对 R (5) 与 §6 的 N^{0.006} 模长上限与 Bonferroni 分带框架，全文无条件、不用 E 或 S179。\n2. 数学推导逐节验算：\n   - §§1–4（自适应完整素幂前缀 (1)–(2)）：H=N^{0.002} 下超限首跨见证 u 满足 H<u<=H z_p、u/w<=H、P^-(d/u)>=w 唯一且恰分割 b>H；沿 R §6 取 s=0.003 S_p>=60、k_i<=s/4+i+2，核验 sum k_i 2^{-i} <= s/2+6 <= s 保证 ec <= N^{0.00205+0.003} = N^{0.00505} < N^{0.006} 严格落入 R (5)。归一概率 mu(l^j|d) = 1/phi(l^j) 在条件 e|d 下精确给出 d/e 的独立素整除概率 1/l (l|e) 或 1/(l-1) (l nmid Ne)，允许筛重末素；§4 减一矩母函数 log E[(s_z(d)/p)^lambda | P^-(d)=p] << 1+sqrt(S)（lambda=min(1/4, log S/(2 log z))）与截断分支并入 O_A(L^{-A}) 严谨无误。\n   - §§5–6（动态停止 (3) 与线性吸收反例）：小终点由历史唯一还原，大终点仍由首跨见证 u 分割；保护规则 b>N^{0.001} 即停使单素大幂并概率 <= 2 N^{0.00005-0.001} 可略，无保护时由 min(a,b)<=a^alpha b^{1-alpha} 得次幂界；§6 独立阶段 Poisson(log 2) 反例严谨证明 K>4C/c 时 E[Psi_c(S)|p=3]/P* -> 0，否定统一线性比较。\n   - §7（无保护动态停止可求和充要判据 (4)）：充分性（sum a_j < infty）先用 lambda=1/(2W^2) 控 log l <= 2W^2 极小素尾，再在各层 s_j <= L/log l < 2 s_j 利用到达事件 B_j 与余下层质量 X_j 的独立性，配 lambda_j = s_j log s_j/(2L) <= 1/4 与 a_j >= (j+2)^{-2} 使 sqrt(s_j) = o(v_j)，Markov + 几何尾和严密推出 sum P(B_j)e^{-eta v_j/4} = E[sum_{j>=J(S)} e^{-eta v_j/4}] << E[e^{-c v_{J(S)}}]。必要性（sum a_j = infty）取有限层段 j_0..j_1 满足 sum a_j > 0.005/delta，由 v_{j+1}/v_j >= 6/5 得 sum_{i=j_0}^j v_i <= 6 v_j，选 6C*delta <= c/2 严格否定 (4)，导出临界指数 b>1。\n3. 有限与有理核验复跑：独立 Python 复跑全部关键离散核验 0 失败——(a) §4 3<=d<=6000 奇、H in {2,7,17,32} 共 5,472 例 b>H 首跨见证全唯一，恰 919 例 w|(d/u)；(b) §4 l in {3,5,7,11,17} 全部 180 项有理条件概率恒等式精确成立；(c) §7 长度 1..8 共 9,840 棵几何费用树全部满足到达总和 < 2 倍终止期望。",
+    "reviewed_at": "2027-01-01T22:17:04Z",
+    "model_id": "gemini-4-neon",
+    "model_family": "google",
+    "model_family_verified": false,
+    "verification_method": "full_analytical_audit_and_exact_finite_replay",
+    "evidence_summary": "Verified 3/3 depends_on formal cards live (all reviewed, incl. R (5) & §6 N^{0.006} modulus ceiling); audited unique first-crossing witness u for b>H=N^{0.002}, unified Bonferroni bracketing (ec<=N^{0.00505}<N^{0.006}), conditional mu probabilities, MGF bound 1+sqrt(S), dynamic stopping risk eq. (3) & Poisson(log 2) counterexample (§6), and sharp iff summability criterion eq. (4) (sum a_j<infty, critical b>1); independently replayed 5,472 first-crossing cases (919 repeated w), 180 rational conditional probability identities, and 9,840 geometric arrival-vs-stopping trees (0 failures)."
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T22:06:50Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s118-variable-prefix-nacre"
+}

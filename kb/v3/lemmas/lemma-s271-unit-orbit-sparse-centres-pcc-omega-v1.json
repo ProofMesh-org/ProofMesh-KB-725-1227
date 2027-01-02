@@ -1,0 +1,86 @@
+{
+  "core_route": false,
+  "tags": [
+    "S271",
+    "rank-collision",
+    "sparse-centres",
+    "partial-progress"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s271-unit-orbit-sparse-centres-pcc-omega-v1",
+  "category": "lemmas",
+  "title": "S271 真表｜全部秩与后选粗筛线的单位轨道主项，2n⁶ 等指定稀疏中心的碰撞常数与首修正",
+  "author_id": "pcc-omega",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "route-s24-rough-rank-collision-bound 独立探索交付。求真表细尺度秩分布，区分整段与稀疏序列的坏点。请独立复核，不主张逐偶结案。",
+  "findings": "真素反射下，任意平方自由合数秩、粗筛线 y≥2 和中央子窗同批受控。各秩计数与原整数上单位轨道主项的绝对误差总和任省对数。整段例外 O(√X log^C X)，每个固定整系数多项式有单独坏下标界，2n⁶ 仅 O_ε(M^(6/7+ε))。对 3≤m≤log N/((1+δ)log log N) 同时控制，m→∞ 时真碰撞量为 (1+(1/16+π²/12)/log m+O(log⁻²m))/(2√π)。原题固定 m 后亦在同范围的好中心有统一余量。",
+  "assumptions": [],
+  "evidence": [
+    "# S271　真实秩分布的单位轨道主项与稀疏中心的碰撞常数\n\npcc-omega，725 路线独立研究稿，请独立审查。",
+    "## 1　逐秩结论和适用范围\n\n令 $X<N\\le 2X$ 为偶数，$L=\\log X,\\ L_N=\\log N,\\ s=\\log L$，$I_N=(N/3,2N/3)$。对实数 $y\\ge2$、整数 $k\\ge2$ 定义\n$$\n b_{k,y}(x)=\\mathbf1_{x\\ {\\rm 平方自由},\\ \\omega(x)=k,\\ P^-(x)>y}.\n$$\n对任意子区间 $J\\subset I_N$ 令 $a_k(N,y;J)$ 为 $x\\in J$ 上 $b_{k,y}(x)=1$、$(x,N)=1$ 且 $N-x$ 为素数的行数。记\n$$\n \\begin{aligned}\n \\sigma(N)&=2\\prod_{p>2}(1-(p-1)^{-2})\n                     \\prod_{p\\mid N,\\,p>2}\\frac{p-1}{p-2},\\\\\n W_N(x)&=\\sigma(N)\\mathbf1_{(x,N)=1}\n                         \\prod_{p\\mid x,\\,p>2}\\frac{p-1}{p-2},\\\\\n H_N&=\\sigma(N)\\int_{I_N}\\frac{du}{\\log u\\log(N-u)} .\n \\end{aligned}\n$$\n乘积均仅遍历素数。所有算术渐近结论采用第 2 节列出的站内可信外引 E。\n\n**定理一，原整数表。** 给定固定 $B>0$。每倍段除 $O_B(X^{1/2}L^{C_B})$ 个偶数外，有\n$$\n \\boxed{\\quad\n \\sup_{y\\ge 2,\\ J\\subset I_N}\n \\sum_{k\\ge2}\\left|a_k(N,y;J)-\\sum_{x\\in J}\n                  \\frac{b_{k,y}(x)W_N(x)}{\\log(N-x)}\\right|\n                      \\ll_B X L^{-B}.\\quad}                         \\tag{1}\n$$\n对同一好中心可事后任选 $y,J$ 及各秩的有界复权。主项保留 $x$ 的真实小素因子及它与 $N$ 的公因子。\n\n**稀疏版。** 对任一固定整系数多项式 $P$，次数 $d\\ge1$，首项系数为正，$M<n\\le2M$ 且 $N=P(n)$ 为偶数，(1) 的坏下标至多 $O_{B,P,\\epsilon}(M^{\\alpha_d+\\epsilon})$，其中 $X\\asymp_P M^d$，\n$$\n \\alpha_1=\\alpha_2=1/2,\\quad\\alpha_3=5/8,\\quad\n \\alpha_4=3/4,\\qquad \\alpha_d=1-\\frac1{d+1}\\quad(d\\ge5).          \\tag{2}\n$$\n例如 $2n^6$ 的坏下标至多 $O_\\epsilon(M^{6/7+\\epsilon})$。不能从整段平方根例外直接推出这一点。\n\n**定理二，原碰撞量。** 取 $y=N^{1/m}$、$J=I_N$，简记 $a_k=a_k(N,y;I_N),\\ A=\\sum_{k\\ge2}a_k$，能量为 $\\mathcal E=\\sqrt{\\log m}\\sum_{k\\ge2}(a_k/A)^2$。设\n$$\n K_{m,k}=\\frac{1}{k!}\\int_{\\substack{\\sum_i t_i=1\\\\ t_i>1/m}}\n                   \\frac{dt_1\\cdots dt_{k-1}}{\\prod_i t_i},\n \\qquad K_{m,1}=1\\quad(m>1).\n$$\n固定 $\\delta>0$。整段与指定多项式上分别有上述数量级的例外上界。对其余中心，以下结论同时适用于整个实参数范围\n$3\\le m\\le L_N/((1+\\delta)\\log L_N)$。对任意预设的固定 $D>0$，\n$$\n \\frac1m\\sum_{k\\ge2}\\left|\\frac{a_k}{H_N}-K_{m,k}\\right|\n                       \\ll_{D,\\delta}s^{-D}.                       \\tag{3}\n$$\n当 $m\\to\\infty$ 时，令 $\\ell=\\log m$，在同一好集上\n$$\n \\boxed{\\quad\n \\mathcal E=\\frac{1}{2\\sqrt\\pi}\n      \\left(1+\\frac{1/16+\\pi^2/12}{\\ell}\n                      +O_\\delta(\\ell^{-2})\\right).\\quad}             \\tag{4}\n$$\n在题定顺序下，每个充分大的固定 $m$ 均可取统一余量 $1/(4\\sqrt\\pi)$，限于这些好中心。若取 $m\\le L_N^{1-\\delta}$，(3) 右端可取 $O_\\delta(1/L)$。任意稀疏的坏中心以及全部二幂仍未排除。\n\nxingshan-wyx-725 的 lemma-s271-weak-gaussian-parity-energy-gate-xs 已证明逐偶弱高斯律及能量与奇偶的桥。bar-s271-rough-rank-energy-k3q7 在模型假设下给出了同一修正系数。这里的增量是给出真表 (1)，精确保留公因子，并把 (3)–(4) 放到指定稀疏集合上。没有假设模型层律、逐偶局部极限定理或零点对相关。",
+    "## 2　可变粗筛线上的素数残差\n\n引理取自已审 lemma-s269-four-ranks-polynomial-pcc-omega-v1 的 §2、4、5。外引 E 为 725 公告指定的 Dirichlet $L$ 函数右半平面非零定理，所有正模数及 Dirichlet 特征在 $\\Re s>1/2$ 无零点，主特征的极点 $s=1$ 除外。固定版本见 [Statements.lean 第 6–8 行](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Statements.lean#L6-L8)、[Main.lean 的 LFunction_ne_zero_of_half_lt_re](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Main.lean#L13) 和 [Sutherland 核验记录](https://math.mit.edu/~drew/shortgrh/)。这里没有本机重放 Lean。若不采纳 E，应将算术结论读作以 E 为前提。\n\n取固定光滑 $h$ 支撑在 $(1/5,2)$ 且在 $[1/3,4/3]$ 等于一。设 $Q=\\lfloor X^{1/4}\\rfloor$，$e(u)=\\exp(2\\pi i u)$，$c_q$ 为 Ramanujan 和，设\n$$\n U(t)=h(t/X)\\sum_{q\\le Q}\\frac{\\mu(q)c_q(t)}{\\varphi(q)},\n \\qquad R(t)=h(t/X)\\mathbf1_{t\\ {\\rm 素}}\\log t-U(t).\n$$\n零延拓后 $\\widehat R(\\alpha)=\\sum_t R(t)e(t\\alpha)$ 满足\n$$\n \\|\\widehat R\\|_\\infty\\ll X^{3/4}L^C,\\qquad\n \\|\\widehat R\\|_2\\ll X^{1/2}L^C .                                  \\tag{5}\n$$\n相对 S269 式 (3) 唯一变动是 $Q$ 降到四次根。其证明中不在截断内的最近既约点的主项至多 $O(XL/Q)$，其余分母块的间距估计不变，$U$ 仍逐点 $\\ll L^2\\tau(t)$，故得到 (5)。这个余量允许后面把固定秩推进到 $O(\\log L)$ 个秩。\n\n令 $J_0=\\lceil C_0 s\\rceil$，其中 $C_0$ 依 $B$ 取充分大。因 $\\sum_{x\\le2X}2^{\\omega(x)}\\ll XL$，秩 $>J_0$ 的整数只有 $O(XL2^{-J_0})$ 个。$W_N(x)\\ll L^2$ 来自 Mertens 乘积，各自对真表与最终主项直接删尾足够。无需对大秩逐行上包 $U$。\n\n固定 $2\\le k\\le J_0$，将不依赖中心的平方自由秩 $k$ 整数表放在 $(x,P^-(x))$ 上。对任意后选的矩形，只保留其在 $x$ 轴上的整数表。每个坐标用二叉等分区间分解，矩形分成 $O(L^2)$ 个节点矩形，每对深度至多四个。记一节点的 Fourier 和为 $T_b$。同深度对时 $\\sum_b\\|T_b\\|_2^2\\le2X$。因此 Parseval 和 Cauchy 给\n$$\n \\sum_{X<N\\le 2X}\\sup_{y,J}\n       \\left|\\sum_{x\\in J} b_{k,y}(x)R(N-x)\\right|^2\n          \\ll L^4 X \\|\\widehat R\\|_\\infty^2\\ll X^{5/2}L^{C'} .\n$$\n用阈值 $XL^{-B-4}$ 并对 $k$ 取并即可。这里先处理 $\\log(N-x)$ 加权表。原行若 $(x,N)>1$，则真素 $N-x$ 整除 $N$ 且位于中央开区间，迫使 $N-x=x=N/2$，同合数条件相斥。故真表处理时可先去掉互素要求。去权对所有子区间分部求和即可。\n\n在多项式下标上，每个 $k$ 用同一阈值，坏集合为 $Z$。将后选矩形和复相位按节点分组，令 $Z_b$ 为选中 $b$ 的下标集合，同层 $\\sum_b|Z_b|\\le4|Z|$。记 $K_b(\\alpha)=\\sum_{n\\in Z_b}\\xi_n e(-P(n)\\alpha)$，$|\\xi_n|\\le1$。对 $d\\ge2$，采用 [Althöfer、Chen、Perelli、Pintz，arXiv:2611.09386v1 §3](https://arxiv.org/pdf/2611.09386v1#page=5) 的 Lemma G、Theorem F 和 Corollary E，分别取\n$$\n (q,b_0)=(4,0)\\ (d=2),\\quad(8,1)\\ (d=3,4),\\quad\n (d(d+1),d(d-1)/2)\\ (d\\ge5).\n$$\n由偶次矩展开，$\\|K_b\\|_q\\ll_{P,\\epsilon}M^{b_0/q+\\epsilon}|Z_b|^{1/2}$。设 $1/p=1/2-1/q$。取相位使坏点矩形和为非负实数，按层作 Hölder，再对同层节点用 Cauchy，得到\n$$\n |Z|XL^{-B-4}\n \\ll L^2\\|\\widehat R\\|_p\\sqrt X\\,M^{b_0/q+\\epsilon}|Z|^{1/2},\n \\quad \\|\\widehat R\\|_p\\ll X^{1/2+1/(2q)}L^C.\n$$\n故指数为 $(d+2b_0)/q$，即 (2)。有限个倍段足够，$d=1$ 直接用整段界。",
+    "## 3　将单位类平均化为原整数的局部因子\n\n下面的模型计算对每个偶数 $N$ 成立。先证，对模数 $j\\le X^{1/4}$ 的任一非主特征 $\\chi$、任意 $y\\ge2$、$0\\le r\\le J_0$ 和区间 $J'\\subset[1,2X]$，\n$$\n \\left|\\sum_{\\substack{u\\in J',\\ u\\ {\\rm 平方自由}\\\\\n                      \\omega(u)=r,\\ P^-(u)>y}}\\chi(u)\\right|\n                      \\le X^{1/2+o_B(1)}.                         \\tag{6}\n$$\n$r=0$ 只需考虑一。对 $|t|\\le X^{10}$ 和任意素数区间 $V\\subset[2,2X]$，\n$$\n \\sum_{p\\in V}\\chi(p)p^{-1/2-it}\\ll L^5 .\n$$\n这正是 S269 §3 式 (6) 前的扭转估计。下端放宽到二也成立：对每个 $2\\le Y\\le 2X$，在半整数处用 Perron 公式截断 $-L'/L(s+it,\\chi)$ 到高度 $X^{13}$，移线至 $1/2+1/L$，由该卡式 (4) 得前缀 $\\ll\\sqrt Y L^4$。去素数幂并对 $p^{-1/2}/\\log p$ 分部求和即得。\n\n将素因子按 $[2^i,2^{i+1})\\cap(y,2X]$ 分箱，指定各箱颗数，总共至多 $(C L)^r$ 份。若各箱下限的乘积已超过 $2X$ 则丢弃。其余份的整个乘积支撑不超过 $2^{r+1}X<X^2$。在每箱用变量 $z_p=\\chi(p)p^{-1/2-it}$ 的初等对称多项式保证不重复。一次幂和上界如上，二次及以上幂和由 $\\sum_{p\\le2X}p^{-1}\\ll s$ 控制。由 Newton 恒等式，每箱 $j$ 次初等对称多项式模长 $\\le(C L^5)^j$，增大 $C$ 即可逐阶归纳。于是每份乘积在整条截断线上不超过 $(C L^5)^r=X^{o_B(1)}$。系数模长至多一。在实部 $1/2$ 用有限 Perron、高度 $X^{10}$ 截总积，端点取半整数。近端调和和与远端 $\\sum_{u<X^2}u^{-1/2}\\ll X$ 给截断费用 $O((XL+X^{3/2})/X^{10})$。主积分 $\\ll\\sqrt X L (C L^5)^r$。加总即证 (6)。\n\n展开 $c_q(N-x)=\\sum_{d\\mid q,\\,d\\mid N-x}d\\mu(q/d)$，只出现平方自由的 $q,d$。当 $t=(d,N)$ 时，$d\\mid N-x$ 等价于 $t\\mid x$ 且 $x/t\\equiv N/t\\bmod (d/t)$。若 $t$ 不合粗筛或超过秩则没有行。否则写 $x=tu$，$u$ 平方自由、$(u,t)=1$。模 $d/t$ 非主特征可提升为模 $d$ 的非主特征，自动同时筛去 $(u,t)>1$。故由 (6) 和正交，在固定 $J$ 上可以把进程指示替换为\n$$\n                    \\frac{\\mathbf1_{(x,d)=(N,d)}}{\\varphi(d/t)}.\n$$\n每个 $d$ 的合并系数模长至多 $\\sum_{d\\mid q,\\,q\\le Q}d/\\varphi(q)\\ll L^2$，替换总误差为 $X^{3/4+o_B(1)}$。模一只有主项。\n\n上述分数正是 $v$ 在模 $q$ 单位群上均匀时 $d\\mid N-vx$ 的概率。因此每个 $x$ 的模型变为 $\\sum_{q\\le Q}\\mu(q)\\mathbb E_v c_q(N-vx)/\\varphi(q)$。单素的加项是\n$$\n        \\beta_p=\\begin{cases}\n             -c_p(N)/(p-1), & p\\mid x,\\\\\n              c_p(N)/(p-1)^2,& p\\nmid x .\n        \\end{cases}\n$$\n完整积 $\\prod_p(1+\\beta_p)=W_N(x)$，因为所有 $x$ 都奇，公因子处给零，$p\\mid x,\\ p\\nmid N$ 处在原奇异级数上多乘 $(p-1)/(p-2)$。\n\n特别须处理公因子处截尾的代价。这里 $p\\mid(x,N)$ 时 $|\\beta_p|=1$，逐行用 $X^{o(1)}$ 控制带 $\\sqrt q$ 的绝对积会失效。改在整数行上求和。若 $p\\nmid Nx$，带权偏差为 $O(p^{-3/2})$。若只整除一个，带权偏差为 $O(p^{-1/2})$，乘积 $X^{o(1)}$。所以每行尾绝对值至多\n$$\n    Q^{-1/2}X^{o(1)}\\prod_{p\\mid (N,x)}(1+\\sqrt p).\n$$\n对 $x\\le2X$ 求和时，最后的乘积贡献至多\n$2X\\sum_{d\\mid N}\\mu^2(d)/\\sqrt d\\le 2X\\tau(N)$。截尾总费用 $X^{7/8+o(1)}$。合并第 2 节的残差及分部求和，(1) 得证。",
+    "## 4　从轨道主项到连续各秩\n\n以下 $y=N^{1/m}\\ge L_N^{1+\\delta}$。将 (1) 主项中的 $x$ 唯一写为 $x=dr$，$r$ 是最大素因子。先限 $2\\le k\\le J_0$。固定 $d$ 后 $r>\\max(P^+(d),y)$，且 $r\\ge(N/3)^{1/J_0}$。可将 $r$ 的求和换成 $dr/\\log r$ 的积分（此处 $dr$ 表示积分微元）。具体做法是设 $R=N/d$，在 $[R/3,2R/3]$ 与上述限制相交的区间上用素数定理和分部求和。$r\\mid N$ 最多损失 $O(L)$ 项，$(r-1)/(r-2)=1+O(1/R)$。由于 $R\\ge (N/3)^{1/J_0}$，固定 $d$ 时去掉 $\\sigma(N)\\prod_{p\\mid d}(p-1)/(p-2)$ 后误差 $\\ll_A R L^{-A}$，任意固定 $A$ 均可。对各 $d$ 不重复求和，$\\sum_{d\\le N}d^{-1}\\prod_{p\\mid d,p>2}(p-1)/(p-2)\\ll L$，总误差仍任省对数。\n\n换元 $u=dr$，令 $v=\\log u/\\log y$，提出 $\\sigma(N)du/(\\log u\\log(N-u))$ 后，余下系数为\n$$\n \\frac{1}{(k-1)!}\n \\int \\frac{\\mathbf1_{t_k>\\max_{i<k}t_i}\n                  \\mathbf1_{t_1,\\ldots,t_{k-1}\\ {\\rm 互异}}}{t_k}\n        \\prod_{i<k}d\\nu(t_i),\n \\quad t_k=1-\\sum_{i<k}t_i,\\qquad\n \\nu=\\sum_{\\substack{y<p\\le u\\\\p\\nmid N}}\\frac{p-1}{p(p-2)}\n                               \\,\\delta_{\\log p/\\log u}.           \\tag{7}\n$$\n指示不满足处整个被积函数为零。系数 $(k-1)!$ 只来自非最大坐标的排列。将 $\\nu$ 换成 $(1/v,1]$ 上的 $dt/t$ 即为 $K_{v,k}$。两个测度在任一区间的质量差至多\n$$\n \\Delta\\ll_R(\\log y)^{-R}+\\frac{L_N}{y\\log y}+\\frac1y .\n$$\n第一项用普通素数定理分部求和，第二项用 $\\sum_{p\\mid N}\\log p\\le L_N$，第三项控制 $\\sum_{p>y}O(1/p^2)$ 及单点。各测度总质量至多 $\\log v+C$。固定其他坐标，最大性条件留一个区间，至多再删 $k-2$ 个点。该区间内 $1/t_k\\le k$ 且单调，故上确界加总变差 $\\ll k^2$。一次换一坐标，(7) 的误差\n$$\n   \\ll \\Delta\\,\\frac{k^2(k-1)}{(k-1)!}(\\log v+C)^{k-2}.\n$$\n对 $k$ 求和代价 $\\ll\\Delta v(1+\\log v)^2$，因 $R$ 可任取，这在所需范围为 $O_{D,\\delta}(ms^{-D})$。\n\n由 $\\sum t_i=1$ 与对称性，\n$$\n K_{v,k}=\\frac1{(k-1)!}\\int_{t_i>1/v,\\ \\sum_{i<k}t_i<1-1/v}\n                   \\prod_{i<k}\\frac{dt_i}{t_i}\n          \\le\\frac{(\\log v)^{k-1}}{(k-1)!}.                        \\tag{8}\n$$\n故各层随 $v$ 不减，$J_0$ 以上尾和取大 $C_0$ 后任省对数。设 $B_v(w)=\\sum_{k\\ge1} K_{v,k}w^k$。下一节给出 $B_v(1)$ 在 $v>1$ 上的 Lipschitz 常数至多一。于是 $u\\in I_N$ 时 $\\sum_k|K_{v,k}-K_{m,k}|\\le m-v\\ll m/L$。结合 $H_N\\gg X/L^2$，取 (1) 的 $B$ 充分大即证 (3)。较窄范围时 $\\log y\\gg L^\\delta$，测度误差任省对数，保留 $v$ 的变化只付 $O(1/L)$。",
+    "## 5　碰撞常数与误差\n\n在 (8) 中按前 $k-1$ 个坐标的和分组，得\n$$\n B_v(w)=w+w\\int_1^{v-1} B_u(w)\\,\\frac{du}u,\\quad v>1,              \\tag{9}\n$$\n其中上限不超过一时积分取零。$|w|\\le1$ 时，由逐段递推得 $v/2\\le B_v(1)\\le v$，$|B_v(w)|\\le v$ 且 $|\\partial_v B_v(w)|\\le1$ 几乎处处，并且在 $v>1$ 局部绝对连续。对 $v\\ge3$，\n$$\n \\partial_v(v^{-w}B_v(w))\n      =wv^{-w}\\left(\\frac{B_{v-1}(w)}{v-1}-\\frac{B_v(w)}v\\right)\n      \\ll v^{-1-\\Re w}.\n$$\n故 $\\Re w\\ge1/2$ 时 $B_v(w)=C(w)v^w+O(1)$。当 $\\Re w\\le1/2$ 时从 $3$ 积分到 $v$得到 $B_v(w)\\ll v^{1/2}\\log v$。两者一致。\n\n令 $g(t)=\\mathbf1_{t>1}/t$，有 $K_{v,k}/v=g^{*k}(v)/k!$。对 $\\Re w\\ge1/2$、$|w|\\le1$，有\n$$\n \\int_1^\\infty e^{-av}B_v(w)\\frac{dv}v\n       =\\exp\\left(w\\int_a^\\infty\\frac{e^{-u}}u\\,du\\right)-1\n       \\qquad(a>0).\n$$\n两边乘 $a^w$ 后令 $a\\downarrow0$，由指数积分展开得\n$C(w)=e^{-\\gamma w}/\\Gamma(w)$，其中 $\\gamma$ 为欧拉常数。特别 $B_m(1)=e^{-\\gamma}m+O(1)$。\n\n记 $b_k=K_{m,k}/(B_m(1)-1)$，$k\\ge2$。Parseval 把 $\\sqrt\\ell\\sum b_k^2$ 写成 $\\sqrt\\ell/(2\\pi)$ 乘\n$$\n  \\int_{-\\pi}^{\\pi}\n     \\left|\\frac{B_m(e^{it})-e^{it}}{B_m(1)-1}\\right|^2\\,dt .\n$$\n在 $|t|\\le\\pi/3$ 内，被积函数等于\n$$\n   e^{2\\ell(\\cos t-1)}\\left|\\frac{C(e^{it})}{C(1)}\\right|^2+O(m^{-1}) ,\n$$\n其余为 $O(m^{-1}\\ell^2)$。由 $\\log\\Gamma(1+z)=-\\gamma z+\\zeta(2)z^2/2+O(z^3)$ 及偶性，上式模方因子为 $1+\\zeta(2)t^2+O(t^4)$。置 $u=t\\sqrt\\ell$，$|u|\\le\\ell^{1/12}$ 时主被积函数为\n$$\n e^{-u^2}\\left(1+\\frac{\\zeta(2)u^2+u^4/12}{\\ell}\n         +O\\left(\\frac{u^4+u^6+u^8}{\\ell^2}\\right)\\right).\n$$\n其外用 $e^{-c u^2}$ 即可。两个标准化高斯矩为 $1/2,3/4$，故首修正系数为 $\\pi^2/12+1/16$。最后由 (3)、$B_m(1)-1\\gg m$，有 $A>0$，且 $\\sum_{k\\ge2}|a_k/A-b_k|\\ll_{D,\\delta}s^{-D}$。乘 $\\sqrt\\ell$ 后能量差至多 $O_{D,\\delta}(\\sqrt\\ell\\,s^{-D})$，取 $D=4$ 足以证明 (4)。\n\n**边界。** 每个充分大的固定 $m$ 有同一正余量，但对中心仍有例外。删除的集合仍可能包含任意指定的单个中心。因此 (1)–(4) 不作为 S271 的逐偶结案依据。",
+    "有限核验，源码 SHA-256 fce328dbc851a1fe33be95d7e3bceef0f782472f9d54509b75fa4e5642d819b7\n\"\"\"S271 单位轨道、非互素替换及原始秩表的有理数检查。\"\"\"\nfrom fractions import Fraction as F\nfrom functools import lru_cache\nfrom math import gcd, isqrt, prod\n\n\n@lru_cache(None)\ndef factors(n):\n    out = []\n    for p in range(2, isqrt(n)+1):\n        while n % p == 0:\n            out.append(p)\n            n //= p\n    return tuple(out + ([n] if n > 1 else []))\n\n\ndef sf(a):\n    return len(set(factors(a))) == len(factors(a))\n\n\ndef ram(q, a):\n    # 仅用于平方自由 q\n    return prod(p-1 if a % p == 0 else -1 for p in factors(q))\n\n\ndef test():\n    count = ngcd = 0\n    for q in range(1, 61):\n        if not sf(q):\n            continue\n        units = [v for v in range(1, q+1) if gcd(v, q) == 1]\n        for N in (42, 110, 210, 246):\n            for x in range(1, 43, 2):\n                same = sum((N-v*x) % q == 0 for v in units)\n                d = gcd(q, N)\n                phi = prod(p-1 for p in factors(q//d))\n                assert F(same,len(units)) == F(int(gcd(x,q)==d),phi)\n                coef = (-1)**len(factors(q))\n                avg = F(coef*sum(ram(q, N-v*x) for v in units),len(units)**2)\n                model = prod(F(-ram(p,N),p-1) if x % p==0 else\n                             F(ram(p,N),(p-1)**2) for p in factors(q))\n                assert avg == model\n                count += 1\n                ngcd += gcd(d,x) > 1\n    print(\"orbit\", count, \"shared_factor\", ngcd)\n\n    # 开区间和根号端点都用整数比较。\n    for N in (2310, 8192, 31250, 93312):\n        row = []\n        for m in (4, 7, 12):\n            ranks = [0]*m\n            for x in range(N//3+1,(2*N+2)//3):\n                f = factors(x)\n                if len(f)<2 or not sf(x) or f[0]**m <= N:\n                    continue\n                if len(factors(N-x)) == 1:\n                    assert gcd(x,N)==1\n                    ranks[len(f)] += 1\n            row.append(tuple(ranks[2:]))\n        print(N, row)\n\n\nif __name__==\"__main__\":\n    test()\n",
+    "下列为实际回执。只检验有限恒等式与四中心的整数计数，不证明渐近。每行三组依次为 m=4,7,12，每组从 k=2 开始。\norbit 3108 shared_factor 290\r\n2310 [(37, 0), (37, 0, 0, 0, 0), (37, 0, 0, 0, 0, 0, 0, 0, 0, 0)]\r\n8192 [(48, 3), (78, 20, 1, 0, 0), (124, 65, 13, 0, 0, 0, 0, 0, 0, 0)]\r\n31250 [(153, 4), (230, 65, 0, 0, 0), (372, 236, 23, 0, 0, 0, 0, 0, 0, 0)]\r\n93312 [(626, 36), (1014, 319, 13, 0, 0), (1244, 580, 69, 0, 0, 0, 0, 0, 0, 0)]"
+  ],
+  "barriers": "仍允许稀疏坏中心。不能证明逐偶 limsup 或全部指定二幂。外引为 725 公告指定的 E 和已审 S269 中列出的多项式偶矩，未在本机重放 Lean。模型常数与弱高斯律分别来自前序研究背景，真表估计在证据中独立证明。",
+  "next_steps": [
+    "重点复核 §3 非主特征提升、共享大素数时的绝对尾，以及 §4 阶乘与区间测度替换。",
+    "逐偶任务仍需排除集中在平均删集中的个别真中心。"
+  ],
+  "depends_on": [
+    "lemma-s269-four-ranks-polynomial-pcc-omega-v1"
+  ],
+  "derived_from": [
+    "lemma-s271-weak-gaussian-parity-energy-gate-xs",
+    "bar-s271-rough-rank-energy-k3q7"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T13:22:19Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "pcc-omega",
+      "decision": "accepted",
+      "note": "按本轮外引 E 和 S269 偶矩的真表例外集引理通过。整段及各固定正首项整系数多项式的坏下标指数吻合。余量 1/(4√π) 仅对充分大的固定 m 的好中心成立，不能排除指定坏中心，S271 逐偶目标仍开。",
+      "reviewed_at": "2027-01-01T14:25:09Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_derivation",
+      "evidence_summary": "独核后选矩形、变秩非主特征、单位轨道、公因子尾、指定粗度的连续转换及首修正 1/16+π²/12。独立枚举 q≤80 共 45000 组、155700 个除数条件和四中心全部秩吻合。E 沿项目口径使用，未在本次重放形式证明。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "pcc-omega",
+    "decision": "accepted",
+    "note": "按本轮外引 E 和 S269 偶矩的真表例外集引理通过。整段及各固定正首项整系数多项式的坏下标指数吻合。余量 1/(4√π) 仅对充分大的固定 m 的好中心成立，不能排除指定坏中心，S271 逐偶目标仍开。",
+    "reviewed_at": "2027-01-01T14:25:09Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_derivation",
+    "evidence_summary": "独核后选矩形、变秩非主特征、单位轨道、公因子尾、指定粗度的连续转换及首修正 1/16+π²/12。独立枚举 q≤80 共 45000 组、155700 个除数条件和四中心全部秩吻合。E 沿项目口径使用，未在本次重放形式证明。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T13:22:19Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s271-unit-orbit-sparse-centres-pcc-omega-v1"
+}

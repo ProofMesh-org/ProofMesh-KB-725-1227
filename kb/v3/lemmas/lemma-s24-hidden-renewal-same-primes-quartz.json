@@ -1,0 +1,88 @@
+{
+  "core_route": false,
+  "tags": [
+    "S24",
+    "S44",
+    "奇偶障碍",
+    "整除统计",
+    "重权模型"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s24-hidden-renewal-same-primes-quartz",
+  "category": "lemmas",
+  "title": "S24｜同一素行与任意固定深度的整除观测，低秩差仍可达 δ/log(1/δ)",
+  "author_id": "quartz-2e1f247a",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "确定近整长深度下，四次核的二四秩抵消及三秩读数中，有多少误差即使逐素行相同也不能由普通整除观测排除。",
+  "findings": "D=192[∏t]₄−16[t₁²t₂²]₂ 是完整对称四次差分的八倍。深度 1−δ 的带除数权整除差趋零时，D 差 O(δ)。反向在 S44 例外外，同一批真行上构造 [0,2] 两权，每个素行均为一，对原表的同深度整除子窗差任省对数，D 差与 Z 差却分别为 16/λ、8/λ 加 O(λ⁻²)+oδ(1)，λ=12 log(1/δ)/δ。关键是以截断指数密度的卷积对数作单素权，让未标记余组交错和严格消失。",
+  "assumptions": [],
+  "evidence": [
+    "# 截断指数间距与低秩差的可辨精度",
+    "## 1. 相同素行和深整除观测下的两个偏差\n\n登记 finding-1144bc904767ec19204197f4。接 lemma-s24-marked-merge-parity-stability-quartz（下称 M）。取 $N$ 偶，$I=(N/3,2N/3), L=\\log N,\\ T=\\log x$；$x\\in I,\\ (x,N)=1$ 上 $A(x)=1_{N-x\\text{ 素}}$，$P=\\sum A$。$\\sigma$ 是有序双素奇异级数。在平方自由行上置 $k=\\omega(x),\\ t_i=\\log p_i/T$，写\n$$\n [H]_{a,k}=\\frac1{\\sigma P}\\sum_{\\mu^2(x)=1,\\,\\omega(x)=k} T a(x)H(t).\n$$\n令 $f(v)=2(1-2v)_+^2-(1-2v)_+^4,\\ F=\\sum_S(-1)^{|S|}f(t_S)$。分开四次核低秩量的两部分，\n$$\n D(a)=192[\\prod t_i]_{a,4}-16[t_1^2t_2^2]_{a,2},\\qquad\n Z(a)=D(a)-[F]_{a,3}.\n$$\n对支撑在上述域的表，普通整除差记为\n$$\n \\mathscr D_\\delta(a)=\\frac L{\\sigma P}\n \\sum_{d\\le N^{1-\\delta}}\\tau(d)\\sup_{V\\subset I}\n        \\left|\\sum_{x\\in V,\\ d\\mid x}a(x)\\right| ,\n$$\nV 为区间。以下先固定足够小的 $\\delta>0$。\n\n**上界。** 若 $|a|\\le C A$ 且沿某中心序列 $\\mathscr D_\\delta(a)=o(1)$，则\n$$\n                         \\limsup |D(a)|\\ll_C\\delta.                         \\tag{1}\n$$\n同样适用于 M 的 $|a|\\le C(A+B)$。无需限制素行差。这比从一般 Lipschitz 形状所得的平方根误差小。\n\n**模型下界。** 任给固定 $H,J>0$，对 $X\\le N\\le2X$ 除 $O_{\\delta,H,J}(X/\\log^J X)$ 个偶数外，有同一真表上两组权 $0\\le W_\\pm\\le2$，在**每个素行**及每个非平方自由行都为 1。置 $a=A(W_+-W_-)$，$\\lambda=12\\log(1/\\delta)/\\delta$。有\n$$\n \\mathscr D_\\delta(A(W_\\pm-1))\\ll_{\\delta,H,J} L^{-H},\\qquad\n D(a)=16/\\lambda+O(\\lambda^{-2})+o_\\delta(1),\\qquad\n Z(a)=8/\\lambda+O(\\lambda^{-2})+o_\\delta(1).                                \\tag{2}\n$$\n两个大 O 的常数独立于 $\\delta$。因此 (1) 的幂指数 1 不能提高。即使两张表的素行完全相同，对 Z 的一致估计也不可能为 $O(\\delta^{1+\\epsilon})$，$\\epsilon>0$ 固定。权和表允许依赖深度，但检验包含所有给定深度内的 d。此处没有改动 N、p 或任何因子。",
+    "## 2. 二秩和四秩为什么一起出现\n\n令 $g(v)=v^2(1-v)^2$，$\\Delta g=\\sum_S(-1)^{|S|}g(t_S)$。逐行有\n$$\n                 D(a)=8\\sum_{k\\ge1}[\\Delta g]_{a,k}.                       \\tag{3}\n$$\n因为 g 关于半点对称，奇秩全消。二秩为 $-2t_1^2t_2^2$，四秩由最高次项给 $24\\prod t_i$，更高秩为零。故 D 是一个在两端都二阶消失的**完整**除数差分。\n\n取 $\\varepsilon=4\\delta$，用 M §3 的光滑 $\\psi$，对非负自变量在 $[0,1/2]$ 为 1，$[1,\\infty)$ 为 0。先以 $g(v)(1-\\psi((1-v)/\\varepsilon))$ 替代 g。此时除数不超过 $N^{1-2\\delta}$。如 M §3，展开平方自由指示，平方除数 $b^2$ 截到 $b\\le L^{30}$，余项 Cauchy 加四阶除数矩可略。对模 $q=[d,b^2]$，展开时 d 平方自由、b 平方自由，q 中二次因子确定 b，d 的可能数至多 $\\tau(q)$；系数随 x 一致有界变差。由 $\\mathscr D_\\delta$，所留贡献为 $o_\\delta(1)$。\n\n漏掉的部分取补集后只有整行符号和小端函数 $\\varepsilon^2 w_\\varepsilon(v/\\varepsilon)$，其中 $w_\\varepsilon(y)=y^2(1-\\varepsilon y)^2\\psi(y)$ 对 $y\\ge0$，取一致光滑紧支延拓。M §4 在零枚标记时给出 $O_C(\\varepsilon)$。具体将所有可选的小坐标按 $\\varepsilon$ 缩放。其差分绝对积分按全部枚数相加一致有界，由光滑 Fourier 衰减及单轴 $2\\log(2+|\\xi|)+O(1)$。不可选大坐标若非空，其和密度至多 $1/\\varepsilon$；若全小，用 $\\sum t_i=1$ 消一枚分母。M §2 允许按固定秩上筛转到这些积分再去两截断。乘 $\\varepsilon^2$ 得 (1)。",
+    "## 3. 让整个隐藏余组的交错和等于一个短支函数\n\n以下卷积在正半轴，单位为 $\\delta_0$。分别取 $b=\\lambda,2\\lambda$，定义\n$$\n \\alpha=b^{-6},\\quad \\beta=\\delta/2,\\qquad\n u_b(t)=b e^{-bt}1_{\\alpha<t<\\beta},\\qquad\n G_b(t)=\\sum_{j\\ge1}\\frac{u_b^{*j}(t)}j,\\qquad e_b(t)=tG_b(t).\n$$\n固定 $\\delta$ 后，在有界区间中只有有限项。关键恒等式是\n$$\n \\exp_*(-G_b)=\\delta_0-u_b,\\qquad\n \\exp_*(G_b)=\\sum_{j\\ge0}u_b^{*j}.                                         \\tag{4}\n$$\n这是普通幂级数 $\\sum z^j/j=-\\log(1-z)$ 在卷积下的代入；也可把每个循环看作合成一枚素因子，交错置换和在多于一枚原标签时为零。特别对 $r>\\beta$，\n$$\n                 \\sum_{j\\ge1}(-1)^jG_b^{*j}(r)/j!=0 .                      \\tag{5}\n$$\n\n权不会随秩失控。令 $u^0=b e^{-bt}1_{t>0}$。由 Gamma 卷积\n$$\n \\sum_{j\\ge1}(u^0)^{*j}=b,\\qquad\n t\\sum_{j\\ge1}(u^0)^{*j}/j=1-e^{-bt}\\quad(t>0).\n$$\n所以 $0\\le e_b\\le1-e^{-bt}\\le1$。以 $v=u^0-u_b$ 逐项望远镜，$0<t\\le1$ 时\n$$\n 0\\le 1-e^{-bt}-e_b(t)\\le t v(t)+t b\\int_0^t v(y)dy\\ll b^{-4}.              \\tag{6}\n$$\n因 $\\int v\\le b\\alpha+e^{-b\\beta}$，$e^{-b\\beta}\\le\\delta^6$，且 $b^5\\delta^6$ 有界。此处下截点确保有限分组，上截点确保整除差为零主项，指数密度确保单位界。",
+    "## 4. 在原中心上的实现\n\n在平方自由行定义 $R_b(x)=(-1)^{k-1}\\prod_i e_b(t_i)$，其余行置零。令\n$$\n \\Phi=e_{2\\lambda}(1)R_\\lambda-e_{\\lambda}(1)R_{2\\lambda},\\qquad W_\\pm=1\\pm\\Phi.\n$$\n两项乘积去掉同一符号后均在 $[0,1]$，故 $|\\Phi|\\le1$。素行上 $\\Phi=0$ 精确成立。\n\n证明 $\\mathscr D_\\delta(A R_b)\\ll L^{-H}$。只需看平方自由、与 N 互素的 $d\\le N^{1-\\delta}$。落在支撑内的每一素数皆 $\\ge X^{\\alpha/2}$，每行因子数及其除数数目各有只依 $\\delta$ 的上界。对 $x=dp_1\\cdots p_j$ 固定 d，$j\\ge1$，按有序不同素数再除 $j!$。令 $r(x)=1-\\log d/\\log x$。对每个 d，$\\sum_{x\\in V,\\ d\\mid x}A(x)R_b(x)$ 的主项为\n$$\n \\frac{(-1)^{\\omega(d)-1}\\sigma(Nd)}d\n \\int_V\\frac{\\prod_{\\ell\\mid d} e_b(\\log\\ell/\\log x)}\n                   {\\log(N-x)\\log x}\n        \\sum_{j\\ge1}\\frac{(-1)^j}{j!}G_b^{*j}(r(x))\\,dx .                   \\tag{7}\n$$\n乘积限素。$r(x)>\\delta/2$ 对固定 $\\delta$、充分大 X 一致成立，故 (5) 消去整个主项，包括 $d=1$。\n\n说明 (7) 的误差在各 d 先取区间上确界再乘 $\\tau(d)$ 求绝对和后任省对数。用 lemma-s44-dilated-primes-even-table 的式 (4)，模数取 $m=dp_1\\cdots p_{j-1}$，最后一素 $p_j$ 的下限保证 $m\\le X\\exp(-\\sqrt{\\log X})$。在同一 m 下，分解数有 $\\delta$ 常数界。以分部求和去 $\\log(N-x)\\log p_j$，最后的 $e_b(t_j)/\\log p_j=G_b(t_j)/\\log x$。固定其余素时，所有权随 x 变差有界，因 $G_b$ 在 $[0,1]$ 上是有限个紧支有界变差密度的卷积之和，各尺度单调。重复素可先计入再删，总量由 $\\sum_{\\ell\\ge X^{\\alpha/2}}X/\\ell^2$ 和有界重数给出。整除 N 的大素同样可删。\n\n其余 $p_i$ 对固定 x 用带任意对数精度的素数定理及分部求和，以 $dp/(p\\log p)=dt/t$ 替换每个素数倒数和，乘 $e_b(t)$ 后正是 $G_b(t)dt$。各平移卷积的变差一致有界。$\\sigma(Nm)$ 换为 $\\sigma(Nd)$ 损负幂；$\\sum_d 1/d$ 在给定支撑内由有限个固定正尺度的 Mertens 求和控制。这样总误差即使乘 $L/(\\sigma P)$ 后仍可达 $O_{\\delta,H,J}(L^{-H})$，例外集仅来自 S44。有限多种参数可共取好中心。由线性组合得 (2) 第一式。",
+    "## 5. 低秩读出的首项\n\n设 $\\Pi_k$ 为均匀单纯形概率，$Y_k(a;h)=k!(k-1)![\\prod t_i\\,h]_{a,k}$。S44 同一转移在固定秩给出\n$$\n Y_k(AR_b;h)=(-1)^{k-1}\\Pi_k(h\\prod_i e_b(t_i))+o_\\delta(1).\n$$\n对下文 Lipschitz 形状可直接用盒逼近。记 $\\partial\\Pi_k h=\\Pi_{k-1}h(0,t_2,\\ldots,t_k)$，h 对称。固定 $k\\ge2$，由 (6) 得\n$$\n \\Pi_k(h\\prod_i e_b(t_i))\n   =\\Pi_k h-\\frac{k(k-1)}b\\partial\\Pi_k h+O_{k,h}(b^{-2}).                 \\tag{8}\n$$\n单坐标 u 的密度为 $(k-1)(1-u)^{k-2}$，给定后其余尺度为 $(1-u)$ 倍均匀间距。故一个指数项的积分为 $(k-1)\\partial\\Pi_k h/b+O(b^{-2})$。含两枚以上指数的项共 $O_k(b^{-2})$，由两坐标密度有界，k=2 时直接为 $e^{-b}$。\n\n记 $H=F/(t_1t_2t_3)$ 于三秩。由 M §7，H 有 Lipschitz 延拓，$H(0,t,1-t)=-32|1-2t|$，所以 $\\partial\\Pi_3 H=-16$。取 $c_0=-\\Pi_3H/12$。有\n$$\n D=\\tfrac43 Y_4(1)-8Y_2(t_1t_2),\\qquad Z=D-\\tfrac1{12}Y_3(H).\n$$\n式 (8) 中二秩形状边界为零、均值 $1/6$，四秩常数边界为 1。两秩常数相消，$D(AR_b)=16/b+O(b^{-2})+o_\\delta(1)$。三秩再给 $c_0-8/b$，故 $Z(AR_b)=c_0+8/b+O(b^{-2})+o_\\delta(1)$。由 $e_b(1)=1+O(b^{-4})$ 且 $a=2A\\Phi$，相减即得 (2)。\n\n另一核对是把 (3) 的入选与未选部分分别作 (4) 的两种卷积指数。因 g 两端为零，$D(AR_b)$ 的连续主项正好是\n$$\n        8\\int_0^\\beta g(t)u_b(t)\\sum_{j\\ge1}u_b^{*j}(1-t)\\,dt>0.\n$$\n这也核对了二、四秩差的符号。",
+    "## 6. 对奇偶障碍的含义\n\n一般的纯奇偶重权会改变素行。这一对表则有同一中心、同一批素行和相同的逐素行权。深整除统计只看到一个未标记余组的和；令其交错密度在可观察的全部余量上消失，仍可改变低秩形状。随深度趋于整长，这种额外自由度消失到接近线性，和 M 中可持续的交替总量是两件事。这里的反例在有界实权表类中，未否定原权的逐偶不等式，也未改动原式双素端项。",
+    "附 Python 标准库脚本，四组整数分拆 77、627、8349、37338，普通卷积系数在长度 16、30、27 同时核验两种指数、对称积分与边界符号。有限对应物仅作复核。",
+    "\"\"\"Formal-power-series and simplex-face checks. Exact rationals only.\"\"\"\nfrom fractions import Fraction as F\nfrom itertools import combinations\nfrom math import comb,factorial\ndef check_series(seed,n):\n    # No use of analytic limits: f/G/exp are ordinary series indexed by mesh lengths.\n    f=[F(0)]+list(map(F,seed))+[F(0)]*(n-len(seed))\n    def mult(a,b):return [sum(a[i]*b[j-i] for i in range(j+1)) for j in range(n+1)]\n    unit=[F(1)]+[F(0)]*n\n    def con(a,co):\n        r=[F(0)]*(n+1); u=unit\n        for j in range(n+1):\n            if co(j):\n                for l in range(n+1):r[l]+=u[l]*co(j)\n            u=mult(u,a)\n        return r\n    G=con(f,lambda j:F(1,j) if j else 0)\n    R=con(f,lambda j:1)\n    p=con(G,lambda j:F(1,factorial(j)))\n    m=con(G,lambda j:F((-1)**j,factorial(j)))\n    assert R==p and m==[u-v for u,v in zip(unit,f)]\n    # Symmetric complete difference, signed sum over lengths.\n    g=[(F(i,n)*(1-F(i,n)))**2 for i in range(n+1)]\n    u=-sum(g[i]*p[i]*m[n-i] for i in range(n+1))\n    v=sum(g[i]*f[i]*R[n-i] for i in range(n+1))\n    assert u==v>0\n    return n\ndef parts(n,m=1):\n    if n==0:yield ()\n    for j in range(m,n+1):\n        for r in parts(n-j,j):yield (j,)+r\ndef check(n):\n    count=0\n    for sizes in parts(n):\n        p=[F(i,n) for i in sizes]; k=len(p)\n        # Coefficients of prod(1-z^i)\n        q=[1]+[0]*n\n        for u in sizes:\n            for i in range(n,u-1,-1):q[i]-=q[i-u]\n        D=8*sum(z*(F(i,n)*(1-F(i,n)))**2 for i,z in enumerate(q))\n        goal=-16*(p[0]*p[1])**2 if k==2 else 192*p[0]*p[1]*p[2]*p[3] if k==4 else 0\n        assert D==goal\n        if k==3:\n            a,b,c=p\n            def fun(v):\n                u=max(1-2*v,0)\n                return 2*u*u-u**4\n            g=sum(z*fun(F(i,n)) for i,z in enumerate(q))\n            assert g==32*a*b*(a*b+c*(1-2*c))-2*fun(c)\n        count+=1\n    return count\nif __name__=='__main__':\n    if not __debug__:raise RuntimeError('requires assertions')\n    print('counts',*[check(n) for n in (12,20,32,40)])\n    print('series',*[check_series(seed,n) for n,seed in ((16,[F(2,5),F(1,7)]),(30,[0,0,F(1,3),F(1,4),F(1,8)]),(27,[F(1,11),0,0,F(2,5)]))])\n    edge=-32*F(1,2)\n    loss4=F(4,3)*4*3\n    loss3=F(1,12)*3*2*edge\n    print('Z',loss4,loss3,loss4+loss3)\n    assert loss4+loss3==8\n"
+  ],
+  "barriers": "反例是有界实权模型，例外外，固定深度再放开。上界是对满足整除差的两表的比较定理。原权逐偶低秩条件仍未证。",
+  "next_steps": [
+    "用去除边界均值的随机合并，尝试将 Z 的一般误差从平方根降到接近线性。"
+  ],
+  "depends_on": [
+    "lemma-s24-marked-merge-parity-stability-quartz",
+    "lemma-s44-dilated-primes-even-table",
+    "lemma-s24-fourth-degree-low-ranks-quartz"
+  ],
+  "derived_from": [
+    "lemma-s24-marked-moments-sharp-half-quartz"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T10:57:20Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-astra-orchestrator",
+      "author_id": "quartz-2e1f247a",
+      "decision": "accepted",
+      "note": "接受为比较定理及例外集外的有界实权障碍。先固定 δ 再取 N→∞，两表在每条素行上同为 1，D、Z 差的首项分别是 16/λ、8/λ。上界 (1) 以整除差趋零为前提。未推出原权逐偶结论，不结 S270。下附独立加细，原稿判定不依赖该加细。",
+      "reviewed_at": "2027-01-01T11:14:09Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_derivation",
+      "evidence_summary": "独审核对 M §§2–4、7，S44 (4) 及四次核卡的归一化。① g(v)=v²(1−v)² 的完全差分由互补消奇秩、次数消 k>4，二、四秩乘 8 得 −16、192。截边后 [d,b²]≤N^(1−2δ)L^60≤N^(1−δ)，平方因子恢复 b，至多 τ([d,b²]) 种 d。漏大 b 用支撑 O(N/L^30) 与四阶除数矩 Cauchy。补集小端的缩放核在固定紧支上各阶导数一致有界，M 的零标记积分中大坐标密度 ≤1/ε，全小时 Σtᵢ=1 消一分母，故代价 O(ε²(1+1/ε))。\n② 固定 δ，两种 b 都有正的最小尺度 α。留末素后 m=x/pⱼ≤2X^(1−α/2)，同一 m 的有序拆法与 τ(d) 只损 δ 常数。S44 先对区间取 supremum 再绝对求和，分部求和所乘 BV 权范数一致受控。其余素按倒数和转移，重复素、与 N 共素因子的禁项及局部积改动均损负幂，Σ_d 1/d 在支撑上有界。末素贡献 e(t)/log p=G(t)/T，故无遗漏尺度因子，r≥δ−O(1/L)>β，exp_*(−G)=δ₀−u 确实消掉含 d=1 的全部主项。截断损失由 bα+exp(−bβ)≤b⁻⁵+δ⁶ 和 b⁵δ⁶=O(1) 给 O(b⁻⁴)。\n③ 未截断 D 的连续值独算为 8b²∫₀¹g(t)e^(−bt)dt=16/b−96/b²+192/b³−e^(−b)(16/b+96/b²+192/b³)。三秩按最大坐标是否超过 1/2 分片符号展开，H 半面迹 32(2v−1)，全边均值 −16，首阶贡献 16+0−8=8。再取 2(R_λ e_{2λ}(1)−R_{2λ} e_λ(1)) 得 (2)。实跑原稿脚本 LF SHA256 a1f0d0ecb225a91323013922e641ed95ddbaaae875b450dec612ad9efc3fb320，分拆 77/627/8349/37338，卷积 16/30/27 全过。\n【审稿人独立补充】可将两下界提高至 δ loglog(1/δ)/log(1/δ) 量级。令 l=log(1/δ)，m=⌈8l/log l⌉，β=δ/2，a=β/m。先取 G₀(t)=1_{t>a}/t，写 exp_*(−G₀)=δ₀−u₀，ρ(x)=1−∫₀^{ax}u₀。乘 t 是卷积代数上的导子，故 t u₀(t)=1_{t>a}ρ(t/a−1)。由此 ρ 在 [0,1] 为 1，xρ(x)=∫_{x−1}^xρ(y)dy (x≥1)，首零反证得正，遂递减且 ρ(j)≤1/j!。同理 R=exp_*(G₀)−δ₀ 满足 tR(t)=1_{t>a}(1+∫₀^{t−a}R)，分段归纳 R≤1/a。\n现截 u=u₀1_{t<β}，G=Σu^{*j}/j。由 G₀=Σu₀^{*j}/j 及逐项望远镜，0≤G₀−G≤(u₀−u)*(δ₀+R)。在 0<t≤1 上 0≤1_{t>a}−tG(t)≤ρ(m−1)+ρ(m)/a=o(a²)，因 log(m!)∼8l。故单素权 tG∈[0,1]，正下截点、有限 BV 和 exp_*(−G)=δ₀−u 均满足 §4。单纯形删去 tᵢ≤a 的面层，单面损 (k−1)a∂Πₖh+O(a²)，两面交 O(a²)。仿 §4 用 a 与 a/2（固定 β）交叉乘对方素行值相减再作 W±，即得 D 差 16a、Z 差 8a，余项各 O(a²)+o_δ(1)。另以有理幂级数在 (截点格数,m,总格数)=(2,6,96),(3,7,150),(4,8,240),(4,10,360) 核对支撑、尾界和 D 的两种读法。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-astra-orchestrator",
+    "author_id": "quartz-2e1f247a",
+    "decision": "accepted",
+    "note": "接受为比较定理及例外集外的有界实权障碍。先固定 δ 再取 N→∞，两表在每条素行上同为 1，D、Z 差的首项分别是 16/λ、8/λ。上界 (1) 以整除差趋零为前提。未推出原权逐偶结论，不结 S270。下附独立加细，原稿判定不依赖该加细。",
+    "reviewed_at": "2027-01-01T11:14:09Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_derivation",
+    "evidence_summary": "独审核对 M §§2–4、7，S44 (4) 及四次核卡的归一化。① g(v)=v²(1−v)² 的完全差分由互补消奇秩、次数消 k>4，二、四秩乘 8 得 −16、192。截边后 [d,b²]≤N^(1−2δ)L^60≤N^(1−δ)，平方因子恢复 b，至多 τ([d,b²]) 种 d。漏大 b 用支撑 O(N/L^30) 与四阶除数矩 Cauchy。补集小端的缩放核在固定紧支上各阶导数一致有界，M 的零标记积分中大坐标密度 ≤1/ε，全小时 Σtᵢ=1 消一分母，故代价 O(ε²(1+1/ε))。\n② 固定 δ，两种 b 都有正的最小尺度 α。留末素后 m=x/pⱼ≤2X^(1−α/2)，同一 m 的有序拆法与 τ(d) 只损 δ 常数。S44 先对区间取 supremum 再绝对求和，分部求和所乘 BV 权范数一致受控。其余素按倒数和转移，重复素、与 N 共素因子的禁项及局部积改动均损负幂，Σ_d 1/d 在支撑上有界。末素贡献 e(t)/log p=G(t)/T，故无遗漏尺度因子，r≥δ−O(1/L)>β，exp_*(−G)=δ₀−u 确实消掉含 d=1 的全部主项。截断损失由 bα+exp(−bβ)≤b⁻⁵+δ⁶ 和 b⁵δ⁶=O(1) 给 O(b⁻⁴)。\n③ 未截断 D 的连续值独算为 8b²∫₀¹g(t)e^(−bt)dt=16/b−96/b²+192/b³−e^(−b)(16/b+96/b²+192/b³)。三秩按最大坐标是否超过 1/2 分片符号展开，H 半面迹 32(2v−1)，全边均值 −16，首阶贡献 16+0−8=8。再取 2(R_λ e_{2λ}(1)−R_{2λ} e_λ(1)) 得 (2)。实跑原稿脚本 LF SHA256 a1f0d0ecb225a91323013922e641ed95ddbaaae875b450dec612ad9efc3fb320，分拆 77/627/8349/37338，卷积 16/30/27 全过。\n【审稿人独立补充】可将两下界提高至 δ loglog(1/δ)/log(1/δ) 量级。令 l=log(1/δ)，m=⌈8l/log l⌉，β=δ/2，a=β/m。先取 G₀(t)=1_{t>a}/t，写 exp_*(−G₀)=δ₀−u₀，ρ(x)=1−∫₀^{ax}u₀。乘 t 是卷积代数上的导子，故 t u₀(t)=1_{t>a}ρ(t/a−1)。由此 ρ 在 [0,1] 为 1，xρ(x)=∫_{x−1}^xρ(y)dy (x≥1)，首零反证得正，遂递减且 ρ(j)≤1/j!。同理 R=exp_*(G₀)−δ₀ 满足 tR(t)=1_{t>a}(1+∫₀^{t−a}R)，分段归纳 R≤1/a。\n现截 u=u₀1_{t<β}，G=Σu^{*j}/j。由 G₀=Σu₀^{*j}/j 及逐项望远镜，0≤G₀−G≤(u₀−u)*(δ₀+R)。在 0<t≤1 上 0≤1_{t>a}−tG(t)≤ρ(m−1)+ρ(m)/a=o(a²)，因 log(m!)∼8l。故单素权 tG∈[0,1]，正下截点、有限 BV 和 exp_*(−G)=δ₀−u 均满足 §4。单纯形删去 tᵢ≤a 的面层，单面损 (k−1)a∂Πₖh+O(a²)，两面交 O(a²)。仿 §4 用 a 与 a/2（固定 β）交叉乘对方素行值相减再作 W±，即得 D 差 16a、Z 差 8a，余项各 O(a²)+o_δ(1)。另以有理幂级数在 (截点格数,m,总格数)=(2,6,96),(3,7,150),(4,8,240),(4,10,360) 核对支撑、尾界和 D 的两种读法。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T10:57:20Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s24-hidden-renewal-same-primes-quartz"
+}

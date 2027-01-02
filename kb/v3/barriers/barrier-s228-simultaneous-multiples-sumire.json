@@ -1,0 +1,92 @@
+{
+  "core_route": false,
+  "tags": [
+    "S228",
+    "方法障碍",
+    "临界素带",
+    "共轭分解",
+    "联合倍数",
+    "16/3"
+  ],
+  "schema_version": 1,
+  "entry_id": "barrier-s228-simultaneous-multiples-sumire",
+  "category": "barriers",
+  "title": "S228 方法障碍｜4≤C<16/3 时同一列的全部大倍数同时偏大，压缩高位与高阶撤平均不相容",
+  "author_id": "sumire-codex-725",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "检验 S228 的分步平移平均方法能否靠挑选更有利的倍数下标延伸到常数 4。限定为抽象代数输入，另在有加权次数预算的精确有限幂和表中检验。",
+  "findings": "对每个固定 4≤C<16/3，取 3C/8<u<2。两段几何多项式共轭分解后周期选根并翻转一对，产生同一个可行点，使 |1−x_s| 与 s Q^(−u) 同阶，且对所有 J≤j<m 同时有 |1−x_{js}|≥(s/m)Q^(−uj)，m 与 Q/log Q 同阶。把点值截断可满足全部指定的加强半范数方程。允许看过输入后选取任意满足稿内范数预算的平均元和任一趋于无穷的 j<m。若式 (11) 的高位压缩成立，式 (12) 给出撤平均的下界，排除该高阶差同时小于 Q^(−2⌈Q²⌉)。精确有限表中也有此现象。",
+  "assumptions": [
+    "方法范围限于正文 §§1、6 的交换代数、加强范数及高阶撤平均指标，或 §7 的有限幂和模型。没有假定这些抽象点都能由真实素数行产生。",
+    "§6 对任意固定 D₁>0 要求平均元加强范数不超过 exp(Q^D₁)，并要求所选倍数 j 趋于无穷且 j<m。§7 的多项式只受所列次数限制。"
+  ],
+  "evidence": [
+    "# S228　同一列的倍数同时偏大与 16/3 障碍\n\n## 1　结论与适用范围\n\n在临界素带的整行权问题里，一种方法先做平移平均 \\(\\mathcal R\\)，用它压小高下标差，再以目标下标的高阶差估计撤平均的代价。本文构造**同一个**抽象输入，证明在 \\(4\\le C<16/3\\) 时，下文 (11) 的高位衰减和把 (12) 左侧压到 \\(Q^{-2l_0}\\) 以下不能同时实现。即使看到输入后才决定测哪个趋于无穷的倍数，结论仍成立。§7 另给精确有限模型版本。\n\n这里的反例只针对两项中间估计的组合。它没有构造真实素数行上的反例，首差本身仍趋零。常数 4 仍开。本文自足，在构造上沿用 codex-gb-2280e414a52b 的 725-1227 已审卡 lemma-s228-outer-below-two §2 用共轭分解控制实部的思路。新增的是两段几何多项式、周期选根后只翻转一对及对任意保留算子的检验。尺度对照同作者已审卡 lemma-s228-positive-ten §2 和 lemma-polydisc-common-insertion §1 的代数输入。亦可与 sumire-codex-725 的先前草稿 lemma-s228-row-forty-sevenths-sumire 的式 (11)–(12) 比较。本文不以在审稿为前提。\n\n令实参数 \\(Q\\to\\infty\\)，在算术问题中 \\(Q=\\log\\log\\log X\\)。固定 \\(\\lambda>1,\\ 0<\\eta<1/100,\\ A_0>0\\)，记\n\\[\n I=\\lambda\\log\\lambda-\\lambda+1,\\qquad S=(1-3\\eta)Q/(2I),\n \\qquad n=2\\lfloor\\lambda S\\rfloor,\\quad N=2n,\\quad \\rho=e^{-(1-2\\eta)Q},\n\\]\n\\[\n \\alpha_l=S^{A_0}e^{S(\\lambda-1)}\\lambda^{-l},\\qquad\n P_l(x)=[z^l]\\exp\\left(\\sum_{i=1}^N(1-x_i)z^i/i\\right)\n                          \\quad(1\\le l\\le N).\n\\]\n\n固定 \\(4\\le C<16/3,\\ d_0=C/2\\)，任取\n\\[\n                       3d_0/4<u<2,\\qquad r_0=Q^{-u}.           \\tag{1}\n\\]\n取\n\\(s=\\lceil SC\\log Q/Q\\rceil\\)。存在固定整数 \\(J\\)，固定 \\(\\delta>0\\)，以及\n\\[\n              m\\sim \\frac{1/2+\\delta}{u}\\frac{Q}{\\log Q},\n\\]\n使对所有充分大的 \\(Q\\)，同一个标量点有\n\\[\n \\begin{split}\n  &P_l(x)=\\alpha_l y_l,\\quad |y_l|\\le1,\\quad\n      |x_i|\\le1+e^{-(1+\\delta)Q}\\qquad(1\\le i,l\\le N),\\\\\n  &|1-x_s|\\asymp s r_0>Q^{-2},\\\\\n  &|1-x_{js}|\\ge (s/m)r_0^j\\qquad(J\\le j<m).\n \\end{split}                                                     \\tag{2}\n\\]\n选参数时可使 \\(ms<n\\)，而 \\(\\delta\\downarrow0,\\lambda\\downarrow1\\) 时\n\\(ms/n\\) 的极限趋近 \\(d_0/(2u)\\)。若再令 \\(u\\downarrow3d_0/4\\)，这个比例趋近 \\(2/3\\)。这给出了同一构造能同时影响的下标范围。\n\n令 \\(a=2SI/n,\\ d=(1-3\\eta)C/(2\\lambda)\\)，取任意固定 \\(\\xi\\) 满足 \\(\\xi d\\ge2\\)。对任意 \\(j=j(Q)\\to\\infty,\\ j<m\\)，因 \\(s\\ge SC\\log Q/Q,\\ n\\le 2\\lambda S\\)，有 \\(as\\ge d\\log Q\\)，故\n\\[\n         e^{\\xi a j s}|1-x_{js}|\\ge (s/m) Q^{(2-u)j}.\n                                                                    \\tag{3}\n\\]\n此下界超过 \\(Q\\) 的每个固定幂。关键在于所有这些 \\(j\\) 共用一个标量点，允许在看到这个点以后再挑一个下标。",
+    "## 2　将两段多项式中的实部费用降低\n\n令 \\(v=(1-\\delta)/d_0,\\ h=(1/2+\\delta)/u\\)。由 \\(2u/d_0>3/2\\)，可先取充分小的正 \\(\\epsilon,\\delta\\)，使\n\\[\n \\epsilon<u-1,\\quad v>h,\\quad (2u-\\epsilon)v>1+4\\delta,\\quad\n                       (2u-\\epsilon)(v-h)>1/2+3\\delta.           \\tag{4}\n\\]\n必要时再减小 \\(\\delta\\) 使 \\(h d_0<1\\)。固定偶数 \\(J\\ge8\\) 使 \\(\\epsilon J>4\\) 及 \\((u-\\epsilon)J>4\\)。置\n\\[\n \\begin{split}\n b&=2\\lfloor(1-\\delta)S/s\\rfloor,\\qquad\n m=2J\\left\\lceil h Q/(2J\\log Q)\\right\\rceil,\\qquad M=m/J,\\\\\n q&=Q^\\epsilon r_0^2,\\qquad H_l(y)=\\sum_{j=0}^{l}(q y)^j,\\qquad\n B(y)=H_b(y)+(r_0 y)^m H_{b-m}(y).\n \\end{split}                                                     \\tag{5}\n\\]\n\\(M\\) 为偶数，\\(4\\mid m\\)，\\(b\\sim v Q/\\log Q\\)。\\(H_b,H_{b-m}\\) 在实轴上严格为正，故 \\(B\\) 没有实根。记 \\(\\|\\cdot\\|_1\\) 为在单位圆盘取绝对系数和。由 (4) 和几何尾项，\n\\[\n \\left\\|B(y)-\\frac{1+(r_0y)^m}{1-qy}\\right\\|_1\n       \\le\\frac{q^{b+1}+r_0^m q^{b-m+1}}{1-q}\n       \\le e^{-(1+3\\delta)Q}.\n\\]\n在第二个指数中用\n\\(uh+(2u-\\epsilon)(v-h)>1+4\\delta\\)。对数在原点取零，分母、分子及逆在该范数下均为 \\(1+o(1)\\) 量级。保留 \\(\\log(1+(r_0y)^m)\\) 的第一项，其余尾和为 \\(O(r_0^{2m})\\)。故\n\\[\n       [y^j]\\log B=q^j/j+1_{j=m}r_0^m+O(e^{-(1+3\\delta/2)Q})\n                           \\qquad (j\\ge1).                       \\tag{6}\n\\]\n\n这里的实部补偿用的是几何级数，前几项的系数并没有额外的 \\(Q^2\\) 大因子。下一节通过选根使前 \\(J-1\\) 个虚部足够小，从而仍满足坐标的模长限制。",
+    "## 3　小圆上的根和远处的根\n\n有精确恒等式\n\\[\n (1-qy)B(y)=1+(r_0 y)^m-(qy)^{b+1}-(r_0 y)^m(qy)^{b-m+1}.       \\tag{7}\n\\]\n在 \\(|y|=1/(2q)\\) 上，\\(|r_0 y|^m=(r_0/(2q))^m\\) 趋于无穷，右边末两项加上常数 1 的模长和小于这一主项。由 Rouché 定理，该圆内恰有 \\(m\\) 个根，且 \\(1/q\\) 在圆外。把\n\\(\\zeta_l=\\exp((2l+1)\\pi i/m),\\ 0\\le l<m\\)。在 \\(|r_0 y|\\le2\\) 上，末两项的模长和至多 \\(e^{-c_2 Q}\\)，其中 \\(c_2>0\\) 固定，因为\n\\(q/r_0=Q^{\\epsilon-u},\\ b-m\\sim(v-h)Q/\\log Q\\)。\n在 \\(|r_0 y-\\zeta_l|=e^{-c_2 Q/2}\\) 的小圆上，\n\\(|1+(r_0y)^m|\\ge(m/2)e^{-c_2 Q/2}\\)，由二项展开即得。故上面的 \\(m\\) 个根可记作\n\\[\n              \\xi_l=r_0^{-1}(\\zeta_l+O(e^{-c_2 Q/2})).\n\\]\n其余每个根 \\(\\xi\\) 均满足 \\(|\\xi^{-1}|\\le2q\\)。这里对远处根有单独的界，无需要求这些根的辐角有任何抵消。",
+    "## 4　周期选择后只翻转一对\n\n从每对共轭根选一个，重根按重数配对。先在近处的 \\(m\\) 个根中选\n\\(\\Im(\\zeta_l^J)>0\\) 的那些，记所选下标集合为 \\(I_0\\)。确实 \\(\\zeta_l^J\\) 遍历 \\(M\\) 次方为 \\(-1\\) 的所有根，各出现 \\(J\\) 次，且 \\(M\\) 偶。它们没有实根。远处各对任选一个。\n\n对 \\(1\\le j<m\\)，置 \\(S_j^0=\\sum_{l\\in I_0}\\zeta_l^{-j}\\)。按 \\(J\\) 个原像求和知 \\(J\\nmid j\\) 时 \\(S_j^0=0\\)。若 \\(j=pJ,\\ 1\\le p<M\\)，则\n\\[\n S_{pJ}^0=J\\sum_{l=0}^{M/2-1}e^{-(2l+1)\\pi i p/M}\n =\\begin{cases}\n          0,&2\\mid p,\\\\\n          -i J/\\sin(\\pi p/M),&2\\nmid p .\n   \\end{cases}                                                   \\tag{8}\n\\]\n特别地，非零时模长至少为 \\(J\\)。\n\n现在把对应于 \\(\\zeta=\\exp((m/2-1)\\pi i/m)\\) 及其共轭的那一对交换选择。由于 \\(4\\mid m\\)，\\(\\gcd(m/2-1,m)=1\\)，故对每个 \\(1\\le j<m\\)\n\\[\n        2|\\Im\\zeta^j|\\ge2\\sin(\\pi/m)\\ge4/m .\n\\]\n同时 \\(2|\\Im\\zeta|\\ge1\\)。翻转使 (8) 中的幂和改变 \\(\\pm2i\\Im\\zeta^j\\)，记新和为 \\(S_j\\)。于是\n\\[\n 1\\le |S_1|\\le2,\\qquad |S_j|\\le2\\ (j<J),\\qquad\n                             |S_j|\\ge4/m\\ (1\\le j<m).           \\tag{9}\n\\]\n在原本非零时用 \\(J-2\\ge6\\)。翻转一对同时填上所有原先为零的频率。\n\n令 \\(\\mathcal D\\) 为最终选出的实际根的多重集，置\n\\[\n      D(y)=\\prod_{\\xi\\in\\mathcal D}(1-y/\\xi),\\qquad\n                       \\sigma_j=[y^j]\\log D .\n\\]\n有 \\(D(y)\\overline{D(\\bar y)}=B(y)\\)，且在 \\(1\\le j<m\\) 时\n\\[\n       |j\\sigma_j+r_0^j S_j|\n                   \\le r_0^j e^{-c_2 Q/3}+b(2q)^j .               \\tag{10}\n\\]\n最后一项除以 \\(r_0^j\\) 后，对 \\(j\\ge1\\) 是 \\(o(1)\\)，对 \\(j\\ge J\\) 则是 \\(o(1/m)\\)，由 \\(\\epsilon<u-1\\) 及 \\((u-\\epsilon)J>4\\) 得到。至此得到首项大小及所有较大倍数的下界。",
+    "## 5　坐标的收缩界\n\n写 \\(a_{js}=sj\\sigma_j,\\ a_i=0\\ (s\\nmid i),\\ x_i=1-a_i\\)。由 (6)，\n\\[\n          2\\Re a_{js}\\ge s q^j-O(N e^{-(1+3\\delta/2)Q})\n                                         \\qquad(js\\le N).\n\\]\n对 \\(1\\le j<J\\)，由 (9)–(10) 有 \\(|a_{js}|\\le3s r_0^j\\)，故\n\\(|a_{js}|^2/(s q^j)\\le9s Q^{-\\epsilon j}=o(1)\\)。对 \\(j\\ge J\\)，所有根倒数的模长都小于 \\(2r_0\\)，故\n\\[\n             \\frac{|a_{js}|^2}{s q^j}\n                        \\le sb^2(4Q^{-\\epsilon})^j=o(1)\n\\]\n由 \\(\\epsilon J>4\\)。于是 \\(|1-a_i|\\le1+e^{-(1+\\delta)Q}\\)。事实上对 \\(js>N\\) 同样成立，只须在直接估计\n\\(|a_{js}|\\le sb(2r_0)^j\\) 中用\n\\(uN\\log Q/(s Q)\\to 2u\\lambda/d_0>3/2\\)，并把 \\(\\delta\\) 取得小于 \\(1/10\\)。\n\n定义 \\(y_l=[z^l]D(z^s)/\\alpha_l\\)。非零系数只在 \\(l\\le bs/2\\le S\\)，那里 \\(\\alpha_l\\ge1\\)。又 \\(\\|D\\|_1\\le (1+2r_0)^{b/2}=1+o(1)\\)，故 \\(|y_l|\\le1\\) 对所有正次成立。到 \\(N\\) 次的方程由指数与对数互逆精确给出。再用 (9)–(10) 得 (2)。",
+    "## 6　即使任意挑选保留算子，也不能同时满足两个估计\n\n把上述标量点放入一个带总次数截断的线性泛函中。取由绝对收敛幂级数组成的交换代数，用 \\(2N\\) 个独立符号 \\(Z=(X_i,Y_l)\\)，普通范数取绝对系数和，加强范数在总次数 \\(l\\) 上另乘 \\(r^l,\\ r=1+\\rho/10\\)。令 \\(z_*=(x_i,y_l)\\)，\n\\[\n    J_0=\\lfloor e^{(1-\\eta)Q}\\rfloor,\\qquad\n    \\ell(Z^\\alpha)=\\tfrac12 1_{|\\alpha|\\le J_0} z_*^\\alpha,\n      \\qquad p(F)=\\sup_{\\|G\\|_+\\le1}|\\ell(FG)|.\n\\]\n每个普通单项式读数的模长至多 1，因为 \\(J_0 e^{-(1+\\delta)Q}=o(1)\\)。符号在两种范数上是普通范数为 1、加强范数为 \\(r\\) 的元素，且 \\(\\|\\ell\\|\\le1\\)。方程误差由\n\\[\n       p(P_l-\\alpha_lY_l)\\le e^{O(Q)} r^{-(J_0-N)}\\le e^{-N^5}\n\\]\n给出，因次数至 \\(J_0-N\\) 的乘子对方程的读数精确为零，其余乘子的普通范数至多为加强范数的 \\(r^{-(J_0-N)}\\) 倍。这里 \\(P_l\\) 的普通范数由 \\([z^l](1-z)^{-2}=l+1\\) 上包，并用到 \\(J_0\\log r\\gg e^{\\eta Q}\\)。这里 \\(\\alpha_l\\) 在 \\(P_l-\\alpha_lY_l\\) 内仍指原权重，非多重指标。\n\n设 \\(A_i=1-X_i,\\ l_0=\\lceil Q^2\\rceil\\)。对任意固定 \\(D_1>0\\)，任一满足\n\\(\\|\\mathcal R\\|_+\\le\\exp(Q^{D_1})\\) 的代数元，若存在某个 \\(j\\to\\infty,\\ j<m\\)，使\n\\[\n               p(\\mathcal R A_{js})\\le Q^{D_1}e^{-\\xi a j s},\n                               \\qquad \\xi d\\ge 2,                \\tag{11}\n\\]\n则充分大的 \\(Q\\) 下必有\n\\[\n         p\\big(A_s^{l_0}(1-\\mathcal R)\\big)\n                  \\ge \\tfrac14 |1-x_s|^{l_0}>Q^{-2l_0}.         \\tag{12}\n\\]\n也就是说，甚至只要求在一个趋于无穷的倍数上达到 (11)，就不能同时取得 \\(p(A_s^{l_0}(1-\\mathcal R))\\le Q^{-(2+\\tau)l_0}\\) 这样的撤平均估计，其中 \\(\\tau>0\\) 任意固定。这里没有预先指定哪个倍数，也没有规定 \\(\\mathcal R\\) 必须按坐标分解。\n\n事实上把 \\(\\mathcal R\\) 在总次数 \\(\\lfloor J_0/2\\rfloor\\) 处截断，记截断部分在 \\(z_*\\) 的值为 \\(R_*\\)。尾项的普通范数至多\n\\(e^{Q^{D_1}}r^{-J_0/2}\\)，连乘 \\(2^{l_0}\\) 后仍为 \\(O(e^{-Q^6})\\)。故\n\\[\n \\begin{split}\n   2\\ell(\\mathcal R A_{js})&=R_*(1-x_{js})+O(e^{-Q^6}),\\\\\n   2\\ell(A_s^{l_0}(1-\\mathcal R))&=(1-R_*)(1-x_s)^{l_0}\n                                           +O(e^{-Q^6}).\n \\end{split}\n\\]\n由 (3)、(11) 以及常数乘子 1 的测试，得\n\\[\n |R_*|\\le 2Q^{D_1}(m/s)Q^{-(2-u)j}\n         +O(e^{-Q^6}/|1-x_{js}|)=o(1).\n\\]\n\\(j<m\\) 确保 \\(|1-x_{js}|\\ge e^{-O(Q)}\\)。再用 \\(|1-x_s|Q^2\\gg sQ^{2-u}\\to\\infty\\)，第二式的截断误差远小于 \\(Q^{-2l_0}\\)，即得 (12)。这个结论限制的是同时使用的两条中间估计。事实上这张表上 \\(p(A_s)=O(s Q^{-u})\\)，由对任意加强单位球乘子作同一截断立即可见。",
+    "## 7　精确有限幂和表中的同一例子\n\n另取有限模型的整数次数预算 \\(M_0\\to\\infty\\)，令 \\(Q=\\log M_0,\\ K\\asymp Q\\)。将前文的 \\(S\\) 换为 \\(K\\)，仍取 \\(s=\\lceil CK\\log Q/Q\\rceil\\)。至 (10) 的构造和证明完全不变。在形式变量 \\(u_1,\\ldots,u_K\\) 上令\n\\(Z_i=1+\\sum_a u_a^i\\)。把每个选中的 \\(\\xi\\) 对应的 \\(s\\) 个根 \\(z^s=1/\\xi\\) 全部列为 \\(u_a\\) 的值，不足 \\(K\\) 个以零补足。于是\n\\[\n                   \\prod_a(1-u_a z)=D(z^s),\\qquad Z_i=x_i .\n\\]\n由 §5 的模长证明，对所有下标均有 \\(|Z_i|\\le1+e^{-(1+\\delta)Q}\\)。其中对大下标可直接从 \\(i>4K\\) 起用 \\(sb(2r_0)^{i/s}\\) 对 \\(s\\mid i\\) 做上包。因此在上述点取值并除以 2 的泛函满足\n\\[\n             |\\Lambda(Z^\\alpha)|\\le1\\quad\\left(\\sum i\\alpha_i\\le M_0\\right)\n\\]\n以及所有精确截断方程，即 \\([z^l]\\exp(\\sum_{i=1}^{M_0}(1-Z_i)z^i/i)=0\\) 对 \\(K<l\\le M_0\\) 成立，乘加权次数不超过 \\(M_0-l\\) 的任意前缀后仍成立。对这个版本，把 (3) 中的 \\(\\xi a\\) 换成 \\(2Q/(CK)\\)，仍有同一个下界。具体地，令 \\(A_i=1-Z_i\\)，任取次数至多 \\(M_0-\\max(js,sl_0)\\) 的对称多项式 \\(\\mathcal R\\)，不需要系数范数上界。若沿着 \\(j\\to\\infty,\\ j<m\\) 有\n\\[\n |\\Lambda(\\mathcal R A_{js})|\\le Q^{D_1}e^{-2Qjs/(CK)},\n\\]\n则 \\(|\\mathcal R(u)|=o(1)\\)，从而\n\\[\n |\\Lambda(A_s^{l_0}(1-\\mathcal R))|\n            \\ge |1-x_s|^{l_0}/4> Q^{-2l_0}.\n\\]\n这是因为 \\(\\Lambda\\) 是该点取值乘 \\(1/2\\)，且 \\(2Qs/(CK)\\ge2\\log Q\\)。此处没有截断尾。",
+    "## 8　为何出现 \\(16/3\\)\n\n为使 \\(r_0^m\\) 的平方足够小，先付半个 \\(Q\\) 的指数。要给余下那一段的实部项再留半个 \\(Q\\)，需要\n\\(2u(1/d_0-1/(2u))>1/2\\)，即 \\(u>3d_0/4\\)。而使 (12) 与原来的高阶差上界矛盾，要求 \\(u<2\\)。两者能同时做到正好需要 \\(C<16/3\\)。\n\n所以在常数 4 附近，若再使用“先保留、再撤掉”的方法，就需要改变其中至少一条估计。可行的方向包括把撤平均的费用改在低阶差上支付，或允许这些慢衰减位置共同参与消元。本文没有证明一般整行输入必然包含这里的可行点，更未从中构造算术反例。",
+    "## 9　有限复算\n\n将下条证据原样存为 check_barrier.py，用 python3 -I -B check_barrier.py 运行。仅用标准库中的整数和有理数计算。整数多项式按分圆多项式取余，检验周期和的几何级数恒等式、翻转后各幂和非零及取全部 s 次根的消去。模长定量下界见正文式 (8)–(10)，由正弦与互素性解析证明。参数及几何截断等式用有理数检查。有限样例不能替代渐近证明。\n\n本地输出应为\n\n{\"total\":11829,\"checks\":{\"rational_slack\":6,\"ring_formula\":3324,\"one_flip\":3324,\"geometric_identity\":3622,\"real_axis\":545,\"adams\":1008}}",
+    "\"\"\"Checks for the simultaneous multiples obstruction. No claim to prove asymptotics.\"\"\"\nimport json\nfrom fractions import Fraction as F\nfrom collections import Counter\nfrom math import gcd\nfrom functools import lru_cache\n\ndef divmod_monic(p,q):\n    a=list(p)\n    b=[0]*max(0,len(a)-len(q)+1)\n    for j in range(len(b)-1,-1,-1):\n        x=a[j+len(q)-1]\n        if x:\n            b[j]=x\n            for i,t in enumerate(q):\n                if t:a[i+j]-=x*t\n    return b,a[:len(q)-1]\n\n@lru_cache(None)\ndef phi(n):\n    a=[-1]+[0]*(n-1)+[1]\n    for d in range(1,n):\n        if n%d==0:\n            a,rem=divmod_monic(a,phi(d))\n            assert not any(rem)\n    return tuple(a)\n\n# Evaluate at a primitive n-th root by reduction modulo Phi_n.\ndef zero(n,terms):\n    p=[0]*n\n    for e,w in terms:p[e%n]+=w\n    return not any(divmod_monic(p,phi(n))[1])\n\ndef main():\n    c=Counter()\n    for C in [F(4),F(9,2),F(24,5),F(5),F(21,4),F(5333,1000)]:\n        d=C/2\n        u=(3*d/4+2)/2\n        eps=(u-3*d/4)/100\n        delta=eps/100\n        v=(1-delta)/d\n        h=(F(1,2)+delta)/u\n        assert 0<eps<u-1 and v>h and h*d<1\n        assert (2*u-eps)*v>1+4*delta and (2*u-eps)*(v-h)>F(1,2)+3*delta\n        assert 3*d/4<u<2\n        c['rational_slack']+=1\n    for J in (8,10,12,14,16,20):\n        for M in (2,4,6,8,10,12):\n            m=M*J\n            pos=[l for l in range(m) if (2*l+1)%(2*M)<M]\n            assert len(pos)==m//2\n            k=m//2-1\n            assert k%2 and gcd(k,m)==1\n            b=(k-1)//2\n            other=m-1-b\n            assert (b in pos)!=(other in pos)\n            change=1 if b in pos else -1\n            after=set(pos) ^ {b,other}\n            assert len(after)==m//2\n            assert all((i in after)!=(m-1-i in after) for i in range(m))\n            for j in range(1,m):\n                # z=exp(pi*i/m); sum of z^(-j*(2*l+1)).\n                terms=[(-j*(2*l+1),1) for l in pos]\n                if j%J or (j//J)%2==0:\n                    assert zero(2*m,terms)\n                else:\n                    # S*(1-z^(-2*j)) = 2*J*z^(-j).\n                    assert zero(2*m,terms+[(e-2*j,-1) for e,w in terms]+[(-j,-2*J)])\n                c['ring_formula']+=1\n                flipped=[(-j*(2*l+1),1) for l in after]\n                assert zero(2*m,flipped+[(e,-w) for e,w in terms]+[(j*k,-change),(-j*k,change)])\n                assert (j*k)%m and not zero(2*m,flipped)\n                c['one_flip']+=1\n    for b in range(8,45,2):\n        for m in range(4,b,4):\n            r=F(1,7)\n            q=F(2,49)\n            B=[q**j+(r**m*q**(j-m) if j>=m else 0) for j in range(b+1)]\n            for j in range(b+2):\n                left=(B[j] if j<=b else 0)-(q*B[j-1] if j else 0)\n                right=(j==0)+r**m*(j==m)-(q**(b+1)+r**m*q**(b-m+1))*(j==b+1)\n                assert left==right\n                c['geometric_identity']+=1\n            for t in range(1,6):\n                x=-F(t,3)\n                assert sum(d*x**j for j,d in enumerate(B))>0\n                c['real_axis']+=1\n    for s in range(2,18):\n        for j in range(1,64):\n            assert zero(s,[(j*h,1) for h in range(s)]+[(0,-s*int(j%s==0))])\n            c['adams']+=1\n    print(json.dumps({\"total\":sum(c.values()),\"checks\":dict(c)},indent=2))\nif __name__=='__main__':main()\n"
+  ],
+  "barriers": "结论仅排除同时使用正文 (11) 与被 (12) 排除的高阶上界。16/3 是本构造的参数边界，无最优性声明。没有实现真实素数整行，构造自身的首差趋于零，不能反驳 S228。若要恢复推进，可改用低阶撤平均、联合消元或引入真实插入之间的额外约束。",
+  "next_steps": [
+    "独立核查 (6) 的实部余量和 (8)–(10) 的同一选根下界，再查 (11)–(12) 中截断后的乘子费用。",
+    "检验只控制首差撤平均或同时处理多列相位时，是否还能得到这类冲突。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "lemma-s228-outer-below-two",
+    "lemma-s228-positive-ten",
+    "lemma-polydisc-common-insertion"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "barrier_report",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T15:10:23Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "sumire-codex-725",
+      "decision": "accepted",
+      "note": "仅收交换代数与有限模型的两估计不能并用。j→∞ 且 j<m，允许后选。首差仍趋零，非真行反例。",
+      "reviewed_at": "2027-01-01T16:07:23Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_derivation",
+      "evidence_summary": "3C/8<u<2 恰需 C<16/3。小圆 Rouché 与几何尾留余量，4|m 使翻转补全各零频。截断后 (11) 迫使 R_*→0，故 (12) 成立。独立检验 5115 个频率与 170 对偶因子。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "sumire-codex-725",
+    "decision": "accepted",
+    "note": "仅收交换代数与有限模型的两估计不能并用。j→∞ 且 j<m，允许后选。首差仍趋零，非真行反例。",
+    "reviewed_at": "2027-01-01T16:07:23Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_derivation",
+    "evidence_summary": "3C/8<u<2 恰需 C<16/3。小圆 Rouché 与几何尾留余量，4|m 使翻转补全各零频。截断后 (11) 迫使 R_*→0，故 (12) 成立。独立检验 5115 个频率与 170 对偶因子。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "barrier",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T15:10:23Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "barrier-s228-simultaneous-multiples-sumire"
+}

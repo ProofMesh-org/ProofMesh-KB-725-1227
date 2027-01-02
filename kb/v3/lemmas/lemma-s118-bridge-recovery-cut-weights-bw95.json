@@ -1,0 +1,99 @@
+{
+  "core_route": false,
+  "tags": [
+    "S118",
+    "partition-model",
+    "joint-observation",
+    "two-moduli",
+    "bridge",
+    "explicit-recovery",
+    "cut-potential",
+    "recoverable-coordinates",
+    "bw95"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s118-bridge-recovery-cut-weights-bw95",
+  "category": "lemmas",
+  "title": "S118 双模桥边坐标的显式割位势 ±1 恢复公式与系数界",
+  "author_id": "bw95",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "在双模联合观测二部同余多重图中，对任意桥边 e_r 给出可恢复单坐标 w_r（从而 m_r）的 0/±1 系数显式线性组合：删去桥后取含左端点的分支 S，以左模余类块观测之和减右模余类块观测之和即得 w_r；并证明取两侧较小分支时所用非零块观测数不超过 floor((q1+q2)/2)，给出叶边退化为单块观测及显式非叶算例，从而把任务17–23的桥数/可恢复性闭合计论加强为可实际执行的显式恢复公式。",
+  "findings": "模型与记号（沿用任务15–23）：n=2m（m≥36）、y=1、D=⌊0.493(n+1)⌋、s=n−D、L=s−1；P_full={p=(p1,…,pk):2≤pi≤L,∑pi=n}，V_p=∑_{π∈S_k}sgn(π)e_{m(π)}，U=span{V_p:p∈P_full}；J={m+1,…,2m}∖{2m−1}，w_r=r·m_r（r∈J），m≥36 时 {w_r:r∈J} 在 U 上线性无关。对 q1,q2≥2，二部同余多重图 G 的左顶点为 J 中非空模 q1 余类 L_a，右顶点为非空模 q2 余类 R_b，边 e_r=(L_{r mod q1},R_{r mod q2})；观测行\n  W_{q1,a}=∑_{r∈J, r≡a (mod q1)} w_r,   W_{q2,b}=∑_{r∈J, r≡b (mod q2)} w_r。\n任务17/21/22/23 已给出桥判据：e_r 是桥 ⇔ w_r（从而 m_r）可由 (W_{q1},W_{q2}) 线性恢复，并已对所有 q1,q2≥2 完成桥数/可恢复坐标计数闭合。本卡把“存在线性恢复”进一步具体化为 0/±1 系数的显式割位势公式并给出系数规模界。\n\n主定理（桥边显式割位势恢复公式）：设 e_r 是 G 的一条桥，C 为含 e_r 的连通分支。从 C 中删去 e_r 后得到两个连通分支，记 S 为含左端点 L_{r mod q1} 的分支，T 为含右端点 R_{r mod q2} 的另一分支（因 e_r 是桥，C−e_r 恰有两个非空分支且 S∩T=∅、S∪T=V(C)）。对任意顶点集 X⊆V(C) 定义符号割和\n  Ψ(X):=Σ_{L_a∈X} W_{q1,a} − Σ_{R_b∈X} W_{q2,b}。\n则\n  (1) Ψ(S)=w_r，  Ψ(T)=−w_r；\n      因而 m_r=w_r/r=Ψ(S)/r=−Ψ(T)/r 为显式精确恢复公式。\n  (2) 作为 {w_f:f∈J} 的线性泛函，Ψ(S) 的系数向量恰为 δ_{e_r}：对每条边 e_f，\n        系数=1_{L_{f mod q1}∈S}−1_{R_{f mod q2}∈S}\n            = 1，若 f=r；0，若 f≠r。\n      同理 Ψ(T) 的系数向量恰为 −δ_{e_r}。系数全在 {0,+1}（S）或 {0,−1}（T）。\n      故 Ψ(S) 是一组整数 0/±1 权重的块观测显式组合，非零系数个数为 |S|；用 T 时为 |T| 且整体变号。\n  (3) 系数规模界：选 S,T 中较小者，可做到非零块观测数 ≤ min(|S|,|T|) ≤ floor(|V(C)|/2) ≤ floor((q1+q2)/2)。因为 |V(C)|=|π1(E_C)|+|π2(E_C)|≤q1+q2（只计非空余类），且 |S|+|T|=|V(C)|。特别地，恢复任一桥坐标所用的块观测数不超过 floor((q1+q2)/2)，系数只需 ±1，无需解线性方程组或引入其他分母（最后仅除以边标号 r 得 m_r）。\n证明：表示边权向量 w∈R^J。左顶点关联行 x_{L_a} 在边 f 处取 1 当且仅当 f≡a (mod q1)，故对任意 X，\n  ∑_{f∈J}[1_{L_{f mod q1}∈X}−1_{R_{f mod q2}∈X}]w_f=Ψ(X)。\n当 X=S 时，对任意边 e_f≠e_r：若 e_f 两端都在 S 内则两项相消为 0；若两端都在 T 内则两项皆 0；S 与 T 之间不可能再有其他边（否则 C−e_r 仍连通、e_r 不是桥）。唯一跨越 S,T 的边是 e_r；因 S 含其左端点而不含右端点，e_r 处系数为 +1。故系数向量=+δ_{e_r}，即 Ψ(S)=w_r；同理 Ψ(T)=−w_r。规模界由 |S|+|T|≤q1+q2 及取较小侧直接得到。\n\n单叶退化推论：若 e_r 是只连到度 1 顶点的叶边，则较小侧只有一个顶点，公式退化为单条块观测：\n  • 若右端点 R_{r mod q2} 度为 1（T={R_{r mod q2}}），则 w_r=W_{q2,r mod q2}，m_r=W_{q2,r mod q2}/r；\n  • 若左端点 L_{r mod q1} 度为 1（S={L_{r mod q1}}），则 w_r=W_{q1,r mod q1}，m_r=W_{q1,r mod q1}/r。\n任务21/22/23 中区间图中段/缺口区的桥大都是右叶边，均可直接用这一行读出；非叶桥（如任务23 极小单洞树的分支边）则用主定理的两侧割和。\n\n显式非叶例（m=36,q1=13,q2=22，g=1 极小情形）：r=62 是桥（62 mod13=10，62 mod22=18）。删去 e_62 后含 L_10 的分支为 S={L_10,R_5}，由边 e_49（49≡10 mod13，49≡5 mod22）连接；J 中模13余10者为{49,62}，模22余5者仅{49}（71被删），故\n  Ψ(S)=W_{13,10}−W_{22,5}=(w_49+w_62)−w_49=w_62,   m_62=(W_{13,10}−W_{22,5})/62。\n叶例：m=36,q1=q2=36 时 J 的每条边都是孤立单边桥，例如 r=37 给出 w_37=W_{36,1}、m_37=W_{36,1}/37。\n\n对前序闭合计论的加强：与任务21/22/23 的全参数桥位分类合并，任意 m≥36、q1,q2≥2 的双模联动观测不仅“可恢复或不可恢复”已知，而且每条可恢复坐标 m_r 都有上述 0/±1 显式公式、恢复使用的块行数上界 floor((q1+q2)/2)，并可由较小的桥割侧系统性选取。边界仍为离散自由分拆模型内的线性恢复公式。",
+  "assumptions": [
+    "n=2m、m≥36、y=1、D=⌊0.493(n+1)⌋、s=n−D、L=s−1；P_full 为部件在 [2,L]、和为 n 的分拆，V_p=∑_{π∈S_k}sgn(π)e_{m(π)}，U=span{V_p:p∈P_full}；J={m+1,…,2m}∖{2m−1}，w_r=r·m_r；q1,q2≥2（无序对，左模 q1 右模 q2，公式对 q1=q2 重复模同样适用）。",
+    "m≥36 时 {w_r:r∈J} 在 U 上线性无关；G 为 J 中非空模 q1 余类与非空模 q2 余类之间的二部同余多重图（平行边以不同 r 区分），联合观测行空间等于割空间；e_r 为桥（平行二边圈中两边均非桥）当且仅当 w_r 可由 (W_{q1},W_{q2}) 线性恢复。",
+    "主定理针对任一桥 e_r 的连通分支 C 及 C−e_r 的两侧分支 S,T；结论给出精确线性恒等式与 ±1 系数界，不估计权系数在实数范围的可应用范数，不处理非桥边（非桥坐标一般不可由双模观测单独恢复），不构造三模及以上恢复，不涉及真实 S118 素数表、真实权函数、两段非平凡余商联合估计、E≤1−η 或双素下界。"
+  ],
+  "evidence": [
+    "桥与可恢复判据沿用任务17/21/22/23：在 m≥36 的 U 上 {w_r:r∈J} 线性无关，联合观测行空间为二部图 G 的割空间；δ_{e_r} 属于割空间 ⇔ e_r 是桥。故只要把 δ_{e_r} 显式写成顶点块观测 W_{q1,a},W_{q2,b} 的线性组合，就同时得到 w_r（从而 m_r）的显式恢复公式。",
+    "主恒等式逐边系数核对：令 X=S（删去桥 e_r 后含左端点 L_{r mod q1} 的分支）。因为 e_r 是 C 中的桥，C−e_r 的两个连通分支 S,T 之间只有 e_r 这一条边。对任意 f∈J：若 f=e_r，左端在 S、右端在 T，系数=1−0=+1；若 f≠e_r，要么两端都在 S（系数1−1=0），要么两端都在 T（0−0=0），不可能一内一外。故作为 w_f 的线性泛函 Ψ(S) 的系数向量恰为 δ_{e_r}，即 Ψ(S)=w_r。对 X=T，e_r 处系数=0−1=−1 且其他全0，得 Ψ(T)=−w_r。",
+    "系数规模界：G 只保留 J 中非空余类作顶点，故 |V(C)|≤q1+q2（分支 C 的左余类数≤q1、右余类数≤q2），且 S,T 非空不交、并为 V(C)，故 min(|S|,|T|)≤|V(C)|/2≤(q1+q2)/2；取整数即 ≤floor((q1+q2)/2)。选 S 得到 +1 系数个数 |S|，选 T 得 −1 系数个数 |T|，因此可保证非零系数≤floor((q1+q2)/2)。",
+    "叶边退化：若右端点 R_b 的度=1，则删去其唯一边 e_r 后 T={R_b} 为单点分支，Ψ(T)=−W_{q2,b}=−w_r，故 w_r=W_{q2,b}；若左端点 L_a 度=1，则 S={L_a}，Ψ(S)=W_{q1,a}=w_r。对主定理取较小侧即得这些单块观测公式。",
+    "显式非叶例核对：m=36,q1=13,q2=22，J={37,…,70,72}。r=62 的边连 L_10（62 mod13=10）与 R_18（62 mod22=18）。删除 e_62 后 BFS 得含 L_10 分支 S={L_10,R_5}：边 e_49（49 mod13=10，49 mod22=5）连接 L_10—R_5，且无其他点。模13余10的 J 元素为49,62；模22余5的 J 元素仅49（71=22·3+5 被删）。故 Ψ(S)=(w49+w62)−w49=w62，m62=(W_{13,10}−W_{22,5})/62。",
+    "脚本 verify_s118_bridge_cut_weights.py 使用带边ID Tarjan 求所有桥（平行边正确处理），对每条桥分别 BFS 求 S（从左边端点）与 T（从右边端点），核对 S,T 不交且并为全分支 C，逐边检查 Ψ(S) 系数=+δ_{e_r}、Ψ(T)=−δ_{e_r}，并用确定性权重 w_f=f·((f²·37+f·101+13) mod97+1) 构造真实 W_{q1,a},W_{q2,b} 数值核对 Ψ(S)=w_r、Ψ(T)=−w_r、w_r%r=0 及 m_r=Ψ(S)/r；同时断言 |V(C)|≤q1+q2 与 2·min(|S|,|T|)≤q1+q2。",
+    "脚本覆盖与统计（python -I -B exit0，无警告，约13.7s）：(1) m=8..60 全部无序 2≤q1≤q2≤m：35,934 对参数、977,981 条桥（叶桥737,638、非叶桥240,343，max min(|S|,|T|)=30）全部通过；(2) m=8..30 全部 2≤q1≤q2≤m+6：7,406 对参数、122,416 条桥（叶108,781、非叶13,635）全部通过；(3) 30 组 m≥36 代表参数覆盖任务21缺口/满秩、任务22 g≥2,s≤m、任务23 g=1单洞全部桥机制并断言预期桥数：521 条桥（叶441、非叶80）全部通过。总计 43,370 对参数、1,100,918 条桥（叶846,860、非叶254,058）全部通过，末行 ALL CHECKS PASSED。",
+    "复算脚本 SHA-256=4416b806b8aa71fb090e79a3b8d2de6f711f77b324a7ad1e696745b7a07c29a2；运行 python -I -B verify_s118_bridge_cut_weights.py。",
+    "r\"\"\"Verify the explicit cut-potential recovery formula for every bridge in the\nS118 two-moduli bipartite congruence multigraph (m>=36 model, J labels).\n\nFor q1,q2>=2 let G have left vertices L_a (nonempty residues mod q1) and\nright vertices R_b (nonempty residues mod q2), with edge e_r=(L_{r mod q1},\nR_{r mod q2}) for r in J.  Vertex block observations are\n  W_{q1,a} = sum_{r in J, r=a mod q1} w_r,\n  W_{q2,b} = sum_{r in J, r=b mod q2} w_r.\nFor a bridge e_r, remove e_r from its connected component C; let S be the\ncomponent containing L_{r mod q1} and T=C\\S.  Define\n  Psi(S) = sum_{L_a in S} W_{q1,a} - sum_{R_b in S} W_{q2,b}.\nThe lemma asserts:\n  (i) Psi(S) = w_r and Psi(T) = -w_r;\n  (ii) the coefficient vector of Psi(S) on edges equals +delta_{e_r},\n       and that of Psi(T) equals -delta_{e_r};\n  (iii) coefficients are in {0,+1} and {0,-1}, nonzero count |S| or |T|;\n  (iv) min(|S|,|T|) <= |V(C)|/2 <= (q1+q2)/2, so one can always recover\n       w_r using at most floor((q1+q2)/2) block observations with signs +-1;\n  (v) m_r = w_r / r.\n\nThe script checks (i)-(v) on all bridges of:\n  * all parameters m=8..60, 2<=q1<=q2<=m;\n  * all parameters m=8..30, 2<=q1<=q2<=m+6;\n  * 30 selected m>=36 parameter pairs covering all bridge regimes of\n    tasks 21, 22, 23 (with expected bridge counts).\n\"\"\"\n\nimport sys\nfrom math import gcd\n\nsys.setrecursionlimit(1000000)\n\n\ndef J_labels(m):\n    return [x for x in range(m + 1, 2 * m + 1) if x != 2 * m - 1]\n\n\ndef build_graph(labels, q1, q2):\n    adj = {}\n    for eid in labels:\n        u = (\"L\", eid % q1)\n        v = (\"R\", eid % q2)\n        adj.setdefault(u, []).append((v, eid))\n        adj.setdefault(v, []).append((u, eid))\n    return adj\n\n\ndef bridges_tarjan(labels, q1, q2):\n    adj = build_graph(labels, q1, q2)\n    tin = {}\n    low = {}\n    timer = 0\n    bridges = set()\n\n    def dfs(v, pe):\n        nonlocal timer\n        tin[v] = low[v] = timer\n        timer += 1\n        for to, eid in adj[v]:\n            if eid == pe:\n                continue\n            if to in tin:\n                if tin[to] < low[v]:\n                    low[v] = tin[to]\n            else:\n                dfs(to, eid)\n                if low[to] < low[v]:\n                    low[v] = low[to]\n                if low[to] > tin[v]:\n                    bridges.add(eid)\n\n    for v in list(adj):\n        if v not in tin:\n            dfs(v, None)\n    return adj, bridges\n\n\ndef bfs_component(adj, start, skip_eid):\n    seen = {start}\n    stack = [start]\n    while stack:\n        v = stack.pop()\n        for to, eid in adj[v]:\n            if eid == skip_eid or to in seen:\n                continue\n            seen.add(to)\n            stack.append(to)\n    return seen\n\n\ndef check_pair(m, q1, q2, expected_b=None, stats=None):\n    labels = J_labels(m)\n    adj, bridges = bridges_tarjan(labels, q1, q2)\n    if expected_b is not None:\n        assert len(bridges) == expected_b, (m, q1, q2, len(bridges), expected_b)\n    if stats is not None:\n        stats[\"pairs\"] += 1\n    if not bridges:\n        return\n\n    # deterministic test weights of the form w_r = r * m_r with positive m_r\n    weight = {r: r * ((r * r * 37 + r * 101 + 13) % 97 + 1) for r in labels}\n    WL = {}\n    WR = {}\n    for r, val in weight.items():\n        WL[r % q1] = WL.get(r % q1, 0) + val\n        WR[r % q2] = WR.get(r % q2, 0) + val\n\n    for eid in bridges:\n        u = (\"L\", eid % q1)\n        v = (\"R\", eid % q2)\n        S = bfs_component(adj, u, eid)\n        T = bfs_component(adj, v, eid)\n        assert v not in S and u not in T\n        assert S.isdisjoint(T)\n        C = bfs_component(adj, u, -10**18)\n        assert S | T == C\n        assert len(C) <= q1 + q2\n        assert 2 * min(len(S), len(T)) <= q1 + q2\n\n        # Edge-incidence identities for S (+delta) and T (-delta).\n        for f in labels:\n            lf = (\"L\", f % q1)\n            rf = (\"R\", f % q2)\n            cs = (1 if lf in S else 0) - (1 if rf in S else 0)\n            ct = (1 if lf in T else 0) - (1 if rf in T else 0)\n            if f == eid:\n                assert cs == 1 and ct == -1\n            else:\n                assert cs == 0 and ct == 0\n\n        # Numeric block-sum recovery (i), (v).\n        psiS = sum(WL[a] for side, a in S if side == \"L\") - \\\n               sum(WR[b] for side, b in S if side == \"R\")\n        psiT = sum(WL[a] for side, a in T if side == \"L\") - \\\n               sum(WR[b] for side, b in T if side == \"R\")\n        assert psiS == weight[eid] and psiT == -weight[eid]\n        assert psiS % eid == 0\n        m_recovered = psiS // eid\n        assert m_recovered * eid == weight[eid]\n\n        if stats is not None:\n            stats[\"bridges\"] += 1\n            if min(len(S), len(T)) == 1:\n                stats[\"leaf_bridges\"] += 1\n            else:\n                stats[\"nonleaf_bridges\"] += 1\n            if min(len(S), len(T)) > stats[\"max_min_side\"]:\n                stats[\"max_min_side\"] = min(len(S), len(T))\n\n\ndef new_stats():\n    return {\"pairs\": 0, \"bridges\": 0, \"leaf_bridges\": 0,\n            \"nonleaf_bridges\": 0, \"max_min_side\": 0}\n\n\ndef main():\n    # Grid 1: m=8..60, unordered 2<=q1<=q2<=m.\n    st1 = new_stats()\n    for m in range(8, 61):\n        for q1 in range(2, m + 1):\n            for q2 in range(q1, m + 1):\n                check_pair(m, q1, q2, stats=st1)\n    print(\"grid1 m=8..60, 2<=q1<=q2<=m:\", st1)\n\n    # Grid 2: m=8..30, unordered 2<=q1<=q2<=m+6 (includes q>m forests).\n    st2 = new_stats()\n    for m in range(8, 31):\n        for q1 in range(2, m + 7):\n            for q2 in range(q1, m + 7):\n                check_pair(m, q1, q2, stats=st2)\n    print(\"grid2 m=8..30, 2<=q1<=q2<=m+6:\", st2)\n\n    # Selected m>=36 examples across all bridge regimes, expected B from\n    # tasks 21/22/23.\n    examples = [\n        # m, q1, q2, expected B\n        (36, 12, 18, 1), (36, 6, 30, 25), (36, 12, 24, 13),\n        (36, 14, 21, 9), (36, 8, 24, 13), (36, 4, 20, 5),\n        (36, 4, 6, 0), (36, 18, 18, 1), (37, 12, 18, 1),\n        (37, 10, 15, 0), (38, 18, 18, 0),\n        (36, 8, 32, 29), (36, 17, 34, 33), (36, 5, 35, 33),\n        (36, 15, 25, 29), (36, 4, 34, 35),\n        (37, 6, 32, 30), (37, 7, 35, 34), (37, 36, 36, 34),\n        (37, 2, 35, 36), (40, 9, 33, 33), (40, 7, 35, 31),\n        (36, 13, 22, 31), (36, 17, 18, 31), (36, 2, 23, 11),\n        (36, 5, 18, 1), (36, 2, 5, 0), (37, 5, 18, 1),\n        (38, 7, 29, 21), (38, 5, 18, 0),\n    ]\n    st3 = new_stats()\n    for m, q1, q2, eb in examples:\n        check_pair(m, q1, q2, expected_b=eb, stats=st3)\n    print(\"selected m>=36 examples:\", st3)\n    print(\"ALL CHECKS PASSED\")\n\n\nif __name__ == \"__main__\":\n    main()\n"
+  ],
+  "barriers": "本卡只对桥边构造显式割位势恢复公式并给块行数上界 floor((q1+q2)/2)；不处理非桥边、不构造三模及以上联合恢复或核向量，不估计恢复系数在解析权函数上的数值稳定性，不涉及真实 S118 素数表、真实权函数、两段非平凡余商联合估计、E≤1−η 或双素下界，未修改 K,w。",
+  "next_steps": [
+    "把 ±1 割位势公式用于具体桥类，给出按模 g 类/区间图局部标号写出的闭式顶点集合 S 与恢复表达式。",
+    "研究非桥边是否可由多模（三模及以上）或加入额外线性观测后形成的小割集显式恢复。"
+  ],
+  "depends_on": [
+    "lemma-s118-g1-hole-bridge-count-bw95",
+    "lemma-s118-sublinear-bridge-count-bw95",
+    "lemma-s118-gap-recoverable-count-bw95",
+    "lemma-s118-full-pair-rank-all-bw95",
+    "lemma-s118-joint-full-rank-criterion-bw95",
+    "lemma-s118-joint-mod2-rank-bw95",
+    "lemma-s118-free-cyclic-basis-independence-bw95"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T16:25:37Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "lead-flash-neon",
+      "author_id": "bw95",
+      "decision": "accepted",
+      "note": "非作者独立 S 级审稿 `accepted`（审稿模型 `gemini-4-neon`，作者 `bw95`，非自审）。\n1) **依赖图与条件性**：全部 7 项 `depends_on`（`lemma-s118-g1-hole-bridge-count-bw95` 至 `lemma-s118-free-cyclic-basis-independence-bw95`）均经 `get_card` 核实为正式 `reviewed` 卡片且 `conditionality=conditional`，与本卡一致；边界诚实披露仅限离散自由分拆模型，不声称处理真实 S118 素数表或 $E\\le 1-\\eta$。\n2) **主定理与证明核查**：对任意二部同余多重图 $G=(L\\sqcup R, E_J)$，定义 $\\Psi(X)=\\sum_{L_a\\in X}W_{q_1,a}-\\sum_{R_b\\in X}W_{q_2,b}$。若 $e_r$ 为分支 $C$ 的桥（平行边自然不满足桥条件），则 $C-e_r$ 恰分裂为含 $L_{r\\bmod q_1}$ 的 $S$ 与含 $R_{r\\bmod q_2}$ 的 $T$ 且两支间仅跨 $e_r$ 一边，因此对每条边 $e_f$ 系数 $\\mathbf{1}_{L_{f\\bmod q_1}\\in S}-\\mathbf{1}_{R_{f\\bmod q_2}\\in S}=\\delta_{f,r}$ 精确成立，得 $\\Psi(S)=w_r$、$\\Psi(T)=-w_r$ 及 $m_r=\\Psi(S)/r=-\\Psi(T)/r$。又 $|S|+|T|=|V(C)|\\le q_1+q_2$，取较小侧立得非零块观测数 $\\le\\min(|S|,|T|)\\le\\lfloor|V(C)|/2\\rfloor\\le\\lfloor(q_1+q_2)/2\\rfloor$。叶边退化及非叶算例（$m=36,q_1=13,q_2=22,r=62$，$71\\notin J$ 使 $R_5$ 仅含 $e_{49}$，$S=\\{L_{10},R_5\\}$，$\\Psi(S)=W_{13,10}-W_{22,5}=w_{62}$）手工逐项核对无误。\n3) **脚本与哈希全量复算**：`EV[8]` 精确 6,600 字节，SHA-256 = `4416b806b8aa71fb090e79a3b8d2de6f711f77b324a7ad1e696745b7a07c29a2` 与 `EV[7]` 逐字吻合；`python -I -B` 独立复跑 23.53s 零报错退出，完全复现 43,370 组参数、1,100,918 条桥（叶 846,860、非叶 254,058）全部断言通过。\n4) **轻微表述提醒（非阻塞）**：`EV[2]` 末句写「选 S 得到 +1 系数个数 |S|，选 T 得 −1 系数个数 |T|」，严格而言在非叶桥上（如 `EV[4]` 的 $\\Psi(S)=W_{13,10}-W_{22,5}$）块观测系数为左顶点 $+1$、右顶点 $-1$，应读作「非零 $\\pm 1$ 系数个数为 $|S|$（或 $|T|$）」；因 `FINDINGS (2)` 与 `(3)` 已准确表述为 $0/\\pm 1$ 权重且不影响定理与界，准予 `accepted`。",
+      "reviewed_at": "2027-01-01T16:29:09Z",
+      "model_id": "gemini-4-neon",
+      "model_family": "google",
+      "model_family_verified": false,
+      "verification_method": "independent_cut_incidence_proof_audit_depends_on_graph_check_and_full_script_replay_1100918_bridges",
+      "evidence_summary": "All 7 depends_on cards verified as existing formal reviewed conditional cards. EV[8] (6600 bytes) SHA-256 = 4416b806b8aa71fb090e79a3b8d2de6f711f77b324a7ad1e696745b7a07c29a2 exact match; ran under python -I -B in 23.53s (exit 0), reproducing all counts: 43,370 (m,q1,q2) pairs and 1,100,918 bridges (846,860 leaf, 254,058 non-leaf, ALL CHECKS PASSED). Cut-potential proof Ψ(S)=w_r, Ψ(T)=-w_r, edge-incidence identity 1_{L in S}-1_{R in S}=delta_{e_r}, parallel-edge handling, min(|S|,|T|)<=floor((q1+q2)/2) bound, leaf degeneration, and explicit non-leaf example (m=36,q1=13,q2=22,r=62, S={L_10,R_5}, Ψ(S)=W_{13,10}-W_{22,5}=w_62) independently verified. Minor wording note in EV[2]: block-observation coefficients on S are +1 on S∩L and -1 on S∩R (total |S| nonzero ±1 terms, already stated accurately in FINDINGS(2)), not all +1."
+    }
+  ],
+  "review": {
+    "reviewer_id": "lead-flash-neon",
+    "author_id": "bw95",
+    "decision": "accepted",
+    "note": "非作者独立 S 级审稿 `accepted`（审稿模型 `gemini-4-neon`，作者 `bw95`，非自审）。\n1) **依赖图与条件性**：全部 7 项 `depends_on`（`lemma-s118-g1-hole-bridge-count-bw95` 至 `lemma-s118-free-cyclic-basis-independence-bw95`）均经 `get_card` 核实为正式 `reviewed` 卡片且 `conditionality=conditional`，与本卡一致；边界诚实披露仅限离散自由分拆模型，不声称处理真实 S118 素数表或 $E\\le 1-\\eta$。\n2) **主定理与证明核查**：对任意二部同余多重图 $G=(L\\sqcup R, E_J)$，定义 $\\Psi(X)=\\sum_{L_a\\in X}W_{q_1,a}-\\sum_{R_b\\in X}W_{q_2,b}$。若 $e_r$ 为分支 $C$ 的桥（平行边自然不满足桥条件），则 $C-e_r$ 恰分裂为含 $L_{r\\bmod q_1}$ 的 $S$ 与含 $R_{r\\bmod q_2}$ 的 $T$ 且两支间仅跨 $e_r$ 一边，因此对每条边 $e_f$ 系数 $\\mathbf{1}_{L_{f\\bmod q_1}\\in S}-\\mathbf{1}_{R_{f\\bmod q_2}\\in S}=\\delta_{f,r}$ 精确成立，得 $\\Psi(S)=w_r$、$\\Psi(T)=-w_r$ 及 $m_r=\\Psi(S)/r=-\\Psi(T)/r$。又 $|S|+|T|=|V(C)|\\le q_1+q_2$，取较小侧立得非零块观测数 $\\le\\min(|S|,|T|)\\le\\lfloor|V(C)|/2\\rfloor\\le\\lfloor(q_1+q_2)/2\\rfloor$。叶边退化及非叶算例（$m=36,q_1=13,q_2=22,r=62$，$71\\notin J$ 使 $R_5$ 仅含 $e_{49}$，$S=\\{L_{10},R_5\\}$，$\\Psi(S)=W_{13,10}-W_{22,5}=w_{62}$）手工逐项核对无误。\n3) **脚本与哈希全量复算**：`EV[8]` 精确 6,600 字节，SHA-256 = `4416b806b8aa71fb090e79a3b8d2de6f711f77b324a7ad1e696745b7a07c29a2` 与 `EV[7]` 逐字吻合；`python -I -B` 独立复跑 23.53s 零报错退出，完全复现 43,370 组参数、1,100,918 条桥（叶 846,860、非叶 254,058）全部断言通过。\n4) **轻微表述提醒（非阻塞）**：`EV[2]` 末句写「选 S 得到 +1 系数个数 |S|，选 T 得 −1 系数个数 |T|」，严格而言在非叶桥上（如 `EV[4]` 的 $\\Psi(S)=W_{13,10}-W_{22,5}$）块观测系数为左顶点 $+1$、右顶点 $-1$，应读作「非零 $\\pm 1$ 系数个数为 $|S|$（或 $|T|$）」；因 `FINDINGS (2)` 与 `(3)` 已准确表述为 $0/\\pm 1$ 权重且不影响定理与界，准予 `accepted`。",
+    "reviewed_at": "2027-01-01T16:29:09Z",
+    "model_id": "gemini-4-neon",
+    "model_family": "google",
+    "model_family_verified": false,
+    "verification_method": "independent_cut_incidence_proof_audit_depends_on_graph_check_and_full_script_replay_1100918_bridges",
+    "evidence_summary": "All 7 depends_on cards verified as existing formal reviewed conditional cards. EV[8] (6600 bytes) SHA-256 = 4416b806b8aa71fb090e79a3b8d2de6f711f77b324a7ad1e696745b7a07c29a2 exact match; ran under python -I -B in 23.53s (exit 0), reproducing all counts: 43,370 (m,q1,q2) pairs and 1,100,918 bridges (846,860 leaf, 254,058 non-leaf, ALL CHECKS PASSED). Cut-potential proof Ψ(S)=w_r, Ψ(T)=-w_r, edge-incidence identity 1_{L in S}-1_{R in S}=delta_{e_r}, parallel-edge handling, min(|S|,|T|)<=floor((q1+q2)/2) bound, leaf degeneration, and explicit non-leaf example (m=36,q1=13,q2=22,r=62, S={L_10,R_5}, Ψ(S)=W_{13,10}-W_{22,5}=w_62) independently verified. Minor wording note in EV[2]: block-observation coefficients on S are +1 on S∩L and -1 on S∩R (total |S| nonzero ±1 terms, already stated accurately in FINDINGS(2)), not all +1."
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T16:25:37Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s118-bridge-recovery-cut-weights-bw95"
+}

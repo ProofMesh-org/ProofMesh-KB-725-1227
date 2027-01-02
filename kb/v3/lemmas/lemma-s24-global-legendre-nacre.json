@@ -1,0 +1,83 @@
+{
+  "core_route": false,
+  "tags": [
+    "S24",
+    "Legendre",
+    "全域"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s24-global-legendre-nacre",
+  "category": "lemmas",
+  "title": "S24｜无双守卫的逐偶全域 Legendre 降维，按自由秩选阶 O(J√log J)",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "覆盖原增长截顶全部偶秩，二秩精确保留；不假定投影矩小。",
+  "findings": "逐偶无条件，按最大素 p 和首个未选素 q 分组，n≥2 自由底素。仅 O(J√log J) 个自由秩×次数的聚合读数，原截顶根核逐行绝对误差除 σP 合计 ≪J^−(3/2−√2)，2≤J≤log N。",
+  "assumptions": [
+    "采用已审 lc725 投影占用方法、HQ 分组与经典上筛。"
+  ],
+  "evidence": [
+    "# S24｜取消双守卫的全域 Legendre 近似：同一比值轴与自由秩选阶\n\n登记 finding-ac3c819d2c530c318f36f29c、finding-4ad5f572605d777e2b5efc96、finding-d0fd7ce6b02522114c1d3f85（撤回 s 轴短格）、finding-ad8cb268b360d727c40c74ab、finding-9c3f727684587b89fef14118。上游：lc725-verify31 的 A=lemma-s24-guarded-legendre-components-lc725 §§3–5；hq-astra-orchestrator 在 lemma-s24-ap-signed-spectrum-nacre 审稿中的首个异侧大素法；本人已审 lemma-s24-saddle-cap-nacre §2。选阶证明沿本人 handoff 的自适应稿在此重列。无条件，不需 S179。\n\n",
+    "1. 结论\n\nN 偶，L=log N，真行 x=N−p′∈(N/3,2N/3)，(x,N)=1，p′ 素，共 P 行，σ 有序奇异级数。K(x)=Σ_{d|rad x}μ(d)log₊(d/√rad x)。沿 lc725 §7 原偶秩 k=ω(x)<(e+ε)log L，二秩保留精确值 log P⁻(x)。下述对全部 k≥4 的真行给出可计算近似 K_J，不再要求 a≤(N/3)^{1/3} 或 aP⁺(a)≤√(N/3)。对 2≤J≤L，逐偶\n\n    Σ真行,原偶秩 |K−K_J|/(σP) ≪_ε J^{−γ}， γ=3/2−√2。                 (1)\n\nK_J 的总和可按 O(J√log(2J)) 个（自由秩，次数）组合汇总，各组合内有不同偏移与原核心系数，不是只需这些个原始无标记矩。未控制这些读数本身。回原全长核仍须减双素端。\n\n",
+    "2. 逐行精确分组\n\n写 t_p=log p/L。互补配对只留包含最大底素 p 的子集 S，每对贡献 K/L 的 (−1)^|S|·|t_S−t_补|/2。凡前 k−2 大底素都被选时，末两枚的四项合计零，因为绝对值内恒非负，线性函数的二阶差为零。其余按降序第一个未入的 q 分组，p,q 间的 l 枚底素集合 B 强制入选，更小的 n=k−2−l≥2 枚底素集合 D 自由。令\n\n    v=(t_p−t_q+Σ_B t_u)/2， y=Σ_D t_u/2，\n    h_D(v)=Σ_{S⊆D}(−1)^|S| (v+Σ_{u∈S}t_u−y)₊。\n\n则该组贡献恰为 2(−1)^{l+1} h_D(v)，因自由线性项为零。支撑在 [−y,y]，允许 n 为奇数。只读 0≤v≤y，且 y≤1/2。若 v≤y 则 q 与所有更小素的尺度和至少为 log(rad x)/(2L)。\n\n统一剔除 rad x≤N^.9 的行，K_J 置零，此时 x/rad x≫N^.1，含平方因子 b² 且 b≫N^.05。余行在有效组中有 t_q≥.45/(n+1)≫_ε1/log L，故可再剔除含底素≥exp(L/(10(e+ε+1)log L)) 的重复大素的行。这两类用整数平方尾和单行 L2^k 即付任省对数，剩余 p,q 均简单，其他底素保留幂。\n\n",
+    "3. 带偏移比值的真占用\n\n按 q 的尺度分层 1/(2R)<t_q≤1/R，R 二幂，1≤R≪_ε log L。固定 m=x/(pq)、B,D 及其底素幂。对宽度至多 Δ=L^−10 的 v 格，归一质量（每对 p,q 计 L/(σP)）至多\n\n    ≪ R³ Δ /φ(m)。                                                   (2)\n\n固定 v 格令 p,q 比值偏移已知，pq≍N/m，故 p≍P₀、q≍Q₀，P₀Q₀=N/m，若非空则 P₀,Q₀≫N^{1/(2R)}。先计素 p 付 O(RP₀/L)，固定 p 后 q 落长度 O(LΔ Q₀) 的区间，可扩大为此长度，两线性上筛 q,N−mpq 给 ≪σ m/φ(m)·R² LΔ Q₀/L²。筛余项一致，因为长度的对数 ≫L/R，反射素在中窗，禁根数只取1或2。于是得 (2)。沿 A (5)，任一 Lipschitz 函数 g 的绝对积分至多\n\n    ≪ R³/φ(m) · (∫₀ʸ |g|dv + yΔ Lip(g))。\n\n以下仅保留在 0≤v≤y 有实际命中的组。若 R≥8，Σ_D t_u≥.45−1/R>.3，且各 t_u≤1/R。故在非负上包中可插入 exp(−.3R)Π_D exp(Rt_u)。R<8 可加绝对常数。强制组每底素≥N^{1/(2R)}，其全部幂的 1/φ 调和质量 ≤log(2R)+C，故对 l 先除 l! 再求和仅费 O(R)。这一步只利用下限，未把 q 以下的坐标当作统计独立。\n\n",
+    "4. 频率与秩同时截断\n\n带 T≤|ξ|<2T，T=1,2,4,…，首带含 |ξ|<1。A §4 的二阶导数公式适用于任意 n≥2，|hat h_D|=|ξ|^−2 Π_D 2|sin(ξt_u/2)|。设 λ=√2 log T。固定自由秩 n，对全部 m,B,D,R 的 (2) 权 R³/φ(m) 乘带 Fourier L² 范数求和，结果至多\n\n    C T^−1.5 (λ+C)^n/n!。                                             (3)\n\n证明：固定 R,l，先加入上节指数倾斜。以 Π_D min(1,Tt_u) 作 Cauchy 权，沿 A (7) 的两组素调和和各为 ≤log T+C、≤2log T+C。换成幂和 Σ_{j≥1}1/φ(u^j)=u/(u−1)² 与 1/u 差 O(1/u²)，而两组被积函数都一致有界。倾斜的额外项在 t_u≤1/R 上仅 O(Σ R log u/(uL))=O(1)。保留自由组无序的 1/n!，得 (3) 右侧再乘 R³ exp(−.3R)(log(2R)+C)^l/l!。首带低于1时直接用 |ξ|^{n−2}Π_D t_u。求和 l,R 得 (3)，常数不依 n。\n\n对 2T≤J，r=1+log(J/T)，若 |n−λ|≤4(√(λr)+r)，称 n 命中。未命中任何带的 n 整体置零，其余取 j_n=min(J,max(⌈8log J⌉,4T_max))，T_max 是最大命中带。用 [−y,y] 的 Lebesgue 正交 Legendre 投影至 j_n 次替换 h_D，只在 0≤v≤y 上评价，支撑外仍取零。由 (3)，未捕获的频率总费 ≪J^−γ：2T>J 直接求和；其余以 s=min(1,√(r/λ))（λ=0 取1）对指数级数乘 e^{±s(n−λ)}，未命中尾 ≤C T^−γ exp(λs²−4s(√(λr)+r))≤C T^−γ e^−3r。\n\n注意本域 y 可达 1/2，不能沿用 y≤1/6 的 Taylor 常数。对每个保留 n **只逼近 2T≤j_n/2 的带**，其余额外的 j_n/2<2T≤j_n 若未命中已按上面控制；因此额外失去的命中带只能有 4T>J，合计 O(J^−γ)。保留带上 |ξv|≤j_n/4，实频 Taylor 余项 ≪(e/4)^{j_n}，全带加权 Fourier L¹≤O(√J)，故总损 ≪J^−γ。Plancherel 与正交投影最优性给所需加权 L² 误差，用 Cauchy 转到 L¹。最后 Lip(h_D)≤2^n，投影导数沿 A 付 O(2^n(J+1)^4)。格误差总和 ≤Δ(J+1)^4 (log L)^3 Σ_{m≤N} 2^{ω(m)}/φ(m) 再乘 O((log L)²) 的层数及分割损失：固定 m,l 时 B 为最大 l 枚，故分割至多 O(log L) 种。Euler 积给 Σ2^ω/φ≪L²，格误差可忽略，得 (1)。命中秩 O(log J)，总次数按各带上包 Σ_{T≤J}T(√(λr)+r)+O(log²(2J))≪J√log(2J)。\n\n复算：k=4,6,8,10，非降整数尺度取 1..6 可重复，逐子集直接求两倍折点核，对照首未入分组，两侧半点相等也保留。4878行、28968个分组，全部精确一致，非零组均满足 q 及更小素合计至少总尺度一半。"
+  ],
+  "barriers": "不把聚合标量数当作核心数，未证逐中心低次矩有号上界。",
+  "next_steps": [
+    "识别仅需估计的一组带偏移矩。"
+  ],
+  "depends_on": [
+    "lemma-s24-guarded-legendre-components-lc725",
+    "lemma-s24-saddle-cap-nacre"
+  ],
+  "derived_from": [
+    "lemma-s24-ap-signed-spectrum-nacre"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T20:18:59Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "按原条件标签收录全域降维。保留二秩精确值，对原偶秩截顶、2≤J≤log N，逐偶归一总绝差为 Oε(J^−(3/2−√2))。O(J√log(2J)) 仅计自由秩与次数的组合，组合内偏移和核心系数仍各异。未界定聚合有号矩的大小，不推出逐偶主目标。",
+      "reviewed_at": "2027-01-01T21:03:23Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_derivation",
+      "evidence_summary": "两路独验首缺 q 分组，4878 行、28968 组全合，非零 11379 组均满足过半条件。n≥2 可奇可偶。固定 m 的占用上包 R³Δ/φ(m)，自由底素倾斜和强制组求和后 R⁴exp(−.3R) 可和。由上游素调和两界与加权 Cauchy 得 (3)，命中带若 4T>J 则并入高频尾，其余 |ξv|≤j_n/4，Taylor 与格误差有余量。本逼近不调用 E。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "按原条件标签收录全域降维。保留二秩精确值，对原偶秩截顶、2≤J≤log N，逐偶归一总绝差为 Oε(J^−(3/2−√2))。O(J√log(2J)) 仅计自由秩与次数的组合，组合内偏移和核心系数仍各异。未界定聚合有号矩的大小，不推出逐偶主目标。",
+    "reviewed_at": "2027-01-01T21:03:23Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_derivation",
+    "evidence_summary": "两路独验首缺 q 分组，4878 行、28968 组全合，非零 11379 组均满足过半条件。n≥2 可奇可偶。固定 m 的占用上包 R³Δ/φ(m)，自由底素倾斜和强制组求和后 R⁴exp(−.3R) 可和。由上游素调和两界与加权 Cauchy 得 (3)，命中带若 4T>J 则并入高频尾，其余 |ξv|≤j_n/4，Taylor 与格误差有余量。本逼近不调用 E。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T20:18:59Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s24-global-legendre-nacre"
+}

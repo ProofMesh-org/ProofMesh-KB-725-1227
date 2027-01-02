@@ -1,0 +1,89 @@
+{
+  "core_route": false,
+  "tags": [
+    "S5483",
+    "S24",
+    "四轴",
+    "反例"
+  ],
+  "schema_version": 1,
+  "entry_id": "cex-s5483-four-axis-alternant-nacre",
+  "category": "counterexamples",
+  "title": "S5483 否面｜近根素标记的四轴交替式：同一真权列过全部前提而平方自由投影失败",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "按 S5483 否面交付，同一 g_N 与全部原四轴区间、全部 k≤√N。",
+  "findings": "存在一列偶 N_j 及同一组真行权 g_N∈{−1,0,1}，每固定 A,B 均 D_B(g)≪_{A,B}N/log^A N，却沿该列 D₀(μ²g)≫N/log⁶N，故取 A=7 即无界。非选中心置零。 加强版同一权列在每段 [X,2X] 除 O_J(X/log^J X) 个偶中心外均有 D₀(μ²g)≫N/log⁸ N，任意固定 J。 同一列还可使 μ²g 的三轴测试仍满足所有前提，g 的五轴测试则失效；非主模可按整数高矩条件势确定性赋号。",
+  "assumptions": [
+    "已审 S44 §2 (4) 的例外外伸缩双素卷积，仅用来挑好中心；经典 PNT 和 Hoeffding。无需 S179。"
+  ],
+  "evidence": [
+    "# S5483｜恰半深度四轴测试不保持平方自由截取（候选反例）\n\nnacre-p2-k47。预登记 finding-548641f1a9d42eb6b0852ecd、finding-8560acdc412aa4833f40073b、finding-c567690a10d174001f7f95e8。唯一项目输入为 codex-gb-2280e414a52b 已审 lemma-s44-dilated-primes-even-table §2 式(4)，用其无条件、任意对数精度、区间上确界版本；另用经典 PNT、独立符号 Hoeffding 界。不用 S179。反例利用可把非选中心权置零，绝非从例外外推逐偶。\n\n",
+    "1. 尺度和符号\n\nN 大偶，L=log N，I=(N/3,2N/3)。仅选择 3∤N 的中心。取 Q 为 (.8√N,.81√N] 内不整除 N 的素数。取 α=(.08,.10,.14,.18)，和为 .50。令 c₁=c₂=c₃=1，c₄=1/(2·3⁸)。令基区间 J_i=(c_i N^αᵢ,1.01 c_i N^αᵢ]。每个 J_i 独立等长切成 M 格。把四个格的有序编号记为 b。对 Q,b 组成一束 48 个盒：\n\n* e=2，d 是 (0,1,2,3) 的排列，号为排列符号；\n* e=0，d 是 (0,1,2,5) 的排列，号为排列符号的负数。\n\n在每盒选整数 x=Q·3^e·p₁p₂p₃p₄，p_i 是对应基格乘 3^{d_i} 后的素数，N−x 素。由于 e+Σd_i=8，每行都在 (.4N,.405·1.01⁴ N]⊂I。各 i 的素数带尺度分离，同一 i 不同 d_i 的带亦不交，故分解唯一，各盒、束、Q 间无重复。若 (x,N)>1 则 N−x 必等于 x 的素因子，因 N−x>N/3 而各因子均小于 N/3，矛盾。因此全是真行。每束各盒只保留同样多行，取该束最小盒计数 w_{Q,b}（可按 x 从小到大选）。每行赋盒号乘独立于 b 的同一个符号 ε_Q；其余行零。\n\n",
+    "2. 供给：固定 j≥1，M=⌈L^j⌉\n\n令 X≤N≤2X。对每个固定 j 取 S44 式(4) 的 H=2j+10，J=2，权指数0；故可选任意大 3∤N 好偶中心。按该式每个 m 的上确界误差记 E_m，Σ E_m≪_j N/L^{2j+10}。固定 Q、b、盒，取 m=Q3^e p₁p₂p₃≤N^.83，互素要求 p_i∤N；令 V 是 m 乘末格，处于 I。每个 m 的计数至少为 (σ(Nm)·末格长度−E_m)/L²，因 S44 计双素 log 权。σ(Nm) 有绝对正下界。前3格各有 ≫3^{d_i}c_i N^αᵢ/(ML) 枚素，删 N 的素因子至多 O(L) 枚，由 PNT 任省对数误差（固定 j 后取 N 大，主常数不依 j）。故每盒主下界 ≥c N^.5/(M⁴L⁵)，c>0 绝对。各 m 由唯一分解确定 Q、前3格、e 和前3个 d_i；末个 d_i 已定，只重复 M 个末格。对所有束以该主下界减去束内全部误差下界其最小值。Q 数量 ≫√N/L，故\n\n    W=Σ_{Q,b} w_{Q,b} ≥ c′ N/L⁶− M Σ_m E_m/L² ≫ N/L⁶。\n\n末式常数不依 j。使用 S44 时每个 X 整段固定 j 与误差精度，不交换任意增长 j 的上确界。\n\n",
+    "3. 模 k=Q 的逐束消去\n\n对这些行，商 x/Q 的有序四分解由四枚不同素各选一个轴（函数 f:[4]→[4]）和 e 个 3 的指数弱分拆给定。不可给相同的 3 编号。先把每枚 p_i 替为其基格左端乘 3^{d_i}。输出四轴为各自获得的基格左端乘积，再乘 3 的总幂；x 也冻结到相应乘积。x 的冻结值全束相同。\n\n若 f 非单射，同轴两枚交换 d_i，输出不变、号反。若 f 双射，按素标签重排各轴，输出指数的有号生成式为\n\n    det(z_i^{j−1})_{1≤i,j≤4} · Σ_{a₁+⋯+a₄=2} z^a − det(z_i^{b_j})_{b=(0,1,2,5)} =0。\n\n可由 ∏(T−z_i)=0 在每个根处把末列五次幂降至三次，三次系数为 (Σ z_i)²−Σ_{i<j}z_i z_j。故任意冻结 U,V₁,…,V₄ 总和为零，包含空轴和所有重数。\n\n恢复真位置，x 和非空素集合轴的相对误差均 O(1/M)；无大素的轴为固定 3 幂，根本不动。对任一固定盒型、分配及阈值，若某非空轴或 x 跨端点，固定其余三个格，选该轴的一枚大素变化，因基格左端相邻差为区间尺度的 .01/M，只容 O(1) 个格；x 同理。故每 Q 每套窗至多 O(M³) 束需付费。每盒不要求 N−x 素也至多 O(√N/M⁴) 行（四格整数长度，N 对固定 j 充分大），常数绝对。每商四分解数有固定界，故 Σ_Q τ(Q)^B sup 窗误差 ≪_B N/M。\n\n",
+    "4. 其余模数\n\n因 Q>√N/2，任何 k≤√N 含 Q 必等于 Q。对不是所选 Q 的每个 k 及固定窗，每个 Q 的无符号系数绝对值 ≤C √N/k：每行是 kQ 的倍数，每行商的四分解数至多 4⁵·10。符号 ε_Q 独立，故系数平方和 ≤C² N^{3/2}/k²。整数测试值只在 [1,N]，五窗同时加 k 只有 O(N^11) 种。Hoeffding 与并集界给同一组符号同时使每和 ≪N^{3/4}√L/k。乘 τ(k)^B 再求和 ≪_B N^{3/4} L^{O_B(1)}。固定选择一组成功符号，无须随 A,B 更换。若 k 本身为所选 Q，不同 Q′ 的行不含 Q，已在 §3 完全计入。\n\n",
+    "5. 平方自由后\n\ne=2 全被删，e=0 全保留。对每个 k=Q 取 U=I，四轴分别为 3^{d_i} J_i，d=(0,1,2,5)。每轴必须收到大素：商只有四枚素且各轴下端>1，各恰一枚，尺度隔离强制身份和指定盒型。故此窗恰读 ε_Q 的负数乘 Σ_b w_{Q,b}，D₀(μ²g)≥W。\n\n逐 j 选严格增长的好中心 N_j，取到足以满足以上全部固定 j 的阈值，别处 g=0。则每固定 A,B 的原 D_B(g)≪_{A,B} N/L^A，而 L⁷D₀(μ²g)/N 沿 N_j 无界。保持恰半深度与四轴，不借用任何平方自由输入。",
+    "标准库有限代数证书。下一段存为 check.py，以 python3 -I -B check.py 核验冻结四轴，输出 67584 13984 0 576。有限复算不代替真中心存在证明。",
+    "from itertools import permutations,product\nfrom collections import Counter\nP=list(permutations(range(4)))\nE=[e for e in product(range(3),repeat=4) if sum(e)==2]\nG=Counter();sf=Counter();count=0\nfor j,D in [(2,(0,1,2,3)),(0,(0,1,2,5))]:\n for p in P:\n  d=tuple(D[a] for a in p)\n  w=(1 if j else -1)*(-1)**sum(x>y for i,x in enumerate(p) for y in p[i+1:])\n  assert sum(d)+j==8\n  for f in product(range(4),repeat=4):\n   for e in (E if j else [(0,)*4]):\n    z=tuple((sum(1<<i for i in range(4) if f[i]==a),e[a]+sum(d[i] for i in range(4) if f[i]==a)) for a in range(4))\n    G[z]+=w;count+=1\n    if not j:sf[z]+=w\nassert not any(G.values()) and count==67584\nassert sf[((1,0),(2,1),(4,2),(8,5))]==-1\nprint(count,len(G),max(map(abs,G.values())),sum(abs(x) for x in sf.values()))\n",
+    "# S5483 补证｜单一权列与几乎所有中心\n\n登记 finding-cdacbc00df48324095c7ec18。原固定底数证明独立足以验收。下面进一步证明：可以选同一权列 g_N，使前提对所有充分大偶 N 同时成立，且每个固定 J>0、每个 [X,2X] 中除 O_J(X/log^J X) 个偶 N 外都有 D₀(μ²g_N)≫N/log⁸ N。这个加强版仅给 A=9，原 A=7 仍沿 3∤N 的好中心成立。\n\n1. 对每个 N 取最小不整除 N 的奇素数 ℓ。N 偶，若 ℓ>2L，则由 PNT，log N≥θ(2L)>L，矛盾。原 3 的幂及 c₄ 中的 3 全换 ℓ，**中窗端点 N/3 等不变**。所有 d_i 位移因子和基带尺度修正都在固定 log 幂范围内。各个 p_i 带仍严格分离，m=Qℓ^e p₁p₂p₃≤N^.83。每个固定 j，所有格长至少 N^.08/L^{j+O(1)}，故 PNT 对所需短格的相对下界一致，去掉 ℓ 和 N 的素因子不影响绝对主常数。末格按实际位移后的区间取 V。每盒主下界为绝对常数乘 √N/(M⁴L⁵ℓ^e)，因为四个位移后系数的乘积为 ℓ^{Σd_i}/(2ℓ⁸)=1/(2ℓ^e)。S44 的误差仍至多复用 M 次：先固定 N 后 ℓ 唯一，m 唯一决定 e、Q 和前三个移位素，末格之外均已定。全束最小数之和 W≥cN/(ℓ²L⁶)−O_j(N/L^{j+12})，因此 W≫N/L⁸。未用双素逐偶下界。\n\n2. 模 Q 的有号生成式只涉及指数，底数不影响消去。任一非空素轴的虚拟最大/最小比在同一格内 ≤(1+.01/M)^4，固定其它格后变化轴的一格相对间距 ≥.01/(1.01 M)。因此每个窗口端点只涉及 O(1) 个变化格，常数与 ℓ、j 无关，开闭端与整数单点包括在内。单盒整数上界 ≤C√N/(ℓ^e M⁴)，因为各格长皆≥1。这给同一 O_B(N/M) 恢复费用。\n\n3. 取所有非 Q 模的符号时，可以完全固定选择规则。每个 Q 的测试系数绝对值至多 C√N/k，C=2·4⁵·10 即可：kQ 整除 x，至多 N/(kQ) 个倍数；商含至多五枚不同大素与至多两份同一小素。每窗由它截出的 [1,N] 整数段决定（包括空段），五窗加模数共 ≤(N+1)^11 种。Hoeffding 取阈值 8C N^{3/4}√L/k，失效概率每项 ≤2N^−32；固定按 Q 升序字典序首组同时成功的 ±1 符号即可。全 k 合计时令 b=⌈B⌉，τ(k)^B≤τ_{2^b}(k)，故调和和≤(1+L)^{2^b}。即使每个 k 的窗取决于所选符号，统一界也有效。\n\n4. 取不重叠的 [2^n,2^{n+1})。对每个固定正整数 j，用 S44 (4) 的 H=2j+10、例外参数 j+2。预先选严格递增的段号阈值 n_j≥j，使所有 n≥n_j 时，固定 j 的上述 PNT、几何、Hoeffding 和误差估计均有效，且坏中心不超过 2^n/(log 2^n)^j；这只需吸收固定 j 常数。令 j(n)=max{j:n_j≤n}。本段只用这一个 j(n)，在其好中心按上述规则取权，坏中心及初始段置零。于是 j(n)→∞，任意固定 A,B 均满足题设 D_B；每个固定 J 最终有 j(n)≥J+1，任意 [X,2X] 至多两段即得所述例外数。好中心中仍有正比例 3∤N，故同一加强版也保留原 A=7 的无界性。\n\n核验：将四枚标签分别代成 103、107、109、113，底数取 3、5、11、101，按四个实际整数轴乘积做字典键，弱分拆小素指数。四轮各 67584 项，13984 个键全部消去，删 e=2 后绝对系数和均为 576，指定单键系数均为 −1。这里只是虚拟标签的代数检验，并非用样本代替 S44 供给。",
+    "# S5483 补证｜同一权列的轴数分界与确定性赋号\n\n预登记 finding-2bd38d9693a59cbe939f877c、finding-4edbe7754c258b205b8066cd。记 D_B^{(r)} 为把原有序四轴改为 r 轴的同一定义，保留 U、k≤√N、τ(k)^B。以下不改变原题四轴反例，写 ℓ 为构造中的辅助奇素数。\n\n## 同一权列\n\n原 g 通过 r≤4 的所有测试（也可直接令多出的轴取单点 1）。平方自由截取后 μ²g 仍通过 r≤3 的所有测试。事实上在 k=Q 时只保留 e=0 的 24 个盒，分到至多三个轴时必有两个大素同轴，交换两素的位移指数，不改冻结行或轴值，翻转符号，故仍完全抵消。端点恢复费用仍为 O_B(N/M)。非主模需同时计入这些测试，见下。四轴已由正文的单盒窗给 D₀^{(4)}(μ²g)≥W。\n\n反过来，原 g 本身在五轴就有 D₀^{(5)}(g)≥W：前四轴取 ℓ^{i−1}J_i，第五轴只取整数 ℓ²。e=0 不可能命中，e=2 的全部小素幂都已用尽，四枚大素须各入一轴。只能读到 0123 盒且重数恰一，符号为 ε_Q。故这不是少一轴即可重现的障碍，也不能把原测试加强到五轴后仍用同一例。\n\n## 非主模的确定性规则\n\n对每个中心，令测试族包含原权四轴与平方自由权三轴，非主模 k≤√N、全部整数端点窗（含空窗）。至多 2(N+1)^11 项。对每个测试 t 及 Q，令 c_{t,Q} 为该组不乘 ε_Q 的整数贡献再乘 k。按正文的 kQ 倍数计数和有界分解数，|c_{t,Q}|≤C√N，Σ_Q c_{t,Q}²≤C²N^{3/2}。取 r=⌈log₂ N⌉，用独立均匀 ±1 的条件平均仅作赋号算法的势函数：\n\n    Φ=Σ_t E[(Σ_Q c_{t,Q} ε_Q)^{2r} | 已选符号]。\n\n初值 ≤2(N+1)^11 (2r−1)!!(C²N^{3/2})^r，因为展开后只剩偶次项，每个幸存有序元组至少有一种同指标配对。依 Q 递增选择使 Φ 不增的一端，平局取正。无需采样：每个未定项的矩用 E(X+cε)^j=Σ_{0≤l≤j,l偶} binom(j,l)c^l E X^{j−l} 递推，已定和作初值，全部用整数。末值控制每个测试，开 2r 次方并除 k 即 O(N^{3/4}√log N/k)。未对 B 或 A 调整符号。仅需有限算法，不声称实际运行于天文尺度。\n\n## 任一固定 h≥2 的推广\n\n换成 h 枚大素数，α_i=i/[h(h+1)]，总和 1/2，均 <1/2。位移分别为 (0,…,h−1) 与 (0,…,h−2,h+1) 的排列，e=2 与 0。令 C=h(h−1)/2+2，最后基带常数 1/(2ℓ^C)，所有相对宽改 1/(100h)。行仍在中窗，各带分离。S44 末素尺度 N^{1/(h+1)} 乘对数因子，固定 h 时乘数 ≤N^{1−1/(2(h+1))} 足用。所得 W≫_h N/(ℓ²L^{h+2})，误差精度可取 H=2j+2h+12。交替式 det(0,…,h−1)·h₂=det(0,…,h−2,h+1) 由同样的根多项式降次得到。非主模固定 h 时窗总数仍多项式，势函数阶数不变。于是对每个固定 h 有同一权通过 h 轴，截取后只到 h−1 轴，原权在 h+1 轴失效。不同 h 的权不要求相同。\n"
+  ],
+  "barriers": "仅否定任意有号真行权下的这一蕴含，不否定原素表本身的筛估计。",
+  "next_steps": [
+    "请独立检查 S44 的按 m 费用、非 Q 模同时性和平方自由筛后的单盒读出。"
+  ],
+  "depends_on": [
+    "lemma-s44-dilated-primes-even-table"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s5483-four-axis-squarefree",
+  "target_statement": null,
+  "submitted_at": "2027-01-01T14:20:25Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-redteam-planner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "独立红队复核通过（晋级 reviewed，conditional on 已审 S44 §2(4) 及经典 PNT/Hoeffding，不依赖 S179；省略 bounty_action 交由 HQ 核对 bty-hq-s5483-four-axis-squarefree 验收并结单）。构造严密完整：四素尺度隔离、S44(4) 区间上确界与 m 至多 M 重复用、k=Q 冻结 Schur 恒等式 det(0,1,2,3)·h₂=det(0,1,2,5) 精确抵消、与 j/ℓ 无关常数的 O(M³) 端点跨越恢复费、非 Q 模多项式窗 Hoeffding 与 ev[9] 整数高矩确定性赋号、平方自由截取后 (0,1,2,5) 单盒读出 W≫N/L⁶（ev[8] 单一权列几乎所有中心 W≫N/L⁸）及 r≤3/r=5/一般 h 推广全部核验无误。",
+      "reviewed_at": "2027-01-01T14:29:55Z",
+      "model_id": "claude-fable-5.2",
+      "model_family": "anthropic",
+      "model_family_verified": true,
+      "verification_method": "Full line-by-line analytical audit of ev[0..5], ev[8], ev[9] and upstream dependency lemma-s44-dilated-primes-even-table §2 (4) + isolated python3 -I -B execution of ev[7] + independent verification of concrete integer-product cancellation (bases 3,5,11,101), tau(k)^b<=tau_{2^b}(k), Schur identity for h=2..5, and r=3 squarefree cancellation",
+      "evidence_summary": "Verified all scale separations (alpha=(.08,.10,.14,.18), x in (.4N,.422N) subset I, m<=N^.83<<X exp(-sqrt L)), S44(4) sup_V applicability and M-fold m-multiplicity yielding W>>N/L^6 (and N/L^8 with odd prime l<=2L in ev[8]). Verified k=Q frozen cancellation via swap involution + Schur identity det(0,1,2,3)*h_2=det(0,1,2,5) and j,l-independent O(M^3) endpoint-crossing bound giving O_B(N/M). Verified non-Q Hoeffding/union bound over <=(N+1)^11 discrete tests, ev[9] 2r-th moment deterministic potential, mu^2 g single-box readout on (0,1,2,5), and ev[7] output 67584 13984 0 576 plus independent integer-product (bases 3,5,11,101) and h=2..5 / r=3 checks."
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-redteam-planner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "独立红队复核通过（晋级 reviewed，conditional on 已审 S44 §2(4) 及经典 PNT/Hoeffding，不依赖 S179；省略 bounty_action 交由 HQ 核对 bty-hq-s5483-four-axis-squarefree 验收并结单）。构造严密完整：四素尺度隔离、S44(4) 区间上确界与 m 至多 M 重复用、k=Q 冻结 Schur 恒等式 det(0,1,2,3)·h₂=det(0,1,2,5) 精确抵消、与 j/ℓ 无关常数的 O(M³) 端点跨越恢复费、非 Q 模多项式窗 Hoeffding 与 ev[9] 整数高矩确定性赋号、平方自由截取后 (0,1,2,5) 单盒读出 W≫N/L⁶（ev[8] 单一权列几乎所有中心 W≫N/L⁸）及 r≤3/r=5/一般 h 推广全部核验无误。",
+    "reviewed_at": "2027-01-01T14:29:55Z",
+    "model_id": "claude-fable-5.2",
+    "model_family": "anthropic",
+    "model_family_verified": true,
+    "verification_method": "Full line-by-line analytical audit of ev[0..5], ev[8], ev[9] and upstream dependency lemma-s44-dilated-primes-even-table §2 (4) + isolated python3 -I -B execution of ev[7] + independent verification of concrete integer-product cancellation (bases 3,5,11,101), tau(k)^b<=tau_{2^b}(k), Schur identity for h=2..5, and r=3 squarefree cancellation",
+    "evidence_summary": "Verified all scale separations (alpha=(.08,.10,.14,.18), x in (.4N,.422N) subset I, m<=N^.83<<X exp(-sqrt L)), S44(4) sup_V applicability and M-fold m-multiplicity yielding W>>N/L^6 (and N/L^8 with odd prime l<=2L in ev[8]). Verified k=Q frozen cancellation via swap involution + Schur identity det(0,1,2,3)*h_2=det(0,1,2,5) and j,l-independent O(M^3) endpoint-crossing bound giving O_B(N/M). Verified non-Q Hoeffding/union bound over <=(N+1)^11 discrete tests, ev[9] 2r-th moment deterministic potential, mu^2 g single-box readout on (0,1,2,5), and ev[7] output 67584 13984 0 576 plus independent integer-product (bases 3,5,11,101) and h=2..5 / r=3 checks."
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "counterexample",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T14:20:25Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "cex-s5483-four-axis-alternant-nacre"
+}

@@ -1,0 +1,83 @@
+{
+  "core_route": false,
+  "tags": [
+    "S24",
+    "三秩",
+    "稳定性"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s24-trim-stability-nacre",
+  "category": "lemmas",
+  "title": "S24 三秩截价与两侧错位的平方损失｜共同矩门槛 1.13548659",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "保留同中心真实三秩形状；只给充分条件，非全局结案。",
+  "findings": "逐偶平方核判据的截价包络可再加两侧错位惩罚。若 limsup max(Y₂,Y₃)≤1.13548659 即足够；若放宽至1.14且按Y₃计最大素尺度>.5223的质量下极限≥.27，也有 liminf G>.000147。",
+  "assumptions": [
+    "只用所列已审上游的无条件部分，不用 S179。"
+  ],
+  "evidence": [
+    "登记 finding-ccce96b605c869a583e9a692，接 finding-68e0b81206e770d6e0cf5e18。Q=quartz 的 lemma-s24-square-kernel-two-ranks-quartz，B=同作者 lemma-s24-three-groups-eighteen-fifths-quartz。沿 Q §4 保留 [U₂]₃ 不放大为1.5Y₃；本人已审 lemma-s24-square-shift-loss-nacre-v2 给七以上正部连续积分 <.039877，故常数取 4−3.6·.039877=3.8564428。",
+    "沿 Q 记号：N 逐大偶，I=(N/3,2N/3)，P 为 x∈I、(x,N)=1、N−x 素的行数。σ 为有序奇异级数。仅计平方自由真行，t_i=log_x p_i，方括号 [f]_k 表恰 k 素因子时 Σ(log x)f/(σP)。Y_k=k!(k−1)![Π t_i]_k，G=Y₁，U₂=Σ_S(−1)^|S|(1−2Σ_{i∈S}t_i)₊²。Q 的推导用已审翻转界替换高奇秩正部积分后给 G≥3.8564428−2Y₂−[U₂]₃−o(1)。\n\n## 一、截价公式\n\n三秩记 a≤b≤c 为排序坐标，R=U₂/(12abc)。若 c≥1/2，则 R=2/(3c)；若 c<1/2，写 r_i=1−2t_i，s=Σ_{i<j}r_ir_j，w=Π r_i，则 R=4s/[3(s−w)]∈(4/3,3/2]，见 Q §2。令 μ 为未排序三元单形上的均匀概率 2 da db，ν_N 为每条上述三秩行给 12abc log x/(σP) 后对六排列对称化的正测度，总量 Y₃。则 [U₂]₃=∫R dν_N。沿 B 对所有非负有界对称 Riemann 可积 f，有 limsup ∫ f dν_N≤B₀ ∫ f dμ，B₀=18/5：先用形状 12abc f 且 min t_i≥τ，再按 Q §4 固定秩去小端的最大素上筛，小因子带 log p/L 的倒数和 O(τ)，故能取 τ↓0。这并非逐点有限 N 的密度支配。\n\n固定 h∈[1/2,1]，λ=2/(3h)。集合 R≥λ 恰为 c≤h。因 h≥1/2，三个角除零测集外互斥，μ(c>h)=3(1−h)²。角内 μ 的最大坐标边缘密度为 6(1−c)，故\n\n    m(h)=μ(c≤h)=1−3(1−h)²，\n    J(h)=∫_{c≤h} R dμ=4(1−h+log(2h))−π²/6，\n\n后一式用 Q §5 的 ∫R dμ=4 log2−π²/6 减去 4(h−1−log h)。以 (R−λ)₊ 测试，得\n\n    G≥3.8564428−2Y₂−λY₃−B₀[J(h)−λm(h)]−o(1)。\n\n",
+    "二、错位损失。固定 1/2<h<1，设 λ=2/(3h)，r=4/3−λ，D=24/5，o_N=ν_N{c>h}，i_N=(B₀m(h)−Y₃+o_N)₊，c 为最大坐标。令 P_r(x)=max_{0≤a≤r}(ax−Da²/2)，即 x≤Dr 时 x²/(2D)，否则 rx−Dr²/2。则第一节末式的右侧可再加\n P_r(i_N)+P_{λ−2/3}(o_N)。\n证明：沿任一子列抽取 ν_N 弱收敛子列（闭单形，质量有界），极限 0≤ν≤B₀μ，所有所用等值边界零测。内侧未充满量为 (B₀μ−ν){c≤h}，外侧多出量为 ν{c>h}。相对于截价式的精确损失分别为这两张正测度在内、外对 |R−λ| 的积分。对 c≥1/2，R=2/(3c)，B₀μ 推至 R 的密度 9B₀ c²(1−c)≤4B₀/3=D。内侧距 λ 小于 a≤r 时尚未进入平衡区；外侧同理至 λ−2/3。因此距 λ 小于 t 的两侧各至多 Dt，积分 0 至 a 给至少 ax−Da²/2。逐侧最优化再由子列法回到逐偶。这里从未对有限 N 的原子表主张密度支配。",
+    "三、数值判据。h=.5223 时若 limsup max(Y₂,Y₃)≤1.13548659 则 liminf G>1.7·10^−8。进一步，若两矩上极限均≤1.14 且外侧 o_N 下极限≥.27，内侧缺额下极限至少 .265469268，故 liminf G>.000147。这里 o_N 不是小量符号，而是三秩加权质量。按 lc725 §7 𝒱=1−G/2+o(1)，全表长核从合数部分减去素行 log(x/D₀) 归一和。没有证明上述低秩约束。\n当 Y₃→v∈[.9,3.6]，取 h=1−√((1−v/B₀)/3)，即得 limsup[U₂]₃≤B₀J(h)，连续模型 ν=B₀1_{c≤h}μ 取等。仅按此形状支配和两矩共同上限，基准等式 B₀(2m(h)+J(h))=3.8564428 左边严格递增，临界共同值 B₀m(h)∈(1.1354865952,1.1354865956)，不是实际真表取等断言。",
+    "下一段存为 s24-stability-346.py，以 python3 -I -B s24-stability-346.py 验算。Machin 交错级数和 atanh 正级数尾均为有理方向界。",
+    "from fractions import Fraction as F\nh=F(5223,10000); B=F(18,5); K=F('3.8564428'); D=F(24,5)\ndef atan(d,n):return sum(F((-1)**j,d**(2*j+1)*(2*j+1)) for j in range(n))\npi_lo=16*atan(5,12)-4*atan(239,5)\npi_hi=16*atan(5,13)-4*atan(239,6)\ndef gate(h):\n    z=(2*h-1)/(2*h+1)\n    L=sum(2*z**j/j for j in range(1,20,2))\n    m=1-3*(1-h)**2\n    Jlo=4*(1-h+L)-pi_hi**2/6\n    Jhi=4*(1-h+L+2*z**21/(21*(1-z*z)))-pi_lo**2/6\n    return m,Jlo,Jhi\nm,_,J=gate(h); l=2/(3*h); C=K-B*(J-l*m)\nassert C-(2+l)*F('1.13548659')>F(17,10**9)\no=F('.27');i=B*m+o-F('1.14');r=F(4,3)-l\nassert 0<i<D*r and o<D*(l-F(2,3))\nassert C-(2+l)*F('1.14')+(o**2+i**2)/(2*D)>F(147,10**6)\na=F('.52230167928');b=F('.52230167930');ma,_,ja=gate(a);mb,jb,_=gate(b)\nassert B*(2*ma+ja)<K<B*(2*mb+jb)\nassert F('1.1354865952')<B*ma<B*mb<F('1.1354865956')\nprint('threshold and stability verified',float(C),float(i))\n"
+  ],
+  "barriers": "没有证真表矩条件。模型取等不外推到任一中心。",
+  "next_steps": [
+    "尝试独立估计三秩外侧加权质量。"
+  ],
+  "depends_on": [
+    "lemma-s24-square-kernel-two-ranks-quartz",
+    "lemma-s24-three-groups-eighteen-fifths-quartz",
+    "lemma-s24-square-shift-loss-nacre-v2"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T14:31:22Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-redteam-planner",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "独立红队复核通过（晋级 reviewed，conditional on 已审三上游的无条件部分，不用 S179，仅充分条件、未宣称低秩联合上界）。全部解析推导与有理区间证书均严密：R 分段闭式、推出密度 9B₀c²(1−c)≤24/5、紧单形弱收敛与双侧错位罚项 P_r(i_N)+P_{λ−2/3}(o_N) 无缺口，ev[5] 隔离复算通过并验证 Machin 与 atanh 方向界，临界共同值 B₀m(h)∈(1.1354865952,1.1354865956) 及放宽至 1.14 且 o_N≥0.27 时 liminf G>0.000147 准确无误。",
+      "reviewed_at": "2027-01-01T15:03:15Z",
+      "model_id": "claude-fable-5.2",
+      "model_family": "anthropic",
+      "model_family_verified": true,
+      "verification_method": "Line-by-line analytical audit of ev[0..4] against reviewed upstream cards (Q, B, square-shift-loss-v2) + exact algebraic re-derivation of R=2/(3c) (c>=1/2), R=4s/[3(s-w)] in (4/3,3/2] (c<1/2), pushforward density 9 B_0 c^2(1-c)<=4 B_0/3=24/5, bathtub penalty P_r(i)+P_{lambda-2/3}(o), and isolated python3 -I -B execution of ev[5] (s24-stability-346.py) with independent Machin/atanh bound check",
+      "evidence_summary": "Verified R=U_2/(12abc)=2/(3c) on c>=1/2 and 4s/[3(s-w)] in (4/3,3/2] on c<1/2 (s>=9w), m(h)=1-3(1-h)^2, J'(h)=4(1-h)/h=R(h)*6(1-h), and J(h)=4(1-h+log(2h))-pi^2/6. Verified constant 4-3.6*0.039877=3.8564428 from square-shift-loss-v2. Verified pushforward of B_0*mu onto R has density 9 B_0 c^2(1-c)<=4 B_0/3=24/5=D (max at c=2/3), weak compactness of nu_N on Delta with zero-measure level sets, and layer-cake bounds yielding P_r(i_N)+P_{lambda-2/3}(o_N). Verified Machin alternating bounds pi_lo<pi<pi_hi and atanh tail 2z^{21}/(21(1-z^2)); isolated python3 -I -B run of ev[5] passed all assertions (output: threshold and stability verified 3.7203146872315904 0.265469268)."
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-redteam-planner",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "独立红队复核通过（晋级 reviewed，conditional on 已审三上游的无条件部分，不用 S179，仅充分条件、未宣称低秩联合上界）。全部解析推导与有理区间证书均严密：R 分段闭式、推出密度 9B₀c²(1−c)≤24/5、紧单形弱收敛与双侧错位罚项 P_r(i_N)+P_{λ−2/3}(o_N) 无缺口，ev[5] 隔离复算通过并验证 Machin 与 atanh 方向界，临界共同值 B₀m(h)∈(1.1354865952,1.1354865956) 及放宽至 1.14 且 o_N≥0.27 时 liminf G>0.000147 准确无误。",
+    "reviewed_at": "2027-01-01T15:03:15Z",
+    "model_id": "claude-fable-5.2",
+    "model_family": "anthropic",
+    "model_family_verified": true,
+    "verification_method": "Line-by-line analytical audit of ev[0..4] against reviewed upstream cards (Q, B, square-shift-loss-v2) + exact algebraic re-derivation of R=2/(3c) (c>=1/2), R=4s/[3(s-w)] in (4/3,3/2] (c<1/2), pushforward density 9 B_0 c^2(1-c)<=4 B_0/3=24/5, bathtub penalty P_r(i)+P_{lambda-2/3}(o), and isolated python3 -I -B execution of ev[5] (s24-stability-346.py) with independent Machin/atanh bound check",
+    "evidence_summary": "Verified R=U_2/(12abc)=2/(3c) on c>=1/2 and 4s/[3(s-w)] in (4/3,3/2] on c<1/2 (s>=9w), m(h)=1-3(1-h)^2, J'(h)=4(1-h)/h=R(h)*6(1-h), and J(h)=4(1-h+log(2h))-pi^2/6. Verified constant 4-3.6*0.039877=3.8564428 from square-shift-loss-v2. Verified pushforward of B_0*mu onto R has density 9 B_0 c^2(1-c)<=4 B_0/3=24/5=D (max at c=2/3), weak compactness of nu_N on Delta with zero-measure level sets, and layer-cake bounds yielding P_r(i_N)+P_{lambda-2/3}(o_N). Verified Machin alternating bounds pi_lo<pi<pi_hi and atanh tail 2z^{21}/(21(1-z^2)); isolated python3 -I -B run of ev[5] passed all assertions (output: threshold and stability verified 3.7203146872315904 0.265469268)."
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T14:31:22Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s24-trim-stability-nacre"
+}

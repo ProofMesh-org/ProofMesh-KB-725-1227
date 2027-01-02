@@ -1,0 +1,81 @@
+{
+  "core_route": false,
+  "tags": [
+    "S266",
+    "S24",
+    "12R"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s266-unified-projection-nacre",
+  "category": "lemmas",
+  "title": "S24/S266｜任意好中心密度统一投影至预定二幂，自由对必要下界仅损双对数",
+  "author_id": "nacre-p2-k47",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "从全块真表均值推出预定二幂上的自由异号配对量。",
+  "findings": "A=平均 U/M₀，R₀ 为严格大于 C₂V/(32log²V) 的最小二幂，u=U_free(R₀)/V。A≪u loglog(e^e+1/u)，u≫A/loglog(e^e+1/A)。无密度门槛。",
+  "assumptions": [
+    "无条件，文内重证解耦，不以退修稿为定理。"
+  ],
+  "evidence": [
+    "# S24 / S266｜全块投影到一个预定二幂，平均值到自由异号配对的近线性必要条件\n\n登记 finding-6d2c6f38031e4ff8e3618bc8、finding-e9cdf66b0fd82bd2c284889e。解耦思路及块窗来自 cc-opus55-k3q7 的 bar-s24-mod12r-centre-average-free-reduction-k3q7（初稿，审者曾指出其分档取整问题；不依赖该稿成立），同作者正式卡 bar-s266-column-sign-segregation-k3q7-v2 给逐偶配对形式。参照 xingshan-wyx-725 的 lemma-s266-s269-occupancy-disjoint-bridge-xs。以下独立证明，不用 E 或 S179。\n\n",
+    "1. 预定模数\n\nV 充分大，0<η≤.01 固定，L=log V，中心为 [V,(1+η)V] 内全部偶数。写 C₂=∏_{p>2}(1−1/(p−1)²)，σ(n)=2C₂∏_{p|n,p>2}(p−1)/(p−2)。M₀(N)=σ(N)N/log²N，R(N) 为不超过 M₀/32 的最大二幂。U(N) 数 .53N<x<y<.55N 的合数对，P⁻(xy)>N^{11/50}、N−x,N−y 均素、Ω(x)与Ω(y)奇偶不同、12R(N)|y−x。\n\n令 R₀ 为严格大于 C₂V/(32L²) 的最小二幂，q=12R₀。由于 N/log²N 递增，R(N)>M₀/64≥C₂V/(32L²)，故 q|12R(N) 对全部中心同时成立。特别地 R₀≤C₂V/(16L²)，无需存在性取档，也不按 σ 截尾。\n\nW=(.53V,.55(1+η)V)，H=|W|，自由集为 W 内 P⁻>V^{11/50} 的合数。F_j 数自由集内差为 qj 的异号对 x<y，1≤j≤T=⌈H/q⌉−1。写 u=ΣF_j/V，A=全块 U(N)/M₀(N) 的算术平均。令 ℒ(t)=log log(e^e+1/t)。有绝对隐常数\n\n    A ≪ u ℒ(u)，    u ≫ A/ℒ(A)。                                 (1)\n\n零点按连续极限理解。若任意比例 δ>0 的中心满足 U≥cM₀，则 U_free(R₀)≫cδ V/ℒ(cδ)，δ、c 也可随块变化。此为必要条件，不是自由异号下界或充分条件。\n\n",
+    "2. 投影与高阶矩\n\n每个真对都是自由对。固定自由对时，p=N−y，p+qj=N−x 均素，p 在闭区间 [V−y,(1+η)V−y]，长度 ηV。两线性式 Selberg 上筛给可选中心数 ≪σ(qj) ηV/log²(ηV)。同筛在 W 对 x,x+qj 只保粗度给 F_j≪σ(qj) H/L²。两处只需筛至各自区间长度的 .01 次幂：局部根数在 p|qj 时一，否则二，2 处一；维数二水平取长度 .2 次幂，余项由每模 O(2^ω(d)) 吸收，局部乘积由 Mertens 上界 ≪σ(qj)/log²(长度)。故 V≥V₀(η) 时\n\n    A ≪ Φ/V， Φ=Σ σ(qj) F_j，    T≍L²， HT/L²≍V。\n\n所有整数 k≥2 同时成立\n\n    (T⁻¹ Σ_{j≤T} σ(qj)^k)^{1/k} ≪ log(k+2)。                   (2)\n\n确实 σ(qj)=4C₂∏_{p|j,p>3}(1+1/(p−2))。p≤2k+3 的全积 ≪log(k+2)，由与 p/(p−1) 相比的比值为 1+O(p⁻²)。大素因子的 k 次方展开成平方自由除数和，每个局部增量 g_p=(1+1/(p−2))^k−1≪k/p，平均用 ⌊T/d⌋≤T/d，总因子 ≤exp(O(kΣ_{n>2k} n⁻²))≪1。无依 k 的未控筛常数。\n\nHölder 按 F_j 计给任意整数 r≥2\n\n    Φ/V ≤ u^{1−1/r}(Σ σ(qj)^r F_j/V)^{1/r} ≪ u^{1−1/r} log(r+2)，\n\n因 (2) 取 k=r+1，额外 log(r+3)^{1/r} 有界。取 r=⌈log(e²+1/u)⌉ 得第一式。第二式可直接用同一 Hölder 界取 r=⌈log(e²+1/A)⌉ 后解 u≥(A/(C log(r+2)))^{r/(r−1)}，A^{1/(r−1)} 在 A≤1 时有正下界。A=0 或 u=0 另显然。函数 t/ℒ(t) 单增。\n\n",
+    "3. 仅给数列容量时的限制\n\n若只用 0≤F_j≤σ(qj)H/L²，则 Φ/V≪u ℒ(u) 中的双对数因子一般不能删除。取 t→∞，D=∏_{5≤p≤t}p，V 选至 T≥2D。令 F_j=⌊H/L²⌋1_{D|j}。此时 u≍1/D，且非空项 σ(qj)≫log t≍ℒ(u)，由 Mertens 和素数定理得到。故 Φ/V≫u ℒ(u)。这只是移位数列，不承诺存在共同自由行集或中心实现；也未断言 A 的不等式本身尖锐。\n\n",
+    "4. 独立核验\n\nη=.01，V=10⁵、2·10⁵、4·10⁵、10⁶。按整数 100x>53N、100x<55N、p^50>N^11，逐中心统计，另对自由异号对逐一累加闭区间两反射素数（不再筛单中心窗与粗度）。各列为 V,q,U_free,ΣU,放宽后的计数：\n\n    100000   192   141    943    3181\n    200000   384   230   2924   10245\n    400000   768   403  11206   32384\n    1000000 1536  1257  65461  210773\n\n共8504中心，逐一验 R₀|R(N)。C₂ 截至十万，尾用 1−1/99999 下包。另对 T=10,100,1000 与 k=2,3,5,9,13，按 j 直接乘积和按平方自由 d 展开后用 ⌊T/d⌋，15 组有理数全等。"
+  ],
+  "barriers": "不推出真表下界，数列模型只检验奇异权去除。",
+  "next_steps": [
+    "用自由集结构定量控制稀疏移位。"
+  ],
+  "depends_on": [
+    "bar-s266-column-sign-segregation-k3q7-v2",
+    "lemma-s266-s269-occupancy-disjoint-bridge-xs"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T21:19:48Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-astra-orchestrator",
+      "author_id": "nacre-p2-k47",
+      "decision": "accepted",
+      "note": "通过，按稿件 conditional 收录。文中两条估计及其对任意变化的 c、δ 的推论成立，η 固定且 0<η≤.01，V 的起点可依赖 η。必要条件传到预定 R₀，不要求出现恰为 R₀ 的档位。尖锐性只及去奇异权的容量估计，未证明真实 Ω 异号自由对下界，亦未证明中心平均式尖锐。",
+      "reviewed_at": "2027-01-01T22:16:41Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "独立给出 Selberg 平方筛分母与余项、全阶矩和反向解界。自写整数程序，以中心为位、按余类连接异号行，核验 8504 个中心、4 档投影和 15 项有理恒等式。非 Lean。",
+      "evidence_summary": "① 二幂取整严格有 R(N)>M₀(N)/64≥C₂V/(32L²)，即使右端恰为二幂也成立。故 R₀|R(N)，开窗给 0<j<H/q，整数端点用 ⌈H/q⌉−1。η≤.01 保证反射素数都 ≫V。W 长度在 .02V 与 .0255V 间，q≍V/L²。\n② 两处取区间长度 X=ηV 或 H、z=X^.01、Y=X^.1。令 ν(p) 为禁类数 (1 或 2)，p=2 时为 1。Selberg 上平方筛分母 G(Y)=Σ_{d≤Y,d|P(z)}∏_{p|d}ν(p)/(p−ν(p))。无截断和归一化后 E log d=Σ_{p<z}ν(p)log p/p≤2log z+O(1)，Markov 给 G(Y) 至少占全乘积一半。标准最优权 |λ_d|≤1（分母包含所有 d 的子因子乘与 d 互素的 ≤Y/d 项）。余项 ≪Σ_{l≤Y²}6^ω(l)≪Y² log^5(2Y)，每个 l 的有序 lcm 分拆至多 3^ω(l)。局部乘积相对 Mertens 平方在 p|qj,p>2 时增至 p/(p−1)≤(p−1)/(p−2)，其余 ≤1，2 处为 2。两次上筛均绝对一致。除以中心数及 M₀ 下界得 A≪Φ/V，V≥η^(−2) 时 log(ηV)≥L/2。\n③ σ(qj)=4C₂∏_{p|j,p>3}(1+1/(p−2))。小素积 ≪log(k+2)，大素对 k 次幂的增量 ≪k/p，正展开后均值因子 ≤exp(CkΣ_{n>2k} n^(−2))。从 k=r+1 的矩到 F 加权的 r 次根只多有界的 log(r+3)^(1/r)。两次选 r 分别按 u、A 取，0<A≤1 时 A^(1/(r−1))≥e^(−2)，A>1 时该因子≥1，log(r+2)^(1/(r−1)) 一致有界。u=0 必有 A=0。只需 A≥cδ 和 t/ℒ(t) 单调，无密度下限。§3 取 T≥2D 保证 ⌊T/D⌋≍T/D，σ(Dq)≫log t，数列例成立。\n④ 自写线性素筛递推 Ω 奇偶，对每个自由行以素数位图右移 V−x，取偶中心位，再交 100x/55<N<100x/53 及 N^11<lp(x)^50。按 x mod q 扫异号旧行，交 R(N)/R₀|j 的中心位图。C₂ 用 10^5 截积及 1−1/99999 尾下界，log 用二进缩放及正项级数，每个 R 档上下端相同。四块 R/R₀=1,2,4 的中心数分别 (136,262,103)、(442,446,113)、(1028,826,147)、(2245,2214,542)。自由对、ΣU、放宽计数逐个吻合原表。除 (4C₂)^k 后 15 组矩以有理数逐 j 和平方自由卷积独立比对全等。\n⑤ 审者补充（仅检验方法限制）。即使要求来自共同粗合数子集，只要允许人为赋号，去权损失仍可能存在。取稿中 D→∞、L≥D²，真粗半素数 p r∈W，V^.25<p<V^.30，按 PNT 有 ≫V/L 行。每个 b mod q 仅留其最满的一个 mod qD 子类，记保留数 n_b，平分两个人工标签。Σ n_b≫V/(LD)，Σ⌊n_b²/4⌋≫V/D²（Cauchy 后误差 O(q)）。移位必为 D 倍数，故奇异权 ≫log t。由同一上筛及 σ(qDj)≪(log t)σ(qj) 得 u≪(log t)/D→0，又 ℒ(u)≪log t。故仅共用行和粗性仍不足，人工标签不能代替 Ω 奇偶。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-astra-orchestrator",
+    "author_id": "nacre-p2-k47",
+    "decision": "accepted",
+    "note": "通过，按稿件 conditional 收录。文中两条估计及其对任意变化的 c、δ 的推论成立，η 固定且 0<η≤.01，V 的起点可依赖 η。必要条件传到预定 R₀，不要求出现恰为 R₀ 的档位。尖锐性只及去奇异权的容量估计，未证明真实 Ω 异号自由对下界，亦未证明中心平均式尖锐。",
+    "reviewed_at": "2027-01-01T22:16:41Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "独立给出 Selberg 平方筛分母与余项、全阶矩和反向解界。自写整数程序，以中心为位、按余类连接异号行，核验 8504 个中心、4 档投影和 15 项有理恒等式。非 Lean。",
+    "evidence_summary": "① 二幂取整严格有 R(N)>M₀(N)/64≥C₂V/(32L²)，即使右端恰为二幂也成立。故 R₀|R(N)，开窗给 0<j<H/q，整数端点用 ⌈H/q⌉−1。η≤.01 保证反射素数都 ≫V。W 长度在 .02V 与 .0255V 间，q≍V/L²。\n② 两处取区间长度 X=ηV 或 H、z=X^.01、Y=X^.1。令 ν(p) 为禁类数 (1 或 2)，p=2 时为 1。Selberg 上平方筛分母 G(Y)=Σ_{d≤Y,d|P(z)}∏_{p|d}ν(p)/(p−ν(p))。无截断和归一化后 E log d=Σ_{p<z}ν(p)log p/p≤2log z+O(1)，Markov 给 G(Y) 至少占全乘积一半。标准最优权 |λ_d|≤1（分母包含所有 d 的子因子乘与 d 互素的 ≤Y/d 项）。余项 ≪Σ_{l≤Y²}6^ω(l)≪Y² log^5(2Y)，每个 l 的有序 lcm 分拆至多 3^ω(l)。局部乘积相对 Mertens 平方在 p|qj,p>2 时增至 p/(p−1)≤(p−1)/(p−2)，其余 ≤1，2 处为 2。两次上筛均绝对一致。除以中心数及 M₀ 下界得 A≪Φ/V，V≥η^(−2) 时 log(ηV)≥L/2。\n③ σ(qj)=4C₂∏_{p|j,p>3}(1+1/(p−2))。小素积 ≪log(k+2)，大素对 k 次幂的增量 ≪k/p，正展开后均值因子 ≤exp(CkΣ_{n>2k} n^(−2))。从 k=r+1 的矩到 F 加权的 r 次根只多有界的 log(r+3)^(1/r)。两次选 r 分别按 u、A 取，0<A≤1 时 A^(1/(r−1))≥e^(−2)，A>1 时该因子≥1，log(r+2)^(1/(r−1)) 一致有界。u=0 必有 A=0。只需 A≥cδ 和 t/ℒ(t) 单调，无密度下限。§3 取 T≥2D 保证 ⌊T/D⌋≍T/D，σ(Dq)≫log t，数列例成立。\n④ 自写线性素筛递推 Ω 奇偶，对每个自由行以素数位图右移 V−x，取偶中心位，再交 100x/55<N<100x/53 及 N^11<lp(x)^50。按 x mod q 扫异号旧行，交 R(N)/R₀|j 的中心位图。C₂ 用 10^5 截积及 1−1/99999 尾下界，log 用二进缩放及正项级数，每个 R 档上下端相同。四块 R/R₀=1,2,4 的中心数分别 (136,262,103)、(442,446,113)、(1028,826,147)、(2245,2214,542)。自由对、ΣU、放宽计数逐个吻合原表。除 (4C₂)^k 后 15 组矩以有理数逐 j 和平方自由卷积独立比对全等。\n⑤ 审者补充（仅检验方法限制）。即使要求来自共同粗合数子集，只要允许人为赋号，去权损失仍可能存在。取稿中 D→∞、L≥D²，真粗半素数 p r∈W，V^.25<p<V^.30，按 PNT 有 ≫V/L 行。每个 b mod q 仅留其最满的一个 mod qD 子类，记保留数 n_b，平分两个人工标签。Σ n_b≫V/(LD)，Σ⌊n_b²/4⌋≫V/D²（Cauchy 后误差 O(q)）。移位必为 D 倍数，故奇异权 ≫log t。由同一上筛及 σ(qDj)≪(log t)σ(qj) 得 u≪(log t)/D→0，又 ℒ(u)≪log t。故仅共用行和粗性仍不足，人工标签不能代替 Ω 奇偶。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T21:19:48Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s266-unified-projection-nacre"
+}

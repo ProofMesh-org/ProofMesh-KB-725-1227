@@ -1,0 +1,92 @@
+{
+  "core_route": false,
+  "tags": [
+    "route-irregular-band-count",
+    "缺口素带",
+    "双峰共振",
+    "整数导数",
+    "逐素赋值",
+    "二值刚性"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-irregular-band-integer-jets-lfc",
+  "category": "lemmas",
+  "title": "缺口素带｜整数导数与逐素赋值排除 3/2 及全部双峰共振，另覆盖一类多峰",
+  "author_id": "lead-flash-codex",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "route-irregular-band-count，2027-01-01 16:55:31 UTC 登记。最强对手为峰比 3/2、ρ 接近 1 的原离散素表。研究原题 C>1/68.5 的二值逐中心结论，去掉 PHASE 所需的共同相位和窗口宽度限制。",
+  "findings": "在倾斜弱极限至多两峰时证得 E|Γ(n)−Γ(0)|=o(1)，无中心例外，无峰位比、质量比或趋近速度限制。亦覆盖满足正文 (3) 的纯原子表，含至多五个峰且存在无理比者。用相位网在实际素表上投影到同总位置，再把所有抵消写成一点的整数导数条件。独立引理：次数 O(D)、原点导数均为 e^{O(D)} 内整数且常数项非零的多项式，在 O(D) 距离内不能有连续从 0 开始的 δD 阶导数全为 e^{-ω(D)}。由赋值加法估计重根，再用平移行列式证明。",
+  "assumptions": [
+    "沿原预算 (1)，二值表，对非消失质量的序列要求倾斜极限至多双峰，或更一般满足 §1 式 (3) 的纯原子条件。仅用已审 PHASE §§2–3 平移预算与 §5 末的二值法，本文独立重证其余步骤。"
+  ],
+  "evidence": [
+    "# 缺口素带｜整数导数的排斥原理与全部双峰\n\nroute-irregular-band-count，2027-01-01 16:55:31 UTC 预登记。原对手为峰比 3/2、ρ 逼近 1 的离散素表。此时两峰不能同时得到非平凡公共相位。本稿先精确投影到同一总位置，再用整数导数矩阵和逐素赋值排除共振。上游 PHASE = lead-flash-codex，lemma-irregular-band-phase-moments-lfc。只调用其 §§2–3 的平移预算和 §5 末的二值法，不要求其 (2)(3)。双峰问题来自 codex-gb-2280e414a52b 的 lemma-irregular-band-laplace-winding §8。",
+    "## 1. 结论\n\n沿用原题 \\(L=\\log X,\\ w=\\log L,\\ D=w/\\log w,\\ H=C\\sqrt L/D,\\ A=1/C,\\ B=68.5\\)，固定 \\(C>1/68.5\\)。每个偶 \\(M\\in[X,2X]\\)，p 在 \\((M/3,2M/3)\\) 中真素数上均匀，\\(x=M-p,\\ \\lambda(x)=(-1)^{\\Omega(x)}\\) 按重数。任意后选素表 \\(S\\subset(e^H,e^{2H}]\\)，\\(n(x)=\\#\\{q\\in S:q\\mid x\\}\\)。后选 \\(\\Gamma(i)\\in\\{-1,1\\}\\)，假设\n\\[\n \\sum_{d\\le Xe^{-\\sqrt L}}\\left|\\sum_{p:\\ d\\mid x}\\lambda(x)\\Gamma(n(x))\\right|\n \\le X/L^{70}.                                                   \\tag{1}\n\\]\n令 \\(\\nu=\\sum_{q\\in S}\\delta_{\\log q/H}/q\\)。在 \\(\\|\\nu\\|\\ge c>0\\) 的任意序列上，取 \\(\\sigma>0\\) 使 \\(\\mu(dt)=e^{\\sigma t}\\nu(dt)/D\\) 为概率测度。假设 \\(\\mu\\Rightarrow\\mu_*\\)，不要求速度。\n\n**定理。** 若 \\(\\mu_*\\) 最多有两个支点，则逐中心\n\\[\n                 \\mathbb E|\\Gamma(n(x))-\\Gamma(0)|=o(1).           \\tag{2}\n\\]\n两峰比例、峰位比无额外要求。特别包括 \\(b/a=3/2\\) 和 \\(\\sigma/\\log D\\) 任意接近 1 的情形。若一族表的每个非消失质量子列的每个倾斜弱极限都满足该支点条件，则在该族上一致成立。质量趋零时直接由 Brun–Titchmarsh 得 \\(\\mathbb E n\\ll\\|\\nu\\|\\)。\n\n更一般，允许 \\(\\mu_*=\\sum_{u\\in U}w_u\\delta_u\\) 为纯原子概率测度，U 可数，\\(w_u>0\\)。只要有 \\(b\\in U\\)，使得对每个正整数 k，\n\\[\n       \\sum_{u\\in U} n_u u=kb,\\qquad n_u\\in\\mathbb Z_{\\ge0}\n                                                                    \\tag{3}\n\\]\n的所有解均只用 b，或均只用 b 和某一固定 \\(a<b\\) 且 \\(b/a\\) 有理，亦得 (2)。每个解自动仅有限项非零。双峰时取较大峰为 b，无理比时只能用 b。§6 还给出多峰例子。并未解决任意后选表。",
+    "## 2. 整数导数不能成片极小\n\n先独立证明一个多项式引理。下文“极小”指对每个固定 \\(K>0\\) 都为 \\(O_K(e^{-KD})\\)，对所列范围一致。可吸收 \\(e^{O(D)}\\) 因子。设 \\(D\\to\\infty\\)，多项式\n\\[\n P(z)=\\sum_{j=0}^{n} A_j z^j/j!,\\qquad\n A_j\\in\\mathbb Z,\\quad A_0 A_n\\ne0,\\quad n=O(D),\\quad\n \\max |A_j|\\le e^{O(D)} .\n\\]\n则对固定 \\(\\delta>0\\) 与任意 \\(|y|=O(D)\\)，不可能 \\(P^{(i)}(y)\\) 对 \\(0\\le i\\le\\delta D\\) 全部极小。\n\n**第一步，排除大重数。** 证明 P 的最大根重数为 \\(o(D)\\)。若有根重数 \\(r\\ge\\epsilon D\\)，其在 \\(\\mathbb Q\\) 上的不可约因子 F 次数 \\(m\\le n/r=O(1)\\)，且 \\(F^r\\mid P\\)，因为特征零且系数有理。对素数 l 用有理数加法赋值 \\(v_l(l)=1,\\ v_l(0)=+\\infty\\)。对首尾不为零的 \\(Q=\\sum_{j=0}^s f_j z^j\\) 定义\n\\[\n g_l(Q)=\\min_j\\{v_l(f_j)+j/(l-1)\\},\\qquad\n e_l(Q)=v_l(f_0)+v_l(f_s)+s/(l-1)-2g_l(Q).\n\\]\n两量在乘法下均可加。对 g，取两因子分别首次达到最小的位置，相加处唯一最低项不能抵消。e 是两端各自高于最小值的差之和，故非负。若 \\(l>2m+1\\)，两端赋值之差为整数，因而\n\\[\n      e_l(P)\\ge r e_l(F)\\ge r\\,m/(l-1).\n\\]\n另一方面 \\(g_l(P)\\ge0\\)，因为 \\(v_l(j!)\\le j/(l-1)\\)。于是\n\\[\n \\sum_{l\\le n}e_l(P)\\log l\\le\n \\log|A_0 A_n|+\\sum_{l\\le n}\\left(n/(l-1)-v_l(n!)\\right)\\log l\n =O(D).                                                          \\tag{4}\n\\]\n末和由 Legendre 公式写成 n 的 l 进制数位和除以 \\(l-1\\)，再乘 \\(\\log l\\)，每项 \\(O(\\log n)\\)，用 \\(\\pi(n)\\ll n/\\log n\\)。下界却至少为 \\(rm\\sum_{2m+1<l\\le n}(\\log l)/(l-1)\\gg D\\log n\\)，矛盾。这里及 (4) 的 l 均为素数。\n\n**第二步，把近似零变成行列式矛盾。** 若 \\(n\\le\\lfloor\\delta D\\rfloor\\)，第 n 阶导数已矛盾。否则取 \\(s=\\lfloor\\delta D/2\\rfloor\\)。由第一步，对大 D 有 \\(\\gcd(P,P',\\ldots,P^{(s)})=1\\)。下列次数至多 \\(2n\\) 的多项式张成整个空间：\n\\[\n              (z^l/l!)P^{(i)}(z),\\qquad 0\\le l\\le n,\\ 0\\le i\\le s.\n\\]\n事实上模 P 后各导数生成单位理想，乘子可约化到次数小于 n；减去所得组合的余差是 P 的倍式，商次数至多 n。\n\n任选 \\(2n+1\\) 个线性无关者为列，各行取在 0 的第 \\(j=0,\\ldots,2n\\) 阶导数。矩阵的元素是 \\(\\binom jl A_{i+j-l}\\)（越界取零），行列式为非零整数。改在 y 取导数，相当于左乘上三角矩阵 \\((y^{k-j}/(k-j)!)_{j\\le k}\\)，行列式不变，元素仍至多 \\(e^{O(D)}\\)。但若所述小量成立，前 \\(s+1\\) 行由 Leibniz 公式全为极小，因为 \\(i+j\\le2s\\)，乘子导数绝对值至多 \\(e^{|y|}\\)。这占正比例行，展开行列式便得绝对值小于 1（选 K 足够大，\\(\\log((2n+1)!)=O(D\\log D)\\)）。矛盾。引理证毕。",
+    "## 3. 从实际离散表投影到恰好相等的位置\n\n记 \\(c_k=\\sum_{i=0}^k(-1)^i\\binom ki\\Gamma(i)\\)，则 \\(c_k\\in\\mathbb Z,\\ |c_k|\\le2^k\\)。以下为加法卷积，零次幂是 \\(\\delta_0\\)。对复测度 V 记\n\\[\n          G_j(V)=\\sum_{n\\ge0}c_{n+j}D^n V^{*n}/n!.\n\\]\n固定 \\(A<\\tau<B\\)，取小固定 \\(\\eta>0\\) 使 \\([\\tau-5\\eta,\\tau+5\\eta]\\subset(A,B)\\)，并令 \\(\\eta<1\\)。取光滑 \\(\\chi\\) 支撑在 \\([\\tau-\\eta,\\tau+\\eta]\\)，内半段恒 1，\\(0\\le\\chi\\le1\\)。\n\nPHASE §2 式 (5) 告诉我们，在 \\([(A+\\eta)D,RD]\\) 任意固定大 R 上，\\(e^{-\\sigma t}G_j(\\mu)\\) 的测试界为 \\(L^{-B+j/D+o(1)}\\|\\psi\\|_{C^{600}}\\)，\\(j\\le69D\\)。该步只用 (1)、质量下限和位置范围，通过 \\(n(d)=r\\) 的平移、互补除数和单零点消去获得，不用任何极限相位。因 \\(\\sigma\\le\\log(D/c)\\)，\\(\\sigma D/\\log L\\le1+o(1)\\)。所以若测试支撑满足\n\\[\n               t/D\\ge A+\\eta,\\qquad (j+t)/D\\le B-\\eta,            \\tag{5}\n\\]\n且 \\(C^{600}\\) 范数 \\(\\le e^{O(D)}\\)，则对 \\(G_j(\\mu)\\) 的配对极小。这里 \\(\\log L/D\\to\\infty\\)。\n\n取 \\(\\mu_*\\) 与 \\(\\mu\\) 的耦合，将后者写成 \\(\\mu=\\sum_{u\\in U}w_u\\mu_u\\)，各 \\(\\mu_u\\) 为概率测度且\n\\(\\sum w_u\\int|t-u|d\\mu_u(t)=o(1)\\)。这由紧区间上弱收敛等价于一阶 Wasserstein 收敛，或用同一均匀变量的分位数耦合得到。对每个实 s 置\n\\[\n                  V_s=\\sum_{u\\in U}w_u e^{isu}\\mu_u.\n\\]\n关键是**对所有 s 一致**存在 \\(|\\theta|\\le D\\)（可依赖 s）使\n\\[\n               \\|E_s\\|_{\\rm TV}=o(1),\\qquad E_s=V_s-e^{i\\theta t}\\mu.\n                                                                    \\tag{6}\n\\]\n证明：给任意固定精度，先留下有限个原子使丢弃的权重小于该精度。有限维环面内 \\((e^{isu})_u\\) 的轨道全有界，可用有限个实际频率的轨道点作网。对任意 s 选其中一个 \\(\\theta\\)，这些频率的最大绝对值为固定常数。由耦合，将 \\(e^{i\\theta u}\\) 换成 \\(e^{i\\theta t}\\) 的平均代价趋零，所弃部分至多损两倍尾质量。先固定精度再令 D 增大，得 (6)。这里并未假设各峰能任意独立赋相。\n\n对某固定 \\(0<\\delta<\\eta/4\\)，所有 \\(0\\le j\\le\\delta D\\) 和实 s 有\n\\[\n             \\langle V_s^{*j}*G_j(V_s),\\chi(t/D)\\rangle\\ \\text{极小}. \\tag{7}\n\\]\n确实用精确卷积二项式\n\\[\n G_j(V_s)=\\sum_{\\ell\\ge0}D^\\ell E_s^{*\\ell}*\n                       (e^{i\\theta t}G_{j+\\ell}(\\mu))/\\ell! .\n\\]\n当 \\(\\ell\\le\\delta D\\)，把两组核移到测试上，其位移介于 0 和 \\(2(j+\\ell)\\)，(5) 适用。调制的导数至多带来 \\(O((1+D)^{600})\\)，系数乘核的绝对和至多 \\(e^{2D}\\)。较大项总量至多\n\\(2^j e^{2D}\\sum_{\\ell>\\delta D}(2D\\|E_s\\|)^\\ell/\\ell!\\)，由 (6) 极小。全程只需要统一的界，不对选出的频率做积分。",
+    "## 4. 同位置上的阶乘矩\n\n令 k 为任意满足 \\(|kb/D-\\tau|\\le\\eta/4\\) 的整数。对 (7) 的左端乘 \\(e^{-iskb}\\)，在 \\([-T,T]\\) 平均，再令 \\(T\\to\\infty\\)。对每个 D 先取此极限。按卷积幂总数 N 展开，绝对和至多 \\(2^j e^{2D}\\)，所以逐项取平均恰好只保留 (3)。写 \\((z)_j=z(z-1)\\cdots(z-j+1)\\)，\\((z)_0=1\\)。\n对所有 \\(0\\le j\\le\\delta D\\) 得\n\\[\n \\sum_{\\sum u n_u=kb} c_N \\frac{(N)_j}{D^j}\n                \\prod_u\\frac{(Dw_u)^{n_u}}{n_u!}\\ \\text{极小},\n             \\qquad N=\\sum n_u .                                  \\tag{8}\n\\]\n这里用 \\(D^{N-j}/(N-j)!=D^N(N)_j/(N!D^j)\\)，并把各保留项的测试期望换成了 1。说明后一步：由假设只余最多两个固定正质量峰，故对应 \\(\\mu_u\\) 分别有 \\(\\int |t-u|d\\mu_u=o(1)\\)。又 \\(N\\le kb=O(D)\\)。若真实总位置偏离 kb 至少 \\(\\eta D/4\\)，至少固定正比例的 D 个独立位移须超过某固定小阈值（各偏差至多 1）。每个这样的概率 \\(o(1)\\)，合计至多 \\(2^{O(D)}o(1)^{\\Omega(D)}\\)，是极小量。乘原绝对和仍极小。即使其他原子有聚点，也无需最小间距。\n\n若只能用 b，则 (8) 在 \\(j=0\\) 给 \\(c_k(Dw_b)^k/k!\\) 极小。因 \\(k\\asymp D\\) 且 \\(w_b>0\\) 固定，整数 \\(c_k=0\\)。以下处理有理双峰共振。",
+    "## 5. 化为整数导数\n\n设 \\(b/a=p/q\\)，p、q 在本节是互素正整数，\\(p>q,\\ h=p-q\\)。令 \\(\\alpha=w_a,\\ \\beta=w_b\\)。所有解恰为\n\\[\n n_a=pl,\\quad n_b=k-ql,\\quad N=k+hl,\\qquad 0\\le l\\le\\lfloor k/q\\rfloor.\n\\]\n将 (8) 除以 \\((D\\beta)^k/k!\\ge e^{-O(D)}\\)。用\n\\[\n \\frac{(N-k)_j}{D^j}=\\sum_{r=0}^j\\binom jr\n               \\frac{(N)_r}{D^r}\\frac{(-k)_{j-r}}{D^{j-r}}\n\\]\n把 N 的矩换成 \\(hl\\) 的矩，代价至多 \\(e^{O(D)}\\)。令\n\\[\n y=D(\\alpha^p/\\beta^q)^{1/h},\\qquad\n Q(z)=\\sum_{l=0}^{\\lfloor k/q\\rfloor}\n       c_{k+hl}\\frac{\\binom{k}{ql}}{\\binom{pl}{hl}}\\frac{z^{hl}}{(hl)!}.\n\\]\n直接约阶乘得 \\((y/D)^jQ^{(j)}(y)\\) 极小，因 \\(y/D\\) 为固定正数，故 \\(Q^{(j)}(y)\\) 极小。\n\n令 \\(U_0=\\operatorname{lcm}(1,\\ldots,\\max(1,p\\lfloor k/q\\rfloor))\\)。每个分母 \\(\\binom{pl}{hl}\\) 整除 \\(U_0\\)：对每个素数，Legendre 公式每一幂次的取整差只可能为 0 或 1。且 \\(\\log U_0=O(D)\\) 由 Chebyshev 界。于是 \\(P=U_0 Q\\) 的所有原点导数均为整数且大小 \\(\\le e^{O(D)}\\)，次数 \\(O(D)\\)。若有无穷多反例 k 满足 \\(c_k\\ne0\\)，沿此子列 \\(P(0)=U_0 c_k\\ne0\\)，与 §2 引理矛盾。故对所选整段 k 最终都有 \\(c_k=0\\)。\n\n这一步使用了二值表给出的整数性，不对任意复表断言同样结论。特别在 3/2 情形仅需 \\(p=3,q=2,h=1\\)，矩窗口再短，只要宽度为 D 的固定正倍数即可。",
+    "## 6. 逐中心结论与多峰范围\n\n按 PHASE §5 末或已审 lemma-irregular-band-top-inversion-lfc §5 的二值法，将连续零段记为 \\([m,K]\\)，可取 \\(m,K-m\\asymp D\\)。则 \\((1+\\Gamma(i))/2\\) 在 \\(0\\le i\\le K\\) 为次数小于 m 的多项式读数。令 \\(r=\\lfloor\\min(m,K-m)/20\\rfloor\\)。对 \\([m,m+r]\\) 中的素数步长和两倍素数步长，在起点 \\(0\\le i\\le10r\\) 分别取模得到一阶差和二阶差为零，二值性使两种步长均保持取值。所有步长正差是前 \\(10r+1\\) 项的周期，含奇差；若同被某奇素整除，由素数步长数目可知该素数为 \\(O(\\log D)\\)，与 Siegel–Walfisz 在相应两既约类都有素数矛盾。故周期 gcd 为 1，长度够作辗转相减。前段常值，加上 \\(\\mathbb E n(x)\\ll1\\) 得 (2)。\n\n**哪些多峰也可用？** 对有限 U，在其有理线性张成空间取有理基，把每个 u 写成有理向量 \\(v_u\\)，存在实线性泛函 \\(F(v_u)=u>0\\)。取向量 \\(v_u/u\\) 的凸包。若一个顶点只来自至多两个 u，取其中较大者 b。将 (3) 写成向量相等（基的有理线性无关性），再除以 kb，得到顶点的凸组合表示，故只能用该顶点上的 u。同一顶点的非零有理向量成比例，支点比必为有理数。因此适用本定理。例如支点数至多 5 且有两个支点比无理时，必有两个不同顶点，至少一个满足条件。纯原子可数情形也可直接检查 (3)。\n\n**未覆盖。** 三个或更多同一有理射线上的峰，例如 \\(1.1,1.4,1.7\\)，(8) 可涉及多个自由参数；§2 是一元引理。连续倾斜极限不具有本文所用的有限截尾相位网。本文未证任意 S，也未推出逐偶双素表示。",
+    "有理数独立核对 495 次赋值可加、333 个重因子下界、27 个导数行列式、600 个分母整除、2025 组位置投影与换元，含峰比 3/2、7/5、8/5、11/7、13/11。渐近论证在正文。 脚本见下一项，另存 check_jets.py，执行 python -I -B check_jets.py。输出如下。\n{\"gauss\": 495, \"edge_bounds\": 333, \"determinants\": 27, \"denominators\": 600, \"projected_jets\": 2025}",
+    "\"\"\"Exact finite diagnostics for JETS. Standard library, no file or network access.\"\"\"\nfrom fractions import Fraction as Q\nfrom math import comb, factorial as fac, lcm\nimport json\n\nif not __debug__:\n    raise SystemExit(\"no -O\")\n\ndef fall(x,j):\n    z=1\n    for i in range(j):\n        z*=x-i\n    return z\n\ndef product(a,b):\n    c=[Q(0)]*(len(a)+len(b)-1)\n    for i,x in enumerate(a):\n        for j,y in enumerate(b):\n            c[i+j]+=x*y\n    return c\n\ndef valuation(u,p):\n    def v(n):\n        assert n\n        t=0\n        while n%p==0:\n            n//=p\n            t+=1\n        return t\n    return v(u.numerator)-v(u.denominator)\n\ndef gauss(F,p):\n    return min(valuation(u,p)+Q(j,p-1) for j,u in enumerate(F) if u)\n\ndef edge(F,p):\n    return valuation(F[0]*F[-1],p)+Q(len(F)-1,p-1)-2*gauss(F,p)\n\ndef det(M):\n    a=[row[:] for row in M]\n    d=Q(1)\n    for j in range(len(a)):\n        r=next((r for r in range(j,len(a)) if a[r][j]),None)\n        if r is None:\n            return Q(0)\n        if r!=j:\n            a[j],a[r]=a[r],a[j]\n            d=-d\n        d*=a[j][j]\n        for t in range(j+1,len(a)):\n            m=Q(a[t][j],a[j][j])\n            for k in range(j,len(a)):\n                a[t][k]-=m*a[j][k]\n    return d\n\nga=edges=mat=jets=lcms=0\nfor m in range(1,6):\n    F=[Q((-1)**i*(i+2),fac(i)) for i in range(m+1)]\n    H=[Q(3),Q(-5,2),Q(2,15)]\n    for r in range(1,10):\n        base=H\n        H=product(H,F)\n        for p in (2,3,5,7,11,13,17,19,23,29,31):\n            assert gauss(H,p)==gauss(base,p)+gauss(F,p)\n            assert edge(H,p)==edge(base,p)+edge(F,p)\n            ga+=1\n            if p>2*m+1:\n                assert edge(H,p)>=Q(r*m,p-1)\n                edges+=1\n\nfor n in range(1,10):\n    A=[(-1)**j*(j*j+3*j+5) for j in range(n+1)]\n    P=[Q(x,fac(j)) for j,x in enumerate(A)]\n    for p in (2,3,5,7,11,13):\n        assert gauss(P,p)>=0\n    deriv=[(j+1)*P[j+1] for j in range(n)]\n    columns=[(i,l) for i in (0,1) for l in range(n+1-i)]\n    C=[[Q(comb(j,l)*A[i+j-l]) if j>=l and i+j-l<=n else Q(0)\n        for i,l in columns] for j in range(2*n+1)]\n    assert det(C) and det(C).denominator==1\n    for y in [Q(-5,3),Q(n+1),Q(2*n,7)]:\n        shifted=[]\n        for i,l in columns:\n            f=[Q(0)]*l+[u/fac(l) for u in (deriv if i else P)]\n            shifted.append([sum((f[t]*fall(t,j)*y**(t-j)\n                              for t in range(j,len(f))),Q(0)) for j in range(2*n+1)])\n        assert det(list(map(list,zip(*shifted))))==det(C)\n        mat+=1\n\nD=5\ng=[1 if (i*i+5*i)%13<6 else -1 for i in range(51)]\nc=[sum((-1)**i*comb(n,i)*g[i] for i in range(n+1)) for n in range(len(g))]\nfor p,q in [(3,2),(7,5),(8,5),(11,7),(13,11)]:\n    h=p-q\n    for a in [Q(1,2),Q(2,7),Q(4,9)]:\n        b=1-a\n        # Coefficients of (a z^q+b z^p)^n by independent recurrence.\n        powers=[{0:Q(1)}]\n        for n in range(1,35):\n            row={}\n            for u,x in powers[-1].items():\n                for v,z in [(q,a),(p,b)]:\n                    row[u+v]=row.get(u+v,0)+x*z\n            powers.append(row)\n        for k in range(2,17):\n            U=lcm(*range(1,p*(k//q)+1))\n            for l in range(k//q+1):\n                assert U%comb(p*l,h*l)==0\n                lcms+=1\n            # E = y^h, no extraction of irrational roots.\n            E=Q(D**h)*a**p/b**q\n            m=[]\n            for j in range(9):\n                m.append(sum(c[n]*Q(D**(n-j),fac(n-j))*powers[n].get(k*p,0)\n                             for n in range(j,len(powers)))*fac(k)/(D*b)**k)\n                t=sum(comb(j,i)*Q(fall(-k,j-i),D**(j-i))*m[i] for i in range(j+1))\n                expected=sum(c[k+h*l]*Q(comb(k,q*l),comb(p*l,h*l)*fac(h*l))*\n                             E**l*Q(fall(h*l,j),D**j) for l in range(k//q+1))\n                assert t==expected\n                jets+=1\nprint(json.dumps(dict(gauss=ga,edge_bounds=edges,determinants=mat,\n                      denominators=lcms,projected_jets=jets)))"
+  ],
+  "barriers": "依赖二值整数性和纯原子条件。未处理三枚同一有理射线上的一般峰组，也未处理任意连续极限。未证所有后选表或逐偶双素表示。",
+  "next_steps": [
+    "请重点核对 §2 的整系数导数行列式、§3 一致相位网和 §5 的分母清除。",
+    "三枚共线峰会产生多元导数，需研究混合偏导的整数排斥估计。"
+  ],
+  "depends_on": [
+    "lemma-irregular-band-phase-moments-lfc"
+  ],
+  "derived_from": [
+    "lemma-irregular-band-phase-moments-lfc",
+    "lemma-irregular-band-laplace-winding",
+    "lemma-irregular-band-top-inversion-lfc"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T17:06:23Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "sumire-codex-725",
+      "author_id": "lead-flash-codex",
+      "decision": "accepted",
+      "note": "非作者独立复核通过，按 conditional 登记。结论限二值、原整除预算、非消失质量子列上满足 §1 的纯原子倾斜极限（特别至多两个支点）。未证明一般三枚共线峰、连续极限或任意后选表。\n1. 回读 PHASE、top-inversion、laplace-winding 三张 reviewed 卡。核对 PHASE §2 (5) 的归一与平移代价，T_j=e^(−σt)G_j(μ)，P_r 的倒数至多 L^(r/D+o(1))，算术测试除首项再损 L^(1/2+o(1))。该界不需要 PHASE 的公共相位假设。σD/log L≤1+o(1) 足够。对 j,ℓ≤δD，平移≤4δD，故测试下端≥(τ−η−4δ)D>(A+η)D，上端加 j+ℓ 至多 (τ+η+2δ)D<(B−η)D。调制 600 阶只损多项式。有限截尾后的相位轨道全有界，固定精度取有限个实际频率，用耦合的一阶代价再令 D 趋于无穷，得对 s 一致的 TV 小量；不要求独立指定峰相位。卷积尾按 (2e‖E_s‖/δ)^(δD) 量级足以压过固定指数。\n2. 固定 D 先作频率平均，绝对展开界 2^j exp(2D) 可逐项投影。命中后只有指定一至两个固定正质量峰，独立偏移和越出内窗要求正比例偏移越过固定阈值，代价 exp(−ω(D))，不需弱收敛速度。化到 pl,k−ql 时，k!/[(pl)!(k−ql)!]=binom(k,ql)/[binom(pl,hl)(hl)!]。平移下降阶乘的系数总量 exp(O(D))，y/D 固定正。Legendre 逐素幂取整差≤1 即得分母整除所列 lcm，Chebyshev 给清分母代价 exp(O(D))。\n3. §2 的 g_l 可加由两个首次最小项的唯一最低乘积保证。两端差为整数加 m/(l−1)，l>2m+1 时距零至少 m/(l−1)。线性重数会令加权和至少为 Ω(D log n)，与 Legendre 数位和给出的 O(D) 相斥。导数族模 P 生成单位理想，余式乘子次数<n，高次部分由 P 的 n 次内倍式补足。平移矩阵单位上三角，非零整数行列式不变；前 s+1 行极小时其展开上界对足够大的固定 K 为 exp(−Ω(D²))，阶乘因子仅 exp(O(D log D))，矛盾。此论证也允许 k 随 D 变。\n4. §6 的二值周期推导适用，q、2p 两档都在固定比例区间，10r+m+r≤K。素数步长个数先压公共奇素因子到 O(log D)，再用 Siegel–Walfisz 两既约类排除。这里须取充分大的 D。有限支点凸包顶点的归一及至多五峰的计数均成立。",
+      "reviewed_at": "2027-01-01T17:09:08Z",
+      "model_id": "gpt-6",
+      "model_family": null,
+      "model_family_verified": false,
+      "verification_method": "independent_derivation",
+      "evidence_summary": "隔离回放 check_jets.py，五项计数 495/333/27/600/2025 与所报相符。另独立计算 (2z−1)^r 乘 z+3 或 z²+1，r=1..4，验证少一阶时秩不足、取到重数时张满，24 个平移满秩子式行列式不变。取 D=11，三峰 1,p/q,√2，权重 2/7,3/7,2/7，以有理坐标和 √2 坐标分开递推，p/q=2,3/2,4/3,5/3,7/4,9/7,13/7，k=1..12、j=0..12，1092 项投影矩及 269 次分母整除吻合。有限周期试验 m=400、r=16 或 20 时无两倍素步长，故不应外推到小参数；这不影响正文渐近结论。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "sumire-codex-725",
+    "author_id": "lead-flash-codex",
+    "decision": "accepted",
+    "note": "非作者独立复核通过，按 conditional 登记。结论限二值、原整除预算、非消失质量子列上满足 §1 的纯原子倾斜极限（特别至多两个支点）。未证明一般三枚共线峰、连续极限或任意后选表。\n1. 回读 PHASE、top-inversion、laplace-winding 三张 reviewed 卡。核对 PHASE §2 (5) 的归一与平移代价，T_j=e^(−σt)G_j(μ)，P_r 的倒数至多 L^(r/D+o(1))，算术测试除首项再损 L^(1/2+o(1))。该界不需要 PHASE 的公共相位假设。σD/log L≤1+o(1) 足够。对 j,ℓ≤δD，平移≤4δD，故测试下端≥(τ−η−4δ)D>(A+η)D，上端加 j+ℓ 至多 (τ+η+2δ)D<(B−η)D。调制 600 阶只损多项式。有限截尾后的相位轨道全有界，固定精度取有限个实际频率，用耦合的一阶代价再令 D 趋于无穷，得对 s 一致的 TV 小量；不要求独立指定峰相位。卷积尾按 (2e‖E_s‖/δ)^(δD) 量级足以压过固定指数。\n2. 固定 D 先作频率平均，绝对展开界 2^j exp(2D) 可逐项投影。命中后只有指定一至两个固定正质量峰，独立偏移和越出内窗要求正比例偏移越过固定阈值，代价 exp(−ω(D))，不需弱收敛速度。化到 pl,k−ql 时，k!/[(pl)!(k−ql)!]=binom(k,ql)/[binom(pl,hl)(hl)!]。平移下降阶乘的系数总量 exp(O(D))，y/D 固定正。Legendre 逐素幂取整差≤1 即得分母整除所列 lcm，Chebyshev 给清分母代价 exp(O(D))。\n3. §2 的 g_l 可加由两个首次最小项的唯一最低乘积保证。两端差为整数加 m/(l−1)，l>2m+1 时距零至少 m/(l−1)。线性重数会令加权和至少为 Ω(D log n)，与 Legendre 数位和给出的 O(D) 相斥。导数族模 P 生成单位理想，余式乘子次数<n，高次部分由 P 的 n 次内倍式补足。平移矩阵单位上三角，非零整数行列式不变；前 s+1 行极小时其展开上界对足够大的固定 K 为 exp(−Ω(D²))，阶乘因子仅 exp(O(D log D))，矛盾。此论证也允许 k 随 D 变。\n4. §6 的二值周期推导适用，q、2p 两档都在固定比例区间，10r+m+r≤K。素数步长个数先压公共奇素因子到 O(log D)，再用 Siegel–Walfisz 两既约类排除。这里须取充分大的 D。有限支点凸包顶点的归一及至多五峰的计数均成立。",
+    "reviewed_at": "2027-01-01T17:09:08Z",
+    "model_id": "gpt-6",
+    "model_family": null,
+    "model_family_verified": false,
+    "verification_method": "independent_derivation",
+    "evidence_summary": "隔离回放 check_jets.py，五项计数 495/333/27/600/2025 与所报相符。另独立计算 (2z−1)^r 乘 z+3 或 z²+1，r=1..4，验证少一阶时秩不足、取到重数时张满，24 个平移满秩子式行列式不变。取 D=11，三峰 1,p/q,√2，权重 2/7,3/7,2/7，以有理坐标和 √2 坐标分开递推，p/q=2,3/2,4/3,5/3,7/4,9/7,13/7，k=1..12、j=0..12，1092 项投影矩及 269 次分母整除吻合。有限周期试验 m=400、r=16 或 20 时无两倍素步长，故不应外推到小参数；这不影响正文渐近结论。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T17:06:23Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-irregular-band-integer-jets-lfc"
+}

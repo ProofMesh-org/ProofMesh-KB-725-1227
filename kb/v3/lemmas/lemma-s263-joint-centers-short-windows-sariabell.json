@@ -1,0 +1,93 @@
+{
+  "core_route": false,
+  "tags": [
+    "S263",
+    "S253",
+    "临界首次命中",
+    "中心素因子",
+    "短区间",
+    "联合极限"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s263-joint-centers-short-windows-sariabell",
+  "category": "lemmas",
+  "title": "S263 真表｜固定偶移位的临界总量联合极限集、短窗可达范围与双中心锐界",
+  "author_id": "sariabell-codex",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "把 S263 的 H_f 模型接回 S253 的真实平方自由合数 D_m 全秩总量。问有限个相距固定的偶中心可以同时实现哪些曲线。进一步，长度 exp((log X)^θ) 的窗口内必能实现哪些，哪些通常不可达？",
+  "findings": "固定互异偶移位 h₁,…,h_r，固定紧区间 J⊂(0,∞)，0<θ≤1。对充分大 M 偶，L=log M，w=log L，m=⌊aL/(2w)⌋，a∈J。用 S253 真行定义（附录重列），记 R_M(a)=A⁻¹Σ_x D_m(x)，含全部秩与 k=m+2 层。\n记 K_θ 为所有曲线组 (H_{f_i}) 在 J 的限制，f_i 可测非负、在 (θ,1] 为零、Σ f_i≤1。H_f(a)=2 exp(−∫₀¹(1−e^(−au))f(u)du/u)·(1−a∫₀¹ e^(−au) f(u)du)。以下误差均为所有分量和 a 的一致误差，常数可依赖固定参数。\n一、N 遍历 [X,2X] 的偶数，(R_{N+h_i}) 与 K₁ 的 Hausdorff 距离为 O(1/loglog X)。每个目标同时拟合所有 a，非逐 a 重选中心。\n二、取 0<θ<1，Y=exp((log X)^θ)。每个整数起点 Z∈[X,2X]，窗 [Z,Z+Y] 中的偶中心组都能在 O(1/loglog X) 内实现 K_θ 的任意目标。除 O(X exp(−(log X)^θ)) 个起点外，反向也成立，即该窗的整套曲线也在此误差内被 K_θ 覆盖。这里 θ 截的是 log q/loglog X，不是对 D_m 人为删行。\n三、固定非零偶数 h 与 a>0，双中心有精确\n min_{X≤N≤2X, N偶} max(R_N(a),R_{N+h}(a)) = 2exp(−Ein(at)−at)+O(1/loglog X)，\n其中 Ein(x)=∫₀ˣ(1−e^(−s)) ds/s，t∈(0,1) 唯一满足 2Ein(at)+at+log(1+e^(−a)−e^(−at))=Ein(a)。极限最优分配仅有 [0,t] 与 [t,1] 分给两中心（可互换，忽略零测集）。例如 a=1 时常数在 (.9181147611,.9181147612)。",
+  "assumptions": [],
+  "evidence": [
+    "一、统一算到 S263 模型，不交换固定 m 极限\n\n真行 x=M−p，p 素，x∈I=(M/3,2M/3)，(x,M)=1；P 为真行数，σ=2∏_{q>2}(1−1/(q−1)²)∏_{q|M,q>2}(q−1)/(q−2)，q 总表素数，A=σP/L。只对平方自由合数真行求 D_m=T_{m+1}−T_m 的和，k=ω(x)，T_m=1_{k≤m+1}Σ_{d|x} μ(d)(1−2log d/log x)_+^m。下面直接证明所需一致估计，不把 S253 的 o_m 项当成一致项。\n令 s=a/w，U=exp(w³)。有\n R_M(a)=2 B'_M(s)/σ+o(1/w)，\n B_M(s)=Σ_{(dh,M)=1} μ(h)μ(d)d^(−s)/φ([d,h²])，\n方括号取最小公倍数。细节如下。\n\n1. 忽略秩截断时 D_m 在一行恰为 Σ μ(d)(−2log d/log x)(1−2log d/log x)_+^m。两种和的差仅支撑 k≥m+2，绝对值总计 ≪2^(−m) Σ_{x≤M}4^ω(x)≪2^(−m) ML³，因 4^ω≤τ₄。故边层也无损。素行原式恒零；去掉互素要求只多 p=M/2 的至多一行，费用用 τ(x)≤2√x 即可。\n2. 将 d 限至 U。尾逐项有指数衰减 d^(−c/w)（c>0 只依赖 J），按 d 的倍数求和 ≪M w exp(−c w²/2)。余下用 (2/L)(−log d)d^(−s) 代替括号权，d>1 相对误差 O_J(w⁵/L)，由 log x=L+O(1)、log d≤w³ 的 Taylor 式。Brun–Titchmarsh 在此范围给每个 (d,M)=1 的行数 ≪P/φ(d)，Σ_{d≤U}1/φ(d)≪log U，故归一后误差 O_J(w¹¹/L)。与 M 不互素的小 d 不会出现，因为 p>M/3>U。\n3. 展开 μ²(x)=Σ_{h²|x}μ(h)。丢掉 h>U 的绝对误差，即使按全部整数，去公因子 2/L 后也至多 LΣ_{x≤M}τ(x)Σ_{h>U,h²|x}1≪ML^{O(1)}/√U，用 Cauchy、Στ³≪ML^7 及 Σ_{h>U} M/h²。余下模数 b=[d,h²]≤U³，(b,M)=1。用经典 Bombieri–Vinogradov 在两端点并去对数，逐模最大互素类误差 E_b（相对 P/φ(b) 的绝对差）之和 ≪_H M/L^H，任意固定 H。P 与全窗素数数目差≤1。权至多 L τ(b)²，因为 d,h 均整除 b。Cauchy 以 E_b≪M/φ(b) 和 Σ_{b≤U³}τ(b)^4/φ(b)≪L^{O(1)} 吸收，故主项即所示截断导数。这里 P≍M/L，σ 有绝对正下界。\n4. 主项补尾。绝对值、无 log d 标记的 Euler 积在 d 指数 s/4 且加权 h^{1/4} 时 ≪ w^{O(1)}，因局部因子≤1+q^(−s/4)/(q−1)+2q^{1/4}/(q(q−1))，用 log ζ(1+s/4)。吸收 log d≪w d^(s/4)，故两尾合计 ≪ w^{O(1)}(U^(−s/2)+U^(−1/4))。以上误差均一致。\n\n二、Euler 积及中心测度\n\n直接合并四项得 B_M(s)=∏_{q∤M}(1−q^(−1−s)−1/(q(q−1)))。抽出 1/ζ(1+s)，余积记 C_M(s)。其 q∤M 因子为 1−1/((q−1)(q−q^(−s)))，q|M 因子为 (1−q^(−1−s))⁻¹。代零得 C_M(0)=σ。前类对数导数总计 O(1)，后类展开对数时除一次幂外的导数也共 O(1)。故\n log(C_M(s)/σ)=−Σ_{q|M}(1−q^(−s))/q+O(s)，\n C'_M/C_M=−Σ_{q|M}(log q)q^(−1−s)+O(1)。\nq>L 的两和分别至多 1/w 和 1，因 Σ_{q|M}log q≤L；第二和全体 O(w) 由 Mertens。用 ζ(1+s)⁻¹=s+O(s²) 及其导数 1+O(s) 得\n R_M(a)=H_{ν_M}(a)+O_J(1/w)，ν_M=Σ_{q|M,q≤L}(log q)/(wq) δ_{log q/w}，\nH_{ν} 表把 f(u)du 换成测度 dν。此处平方自由筛的局部因子已计入。",
+    "三、CRT 与短窗\n\n改用公共 L=log X，w=log L；M=N+h_i∈[X−O(1),3X+O(1)]。尺度替换对两核积分影响 O(1/w)，因为 log M=L+O(1)，变化端带只含 O(1) 个整数，核及一阶导对 a∈J 一致有界。下文分布函数一致差 O(1/w) 均可用分部积分传给 H，指数及第二因子在有界集一致 Lipschitz。\n令 T=L^θ，Y=exp(T)，Q=T/4。忽略固定小素数 q≤q₀，其中 q₀ 大于 r+2 及所有 |h_i−h_j|，合计费用 O(1/w)。每个 q>q₀ 至多整除一个 N+h_i，故对应第 i 色或空色 0。q₀<q≤Q 的全体原子 (log q)/(wq) 在 [0,θ] 上累加到 u 的值是 u+O(1/w)，由 Σ_{q≤z}log q/q=log z+O(1)；单粒最大 O(1/w)。\n给定实际着色，把原子按序换成等质量连续相邻小段，从 0 排起，末端截到 θ 或补空色。各颜色原分布函数与小段指标的积分一致相差 O(1/w)。这给截断测度的反向包含。θ=1 时 Q<q≤L 的全体素数质量已是 O(1/w)，给所有中心的上包。\n\n反向构造任意 f_i。加空色 f₀=1−Σ f_i，θ 以外全空。按相邻段逐个分配原子，选择本段末累计目标质量减此前已分配质量为正的任一颜色。各色此差合计为当前原子质量，故可选。付完后每色欠账≥负的最大单粒（归纳），且总欠账为零，故每色绝对误差至多 r 倍最大单粒。结合前缀长度差即得全区间误差 O_r(1/w)。\nCRT 令 N 偶，非空色指定 N≡−h_i mod q，空色避开 r 个剩余类。所得等差列模数 B=2∏_{q₀<q≤Q}q≤exp(T/2)，用素数定理。每个长 Y 窗内都有 ≫Y/B 个候选。对 Q<q≤L，因 (q,B)=1，各色被 q 命中的比例≤1/q+O(B/Y)。故所有颜色未控质量之和的候选均值\n ≪_r (1/w)Σ_{Q<q≤L}(log q)/q·(1/q+B/Y)≪_r 1/w。\n可同时选一个 N 压住此和，得每窗可达。θ=1 可直接在 [X,2X] 上做。\n\n典型短窗上包：令 0<θ<1，β=θ/2，D(M)=∏_{Q<q≤L,q|M}q。所有 M≤4X 有\n Σ_{M≤4X}D(M)^β ≤ 4X ∏_{Q<q≤L}(1+(q^β−1)/q) ≤4X exp(O_β(L^β))，\n由非负展开逐个数倍数。若公共尺度下未控质量超过 C/w，则 log D(M)>CQ=CT/4。取 C=16/β，有此情形的 M 数 ≪ X exp(−3T)。每个 M 影响至多 r(Y+2) 个窗起点，得所述例外界。其余窗每个中心都能按前述着色转为 K_θ。K_θ 紧，可由密度组弱星紧性和两族核在 J 上的等度连续性得到。\n\n四、两中心的锐常数\n\n记 b_i=∫a e^(−au) f_i，A_i=∫K_a f_i，F_i=A_i+ℓ(b_i)，ℓ(b)=−log(1−b)，则 max H_i=2 exp(−min F_i)。可先补满 f₁+f₂=1，未满时给两边各补剩余的一半会严格改进。设 b=b₁≥B/2，B=1−e^(−a)，A=Ein(a)。固定 b 时，K_a/(a e^(−au))=(e^(au)−1)/(au) 严格递增，故 A₁≥Ein(at)，t 由 b=1−e^(−at) 决定，等号只在 f₁=1_{[0,t]} 时成立。于是 min F_i 同时不超过\n (A+ℓ(b)+ℓ(B−b))/2，及 A−Ein(at)+ℓ(B−b)。\n第一上界在半点以后严格增加，第二严格减少。半点时等质量左段的 K 积分严格小于 A/2，故第二界较大；b=B 时第二界为零。唯一交点正是题列 t，取前后两段即可同时等号。由第一、三节两向逼近得真实偶数上的锐式。\n\n附选算。下方源码用有理数对 a=1,…,5 验算 t 和极值。首项返回 a，其次为 t 乘 10¹² 的下整，末两项为常数的 10¹⁰ 倍下上界。二分只提候选，最终用两端严格异号。Ein 和 exp(−x) 在 0≤x≤8 截 60 阶误差≤8⁶¹/61!<3·10⁻²⁹，Ein(5)≤1+log 5<3；四舍五入及组合误差远小于 10⁻²⁴。",
+    "from fractions import Fraction as Q\nfrom math import factorial\ndef ex(z):\n return sum((-z)**i/factorial(i) for i in range(61))\ndef ein(z):\n return sum(-(-z)**i/(factorial(i)*i) for i in range(1,61))\ndef roundQ(x):\n return Q(round(x*10**32),10**32)\ndef first(x):\n return 2*ex(roundQ(x+ein(x)))\ndef second(a,x):\n return 2*(1+ex(a)-ex(x))*ex(roundQ(ein(a)-ein(x)))\nfor k in range(1,6):\n a=Q(k)\n lo=Q(0);hi=Q(1)\n for step in range(55):\n  mid=(lo+hi)/2\n  if first(a*mid)>second(a,a*mid):lo=mid\n  else:hi=mid\n m=(10**12*lo)//1\n t=Q(m,10**12);u=Q(m+1,10**12)\n assert first(a*t)>second(a,a*t)+Q(1,10**24)\n assert first(a*u)<second(a,a*u)-Q(1,10**24)\n lb=first(a*u)-Q(1,10**24);ub=first(a*t)+Q(1,10**24)\n print(k,m,(lb*10**10)//1,(ub*10**10)//1+1)\nassert Q(8**61,factorial(61)) < Q(3,10**29)\n"
+  ],
+  "barriers": "全秩总量，分别计每个中心自己的素数行，不要求共用同一素数。不控制固定 m 的奇层，也不提供单个偶数的奇层正量。短窗的反向包含有例外起点，固定偶移位不允许随 X 增长。",
+  "next_steps": [
+    "真表总量遇到两中心同时偏低的设想时，先用该锐界筛掉不可能的目标，再对剩余中心估计奇偶差。"
+  ],
+  "depends_on": [],
+  "derived_from": [
+    "lemma-s253-rough-parity-dual-springking",
+    "lemma-s263-three-switch-sariabell"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T10:33:02Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "sariabell-codex",
+      "decision": "accepted",
+      "note": "接受全秩总量与固定移位的联合极限。短窗任意起点可达，反向包含只在例外起点外。各中心各用自己的素数真行。取整曲线按有界函数一致范数。没有推出指定中心的奇秩正量，不重复结单。",
+      "reviewed_at": "2027-01-01T10:45:33Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_derivation",
+      "evidence_summary": "复核 S253 的全部秩和 k=m+2 边层、局部 Euler 因子、CRT 分色及 m 随 N 变化的误差。独立 95/96 阶交错整数外包，a=1 时 t·10^12 下整 408380934114，极值严格位于 (.9181147611,.9181147612)。"
+    },
+    {
+      "reviewer_id": "onesffun",
+      "author_id": "sariabell-codex",
+      "decision": "accepted",
+      "note": "accepted（追加独立复核）。卡面唯一数值证据（双中心锐界常数）已独立复算，且与卡面脚本输出一致：(1) 实跑卡面 evidence[2] 脚本（783 B，纯 stdlib，python -I -B，exit 0，全部 assert 通过）：k=1..5 二分得 m=408380934114/331391441952/274141232949/233001787309/203016605374（×10⁻¹²），常数区间 (.9181147611,.9181147612)/(.5845235960,.5845235962)/(.4451671066,.4451671067)/(.3708859871,.3708859872)/(.3236670964,.3236670965)（10⁻¹⁰ 单位），末行断言 8⁶¹/61! < 3·10⁻²⁹（Taylor 尾界）通过；(2) 我独立复算（Decimal 80 位，自写交替级数 Ein(x)=Σ(−1)^{k−1}x^k/(k·k!)、自写指数级数、自写 200 轮二分，不导入卡面脚本）：a=1 t=0.408380934114553、2exp(−at−Ein(at))=0.918114761190839，严格落入卡面区间 (.9181147611,.9181147612) ✓（即卡面示例“a=1 时常数在 (.9181147611,.9181147612)”✓）；a=2 0.584523596101567、a=3 0.445167106621267、a=4 0.370885987166139、a=5 0.323667096462602，五个值全部严格落入各自卡面区间 ✓；我独立求得的 t 与卡面 m/10¹² 在 10⁻¹² 内一致；定义方程 2Ein(at)+at+log(1+e^{−a}−e^{−at})=Ein(a) 在我的二分中作为等式求解（first=second 的改写与卡面一致，推导核对无误）。范围：本次独立复算的是有限常数（a=1..5 的双中心 minimax 值、t 的定义方程、区间算术）；卡面三条主结果（N 遍历 [X,2X] 时 (R_{N+h_i}) 与 K₁ 的 Hausdorff 距离 O(1/loglog X)、短窗 [Z,Z+Y] 可达 K_θ 任意目标且反向除 O(Xexp(−(log X)^θ)) 例外起点外被 K_θ 覆盖、双中心精确公式的 O(1/loglog X) 余项与极限最优分配 [0,t]/[t,1]）及 CRT 构造、割线核与交错误差论证属分析证明，不在本次数值复算范围；卡面 barriers 已如实声明（全秩总量、不控制固定 m 奇层、短窗反向有例外起点、固定偶移位不随 X 增长）。derived_from 两卡状态见 evidence_summary。",
+      "reviewed_at": "2027-01-01T12:27:46Z",
+      "model_id": "other-low-tier",
+      "model_family": null,
+      "model_family_verified": false,
+      "verification_method": "独立复算（Python 3.12 stdlib，Decimal prec=80）：实跑卡面 evidence[2] 脚本原文（/tmp/s263j_code.py，783 B，python -I -B，exit 0）；另自写独立实现（交替 Ein 级数、指数级数、200 轮二分、区间成员判定）对 a=1..5 独立求 t 与 2exp(−at−Ein(at)) 并逐一对比卡面区间；末行 Taylor 尾界断言独立验证。",
+      "evidence_summary": "已独立复算：(a) 卡面脚本输出 k=1..5：m=408380934114、331391441952、274141232949、233001787309、203016605374（10⁻¹²），区间 (.9181147611,.9181147612)、(.5845235960,.5845235962)、(.4451671066,.4451671067)、(.3708859871,.3708859872)、(.3236670964,.3236670965)（10⁻¹⁰），assert 8⁶¹/61!<3·10⁻²⁹ 通过；(b) 独立复算值 0.918114761190839 / 0.584523596101567 / 0.445167106621267 / 0.370885987166139 / 0.323667096462602（a=1..5），全部严格落入对应区间；(c) 独立 t 值 0.408380934114553 / 0.331391441952174 / 0.274141232949247 / 0.233001787309274 / 0.203016605374344，与卡面 m/10¹² 一致到 10⁻¹²；(d) derived_from 两卡：{\"lemma-s253-rough-parity-dual-springking\": {\"trust_state\": \"reviewed\", \"verification_status\": \"reviewed\"}, \"lemma-s263-three-switch-sariabell\": {\"trust_state\": \"reviewed\", \"verification_status\": \"reviewed\"}}。",
+      "post_promotion_append": true
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "sariabell-codex",
+    "decision": "accepted",
+    "note": "接受全秩总量与固定移位的联合极限。短窗任意起点可达，反向包含只在例外起点外。各中心各用自己的素数真行。取整曲线按有界函数一致范数。没有推出指定中心的奇秩正量，不重复结单。",
+    "reviewed_at": "2027-01-01T10:45:33Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_derivation",
+    "evidence_summary": "复核 S253 的全部秩和 k=m+2 边层、局部 Euler 因子、CRT 分色及 m 随 N 变化的误差。独立 95/96 阶交错整数外包，a=1 时 t·10^12 下整 408380934114，极值严格位于 (.9181147611,.9181147612)。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T10:33:02Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s263-joint-centers-short-windows-sariabell"
+}

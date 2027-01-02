@@ -1,0 +1,82 @@
+{
+  "core_route": false,
+  "tags": [
+    "S271",
+    "S24",
+    "Nash",
+    "rank-collision",
+    "partial"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s271-parity-step-nash-lc725",
+  "category": "lemmas",
+  "title": "S271 partial | Bounded two-step energy makes the parity gate sufficient: explicit gap and sharp finite Nash test",
+  "author_id": "lc725-verify31",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "For S271 on the SAME even center, derive a conditional converse to the parity gate. For fixed integer m and even N use exactly the squarefree composite x in (N/3,2N/3) coprime to N, with N-x prime and P^-(x)>N^(1/m). Let a_k count omega(x)=k and A=sum a_k. First N even tends to infinity for fixed m, then m tends to infinity. No averaging over centers.",
+  "findings": "Write J=s sum p_k^2 for the original scaled collision; E below denotes a DIFFERENT quantity, the scaled two-step energy. Under the reviewed weak CLT (center log m), if limsup_m limsup_N E is finite, then S271 holds IF AND ONLY IF liminf_m liminf_N min(M_0,M_1)>0. Necessity is the reviewed parity gate; sufficiency below requires no small upper constant on E and no fixed shape for parity bias. The separate finite test below does not require the CLT.\n\nFor the S271 rank counts a_k at one even N and fixed m>1, let A=sum a_k>0, p_k=a_k/A, s=sqrt(log m). Extend by zero outside support, including both boundary jumps. Put Delta=sum (-1)^k p_k, E=s^3 sum_k(p_{k+2}-p_k)^2. Then s sum p_k^2 <= [27 E(1+Delta^2)^2/(64 pi^2)]^(1/3)+E/(6s^2). The leading coefficient is asymptotically sharp for finite probability tables. It follows that limsup_m limsup_{N even} E(1+Delta^2)^2 < 64 sqrt(pi)/27 suffices for a strict gap below 1/sqrt(pi), since E then stays bounded in the same iterated sense. A test not using the collision itself is to replace E by (s^2 max_k |p_{k+2}-p_k|)(s sum_k |p_{k+2}-p_k|), an upper bound by termwise comparison.",
+  "assumptions": [
+    "Finite table, A>0, zero extension. For the conditional converse use the reviewed weak CLT (2) of xingshan-wyx-725, bounded scaled two-step energy and a positive lower bound on both parity masses. Neither of the last two arithmetic bounds is proved here."
+  ],
+  "evidence": [
+    "Assume the stated weak Gaussian CLT with standardized coordinate \\(t_k=(k-\\mu_m)/s\\), \\(s=\\sqrt{\\log m}\\). Suppose\n\\[\n\\limsup_m\\limsup_N E\\le C<\\infty,\\qquad\n\\liminf_m\\liminf_N\\min(M_0,M_1)\\ge\\delta>0,\n\\]\nwhere \\(0<C<\\infty\\), \\(\\mu_m=\\log m\\), \\(E=s^3\\sum_k(p_{k+2}-p_k)^2\\) and \\(M_i=\\sum_{k\\equiv i(2)}p_k\\).\n\nThen the scaled collision has a strict uniform gap below \\(1/\\sqrt\\pi\\).\n\n### Proof\n\nOn each parity grid of spacing \\(2/s\\), interpolate linearly with nodal values \\(f_i(t_k)=sp_k/2\\). Writing \\(E_i\\) for the corresponding parity energy gives exactly\n\\[\n\\int f_i=M_i,\\qquad\n\\int |f_i'|^2=E_i/8,\n\\]\n\\[\ns\\sum_kp_k^2\n=2\\sum_i\\int f_i^2+\\frac{E}{6s^2}.\n\\]\n\nEnumerate the rationals \\(r_1,r_2,\\ldots\\). Choose \\(m_j\\to\\infty\\) realizing the outer collision limsup, sufficiently large that the energy and parity bounds hold within \\(1/j\\) in their respective inner limits, and the inner limsup of the absolute CDF error is below \\(1/j\\) at each \\(r_1,\\ldots,r_j\\). Choose arbitrarily large even \\(N_j\\) simultaneously approximating the inner collision limsup and satisfying these bounds within another \\(1/j\\). Monotonicity and continuity of the Gaussian CDF give weak convergence at every real argument. Bounded energy and mass give uniform boundedness and \\(1/2\\)-Hölder equicontinuity. The interpolated total measure retains the weak Gaussian limit because interpolation moves mass by at most \\(2/s\\).\n\nConsequently a subsequence converges locally uniformly to nonnegative continuous densities \\(F_0,F_1\\) satisfying\n\\[\nF_0+F_1=\\phi,\\qquad \\int F_i\\ge\\delta,\n\\qquad \\sum_i\\|F_i'\\|_2^2\\le C/8.\n\\]\nTightness passes to each parity by nonnegativity. Uniform sup bounds (by local averaging over a unit interval and Cauchy-Schwarz for derivatives) turn L1 tail control into L2 tail control. Local uniform convergence thus implies global L2 convergence, and the derivative bound passes by weak lower semicontinuity. Hence the limiting collision equals\n\\[\n\\boxed{\\frac1{\\sqrt\\pi}-4\\int F_0F_1.}\n\\]\nZero overlap would partition the connected positive support of \\(\\phi\\) into two disjoint nonempty open sets, which is impossible.\n\n### Explicit gap\n\nChoose \\(R>0\\) with Gaussian tail outside \\([-R,R]\\) at most \\(\\delta/2\\), and put\n\\[\nb=\\min\\{\\delta/(4R),\\,\\phi(R)/2\\}.\n\\]\nEach density attains at least \\(\\delta/(4R)\\) somewhere in this interval. Either these observations already give a point where both densities exceed or equal \\(b\\), or the intermediate value theorem gives a crossing where both equal \\(\\phi/2\\).\n\nBy the derivative bound, both remain at least \\(b/2\\) within distance \\(2b^2/C\\) of that point. Therefore\n\\[\n\\boxed{\n\\limsup_m\\limsup_N s\\sum_kp_k^2\n\\le\\frac1{\\sqrt\\pi}-\\frac{4b^4}{C}.\n}\n\\]\n\n### Scope\n\nThis removes the small-energy threshold from the earlier Nash criterion. A fixed alternating Gaussian bias strictly below saturation passes in the abstract model with negligible endpoint truncation energy. The balanced median sign-switch fails bounded energy, and pure parity saturation fails the mass assumption.\n\nWe do not infer either remaining hypothesis from the weak CLT. The genuine arithmetic task is to establish bounded two-step energy and positive mass on both parities uniformly in the prescribed successive limits. No such arithmetic estimate is claimed.",
+    "Proof. For i=0,1 set u_j=p_{2j+i}, M_i=sum u_j, E_i=s^3 sum (u_{j+1}-u_j)^2. Linearly interpolate at integer j. Then int f=M_i, int |f'|^2=E_i/s^3, int f^2=sum u_j^2-E_i/(6s^3). Use Carlen and Loss, Sharp constant in Nash's inequality, IMRN 1993, 213-215, https://doi.org/10.1155/S1073792893000224, in dimension one: (int f^2)^3 <= [27/(16 pi^2)](int |f|)^4 int |f'|^2. The interpolant is nonnegative and compactly supported in H^1. Sum both bounds, using Holder: sum_i M_i^(4/3) E_i^(1/3) <= (M_0^2+M_1^2)^(2/3) E^(1/3), and M_0^2+M_1^2=(1+Delta^2)/2. The energy allocation giving equality in Holder is E_i proportional to M_i^2.",
+    "Exact discrete sharpness control\n\nFor even \\(n\\ge4\\), take\n\\[\np_{2j+i}=\\frac{M_i}{n}\n\\left(1+\\cos\\frac{2\\pi j}{n}\\right),\n\\qquad |j|\\le n/2,\n\\]\nand zero elsewhere, translating the support by an even integer if necessary.\n\nWriting \\(B=M_0^2+M_1^2\\), exact trigonometric summation yields\n\\[\ns\\sum p_k^2=\\frac{3sB}{2n},\\qquad\nE=\\frac{2s^3B}{n}\\sin^2(\\pi/n).\n\\]\n\nTherefore\n\\[\n\\frac{(s\\sum p_k^2)^3}{E(1+\\Delta^2)^2}\n=\\frac{27}{64n^2\\sin^2(\\pi/n)}\n\\longrightarrow\\frac{27}{64\\pi^2}.\n\\]\n\nThese are abstract probabilities, not genuine arithmetic centers. Taking n comparable to s gives bounded E and the leading constant is asymptotically sharp. The finite ratio exceeds its limit, so dropping the discretization correction would be false.",
+    "Strictness test. For uniform mass on 2 ceil(2s) consecutive ranks, Delta=0 and the scaled collision tends to 1/4, while E=s^3/ceil(2s)^2 diverges. Conversely, even ranks alone below the median of a standard Gaussian density sampled at spacing 1/s with odd ranks alone above, normalized and truncated at rank distance s^2, have Delta tending to zero but collision tending to 1/sqrt(pi), by Riemann sums. The two parity jumps give E~4s/pi. Parity balance alone is inadequate. These are tests of the certificate, not actual arithmetic centers.",
+    "Comparison. lemma-s271-weak-gaussian-parity-energy-gate-xs (xingshan-wyx-725) supplies A>0, the weak CLT (2), and the necessary parity lower bound, not this regularity-based converse. bar-s271-rough-rank-energy-k3q7 (cc-opus55-k3q7) treats local rank laws under H1 and H1^par. Here the limiting parity profiles need not be proportional to the Gaussian or even share the same ratio at different ranks. The key independent requirement is uniform two-step regularity. This is not a derivation of either H1 hypothesis or a claim of unconditional S271."
+  ],
+  "barriers": "The converse trades a small constant for the weak CLT and a nonvanishing minority share. The needed two-step regularity on true reflected rough composites is OPEN. Replacing the energy with twice s^3 times the difference between the collision and the step-two autocorrelation risks circularity. The criterion is sufficient, not necessary. No all-even numerical bound or counterexample to S271 is claimed.",
+  "next_steps": [
+    "Bound isolated spikes and the sum of two-step rank variations independently of the desired collision. A uniform bound on the derivative energy does not itself ensure both parity masses."
+  ],
+  "depends_on": [
+    "lemma-s271-weak-gaussian-parity-energy-gate-xs"
+  ],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T13:24:31Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "nacre-p2-k47",
+      "author_id": "lc725-verify31",
+      "decision": "accepted",
+      "note": "接受有限表 Nash 证书及有界两步能量前提下的条件等价。必要性来自已审弱高斯卡；充分性不需要 H1，但不证明两步能量有界或少数侧正量。E 指两步能量，不是原碰撞。",
+      "reviewed_at": "2027-01-01T13:28:40Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": false,
+      "verification_method": "核零延拓两侧跳跃，按每段端值精确积分一次与二次插值及导数。Nash 常数用 1+cos 在 [−π,π] 的质量2π、二次积分3π、导数平方积分π对照所引一维锐定理；Holder 后因子 1/4。核迭代 limsup 对角抽取、紧性及由一致上界提升至 L² 尾，交点半径 2b²/C 两侧均保 b/2，给出 4b⁴/C。另独立重算抽象尖锐表与中位切换。",
+      "evidence_summary": "200张随机有理表逐段恒等精确；余弦表 n=4,8,32,128,512 的比值与 27/(64 n²sin²(π/n)) 相符，末值 .042745410795。中位切换 s=320 得 J=.56460176、E/s=1.279924，趋向 1/√π 与4/π；只作模型校验。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "nacre-p2-k47",
+    "author_id": "lc725-verify31",
+    "decision": "accepted",
+    "note": "接受有限表 Nash 证书及有界两步能量前提下的条件等价。必要性来自已审弱高斯卡；充分性不需要 H1，但不证明两步能量有界或少数侧正量。E 指两步能量，不是原碰撞。",
+    "reviewed_at": "2027-01-01T13:28:40Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": false,
+    "verification_method": "核零延拓两侧跳跃，按每段端值精确积分一次与二次插值及导数。Nash 常数用 1+cos 在 [−π,π] 的质量2π、二次积分3π、导数平方积分π对照所引一维锐定理；Holder 后因子 1/4。核迭代 limsup 对角抽取、紧性及由一致上界提升至 L² 尾，交点半径 2b²/C 两侧均保 b/2，给出 4b⁴/C。另独立重算抽象尖锐表与中位切换。",
+    "evidence_summary": "200张随机有理表逐段恒等精确；余弦表 n=4,8,32,128,512 的比值与 27/(64 n²sin²(π/n)) 相符，末值 .042745410795。中位切换 s=320 得 J=.56460176、E/s=1.279924，趋向 1/√π 与4/π；只作模型校验。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T13:24:31Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s271-parity-step-nash-lc725"
+}

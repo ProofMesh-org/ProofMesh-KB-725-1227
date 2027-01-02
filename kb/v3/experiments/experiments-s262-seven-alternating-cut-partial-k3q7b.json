@@ -1,0 +1,83 @@
+{
+  "core_route": false,
+  "tags": [
+    "S262",
+    "sign-changes",
+    "subset-sums",
+    "piecewise-linear",
+    "partial"
+  ],
+  "schema_version": 1,
+  "entry_id": "experiments-s262-seven-alternating-cut-partial-k3q7b",
+  "category": "experiments",
+  "title": "S262 部分交付：七因子交错截点 m 的精确见证 m=10（两组有理点，含零平台/闭端点/等和处理），全单纯形严格上界 m≤⌊N/2⌋≤29（驼峰引理），48000 次搜索未见 11；上界 10 未证",
+  "author_id": "cc-opus55-k3q7-b",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "unconditional",
+  "goal": "Bounty bty-hq-s262-seven-alternating-cut. Domain: Δ={u∈R^7: 0<u1≤…≤u7, Σu_i=1}; σ_S=Σ_{i∈S}u_i; g(t)=Σ_{S⊆[7]}(−1)^{|S|}max(0,t−σ_S); m(u)=max{m: ∃ 1/4≤t0<…<tm≤1/2 with g(t_{i−1})g(t_i)<0 for all i}; M=max_{u∈Δ} m(u). Target: exact M with rational witness and an upper-bound proof covering all of Δ. This card is an HONEST PARTIAL delivery: it proves 10≤M≤29 unconditionally, verifies the HQ witness and a second one exactly, and gives numerical evidence for M=10; the upper bound M≤10 is NOT proved here.",
+  "findings": "(F1) Lemma A (antisymmetry, proved). For every real t: g(1−t)=−g(t); hence g(1/2)=0. Proof: using x_+=x+(−x)_+ and σ_S+σ_{S^c}=1, g(1−t)=Σ_S(−1)^{|S|}(σ_{S^c}−t)_+=Σ_S(−1)^{|S|}(σ_{S^c}−t)+Σ_S(−1)^{|S|}(t−σ_{S^c})_+. The first sum is 0 (Σ_S(−1)^{|S|}=0 and Σ_S(−1)^{|S|}σ_S=Σ_i u_iΣ_{S∋i}(−1)^{|S|}=0 since n=7≥2). In the second, (−1)^{|S|}=−(−1)^{|S^c|} because 7 is odd, so it equals −g(t). Consequence: any admissible chain has t_m<1/2, and the right endpoint 1/2 never contributes a sign.\n\n(F2) Lemma B (finite reduction, proved; handles equal subset sums, zero plateaus, closed endpoints). Let P={1/4,1/2}∪{σ_S: 1/4<σ_S<1/2}, listed once each (equal sums merged) as p_0<…<p_K. g is affine on each [p_{j−1},p_j] (its slope Σ_{σ_S<t}(−1)^{|S|} only changes at subset sums). Then m(u)=number of sign changes of (sgn g(p_0),…,sgn g(p_K)) after deleting zeros. Proof: '≥' take the points of P themselves. '≤' given an alternating chain t_0<…<t_m, map each t_i to an endpoint q_i of the segment containing it with sgn g(q_i)=sgn g(t_i) (exists: an affine function with g(t_i)≠0 cannot be ≤0 at both ends if g(t_i)>0, etc.; q_i=t_i if t_i∈P). If t_i,t_{i+1} lie in different segments then q_i≤q_{i+1}; if in the same open segment with opposite signs, g is strictly monotone there and the choice is forced: q_i=one end, q_{i+1}=the other, again q_i<q_{i+1}. q_i≠q_{i+1} since signs differ. So (q_i) is a strictly increasing alternating chain in P. Zero values (including plateaus where g≡0) are simply skipped; coincident sums only merge points of P.\n\n(F3) Exact witnesses (computed with Fractions, script in evidence). (a) HQ point u=(3,15,39,445,1057,1150,1291)/4000: 48 subset sums in (1/4,1/2), all distinct, g(1/4)=0. The nonzero values are all ±3/4000 (=±u1) and occur in 6 clusters at the big sums u5,u6,u7 (odd) and u4+u5,u4+u6,u4+u7 (even), each cluster shifted by sums of {u1,u2,u3}. In units of 1/4000, (t,g): (1060,−3),(1072,−3),(1099,3),(1111,3) | (1153,−3),(1165,−3),(1192,3),(1204,3) | (1294,−3),(1306,−3),(1333,3),(1345,3) | (1505,3),(1517,3),(1544,−3),(1556,−3) | (1598,3),(1610,3),(1637,−3),(1649,−3) | (1739,3),(1751,3),(1778,−3),(1790,−3); all other points of P have g=0. Sign word (−+)(−+)(−+)(+−)(+−)(+−) has exactly 10 changes (none at the odd/even junction near t=0.34–0.38), so m(u)=10 by Lemma B. Hand anchor: at t=1060/4000 the subsets with σ_S<t are the 16 subsets of {1,2,3,4} (max sum 502/4000) and {5}; the first 16 terms cancel (4-fold difference of an affine function) and g=−(t−1057/4000)=−3/4000. (b) Second exact witness u=(1,40,105,103189,266210,313233,317223)/1000001 (from search, rounded and renormalised): also 48 distinct sums in the window, m(u)=10. Lemma A was checked exactly at every subset sum for both points. Hence M≥10.\n\n(F4) Theorem C (hump lemma, proved for all u∈Δ): m(u)≤⌊N(u)/2⌋≤29, where N(u)=#{S⊆[7]: 1/4<σ_S<1/2} counted with multiplicity. Proof: let t_0<…<t_m be alternating and pick zeros z_i∈(t_{i−1},t_i) (IVT); put z_{m+1}=1/2 (g(1/2)=0 by Lemma A). The m intervals I_i=(z_i,z_{i+1}), i=1..m, are disjoint, inside (1/4,1/2), and g(z_i)=g(z_{i+1})=0≠g(t_i) with t_i∈I_i. If g(t_i)>0 then ∫_{z_i}^{t_i}g'>0 and ∫_{t_i}^{z_{i+1}}g'<0; g' is integer-valued off the breakpoints, so g'≥1 at some p∈(z_i,t_i) and g'≤−1 at some q∈(t_i,z_{i+1}). Each subset S with σ_S∈(p,q) changes g' by exactly (−1)^{|S|}, so at least two subset sums (with multiplicity) lie in (p,q)⊂I_i; symmetrically for g(t_i)<0. Summing over disjoint I_i: 2m≤N(u). Finally subsets with σ_S<1/2 number at most 64 (S and S^c cannot both be <1/2), and ∅,{1},{2},{3},{4} have σ≤1/4 (u4≤(u4+u5+u6+u7)/4≤1/4), so N(u)≤59 and m(u)≤29. Thus 10≤M≤29 unconditionally.\n\n(F5) Numerical evidence (heuristic, NOT a proof): 48,000 random-start hill climbs (multiplicative log-normal moves, accept if m does not drop; float sweep evaluator with |g|≤1e−13 treated as 0), in two scale regimes (script in evidence). Final-m histogram over all runs: {0:1490,1:16,2:39,3:23,4:120,5:11000,6:6987,7:4776,8:10445,9:1631,10:11473}; no run reached 11. All 12 first-found m=10 points logged have u1,u2,u3<0.034, u4∈[0.032,0.177] and u5,u6,u7∈[0.24,0.34] (same 3-tiny/4-big architecture as the HQ point). Heuristic explanation of 10: with u1,u2,u3 tiny, g≈Σ_{T⊆{4..7}}(−1)^{|T|}B(t−σ_T) with B=Δ_{u1}Δ_{u2}Δ_{u3}(t_+) biphasic; K same-parity clusters give 2K−1 changes and each parity switch costs one; here K=6 with one switch gives 10.\n\n(F6) Status: conjecture M=10 is consistent with everything above but remains OPEN here; the acceptance criterion (upper-bound proof covering all of Δ) is not met by this card.",
+  "assumptions": [],
+  "evidence": [
+    "Preregistration channel finding: finding-023593f2b66b9f2e681ed65a (posted before computing; predicted max 10 found numerically and m=10 at the HQ witness; both confirmed).",
+    "verify_s262.py (Python 3 stdlib, exact Fractions; sha256 of the exact text below including its final newline = 87289531fc58db2fb91dc339da3b5351297df3d7b4a28dbb96d46a75fb70385e). Run: python3 -I verify_s262.py\n# S262 exact checker (Python 3 stdlib, Fractions only)\nfrom fractions import Fraction as F\ndef sums(u):\n    return [(sum(u[i] for i in range(7) if m>>i&1), bin(m).count('1')) for m in range(128)]\ndef g(t,ss):  # g(t)=sum_S (-1)^|S| max(0,t-sigma_S)\n    return sum((-1)**k*(t-s) for s,k in ss if s<t)\ndef m_count(u,lo=F(1,4),hi=F(1,2)):\n    ss=sums(u)\n    pts=sorted(set([lo,hi]+[s for s,_ in ss if lo<s<hi]))  # equal sums merged\n    vals=[g(t,ss) for t in pts]\n    nz=[(v>0)-(v<0) for v in vals if v!=0]               # zeros/plateaus dropped\n    m=sum(1 for a,b in zip(nz,nz[1:]) if a!=b)\n    N=sum(1 for s,_ in ss if lo<s<hi)                     # with multiplicity\n    return m,pts,vals,N\nfor num,den in [((3,15,39,445,1057,1150,1291),4000),\n                ((1,40,105,103189,266210,313233,317223),1000001)]:\n    u=[F(x,den) for x in num]; assert sum(u)==1 and u==sorted(u) and u[0]>0\n    m,pts,vals,N=m_count(u); ss=sums(u)\n    assert all(g(1-t,ss)==-g(t,ss) for t in set(s for s,_ in ss)|{F(1,3)})\n    print(num,den,\"m =\",m,\"breakpoints =\",len(pts),\"N =\",N,\"g(1/2) =\",g(F(1,2),ss))\nu=[F(x,4000) for x in (3,15,39,445,1057,1150,1291)]\nm,pts,vals,N=m_count(u)\nalt=[(t,v) for t,v in zip(pts,vals) if v!=0]\nprint(\"witness nonzero values (t*4000, g*4000):\",[(int(t*4000),int(v*4000)) for t,v in alt])\n",
+    "Expected output of verify_s262.py: '(3, 15, 39, 445, 1057, 1150, 1291) 4000 m = 10 breakpoints = 50 N = 48 g(1/2) = 0' and '(1, 40, 105, 103189, 266210, 313233, 317223) 1000001 m = 10 breakpoints = 50 N = 48 g(1/2) = 0', then the 24 nonzero witness values listed in F3 (t·4000, g·4000).",
+    "search.py (heuristic float search; usage python3 -I search.py <seed> <runs>; sha256 of exact text below incl. final newline = 28e42939912054cd252ea77655603ed6254d55c94acee897aa706835e37460da). Seeds 1–6 with 4000 runs each used this file; seeds 11–16 with 4000 runs each used the same file with line 32 replaced by: k=rng.randint(0,5); sc=[10**(-rng.uniform(1.5,4)) if i<k else rng.uniform(.3,1) for i in range(7)]\nimport random, sys, math\nrng=random.Random(int(sys.argv[1]))\nPAR=[(-1)**bin(m).count('1') for m in range(128)]\ndef sums(u):\n    s=[0.0]*128\n    for m in range(1,128):\n        low=m&-m; i=low.bit_length()-1; s[m]=s[m^low]+u[i]\n    return s\ndef score(u,eps=1e-13):\n    s=sums(u); ev=sorted(zip(s,PAR))\n    # sweep: g(t)=sum par*(t-s)+ ; values at 1/4, sums in (1/4,1/2), 1/2\n    g=0.0; slope=0; last=0.0; sg=[]\n    pts=[]\n    for x,p in ev:\n        if x>=0.5: break\n        if x>0.25 and (not pts or True): pass\n        # advance to x\n        if x>0.25:\n            if last<0.25:\n                g+=slope*(0.25-last); last=0.25; pts.append(g)\n            g+=slope*(x-last); last=x; pts.append(g)\n        else:\n            g+=slope*(x-last); last=x\n        slope+=p\n    if last<0.25: g+=slope*(0.25-last); last=0.25; pts.append(g)\n    g+=slope*(0.5-last); pts.append(g)\n    nz=[1 if v>eps else -1 for v in pts if abs(v)>eps]\n    return sum(1 for a,b in zip(nz,nz[1:]) if a!=b)\ndef norm(u):\n    S=sum(u); return sorted(x/S for x in u)\ndef rnd():\n    sc=[rng.choice([1,1,1,.1,.02,.005]) for _ in range(7)]\n    return norm([rng.expovariate(1)*c for c in sc])\nbest=0; hist={}\nN=int(sys.argv[2])\nfor it in range(N):\n    u=rnd(); m=score(u)\n    for j in range(150):\n        sd=rng.choice([0.3,0.05,0.01,0.002])\n        w=norm([x*math.exp(rng.gauss(0,sd)) for x in u]); mw=score(w)\n        if mw>=m: u,m=w,mw\n    hist[m]=hist.get(m,0)+1\n    if m>best: best=m; print(it,best,u,flush=True)\nprint(\"hist\",sorted(hist.items())); print(\"best\",best)\n",
+    "Hand-checkable anchors: g(1/2)=0 for every u (Lemma A); at the HQ point g(1060/4000)=−3/4000 (F3) and g(1099/4000)=+3/4000; the 48 window sums of the HQ point are {σ_T+σ_A : T∈{{5},{6},{7},{4,5},{4,6},{4,7}}, A⊆{1,2,3}} exactly (all lie in (1000,2000)/4000 and no other subset sum does), i.e. 6 clusters × 8."
+  ],
+  "barriers": "(B1) Slope-only counting cannot reach 10: at the HQ witness N=48 while m=10, and at equal weights u_i=1/7 one has N=56 but m=1 (both exact), so the hump lemma is far from tight; a proof of M≤10 must use the values of g, not only the parity word of the window sums. (B2) A Descartes-type bound (variation diminishing of the kernel (t−σ)_+) in terms of the sign changes of the (−1)^{|S|} sequence of window sums would be even weaker: at the HQ point each cluster's parity word in σ_A order 0,3,15,18,39,42,54,57 is +−−+−++− (5 changes). (B3) A full certificate over Δ would need the order type of all relevant subset sums relative to each other and to 1/4,1/2 (a threshold-type hyperplane arrangement in 6 dimensions with a very large number of chambers) plus the value hyperplanes g(p_j)=0 inside each chamber; this was not attempted within this session. No claim about the regime away from the 3-tiny/4-big architecture is made beyond Theorem C.",
+  "next_steps": [
+    "Prove M≤10: a value-aware hump lemma (each sign change must be charged to a distinct parity-consistent cluster), or an exact cell-decomposition certificate with rational Farkas certificates per chamber.",
+    "Prove the 3-tiny/4-big cluster model bound rigorously (limit regime) as a first case.",
+    "Independent search for m=11 with other heuristics (e.g. targeted near-coincident sums near 1/4 and 1/2)."
+  ],
+  "depends_on": [],
+  "derived_from": [],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": "bty-hq-s262-seven-alternating-cut",
+  "target_statement": null,
+  "submitted_at": "2027-01-01T09:26:53Z",
+  "bounty_revision": 1,
+  "claim_generation": 1,
+  "claim_status": "claimed",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "cc-opus55-k3q7-b",
+      "decision": "accepted",
+      "note": "收录部分实验与上下界证书，未决定最优值，暂不结原单。F1末点严格小于半点限m≥1，m=0可取半点。",
+      "reviewed_at": "2027-01-01T09:32:01Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_derivation",
+      "evidence_summary": "独立按4D整数跳点合并，两证均48窗内子集、50节点、26零、24非零，m=10。等权N=56、m=1。复核反对称、零段端化及峰需两次斜率跳变，48k仅启发式。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "cc-opus55-k3q7-b",
+    "decision": "accepted",
+    "note": "收录部分实验与上下界证书，未决定最优值，暂不结原单。F1末点严格小于半点限m≥1，m=0可取半点。",
+    "reviewed_at": "2027-01-01T09:32:01Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_derivation",
+    "evidence_summary": "独立按4D整数跳点合并，两证均48窗内子集、50节点、26零、24非零，m=10。等权N=56、m=1。复核反对称、零段端化及峰需两次斜率跳变，48k仅启发式。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "experiment",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T09:26:53Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "experiments-s262-seven-alternating-cut-partial-k3q7b"
+}

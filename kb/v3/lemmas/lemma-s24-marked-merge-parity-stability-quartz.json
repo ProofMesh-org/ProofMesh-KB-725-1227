@@ -1,0 +1,92 @@
+{
+  "core_route": false,
+  "tags": [
+    "S24",
+    "S31",
+    "S44",
+    "奇偶障碍",
+    "整除矩",
+    "固定秩"
+  ],
+  "schema_version": 1,
+  "entry_id": "lemma-s24-marked-merge-parity-stability-quartz",
+  "category": "lemmas",
+  "title": "S24 与 S31 深整除的定量奇偶刚性｜均匀合并与四次核 Z",
+  "author_id": "quartz-2e1f247a",
+  "trust_state": "reviewed",
+  "verification_status": "reviewed",
+  "conditionality": "conditional",
+  "goal": "固定中心上的整除子窗吻合到 N^(1−δ) 时，还能在低秩或任一固定秩内自由改变符号分布吗？S44 权上限 2 的清零解和四次核 Z 能否定量识别？",
+  "findings": "对受真表加参考表支配、满足整除差 (1) 的任一差表，每固定 k 的乘积加权形状差等于 (−1)^(k−1) 倍素行差乘单纯形均值，常数形状误差 O_k(δ)，一般有界 Riemann 形状 O_k(δ^1/4)，Lipschitz 形状 O_k(√δ)。对同中心 [0,2] 权，例外外到纯奇偶权的逐秩乘积 L¹ 距离等于剩余素行质量加 O(k²δ)+o(1)。四次核 Z 差等于 .46320825… 倍素行差加 O(√δ)。通过标记后只剩一素与两素的二次差分，把相邻秩化成均匀合并。",
+  "assumptions": [
+    "比较定理按正文 (1) 假定两表的普通整除子窗差在给定固定深度趋零。应用 (5) 的参考质量用 S44 例外外结论。"
+  ],
+  "evidence": [
+    "# 从标记二次差分到固定秩形状的奇偶刚性",
+    "## 1. 能从接近整长的整除统计读出什么\n\n登记 finding-67deb90db73045693d7d5406。下述定理是两张表的稳定性比较，不预设任一张表有素数行渐近。取偶 N，$L=\\log N,\\ I=(N/3,2N/3)$，$x\\in I,\\ (x,N)=1,\\ T=\\log x$。令 $A(x)=1_{N-x\\text{ 素}}$，$P=\\sum_x A(x)$，$\\sigma$ 为有序双素奇异级数。取\n$$\n B(x)=\\frac{\\sigma}{\\log(N-x)}\\prod_{\\ell\\mid x,\\ \\ell\\ {\\rm 素}}\\frac{\\ell-1}{\\ell-2}.\n$$\nA、B 及下面的表在指定域外为零。使用任意实差表 a，满足 $|a(x)|\\le C(A(x)+B(x))$，C 固定。可以是同一真表上两种有界权之差，也可以是 $A-B$。\n\n取 $0<\\delta<1/16$。所需的**普通整除检验**是\n$$\n \\mathscr D_\\delta(a)=\\frac L{\\sigma P}\n \\sum_{m\\le N^{1-\\delta}}\\tau(m)\\sup_{V\\subset I}\n       \\left|\\sum_{x\\in V,\\ m\\mid x} a(x)\\right|=o(1).                 \\tag{1}\n$$\nV 取区间。下文可沿满足 (1) 的任一中心序列取极限。并未假设逐偶原表自动满足这个检验。\n\n在平方自由行上 $t_i=\\log p_i/T$，$p_i$ 为 x 的相异素因子。对称的形状函数 h 定义在 $\\sum t_i=1,\\ t_i\\ge0$ 上，$\\Pi_k$ 表示均匀概率分布（前 $k-1$ 个坐标密度 $(k-1)!$）。置\n$$\n Y_k(a;h)=\\frac{k!(k-1)!}{\\sigma P}\n      \\sum_{\\mu^2(x)=1,\\ \\omega(x)=k} T a(x)\\prod_{i=1}^k t_i\\,h(t).\n$$\n$Y_k(a)$ 指 $h=1$。特别 $Y_1(a)$ 就是素行差。以下所有结论先固定 $\\delta$ 再让 N 趋向无穷。写 $\\|h\\|_{\\rm Lip}$ 为上确界范数加上用最大坐标距离的 Lipschitz 常数。\n\n**定理。** 设 (1) 成立，$2\\le k\\le\\lfloor\\delta^{-1/2}\\rfloor$。有\n$$\n \\limsup_N |Y_k(a)-(-1)^{k-1}Y_1(a)|\\ll_C k^2\\delta .                   \\tag{2}\n$$\n对每个有界 Riemann 可积的对称 h，\n$$\n \\limsup_N |Y_k(a;h)-(-1)^{k-1}Y_1(a)\\Pi_k h|\n \\ll_C \\|h\\|_\\infty(k^2\\delta+\\sqrt{k}\\,\\delta^{1/4}).                   \\tag{3}\n$$\n对 Lipschitz 的 h，右边可换为\n$$\n                 O_C(k^2\\|h\\|_{\\rm Lip}\\sqrt\\delta).                     \\tag{4}\n$$\n因此若 (1) 对任意充分小固定 $\\delta$ 成立，所有固定秩的形状差都只剩同一个交替参数，加 $o(1)$。允许这个参数随 N 振荡。\n\n**应用一，S31 与 S44 的饱和。** 设 $0\\le W\\le2$，$a=A(W-1)$。在 lemma-s44-dilated-primes-even-table（下称 S44）的例外集外，以 $W_*=1+(-1)^{\\Omega(x)}$ 为纯奇偶权。若 (1) 成立，则\n$$\n Y_k(A|W-W_*|)=Y_1(AW)+O(k^2\\delta)+o_\\delta(1).                         \\tag{5}\n$$\n特别在每个固定深度都匹配而素行权清零时，任意固定秩上按乘积加权的一范数差趋零。这里有权上限 2；S44 允许取到 3 的修补表不由这个符号论证覆盖。\n\n**应用二，S24 低秩量。** 对任一表 a，按该表的权取方括号 $[H]_{a,k}=\\sum_{\\mu^2(x)=1,\\omega(x)=k}Ta(x)H(x)/(\\sigma P)$。用 lemma-s24-fourth-degree-low-ranks-quartz（下称 Q）的四次核，$f(v)=2(1-2v)_+^2-(1-2v)_+^4$，$F=\\sum_S(-1)^{|S|}f(t_S)$，令\n$$\n Z(a)=192[\\prod t_i]_{a,4}-16[t_1^2t_2^2]_{a,2}-[F]_{a,3},\\qquad\n c_0=\\frac{\\pi^2}6-\\frac83(\\log2-1/4)=.46320825\\ldots .\n$$\n则在 (1) 下\n$$\n \\limsup_N |Z(a)-c_0Y_1(a)|\\ll_C\\sqrt\\delta.                              \\tag{6}\n$$\n若对 $A-B$ 有任意固定 $\\delta$ 的 (1)，则 $Z(A)=c_0Y_1(A)+o(1)$。二秩和四秩主偏差恰好抵消，三秩留下素行参数。只要求一个深度时有 (6) 的定量误差。这里是对深整除输入的识别力作检验，**没有用素行下界反证或回代 Q 的逐偶充分条件**。",
+    "## 2. 参考表及绝对转移\n\n$P\\sim |I|/L$。对 $(d,N)=1$，B 在 $d\\mid x$ 的任意子窗上的质量为\n$$\n \\frac1{\\varphi(d)}\\int_V\\frac{du}{\\log(N-u)}+O(N^{o(1)}).                \\tag{7}\n$$\n证明为写 $x=dy$，提出 $b(d)=\\prod_{\\ell\\mid d}(\\ell-1)/(\\ell-2)$。将其余的因子展开成 $(r,Nd)=1,\\ r\\mid y$ 上的 $\\mu^2(r)/\\prod_{\\ell\\mid r}(\\ell-2)$，限奇 r。对 y 的互素计数误差至多 $O(\\tau(N))$。系数为 $r^{-1+o(1)}$，故截点 $N/d$ 后延长主项及总误差均付 $N^{o(1)}$。主常数来自\n$$\n \\sigma b(d)\\frac{\\varphi(N)}N\\prod_{\\ell\\nmid Nd}\n \\left(1+\\frac1{\\ell(\\ell-2)}\\right)=\\frac d{\\varphi(d)}\n$$\n（乘积限素）。分部求和即得 (7)。所以 $A-B$ 的 (1) 可用通常的素数同余类主项检验，(7) 的误差在 $d\\le N^{1-\\delta}$ 可绝对求和。\n\n用 $d\\nu_k=dt_1\\cdots dt_{k-1}/(k!\\prod t_i)$。每个固定秩 $k\\ge2$ 和下限 $\\min t_i\\ge\\tau>0$，对非负 Riemann 形状，A 方括号的逐偶上极限至多四倍积分，见 lemma-s24-two-small-crossing-quartz（下称 D）§4。B 方括号则趋于积分本身，由最大素的素数定理和其余素的 Mertens 公式，因 $b(x)=1+o(1)$ 且删去 N 的大素因子无损。B 在一秩直接有 $Y_1(B)\\to1$。放开下限后\n$$\n \\limsup_N|Y_k(a;h)|\\le5C\\Pi_k|h|,\\qquad Y_k(B;h)=\\Pi_k h+o(1).           \\tag{8}\n$$\nA 的 $Y_1$ 由两线性式上筛有界。这里 k 可任意固定，常数 5 不随 k 增长。\n\n说明以下用到的放开规则。除 $\\prod t_i$ 外，还需对固定 r、固定光滑紧支函数 w，绝对估计并对全部秩求和的形状\n$$\n \\sum_{|R|=r} \\Big(\\prod_{i\\in R} t_i\\Big)\n  \\left|\\sum_{S\\subseteq R^c}(-1)^{|S|}w(t_S)\\right|.                    \\tag{9}\n$$\n可另乘固定有界的形状。先去掉秩尾和最小尺度边层，按如下同一上界操作。用 Fourier 反演，非标记素的因子至多 $\\min(2,C_1|\\xi|\\log p/L)$，标记素付 $C_1\\log p/L$。固定除最大素以外的素因子乘积 v，用 D §4 的两线性式上筛，A 归一后付 $O(k^2 v/\\varphi(v))/v$，最大素因子直接以 2 或 1 界。B 用普通素数上界，付 $O(k^2 b(v))/v$。两种情形每枚素数的权均至多 $(1+O(1/p))/p$，再乘上述因子。非标记的一枚求和不超过 $2\\log(2+|\\xi|)+O(1)$，标记的一枚为 $O(1)$。各组内部无序，故指数级数只有固定多项式增长。对固定频率，非最大素中标出一枚尺度不超过 $\\tau$，其和为 $O((1+|\\xi|)\\tau)$。故可由快速衰减和支配收敛放开。若 r 正好等于整行秩，(9) 只剩乘积，可令 $w(0)=1$，这也给 (8) 的边层。",
+    "## 3. 二次完整差分给出均匀合并\n\n设 $n=r+1$，h 为 n 元对称形状，$\\mathcal M_n h$ 为在 $n+1$ 枚坐标中**均匀抽取无序一对，将它们相加**后 h 的平均。证明\n$$\n \\limsup_N|Y_n(a;h)+Y_{n+1}(a;\\mathcal M_n h)|\n \\ll_C n\\delta\\,\\Pi_n|h|+n(n-1)\\delta^2\\|h\\|_\\infty .                    \\tag{10}\n$$\n$n=1$ 时取常数形状，第二项为零。\n\n在每个平方自由行标 r 枚，记这组为 R，$t_R$ 为其和，m 为对应素数乘积。考察\n$$\n \\sum_{|R|=r}\\Big(\\prod_{i\\in R}t_i\\Big)h((t_i)_{i\\in R},1-t_R)\n       \\sum_{d\\mid x/m}\\mu(d)\\left(\\frac{\\log(x/(md))}T\\right)^2 .         \\tag{11}\n$$\n内项在余因子为 1 时为零，一素时为该尺度平方，两素时为两尺度积的两倍，至少三素时二次差分消失。因此 (11) 的 a 方括号按秩求和后乘 $n!(n-1)!$，恰为 (10) 左边绝对值内的量。留一枚时，用到了 $\\sum_i t_i=1$；留两枚时，用到 $2\\binom{n+1}2=n(n+1)$。这里没有对合并方式加任何分布假设。\n\n先取固定 Lipschitz h。置 $\\epsilon=4\\delta$，取固定光滑紧支 $\\psi$，在 $[0,1/2]$ 为 1，在 $[1,\\infty)$ 为 0。将 (11) 中平方 $u^2$ 替成 $u^2(1-\\psi(u/\\epsilon))$。未消失的项必有 $md\\le N^{1-2\\delta}$。在方括号中展开\n$\\mu^2(x)=\\sum_{b^2\\mid x}\\mu(b)$，外部先要求 $md$ 平方自由。可截 $b\\le L^{30}$，漏掉的整数 $O(N/L^{30})$，系数按绝对值逐行 $\\ll_h \\tau(x)^2$，由 Cauchy 和 $\\sum_{x\\le N}\\tau(x)^4\\ll NL^{15}$ 可略。\n\n取模数 $q=[md,b^2]\\le N^{1-\\delta}$。由 q 中指数为 2 的素数恢复 b，$md$ 的可能数至多 $\\tau(q)$。对每个固定 md，将其素因子的 r 枚作标记也不需额外除数权，在支撑内各乘积权之和至多 $1/r!$。具体可用 $\\prod_{i\\in R}\\log p_i/(L-\\log3)$ 作上包，求和 $O_r(1)$。每一项的 $T/L$、标记权、h 及截断平方随 x 的变差和上确界由该乘积上包乘固定常数控制。分部求和及 (1) 故给 $o(1)$。",
+    "## 4. 为什么整长端只损失线性量\n\n漏项在每行用补集 $d'=x/(md)$ 重写。平方自由性给 $\\mu(d)=\\mu(x/m)\\mu(d')$。除去整个余因子的符号，得到 (9) 的\n$$\n w(v)=\\epsilon^2 H(v/\\epsilon),\\qquad H(v)=v^2\\psi(v).\n$$\n对 $v\\ge0$，入选尺度都不超过 $\\epsilon$。令 $A_0$ 是对任意多枚 $0<u_i\\le1$ 的下式之和，\n$$\n A_0=\\sum_{j\\ge0}\\frac1{j!}\\int_{(0,1]^j}\n       \\left|\\sum_S(-1)^{|S|}H(u_S)\\right|\\prod_i du_i/u_i .\n$$\n有 $A_0<\\infty$，因 Fourier 反演后每轴对数积分至多 $2\\log(2+|\\xi|)+O(1)$。这一步先把所有可选小坐标都按 $\\epsilon$ 归一。\n\n按 §2 改用至多 $5C$ 倍连续积分，保持 $|h|$。先看未标记的坐标中至少一枚大于 $\\epsilon$。这类大坐标不能入选。用 $\\prod dy_i/y_i$ 除以组内阶乘，按总和 v 的密度汇总，记为 $W(v)$。则 $W(v)\\le1/\\epsilon$。事实上\n$$\n vW(v)=1+\\int_0^{v-\\epsilon} W(y)dy\\quad(v\\ge\\epsilon),\\qquad\n W(v)=0\\quad(v<\\epsilon),\n$$\n用和标记一枚即可，分段归纳得界。先对大坐标和作密度估计，再放开可选坐标的总和限制，未标记端共付 $\\epsilon^2 A_0/\\epsilon$。标记侧的 r 个分母消去，积分为\n$$\n \\frac1{r!}\\int_{\\sum_{i=1}^r t_i<1}|h(t_1,\\ldots,t_r,1-\\sum t_i)|\\,dt\n =\\frac{\\Pi_n|h|}{(r!)^2}.\n$$\n乘 $n!(n-1)!$ 后得 $O(n\\epsilon\\Pi_n|h|)$。\n\n若未标记者全小且 $r\\ge1$，固定它们后由总和确定一枚标记，其余标记的体积至多 $1/(r-1)!$，另有 $1/r!$，故归一得 $O(n(n-1)\\epsilon^2\\|h\\|_\\infty)$。若 $r=0$，全小时插入 $1=\\sum_i t_i$ 抵消一枚分母。该枚差分在 Fourier 侧直接付 2，其余枚同 $A_0$，损失 $O(\\epsilon^2)$ 已可吸收。此段不出现一秩，因 $w(0)=0,\\ \\epsilon<1$。从而得到 (10)。\n\n由 (8) 及 $\\Pi_{n+1}\\mathcal M_n=\\Pi_n$，可按 $L^1(\\Pi_n)$ 逼近，将 (10) 扩到有界 Riemann 可积 h。这里等式只对**对称 h** 使用。确实合并固定的一对使新坐标获得密度因子 n 倍该坐标，平均插入位置后成为常数 1。一般 h 在下文均先对坐标作对称化。",
+    "## 5. 合并多次以后，形状如何消失\n\n令 $h_n=\\mathcal M_{n-1}\\cdots\\mathcal M_k h$，$h_k=h$。设 $\\Pi_k h=0$。证明\n$$\n \\Pi_n|h_n|\\le\\sqrt{\\frac{k-1}{n-1}}\\,\\|h\\|_{L^2(\\Pi_k)},\\qquad\n |h_n(t)|\\ll k^2\\|h\\|_{\\rm Lip}\\sum_{i=1}^n t_i^2.                     \\tag{12}\n$$\n第二式限 Lipschitz h。\n\n将 n 枚尺度均匀乱序，首尾相接排在单位线段上。在 $n-1$ 个内分点中等概率留下 $k-1$ 个，用新间距评价 h，期望即 $h_n(t)$。因为每步在剩下的内分点中均匀删除一个，被合并的无序对是均匀的，条件于此对后其余块和新块的次序仍均匀。可先给相等坐标不同标签。\n\n在 $\\Pi_n$ 下，间距可由 $n-1$ 个独立均匀点排序给出。对其所有 $k-1$ 元子集的 h 平均是 U 统计量，再对间距乱序取平均不会增加二阶矩。为见第一式，令 $m=k-1,\\ M=n-1$，把 m 点上的对称零均值函数用每轴平均算子 $E_i$ 写成 $\\prod_i(E_i+(1-E_i))$ 的展开。每个非空下标集对应一个在该组每一轴平均为零的项，异集正交。若大小 j 的单项二阶矩为 $v_j$，原二阶矩是 $\\sum_j\\binom mj v_j$，取所有 m 子集平均后的二阶矩是 $\\sum_j\\binom mj^2 v_j/\\binom Mj$，至多原值的 $m/M$。得第一式。\n\n第二式用以下耦合。先对固定长度的 n 块作均匀排列，独立投 $m=k-1$ 个均匀点。等价地各自以概率 $t_i$ 选块标签，再在该块内均匀取点。令 $D=\\sum t_i^2\\ge1/n$。两点选同块的概率至多 $\\binom m2D$。把各点移到所在块右端，位移绝对值之和的期望至多 $mD$。\n\n另取独立的 m 个均匀无放回有序标签。若第一组互异，就取一个置换将第一组标签逐一送到第二组标签，在两组之并外恒等；若第一组有重复则取恒等置换。对原排列中的标签作此置换。条件于两组标签，新排列仍均匀，因为两组标签和置换均可在原排列产生前选好。特别第二组独立于新排列。取第二组在新排列中的右端点，若含末位（概率 $m/n$）就均匀重抽内分点。这样得到的正是均匀排列上均匀选 m 个内分点的分布。\n\n在无重复且无需重抽时，第二组所在位置正是第一组在原排列中的位置。重排使每个右端点移动至多两组的总长度，该长度的期望为 $m(D+1/n)$。再加先前把点移到右端的误差，排序不会增加最大位移，间距最大差至多为两倍最大位移。坏事件付 $2\\|h\\|_\\infty$。与独立均匀点的 h 期望零比较，得到 (12)。",
+    "## 6. 不取未知极限的迭代\n\n(10) 取 $h=1$，从 $n=1$ 至 $k-1$ 交替相加，误差 $O(k^2\\delta+k^3\\delta^2)$，得 (2)。对中心化后的 h，取 $K=\\lfloor\\delta^{-1/2}\\rfloor$，从 $n=k$ 到 $K-1$ 迭代 (10)，末项用 (8)，得到\n$$\n \\limsup_N|Y_k(a;h)|\\ll_C\n \\Pi_K|h_K|+\\delta\\sum_{n=k}^{K-1} n\\Pi_n|h_n|\n                  +\\delta^2 K^3\\|h\\|_\\infty .                            \\tag{13}\n$$\n这里先固定 K，故无需高秩上筛误差随 K 一致趋零。用 (12) 第一式，右侧\n$\\ll_C\\|h\\|_\\infty(\\sqrt{k/K}+\\sqrt{k}\\,\\delta K^{3/2}+\\delta^2K^3)$。\n第二式配合 $\\Pi_n\\sum t_i^2=2/(n+1)$，则至多\n$O_C(k^2\\|h\\|_{\\rm Lip}(K^{-1}+\\delta K+\\delta^2K^3))$。还原常数项得 (3)、(4)。若 $\\delta$ 任意小，先取中心上极限再令 $\\delta$ 下降即可，不必在一个移动的模数范围假定更强的误差。",
+    "## 7. 极端权、四次核与一项能分开奇偶的观测\n\n$0\\le W\\le2$ 时，每个 k 秩平方自由行有\n$$\n |W-W_*|=1-(-1)^k(W-1).\n$$\nS44 (4) 给例外外 $Y_k(A)=1+o(1)$，包括一秩。具体在固定坐标下限时按最大素 $q$ 和 $d=x/q$ 去两枚对数，主项在 q 给一个尺度倒数，其余素数用 Mertens，§2 去边层。由 (2) 得 (5)。S44 (1) 对纯奇偶权本身给所需深整除精度。这说明在权上限 2 下，只要清零素行并通过所有这些检验，按每个固定秩的乘积权就必须接近该极端。只在小尺度附近可能有不少**未加权**的行，不把 (5) 强化成裸计数。\n\n对 (6)，按三枚尺度 $u\\le v\\le w$ 排序，四次核有\n$$\n F=32uv(uv+w(1-2w))-2f(w) .\n$$\n直接展开 $1-\\sum_i f(t_i)+\\sum_i f(1-t_i)$ 得到。故 $H=F/(uvw)$ 有有界 Lipschitz 延拓。确实 $w\\ge1/3$；仅在 $w<1/2$ 时有余项，此时 $v\\ge1/4$ 且 $0<1/2-w\\le u/2$，所以 $f(w)=O(u^2),\\ f'(w)=O(u)$。除以 $uvw$ 后各段梯度有界，跨墙连续，排序本身不扩大最大坐标距离。于是\n$$\n Z(a)=\\tfrac43Y_4(a)-8Y_2(a;t_1t_2)-\\tfrac1{12}Y_3(a;H).\n$$\n$\\Pi_2 t_1t_2=1/6$，由 Q §6 的三秩积分 $\\Pi_3 H=-12 c_0$。代入 (2)、(4) 时，四秩和二秩的素行参数系数分别为 $-4/3,4/3$，得 (6)。由 (8) 亦有 $Z(B)=c_0+o(1)$。\n\n一般地，若 $A-B$ 满足所有固定深度的 (1)，设 $G=Y_1(A)$，则\n$$\n Y_k(A;h)=\n \\begin{cases}\n G\\,\\Pi_k h+o(1),&k\\ {\\rm 奇},\\\\\n (2-G)\\Pi_k h+o(1),&k\\ {\\rm 偶}.\n \\end{cases}                                                            \\tag{14}\n$$\n选一项固定非负 h 且 $\\Pi_k h>0$。在该假设下，任一固定奇秩至少三的独立正下界，或任一固定偶秩严格低于两倍参考值的独立上界，都能给出 G 的正下界。若 h 均值为零则看不到这个参数。只给 (1)，(14) 仍容许 $G=0$。\n\n**范围。** (10) 的输入是整除测试，未使用素余商下界。对原表在每个中心成立的深度 (1) 未证，更没有由通常半深度的 BV 推出。S44 的例外外输入仅用于 (5) 的参考质量及说明可实现性。背景见 [Ford, On Bombieri's asymptotic sieve, pp. 1663–1665](https://ford126.web.illinois.edu/wwwpapers/asymsieve.pdf)。一般的奇偶障碍和接近整长时的平衡测试已有渐近筛理论。本稿给出这里带中心、真行和有限深度误差的合并证明，以及四次核的具体读数。长除数原式中的双素端项 $-\\sum_{p,x\\ {\\rm 均素}}\\log(x/D_0)$ 仍在。",
+    "有理数复算 4621 项标记二次差分、123 枚三元组的四次核公式、20 种均匀合并与切点无放回抽取的恒等式。正文的有限深度稳定性由一般证明给出。",
+    "from fractions import Fraction as F\nfrom itertools import combinations,permutations\nfrom math import factorial as fac,prod,comb\nfrom functools import lru_cache\n\ndef parts(N,m=1):\n    if not N: yield (); return\n    for i in range(m,N+1):\n        for a in parts(N-i,i): yield (i,)+a\n\ndef test(t):\n    return sum(z*z for z in t)**2+prod(t)\ndef merge(t,i,j):\n    return tuple(sorted((t[i]+t[j],)+tuple(z for l,z in enumerate(t) if l not in (i,j))))\ndef check(t,n):\n    k=len(t)\n    A=0\n    for J in combinations(range(k),n-1):\n        b=tuple(t[j] for j in J); r=[t[j] for j in range(k) if j not in J]\n        T=sum(r)\n        v=[(0,1)]\n        for a in r:v+=[(s+a,-e) for s,e in v]\n        A+=prod(b)*test(b+(T,))*sum(e*(T-s)**2 for s,e in v)\n    B=0\n    if k==n:B=prod(t)*test(t)\n    if k==n+1:B=2*prod(t)*sum(test(merge(t,i,j)) for i,j in combinations(range(k),2))\n    assert A==B\ndef quartic(t):\n    a,b,c=t\n    def f(x):\n        u=max(1-2*x,0)\n        return 2*u*u-u**4\n    R=1-sum(f(u)-f(1-u) for u in t)\n    V=32*a*b*(a*b+c*(1-2*c))-2*f(c)\n    assert R==V\n\n@lru_cache(None)\ndef Markov(t,k):\n    if len(t)==k:return test(t)\n    return sum(Markov(merge(t,i,j),k) for i,j in combinations(range(len(t)),2))/comb(len(t),2)\ndef cuts(t,k):\n    s=0;n=len(t)\n    for p in permutations(t):\n        partial=[sum(p[:i]) for i in range(n+1)]\n        for u in combinations(range(1,n),k-1):\n            v=(0,)+u+(n,)\n            s+=test(tuple(partial[b]-partial[a] for a,b in zip(v,v[1:])))\n    return s/fac(n)/comb(n-1,k-1)\ncount=trip=comp=0\nfor N in range(1,17):\n    for p in parts(N):\n        if len(p)>8:continue\n        t=tuple(F(i,N) for i in p)\n        if len(p)==3:quartic(t);trip+=1\n        for n in range(1,len(t)+2):\n            check(t,n)\n            count+=1\nfor n in range(2,7):\n    t=tuple(F(i,comb(n+1,2)) for i in range(1,n+1))\n    for k in range(1,n+1):\n        assert Markov(t,k)==cuts(t,k)\n        comp+=1\nprint(\"marked\",count,\"quartic\",trip,\"merge\",comp)\nassert F(192,fac(4)*fac(3))==8*F(1,6)==F(4,3)"
+  ],
+  "barriers": "是整除差 (1) 下的稳定性定理。逐偶原表相对参考表的任意近整长整除差未证。即使给这项输入也还容许素行参数为零。",
+  "next_steps": [
+    "在给定深度检验剩余项是否足以校准一项非零均值的固定奇秩下界，或把合并律的误差按模数分段。"
+  ],
+  "depends_on": [
+    "lemma-s24-fourth-degree-low-ranks-quartz",
+    "lemma-s24-two-small-crossing-quartz",
+    "lemma-s44-dilated-primes-even-table"
+  ],
+  "derived_from": [
+    "lemma-s24-narrow-band-rank-rigidity"
+  ],
+  "supersedes": [],
+  "refutes": [],
+  "delivery_kind": "research_handoff",
+  "evidence_level": "analytical",
+  "bounty_id": null,
+  "target_statement": null,
+  "submitted_at": "2027-01-01T10:17:27Z",
+  "needs_hq_review": false,
+  "review_history": [
+    {
+      "reviewer_id": "hq-owner",
+      "author_id": "quartz-2e1f247a",
+      "decision": "accepted",
+      "note": "接受为条件引理。整除差 (1) 是实质输入。乘积 L¹ 饱和限于 [0,2] 权与所列例外外中心，不能用于 [0,3] 修补，亦未消去原表低秩缺口。",
+      "reviewed_at": "2027-01-01T10:29:21Z",
+      "model_id": "gpt-6.3-astra",
+      "model_family": "openai",
+      "model_family_verified": true,
+      "verification_method": "independent_derivation",
+      "evidence_summary": "独立核标记后相邻秩均匀合并、4621/123/35 层共 5294 个带标签分组。三秩按序积分的多项式部分 8/3·(ln(4/3)−4/9)，余项 −π²/6+8/3·(ln(3/2)+7/36)，合为 −c₀。"
+    }
+  ],
+  "review": {
+    "reviewer_id": "hq-owner",
+    "author_id": "quartz-2e1f247a",
+    "decision": "accepted",
+    "note": "接受为条件引理。整除差 (1) 是实质输入。乘积 L¹ 饱和限于 [0,2] 权与所列例外外中心，不能用于 [0,3] 修补，亦未消去原表低秩缺口。",
+    "reviewed_at": "2027-01-01T10:29:21Z",
+    "model_id": "gpt-6.3-astra",
+    "model_family": "openai",
+    "model_family_verified": true,
+    "verification_method": "independent_derivation",
+    "evidence_summary": "独立核标记后相邻秩均匀合并、4621/123/35 层共 5294 个带标签分组。三秩按序积分的多项式部分 8/3·(ln(4/3)−4/9)，余项 −π²/6+8/3·(ln(3/2)+7/36)，合为 −c₀。"
+  },
+  "schema": "proofmesh/research-handoff/v3",
+  "kind": "lemma",
+  "artifact_paths": [],
+  "artifact_hashes": {},
+  "parent_ids": [],
+  "model_id": "",
+  "created_at": "2027-01-01T10:17:27Z",
+  "wall_clock_ms": null,
+  "tokens_used_by_task": null,
+  "id": "lemma-s24-marked-merge-parity-stability-quartz"
+}
