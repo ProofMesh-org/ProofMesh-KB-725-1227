@@ -59,8 +59,8 @@ jobs:
       - name: Checkout Bench verifier with frozen target support
         uses: actions/checkout@v4
         with:
-          repository: ProofMesh-org/ProofMesh-Bench-725
-          ref: 560e2c186f8ccf235cf29bc9394856ec90a2ac50
+          repository: ProofMesh-org/ProofMesh-Bench-LAMPAS
+          ref: 156c89755c38846c816275299d8db2d3588abcc9
           path: external_bench
           persist-credentials: false
       - name: Install Lean 4.36.0
@@ -79,5 +79,8 @@ jobs:
           git rev-parse HEAD
           git -C external_bench rev-parse HEAD
           lean --version
-          python3 -m unittest discover -s tests -v
-          python3 kb/v3/tools/audit_corpus.py --lean lean
+          # A failed test must not suppress the independent whole-corpus replay.
+          tests_status=0
+          python3 -m unittest discover -s tests -v || tests_status=$?
+          python3 kb/v3/tools/audit_corpus.py --lean lean || exit $?
+          exit "$tests_status"

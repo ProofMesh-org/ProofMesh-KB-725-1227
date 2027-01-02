@@ -40,7 +40,7 @@ Bench 保管端可依据 Host 冻结工单把交付标为 `verified`。公开库
 本地复现时，使用 KB CI 中固定的 Bench 提交和 Lean 4.36.0，在本仓根目录执行以下命令。
 
 ```bash
-export PYTHONPATH=/path/to/ProofMesh-Bench-725/contracts/bench-1227
+export PYTHONPATH=/path/to/ProofMesh-Bench-LAMPAS/contracts/bench-1227
 export LEAN_COMMAND="lean --stdin"
 export PM1227_LEAN_DEFAULT_TIMEOUT_SECS=300
 python3 -B -m unittest discover -s tests -v
