@@ -1,0 +1,84 @@
+name: "OpenAI #159 Erdős reciprocal progression"
+on:
+  push:
+    branches: [integrate/oai-159-erdosreciprocal]
+    paths:
+      - 'tools/oai-159-erdosreciprocal/**'
+      - '.github/workflows/oai-159-erdosreciprocal.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: oai-159-erdosreciprocal-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    defaults:
+      run:
+        working-directory: tools/oai-159-erdosreciprocal
+    env:
+      LEAN_NUM_THREADS: '3'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@v4
+        id: lake-cache
+        with:
+          path: |
+            tools/oai-159-erdosreciprocal/.lake/openai-math
+            tools/oai-159-erdosreciprocal/.lake/build
+          key: oai-159-${{ runner.os }}-${{ hashFiles('tools/oai-159-erdosreciprocal/lean-toolchain', 'tools/oai-159-erdosreciprocal/lake-manifest.json') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            oai-159-${{ runner.os }}-${{ hashFiles('tools/oai-159-erdosreciprocal/lean-toolchain', 'tools/oai-159-erdosreciprocal/lake-manifest.json') }}-
+      - name: Fetch pinned proof sources
+        run: bash prepare.sh
+      - name: Set up Lean
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          lean --version
+      - name: Prune cached transient Lake setup files
+        run: bash prune-build-setups.sh --all
+      - name: Restore Mathlib cache
+        run: lake exe cache get
+      - name: Build ErdosReciprocal and its imports
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout --signal=TERM --kill-after=60s 320m lake build ErdosReciprocal &
+          build_pid=$!
+          (
+            while kill -0 "$build_pid" 2>/dev/null; do
+              bash prune-build-setups.sh || true
+              sleep 30
+            done
+          ) &
+          cleaner_pid=$!
+          set +e
+          wait "$build_pid"
+          build_status=$?
+          set -e
+          kill "$cleaner_pid" 2>/dev/null || true
+          wait "$cleaner_pid" 2>/dev/null || true
+          bash prune-build-setups.sh --all
+          exit "$build_status"
+      - name: Check downstream calls and permitted axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean Check.lean 2>&1 | tee axioms.log
+          python3 check_axioms.py
+      - name: Prune transient Lake setup files before cache save
+        if: always()
+        run: bash prune-build-setups.sh --all
+      - name: Save partial source and Lean build for the next run
+        if: always() && steps.lake-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            tools/oai-159-erdosreciprocal/.lake/openai-math
+            tools/oai-159-erdosreciprocal/.lake/build
+          key: ${{ steps.lake-cache.outputs.cache-primary-key }}
